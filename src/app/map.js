@@ -100,9 +100,9 @@ function routeLegs(){ // consecutive cities, with the move that joins them
 // a plane or a train gliding along a line, fading in and out at the ends; all of them keep one clock so redraws do not restart them
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function vehicle(d,mode,col,len){if(RMQ.matches||len<70)return '';const dur=clamp(len/55,3.5,11),b0=-((performance.now()/1000)%dur);
-  const shape=mode==='flight'?`<path d="M17 9c0-.8-.7-1.2-1.4-1.2H11.5L7.2 2H5.6l2.2 5.8H4L2.6 5.8H1.4L2.3 9l-.9 3.2h1.2L4 10.2h3.8L5.6 16h1.6l4.3-5.8h4.1c.7 0 1.4-.4 1.4-1.2z" fill="${col}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>`
-    :`<rect x="1" y="4.5" width="16" height="9" rx="4.5" fill="${col}" stroke="#fff" stroke-width="1.4"/><rect x="11" y="6.6" width="3.6" height="3.2" rx="1.2" fill="#fff"/>`;
-  return `<g class="veh" opacity="0"><g transform="translate(-9 -9)">${shape}</g><animateMotion dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"/></g>`}
+  const shape=mode==='flight'?`<path d="M17 9c0-.8-.7-1.2-1.4-1.2H11.5L7.2 2H5.6l2.2 5.8H4L2.6 5.8H1.4L2.3 9l-.9 3.2h1.2L4 10.2h3.8L5.6 16h1.6l4.3-5.8h4.1c.7 0 1.4-.4 1.4-1.2z" fill="#fff" stroke="${col}" stroke-width="1.1" stroke-linejoin="round"/>`
+    :`<rect x="1" y="5" width="16" height="8" rx="4" fill="#fff" stroke="${col}" stroke-width="1.3"/><rect x="11.4" y="7" width="3.2" height="2.6" rx="1" fill="${col}"/>`;
+  return `<g class="veh" opacity="0"><g transform="translate(-11 -11) scale(1.22)">${shape}</g><animateMotion dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"/></g>`}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
@@ -125,9 +125,9 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     if(mode==='train'){if(!showT)continue;pts=arc(pa,pb,.08)}
     else{if(!showF)continue;pts=arc(pa,pb)}
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
-    const col=mode==='train'?'#E8590C':'#2563EB';
-    svg+=`<path d="${d}" stroke="#fff" stroke-width="${sel?8:6}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${est?.5:.75}"/>`;
-    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?4.5:3}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${mode==='flight'?'stroke-dasharray="7 7"':''} ${est?'opacity=".45" stroke-dasharray="1 7"':''}/>`;
+    const col=mode==='train'?'#E8590C':'#2F6FEB';
+    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?12:9}" fill="none" stroke-linecap="round" opacity="${est?0:.16}"/>`;
+    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?4:2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${est?'opacity=".55" stroke-dasharray="1 6"':''}/>`;
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
     if(!est)svg+=vehicle(d,mode,col,Math.hypot(pb[0]-pa[0],pb[1]-pa[1]));
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
@@ -140,8 +140,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);
       const y=clamp(pc[1]-(side==='l'?110:70),ph?170:70,H-(ph?250:90)),x=side==='l'?(ph?96:120):W-24;
       const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],d=pathD(arc(p0,p1,side==='l'?.12:-.12));
-      svg+=`<path d="${d}" stroke="#fff" stroke-width="6" fill="none" opacity=".75" stroke-linecap="round"/><path d="${d}" stroke="#2563EB" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-linecap="round"/>`+vehicle(d,'flight','#2563EB',Math.hypot(p1[0]-p0[0],p1[1]-p0[1]));
-      html+=`<span class="xchip ${side}" style="top:${y}px;${side==='l'?'left:'+(x-6)+'px':'right:10px'}" data-open="flight">${side==='l'?ic('plane',13,2.2):''}<b>Bogotá</b>${tot?`<small>${fmtN(tot)}</small>`:''}${side==='r'?ic('plane',13,2.2):''}</span>`}}
+      svg+=`<path d="${d}" stroke="#2F6FEB" stroke-width="9" fill="none" opacity=".14" stroke-linecap="round"/><path d="${d}" stroke="#2F6FEB" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+vehicle(d,'flight','#2563EB',Math.hypot(p1[0]-p0[0],p1[1]-p0[1]));
+      html+=`<span class="xchip ${side}" style="top:${y}px;${side==='l'?'left:'+(x-6)+'px':'right:10px'}" data-open="flight"><i>${ic('plane',11,2.4)}BOG</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect(),obs=[];
@@ -154,12 +154,12 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
-    const nums=cs.map(o=>`<i style="background:${o.color}">${st[o.id]}</i>`).join('');
-    const w=cs.length*22+name.length*7+sub.length*5.8+22,h=28;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
+    const nums=`<i>${sub}</i>`;
+    const w=sub.length*6.6+name.length*7+30,h=26;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
     pins+=`<span class="cdot" style="left:${x}px;top:${y}px;--pc:${c.color}"></span>`;
-    let side=null;for(const [sd,r] of [['up',[x-w/2,y-10-h,x+w/2,y-8]],['bl',[x-w/2,y+8,x+w/2,y+10+h]],['up',[x-14,y-10-h,x-14+w,y-8]],['up',[x+14-w,y-10-h,x+14,y-8]],['bl',[x-14,y+8,x-14+w,y+10+h]],['bl',[x+14-w,y+8,x+14,y+10+h]],['sr',[x+12,y-h/2,x+12+w,y+h/2]],['sl',[x-12-w,y-h/2,x-12,y+h/2]]]){if(free(r)){side=[sd,r];break}}
-    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b><small>${sub}</small></span>`}
-    else pins+=cs.length>1?`<span class="cpin multi" style="left:${x}px;top:${y}px" ${act}>${nums}</span>`:`<span class="tear cty" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><i>${st[c.id]}</i></span>`;
+    let side=null;for(const [sd,r] of [['sr',[x+9,y-h/2,x+9+w,y+h/2]],['sl',[x-9-w,y-h/2,x-9,y+h/2]],['up',[x-w/2,y-10-h,x+w/2,y-8]],['bl',[x-w/2,y+8,x+w/2,y+10+h]],['up',[x-14,y-10-h,x-14+w,y-8]],['bl',[x-14,y+8,x-14+w,y+10+h]],['up',[x+14-w,y-10-h,x+14,y-8]],['bl',[x+14-w,y+8,x+14,y+10+h]]]){if(free(r)){side=[sd,r];break}}
+    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
+    else labels+=`<span class="ctag mini sr" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`;
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;

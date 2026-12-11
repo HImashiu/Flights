@@ -930,6 +930,58 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .tkt.evt .tkm{padding-top:10px}
 .tkt.evt .tke b{font-size:20px}
 .tkt.evt .evh>div{text-align:left;align-items:flex-start}
+/* Today as a timeline (references: Tripsy itinerary, Wanderlog day list, Flighty flight rows) */
+.tl{display:flex;flex-direction:column;padding:8px 0 4px;position:relative;text-align:left}
+.tli,.tlx{display:grid;grid-template-columns:46px 30px minmax(0,1fr);column-gap:10px;padding:0 16px 0 12px;position:relative}
+.tli{padding-top:10px;padding-bottom:10px;cursor:pointer}
+.tli::before{content:"";position:absolute;left:83px;top:0;bottom:0;width:2px;background:#ECEEF1}
+.tl>.tli:first-child::before{top:24px}.tl>.tli:last-child::before{bottom:calc(100% - 24px)}
+.tlx::before{background:repeating-linear-gradient(#D1D5DB 0 3px,transparent 3px 7px)}
+.tlt{display:flex;flex-direction:column;align-items:flex-end;padding-top:5px}
+.tlt b{font-size:14px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums}
+.tlt small{font-size:11px;font-weight:600;color:#9CA3AF}
+.tlc{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #fff}
+.tlb{min-width:0}
+.tln{display:block;font-size:16px;font-weight:700;color:#111827;line-height:1.25;letter-spacing:-.01em}
+.tlpl{display:flex;gap:12px;align-items:flex-start;padding-top:4px}.tlpl>div{flex:1;min-width:0}
+.tlpl p,.tlstay p{margin:3px 0 0;font-size:13px;line-height:1.4;color:#4B5563;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tlm{display:flex;gap:10px;margin-top:6px;font-size:12.5px;font-weight:600;color:#6B7280}.tlm .pr{color:#111827}
+.tlph{flex:none;width:64px;height:64px;border-radius:14px;background:#E5E7EB center/cover}
+.tlstay{background:#F7F5FF;border-radius:16px;padding:12px 14px}
+.tlbk{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tlbk>div{display:flex;flex-direction:column}.tlbk>div.r{margin-left:auto;align-items:flex-end}
+.tlbk small{font-size:11px;font-weight:600;color:#7C6FB0}.tlbk b{font-size:14.5px;font-weight:700;color:#3B2A86}
+.tlbk>span{flex:none;margin:0 auto;font-size:11.5px;font-weight:700;color:#6D28D9;background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.tlpr{margin-top:10px;font-size:14px;font-weight:700;color:#111827}.tlpr small{font-weight:600;color:#6B7280}
+.tli.mv .tlb .tklist{background:none;padding:0}
+.tli.mv .tkf::before,.tli.mv .tkf::after{background:#fff}
+.tli.mv .tlt{padding-top:16px}.tli.mv .tlc{margin-top:10px}
+.tlx{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 108px;min-height:30px}
+.tlx::before{display:none}
+.tlx>i{position:absolute;left:83px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#CBD0D6 0 3px,transparent 3px 7px)}
+.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:#F3F4F6;font-size:12.5px;font-weight:600;color:#374151;white-space:nowrap}
+.tlx .stdir{font-size:12.5px;font-weight:600;margin:0}
+.tli.done .tln{text-decoration:line-through;color:#9CA3AF}
+.tl{align-items:stretch}.tli::before{left:82px}.tlx>i{left:82px}
+/* date tiles, after Wanderlog: neutral chips, the chosen day dark; the city once per stay with its colour as a dot */
+.dsel .dgrp{background:#F4F5F7;padding:7px 4px 4px}
+.dsel .dgrp>em{display:flex;align-items:center;gap:5px;color:#374151;font-size:11px;font-weight:700}
+.dsel .dgrp>em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc);flex:none}
+.dsel .dgrp button small{color:#6B7280}
+.dsel .dgrp button b{color:#111827}
+.dsel .dgrp button.on{background:#111827;box-shadow:0 4px 10px rgba(17,24,39,.25)}
+.dsel .dgrp button.on small{color:rgba(255,255,255,.7)}
+/* trip map, after Flighty: muted base, solid glowing arcs, a compact pill beside each city dot */
+#terr{filter:saturate(.6) brightness(1.05) contrast(.95)}
+.ctag{height:26px;padding:0 10px 0 3px;gap:7px;box-shadow:0 2px 8px rgba(16,24,40,.16)}
+.ctag i{height:20px;border-radius:10px;padding:0 7px;background:var(--pc);font-size:11px;font-weight:800;letter-spacing:.01em}
+.ctag b{font-size:12.5px}
+.ctag.sr{transform:translate(9px,-50%)}.ctag.sl{transform:translate(calc(-100% - 9px),-50%)}
+.cdot{width:12px;height:12px;margin:-6px 0 0 -6px;box-shadow:0 0 0 3px #fff,0 1px 5px rgba(16,24,40,.35)}
+.xchip{height:26px;padding:0 10px 0 3px;gap:7px}
+.xchip i{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:10px;background:#2F6FEB;color:#fff;font-style:normal;font-size:11px;font-weight:800}
+#ov .veh{filter:drop-shadow(0 1px 2px rgba(16,24,40,.35))}
+.ctag.mini{padding:0 3px}
 
 </style>
 </head>
@@ -1444,9 +1496,9 @@ function routeLegs(){ // consecutive cities, with the move that joins them
 // a plane or a train gliding along a line, fading in and out at the ends; all of them keep one clock so redraws do not restart them
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function vehicle(d,mode,col,len){if(RMQ.matches||len<70)return '';const dur=clamp(len/55,3.5,11),b0=-((performance.now()/1000)%dur);
-  const shape=mode==='flight'?`<path d="M17 9c0-.8-.7-1.2-1.4-1.2H11.5L7.2 2H5.6l2.2 5.8H4L2.6 5.8H1.4L2.3 9l-.9 3.2h1.2L4 10.2h3.8L5.6 16h1.6l4.3-5.8h4.1c.7 0 1.4-.4 1.4-1.2z" fill="${col}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>`
-    :`<rect x="1" y="4.5" width="16" height="9" rx="4.5" fill="${col}" stroke="#fff" stroke-width="1.4"/><rect x="11" y="6.6" width="3.6" height="3.2" rx="1.2" fill="#fff"/>`;
-  return `<g class="veh" opacity="0"><g transform="translate(-9 -9)">${shape}</g><animateMotion dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"/></g>`}
+  const shape=mode==='flight'?`<path d="M17 9c0-.8-.7-1.2-1.4-1.2H11.5L7.2 2H5.6l2.2 5.8H4L2.6 5.8H1.4L2.3 9l-.9 3.2h1.2L4 10.2h3.8L5.6 16h1.6l4.3-5.8h4.1c.7 0 1.4-.4 1.4-1.2z" fill="#fff" stroke="${col}" stroke-width="1.1" stroke-linejoin="round"/>`
+    :`<rect x="1" y="5" width="16" height="8" rx="4" fill="#fff" stroke="${col}" stroke-width="1.3"/><rect x="11.4" y="7" width="3.2" height="2.6" rx="1" fill="${col}"/>`;
+  return `<g class="veh" opacity="0"><g transform="translate(-11 -11) scale(1.22)">${shape}</g><animateMotion dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"/></g>`}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
@@ -1469,9 +1521,9 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     if(mode==='train'){if(!showT)continue;pts=arc(pa,pb,.08)}
     else{if(!showF)continue;pts=arc(pa,pb)}
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
-    const col=mode==='train'?'#E8590C':'#2563EB';
-    svg+=`<path d="${d}" stroke="#fff" stroke-width="${sel?8:6}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${est?.5:.75}"/>`;
-    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?4.5:3}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${mode==='flight'?'stroke-dasharray="7 7"':''} ${est?'opacity=".45" stroke-dasharray="1 7"':''}/>`;
+    const col=mode==='train'?'#E8590C':'#2F6FEB';
+    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?12:9}" fill="none" stroke-linecap="round" opacity="${est?0:.16}"/>`;
+    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?4:2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${est?'opacity=".55" stroke-dasharray="1 6"':''}/>`;
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
     if(!est)svg+=vehicle(d,mode,col,Math.hypot(pb[0]-pa[0],pb[1]-pa[1]));
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
@@ -1484,8 +1536,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);
       const y=clamp(pc[1]-(side==='l'?110:70),ph?170:70,H-(ph?250:90)),x=side==='l'?(ph?96:120):W-24;
       const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],d=pathD(arc(p0,p1,side==='l'?.12:-.12));
-      svg+=`<path d="${d}" stroke="#fff" stroke-width="6" fill="none" opacity=".75" stroke-linecap="round"/><path d="${d}" stroke="#2563EB" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-linecap="round"/>`+vehicle(d,'flight','#2563EB',Math.hypot(p1[0]-p0[0],p1[1]-p0[1]));
-      html+=`<span class="xchip ${side}" style="top:${y}px;${side==='l'?'left:'+(x-6)+'px':'right:10px'}" data-open="flight">${side==='l'?ic('plane',13,2.2):''}<b>Bogotá</b>${tot?`<small>${fmtN(tot)}</small>`:''}${side==='r'?ic('plane',13,2.2):''}</span>`}}
+      svg+=`<path d="${d}" stroke="#2F6FEB" stroke-width="9" fill="none" opacity=".14" stroke-linecap="round"/><path d="${d}" stroke="#2F6FEB" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+vehicle(d,'flight','#2563EB',Math.hypot(p1[0]-p0[0],p1[1]-p0[1]));
+      html+=`<span class="xchip ${side}" style="top:${y}px;${side==='l'?'left:'+(x-6)+'px':'right:10px'}" data-open="flight"><i>${ic('plane',11,2.4)}BOG</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect(),obs=[];
@@ -1498,12 +1550,12 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
-    const nums=cs.map(o=>`<i style="background:${o.color}">${st[o.id]}</i>`).join('');
-    const w=cs.length*22+name.length*7+sub.length*5.8+22,h=28;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
+    const nums=`<i>${sub}</i>`;
+    const w=sub.length*6.6+name.length*7+30,h=26;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
     pins+=`<span class="cdot" style="left:${x}px;top:${y}px;--pc:${c.color}"></span>`;
-    let side=null;for(const [sd,r] of [['up',[x-w/2,y-10-h,x+w/2,y-8]],['bl',[x-w/2,y+8,x+w/2,y+10+h]],['up',[x-14,y-10-h,x-14+w,y-8]],['up',[x+14-w,y-10-h,x+14,y-8]],['bl',[x-14,y+8,x-14+w,y+10+h]],['bl',[x+14-w,y+8,x+14,y+10+h]],['sr',[x+12,y-h/2,x+12+w,y+h/2]],['sl',[x-12-w,y-h/2,x-12,y+h/2]]]){if(free(r)){side=[sd,r];break}}
-    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b><small>${sub}</small></span>`}
-    else pins+=cs.length>1?`<span class="cpin multi" style="left:${x}px;top:${y}px" ${act}>${nums}</span>`:`<span class="tear cty" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><i>${st[c.id]}</i></span>`;
+    let side=null;for(const [sd,r] of [['sr',[x+9,y-h/2,x+9+w,y+h/2]],['sl',[x-9-w,y-h/2,x-9,y+h/2]],['up',[x-w/2,y-10-h,x+w/2,y-8]],['bl',[x-w/2,y+8,x+w/2,y+10+h]],['up',[x-14,y-10-h,x-14+w,y-8]],['bl',[x-14,y+8,x-14+w,y+10+h]],['up',[x+14-w,y-10-h,x+14,y-8]],['bl',[x+14-w,y+8,x+14,y+10+h]]]){if(free(r)){side=[sd,r];break}}
+    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
+    else labels+=`<span class="ctag mini sr" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`;
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;
@@ -2470,29 +2522,25 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
   return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
 // ---------- a day's stops, the way travel apps lay them out: numbered pins, name, a line of detail, a photo; rides sit between ----------
-function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));let h='<div class="stops">',n=0,prev=null,ride=null;
-  const mv=i=>i.kind==='train'||i.kind==='flight';
-  const pill=(icn,txt,link)=>`<div class="stx"><span class="stxp">${ic(icn,15,2.2)}${txt}</span>${link||''}</div>`;
+// the day as a timeline, after Tripsy and Wanderlog: time on the left, a coloured circle per kind on one line,
+// flights and trains as tickets, stays as a booking, everything else a plain row with its photo; walks and rides sit on the line between
+function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));
+  const mv=i=>i.kind==='train'||i.kind==='flight';let h='<div class="tl">',prev=null,ride=null;
+  const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
-    if(prev){if(ride){const k=ride.dist||null;h+=pill('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'')}
+    if(prev){if(ride)h+=hop('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'');
       else{const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90){const walk=d<2;
-        h+=pill(walk?'walk':'taxi',walk?`${Math.round(d/4.5*60)} min · ${d.toFixed(1)} km`:`${Math.round(d/25*60+5)} min · ${Math.round(d)} km`,i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${walk?'walking':'driving'}" target="_blank" rel="noopener">Directions</a>`:'')}}}}
-    ride=null;n++;const c=cityById(i.city);const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');
-    const meta=[i.t||'',i.dur?durTxt(i.dur):'',eachCost(i)?fmtN(eachCost(i))+' each':''].filter(Boolean).join(' · ');
-    let desc=[i.local,i.sub].filter(Boolean).join(' · ');
-    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),e=i.t&&i.dur?toHHMM((toMin(i.t)+i.dur)%1440):'';desc=`${A?esc(A.name):''} → ${B?esc(B.name):''}${e?' · arrives '+e:''}`+(i.sub?'<br>'+esc(i.sub.split(' · ').slice(0,2).join(' · ')):'')}else desc=esc(desc);
-    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight',en=i.t&&i.dur?toMin(i.t)+i.dur:null;
-      h+=`<div class="st stk${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:en!=null?toHHMM(en%1440)+(en>=1440?'<sup>+1</sup>':''):'',midTop:esc((i.sub||'').split(' · ').slice(0,1).join('')),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.sub||'').split(' · ').slice(1,2).join('')||(fl?'Flight':'Train')),price:eachCost(i)?fmtN(eachCost(i)):'—'})}</div></div>`;prev=i;continue}
-    {const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null,stay=i.kind==='stay';const ec=eachCost(i);
-      const tone=K.fg;
-      const left=stay?['Check in',i.t||'—']:['Starts',i.t||'Any time'],right=stay?['Check out',(()=>{const cc=cityById(i.city),d0=dayOfItem(i);return cc&&d0?fmtDay(d0+cc.nights,{weekday:'short',day:'numeric'}):'—'})()]:['Ends',e0!=null?toHHMM(e0%1440):'—'];
-      h+=`<div class="st stk${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="tklist" style="--tk:${tone}"><div class="tkt on evt">
-        <div class="evh">${th?`<span class="evi ph" style="background-image:url('${esc(th)}')"></span>`:`<span class="evi">${ic(K.icon,18,2)}</span>`}<div><b>${esc(i.title)}</b>${desc?`<small>${desc}</small>`:''}</div></div>
-        <div class="tkm"><div class="tke"><small>${left[0]}</small><b>${esc(left[1])}</b></div><div class="tkmid"><div class="tkl"><i></i><span>${ic(stay?'bed':K.icon,14,2.2)}</span><i></i></div><small>${i.dur&&!stay?durTxt(i.dur):''}</small></div><div class="tke r"><small>${right[0]}</small><b>${esc(right[1])}</b></div></div>
-        <div class="tkf"><span class="tks">${K.n}${STATUS[i.status]&&i.status!=='idea'?' · '+STATUS[i.status][0]:''}</span><span class="tkp">${ec?fmtN(ec)+'<small>/each</small>':'free'}</span></div></div></div></div>`;prev=i;continue}
-    h+=`<div class="st${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="stb"><div class="stm">${meta}</div><b class="stt">${esc(i.title)}</b>${desc?`<p>${desc}</p>`:''}</div>
-      <span class="stimg" style="${th?`background-image:url('${esc(th)}')`:`background:${K.bg};color:${K.fg}`}">${th?'':ic(K.icon,22,1.9)}</span></div>`;prev=i}
-  if(ride&&prev)h+=pill('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
+        h+=hop(walk?'walk':'taxi',walk?`${Math.round(d/4.5*60)} min walk · ${d.toFixed(1)} km`:`${Math.round(d/25*60+5)} min by car · ${Math.round(d)} km`,i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${walk?'walking':'driving'}" target="_blank" rel="noopener">Directions</a>`:'')}}}}
+    ride=null;const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');const ec=eachCost(i);
+    const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null;let body;
+    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight';
+      body=`<div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:e0!=null?toHHMM(e0%1440)+(e0>=1440?'<sup>+1</sup>':''):'',midTop:esc((i.sub||'').split(' · ')[0]),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.sub||'').split(' · ').slice(1,2).join('')||(fl?'Flight':'Train')),price:ec?fmtN(ec):'—'})}</div>`}
+    else if(i.kind==='stay'){const cc=cityById(i.city),d0=dayOfItem(i),nn=cc?cc.nights:0;
+      body=`<div class="tlstay"><b class="tln">${esc(i.title)}</b>${i.sub?`<p>${esc(i.sub)}</p>`:''}<div class="tlbk"><div><small>Check in</small><b>${d0?fmtDay(d0,{weekday:'short',day:'numeric'}):'—'}${i.t?' · '+i.t:''}</b></div><span>${nn} night${nn===1?'':'s'}</span><div class="r"><small>Check out</small><b>${d0&&nn?fmtDay(d0+nn,{weekday:'short',day:'numeric'}):'—'}</b></div></div>${ec?`<div class="tlpr">${fmtN(ec)} <small>each</small></div>`:''}</div>`}
+    else{const desc=[i.local,i.sub].filter(Boolean).join(' · ');
+      body=`<div class="tlpl"><div><b class="tln">${esc(i.title)}</b>${desc?`<p>${esc(desc)}</p>`:''}<div class="tlm">${e0!=null?`<span>until ${toHHMM(e0%1440)}</span>`:''}${ec?`<span class="pr">${fmtN(ec)} each</span>`:'<span>free</span>'}</div></div>${th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:''}</div>`}
+    h+=`<div class="tli${i.done?' done':''}${mv(i)?' mv':''}" data-item="${i.id}"><div class="tlt"><b>${i.t||'—'}</b>${i.dur&&!mv(i)?`<small>${durTxt(i.dur)}</small>`:''}</div><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><div class="tlb">${body}</div></div>`;prev=i}
+  if(ride&&prev)h+=hop('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
   loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   return h+'</div>'}
 // days to pick from: weekday, date, the city in its colour; the chosen one filled in that colour

@@ -147,29 +147,25 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
   return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
 // ---------- a day's stops, the way travel apps lay them out: numbered pins, name, a line of detail, a photo; rides sit between ----------
-function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));let h='<div class="stops">',n=0,prev=null,ride=null;
-  const mv=i=>i.kind==='train'||i.kind==='flight';
-  const pill=(icn,txt,link)=>`<div class="stx"><span class="stxp">${ic(icn,15,2.2)}${txt}</span>${link||''}</div>`;
+// the day as a timeline, after Tripsy and Wanderlog: time on the left, a coloured circle per kind on one line,
+// flights and trains as tickets, stays as a booking, everything else a plain row with its photo; walks and rides sit on the line between
+function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));
+  const mv=i=>i.kind==='train'||i.kind==='flight';let h='<div class="tl">',prev=null,ride=null;
+  const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
-    if(prev){if(ride){const k=ride.dist||null;h+=pill('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'')}
+    if(prev){if(ride)h+=hop('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'');
       else{const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90){const walk=d<2;
-        h+=pill(walk?'walk':'taxi',walk?`${Math.round(d/4.5*60)} min · ${d.toFixed(1)} km`:`${Math.round(d/25*60+5)} min · ${Math.round(d)} km`,i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${walk?'walking':'driving'}" target="_blank" rel="noopener">Directions</a>`:'')}}}}
-    ride=null;n++;const c=cityById(i.city);const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');
-    const meta=[i.t||'',i.dur?durTxt(i.dur):'',eachCost(i)?fmtN(eachCost(i))+' each':''].filter(Boolean).join(' · ');
-    let desc=[i.local,i.sub].filter(Boolean).join(' · ');
-    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),e=i.t&&i.dur?toHHMM((toMin(i.t)+i.dur)%1440):'';desc=`${A?esc(A.name):''} → ${B?esc(B.name):''}${e?' · arrives '+e:''}`+(i.sub?'<br>'+esc(i.sub.split(' · ').slice(0,2).join(' · ')):'')}else desc=esc(desc);
-    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight',en=i.t&&i.dur?toMin(i.t)+i.dur:null;
-      h+=`<div class="st stk${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:en!=null?toHHMM(en%1440)+(en>=1440?'<sup>+1</sup>':''):'',midTop:esc((i.sub||'').split(' · ').slice(0,1).join('')),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.sub||'').split(' · ').slice(1,2).join('')||(fl?'Flight':'Train')),price:eachCost(i)?fmtN(eachCost(i)):'—'})}</div></div>`;prev=i;continue}
-    {const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null,stay=i.kind==='stay';const ec=eachCost(i);
-      const tone=K.fg;
-      const left=stay?['Check in',i.t||'—']:['Starts',i.t||'Any time'],right=stay?['Check out',(()=>{const cc=cityById(i.city),d0=dayOfItem(i);return cc&&d0?fmtDay(d0+cc.nights,{weekday:'short',day:'numeric'}):'—'})()]:['Ends',e0!=null?toHHMM(e0%1440):'—'];
-      h+=`<div class="st stk${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="tklist" style="--tk:${tone}"><div class="tkt on evt">
-        <div class="evh">${th?`<span class="evi ph" style="background-image:url('${esc(th)}')"></span>`:`<span class="evi">${ic(K.icon,18,2)}</span>`}<div><b>${esc(i.title)}</b>${desc?`<small>${desc}</small>`:''}</div></div>
-        <div class="tkm"><div class="tke"><small>${left[0]}</small><b>${esc(left[1])}</b></div><div class="tkmid"><div class="tkl"><i></i><span>${ic(stay?'bed':K.icon,14,2.2)}</span><i></i></div><small>${i.dur&&!stay?durTxt(i.dur):''}</small></div><div class="tke r"><small>${right[0]}</small><b>${esc(right[1])}</b></div></div>
-        <div class="tkf"><span class="tks">${K.n}${STATUS[i.status]&&i.status!=='idea'?' · '+STATUS[i.status][0]:''}</span><span class="tkp">${ec?fmtN(ec)+'<small>/each</small>':'free'}</span></div></div></div></div>`;prev=i;continue}
-    h+=`<div class="st${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="stb"><div class="stm">${meta}</div><b class="stt">${esc(i.title)}</b>${desc?`<p>${desc}</p>`:''}</div>
-      <span class="stimg" style="${th?`background-image:url('${esc(th)}')`:`background:${K.bg};color:${K.fg}`}">${th?'':ic(K.icon,22,1.9)}</span></div>`;prev=i}
-  if(ride&&prev)h+=pill('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
+        h+=hop(walk?'walk':'taxi',walk?`${Math.round(d/4.5*60)} min walk · ${d.toFixed(1)} km`:`${Math.round(d/25*60+5)} min by car · ${Math.round(d)} km`,i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${walk?'walking':'driving'}" target="_blank" rel="noopener">Directions</a>`:'')}}}}
+    ride=null;const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');const ec=eachCost(i);
+    const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null;let body;
+    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight';
+      body=`<div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:e0!=null?toHHMM(e0%1440)+(e0>=1440?'<sup>+1</sup>':''):'',midTop:esc((i.sub||'').split(' · ')[0]),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.sub||'').split(' · ').slice(1,2).join('')||(fl?'Flight':'Train')),price:ec?fmtN(ec):'—'})}</div>`}
+    else if(i.kind==='stay'){const cc=cityById(i.city),d0=dayOfItem(i),nn=cc?cc.nights:0;
+      body=`<div class="tlstay"><b class="tln">${esc(i.title)}</b>${i.sub?`<p>${esc(i.sub)}</p>`:''}<div class="tlbk"><div><small>Check in</small><b>${d0?fmtDay(d0,{weekday:'short',day:'numeric'}):'—'}${i.t?' · '+i.t:''}</b></div><span>${nn} night${nn===1?'':'s'}</span><div class="r"><small>Check out</small><b>${d0&&nn?fmtDay(d0+nn,{weekday:'short',day:'numeric'}):'—'}</b></div></div>${ec?`<div class="tlpr">${fmtN(ec)} <small>each</small></div>`:''}</div>`}
+    else{const desc=[i.local,i.sub].filter(Boolean).join(' · ');
+      body=`<div class="tlpl"><div><b class="tln">${esc(i.title)}</b>${desc?`<p>${esc(desc)}</p>`:''}<div class="tlm">${e0!=null?`<span>until ${toHHMM(e0%1440)}</span>`:''}${ec?`<span class="pr">${fmtN(ec)} each</span>`:'<span>free</span>'}</div></div>${th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:''}</div>`}
+    h+=`<div class="tli${i.done?' done':''}${mv(i)?' mv':''}" data-item="${i.id}"><div class="tlt"><b>${i.t||'—'}</b>${i.dur&&!mv(i)?`<small>${durTxt(i.dur)}</small>`:''}</div><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><div class="tlb">${body}</div></div>`;prev=i}
+  if(ride&&prev)h+=hop('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
   loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   return h+'</div>'}
 // days to pick from: weekday, date, the city in its colour; the chosen one filled in that colour

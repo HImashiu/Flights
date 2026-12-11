@@ -920,3 +920,55 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .tkt.evt .tkm{padding-top:10px}
 .tkt.evt .tke b{font-size:20px}
 .tkt.evt .evh>div{text-align:left;align-items:flex-start}
+/* Today as a timeline (references: Tripsy itinerary, Wanderlog day list, Flighty flight rows) */
+.tl{display:flex;flex-direction:column;padding:8px 0 4px;position:relative;text-align:left}
+.tli,.tlx{display:grid;grid-template-columns:46px 30px minmax(0,1fr);column-gap:10px;padding:0 16px 0 12px;position:relative}
+.tli{padding-top:10px;padding-bottom:10px;cursor:pointer}
+.tli::before{content:"";position:absolute;left:83px;top:0;bottom:0;width:2px;background:#ECEEF1}
+.tl>.tli:first-child::before{top:24px}.tl>.tli:last-child::before{bottom:calc(100% - 24px)}
+.tlx::before{background:repeating-linear-gradient(#D1D5DB 0 3px,transparent 3px 7px)}
+.tlt{display:flex;flex-direction:column;align-items:flex-end;padding-top:5px}
+.tlt b{font-size:14px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums}
+.tlt small{font-size:11px;font-weight:600;color:#9CA3AF}
+.tlc{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #fff}
+.tlb{min-width:0}
+.tln{display:block;font-size:16px;font-weight:700;color:#111827;line-height:1.25;letter-spacing:-.01em}
+.tlpl{display:flex;gap:12px;align-items:flex-start;padding-top:4px}.tlpl>div{flex:1;min-width:0}
+.tlpl p,.tlstay p{margin:3px 0 0;font-size:13px;line-height:1.4;color:#4B5563;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tlm{display:flex;gap:10px;margin-top:6px;font-size:12.5px;font-weight:600;color:#6B7280}.tlm .pr{color:#111827}
+.tlph{flex:none;width:64px;height:64px;border-radius:14px;background:#E5E7EB center/cover}
+.tlstay{background:#F7F5FF;border-radius:16px;padding:12px 14px}
+.tlbk{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tlbk>div{display:flex;flex-direction:column}.tlbk>div.r{margin-left:auto;align-items:flex-end}
+.tlbk small{font-size:11px;font-weight:600;color:#7C6FB0}.tlbk b{font-size:14.5px;font-weight:700;color:#3B2A86}
+.tlbk>span{flex:none;margin:0 auto;font-size:11.5px;font-weight:700;color:#6D28D9;background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.tlpr{margin-top:10px;font-size:14px;font-weight:700;color:#111827}.tlpr small{font-weight:600;color:#6B7280}
+.tli.mv .tlb .tklist{background:none;padding:0}
+.tli.mv .tkf::before,.tli.mv .tkf::after{background:#fff}
+.tli.mv .tlt{padding-top:16px}.tli.mv .tlc{margin-top:10px}
+.tlx{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 108px;min-height:30px}
+.tlx::before{display:none}
+.tlx>i{position:absolute;left:83px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#CBD0D6 0 3px,transparent 3px 7px)}
+.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:#F3F4F6;font-size:12.5px;font-weight:600;color:#374151;white-space:nowrap}
+.tlx .stdir{font-size:12.5px;font-weight:600;margin:0}
+.tli.done .tln{text-decoration:line-through;color:#9CA3AF}
+.tl{align-items:stretch}.tli::before{left:82px}.tlx>i{left:82px}
+/* date tiles, after Wanderlog: neutral chips, the chosen day dark; the city once per stay with its colour as a dot */
+.dsel .dgrp{background:#F4F5F7;padding:7px 4px 4px}
+.dsel .dgrp>em{display:flex;align-items:center;gap:5px;color:#374151;font-size:11px;font-weight:700}
+.dsel .dgrp>em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc);flex:none}
+.dsel .dgrp button small{color:#6B7280}
+.dsel .dgrp button b{color:#111827}
+.dsel .dgrp button.on{background:#111827;box-shadow:0 4px 10px rgba(17,24,39,.25)}
+.dsel .dgrp button.on small{color:rgba(255,255,255,.7)}
+/* trip map, after Flighty: muted base, solid glowing arcs, a compact pill beside each city dot */
+#terr{filter:saturate(.6) brightness(1.05) contrast(.95)}
+.ctag{height:26px;padding:0 10px 0 3px;gap:7px;box-shadow:0 2px 8px rgba(16,24,40,.16)}
+.ctag i{height:20px;border-radius:10px;padding:0 7px;background:var(--pc);font-size:11px;font-weight:800;letter-spacing:.01em}
+.ctag b{font-size:12.5px}
+.ctag.sr{transform:translate(9px,-50%)}.ctag.sl{transform:translate(calc(-100% - 9px),-50%)}
+.cdot{width:12px;height:12px;margin:-6px 0 0 -6px;box-shadow:0 0 0 3px #fff,0 1px 5px rgba(16,24,40,.35)}
+.xchip{height:26px;padding:0 10px 0 3px;gap:7px}
+.xchip i{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:10px;background:#2F6FEB;color:#fff;font-style:normal;font-size:11px;font-weight:800}
+#ov .veh{filter:drop-shadow(0 1px 2px rgba(16,24,40,.35))}
+.ctag.mini{padding:0 3px}
