@@ -639,6 +639,21 @@ a.chip{text-decoration:none;color:#111827}
 .lriver{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.lriver path{fill:#ECEEF1;stroke:none}
 .wrow.cur .lriver path{fill:#F3E7DA}
 
+/* Today · the day as a calendar */
+.dcal{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(16,24,40,.09);padding:12px 12px 6px 0}
+.dcg0{position:relative}
+.dch{position:absolute;left:0;right:0;height:0;border-top:1px solid #F1F2F4}.dch span{position:absolute;left:0;width:44px;top:-7px;text-align:right;font-size:10.5px;font-weight:600;color:#9CA3AF;font-variant-numeric:tabular-nums;background:#fff;padding-right:6px}
+.dccol{position:absolute;left:54px;right:0;top:0;bottom:0}
+.dcr{position:absolute;left:-4px;top:0;width:calc(100% + 8px);height:100%;pointer-events:none}.dcr path{fill:#ECEEF1}
+.dcb{position:absolute;border-radius:10px;border:2px solid #fff;box-shadow:0 1px 4px rgba(16,24,40,.14);padding:5px 9px;display:flex;flex-direction:column;gap:2px;overflow:hidden;cursor:pointer}
+.dcb.s{justify-content:center;padding:0 9px}
+.dct{display:flex;align-items:center;gap:6px;min-width:0}.dct svg{flex:none}.dct b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.dct em{font-style:normal;font-size:11.5px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.dcb small{font-size:10.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:19px}
+.dcb.now{box-shadow:0 0 0 2px #111827,0 4px 12px rgba(16,24,40,.12)}.dcb.done{opacity:.45}
+.dcg{position:absolute;left:10px;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#6b7280;white-space:nowrap}
+.dcn{position:absolute;left:48px;right:0;height:2px;background:#DC2626;border-radius:1px}.dcn::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#DC2626}
+.dcu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 6px 54px}
+
 </style>
 </head>
 <body>
@@ -2046,6 +2061,26 @@ function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k
   return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
    :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
 function tdEnd(i,end){const M=i.kind==='flight'?AP:STA;const c=M.get(end?i.to:i.from);return c||null}
+// the day as a calendar: an hour axis, each thing a tinted block as long as it lasts, on a soft grey path that swells around it
+function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(i=>!i.t);if(!tm.length&&!untimed.length)return '';
+  const PX=.8,MINH=30;const st=i=>toMin(i.t),en=i=>Math.min(24*60,st(i)+(i.dur||60));
+  let h0=tm.length?Math.floor(Math.min(...tm.map(st))/60)*60:8*60,h1=tm.length?Math.ceil(Math.max(...tm.map(en))/60)*60:h0+60;if(h1-h0<180)h1=h0+180;
+  const Y=m=>(m-h0)*PX;const L=[],lane=new Map();for(const i of tm){let k=0;while(L[k]!=null&&L[k]>st(i))k++;L[k]=Math.max(en(i),st(i)+MINH/PX);lane.set(i.id,k)}const nl=Math.max(1,L.length);
+  const H=Y(h1)+8;let g='',bl='',hop='';
+  for(let m=h0;m<=h1;m+=60)g+=`<div class="dch" style="top:${Y(m)}px"><span>${String(m/60%24).padStart(2,'0')}:00</span></div>`;
+  const box=[];tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other;const y=Y(st(i)),hh=Math.max(MINH,Y(en(i))-y-3);const ln=lane.get(i.id);box.push([y,y+hh]);
+    const filled=(i.kind==='train'||i.kind==='flight')&&isChosen(i);const bg=filled?(i.kind==='flight'?'#1D4ED8':'#E8590C'):K.bg,fg=filled?'#fff':K.fg;
+    const sub=[i.t+(i.dur?'–'+toHHMM(en(i)%1440):''),i.local,i.sub].filter(Boolean).join(' · ');
+    bl+=`<div class="dcb${hh<44?' s':''}${i.done?' done':''}${i===next?' now':''}" style="top:${y}px;height:${hh}px;left:calc(${ln/nl*100}% + 2px);width:calc(${100/nl}% - 4px);background:${bg};color:${fg}" data-item="${i.id}"><div class="dct">${ic(K.icon,13,2.2)}<b>${esc(i.title)}</b>${eachCost(i)?`<em>${fmtN(eachCost(i))}</em>`:''}</div>${hh>=44?`<small>${esc(sub)}</small>`:''}</div>`;
+    const nx=tm[k+1];if(nx&&nx.kind!=='ride'&&i.kind!=='ride'){const gy=Y(en(i)),gy2=Y(st(nx));const a=i.kind==='train'||i.kind==='flight'?tdEnd(i,1):i,b=nx.kind==='train'||nx.kind==='flight'?tdEnd(nx):nx;
+      if(gy2-gy>=20&&a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15)hop+=`<div class="dcg" style="top:${(gy+gy2)/2}px">${ic(d<2?'walk':'taxi',11,2.3)} ${d<2?`Walk · ${d.toFixed(1)} km · ${Math.round(d/4.5*60)} min`:`DiDi · ${Math.round(d)} km · ${Math.round(d/25*60+5)} min`}</div>`}}});
+  // the path: half-width per row of pixels, then smoothed so it swells and narrows softly
+  const n=Math.ceil(H/3)+1,w=new Float32Array(n).fill(1.6);for(const [a,b] of box){for(let k=Math.max(0,Math.floor((a-10)/3));k<=Math.min(n-1,Math.ceil((b+10)/3));k++)w[k]=52}
+  for(let p=0;p<3;p++){const B=Float32Array.from(w);for(let k=0;k<n;k++){let s2=0,c=0;for(let j=Math.max(0,k-4);j<=Math.min(n-1,k+4);j++){s2+=B[j];c++}w[k]=s2/c}}
+  const pts=[...w].map((v,k)=>[50-v,k*3]),pts2=[...w].map((v,k)=>[50+v,k*3]).reverse();
+  const river=`<svg class="dcr" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join(' L')} L${pts2.map(p=>p.join(',')).join(' L')} Z"/></svg>`;
+  const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
+  return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${river}${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
@@ -2069,13 +2104,11 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     ${next.local?`<div class="zh"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></div>`:''}
     ${ride?`<div class="ride">${tdKb(ride.kind,28)}<div><b>${ride.b}</b><small>${ride.s}</small></div></div>`:''}
     <div class="tdacts">${next.lat?`<a class="btn s" href="${gm(next,ride&&ride.kind==='walk')}" target="_blank" rel="noopener">${ic('nav',14)} Directions</a>${c&&c.country!=='Japan'?`<a class="btn s" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',14)} Amap</a>`:''}`:''}<button class="btn g" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.6)} Done</button></div></div></div>`}
-  const rest=next&&next.kind!=='train'&&next.kind!=='flight'?its.filter(i=>i!==next&&(toMin(i.t)??9999)>=(toMin(next.t)??0)&&!i.done):its;
-  const rows=[];let prev=null;rest.forEach(i=>{if(prev&&prev.kind!=='ride'&&i.kind!=='ride')rows.push(tdHop(prev.kind==='train'||prev.kind==='flight'?tdEnd(prev,1):prev,i.kind==='train'||i.kind==='flight'?tdEnd(i):i));
-    rows.push(`<div class="tr${i.done?' done':''}${i===next?' now':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${tdKb(i.kind)}<div class="tt"><b>${esc(i.title)}</b>${i.local||i.sub?`<small>${esc([i.local,i.sub].filter(Boolean).join(' · '))}</small>`:''}</div><span class="tp">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`);prev=i});
+  const cal=dayCal(its,next,live?nm:null);
   const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
   el.innerHTML=`<div class="tddh"><small>${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})}</small><b>Day ${d} · ${esc(dayLabel(d))}</b></div>${strip}${pre}
   ${next?`<div class="sl">Next${next.t?' · '+next.t:''}</div>${hero}`:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
-  ${rows.length?`<div class="sl">${rest===its?`The day · ${its.length} things · ${fmtN(tot)} each`:'Later today'}</div><div class="tdl">${rows.join('')}</div>`:''}
+  ${its.length?`<div class="sl">The day · ${its.length} things · ${fmtN(tot)} each</div>${cal}`:''}
   <div class="spent"><div class="spr"><div><small>Spent today · each</small><b>${fmtN(spent)}</b></div><span class="k">of ${fmtN(bud)}</span></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
   <label class="tdadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}"></label>`}
 ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
