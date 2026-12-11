@@ -1,0 +1,24 @@
+name: Update rail track data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/rail.py, .github/workflows/rail.yml]
+permissions:
+  contents: write
+jobs:
+  rail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install shapely
+      - run: python tools/rail.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add src/rail.json
+          git diff --cached --quiet || (git commit -m "Update rail track data from OpenStreetMap" && git pull --rebase && git push)
