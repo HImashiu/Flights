@@ -1,9 +1,9 @@
 {
   "currency": "COP",
   "legs": [
-    {"from": "BOG", "to": "MAD", "date": "2027-02-10"},
-    {"from": "MAD", "to": "PEK", "date": "2027-02-11"},
-    {"from": "BOG", "to": "NRT", "date": "2027-02-10"},
-    {"from": "NRT", "to": "PEK", "date": "2027-02-12"}
+    {"from": "BOG", "to": "MAD", "date": "2027-07-07"},
+    {"from": "MAD", "to": "PEK", "date": "2027-07-08"},
+    {"from": "BOG", "to": "NRT", "date": "2027-07-07"},
+    {"from": "NRT", "to": "PEK", "date": "2027-07-09"}
   ]
 }
