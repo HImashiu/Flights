@@ -1563,6 +1563,17 @@ function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx
   const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]);r=Math.min(r,l1*.9,l2*.9);if(r<1)return [p,q];
   const u1=[(c[0]-p[0])/l1,(c[1]-p[1])/l1],u2=[(q[0]-c[0])/l2,(q[1]-c[1])/l2],a=[c[0]-u1[0]*r,c[1]-u1[1]*r],b=[c[0]+u2[0]*r,c[1]+u2[1]*r];
   const out=[p,a];for(let i=1;i<10;i++){const t=i/10;out.push([(1-t)**2*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*c[1]+t*t*b[1]])}return out.concat([b,q])}
+// a speech-bubble tail from a tag (a pill, box r) to the place it names, stopping just short of its mark (radius rad)
+function tagTail(r,sx,sy,rad){const h=r[3]-r[1],my=(r[1]+r[3])/2,lo=r[0]+h/2,hi=r[2]-h/2,qx=clamp(sx,lo,hi),qy=my;
+  const dx=sx-qx,dy=sy-qy,L=Math.hypot(dx,dy);if(L<h/2+rad+4)return '';const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,f=v=>v.toFixed(1);
+  // where the line to the place leaves the pill: through a round end, or through the flat top or bottom
+  const t=(sx<lo||sx>hi)?h/2:Math.min(h/2/Math.max(Math.abs(uy),.01),h/2+40),ex=qx+ux*(t-4),ey=qy+uy*(t-4);
+  const ax=sx-ux*(rad+3),ay=sy-uy*(rad+3),len=Math.hypot(ax-ex,ay-ey);if(len<3)return '';
+  const bw=Math.min(8+len*.06,12,h*.46,len*.45),b1=[ex+nx*bw,ey+ny*bw],b2=[ex-nx*bw,ey-ny*bw];
+  // the sides bow outward a little and meet in a rounded tip, like a drawn speech bubble
+  const c1=[(b1[0]+ax)/2+nx*bw*.22,(b1[1]+ay)/2+ny*bw*.22],c2=[(b2[0]+ax)/2-nx*bw*.1,(b2[1]+ay)/2-ny*bw*.1];
+  const d=`M${f(b1[0])} ${f(b1[1])}Q${f(c1[0])} ${f(c1[1])} ${f(ax)} ${f(ay)}Q${f(c2[0])} ${f(c2[1])} ${f(b2[0])} ${f(b2[1])}Z`;
+  return `<path d="${d}" transform="translate(0 2)" fill="#101828" fill-opacity=".13" stroke="#101828" stroke-opacity=".13" stroke-width="3" stroke-linejoin="round"/><path d="${d}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`}
 function plen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
@@ -1580,7 +1591,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
     if(d.kind==='route'){svg+=`<path d="${pathD(p)}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(p)}" stroke="#2563EB" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;const l=p[p.length-1];svg+=`<circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>`;continue}
     svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
-  const legs=routeLegs();const RBS=[],LINEB=[];
+  const legs=routeLegs();const RBS=[],LINEB=[];let tails='';
   for(const g of legs){if(close)break;const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
     if(mode==='train'){if(!showT)continue}else if(!showF)continue;
@@ -1606,7 +1617,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       const e=side==='l'?P[0]:P[P.length-1],f=side==='l'?P[1]:P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
       svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`;
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
-      const bw=day.length*6.6+64;LINEB.push(side==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16],[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
+      const bw=day.length*6.6+64,br=side==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16];tails+=tagTail(br,e[0],e[1],LW*1.3);LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
       html+=`<span class="btag ${side}" style="top:${e[1]}px;left:${e[0]}px" data-open="flight"><i>${day}</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
@@ -1630,9 +1641,10 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       ['sr',[x+14,y-dg-h/2,x+14+w,y-dg+h/2],-dg],['sr',[x+14,y+dg-h/2,x+14+w,y+dg+h/2],dg],['sl',[x-14-w,y-dg-h/2,x-14,y-dg+h/2],-dg],['sl',[x-14-w,y+dg-h/2,x-14,y+dg+h/2],dg],
       ['up',[x+6,y-14-h,x+6+w,y-14],0],['up',[x-6-w,y-14-h,x-6,y-14],0],['bl',[x+6,y+14,x+6+w,y+14+h],0],['bl',[x-6-w,y+14,x-6,y+14+h],0],
       ['sr',[x+14,y-dg2-h/2,x+14+w,y-dg2+h/2],-dg2],['sr',[x+14,y+dg2-h/2,x+14+w,y+dg2+h/2],dg2],['sl',[x-14-w,y-dg2-h/2,x-14,y-dg2+h/2],-dg2],['sl',[x-14-w,y+dg2-h/2,x-14,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
-    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
+    const rad=today?13:9;
+    if(side){placed.push(side[1]);tails+=tagTail(side[1],x,y,rad);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
     else{const mw=sub.length*6.6+16,cands=[['sr',[x+14,y-13,x+14+mw,y+13]],['sl',[x-14-mw,y-13,x-14,y+13]],['up',[x-mw/2,y-42,x+mw/2,y-14]],['bl',[x-mw/2,y+14,x+mw/2,y+42]]];
-      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
+      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);tails+=tagTail(pick[1],x,y,rad);
       labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`}
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
@@ -1674,7 +1686,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
-  MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
+  MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}${tails}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
 }
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
   if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
