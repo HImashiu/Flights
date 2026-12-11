@@ -15,7 +15,7 @@ function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   let body='';
   if(v==='P')body=sheetPlace();else if(v==='D')body=sheetDay();else if(v==='K')body=sheetKind();else body=sheetPerson();
   return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner">
-<div class="phd" style="padding:16px 18px 10px"><span class="mi" style="background:#F3F4F6">${ic('sheet',16)}</span><div style="min-width:0"><b>Trip sheet</b><div class="sub" style="display:flex;align-items:center;gap:5px"><i style="width:7px;height:7px;border-radius:50%;background:#16A34A;display:inline-block"></i>Live with the map${T.activity[0]?' · '+esc(pname(T.activity[0].by))+' edited '+when(T.activity[0].at)+' ago':''}</div></div>
+<div class="phd" style="padding:16px 18px 10px"><span class="mi" style="background:#F3F4F6">${ic('sheet',16)}</span><div style="min-width:0"><b>Trip sheet</b><div class="sub" style="display:flex;align-items:center;gap:5px"><i style="width:7px;height:7px;border-radius:50%;background:#16A34A;display:inline-block"></i>${T.activity[0]?esc(pname(T.activity[0].by))+' · '+when(T.activity[0].at)+' ago':'Live'}</div></div>
 <button class="ghostb" style="margin-left:auto" data-act="menu">${ic('plus',14,2.4)}Add</button></div>
 <div style="padding:0 18px 10px"><div class="segs">${segs}</div></div>
 <div style="padding:0 18px 10px;display:flex;gap:6px;align-items:center"><label class="srch">${ic('search',13)}<input id="sq" placeholder="Search ${T.items.length} items" value="${esc(UI.sq||'')}"></label><button class="chip ${UI.sf==='un'?'on':''}" data-act="sf" data-f="un">Unpriced <em>${unpriced}</em></button><button class="chip ${UI.sf==='bk'?'on':''}" data-act="sf" data-f="bk">To book <em>${tobook}</em></button></div>
@@ -23,9 +23,9 @@ function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
 <div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':'BUDGET'}</span><span>EACH</span></div>
 <div style="flex:1;overflow:auto" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}
 <label class="addrow">${ic('plus',14,2.4)}<input id="srow" placeholder="Type a row: “Lunch 120 CNY D3”"></label></div>
-<div class="sfoot"><div><div class="k">Chosen so far</div><b>${fmtN(confirmedEach())}</b><div class="k">each · booked or paid</div></div>
-<div><div class="k">Whole plan</div><b style="color:${te.total>bud?'#B91C1C':'inherit'}">${fmtN(te.total)}</b><div class="k">each · options picked</div></div>
-<div><div class="k">To price</div><b>${unpriced} item${unpriced===1?'':'s'}</b><div class="k">all prices in COP</div></div></div></div>`}
+<div class="sfoot"><div><div class="k">Chosen so far</div><b>${fmtN(confirmedEach())}</b></div>
+<div><div class="k">Whole plan</div><b style="color:${te.total>bud?'#B91C1C':'inherit'}">${fmtN(te.total)}</b></div>
+<div><div class="k">To price</div><b>${unpriced} item${unpriced===1?'':'s'}</b></div></div></div>`}
 function sheetFiltered(){const q=(UI.sq||'').toLowerCase();let its=T.items.filter(i=>!q||(i.title+' '+(i.sub||'')+' '+(cityById(i.city)||{name:''}).name).toLowerCase().includes(q));
   if(UI.sf==='un')its=its.filter(i=>inPlan(i)&&(i.price==null||i.price===''));if(UI.sf==='bk')its=its.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status));
   return its.length?its.map(i=>itemRow(i,1)).join(''):`<div class="empty">${ic('search',22)}<b>Nothing found</b>Try another word, or clear the filter.</div>`}

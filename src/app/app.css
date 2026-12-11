@@ -657,7 +657,7 @@ a.chip{text-decoration:none;color:#111827}
 @media (min-width:821px){.mtabs>.ind{display:none}}
 /* press: everything you can tap gives a little */
 button,.chip,.btn,.kc,.dcb,.tr,.cpin,.pbox2,.clbl2,.ilbl,.ipin,.tkt,.scard,.idi,.mph{transition:scale .16s cubic-bezier(.3,1.4,.5,1),background-color .18s,color .18s,box-shadow .2s,opacity .2s}
-button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.tr:active,.tkt:active,.scard:active,.idi:active{scale:.965}
+button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.tdl .tr:active,.tkt:active,.scard:active,.idi:active{scale:.965}
 .cpin:hover,.ipin:hover{scale:1.12}.cpin:active,.ipin:active{scale:.94}
 .dcb:hover,.tr:hover,.scard:hover{box-shadow:0 0 0 2px #fff,0 6px 16px rgba(16,24,40,.16)}
 /* things that open come from where they live */
@@ -682,3 +682,8 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.tr
 .tdti{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.tdti b{font-size:18px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdti small{font-size:12px;color:#6b7280;font-weight:500;margin-top:2px}
 .tdhead .tdpv{align-self:flex-start;margin:2px 0 0}
 .tdhead .tdstrip{background:#F7F8FA;border-radius:0;box-shadow:none;border-top:1px solid #F0F1F3;padding:6px 8px}
+@media (max-width:820px){
+  .thd,.tr{grid-template-columns:minmax(0,1fr) 58px 78px;gap:6px;padding-left:14px;padding-right:14px}
+  .tr.l2 .tn{padding-left:10px}.tr.l3 .tn{padding-left:20px}
+  .tbcol .k,.tbcol small,.tbcol em{display:none}
+}
