@@ -8,6 +8,9 @@ function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClient
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
 function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingClientRect();const xs=pts.map(p=>wxy(p[0],p[1]));
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
+  if(innerWidth<=820){const L=96,R=40,Tp=150,B=200;const w=Math.max(120,r.width-L-R),h=Math.max(120,r.height-Tp-B);
+    MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
+    MAP.cx=(x0+x1)/2-(L-R)/2/W;MAP.cy=(y0+y1)/2-(Tp-B)/2/W;drawMap();return}
   const sideW=UI.panel||UI.sheet?470:0;const w=Math.max(200,r.width-pad*2-sideW),h=Math.max(200,r.height-pad*2-90);
   MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
   MAP.cx=(x0+x1)/2+sideW/2/W;MAP.cy=(y0+y1)/2+40/W;drawMap()}
@@ -122,7 +125,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
-      RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
+      RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:innerWidth<=820?'':`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
   // other flights in the plan that are not city-to-city (the way in and out)
   const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')&&MAP.z<7.5){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
     const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(innerWidth<=820?96:34,pf[1]-220)];

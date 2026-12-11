@@ -878,3 +878,6 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .side .fd textarea{min-height:76px;max-height:180px}
   .side .pbody>.fd{flex:none}
 }
+@media (max-width:820px){
+  #itin .wlater{position:absolute;z-index:4;height:26px;padding:0 8px 0 10px;border:0;border-radius:999px;background:#111827;color:#fff;font:700 11px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:3px;white-space:nowrap;box-shadow:0 2px 6px rgba(16,24,40,.25)}
+}

@@ -88,7 +88,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>drag onto a day</small></span></div><div class="wchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-hov="${i.id}" data-drag="chip" style="color:${K.fg};background:${K.bg}">${ic(K.icon,12,2.2)}${esc(i.title)}<small>${esc(pname(i.by))}${i.price!=null?' · '+fmtN(eachCost(i)):''}</small></span>`}).join('')}<button class="wchip add" data-act="menu">${ic('plus',12,2.4)}Idea</button></div></div>`;
   body.innerHTML=h;
-  if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>body.style.setProperty('--sx',body.scrollLeft+'px');if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
+  if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>{body.style.setProperty('--sx',body.scrollLeft+'px');laterPills(body)};if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
 
 // ---------- phone: the days as an agenda, one card a day ----------
 function agendaView(days){let h='<div class="agenda2">';
@@ -164,3 +164,10 @@ Object.assign(ACT,{
     const L=t.dataset.k==='slow'?[mk('Breakfast','food','09:00',60),mk('One big sight','place','11:00',180),mk('Coffee and a walk','walk','15:00',120),mk('Dinner','food','19:30',90)]:[mk('Breakfast','food','07:30',45),mk('Morning sight','place','08:30',150),mk('Lunch','food','12:00',60),mk('Afternoon sight','place','13:30',150),mk('Market or street','walk','16:30',120),mk('Dinner','food','19:00',90),mk('Night view','walk','21:00',90)];
     change(()=>T.items.push(...L),{text:'filled Day '+d+' with a '+t.dataset.k+' day'})},
 });
+
+// phone rows: a pill at the right edge counts what is later in the day, tap to scroll to it
+function laterPills(body){const L=body.scrollLeft,R=L+body.clientWidth-8;
+  body.querySelectorAll('.wrow').forEach(r=>{const bs=[...r.querySelectorAll('.wb:not(.opt):not(.hatch)')].filter(b=>b.offsetLeft>R-30);let p=r.querySelector('.wlater');
+    if(!bs.length){if(p)p.remove();return}if(!p){p=document.createElement('button');p.className='wlater';r.appendChild(p)}
+    const first=Math.min(...bs.map(b=>b.offsetLeft));p.dataset.x=first;p.innerHTML=bs.length+' later '+ic('chevr',11,2.6);p.style.left=(R-p.offsetWidth-4)+'px';p.style.top=(bs[0].offsetTop+2)+'px'})}
+document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)return;e.stopPropagation();const b=$('#ibody');b.scrollTo({left:Math.max(0,+p.dataset.x-LB()-24),behavior:'smooth'})},true);

@@ -888,6 +888,9 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .side .fd textarea{min-height:76px;max-height:180px}
   .side .pbody>.fd{flex:none}
 }
+@media (max-width:820px){
+  #itin .wlater{position:absolute;z-index:4;height:26px;padding:0 8px 0 10px;border:0;border-radius:999px;background:#111827;color:#fff;font:700 11px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:3px;white-space:nowrap;box-shadow:0 2px 6px rgba(16,24,40,.25)}
+}
 
 </style>
 </head>
@@ -1310,6 +1313,9 @@ function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClient
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
 function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingClientRect();const xs=pts.map(p=>wxy(p[0],p[1]));
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
+  if(innerWidth<=820){const L=96,R=40,Tp=150,B=200;const w=Math.max(120,r.width-L-R),h=Math.max(120,r.height-Tp-B);
+    MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
+    MAP.cx=(x0+x1)/2-(L-R)/2/W;MAP.cy=(y0+y1)/2-(Tp-B)/2/W;drawMap();return}
   const sideW=UI.panel||UI.sheet?470:0;const w=Math.max(200,r.width-pad*2-sideW),h=Math.max(200,r.height-pad*2-90);
   MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
   MAP.cx=(x0+x1)/2+sideW/2/W;MAP.cy=(y0+y1)/2+40/W;drawMap()}
@@ -1424,7 +1430,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
-      RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
+      RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:innerWidth<=820?'':`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
   // other flights in the plan that are not city-to-city (the way in and out)
   const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')&&MAP.z<7.5){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
     const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(innerWidth<=820?96:34,pf[1]-220)];
@@ -1666,7 +1672,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
   if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
 }
 ACT.wpadd=wpAdd;
@@ -1882,7 +1888,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>drag onto a day</small></span></div><div class="wchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-hov="${i.id}" data-drag="chip" style="color:${K.fg};background:${K.bg}">${ic(K.icon,12,2.2)}${esc(i.title)}<small>${esc(pname(i.by))}${i.price!=null?' · '+fmtN(eachCost(i)):''}</small></span>`}).join('')}<button class="wchip add" data-act="menu">${ic('plus',12,2.4)}Idea</button></div></div>`;
   body.innerHTML=h;
-  if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>body.style.setProperty('--sx',body.scrollLeft+'px');if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
+  if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>{body.style.setProperty('--sx',body.scrollLeft+'px');laterPills(body)};if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
 
 // ---------- phone: the days as an agenda, one card a day ----------
 function agendaView(days){let h='<div class="agenda2">';
@@ -1958,6 +1964,13 @@ Object.assign(ACT,{
     const L=t.dataset.k==='slow'?[mk('Breakfast','food','09:00',60),mk('One big sight','place','11:00',180),mk('Coffee and a walk','walk','15:00',120),mk('Dinner','food','19:30',90)]:[mk('Breakfast','food','07:30',45),mk('Morning sight','place','08:30',150),mk('Lunch','food','12:00',60),mk('Afternoon sight','place','13:30',150),mk('Market or street','walk','16:30',120),mk('Dinner','food','19:00',90),mk('Night view','walk','21:00',90)];
     change(()=>T.items.push(...L),{text:'filled Day '+d+' with a '+t.dataset.k+' day'})},
 });
+
+// phone rows: a pill at the right edge counts what is later in the day, tap to scroll to it
+function laterPills(body){const L=body.scrollLeft,R=L+body.clientWidth-8;
+  body.querySelectorAll('.wrow').forEach(r=>{const bs=[...r.querySelectorAll('.wb:not(.opt):not(.hatch)')].filter(b=>b.offsetLeft>R-30);let p=r.querySelector('.wlater');
+    if(!bs.length){if(p)p.remove();return}if(!p){p=document.createElement('button');p.className='wlater';r.appendChild(p)}
+    const first=Math.min(...bs.map(b=>b.offsetLeft));p.dataset.x=first;p.innerHTML=bs.length+' later '+ic('chevr',11,2.6);p.style.left=(R-p.offsetWidth-4)+'px';p.style.top=(bs[0].offsetTop+2)+'px'})}
+document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)return;e.stopPropagation();const b=$('#ibody');b.scrollTo({left:Math.max(0,+p.dataset.x-LB()-24),behavior:'smooth'})},true);
 
 // ===== panels.js =====
 // ---------- side panels ----------
