@@ -38,7 +38,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'main', 'sheet', 'itin', 'panels', 'views', 'city', 'share']
+ORDER = ['icons', 'ref', 'core', 'map', 'main', 'sheet', 'itin', 'panels', 'views', 'city', 'share', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
 prices = open(src('prices.json'), encoding='utf-8').read() if os.path.exists(src('prices.json')) else '{"legs":[]}'

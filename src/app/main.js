@@ -76,7 +76,7 @@ function closeCard(){$('#ccard').classList.add('hide')}
 // ---------- events (one delegated handler) ----------
 function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto]');if(!t)return;
   const d=t.dataset;
-  if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);drawMap();return}
+  if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);return}
   if(d.cat){UI.cat=d.cat;render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}

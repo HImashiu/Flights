@@ -653,6 +653,45 @@ a.chip{text-decoration:none;color:#111827}
 .dcg{position:absolute;left:10px;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#6b7280;white-space:nowrap}
 .dcn{position:absolute;left:48px;right:0;height:2px;background:#DC2626;border-radius:1px}.dcn::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#DC2626}
 .dcu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 6px 54px}
+.tddh{flex-direction:row!important;align-items:flex-end;justify-content:space-between}.tddh>div{display:flex;flex-direction:column;line-height:1.2}
+.tdpv{font-size:11px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:3px 9px;margin-bottom:3px}
+/* ---------- motion ---------- */
+.has-ind{isolation:isolate}.segs.has-ind,.dchips.has-ind,.tdstrip.has-ind{position:relative}
+.has-ind>.ind{position:absolute;left:0;top:0;z-index:0;pointer-events:none;flex:none;padding:0;margin:0;transition:transform .34s cubic-bezier(.3,1.25,.45,1),width .34s cubic-bezier(.3,1.25,.45,1),height .2s,opacity .2s;will-change:transform}
+.has-ind>:not(.ind){position:relative;z-index:1;transition:color .22s}
+.has-ind>.on:not(.ind){background:transparent!important;box-shadow:none!important}
+.segs>.ind{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dchips>.ind{background:#111827;border-radius:8px}.dchips>.on i{opacity:0;transition:opacity .2s}
+.tdstrip>.ind{background:#111827;border-radius:10px}
+.mtabs>.ind{background:#FFF1E8;border-radius:14px}
+@media (min-width:821px){.mtabs>.ind{display:none}}
+/* press: everything you can tap gives a little */
+button,.chip,.btn,.kc,.dcb,.tr,.cpin,.pbox2,.clbl2,.ilbl,.ipin,.tkt,.scard,.idi,.mph{transition:scale .16s cubic-bezier(.3,1.4,.5,1),background-color .18s,color .18s,box-shadow .2s,opacity .2s}
+button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.tr:active,.tkt:active,.scard:active,.idi:active{scale:.965}
+.cpin:hover,.ipin:hover{scale:1.12}.cpin:active,.ipin:active{scale:.94}
+.dcb:hover,.tr:hover,.scard:hover{box-shadow:0 0 0 2px #fff,0 6px 16px rgba(16,24,40,.16)}
+/* things that open come from where they live */
+@keyframes sideIn{from{translate:28px 0;opacity:0}}
+@keyframes upIn{from{translate:0 36px;opacity:0}}
+@keyframes popIn{from{scale:.94;opacity:0}}
+@keyframes dropIn{from{translate:0 -10px;opacity:0}}
+.side:not(.hide){animation:sideIn .38s cubic-bezier(.2,.9,.25,1)}
+.bsheet:not(.hide){animation:upIn .4s cubic-bezier(.2,.9,.25,1)}
+.modal:not(.hide),.ecard,.menu:not(.hide),.lpop:not(.hide){animation:popIn .22s cubic-bezier(.2,.9,.3,1.1);transform-origin:top left}
+.toast:not(.hide){animation:dropIn .26s cubic-bezier(.2,.9,.3,1.2)}
+@media (max-width:820px){.side:not(.hide),.pview:not(.hide),.today.on{animation:none}}
+/* done: the block settles */
+.dcb.done,.tr.done{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Today header: one card, date tile + route + the days */
+.tdhead{background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(16,24,40,.09);overflow:hidden}
+.tdtop{display:flex;align-items:center;gap:12px;padding:12px 14px 10px}
+.calic{width:46px;height:50px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #ECEEF1,0 2px 6px rgba(16,24,40,.08);display:flex;flex-direction:column;overflow:hidden;flex:none}
+.calic small{display:block;background:var(--cc);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-align:center;line-height:16px}
+.calic b{flex:1;display:grid;place-items:center;font-size:21px;font-weight:700;letter-spacing:-.02em;color:#111827}
+.tdti{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.tdti b{font-size:18px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdti small{font-size:12px;color:#6b7280;font-weight:500;margin-top:2px}
+.tdhead .tdpv{align-self:flex-start;margin:2px 0 0}
+.tdhead .tdstrip{background:#F7F8FA;border-radius:0;box-shadow:none;border-top:1px solid #F0F1F3;padding:6px 8px}
 
 </style>
 </head>
@@ -1304,7 +1343,7 @@ function closeCard(){$('#ccard').classList.add('hide')}
 // ---------- events (one delegated handler) ----------
 function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto]');if(!t)return;
   const d=t.dataset;
-  if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);drawMap();return}
+  if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);return}
   if(d.cat){UI.cat=d.cat;render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}
@@ -1970,7 +2009,7 @@ Object.assign(ACT,{
   edel:()=>{const i=T.items.find(x=>x.id===UI.edit);change(()=>T.items=T.items.filter(x=>x!==i),{text:'deleted '+i.title});UI.edit=null;$('#ecard').classList.add('hide');toast('Deleted '+i.title,true)},
   ealt:()=>{const i=T.items.find(x=>x.id===UI.edit);const g=i.grp||('g-'+uid());const c=JSON.parse(JSON.stringify(i));
     change(()=>{if(!i.grp){i.grp=g;i.alt='A';T.choice[g]='A'}c.id=uid();c.alt=nextAlt(g);c.grp=g;c.title=i.title+' (other)';c.votes=[];c.comments=[];c.by=ME;c.status='option';T.items.push(c)},{text:'added another option for '+i.title});UI.edit=c.id;renderEditor()},
-  ego:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.view='map';UI.cityView=null;MAP.z=12;const [x,y]=wxy(i.lon,i.lat);MAP.cx=x;MAP.cy=y;render()},
+  ego:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.view='map';UI.cityView=null;render();const [x,y]=wxy(i.lon,i.lat);camTo(13,x,y)},
   eride:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.day=dayOfItem(i);openCity(i.city)},
 });
 
@@ -2016,7 +2055,7 @@ Object.assign(ACT,{mclose:()=>closeModal(),
   p4:()=>{const pend=T.people.find(p=>p.pending);if(pend)change(()=>{T.people=T.people.filter(x=>x!==pend);T.items.forEach(i=>{if(i.who)i.who=i.who.filter(w=>w!==pend.id)})},{text:'took the 4th person out of the plan'});else change(()=>T.people.push({id:'D',name:'4th person',pending:true}),{text:'counted a 4th person'});renderModal()},
   padd2:()=>{const name=prompt('Name of the new person');if(!name)return;const id='P'+uid().slice(0,4);change(()=>T.people.push({id,name}),{text:'added '+name+' to the trip'});renderModal()},
   reset:()=>{if(confirm('Replace this trip with the example trip? Save a file first if you want to keep it.')){T=seedTrip();save();closeModal();render();fitTrip()}},
-  mcity:t=>{closeModal();const c=cityById(t.dataset.id);UI.view='map';render();fitMap([[c.lon,c.lat]],300);MAP.z=8;drawMap()}});
+  mcity:t=>{closeModal();const c=cityById(t.dataset.id);UI.view='map';render();const [x,y]=wxy(c.lon,c.lat);camTo(8,x,y)}});
 
 // ---------- photos view: how the trip will look, and ideas to explore ----------
 const EXPLORE={Beijing:[['Forbidden City','place'],['Temple of Heaven','place'],['Hutong walk','walk'],['Peking duck dinner','food']],Shanghai:[['Yu Garden','place'],['The Bund at night','walk'],['Tianzifang lanes','walk'],['Xiaolongbao lunch','food']],
@@ -2069,7 +2108,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const H=Y(h1)+8;let g='',bl='',hop='';
   for(let m=h0;m<=h1;m+=60)g+=`<div class="dch" style="top:${Y(m)}px"><span>${String(m/60%24).padStart(2,'0')}:00</span></div>`;
   const box=[];tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other;const y=Y(st(i)),hh=Math.max(MINH,Y(en(i))-y-3);const ln=lane.get(i.id);box.push([y,y+hh]);
-    const filled=(i.kind==='train'||i.kind==='flight')&&isChosen(i);const bg=filled?(i.kind==='flight'?'#1D4ED8':'#E8590C'):K.bg,fg=filled?'#fff':K.fg;
+    const filled=false;const bg=filled?(i.kind==='flight'?'#1D4ED8':'#E8590C'):K.bg,fg=filled?'#fff':K.fg;
     const sub=[i.t+(i.dur?'–'+toHHMM(en(i)%1440):''),i.local,i.sub].filter(Boolean).join(' · ');
     bl+=`<div class="dcb${hh<44?' s':''}${i.done?' done':''}${i===next?' now':''}" style="top:${y}px;height:${hh}px;left:calc(${ln/nl*100}% + 2px);width:calc(${100/nl}% - 4px);background:${bg};color:${fg}" data-item="${i.id}"><div class="dct">${ic(K.icon,13,2.2)}<b>${esc(i.title)}</b>${eachCost(i)?`<em>${fmtN(eachCost(i))}</em>`:''}</div>${hh>=44?`<small>${esc(sub)}</small>`:''}</div>`;
     const nx=tm[k+1];if(nx&&nx.kind!=='ride'&&i.kind!=='ride'){const gy=Y(en(i)),gy2=Y(st(nx));const a=i.kind==='train'||i.kind==='flight'?tdEnd(i,1):i,b=nx.kind==='train'||nx.kind==='flight'?tdEnd(nx):nx;
@@ -2080,7 +2119,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const pts=[...w].map((v,k)=>[50-v,k*3]),pts2=[...w].map((v,k)=>[50+v,k*3]).reverse();
   const river=`<svg class="dcr" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join(' L')} L${pts2.map(p=>p.join(',')).join(' L')} Z"/></svg>`;
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
-  return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${river}${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
+  return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
@@ -2104,11 +2143,12 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     ${next.local?`<div class="zh"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></div>`:''}
     ${ride?`<div class="ride">${tdKb(ride.kind,28)}<div><b>${ride.b}</b><small>${ride.s}</small></div></div>`:''}
     <div class="tdacts">${next.lat?`<a class="btn s" href="${gm(next,ride&&ride.kind==='walk')}" target="_blank" rel="noopener">${ic('nav',14)} Directions</a>${c&&c.country!=='Japan'?`<a class="btn s" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',14)} Amap</a>`:''}`:''}<button class="btn g" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.6)} Done</button></div></div></div>`}
-  const cal=dayCal(its,next,live?nm:null);
+  const cal=dayCal(its,null,live?nm:null);
   const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
-  el.innerHTML=`<div class="tddh"><small>${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})}</small><b>Day ${d} · ${esc(dayLabel(d))}</b></div>${strip}${pre}
-  ${next?`<div class="sl">Next${next.t?' · '+next.t:''}</div>${hero}`:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
-  ${its.length?`<div class="sl">The day · ${its.length} things · ${fmtN(tot)} each</div>${cal}`:''}
+  const dt=new Date(D0().getTime()+(d-1)*864e5);const cityC=c?c.color:'#E8590C';
+  el.innerHTML=`<div class="tdhead"><div class="tdtop"><span class="calic" style="--cc:${cityC}"><small>${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}).toUpperCase()}</small><b>${dt.getUTCDate()}</b></span><div class="tdti"><b>${esc(dayLabel(d))}</b><small>${dt.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})} · Day ${d} of ${n}</small></div>${live?'':'<span class="tdpv">Preview</span>'}</div>${strip}</div>
+  ${next?hero:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
+  ${cal}
   <div class="spent"><div class="spr"><div><small>Spent today · each</small><b>${fmtN(spent)}</b></div><span class="k">of ${fmtN(bud)}</span></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
   <label class="tdadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}"></label>`}
 ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
@@ -2306,6 +2346,37 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   async flush(skipPull){if(!navigator.onLine||SYNC.busy)return;SYNC.busy=true;
     try{if(!skipPull)await SYNC.pull();const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
       if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true}catch(e){SYNC.ok=false}finally{SYNC.busy=false}}};
+
+// ===== anim.js =====
+// ---------- motion: highlights that slide, a map camera that glides, things that answer a press ----------
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+// a highlight under the chosen tab / day / segment, which slides to the new one instead of jumping
+const IND=new Map();
+const IND_GROUPS=['.mtabs','.segs','.dchips','.tdstrip'];
+function slideInds(){IND_GROUPS.forEach(g=>document.querySelectorAll(g).forEach((box,n)=>{
+  const el=[...box.children].find(c=>c.classList.contains('on')&&!c.classList.contains('ind'));let ind=[...box.children].find(c=>c.classList.contains('ind'));
+  if(!el||!el.offsetWidth){if(ind)ind.style.opacity=0;return}
+  if(!ind){ind=document.createElement('i');ind.className='ind';box.prepend(ind);box.classList.add('has-ind')}
+  const key=g+'|'+(box.id||(box.closest('[id]')||{}).id||'')+'|'+n,r=[el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight],p=IND.get(key);IND.set(key,r);
+  const put=q=>{ind.style.transform=`translate(${q[0]}px,${q[1]}px)`;ind.style.width=q[2]+'px';ind.style.height=q[3]+'px';ind.style.opacity=1};
+  if(!ind._placed&&p&&!RM.matches){ind.style.transition='none';put(p);ind.offsetWidth;ind.style.transition=''}else if(!ind._placed){ind.style.transition='none';put(r);ind.offsetWidth;ind.style.transition=''}
+  ind._placed=1;put(r)}))}
+let indQ=0;new MutationObserver(rs=>{if(indQ)return;if(rs.every(r=>r.target.id==='ov'||r.target.closest&&r.target.closest('#ov,#tiles')))return;indQ=requestAnimationFrame(()=>{indQ=0;slideInds()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+addEventListener('resize',()=>requestAnimationFrame(slideInds));
+
+// the map camera glides to where it is sent: zoom out a little on long hops, then in
+const CAM={raf:0};
+function camTo(z,cx,cy,ms=620){cancelAnimationFrame(CAM.raf);if(RM.matches||!MAP.el||!MAP.el.offsetWidth){MAP.z=z;MAP.cx=cx;MAP.cy=cy;drawMap();return}
+  const a={z:MAP.z,cx:MAP.cx,cy:MAP.cy},t0=performance.now();const dist=Math.hypot(cx-a.cx,cy-a.cy)*256*2**Math.min(a.z,z)/Math.max(MAP.el.clientWidth,1);const lift=Math.min(2.2,Math.max(0,Math.log2(dist+1)-.6));
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{const t=Math.min(1,(now-t0)/ms),e=ease(t);
+    MAP.z=a.z+(z-a.z)*e-lift*Math.sin(Math.PI*t);MAP.cx=a.cx+(cx-a.cx)*e;MAP.cy=a.cy+(cy-a.cy)*e;drawMap();if(t<1)CAM.raf=requestAnimationFrame(step);else{MAP.z=z;MAP.cx=cx;MAP.cy=cy;drawMap()}};
+  CAM.raf=requestAnimationFrame(step)}
+// fitMap works out the view; the camera then glides there
+{const fit0=fitMap;fitMap=function(pts,pad){const a=[MAP.z,MAP.cx,MAP.cy];const dm=drawMap;drawMap=()=>{};try{fit0(pts,pad)}finally{drawMap=dm}const b=[MAP.z,MAP.cx,MAP.cy];[MAP.z,MAP.cx,MAP.cy]=a;
+  if(!fitMap.ready){fitMap.ready=1;MAP.z=b[0];MAP.cx=b[1];MAP.cy=b[2];drawMap();return}camTo(...b)}}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#map'))cancelAnimationFrame(CAM.raf)},true);
+document.addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('#map'))cancelAnimationFrame(CAM.raf)},{capture:true,passive:true});
 
 boot();
 

@@ -35,7 +35,7 @@ Object.assign(ACT,{
   edel:()=>{const i=T.items.find(x=>x.id===UI.edit);change(()=>T.items=T.items.filter(x=>x!==i),{text:'deleted '+i.title});UI.edit=null;$('#ecard').classList.add('hide');toast('Deleted '+i.title,true)},
   ealt:()=>{const i=T.items.find(x=>x.id===UI.edit);const g=i.grp||('g-'+uid());const c=JSON.parse(JSON.stringify(i));
     change(()=>{if(!i.grp){i.grp=g;i.alt='A';T.choice[g]='A'}c.id=uid();c.alt=nextAlt(g);c.grp=g;c.title=i.title+' (other)';c.votes=[];c.comments=[];c.by=ME;c.status='option';T.items.push(c)},{text:'added another option for '+i.title});UI.edit=c.id;renderEditor()},
-  ego:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.view='map';UI.cityView=null;MAP.z=12;const [x,y]=wxy(i.lon,i.lat);MAP.cx=x;MAP.cy=y;render()},
+  ego:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.view='map';UI.cityView=null;render();const [x,y]=wxy(i.lon,i.lat);camTo(13,x,y)},
   eride:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.day=dayOfItem(i);openCity(i.city)},
 });
 
@@ -81,7 +81,7 @@ Object.assign(ACT,{mclose:()=>closeModal(),
   p4:()=>{const pend=T.people.find(p=>p.pending);if(pend)change(()=>{T.people=T.people.filter(x=>x!==pend);T.items.forEach(i=>{if(i.who)i.who=i.who.filter(w=>w!==pend.id)})},{text:'took the 4th person out of the plan'});else change(()=>T.people.push({id:'D',name:'4th person',pending:true}),{text:'counted a 4th person'});renderModal()},
   padd2:()=>{const name=prompt('Name of the new person');if(!name)return;const id='P'+uid().slice(0,4);change(()=>T.people.push({id,name}),{text:'added '+name+' to the trip'});renderModal()},
   reset:()=>{if(confirm('Replace this trip with the example trip? Save a file first if you want to keep it.')){T=seedTrip();save();closeModal();render();fitTrip()}},
-  mcity:t=>{closeModal();const c=cityById(t.dataset.id);UI.view='map';render();fitMap([[c.lon,c.lat]],300);MAP.z=8;drawMap()}});
+  mcity:t=>{closeModal();const c=cityById(t.dataset.id);UI.view='map';render();const [x,y]=wxy(c.lon,c.lat);camTo(8,x,y)}});
 
 // ---------- photos view: how the trip will look, and ideas to explore ----------
 const EXPLORE={Beijing:[['Forbidden City','place'],['Temple of Heaven','place'],['Hutong walk','walk'],['Peking duck dinner','food']],Shanghai:[['Yu Garden','place'],['The Bund at night','walk'],['Tianzifang lanes','walk'],['Xiaolongbao lunch','food']],
@@ -134,7 +134,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const H=Y(h1)+8;let g='',bl='',hop='';
   for(let m=h0;m<=h1;m+=60)g+=`<div class="dch" style="top:${Y(m)}px"><span>${String(m/60%24).padStart(2,'0')}:00</span></div>`;
   const box=[];tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other;const y=Y(st(i)),hh=Math.max(MINH,Y(en(i))-y-3);const ln=lane.get(i.id);box.push([y,y+hh]);
-    const filled=(i.kind==='train'||i.kind==='flight')&&isChosen(i);const bg=filled?(i.kind==='flight'?'#1D4ED8':'#E8590C'):K.bg,fg=filled?'#fff':K.fg;
+    const filled=false;const bg=filled?(i.kind==='flight'?'#1D4ED8':'#E8590C'):K.bg,fg=filled?'#fff':K.fg;
     const sub=[i.t+(i.dur?'–'+toHHMM(en(i)%1440):''),i.local,i.sub].filter(Boolean).join(' · ');
     bl+=`<div class="dcb${hh<44?' s':''}${i.done?' done':''}${i===next?' now':''}" style="top:${y}px;height:${hh}px;left:calc(${ln/nl*100}% + 2px);width:calc(${100/nl}% - 4px);background:${bg};color:${fg}" data-item="${i.id}"><div class="dct">${ic(K.icon,13,2.2)}<b>${esc(i.title)}</b>${eachCost(i)?`<em>${fmtN(eachCost(i))}</em>`:''}</div>${hh>=44?`<small>${esc(sub)}</small>`:''}</div>`;
     const nx=tm[k+1];if(nx&&nx.kind!=='ride'&&i.kind!=='ride'){const gy=Y(en(i)),gy2=Y(st(nx));const a=i.kind==='train'||i.kind==='flight'?tdEnd(i,1):i,b=nx.kind==='train'||nx.kind==='flight'?tdEnd(nx):nx;
@@ -145,7 +145,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const pts=[...w].map((v,k)=>[50-v,k*3]),pts2=[...w].map((v,k)=>[50+v,k*3]).reverse();
   const river=`<svg class="dcr" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join(' L')} L${pts2.map(p=>p.join(',')).join(' L')} Z"/></svg>`;
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
-  return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${river}${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
+  return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
@@ -169,11 +169,12 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     ${next.local?`<div class="zh"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></div>`:''}
     ${ride?`<div class="ride">${tdKb(ride.kind,28)}<div><b>${ride.b}</b><small>${ride.s}</small></div></div>`:''}
     <div class="tdacts">${next.lat?`<a class="btn s" href="${gm(next,ride&&ride.kind==='walk')}" target="_blank" rel="noopener">${ic('nav',14)} Directions</a>${c&&c.country!=='Japan'?`<a class="btn s" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',14)} Amap</a>`:''}`:''}<button class="btn g" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.6)} Done</button></div></div></div>`}
-  const cal=dayCal(its,next,live?nm:null);
+  const cal=dayCal(its,null,live?nm:null);
   const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
-  el.innerHTML=`<div class="tddh"><small>${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})}</small><b>Day ${d} · ${esc(dayLabel(d))}</b></div>${strip}${pre}
-  ${next?`<div class="sl">Next${next.t?' · '+next.t:''}</div>${hero}`:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
-  ${its.length?`<div class="sl">The day · ${its.length} things · ${fmtN(tot)} each</div>${cal}`:''}
+  const dt=new Date(D0().getTime()+(d-1)*864e5);const cityC=c?c.color:'#E8590C';
+  el.innerHTML=`<div class="tdhead"><div class="tdtop"><span class="calic" style="--cc:${cityC}"><small>${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}).toUpperCase()}</small><b>${dt.getUTCDate()}</b></span><div class="tdti"><b>${esc(dayLabel(d))}</b><small>${dt.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})} · Day ${d} of ${n}</small></div>${live?'':'<span class="tdpv">Preview</span>'}</div>${strip}</div>
+  ${next?hero:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
+  ${cal}
   <div class="spent"><div class="spr"><div><small>Spent today · each</small><b>${fmtN(spent)}</b></div><span class="k">of ${fmtN(bud)}</span></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
   <label class="tdadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}"></label>`}
 ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
