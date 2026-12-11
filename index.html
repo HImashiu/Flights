@@ -541,6 +541,10 @@ a.chip{text-decoration:none;color:#111827}
 .jfr{display:flex;align-items:center;gap:10px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.1);padding:9px 12px;cursor:pointer;text-align:left;font:inherit}
 .jfr.on{box-shadow:0 0 0 2px #EA580C}.jft{flex:1;display:flex;flex-direction:column;min-width:0}.jft b{font-size:13px}.jft small,.jfp small{font-size:11px;color:#6b7280}
 .jfp{display:flex;flex-direction:column;align-items:flex-end}.jfp b{font-size:14px}
+.psbar{display:flex;align-items:center;gap:8px;height:42px;border-radius:12px;background:#F3F4F6;padding:0 6px 0 12px;color:#6b7280}
+.psbar input{flex:1;min-width:0;border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:#111827;outline:none}
+.psbar select{border:0;background:#fff;border-radius:9px;height:30px;padding:0 8px;font:600 12px Inter,system-ui,sans-serif;color:#374151;box-shadow:0 1px 2px rgba(0,0,0,.08);max-width:42%}
+.psbar:focus-within{box-shadow:0 0 0 2px #111827}
 
 </style>
 </head>
@@ -1659,9 +1663,10 @@ let wt=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const q=UI.fo
   try{const j=await wiki({action:'query',generator:'search',gsrsearch:q+(c&&!q.toLowerCase().includes(c.name.toLowerCase())?' '+c.name.split(' ')[0]:''),gsrlimit:8,...WP});UI.form.res=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);UI.form.near=false;UI.form.err=null}
   catch(e){UI.form.err='Wikipedia did not answer. You can still add it by hand below.'}
   const el=$('#placeres');if(el)el.innerHTML=placeResults()},450)};
+function placeKind(p){const t=((p.description||'')+' '+(p.extract||'').slice(0,160)+' '+p.title).toLowerCase();return /market|street|shopping|mall|bazaar|road\b/.test(t)?'shop':/restaurant|cuisine|food|dish|tea house/.test(t)?'food':/park|garden|lake|mountain|river|bamboo|walk/.test(t)?'walk':'place'}
 function placeResults(){const f=UI.form;if(f.err)return `<div class="hint">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k">Looking for places nearby…</div>':'';
   if(!f.res.length)return `<div class="empty">${ic('search',22)}<b>No places found</b>Try the English name, or add it by hand below.</div>`;
-  return (f.near?'<div class="sl">Near the centre of '+esc((cityById(f.city)||{}).name||'')+'</div>':'')+'<div class="plist">'+f.res.map(p=>`<div class="pres ${f.pick===p.pageid?'on':''}" data-act="ppick" data-id="${p.pageid}">${p.thumbnail?`<img src="${esc(p.thumbnail.source)}" alt="" style="width:36px;height:36px;border-radius:9px;object-fit:cover;flex:none">`:`<span class="mi" style="width:36px;height:36px;background:#DCFCE7;color:#15803D">${ic('sight',14)}</span>`}<div style="min-width:0"><b>${esc(p.title)}</b><small>${esc(p.description||(p.extract||'').slice(0,90))}</small></div></div>`).join('')+'</div>'}
+  return (f.near?'<div class="sl">Near the centre of '+esc((cityById(f.city)||{}).name||'')+'</div>':'')+'<div class="plist">'+f.res.map(p=>`<div class="pres ${f.pick===p.pageid?'on':''}" data-act="ppick" data-id="${p.pageid}">${p.thumbnail?`<img src="${esc(p.thumbnail.source)}" alt="" style="width:36px;height:36px;border-radius:9px;object-fit:cover;flex:none">`:(K=>`<span class="mi" style="width:36px;height:36px;background:${K.bg};color:${K.fg}">${ic(K.icon,15)}</span>`)(KIND[placeKind(p)]||KIND.place)}<div style="min-width:0"><b>${esc(p.title)}</b><small>${esc(p.description||(p.extract||'').slice(0,90))}</small></div></div>`).join('')+'</div>'}
 PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);const c=cityById(f.city);
   const det=p?`<div class="cardb"><div class="phero">${p.thumbnail?`<img class="pst2 a" src="${esc(p.thumbnail.source)}" alt=""><img class="pst2 b" src="${esc(p.thumbnail.source)}" alt="" style="object-position:30% 40%"><img class="pst2 c" src="${esc(p.thumbnail.source)}" alt="" style="object-position:70% 60%">`:''}</div>
    <div><b style="font-size:15px">${esc(p.title)}</b><p class="psum">${esc(p.extract||'')} <a href="https://en.wikipedia.org/?curid=${p.pageid}" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:600;text-decoration:none">Wikipedia ↗</a></p></div>
@@ -1669,7 +1674,7 @@ PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick
    <label>${ic('ticket',14)}<span><small>Ticket each</small><input data-f="price" placeholder="add price" value="${esc(F('price',''))}"></span></label><label>${ic('walk',14)}<span><small>From the stay</small><b style="font-size:12.5px;color:#111827">${(()=>{const st=T.items.find(i=>i.kind==='stay'&&i.city===f.city&&isChosen(i)&&i.lat);if(!st||!p.coordinates)return '—';const k=km(st,{lat:p.coordinates[0].lat,lon:p.coordinates[0].lon})*1.3;return k.toFixed(1)+' km · '+(k<2.5?Math.round(k/4.5*60)+' min walk':Math.round(k/25*60+5)+' min DiDi')})()}</b></span></label></div></div>`
    :`<div class="cardb"><b style="font-size:13px">Or add it by hand</b><div class="frow">${fd('Name',`<input data-f="name" placeholder="Night market" value="${esc(F('name',''))}">`)}${fd('Ticket each',`<input data-f="price" placeholder="free, 40 CNY" value="${esc(F('price',''))}">`)}</div></div>`;
   return phd('pin','#ECFDF5','#047857','Add a place','Facts, photos and where it is, filled in for you')+`<div class="pbody">
-  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===f.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`,'flex:.8')}<label class="fd" style="flex:1.6"><span>Search a place</span><input data-f="q" data-live placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"></label></div>
+  <div class="psbar">${ic('search',15)}<input data-f="q" data-live aria-label="Search a place" placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"><select data-f="city" data-rerender aria-label="City">${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===f.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div id="placeres">${placeResults()}</div>${det}
   <div class="frow">${fd('Put it on',daySelect('day',f.day?+f.day:null))}${fd('At',`<input type="time" data-f="t" value="${esc(F('t',''))}">`)}</div></div>
   <div class="pfoot"><div><div class="k">${nPeople()} tickets</div><b>${(()=>{const v=parseAmt(F('price',''));const n=typeof v==='number'?v:v&&toCOP(v.v,v.cur);return n?fmtN(n*nPeople()):'—'})()}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span><button class="pri" data-act="padd">${f.day?'Add to Day '+f.day:'Add to No date yet'}</button></div>`};
@@ -1738,7 +1743,7 @@ function parseVoice(text){const out=[];const parts=text.split(/(?:,|\.|;|\by lue
   return out}
 PANELS.voice=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const its=VO.items;const day=its[0]&&its[0].day||UI.day;
   return phd('mic','#FDF2F8','#BE185D','Voice note','Say an idea in Spanish or English; it turns into items')+`<div class="pbody">
-  <div class="vrec"><button class="vmic ${VO.live?'live':''}" data-act="vrec" aria-label="${VO.live?'Stop':'Start'} recording">${ic('mic',22,2.2)}</button><div class="wave">${Array.from({length:28},(_,k)=>`<i style="height:${VO.live?6+Math.round(Math.abs(Math.sin(k*1.7+Date.now()/300))*20):4}px"></i>`).join('')}</div><b>${VO.live?'listening':SR?'tap to talk':'typing only'}</b></div>
+  <div class="vrec"><button class="vmic ${VO.live?'live':''}" data-act="vrec" aria-label="${VO.live?'Stop':'Start'} recording">${ic('mic',22,2.2)}</button><div class="wave">${Array.from({length:28},(_,k)=>`<i style="height:${VO.live?6+Math.round(Math.abs(Math.sin(k*1.7+Date.now()/300))*20):4}px"></i>`).join('')}</div><b>${VO.live?'<span class="vtime">0:00</span> · listening':SR?'tap to talk':'typing only'}</b></div>
   ${SR?'':`<div class="hint">${ic('info',13)}<span>This browser cannot listen. Type or paste what you would say.</span></div>`}
   <label class="fd"><span>What you said · you can edit it</span><textarea data-f="vtext" data-live rows="4" placeholder="El día 4 podríamos ir al Bund por la mañana, almorzar dumplings cerca del Yu Garden y en la noche el crucero por el río, como 150 yuanes cada uno.">${esc(VO.text)}</textarea></label>
   <div id="vitems">${voiceItems()}</div></div>
@@ -1750,8 +1755,8 @@ Object.assign(ACT,{
   vrec:()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('This browser cannot listen; type instead.');return}
     if(VO.live){VO.rec&&VO.rec.stop();return}const r=new SR();r.lang=navigator.language&&navigator.language.startsWith('en')?'en-US':'es-CO';r.interimResults=true;r.continuous=true;let base=VO.text?VO.text+' ':'';
     r.onresult=e=>{let s='';for(let k=0;k<e.results.length;k++)s+=e.results[k][0].transcript;VO.text=base+s;VO.items=parseVoice(VO.text);const ta=$('[data-f="vtext"]');if(ta)ta.value=VO.text;const vi=$('#vitems');if(vi)vi.innerHTML=voiceItems()};
-    r.onend=()=>{VO.live=false;render()};r.onerror=e=>{VO.live=false;toast('Could not listen: '+e.error);render()};VO.rec=r;VO.live=true;r.start();render();
-    const tick=()=>{if(!VO.live)return;$$('.wave i').forEach((w,k)=>w.style.height=(6+Math.round(Math.abs(Math.sin(k*1.7+Date.now()/180))*22))+'px');requestAnimationFrame(tick)};tick()},
+    r.onend=()=>{VO.live=false;render()};r.onerror=e=>{VO.live=false;toast('Could not listen: '+e.error);render()};VO.rec=r;VO.live=true;VO.t0=Date.now();r.start();render();
+    const tick=()=>{if(!VO.live)return;$$('.wave i').forEach((w,k)=>w.style.height=(6+Math.round(Math.abs(Math.sin(k*1.7+Date.now()/180))*22))+'px');const vt=$('.vtime');if(vt){const z=Math.floor((Date.now()-VO.t0)/1000);vt.textContent=Math.floor(z/60)+':'+String(z%60).padStart(2,'0')}requestAnimationFrame(tick)};tick()},
   vtog:t=>{const x=VO.items[+t.dataset.k];x.on=!x.on;render()},
   vadd:()=>{const its=VO.items.filter(x=>x.on).map(x=>{const it=newItem({kind:x.kind,title:x.title,t:x.t,price:x.price,cur:x.cur,note:'From a voice note: '+VO.text});placeOnDay(it,x.day||null);if(!x.day){const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}return it});
     change(()=>T.items.push(...its),{text:'added '+its.length+' items from a voice note'});VO.items=[];VO.text='';UI.panel=null;render();toast('Added '+its.length+' items',true)},
