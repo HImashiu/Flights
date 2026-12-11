@@ -43,7 +43,7 @@ svg{display:block}
 .map.drag{cursor:grabbing}.map.pen{cursor:crosshair}
 .terr{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;image-rendering:auto;pointer-events:none;user-select:none}
 .ov{position:absolute;inset:0;pointer-events:none}
-.ov svg{position:absolute;inset:0;overflow:visible}
+.ov>svg{position:absolute;inset:0;overflow:visible}
 .ov .hit{pointer-events:stroke;cursor:pointer}
 .cpin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #fff,0 2px 6px rgba(0,0,0,.3);pointer-events:auto;cursor:pointer}
 .clbl{position:absolute;font-size:12.5px;font-weight:700;color:#111827;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;pointer-events:auto;cursor:pointer;transform:translateY(-50%);line-height:1.15}
@@ -784,3 +784,12 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .dsel button.on small,.dsel button.on i{color:rgba(255,255,255,.85)}.dsel button.on b{color:#fff}
 .scrub.ph{margin:0;padding:0}
 .scrub .dsel small{display:block}
+/* map pins after Wanderlog: teardrops for cities and the day's stops, the day route, white circles for the rest */
+.tear{position:absolute;width:28px;height:28px;margin:-36px 0 0 -14px;pointer-events:auto;cursor:pointer;z-index:4;filter:drop-shadow(0 2px 3px rgba(16,24,40,.3));transform-origin:50% 36px}
+.tear::before{content:"";position:absolute;inset:0;background:var(--pc);border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-sizing:border-box}
+.tear i{position:relative;display:grid;place-items:center;width:100%;height:100%;font-style:normal;color:#fff;font-size:12px;font-weight:800}
+.tear.cty{width:26px;height:26px;margin:-34px 0 0 -13px;transform-origin:50% 34px}
+.tear:hover{scale:1.1}.tear:active{scale:.94}
+.rpill{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:3px 9px 3px 7px;font-size:11px;font-weight:700;color:#374151;box-shadow:0 1px 4px rgba(16,24,40,.2);white-space:nowrap;z-index:3;pointer-events:none}
+.ipin.tipx{border-radius:50%;border:0;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 1px 5px rgba(16,24,40,.28)}
+.cpin.multi i{width:auto;min-width:22px;padding:0 4px;box-sizing:border-box;border-radius:11px}

@@ -15,7 +15,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.tear,.rpill,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -133,26 +133,43 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   const groups=[];for(const c of T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<26);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
-  for(const g of groups){const pw=g.cs.length>1?14+g.cs.length*20:22;placed.push([g.x-pw/2-2,g.y-13,g.x+pw/2+2,g.y+13])}
+  for(const g of groups){const pw=g.cs.length>1?14+g.cs.length*20:22;placed.push(g.cs.length>1?[g.x-pw/2-2,g.y-13,g.x+pw/2+2,g.y+13]:[g.x-14,g.y-34,g.x+14,g.y+2])}
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     if(cs.length>1){pins+=`<span class="cpin multi" style="left:${x}px;top:${y}px" data-zoomto="${cs.map(c=>c.id).join(',')}">${cs.map(c=>`<i style="background:${c.color}">${st[c.id]}</i>`).join('')}</span>`}
-    else pins+=`<span class="cpin" style="left:${x}px;top:${y}px;background:${c.color}" data-city="${c.id}">${st[c.id]}</span>`;
+    else pins+=`<span class="tear cty" style="left:${x}px;top:${y}px;--pc:${c.color}" data-city="${c.id}"><i>${st[c.id]}</i></span>`;
     const pw=cs.length>1?14+cs.length*20:22;
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
     const w=Math.max(tw(name),40),h=28;let lab=null;
-    for(const [lx,ly,cls] of [[x+pw/2+5,y-h/2,'r'],[x-pw/2-5-w,y-h/2,'l'],[x-w/2,y+14,'b'],[x-w/2,y-14-h,'t']]){const r=[lx,ly,lx+w,ly+h];if(free(r)){lab={lx,ly,cls};placed.push(r);break}}
+    const hy=cs.length>1?y:y-18;for(const [lx,ly,cls] of [[x+pw/2+5,hy-h/2,'r'],[x-pw/2-5-w,hy-h/2,'l'],[x-w/2,y+(cs.length>1?14:4),'b'],[x-w/2,hy-(cs.length>1?14:18)-h,'t']]){const r=[lx,ly,lx+w,ly+h];if(free(r)){lab={lx,ly,cls};placed.push(r);break}}
     if(lab)labels+=`<span class="clbl2 ${lab.cls}" style="left:${lab.lx}px;top:${lab.ly}px" ${cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`}><b>${esc(name)}</b><small>${sub}</small></span>`;
     // photo box above the pin, for a city with photos
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
-      if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-16-bh-3,x+bw/2+3,y-13];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-16-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
+      if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-38-bh-3,x+bw/2+3,y-35];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-38-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;
   // the train or plane badge on each route, only where there is room
   for(const rb of RBS){const r=[rb.x-15,rb.y-15,rb.x+15,rb.y+15];if(rb.h.includes('ppill')||free(r)){placed.push(r);html+=rb.h}}
+  // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
+  const dayIds=new Set();
+  if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
+    const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===UI.day&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+    const P=ds.map(i=>scr(i.lon,i.lat));
+    P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
+    if(P.length>1){const d='M'+P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
+      svg+=`<path d="${d}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${dc.color}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+      for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],kk=km(a,b)*1.3;if(kk<.15||kk>90)continue;const mx=(P[k-1][0]+P[k][0])/2,my=(P[k-1][1]+P[k][1])/2;
+        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<90||!on(mx,my))continue;const r=[mx-46,my-12,mx+46,my+12];if(!free(r))continue;placed.push(r);
+        const walk=kk<2,min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
+        html+=`<span class="rpill" style="left:${mx}px;top:${my}px">${ic(walk?'walk':'taxi',11,2.3)}${durTxt(min)} · ${kk<10?kk.toFixed(1):Math.round(kk)} km</span>`}}
+    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;
+      html+=`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${k+1}</i></span>`;
+      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17;
+      const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
-  if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
+  if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
-    html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;
+    html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:#fff;color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;
     if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}
