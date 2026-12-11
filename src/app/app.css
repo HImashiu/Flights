@@ -1205,3 +1205,6 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .rscrub .sthumb::before{inset:3px .5px}
 .rscrub .swin .sh{height:16px;margin-top:-15px}
 .slab{display:none!important}
+
+.swin .sh,.rscrub .swin .sh{box-shadow:none}
+.rscrub .strk .slns .sln,.strk .slns .sln{bottom:0;font-style:normal}
