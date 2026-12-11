@@ -1,8 +1,11 @@
 // ---------- itinerary ----------
-const H0=6*60,H1=24*60,LBL=156;
-function ixW(){const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LBL-8)}
-const tX=m=>LBL+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
-const xT=x=>H0+(x-LBL)/ixW()*(H1-H0);
+const H0=6*60,H1=24*60;
+// on a phone the day column narrows and the hours get room: the timeline scrolls sideways under the fixed day column
+const PH=()=>innerWidth<=820,LB=()=>PH()?56:156,PITCH=()=>PH()?40:30,BH=()=>PH()?34:24;
+const HRS=()=>PH()?Array.from({length:18},(_,k)=>k+6):[6,9,12,15,18,21,24];
+function ixW(){if(PH())return 18*64;const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)}
+const tX=m=>LB()+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
+const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
   const [s,len]=UI.win;return Array.from({length:len},(_,k)=>s+k).filter(d=>d>=1&&d<=n)}
 function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);const x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26);const chosen=!i.grp||isChosen(i);
@@ -12,7 +15,7 @@ function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);c
   return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list){const L=[];const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),e=s+Math.max(i.dur||60,Math.round(80/ixW()*(H1-H0)));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
 // a soft grey path along the day: thin between things, swelling smoothly around each one
-function laneRiver(bx,cy){const x0=LBL,x1=LBL+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
+function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
   const up=new Float32Array(n).fill(cy-base),dn=new Float32Array(n).fill(cy+base);
   for(const [a,b,t,bt] of bx){const i0=Math.max(0,Math.floor((a-reach-x0)/S)),i1=Math.min(n-1,Math.ceil((b+reach-x0)/S));for(let k=i0;k<=i1;k++){up[k]=Math.min(up[k],t-pad);dn[k]=Math.max(dn[k],bt+pad)}}
   const blur=(A,r)=>{for(let p=0;p<3;p++){const B=Float32Array.from(A);for(let k=0;k<n;k++){let s=0,c=0;for(let j=Math.max(0,k-r);j<=Math.min(n-1,k+r);j++){s+=B[j];c++}A[k]=s/c}}};blur(up,4);blur(dn,4);
@@ -21,16 +24,17 @@ function laneRiver(bx,cy){const x0=LBL,x1=LBL+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options);
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
-  let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*30;bx.push([x,x+w,t,t+26]);h+=wbox(i,t)}
-  h=laneRiver(bx,y+13)+h;y+=lanes*30;
-  if(untimed.length){let x=LBL;for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=30}
+  let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);h+=wbox(i,t)}
+  h=laneRiver(bx,y+BH()/2+1)+h;y+=lanes*PITCH();
+  if(untimed.length){let x=LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-    h+=`<div class="wb opt" style="left:${LBL}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
-    for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LBL+420)h+=wbox(i,y);y+=30}
+    h+=`<div class="wb opt" style="left:${LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
+    for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
   if(!its.length&&c&&!c.travel){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
-    h+=`<div class="wempty" style="left:${LBL}px;top:6px">Nothing planned in ${esc(c.name)} yet.<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
+    h+=`<div class="wempty" style="left:${LB()}px;top:6px">Nothing planned in ${esc(c.name)} yet.<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
+  if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${h}</div>`;
   return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small>${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
 function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(!its.length)return `<div class="empty">${ic('cal',22)}<b>Day ${d} is empty</b>Add something with the + button, or drop an idea from No date yet.</div>`;
@@ -78,12 +82,13 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);if(phone)centerPill($('#scrub'));
   if(UI.scope==='trip'){body.innerHTML=tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
-  if(innerWidth<=820){body.innerHTML=agendaView(UI.scope==='day'?[UI.day]:days);return}
-  let h=`<div class="axis">${[6,9,12,15,18,21,24].map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${[6,9,12,15,18,21,24].map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
+  if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
+  let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
   for(const d of days)h+=dayRow(d);h+='</div>';
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>drag onto a day</small></span></div><div class="wchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-hov="${i.id}" data-drag="chip" style="color:${K.fg};background:${K.bg}">${ic(K.icon,12,2.2)}${esc(i.title)}<small>${esc(pname(i.by))}${i.price!=null?' · '+fmtN(eachCost(i)):''}</small></span>`}).join('')}<button class="wchip add" data-act="menu">${ic('plus',12,2.4)}Idea</button></div></div>`;
-  body.innerHTML=h}
+  body.innerHTML=h;
+  if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>body.style.setProperty('--sx',body.scrollLeft+'px');if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
 
 // ---------- phone: the days as an agenda, one card a day ----------
 function agendaView(days){let h='<div class="agenda2">';
@@ -98,7 +103,15 @@ function agendaView(days){let h='<div class="agenda2">';
 
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
-  document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin'))return;const kind=h.dataset.drag;
+  // on a touch screen a block or chip lifts only after a long press, so a swipe still scrolls the timeline
+  let LP=null;const lpCancel=()=>{if(LP){clearTimeout(LP.t);LP=null}};
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const h=e.target.closest('[data-drag="item"],[data-drag="chip"]');if(!h||!h.closest('#itin'))return;
+    LP={x:e.clientX,y:e.clientY,t:setTimeout(()=>{if(!LP)return;LP=null;const box=h.closest('[data-item]');const i=box&&T.items.find(x=>x.id===box.dataset.item);if(!i)return;
+      D={kind:'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:h.dataset.drag==='chip',left:box.offsetLeft,w:box.offsetWidth,touch:1};box.classList.add('lift');navigator.vibrate&&navigator.vibrate(12)},380)}},true);
+  document.addEventListener('pointermove',e=>{if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>8)lpCancel()},true);
+  document.addEventListener('pointerup',lpCancel,true);document.addEventListener('pointercancel',e=>{lpCancel();if(D&&D.touch&&!D.moved){D.box.classList.remove('lift');D=null}},true);
+  document.addEventListener('touchmove',e=>{if(D&&D.touch)e.preventDefault()},{passive:false});
+  document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin'))return;const kind=h.dataset.drag;if(e.pointerType==='touch'&&(kind==='item'||kind==='chip'||kind==='rz'))return;
     if(kind==='rz'||kind==='item'||kind==='chip'){const box=h.closest('[data-item]');const i=T.items.find(x=>x.id===box.dataset.item);if(!i)return;
       D={kind:kind==='rz'?'rz':'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:kind==='chip',left:box.offsetLeft,w:box.offsetWidth}}
     else if(kind.startsWith('win')){const n=tripDays(),CW=$('#ibody').clientWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:[UI.day,1])],CW}}
@@ -114,7 +127,7 @@ function initItinDrag(){let D=null;
       UI.scope=len===1?'day':'week';UI.win=[s,len];UI.day=s;const sw=$('.swin');sw.style.left=(s-1)*D.CW+'px';sw.style.width=len*D.CW+'px'}
     else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
   document.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;const g=$('#gline');if(g)g.remove();
-    if(!d.moved){return}
+    if(!d.moved){if(d.box)d.box.classList.remove('lift');return}
     window.JUSTDRAG=Date.now();if(d.box)d.box.dataset.moved='1';
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'));$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
@@ -136,7 +149,7 @@ function initItinDrag(){let D=null;
 }
 Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
-  goday:t=>{UI.day=+t.dataset.d;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.agd2[data-day="'+UI.day+'"]');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
+  goday:t=>{UI.day=+t.dataset.d;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},
