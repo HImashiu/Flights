@@ -1216,3 +1216,16 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .rscrub .strk .slns .sln::before{left:1.5px;right:1.5px}
 .slns .sln span,.rscrub .slns .sln span{position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--c);font-size:10.5px;font-weight:700;line-height:1;overflow:hidden;text-overflow:clip}
 .rscrub .slns .sln span{font-size:10px;top:7px}
+/* ---- strip v5: city colour as the background of its day numbers ---- */
+.strk{height:64px}.rscrub .strk{height:58px}
+.strk .scd{z-index:3;justify-content:flex-start}
+.swin{z-index:4}
+.slns,.rscrub .slns{top:0;bottom:0;height:auto;z-index:0;opacity:1}
+.slns.hi{z-index:1}
+.strk .slns .sln,.rscrub .strk .slns .sln{top:4px;bottom:4px;height:auto;padding:0;border:0;background:transparent;overflow:hidden}
+.strk .slns .sln::before,.rscrub .strk .slns .sln::before{left:1.5px;right:1.5px;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,var(--c) 11%,#ECEEF1)}
+.slns.hi .sln::before,.rscrub .slns.hi .sln::before{background:color-mix(in srgb,var(--c) 17%,#fff)}
+.slns .sln span,.rscrub .slns .sln span{top:auto;bottom:6px;font-size:10px;color:color-mix(in srgb,var(--c) 45%,#ECEEF1)}
+.slns.hi .sln span{color:var(--c)}
+.rscrub .slns .sln span{font-size:9.5px;bottom:5px}
+.strk .scd:not(.in) b{color:#A3A9B3}

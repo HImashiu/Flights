@@ -1227,6 +1227,19 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .rscrub .strk .slns .sln::before{left:1.5px;right:1.5px}
 .slns .sln span,.rscrub .slns .sln span{position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--c);font-size:10.5px;font-weight:700;line-height:1;overflow:hidden;text-overflow:clip}
 .rscrub .slns .sln span{font-size:10px;top:7px}
+/* ---- strip v5: city colour as the background of its day numbers ---- */
+.strk{height:64px}.rscrub .strk{height:58px}
+.strk .scd{z-index:3;justify-content:flex-start}
+.swin{z-index:4}
+.slns,.rscrub .slns{top:0;bottom:0;height:auto;z-index:0;opacity:1}
+.slns.hi{z-index:1}
+.strk .slns .sln,.rscrub .strk .slns .sln{top:4px;bottom:4px;height:auto;padding:0;border:0;background:transparent;overflow:hidden}
+.strk .slns .sln::before,.rscrub .strk .slns .sln::before{left:1.5px;right:1.5px;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,var(--c) 11%,#ECEEF1)}
+.slns.hi .sln::before,.rscrub .slns.hi .sln::before{background:color-mix(in srgb,var(--c) 17%,#fff)}
+.slns .sln span,.rscrub .slns .sln span{top:auto;bottom:6px;font-size:10px;color:color-mix(in srgb,var(--c) 45%,#ECEEF1)}
+.slns.hi .sln span{color:var(--c)}
+.rscrub .slns .sln span{font-size:9.5px;bottom:5px}
+.strk .scd:not(.in) b{color:#A3A9B3}
 
 </style>
 </head>
@@ -2297,7 +2310,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='6f01488b6f86';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='1691b3e12c39';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -2498,7 +2511,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
 // the day strip: days on a grey track, the chosen days under a white thumb; each city one joined colour line; names placed where they fit whole
 let SCRUBF=null;const scrubW=(t,px)=>{if(!SCRUBF){SCRUBF=document.createElement('canvas').getContext('2d')}SCRUBF.font=`600 ${px}px ${getComputedStyle(document.body).fontFamily}`;return SCRUBF.measureText(t).width};
 function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')return [UI.day,1];if(UI.scope==='city'){const c=cityOnDay(UI.day);return [st[c.id],c.nights+1]}if(UI.scope==='trip')return [1,n];return UI.win}
-function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(-4px ${(n-(s+len-1))*CW}px -20px ${(s-1)*CW}px)`}
+function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(0 ${(n-(s+len-1))*CW}px 0 ${(s-1)*CW}px)`}
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
@@ -2507,7 +2520,7 @@ function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').c
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
   {const px=W?10:11;let L='';for(let d=1;d<=n;){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;const sw=(e-d+1)*CW-4;const nm=c?(c.travel?'':c.name):'';
     const lab=!nm?'':scrubW(nm,px)<=sw-8?nm:scrubW(cityCode(c),px)<=sw-4?cityCode(c):'';L+=`<i class="sln" style="left:${(d-1)*CW}px;width:${(e-d+1)*CW}px;--c:${c?c.color:'#e5e7eb'}"><span>${esc(lab)}</span></i>`;d=e+1}
-   h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(-4px ${(n-(s+len-1))*CW}px -20px ${(s-1)*CW}px)">${L}</div>`}
+   h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(0 ${(n-(s+len-1))*CW}px 0 ${(s-1)*CW}px)">${L}</div>`}
   h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div>`;
   return h}
 function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
