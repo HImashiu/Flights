@@ -11,7 +11,7 @@ let AVOIDK='';function avoidStations(map,pts){const k=pts.map(p=>p.join()).join(
   const ring=(r)=>({type:'MultiPolygon',coordinates:pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]})});
   const f=r=>['all',PLACEF,['!',['within',{type:'Feature',properties:{},geometry:ring(r)}]]];
   map.setFilter('place-label',pts.length?['step',['zoom'],f(2.6),5,f(1.3),6,f(.55),7.5,f(.25),9,PLACEF]:PLACEF)}
-function gameStyle(){
+function gameStyle(){const ph=innerWidth<=820;
   const L=[],cls=['match',['get','class'],['motorway'],'motorway',['trunk'],'trunk',['primary'],'primary',['secondary'],'secondary',['tertiary'],'tertiary',['minor'],'minor',['service'],'service','other'];
   const latin=['upcase',['coalesce',['get','name:latin'],['get','name:en'],['get','name']]];
   // other countries a shade darker at low zoom, as on the trip board; China, Taiwan and Japan keep the light land
@@ -66,8 +66,8 @@ function gameStyle(){
   L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]],
     layout:{'symbol-placement':'line','text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13,8,17,10.5],'text-letter-spacing':.14,'symbol-spacing':260,'text-max-angle':30,'text-padding':12},
     paint:{'text-color':MS.label,'text-halo-color':MS.fill,'text-halo-width':1}});
-  L.push({id:'water-label',type:'symbol',source:'o','source-layer':'water_name',layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':11,'text-letter-spacing':.3},paint:{'text-color':MS.wlabel}});
-  L.push({id:'place-label',type:'symbol',source:'o','source-layer':'place',filter:PLACEF,
+  L.push({id:'water-label',type:'symbol',source:'o','source-layer':'water_name',minzoom:ph?5:3,layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':11,'text-letter-spacing':.3},paint:{'text-color':MS.wlabel}});
+  L.push({id:'place-label',type:'symbol',source:'o','source-layer':'place',minzoom:ph?4.8:0,filter:PLACEF,
     layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['match',['get','class'],'city',13,'town',11,10],'text-letter-spacing':.16,'text-padding':20},paint:{'text-color':'#4B5563','text-halo-color':MS.land,'text-halo-width':1.4}});
   return {version:8,glyphs:OFM+'/fonts/{fontstack}/{range}.pbf',sources:{o:{type:'vector',url:OFM+'/planet'},home:{type:'geojson',data:typeof HOME_LAND!=='undefined'?HOME_LAND:{type:'FeatureCollection',features:[]}}},layers:L};
 }

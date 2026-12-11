@@ -449,7 +449,7 @@ a.chip{text-decoration:none;color:#111827}
 .alabel{position:absolute;transform:translateX(-50%);font-size:11.5px;font-weight:600;color:#1D4ED8;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;white-space:nowrap;pointer-events:auto;cursor:pointer}
 .tlabel{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:700;color:#111827;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;white-space:nowrap;pointer-events:auto;cursor:pointer}
 .lbtn.add{background:#E8590C;color:#fff;box-shadow:0 4px 12px rgba(232,89,12,.35)}
-.lbtn.style{padding:3px;overflow:hidden}.lbtn.style span{width:100%;height:100%;border-radius:11px;background:#F6F3EA linear-gradient(135deg,transparent 46%,#FCFAF4 46%,#FCFAF4 54%,transparent 54%),#E1EAD3;display:flex;align-items:flex-end;justify-content:center;color:#fff}
+.lbtn.style{padding:3px;overflow:hidden}.lbtn.style span{width:100%;height:100%;border-radius:11px;background:linear-gradient(135deg,transparent 0 44%,#EB5A1E 44% 54%,transparent 54%),linear-gradient(160deg,#F6F3EA 0 62%,#8FD0E8 62%);display:flex;align-items:flex-end;justify-content:center;color:#fff}
 .map.plain{background:#F1EFE8}.map.plain .base{opacity:.25}
 #bSheet.on{background:#111827;color:#fff;border-color:#111827}
 .lopts{display:flex;gap:6px}.lopt{flex:1;height:30px;border:0;border-radius:9px;background:#F3F4F6;font:600 12px Inter,system-ui,sans-serif;color:#374151;cursor:pointer;white-space:nowrap}
@@ -622,7 +622,7 @@ a.chip{text-decoration:none;color:#111827}
 
 /* street tiles */
 .attrib{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:#6b7280;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;z-index:5}.attrib a{color:inherit;text-decoration:none}
-@media (max-width:820px){.attrib{bottom:auto;top:62px;right:8px}}
+@media (max-width:820px){.attrib{bottom:auto;top:auto;left:8px;right:auto;bottom:calc(var(--kb,0px) + 172px);font-size:8.5px;background:none;color:rgba(75,85,99,.7);padding:0}}
 
 .ipin.big{border:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:10px;box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(16,24,40,.25)}
 .ilbl{position:absolute;transform:translateY(-50%);margin-left:20px;background:#fff;border-radius:9px;padding:3px 8px 4px;box-shadow:0 1px 4px rgba(16,24,40,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;z-index:3;pointer-events:auto;cursor:pointer;box-sizing:border-box}
@@ -1536,22 +1536,26 @@ function routeLegs(){ // consecutive cities, with the move that joins them
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 let LW=8;const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',INK='#1E1E24';
 const PLANE='M15 0C15 -1.2 13.8 -1.7 12.4 -1.7L4 -1.7L-3.2 -11.6C-3.5 -12.1 -4 -12.3 -4.6 -12.3L-6.4 -12.3L-2.4 -1.7L-9.2 -1.7L-11.8 -5.4C-12 -5.7 -12.3 -5.8 -12.6 -5.8L-14 -5.8L-12.6 0L-14 5.8L-12.6 5.8C-12.3 5.8 -12 5.7 -11.8 5.4L-9.2 1.7L-2.4 1.7L-6.4 12.3L-4.6 12.3C-4 12.3 -3.5 12.1 -3.2 11.6L4 1.7L12.4 1.7C13.8 1.7 15 1.2 15 0Z';
-function trainD(w){const L=3.8*w,r=.975*w,n=L/2,f=v=>v.toFixed(2);
-  return `M${f(-n+r)} ${f(-r)}H${f(n-1.6*r)}C${f(n-.4*r)} ${f(-r)} ${f(n+.5*r)} ${f(-.45*r)} ${f(n+.5*r)} 0C${f(n+.5*r)} ${f(.45*r)} ${f(n-.4*r)} ${f(r)} ${f(n-1.6*r)} ${f(r)}H${f(-n+r)}A${f(r)} ${f(r)} 0 0 1 ${f(-n+r)} ${f(-r)}Z`}
 // the vehicle drawn nose to the right at the origin; its length behind and ahead, for the gap in the line
-function vehShape(mode,col,w){if(mode==='flight'){const s=w/5.2;
+function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4:5.2);
     return {g:`<g transform="scale(${s.toFixed(3)})"><path d="${PLANE}" fill="#fff" stroke="#fff" stroke-width="${((PB*2+1.6*s)/s).toFixed(2)}" stroke-linejoin="round"/><path d="${PLANE}" fill="${col}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></g>`,back:14*s,front:15*s}}
-  const d=trainD(w),n=1.9*w;
-  return {g:`<path d="${d}" fill="#fff" stroke="#fff" stroke-width="${PB*2}" stroke-linejoin="round"/><path d="${d}" fill="${col}"/><path d="M${(-.25*w).toFixed(1)} ${(-.98*w).toFixed(1)}V${(.98*w).toFixed(1)}" stroke="#fff" stroke-width="${(.32*w).toFixed(1)}"/>`,back:n,front:n+.5*w}}
+  // a Mini Metro carriage: a short rounded block a little wider than the line, in its colour, with a white border
+  const L=3.6*w,H=1.6*w;
+  return {g:`<rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${(.4*w).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="${PB*2}" paint-order="stroke"/>`,back:L/2,front:L/2}}
 // one leg: the line with a moving gap, and its vehicle on the shared clock (reduced motion parks it halfway)
 function vehicleLine(d,mode,col,len,w,sel){const V=vehShape(mode,col,w),gap=V.back+V.front+2*(PB+PG)+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
   const glow=sel?`<path d="${d}" stroke="#FFD43B" stroke-width="${w+16}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`:'';
-  if(len<70||g>60)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const dash=`pathLength="100" stroke-dasharray="${(100-g).toFixed(2)} ${g.toFixed(2)}"`;
-  if(RMQ.matches)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${dash} stroke-dashoffset="${(50-g/2-c0).toFixed(2)}"/><g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
-  const dur=clamp(len/60,4,12),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`;
-  return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${dash}><animate attributeName="stroke-dashoffset" values="${(100-g/2-c0).toFixed(2)};${(-g/2-c0).toFixed(2)}" ${t}/></path>`
-    +`<g class="veh">${V.g}<animateMotion ${t} rotate="auto" path="${d}"/></g>`}
+  const solid=glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // short legs keep a plain line: a vehicle there would sit on the stations
+  if(len<(innerWidth<=820?130:110)||g>30)return solid;
+  const L=(100-g).toFixed(2),G=g.toFixed(2),off=p=>(100-g/2-p-c0).toFixed(2);
+  if(RMQ.matches)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="${L} ${G}" stroke-dashoffset="${off(50)}"/><g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
+  // the vehicle runs between the stations, never over them: it fades in after leaving one and out before the next,
+  // and the gap in the line opens and closes with it
+  const dur=clamp(len/55,4,12),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`,kt='keyTimes="0;.12;.88;1"';
+  const p0=Math.min(30,(26+g/2)/len*100*2+8),p1=100-p0;
+  return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 0"><animate attributeName="stroke-dashoffset" values="${off(p0)};${off(p1)}" ${t}/><animate attributeName="stroke-dasharray" values="100 0;${L} ${G};${L} ${G};100 0" ${kt} ${t}/></path>`
+    +`<g class="veh" opacity="0">${V.g}<animateMotion ${t} rotate="auto" path="${d}" calcMode="linear" keyPoints="${(p0/100).toFixed(3)};${(p1/100).toFixed(3)}" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" ${kt} ${t}/></g>`}
 // a leg not booked yet: a dashed double line
 function tunnelLine(d,col,w){return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-dasharray="${w} ${(w*.7).toFixed(1)}" stroke-linejoin="round"/><path d="${d}" stroke="#F6F3EA" stroke-width="${(w*.4).toFixed(1)}" fill="none" stroke-linejoin="round"/>`}
 function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
@@ -1576,13 +1580,14 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
     if(d.kind==='route'){svg+=`<path d="${pathD(p)}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(p)}" stroke="#2563EB" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;const l=p[p.length-1];svg+=`<circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>`;continue}
     svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
-  const legs=routeLegs();const RBS=[];
+  const legs=routeLegs();const RBS=[],LINEB=[];
   for(const g of legs){if(close)break;const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
     if(mode==='train'){if(!showT)continue}else if(!showF)continue;
     pts=octi(pa,pb,mode!=='train');
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
     const col=mode==='train'?TRAINC:FLIGHTC;
+    for(let k=1;k<pts.length;k++){const a2=pts[k-1],b2=pts[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pa[0],y-pa[1])<18||Math.hypot(x-pb[0],y-pb[1])<18)continue;LINEB.push([x-LW/2-2,y-LW/2-2,x+LW/2+2,y+LW/2+2])}}
     const len=plen(pts);svg+=est?tunnelLine(d,col,LW):vehicleLine(d,mode==='train'?'train':'flight',col,len,LW,sel);
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="18" fill="none" data-leg="${b.id}"/>`;
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
@@ -1609,7 +1614,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
-  for(const g of groups)placed.push([g.x-11,g.y-11,g.x+11,g.y+11]);
+  for(const g of groups)placed.push([g.x-9.5,g.y-9.5,g.x+9.5,g.y+9.5]);for(const r of LINEB)placed.push(r);
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
@@ -1617,8 +1622,11 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
     const w=sub.length*6.6+name.length*7+30,h=26;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
     const today=UI.day&&cs.some(o=>UI.day>=st[o.id]&&UI.day<st[o.id]+Math.max(1,o.nights)),jp=c.country==='Japan';
     pins+=`<span class="stn${today?' now':''}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="30" height="30" viewBox="-15 -15 30 30">${today?`<circle r="13.5" fill="none" stroke="${c.color}" stroke-width="3" opacity=".5"/>`:''}${jp?'<path d="M0 -8.6L8.6 6.4H-8.6Z" fill="#fff" stroke="'+INK+'" stroke-width="3.6" stroke-linejoin="round"/>':`<circle r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`}${cs.length>1?`<text y="3.6" text-anchor="middle" font-size="9.5" font-weight="800" fill="${INK}">${cs.length}</text>`:''}</svg></span>`;
-    let side=null;for(const [sd,r] of [['sr',[x+14,y-h/2,x+14+w,y+h/2]],['sl',[x-14-w,y-h/2,x-14,y+h/2]],['up',[x-w/2,y-16-h,x+w/2,y-14]],['bl',[x-w/2,y+14,x+w/2,y+16+h]],['up',[x-14,y-16-h,x-14+w,y-14]],['bl',[x-14,y+14,x-14+w,y+16+h]],['up',[x+14-w,y-16-h,x+14,y-14]],['bl',[x+14-w,y+14,x+14,y+16+h]]]){if(free(r)){side=[sd,r];break}}
-    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
+    // beside the station first, then above or below, then off a corner; every spot keeps 4 px clear of the others
+    const m4=r=>[r[0]-3,r[1]-3,r[2]+3,r[3]+3],dg=h*.5+19;
+    let side=null;for(const [sd,r,dy] of [['sr',[x+14,y-h/2,x+14+w,y+h/2],0],['sl',[x-14-w,y-h/2,x-14,y+h/2],0],['up',[x-w/2,y-16-h,x+w/2,y-14],0],['bl',[x-w/2,y+14,x+w/2,y+16+h],0],['up',[x-14,y-16-h,x-14+w,y-14],0],['bl',[x-14,y+14,x-14+w,y+16+h],0],['up',[x+14-w,y-16-h,x+14,y-14],0],['bl',[x+14-w,y+14,x+14,y+16+h],0],
+      ['sr',[x+14,y-dg-h/2,x+14+w,y-dg+h/2],-dg],['sr',[x+14,y+dg-h/2,x+14+w,y+dg+h/2],dg],['sl',[x-14-w,y-dg-h/2,x-14,y-dg+h/2],-dg],['sl',[x-14-w,y+dg-h/2,x-14,y+dg+h/2],dg]]){if(free(m4(r))){side=[sd,r,dy];break}}
+    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
     else labels+=`<span class="ctag mini sr" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`;
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
@@ -1700,7 +1708,7 @@ let AVOIDK='';function avoidStations(map,pts){const k=pts.map(p=>p.join()).join(
   const ring=(r)=>({type:'MultiPolygon',coordinates:pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]})});
   const f=r=>['all',PLACEF,['!',['within',{type:'Feature',properties:{},geometry:ring(r)}]]];
   map.setFilter('place-label',pts.length?['step',['zoom'],f(2.6),5,f(1.3),6,f(.55),7.5,f(.25),9,PLACEF]:PLACEF)}
-function gameStyle(){
+function gameStyle(){const ph=innerWidth<=820;
   const L=[],cls=['match',['get','class'],['motorway'],'motorway',['trunk'],'trunk',['primary'],'primary',['secondary'],'secondary',['tertiary'],'tertiary',['minor'],'minor',['service'],'service','other'];
   const latin=['upcase',['coalesce',['get','name:latin'],['get','name:en'],['get','name']]];
   // other countries a shade darker at low zoom, as on the trip board; China, Taiwan and Japan keep the light land
@@ -1755,8 +1763,8 @@ function gameStyle(){
   L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]],
     layout:{'symbol-placement':'line','text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13,8,17,10.5],'text-letter-spacing':.14,'symbol-spacing':260,'text-max-angle':30,'text-padding':12},
     paint:{'text-color':MS.label,'text-halo-color':MS.fill,'text-halo-width':1}});
-  L.push({id:'water-label',type:'symbol',source:'o','source-layer':'water_name',layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':11,'text-letter-spacing':.3},paint:{'text-color':MS.wlabel}});
-  L.push({id:'place-label',type:'symbol',source:'o','source-layer':'place',filter:PLACEF,
+  L.push({id:'water-label',type:'symbol',source:'o','source-layer':'water_name',minzoom:ph?5:3,layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':11,'text-letter-spacing':.3},paint:{'text-color':MS.wlabel}});
+  L.push({id:'place-label',type:'symbol',source:'o','source-layer':'place',minzoom:ph?4.8:0,filter:PLACEF,
     layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['match',['get','class'],'city',13,'town',11,10],'text-letter-spacing':.16,'text-padding':20},paint:{'text-color':'#4B5563','text-halo-color':MS.land,'text-halo-width':1.4}});
   return {version:8,glyphs:OFM+'/fonts/{fontstack}/{range}.pbf',sources:{o:{type:'vector',url:OFM+'/planet'},home:{type:'geojson',data:typeof HOME_LAND!=='undefined'?HOME_LAND:{type:'FeatureCollection',features:[]}}},layers:L};
 }
