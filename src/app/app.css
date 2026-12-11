@@ -1231,3 +1231,34 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .strk .scd:not(.in) b{color:#A3A9B3}
 .swin .sh,.rscrub .swin .sh{top:50%;bottom:auto;height:18px;margin-top:-9px}
 .rscrub .swin .sh{height:16px;margin-top:-8px}
+/* ---- strip v6: calm. Outside the selector everything is neutral grey; inside, each city's colour.
+   Name on top of its block, numbers below. The selector is a white card with a soft lift. ---- */
+.strk,.rscrub .strk{height:66px;background:#F2F3F5;border-radius:16px;overflow:visible}
+.rscrub .strk{height:60px;border-radius:15px}
+.strk .scd{z-index:3;top:0;height:100%;justify-content:flex-end;padding:0 0 11px;box-sizing:border-box;gap:3px}
+.rscrub .strk .scd{padding-bottom:10px;gap:2px}
+.strk .scd b{font-size:15px;font-weight:650;letter-spacing:-.01em;color:#B4B9C2;line-height:1;font-variant-numeric:tabular-nums}
+.rscrub .strk .scd b{font-size:14px}
+.strk .scd small{font-size:9.5px;font-weight:600;color:#C8CCD3;line-height:1;letter-spacing:.04em}
+.rscrub .strk .scd small{font-size:9px}
+.strk .scd.in b{color:#0F172A}.strk .scd.in small{color:#8A919C}
+.strk .scd.now b{color:#E8590C}
+.strk .scd:not(.in) b{color:#B4B9C2}
+/* the city blocks */
+.slns,.rscrub .slns{top:0;bottom:0;height:auto;opacity:1}
+.slns{z-index:0}.slns.hi{z-index:1}
+.strk .slns .sln,.rscrub .strk .slns .sln{top:5px;bottom:5px;height:auto}
+.strk .slns .sln::before,.rscrub .strk .slns .sln::before{left:1.5px;right:1.5px;border-radius:11px;background:transparent}
+.slns.hi .sln::before,.rscrub .slns.hi .sln::before{background:color-mix(in srgb,var(--c) 13%,#fff)}
+.slns .sln span,.rscrub .slns .sln span{top:8px;bottom:auto;font-size:10px;font-weight:700;letter-spacing:.02em;color:#B4B9C2}
+.rscrub .slns .sln span{top:7px;font-size:9.5px}
+.slns.hi .sln span{color:color-mix(in srgb,var(--c) 88%,#000)}
+/* the selector card */
+.sthumb{z-index:0;background:none;box-shadow:none}
+.sthumb::before,.rscrub .sthumb::before{inset:2px 0;border-radius:13px;background:#fff;box-shadow:0 0 0 .5px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.06),0 6px 16px -4px rgba(15,23,42,.16)}
+/* grips: small grey pills, centred, just inside the card */
+.swin .sh,.rscrub .swin .sh{top:50%;bottom:auto;height:20px;margin-top:-10px;width:3px;border-radius:2px;background:#C9CDD4;box-shadow:none}
+.rscrub .swin .sh{height:18px;margin-top:-9px}
+.swin .sh.l,.rscrub .swin .sh.l{left:-7px}.swin .sh.r,.rscrub .swin .sh.r{right:-7px}
+.sthumb::before,.rscrub .sthumb::before{inset:2px -6px}
+.swin .sh.l,.rscrub .swin .sh.l{left:-4.5px}.swin .sh.r,.rscrub .swin .sh.r{right:-4.5px}
