@@ -246,8 +246,8 @@ button.outline{background:#fff;border:1px solid var(--bd);color:var(--acc)}butto
         <label class="apw" id="toWrap"><input id="to" placeholder="To: airport or city" maxlength="40"><span class="hint" id="toHint"></span></label>
       </div>
       <div class="full payrow" id="payRow"><span class="lbl">Pay with</span><div class="seg"><button type="button" class="segb payb on" data-pay="cash">Cash</button><button type="button" class="segb payb" data-pay="miles">LifeMiles</button></div></div>
-      <label id="milesWrap" style="display:none">Miles<input id="miles" type="number" min="0" step="1" placeholder="35000"></label>
-      <label id="kWrap" style="display:none">Cost per 1,000 miles<span class="kpair"><select id="kCur"><option>COP</option><option>USD</option><option>EUR</option></select><input id="k" type="number" min="0" step="any"></span></label>
+      <label id="milesWrap" style="display:none">Miles<input id="miles" inputmode="numeric" autocomplete="off" placeholder="35,000"></label>
+      <label id="kWrap" style="display:none">Cost per 1,000 miles<span class="kpair"><select id="kCur"><option>COP</option><option>USD</option><option>EUR</option></select><input id="k" inputmode="decimal" autocomplete="off"></span></label>
       <label class="full"><span id="priceLbl">Price</span><span class="amt"><select id="pcur" aria-label="Currency of this price"></select><input id="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.450.000, 2.45M or 850k"></span><span class="hint" id="priceHint"></span></label>
       <details class="full more" id="more"><summary>Days it flies (optional)</summary><div class="moreg">
         <div class="full days"><span class="lbl">Flies on</span><div class="seg" id="days"></div></div></div></details>
@@ -432,8 +432,8 @@ function liveCommas(el){const v=el.value;if(!/^[\d,]*(\.\d*)?$/.test(v)||!/\d/.t
   const out=digits.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',')+(dp!=null?'.'+dp:'');if(out===v)return;el.value=out;
   let n=0,i=0;while(i<out.length&&n<before){if(/[\d.]/.test(out[i]))n++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
 $('price').addEventListener('input',()=>{autoPrice=false;liveCommas($('price'));priceHint()});
-$('price').addEventListener('beforeinput',e=>{const el=e.target,a=el.selectionStart,z=el.selectionEnd;if(a!==z)return;
-  if(e.inputType==='deleteContentBackward'&&el.value[a-1]===',')el.setSelectionRange(a-1,a-1);else if(e.inputType==='deleteContentForward'&&el.value[a]===',')el.setSelectionRange(a+1,a+1)});$('pcur').onchange=priceHint;
+['price','miles','k'].forEach(id=>{if(id!=='price')$(id).addEventListener('input',()=>liveCommas($(id)));$(id).addEventListener('beforeinput',e=>{const el=e.target,a=el.selectionStart,z=el.selectionEnd;if(a!==z)return;
+  if(e.inputType==='deleteContentBackward'&&el.value[a-1]===',')el.setSelectionRange(a-1,a-1);else if(e.inputType==='deleteContentForward'&&el.value[a]===',')el.setSelectionRange(a+1,a+1)})});$('pcur').onchange=priceHint;
 $('price').addEventListener('blur',()=>{const n=parseAmt($('price').value);if(n!=null&&!isNaN(n))$('price').value=n.toLocaleString('en-US',{maximumFractionDigits:2});priceHint()});
 
 function km(a,b){const R=6371,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
@@ -451,7 +451,7 @@ function groups(){const m=new Map();for(const f of state.flights){const k=f.opt|
 const optLabel=n=>n.length<=2?'Option '+n:n;
 function linked(x,y){const a=P(x,'to'),b=P(y,'from');return (x.to===y.from&&x.mode===y.mode)||!!(a&&b&&km(a,b)<80)}
 function render(){
-  $('cur').value=state.currency;$('k').value=state.k;$('kCur').value=state.kCur;
+  $('cur').value=state.currency;$('k').value=(+state.k||0).toLocaleString('en-US',{maximumFractionDigits:2});$('kCur').value=state.kCur;
   const G=groups();
   if(focus&&!G.some(g=>g.name===focus))focus=null;
   const list=$('list');list.innerHTML='';
@@ -535,7 +535,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();if(mode==='stay'){addSta
   const pv=priceVal();if(Number.isNaN(pv)){priceHint();$('price').focus();return}
   const it=itinSave(from,to,$('date').dataset.iso||'');if(it.bad!=null){const ins=$('itin').querySelectorAll('.apin');if(ins[it.bad]){ins[it.bad].classList.add('bad');ins[it.bad].focus()}return}
   let ref='';if(mode==='train'){const fr=fareFor(from,to);if(fr){const v=conv(fr.amt,fr.cur,state.currency);ref=(fr.est?'est. ':'ref. ')+(v!=null?money(v)+' ('+fmtIn(fr.amt,fr.cur)+')':fmtIn(fr.amt,fr.cur))}}
-  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').dataset.iso||'',fno:'',price:pv==null?'':pv,opt:editing?editing.opt:targetOpt(),dep:it.dep,arr:it.arr,arrDay:it.arrDay,total:it.total,stops:it.stops,segs:it.segs,days:getDays()};
+  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value.replace(/,/g,'')||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').dataset.iso||'',fno:'',price:pv==null?'':pv,opt:editing?editing.opt:targetOpt(),dep:it.dep,arr:it.arr,arrDay:it.arrDay,total:it.total,stops:it.stops,segs:it.segs,days:getDays()};
   if(it.segs)rec.fno=it.segs.map(g=>g.fno).filter(Boolean).join(' / ');
   if(editing){const i=state.flights.findIndex(x=>x.id===editing.id);if(i>=0)state.flights[i]=rec}else state.flights.push(rec);
   const keepOpt=rec.opt;stopEdit();if(focus!==keepOpt){focus=keepOpt;try{sessionStorage.setItem(LS+'.focus',focus)}catch(e){}}
@@ -664,12 +664,12 @@ function renameOpt(nm,old){nm.contentEditable='true';nm.focus();document.getSele
   nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(true)}if(e.key==='Escape')done(false)};nm.onblur=()=>done(true)}
 function startEdit(f){if(isStay(f)){editing=f;setMode('stay');$('stayCity').value=f.city||f.to;hint($('stayCity'),$('stayCity').parentNode.querySelector('.hint'));$('nights').value=f.nights||1;$('stayName').value=f.name||'';setDate(f.date||'');setPrice(f.perNight!==''&&f.perNight!=null?f.perNight:(f.price!==''?Math.round(+f.price/(f.nights||1)):''));
     $('submitBtn').textContent='Save';$('cancelEdit').style.display='';addToLine();$('stayCity').focus();return}
-  editing=f;setMode(f.mode||'flight');setPay(f.pay||'cash');$('miles').value=f.miles||'';autoPrice=false;$('from').value=f.from;$('to').value=f.to;setDate(f.date||'');setPrice(f.price);PTS=itinFrom(f);setDays(f.days);$('more').open=!!(f.days||[]).length;renderItin();
+  editing=f;setMode(f.mode||'flight');setPay(f.pay||'cash');$('miles').value=f.miles?(+f.miles).toLocaleString('en-US'):'';autoPrice=false;$('from').value=f.from;$('to').value=f.to;setDate(f.date||'');setPrice(f.price);PTS=itinFrom(f);setDays(f.days);$('more').open=!!(f.days||[]).length;renderItin();
   hint($('from'),$('fromHint'));hint($('to'),$('toHint'));$('submitBtn').textContent='Save';$('cancelEdit').style.display='';addToLine();$('from').focus()}
 function stopEdit(){editing=null;$('stayCity').parentNode.querySelector('.hint').textContent='';$('nights').value=1;$('stayName').value='';if(mode==='stay')setMode('flight');autoPrice=false;$('f').reset();setDate('');setPay('cash');$('fromHint').textContent=$('toHint').textContent='';$('submitBtn').textContent='Add';$('cancelEdit').style.display='none';setPrice('');setDays([]);PTS=itinFrom(null);$('more').open=false;renderItin();addToLine()}
 $('cancelEdit').onclick=stopEdit;
 $('cur').onchange=()=>{state.currency=$('cur').value;if($('price').value==='')$('pcur').value=state.currency;priceHint();changed()};
-$('k').onchange=()=>{const v=+$('k').value;if(v>=0){state.k=v;changed()}};
+$('k').onchange=()=>{const v=+$('k').value.replace(/,/g,'');if(v>=0){state.k=v;changed()}};
 $('kCur').onchange=()=>{state.kCur=$('kCur').value;changed()};
 let pay='cash';
 function setPay(p){pay=p;document.querySelectorAll('.payb').forEach(b=>b.classList.toggle('on',b.dataset.pay===p));$('milesWrap').style.display=p==='miles'?'':'none';$('kWrap').style.display=p==='miles'?'':'none';$('priceLbl').textContent=p==='miles'?'Plus taxes & fees (cash)':'Price'}
