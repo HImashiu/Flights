@@ -1229,3 +1229,5 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .slns.hi .sln span{color:var(--c)}
 .rscrub .slns .sln span{font-size:9.5px;bottom:5px}
 .strk .scd:not(.in) b{color:#A3A9B3}
+.swin .sh,.rscrub .swin .sh{top:50%;bottom:auto;height:18px;margin-top:-9px}
+.rscrub .swin .sh{height:16px;margin-top:-8px}
