@@ -1754,14 +1754,43 @@ const ROUTES=new Map();let RWANT=[],RTIMER=0;
 function polyAt(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);let t=L*f;
   for(let k=1;k<Q.length;k++){const s=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);if(t<=s&&s>0)return [Q[k-1][0]+(Q[k][0]-Q[k-1][0])*t/s,Q[k-1][1]+(Q[k][1]-Q[k-1][1])*t/s];t-=s}return Q[Q.length-1]}
 function hopRoute(a,b,mode){const k=mode+':'+a.lon.toFixed(5)+','+a.lat.toFixed(5)+'>'+b.lon.toFixed(5)+','+b.lat.toFixed(5),r=ROUTES.get(k);
-  if(r&&r.pts)return r;if(r&&r.z>=Math.floor(MAP.z))return null;if(MAP.z>=(mode==='foot'?14:12.5)&&km(a,b)<(mode==='foot'?4:12)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,250)}return null}
-function solveRoutes(){const m=MAP.ml;if(!RWANT.length||!m)return;if(MAP.z<12.5){RWANT=[];return}if(!m.loaded()||!m.areTilesLoaded()){m.once('idle',solveRoutes);return}
-  const G={},want=RWANT;RWANT=[];let got=0;
-  for(const w of want){if(ROUTES.has(w.k)&&ROUTES.get(w.k).pts)continue;const g=G[w.mode]||(G[w.mode]=roadGraph(w.mode));const r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat]);
-    ROUTES.set(w.k,r||{z:Math.floor(MAP.z)});if(r)got++}
-  if(got)drawMap()}
+  if(r)return r.pts?r:null;if(km(a,b)<(mode==='foot'?5:15)&&!RWANT.some(w=>w.k===k)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,60)}return null}
+// the streets come from the most detailed road tiles around the hop, read directly (whatever the map's zoom), and cached
+let RBUSY=false;
+async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0;
+  try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
+      try{const z=w.mode==='foot'?14:13,pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25);
+        const fs=await roadTiles(Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad,z);
+        const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat])}catch(e){}
+      if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
+  finally{RBUSY=false}if(got)drawMap()}
+let TURL=null;const TILEC=new Map();
+async function roadTiles(x0,y0,x1,y1,z){if(!TURL)TURL=fetch(OFM+'/planet').then(r=>r.json()).then(j=>j.tiles[0]);const url=await TURL;
+  const n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=l=>Math.floor(merc(l)*n),X0=tx(x0),X1=tx(x1),Y0=ty(y1),Y1=ty(y0);if((X1-X0+1)*(Y1-Y0+1)>36)return null;
+  const jobs=[];for(let x=X0;x<=X1;x++)for(let y=Y0;y<=Y1;y++){const key=z+'/'+x+'/'+y;if(!TILEC.has(key))TILEC.set(key,fetch(url.replace('{z}',z).replace('{x}',x).replace('{y}',y)).then(r=>r.ok?r.arrayBuffer():null).then(b=>b?mvtRoads(b,z,x,y):[]).catch(()=>{TILEC.delete(key);return []}));jobs.push(TILEC.get(key))}
+  return (await Promise.all(jobs)).flat()}
+// a small reader for Mapbox vector tiles: only the 'transportation' layer's lines, with their class, subclass, bridge or tunnel, ramp
+function mvtRoads(buf,z,tx,ty){const b=new Uint8Array(buf),dv=new DataView(buf);let p=0;
+  const vi=()=>{let r=0,s=1,x;do{x=b[p++];r+=(x&127)*s;s*=128}while(x&128);return r},skip=t=>{if(t===0)vi();else if(t===1)p+=8;else if(t===2){const l=vi();p+=l}else if(t===5)p+=4},zz=v=>v%2?-(v+1)/2:v/2;
+  const td=new TextDecoder(),out=[];
+  while(p<b.length){const tag=vi();if(tag>>3!==3||(tag&7)!==2){skip(tag&7);continue}const end=vi()+p;let name='',ext=4096;const keys=[],vals=[],feats=[];
+    while(p<end){const t=vi(),f=t>>3;
+      if(f===1){const l=vi();name=td.decode(b.subarray(p,p+l));p+=l}
+      else if(f===3){const l=vi();keys.push(td.decode(b.subarray(p,p+l)));p+=l}
+      else if(f===4){const e=vi()+p;let v=null;while(p<e){const t2=vi(),f2=t2>>3;if(f2===1){const l=vi();v=td.decode(b.subarray(p,p+l));p+=l}else if(f2===2){v=dv.getFloat32(p,true);p+=4}else if(f2===3){v=dv.getFloat64(p,true);p+=8}else if(f2===4||f2===5)v=vi();else if(f2===6)v=zz(vi());else if(f2===7)v=!!vi();else skip(t2&7)}vals.push(v)}
+      else if(f===5)ext=vi();else if(f===2){const l=vi();feats.push([p,p+l]);p+=l}else skip(t&7)}
+    if(name!=='transportation'){p=end;continue}
+    const sc=1/(ext*2**z),toLL=(px,py)=>[(tx+px/ext)/2**z*360-180,unmerc((ty+py/ext)/2**z)];
+    for(const [s0,e0] of feats){p=s0;let type=0,tags=[],geo=[];
+      while(p<e0){const t=vi(),f=t>>3;if(f===2||f===4){const e=vi()+p,arr=[];while(p<e)arr.push(vi());f===2?tags=arr:geo=arr}else if(f===3)type=vi();else skip(t&7)}
+      if(type!==2)continue;const pr={};for(let i=0;i<tags.length;i+=2)pr[keys[tags[i]]]=vals[tags[i+1]];
+      const ls=[];let cx=0,cy=0,cur=null;for(let i=0;i<geo.length;){const c=geo[i++],id=c&7,cnt=c>>3;
+        if(id===1||id===2){for(let j=0;j<cnt;j++){cx+=zz(geo[i++]);cy+=zz(geo[i++]);if(id===1){cur=[];ls.push(cur)}cur.push(toLL(cx,cy))}}}
+      out.push({properties:pr,geometry:{type:'MultiLineString',coordinates:ls}})}
+    p=end}
+  return out}
 const gdist=(a,b)=>{const kx=111320*Math.cos(a[1]*Math.PI/180);return Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*110574)};
-function roadGraph(mode){let fs;try{fs=MAP.ml.querySourceFeatures('o',{sourceLayer:'transportation'})}catch(e){return null}
+function roadGraph(mode,fs){
   const car=new Set(['motorway','trunk','primary','secondary','tertiary','minor','service']),no=new Set(['rail','transit','ferry','aerialway','pier']);
   const nodes=[],adj=[],key=new Map(),cell=new Map(),C=.0001;
   const id=(lon,lat)=>{const k=Math.round(lon*2e5)+','+Math.round(lat*2e5);let i=key.get(k);if(i!=null)return i;i=nodes.length;nodes.push([lon,lat]);adj.push([]);key.set(k,i);
