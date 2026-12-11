@@ -19,7 +19,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
     h+=`<div class="wb opt" style="left:${LBL}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
-    for(const i of gi)if(i.t)h+=wbox(i,y);y+=30}
+    for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LBL+420)h+=wbox(i,y);y+=30}
   if(!its.length&&c&&!c.travel){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
     h+=`<div class="wempty" style="left:${LBL}px;top:6px">Nothing planned in ${esc(c.name)} yet.<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;

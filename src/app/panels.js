@@ -89,7 +89,9 @@ function trainOpts(a,b){const pr=x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);c
   if(!r&&A&&B){const d=km(A,B);if(A.country==='China'&&B.country==='China')out.push({k:'fast',name:'G train · 2nd class',logo:'G',col:'#E8590C',amt:Math.max(20,Math.round(d*.5/5)*5),cur:'CNY',min:Math.round(d/250*60),note:'rough estimate from distance'});
     if(A.country==='Japan'&&B.country==='Japan')out.push({k:'fast',name:'Shinkansen · reserved',logo:'新',col:'#1E40AF',amt:Math.max(1000,Math.round(d*33/10)*10),cur:'JPY',min:Math.round(d/220*60),note:'rough estimate from distance'})}
   return out}
-PANELS.train=()=>{const f=UI.form;const a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const day=+(f.day||UI.day);const dep=toMin(f.dep||'08:00');
+// the day follows the from-station: the last day in that city (the day you leave it)
+function trainDayFor(code){const S=STA.get(code);if(!S)return null;const c=T.cities.find(x=>!x.travel&&(x.name===S.city||x.name.split(' · ').includes(S.city)||CITY_STA[x.name]===code));return c?cityStarts()[c.id]+c.nights:null}
+PANELS.train=()=>{const f=UI.form;if(f._dayFrom!==f.from){if(f._dayFrom!==undefined||!f.day){const d=trainDayFor(f.from);if(d)f.day=String(d)}f._dayFrom=f.from}const a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const day=+(f.day||UI.day);const dep=toMin(f.dep||'08:00');
   const sorted=opts.slice().sort(f.sort==='cheap'?(x,y)=>toCOP(x.amt,x.cur)-toCOP(y.amt,y.cur):(x,y)=>(x.min||999)-(y.min||999));const pick=f.pick||(sorted[0]&&sorted[0].k);
   const st=[...STA.values()].filter(s=>f.tab==='jp'?s.country==='Japan':f.tab==='es'?s.country==='Spain':s.country==='China'||s.country==='Hong Kong');
   const sel=(n,v)=>`<select data-f="${n}" data-rerender>${[...STA.values()].map(s=>`<option value="${s.code}" ${s.code===v?'selected':''}>${esc(s.name)} · ${esc(s.city)}</option>`).join('')}</select>`;
@@ -147,7 +149,7 @@ document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel=
   if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
 
 // ---------- PLACE: search Wikipedia, facts, put on a day ----------
-PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);UI.form={city:c&&!c.travel?c.id:T.cities.find(x=>!x.travel).id,q:'',res:null,pick:null,day:''};render();setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
+PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);const pc=c&&!c.travel?c:T.cities.find(x=>!x.travel);const ps=cityStarts()[pc.id];UI.form={city:pc.id,q:'',res:null,pick:null,day:String(UI.day>=ps&&UI.day<=ps+pc.nights?UI.day:ps)};render();setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
 async function wiki(params){const u='https://en.wikipedia.org/w/api.php?format=json&origin=*&'+new URLSearchParams(params);const r=await fetch(u);if(!r.ok)throw new Error('wiki');return r.json()}
 const WP={prop:'coordinates|pageimages|extracts|description',exintro:1,explaintext:1,exsentences:3,piprop:'thumbnail',pithumbsize:600,exlimit:20,pilimit:20,colimit:20};
 async function nearby(){const c=cityById(UI.form.city);if(!c||c.lat==null)return;UI.form.loading=true;
@@ -238,7 +240,8 @@ PANELS.voice=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   <div id="vitems">${voiceItems()}</div></div>
   <div class="pfoot"><div><div class="k">${its.filter(x=>x.on).length} items</div><b style="font-size:13px">${day?'Day '+day+' · '+fmtDay(day):'No date yet'}</b></div><span style="margin-left:auto"></span><button class="sec" data-act="vnote">Keep as a note</button><button class="pri" data-act="vadd" ${its.some(x=>x.on)?'':'disabled'}>Add ${its.filter(x=>x.on).length||''}</button></div>`};
 function voiceItems(){const its=VO.items;if(!its.length)return '';return `<div class="sl">Heard ${its.length} thing${its.length>1?'s':''}</div>`+its.map((x,k)=>{const K=KIND[x.kind]||KIND.other;return `<div class="vitem"><button class="cbx ${x.on?'on':''}" data-act="vtog" data-k="${k}">${x.on?ic('check',11,3):''}</button><span class="kc" style="background:${K.bg};color:${K.fg}">${ic(K.icon,12,2.2)}<span>${esc(x.title)}</span></span><span class="vw">${x.day?'Day '+x.day:'Day ?'}${x.t?' · '+x.t:''}</span><b class="vp">${x.price!=null?fmtN(toCOP(x.price,x.cur)):'<span class="np">no price</span>'}</b></div>`}).join('')}
-LIVE.voice=inp=>{VO.text=inp.value;VO.items=parseVoice(VO.text);$('#vitems').innerHTML=voiceItems()};
+LIVE.voice=inp=>{VO.text=inp.value;VO.items=parseVoice(VO.text);$('#vitems').innerHTML=voiceItems();
+  const n=VO.items.filter(x=>x.on).length,d=VO.items[0]&&VO.items[0].day||UI.day,f=$('#side .pfoot');if(f){f.querySelector('.k').textContent=n+' item'+(n===1?'':'s');f.querySelector('b').textContent=d?'Day '+d+' · '+fmtDay(d):'No date yet';const b=f.querySelector('[data-act=vadd]');b.disabled=!n;b.textContent=n?'Add '+n+' to Day '+d:'Add'}};
 Object.assign(ACT,{
   vrec:()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('This browser cannot listen; type instead.');return}
     if(VO.live){VO.rec&&VO.rec.stop();return}const r=new SR();r.lang=navigator.language&&navigator.language.startsWith('en')?'en-US':'es-CO';r.interimResults=true;r.continuous=true;let base=VO.text?VO.text+' ':'';

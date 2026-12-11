@@ -125,6 +125,6 @@ const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add
   ['stay','bed','#EDE9FE','#6D28D9','Stay','Propose places, vote, choose'],['place','sight','#DCFCE7','#15803D','Place','Find sights nearby, with photos'],
   ['photo','cam','#FDF2F8','#BE185D','Photos','Pin them to a place or a city'],['voice','mic','#FDF2F8','#BE185D','Say it','Talk, and it becomes items'],['todo','check','#F3F4F6','#374151','To-do','Things to book or prepare']];
 function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'Share';
-  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=ic('layers',20);$('#bMic').innerHTML=ic('mic',14,2.2);
+  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=`<span>${ic('layers',14,2.4)}</span>`;$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="panel" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
   $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}

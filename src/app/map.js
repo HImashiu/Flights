@@ -14,15 +14,18 @@ function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingCli
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
-    if(MAP.tool==='pen'){MAP.pen=[unscr(e.offsetX,e.offsetY)];el.setPointerCapture(e.pointerId);return}
-    if(MAP.tool==='note'||MAP.tool==='pin'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+    if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
+    if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     MAP.drag={x:e.clientX,y:e.clientY,cx:MAP.cx,cy:MAP.cy};moved=false;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
   el.addEventListener('pointermove',e=>{
     if(MAP.pen){MAP.pen.push(unscr(e.offsetX,e.offsetY));drawPenPreview();return}
     if(!MAP.drag)return;const W=mW();const dx=e.clientX-MAP.drag.x,dy=e.clientY-MAP.drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
     MAP.cx=MAP.drag.cx-dx/W;MAP.cy=MAP.drag.cy-dy/W;placeTerrain();MAP.ov.style.transform=`translate(${dx}px,${dy}px)`});
-  const end=e=>{if(MAP.pen){const pts=MAP.pen;MAP.pen=null;if(pts.length>2)change(()=>T.drawings.push({id:uid(),by:ME,pts:pts.map(p=>[+p[0].toFixed(4),+p[1].toFixed(4)])}),{text:'drew on the map'});return}
+  const end=e=>{if(MAP.pen){const pts=MAP.pen,kind=MAP.penKind||'pen';MAP.pen=null;const r4=p=>[+p[0].toFixed(4),+p[1].toFixed(4)];
+      if(kind==='area'){const a=pts[0],b=pts[pts.length-1];const r=km({lon:a[0],lat:a[1]},{lon:b[0],lat:b[1]});if(r<.05){drawMap();return}const label=prompt('Name this area',r<15?'Stay around here':'Explore here');if(label===null){drawMap();return}
+        change(()=>T.drawings.push({id:uid(),by:ME,kind:'area',c:r4(a),r:+r.toFixed(3),label,pts:[r4(a)]}),{text:'marked an area: '+label});return}
+      if(pts.length>2)change(()=>T.drawings.push({id:uid(),by:ME,kind,pts:(kind==='route'?pts.filter((p,k)=>k%3===0||k===pts.length-1):pts).map(r4)}),{text:kind==='route'?'drew a route':'drew on the map'});return}
     if(!MAP.drag)return;MAP.drag=null;el.classList.remove('drag');MAP.ov.style.transform='';drawMap();if(!moved){MAP.sel=null;closeCard();drawMap()}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
   el.addEventListener('wheel',e=>{if(e.target.closest('.side,.bsheet,.menu,.lpop,.ecard'))return;e.preventDefault();zoomAt(e.offsetX,e.offsetY,-e.deltaY*(e.ctrlKey?0.012:0.0025))},{passive:false});
@@ -70,7 +73,12 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // drawings
-  if(LAYERS.drawings)for(const d of T.drawings){const p=d.pts.map(q=>scr(q[0],q[1]));svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
+  if(LAYERS.drawings)for(const d of T.drawings){
+    if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
+      svg+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#3B82F6" fill-opacity=".16" stroke="#3B82F6" stroke-opacity=".5" stroke-width="1.5"/>`;html+=`<span class="alabel" style="left:${cx}px;top:${cy+rr+4}px" data-draw="${d.id}">${esc(d.label||'')}</span>`;continue}
+    const p=d.pts.map(q=>scr(q[0],q[1]));
+    if(d.kind==='route'){svg+=`<path d="${pathD(p)}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(p)}" stroke="#2563EB" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;const l=p[p.length-1];svg+=`<circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>`;continue}
+    svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
   const legs=routeLegs();
   for(const g of legs){const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
@@ -101,10 +109,12 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   if(LAYERS.photos&&catOn('photo')){for(const c of T.cities){if(c.travel)continue;const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));if(!ph.length)continue;
     const [x,y]=scr(c.lon,c.lat);if(!on(x,y))continue;html+=`<span class="phm" style="left:${x}px;top:${y-18}px" data-photos="${c.id}"><span class="phb"><img src="${esc(ph[0].p)}" alt="" loading="lazy"></span>${ph.length>1?`<span class="phn">${ph.length}</span>`:''}<span class="phcap">${esc(ph[0].i.title)}</span></span>`}}
   // notes on the map
-  if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
+  if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
 }
-function drawPenPreview(){const p=$('#penp');if(p&&MAP.pen)p.setAttribute('d',pathD(MAP.pen.map(q=>scr(q[0],q[1]))))}
-function addMapThing(tool,lon,lat){if(tool==='note'){const text=prompt('Note on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,text,lon,lat}),{text:'left a note: '+text})}
+function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
+  if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
+  p.setAttribute('stroke',MAP.penKind==='route'?'#2563EB':'#7C3AED');p.setAttribute('d',pathD(pts))}
+function addMapThing(tool,lon,lat){if(tool==='text'){const text=prompt('Text on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,kind:'text',text,lon,lat}),{text:'wrote on the map: '+text});return}if(tool==='note'){const text=prompt('Note on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,text,lon,lat}),{text:'left a note: '+text})}
   else{const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km({lat,lon},a)-km({lat,lon},b))[0];const it={id:uid(),kind:'place',title:'New place',city:near?near.id:null,dOff:null,lat,lon,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
     change(()=>T.items.push(it),{text:'dropped a pin'});MAP.tool='sel';renderTools();openEditor(it.id)}}
