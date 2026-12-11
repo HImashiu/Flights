@@ -80,7 +80,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
-  const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');if(phone)centerPill($('#scrub'));
+  const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(sc.clientWidth-32)):renderScrub();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
   if(UI.scope==='trip'){body.innerHTML=phone?tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
@@ -124,6 +124,16 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
   return `<div class="troute" style="--n:${n}">${h}</div>`}
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
+  // two fingers on the day strip: spread or pinch to scale the window, the middle between the fingers sets where it sits
+  let PZ=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  document.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;let k=null;for(const t of e.touches){const el=t.target.closest&&t.target.closest('.strk,.rstrip,#scrub');if(el){k=el.classList.contains('strk')?el:el.querySelector('.strk');if(k)break}}if(!k)return;D=null;const n=tripDays();
+    const w=UI.scope==='trip'?[1,n]:UI.scope==='day'?[UI.day,1]:UI.scope==='city'?(()=>{const c=cityOnDay(UI.day);return [cityStarts()[c.id],c.nights+1]})():[...UI.win];
+    PZ={k,n,d0:tdist(e.touches),len0:w[1],CW:k.offsetWidth/n,s:w[0],len:w[1]};$$('.swin,.sthumb',k).forEach(x=>x.classList.add('drag'));e.preventDefault()},{passive:false,capture:true});
+  document.addEventListener('touchmove',e=>{if(!PZ||e.touches.length!==2)return;e.preventDefault();const t=e.touches,b=PZ.k.getBoundingClientRect();
+    const len=clamp(Math.round(PZ.len0*tdist(t)/PZ.d0),1,PZ.n);const mid=((t[0].clientX+t[1].clientX)/2-b.left)/PZ.CW;const s=clamp(Math.round(mid-len/2)+1,1,PZ.n-len+1);PZ.s=s;PZ.len=len;
+    $$('.swin,.sthumb',PZ.k).forEach(x=>{x.style.left=(s-1)*PZ.CW+'px';x.style.width=len*PZ.CW+'px'})},{passive:false,capture:true});
+  document.addEventListener('touchend',e=>{if(!PZ||e.touches.length>=2)return;const p=PZ;PZ=null;window.JUSTDRAG=Date.now();$$('.swin,.sthumb',p.k).forEach(x=>x.classList.remove('drag'));
+    if(p.len>=p.n)UI.scope='trip';else if(p.len===1){UI.scope='day';UI.day=p.s}else{UI.scope='week';UI.win=[p.s,p.len];UI.day=p.s}setTimeout(render,200)},true);
   // phone route: drag a divider in the strip, swipe a stop left to remove, hold a stop to move it in the order
   let R=null;
   document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&!e.target.closest('.gbar')&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
