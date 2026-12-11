@@ -211,6 +211,8 @@ button.outline{background:#fff;border:1px solid var(--bd);color:var(--acc)}butto
 .fares{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}
 .fares .fh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13.5px;margin-bottom:6px}.fares .fh span{font-weight:400;font-size:11.5px;color:var(--mute)}
 .fares table+.fh{margin-top:14px}
+.fares .fk{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fares .fk span{font-size:11.5px;color:var(--mute)}.fares .fk .segb{height:30px;padding:0 12px;font-size:12.5px}
+.fares td b{display:block;font-weight:500}.fares td small{display:block;font-size:10.5px;color:var(--mute);margin-top:1px}
 .fares table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:12.5px}
 .fares th{font-weight:500;color:var(--soft);font-size:11px;padding:2px 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fares th.rh{text-align:left}
 .fares td{text-align:center;padding:6px 2px;border-radius:8px;background:var(--field);cursor:pointer;font-variant-numeric:tabular-nums}
@@ -319,10 +321,28 @@ const FARES=[
 ['TYO','KNZ',14380,'JPY','reserved seat'],['TYO','SDJ',11410,'JPY','reserved seat'],['NRS','TYO',3070,'JPY','reserved seat'],['NGY','KYO',5910,'JPY','reserved seat'],
 ['NGY','OSA',6680,'JPY','reserved seat'],['KYO','OSA',1450,'JPY','non-reserved'],['OSA','HIJ',10620,'JPY','reserved seat'],['TYO','FUK',23390,'JPY','reserved seat'],['NGY','HIJ',14380,'JPY','reserved seat'],['NGY','FUK',19390,'JPY','reserved seat'],['KYO','HIJ',11620,'JPY','reserved seat'],['KYO','FUK',16360,'JPY','reserved seat'],['HIJ','FUK',9350,'JPY','reserved seat'],['OSA','FUK',15600,'JPY','reserved seat'],
 ['MDA','BCS',30,'EUR','typical low fare'],['MDA','SVQ',30,'EUR','typical low fare'],['MDA','VLC',20,'EUR','typical low fare'],['MDA','AGM',35,'EUR','typical low fare']];
+// Approximate fastest travel times (minutes) for the reference fares above.
+const ETA={'BJS-SHH':258,'BJS-GZS':470,'BJS-SZN':510,'BJS-CDE':458,'BJS-CQN':470,'SHH-GZS':400,'SHH-SZN':420,'SHH-CDE':660,'SHH-CQN':540,'GZS-SZN':30,'GZS-CDE':420,'GZS-CQN':360,'SZN-CDE':470,'SZN-CQN':420,'CDE-CQN':65,
+  'TYO-NGY':95,'TYO-KYO':135,'TYO-OSA':150,'TYO-HIJ':235,'TYO-FUK':300,'TYO-KNZ':150,'TYO-SDJ':95,'NRS-TYO':55,'NGY-KYO':35,'NGY-OSA':50,'NGY-HIJ':135,'NGY-FUK':200,'KYO-OSA':15,'KYO-HIJ':100,'KYO-FUK':165,'OSA-HIJ':85,'OSA-FUK':150,'HIJ-FUK':65,
+  'MDA-BCS':150,'MDA-SVQ':150,'MDA-VLC':100,'MDA-AGM':160};
+// Cheapest ways between the same cities (approximate): in China slow overnight trains (hard sleeper, which also saves a hotel night) or hard seat;
+// in Japan there are no cheap long-distance trains, so overnight highway buses, or local trains for short hops. [from,to,price,currency,what,minutes]
+const CHEAP=[
+['BJS','SHH',304,'CNY','overnight train, hard sleeper',720],['BJS','GZS',451,'CNY','overnight train, hard sleeper',1260],['BJS','SZN',462,'CNY','overnight train, hard sleeper',1440],
+['BJS','CDE',418,'CNY','overnight train, hard sleeper',1620],['BJS','CQN',400,'CNY','overnight train, hard sleeper',1380],['SHH','GZS',371,'CNY','overnight train, hard sleeper',1140],
+['SHH','SZN',400,'CNY','overnight train, hard sleeper',1200],['SHH','CDE',450,'CNY','overnight train, hard sleeper',1800],['SHH','CQN',400,'CNY','overnight train, hard sleeper',1500],
+['GZS','SZN',60,'CNY','regular train, 2nd class',80],['GZS','CDE',380,'CNY','overnight train, hard sleeper',1620],['GZS','CQN',350,'CNY','overnight train, hard sleeper',1440],
+['SZN','CDE',400,'CNY','overnight train, hard sleeper',1800],['SZN','CQN',370,'CNY','overnight train, hard sleeper',1560],['CDE','CQN',46,'CNY','slow train, hard seat',240],
+['TYO','NGY',3500,'JPY','highway bus',360],['TYO','KYO',4500,'JPY','overnight bus',480],['TYO','OSA',4500,'JPY','overnight bus',510],['TYO','HIJ',7000,'JPY','overnight bus',720],['TYO','FUK',9000,'JPY','overnight bus',900],
+['NGY','KYO',2310,'JPY','local JR trains',130],['NGY','OSA',2500,'JPY','highway bus',180],['NGY','HIJ',6000,'JPY','overnight bus',540],['NGY','FUK',8000,'JPY','overnight bus',660],
+['KYO','OSA',580,'JPY','JR Special Rapid',29],['KYO','HIJ',4500,'JPY','highway bus',360],['KYO','FUK',6000,'JPY','overnight bus',600],['OSA','HIJ',4000,'JPY','highway bus',300],['OSA','FUK',5500,'JPY','overnight bus',570],['HIJ','FUK',4300,'JPY','highway bus',270]];
+let fareKind='fast';
 // Approximate units per 1 EUR
 const RATES={EUR:1,USD:1.10,MXN:20,COP:4500,ARS:1400,CLP:1050,PEN:4.1,GBP:0.85,CNY:7.9,JPY:165};
 // Known reference fare, else a rough distance-based estimate inside China (CN¥0.5 per straight-line km, 2nd class) or Japan (¥33 per km, reserved seat).
-function fareFor(a,b){const r=FARES.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));if(r)return {amt:r[2],cur:r[3],cls:r[4]+' (reference)',est:false};
+function fareFor(a,b,kind){const pr=x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);const t=ETA[a+'-'+b]||ETA[b+'-'+a]||null;
+  if(kind==='cheap'){const c=CHEAP.find(pr);if(c)return {amt:c[2],cur:c[3],cls:c[4]+' (approx.)',est:false,min:c[5],cheap:true}}
+  const r=FARES.find(pr);if(r)return {amt:r[2],cur:r[3],cls:(r[3]==='JPY'?'Shinkansen, ':r[3]==='CNY'?'high-speed, ':'')+r[4]+' (reference)',est:false,min:t};
   const A=ST.get(a)||AP.get(a),B=ST.get(b)||AP.get(b);if(!A||!B)return null;const cn=c=>c==='China'||c==='Hong Kong';const d=km(A,B);if(d<15)return null;
   if(cn(A.country)&&cn(B.country))return {amt:Math.max(20,Math.round(d*0.5/5)*5),cur:'CNY',cls:'2nd class, rough estimate from distance',est:true};
   if(A.country==='Japan'&&B.country==='Japan')return {amt:Math.max(1000,Math.round(d*33/10)*10),cur:'JPY',cls:'reserved seat, rough estimate from distance',est:true};
@@ -393,15 +413,20 @@ $('nights').addEventListener('input',()=>priceHint());
 const FT=['BJS','SHH','GZS','SZN','CDE','CQN'];
 const JT=['TYO','NGY','KYO','OSA','HIJ','FUK'];
 function drawFares(){const box=$('fareTable');box.hidden=mode!=='train';if(box.hidden)return;box.innerHTML='';
-  for(const [title,cls,set] of [['China high-speed fares','2nd class',FT],['Japan Shinkansen fares','reserved seat',JT]]){
-  const h=document.createElement('div');h.className='fh';h.textContent=title;const sm=document.createElement('span');sm.textContent=state.currency+', '+cls+', one way · click to use';h.appendChild(sm);box.appendChild(h);
+  const top=document.createElement('div');top.className='fk';top.innerHTML='<div class="seg"><button type="button" class="segb" data-k="fast">Fastest</button><button type="button" class="segb" data-k="cheap">Cheapest</button></div><span></span>';
+  top.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.k===fareKind);b.onclick=()=>{fareKind=b.dataset.k;drawFares();if(autoPrice||$('price').value==='')autoFare();else autoFare()}});
+  top.querySelector('span').textContent=fareKind==='fast'?'High-speed trains and Shinkansen':'Overnight trains in China, buses or local trains in Japan';box.appendChild(top);
+  for(const [title,cls,set] of [['China','2nd class / hard sleeper',FT],['Japan','reserved seat / bus',JT]]){
+  const h=document.createElement('div');h.className='fh';h.textContent=title;const sm=document.createElement('span');sm.textContent=state.currency+', one way, approx. time · click to use';h.appendChild(sm);box.appendChild(h);
   const t=document.createElement('table');const hr=t.insertRow();{const c0=document.createElement('th');c0.style.width='70px';hr.appendChild(c0)}
   for(const c of set){const th=document.createElement('th');th.textContent=ST.get(c).city;hr.appendChild(th)}
   for(const a of set){const r=t.insertRow();const th=document.createElement('th');th.className='rh';th.textContent=ST.get(a).city;r.appendChild(th);
     for(const b of set){const td=r.insertCell();if(a===b){td.className='x';td.textContent='·';continue}
-      const f=fareFor(a,b);if(!f){td.className='x';td.textContent='–';continue}const cv=conv(f.amt,f.cur,state.currency);td.textContent=cv!=null?(cv>=1e6?(cv/1e6).toFixed(2)+'M':Math.round(cv/1000)+'k'):f.amt;if(f.est)td.textContent+='*';
-      td.title=ST.get(a).city+' → '+ST.get(b).city+': '+fmtIn(f.amt,f.cur)+(cv!=null?' ≈ '+money(cv):'')+(f.est?' (estimate)':'');
-      td.onclick=()=>{$('from').value=a;$('to').value=b;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));if(typeof autoFare==='function')autoFare();if(itinReady)renderItin();$('date').focus()}}}
+      const f=fareFor(a,b,fareKind);if(!f){td.className='x';td.textContent='–';continue}const cv=conv(f.amt,f.cur,state.currency);
+      const pv=document.createElement('b');pv.textContent=(cv!=null?(cv>=1e6?(cv/1e6).toFixed(2)+'M':Math.round(cv/1000)+'k'):f.amt)+(f.est?'*':'');td.appendChild(pv);
+      if(f.min){const tm=document.createElement('small');tm.textContent=fmtMin(f.min).replace(' ','');td.appendChild(tm)}
+      td.title=ST.get(a).city+' → '+ST.get(b).city+': '+f.cls+' · '+fmtIn(f.amt,f.cur)+(cv!=null?' ≈ '+money(cv):'')+(f.min?' · about '+hrs(f.min):'');
+      td.onclick=()=>{$('from').value=a;$('to').value=b;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));autoPrice=true;autoFare();if(itinReady)renderItin();$('date').focus()}}}
   box.appendChild(t)}}
 function setMode(m){mode=m;document.querySelectorAll('.segb[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
 
@@ -410,9 +435,11 @@ function setMode(m){mode=m;document.querySelectorAll('.segb[data-mode]').forEach
   ['from','to'].forEach(k=>hint($(k),$(k+'Hint')));if(W)drawCities();}
 document.querySelectorAll('.segb[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);(mode==='stay'?$('stayCity'):$('from')).focus()});
 let autoPrice=false;
-function autoFare(){if(mode!=='train')return;const a=parseCode($('from').value),b=parseCode($('to').value);const fr=a&&b&&fareFor(a,b);
+function trainHint(){const a=parseCode($('from').value),b=parseCode($('to').value);const fr=a&&b&&fareFor(a,b,fareKind);if(!fr)return a&&b?'No reference fare for this pair. Enter the price.':'';const v=conv(fr.amt,fr.cur,state.currency);
+  return 'Reference fare '+(v!=null?money(v)+' ('+fmtIn(fr.amt,fr.cur)+')':fmtIn(fr.amt,fr.cur))+' · '+fr.cls+(fr.min?' · about '+hrs(fr.min):'')}
+function autoFare(){if(mode!=='train')return;const a=parseCode($('from').value),b=parseCode($('to').value);const fr=a&&b&&fareFor(a,b,fareKind);
   if(fr){const v=conv(fr.amt,fr.cur,state.currency);if($('price').value===''||autoPrice){setPrice(v==null?'':Math.round(v));autoPrice=true}
-    $('priceHint').textContent='Reference fare '+(v!=null?money(v)+' ('+fmtIn(fr.amt,fr.cur)+')':fmtIn(fr.amt,fr.cur))+' · '+fr.cls;}
+    $('priceHint').textContent='Reference fare '+(v!=null?money(v)+' ('+fmtIn(fr.amt,fr.cur)+')':fmtIn(fr.amt,fr.cur))+' · '+fr.cls+(fr.min?' · about '+hrs(fr.min):'');if(itinReady)itinInfo()}
   else if(a&&b){$('priceHint').textContent='No reference fare for this pair. Enter the price.'}}
 // Price entry: any currency, thousands separators, shortcuts like 2.45M or 850k; stored in the trip currency.
 function parseAmt(v){let s=String(v||'').trim().toLowerCase().replace(/\s|[a-z]{3}(?=\d)|[$€£¥]/g,'');if(!s)return null;let mul=1;
@@ -424,6 +451,7 @@ function parseAmt(v){let s=String(v||'').trim().toLowerCase().replace(/\s|[a-z]{
 function priceVal(){const n=parseAmt($('price').value);if(n==null||isNaN(n))return n;const v=conv(n,$('pcur').value,state.currency);return v==null?n:Math.round(v)}
 function priceHint(){const h=$('priceHint');const n=parseAmt($('price').value);h.classList.toggle('err',Number.isNaN(n));
   if(n==null){h.textContent='';return}if(Number.isNaN(n)){h.textContent='Type a number, e.g. 2.450.000 or 2.45M';return}
+  if(mode==='train'){const pc=$('pcur').value;h.textContent=pc!==state.currency?fmtIn(n,pc)+' ≈ '+money(priceVal())+' (approx. rate)':trainHint();return}
   const pc=$('pcur').value;if(mode==='stay'){const nn=Math.max(1,+$('nights').value||1),v=priceVal();h.textContent=v!=null&&!Number.isNaN(v)?'× '+nn+' night'+(nn>1?'s':'')+' = '+money(v*nn)+' in total':'';return}h.textContent=pc===state.currency?(/[km]/i.test($('price').value)?'= '+money(n):''):fmtIn(n,pc)+' ≈ '+money(priceVal())+' (approx. rate)'}
 function setPrice(v,cur){$('pcur').value=cur||state.currency;$('price').value=v===''||v==null?'':(+v).toLocaleString('en-US',{maximumFractionDigits:2});priceHint()}
 (function(){for(const c of Object.keys(RATES)){const o=document.createElement('option');o.textContent=c;$('pcur').appendChild(o)}$('pcur').value=state.currency})();
@@ -492,8 +520,10 @@ function render(){
       mn.title=(a1&&a2?(a1.city||a1.name)+' → '+(a2.city||a2.name)+' · '+num(km(a1,a2))+' km':'');
       const rt=document.createElement('div');rt.className='rt';const vs=(f.segs?f.segs.slice(0,-1).map(x=>x.to):(f.stops||[]).map(x=>x.code));rt.append(f.from+' → ');vs.forEach(c=>{const v=document.createElement('span');v.className='via';v.textContent=c+' → ';rt.appendChild(v)});rt.append(f.to);if(f.mode==='train'){const tg=document.createElement('span');tg.className='tag';tg.textContent='Train';rt.appendChild(tg)}
       const sub=document.createElement('div');sub.className='sub2';const stp=f.stops||[];
-      const parts=[f.fno,(f.dep||f.arr)?(f.dep||'?')+' → '+(f.arr||'?')+(f.arrDay?' +'+f.arrDay:'')+(f.total!=null?' ('+fmtMin(f.total)+')':''):'',stp.length?stp.length+' stop'+(stp.length>1?'s':'')+' '+stp.map(x=>x.code+(x.min!=null?' '+fmtMin(x.min):'')).join(', '):(f.stops&&f.dep?'nonstop':''),
+      const fe=f.mode==='train'?fareFor(f.from,f.to,f.kind):null,eA=fe&&fe.min&&f.dep&&!f.arr?(()=>{const m=tmin(f.dep)+fe.min,d=Math.floor(m/1440),x=m%1440;return '≈'+String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')+(d?' +'+d:'')})():null;
+      const parts=[f.fno,(f.dep||f.arr)?(f.dep||'?')+' → '+(f.arr||eA||'?')+(f.arrDay?' +'+f.arrDay:'')+(f.total!=null?' ('+fmtMin(f.total)+')':''):'',stp.length?stp.length+' stop'+(stp.length>1?'s':'')+' '+stp.map(x=>x.code+(x.min!=null?' '+fmtMin(x.min):'')).join(', '):(f.stops&&f.dep&&f.mode!=='train'?'nonstop':''),
         (f.days||[]).length?(f.days.length===7?'daily':WDL.filter(d=>f.days.includes(d)).map(d=>WD[d]).join(' ')):''].filter(Boolean);
+      if(fe&&fe.min&&!f.arr)parts.push('≈ '+fmtMin(fe.min))
       sub.textContent=parts.join(' · ')||(a1&&a2?(a1.city||a1.code)+' → '+(a2.city||a2.code):'');
       const src=document.createElement('div');src.className='src';
       const ref=(f.ref||'').replace(/(\d{4}-\d{2}-\d{2})/,m=>'· '+fmtDate(m)).replace(/^(est\.|ref\.) $/,m=>m==='est. '?'estimate':'reference fare');
@@ -535,8 +565,8 @@ $('f').addEventListener('submit',e=>{e.preventDefault();if(mode==='stay'){addSta
   if(from===to){$('toHint').textContent='From and To are the same';$('toHint').classList.add('err');$('to').focus();return}
   const pv=priceVal();if(Number.isNaN(pv)){priceHint();$('price').focus();return}
   const it=itinSave(from,to,$('date').dataset.iso||'');if(it.bad!=null){const ins=$('itin').querySelectorAll('.apin');if(ins[it.bad]){ins[it.bad].classList.add('bad');ins[it.bad].focus()}return}
-  let ref='';if(mode==='train'){const fr=fareFor(from,to);if(fr){const v=conv(fr.amt,fr.cur,state.currency);ref=(fr.est?'est. ':'ref. ')+(v!=null?money(v)+' ('+fmtIn(fr.amt,fr.cur)+')':fmtIn(fr.amt,fr.cur))}}
-  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value.replace(/,/g,'')||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').dataset.iso||'',fno:'',price:pv==null?'':pv,opt:editing?editing.opt:targetOpt(),dep:it.dep,arr:it.arr,arrDay:it.arrDay,total:it.total,stops:it.stops,segs:it.segs,days:getDays()};
+  let ref='';if(mode==='train'){const fr=fareFor(from,to,fareKind);if(fr){const v=conv(fr.amt,fr.cur,state.currency);ref=(fr.cheap?fr.cls.replace(' (approx.)','')+' · ':'')+(fr.est?'est. ':'ref. ')+(v!=null?money(v)+' ('+fmtIn(fr.amt,fr.cur)+')':fmtIn(fr.amt,fr.cur))}}
+  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value.replace(/,/g,'')||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').dataset.iso||'',fno:'',price:pv==null?'':pv,opt:editing?editing.opt:targetOpt(),dep:it.dep,arr:it.arr,arrDay:it.arrDay,total:it.total,kind:mode==='train'?fareKind:undefined,stops:it.stops,segs:it.segs,days:getDays()};
   if(it.segs)rec.fno=it.segs.map(g=>g.fno).filter(Boolean).join(' / ');
   if(editing){const i=state.flights.findIndex(x=>x.id===editing.id);if(i>=0)state.flights[i]=rec}else state.flights.push(rec);
   const keepOpt=rec.opt;stopEdit();if(focus!==keepOpt){focus=keepOpt;try{sessionStorage.setItem(LS+'.focus',focus)}catch(e){}}
@@ -554,13 +584,13 @@ function isStay(f){return f.mode==='stay'}
 function addDays(iso,n){const d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 // New flights go into the option selected in the list; with none selected they start a new option.
 // Stops typed as "IST 3h10, DOH 2h": airport code or city + layover (3h10, 3h 10m, 3:10, 190m, 2.5h).
-const fmtMin=m=>m==null?'':(m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m');
+function fmtMin(m){return m==null?'':(m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m')}
 // Itinerary builder. PTS = airports in order: [{ap,arr,dep,fno}]; fno = flight leaving that airport.
 // First/last airport live in #from/#to. Days (+1, +2) and durations are worked out from each airport's time zone.
 var itinReady;let PTS=[{ap:'',arr:'',dep:'',fno:''},{ap:'',arr:'',dep:'',fno:''}];
 const tmin=t=>{const m=(t||'').match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
 const fmtT=t=>{const m=tmin(t);return m==null?'':new Date(2000,0,1,Math.floor(m/60),m%60).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
-const hrs=m=>m==null?'':(m>=60?Math.floor(m/60)+' hr'+(m%60?' '+(m%60)+' min':''):m+' min');
+function hrs(m){return m==null?'':(m>=60?Math.floor(m/60)+' hr'+(m%60?' '+(m%60)+' min':''):m+' min')}
 function normT(v){v=(v||'').trim().toLowerCase().replace(/\s|\./g,'');if(!v)return '';const pm=/p/.test(v),am=/a/.test(v);v=v.replace(/[apm]/g,'');
   let h,m;const c=v.match(/^(\d{1,2})[:h]?(\d{2})?$/);if(c){h=+c[1];m=+(c[2]||0)}else{const d=v.match(/^(\d{1,2})(\d{2})$/);if(!d)return null;h=+d[1];m=+d[2]}
   if(pm&&h<12)h+=12;if(am&&h===12)h=0;if(h>23||m>59)return null;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
@@ -572,11 +602,11 @@ function tzOff(c,iso,m){const a=place(c,m);const tz=a&&(a.tz||(a.country==='Chin
   try{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d);const g=t=>+p.find(x=>x.type===t).value;
     o=Math.round((Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-d.getTime())/60000)}catch(e){}
   offC.set(k,o);return o}
-const estMin=(a,b,m)=>{const t=(m||mode)==='train',A=place(a,m),B=place(b,m);return A&&B?Math.round(km(A,B)/(t?250:830)*60+(t?10:30)):null};
+const estMin=(a,b,m,k)=>{const t=(m||mode)==='train';if(t&&a&&b){const fr=fareFor(a,b,k||fareKind);if(fr&&fr.min)return fr.min}const A=place(a,m),B=place(b,m);return A&&B?Math.round(km(A,B)/(t?250:830)*60+(t?10:30)):null};
 // Given airport codes and local times, work out arrival/departure days, flight times and layovers.
-function plan(codes,T,iso,m){const n=codes.length,o={day:[],dur:[],lay:[],est:[]};o.day[0]={dep:0};let u=null,cur=0;
+function plan(codes,T,iso,m,k){const n=codes.length,o={day:[],dur:[],lay:[],est:[]};o.day[0]={dep:0};let u=null,cur=0;
   const d0=tmin(T[0].dep),f0=tzOff(codes[0],iso,m);if(d0!=null&&f0!=null)u=d0-f0;
-  for(let i=0;i<n-1;i++){o.est[i]=estMin(codes[i],codes[i+1],m);o.day[i+1]={};const a=tmin(T[i+1].arr),fa=tzOff(codes[i+1],iso,m);let ad=null;
+  for(let i=0;i<n-1;i++){o.est[i]=estMin(codes[i],codes[i+1],m,k);o.day[i+1]={};const a=tmin(T[i+1].arr),fa=tzOff(codes[i+1],iso,m);let ad=null;
     if(u!=null&&a!=null&&fa!=null){let best=null;for(let d=-1;d<=4;d++){const dur=d*1440+a-fa-u;if(dur<10||dur>30*60)continue;const sc=o.est[i]!=null?Math.abs(dur-o.est[i]):dur;if(!best||sc<best.sc)best={d,dur,sc}}
       if(best){ad=best.d;o.dur[i]=best.dur;o.day[i+1].arr=ad}}
     u=null;if(i+1<n-1){const b=tmin(T[i+1].dep);if(a!=null&&b!=null){const lay=b>=a?b-a:b-a+1440;o.lay[i]=lay;if(ad!=null){const dd=ad+(b>=a?0:1);o.day[i+1].dep=dd;if(fa!=null)u=dd*1440+b-fa}}}}
@@ -626,7 +656,10 @@ function dragStart(e,row,from){if(mode==='train'&&PTS.length<2)return;e.preventD
 function codesNow(){syncEnds();return PTS.map(p=>apCode(p.ap))}
 function itinInfo(){const box=$('itin');if(!box.firstChild)return;const codes=codesNow();const o=plan(codes,PTS,$('date').dataset.iso||'');
   box.querySelectorAll('.ip').forEach((r,i)=>{const d=o.day[i]||{};const [a,b]=r.querySelectorAll('.tm i');if(a)a.textContent=d.arr>0?'+'+d.arr:d.arr<0?d.arr:'';if(b)b.textContent=i&&d.dep>0?'+'+d.dep:''});
-  box.querySelectorAll('.il .est').forEach((e,i)=>{const dur=o.dur[i];e.innerHTML=dur!=null?hrs(dur)+((o.day[i+1]||{}).arr>((o.day[i]||{}).dep||0)?' · Overnight':''):(o.est[i]!=null&&codes[i]&&codes[i+1]?'≈ '+hrs(o.est[i]):'')});
+  box.querySelectorAll('.il .est').forEach((e,i)=>{const dur=o.dur[i];if(dur!=null){e.innerHTML=hrs(dur)+((o.day[i+1]||{}).arr>((o.day[i]||{}).dep||0)?' · Overnight':'');return}
+    if(o.est[i]==null||!codes[i]||!codes[i+1]){e.textContent='';return}let t='≈ '+hrs(o.est[i]);const iso=$('date').dataset.iso||'',d=tmin(PTS[i].dep),fa=tzOff(codes[i],iso),fb=tzOff(codes[i+1],iso);
+    if(d!=null&&fa!=null&&fb!=null&&!PTS[i+1].arr){const dd=(o.day[i]||{}).dep||0,m=dd*1440+d-fa+o.est[i]+fb,day=Math.floor(m/1440),mm=((m%1440)+1440)%1440;t+=' · arrives ≈ '+String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')+(day>0?' +'+day:'')}
+    e.textContent=t});
   box.querySelectorAll('[data-lay]').forEach(l=>{const i=+l.dataset.lay;l.innerHTML=codes[i]?layText(o.lay[i-1],codes[i]):''});
   const t=box.querySelector('.itot');if(t)t.textContent=o.total!=null?'Total '+hrs(o.total):''}
 function itinFrom(f){const e=()=>({ap:'',arr:'',dep:'',fno:''});if(!f)return [e(),e()];
@@ -643,7 +676,7 @@ const getDays=()=>[...document.querySelectorAll('.dayb.on')].map(b=>+b.dataset.d
 const setDays=ds=>document.querySelectorAll('.dayb').forEach(b=>b.classList.toggle('on',(ds||[]).includes(+b.dataset.d)));
 const openLegs=new Set();
 // Google Flights-style itinerary for one flight, with real flight times from the airports' time zones.
-function timeline(f){const tl=document.createElement('div');tl.className='tl';const P2=itinFrom(f);const codes=P2.map(p=>p.ap);const o=plan(codes,P2,f.date||'',f.mode);
+function timeline(f){const tl=document.createElement('div');tl.className='tl';const P2=itinFrom(f);const codes=P2.map(p=>p.ap);const o=plan(codes,P2,f.date||'',f.mode,f.kind);
   const apName=c=>{const a=place(c,f.mode);return a?a.name+' ('+c+')':c};
   const tm=(t,d)=>t?fmtT(t)+(d?'<sup>'+(d>0?'+':'')+d+'</sup>':''):'<span style="color:#9aa0a6">time?</span>';
   for(let i=0;i<codes.length-1;i++){const dep=(o.day[i]||{}).dep,arr=(o.day[i+1]||{}).arr;
