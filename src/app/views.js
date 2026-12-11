@@ -83,14 +83,34 @@ const EXPLORE={Beijing:[['Forbidden City','place'],['Temple of Heaven','place'],
   Chengdu:[['Giant Panda Base','place'],['Jinli Street','walk'],['Sichuan opera','place'],['Hotpot dinner','food']],Chongqing:[['Hongyadong','walk'],['Liziba metro station','place'],['Yangtze cable car','place'],['Chongqing noodles','food']],
   Guangzhou:[['Canton Tower','place'],['Shamian Island','walk'],['Dim sum breakfast','food'],['Pearl River cruise','place']],'Osaka · Kyoto':[['Fushimi Inari','place'],['Arashiyama bamboo','walk'],['Dotonbori','food'],['Nara deer park','place']],
   Tokyo:[['Senso-ji','place'],['Shibuya Crossing','walk'],['teamLab Planets','place'],['Tsukiji outer market','food']]};
+// idea thumbnails: one Wikipedia lead image per title, kept in localStorage; grey tiles until they load
+const THUMB=(()=>{try{return JSON.parse(localStorage.getItem('trip-thumbs')||'{}')}catch(e){return {}}})();let thumbAsk=0;
+function loadThumbs(titles){const need=titles.filter(t=>!(t in THUMB));if(!need.length||thumbAsk)return;thumbAsk=1;
+  const run=async()=>{for(let k=0;k<need.length;k+=20){const part=need.slice(k,k+20);try{const j=await wiki({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'160',redirects:'1',titles:part.join('|')});
+      const map={};(j.query.normalized||[]).concat(j.query.redirects||[]).forEach(x=>map[x.to]=x.from);
+      part.forEach(t=>THUMB[t]='');Object.values(j.query.pages||{}).forEach(pg=>{let t=pg.title;while(map[t])t=map[t];if(pg.thumbnail)THUMB[t]=pg.thumbnail.source})}catch(e){thumbAsk=0;return}}
+    try{localStorage.setItem('trip-thumbs',JSON.stringify(THUMB))}catch(e){}thumbAsk=0;if(UI.view==='photos')renderPhotos()};run()}
+const WIKI_T={'Hutong walk':'Hutong','Peking duck dinner':'Peking duck','The Bund at night':'The Bund','Tianzifang lanes':'Tianzifang','Xiaolongbao lunch':'Xiaolongbao','Giant Panda Base':'Chengdu Research Base of Giant Panda Breeding','Jinli Street':'Jinli','Sichuan opera':'Sichuan opera','Hotpot dinner':'Hot pot','Liziba metro station':'Liziba station','Yangtze cable car':'Yangtze River Cableway','Chongqing noodles':'Chongqing noodles','Dim sum breakfast':'Dim sum','Pearl River cruise':'Pearl River','Fushimi Inari':'Fushimi Inari-taisha','Arashiyama bamboo':'Arashiyama','Nara deer park':'Nara Park','Shibuya Crossing':'Shibuya Crossing','Tsukiji outer market':'Tsukiji fish market','Senso-ji':'Sensō-ji','teamLab Planets':'TeamLab Planets'};
+const wkT=t=>WIKI_T[t]||t;
 function renderPhotos(){const el=$('#pview');if(UI.view!=='photos'){el.innerHTML='';return}const cs=T.cities.filter(c=>!c.travel);const f=UI.pv||'All';
-  const ph=T.items.filter(i=>(f==='All'||i.city===f)&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));
-  el.innerHTML=`<div class="pvh"><h2>How the trip will look</h2><div class="segs" style="margin-left:12px">${['All',...cs.map(c=>c.id)].map(k=>`<button class="${f===k?'on':''}" data-act="pvf" data-k="${k}">${k==='All'?'All':esc(cityById(k).name)}</button>`).join('')}</div><button class="pri sm" style="margin-left:auto" data-act="panel" data-p="photo">${ic('upload',13)} Add photos</button></div>
-  ${ph.length?`<div class="mason">${ph.map(x=>`<div class="mph" data-item="${x.i.id}"><img src="${esc(x.p)}" alt="${esc(x.i.title)}" loading="lazy"><div class="cap">${esc(x.i.title)}${dayOfItem(x.i)?' · Day '+dayOfItem(x.i):''}</div></div>`).join('')}</div>`:`<div class="empty">${ic('cam',26)}<b>No photos ${f==='All'?'yet':'for '+esc(cityById(f).name)+' yet'}</b>Add your own, paste a screenshot, or open a place: places found through Add a place bring a photo with them.</div>`}
-  <h2 style="font-size:18px;margin:26px 0 4px">Ideas to explore</h2><div class="k">One click puts an idea on No date yet in that city; drag it onto a day later.</div>
-  <div class="idg">${cs.filter(c=>f==='All'||c.id===f).map(c=>`<div class="idc"><div class="row"><span class="tdot" style="background:${c.color}"></span><b>${esc(c.name)}</b><span class="k" style="margin-left:auto">Day ${cityStarts()[c.id]}</span></div>
-  ${(EXPLORE[c.name]||[]).map(([t,k])=>{const has=T.items.some(i=>i.title.toLowerCase().includes(t.toLowerCase().split(' ')[0])&&i.city===c.id);const K=KIND[k];return `<div class="row"><span class="kc" style="background:${K.bg};color:${K.fg}">${ic(K.icon,12,2.2)}<span>${esc(t)}</span></span>${has?'<span class="k" style="margin-left:auto">in the trip</span>':`<button class="chip" style="margin-left:auto;height:26px" data-act="xidea" data-c="${c.id}" data-t="${esc(t)}" data-k="${k}">+ Idea</button>`}</div>`}).join('')}
-  <button class="chip" style="height:26px;align-self:flex-start" data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',12)} More near ${esc(c.name)}</button></div>`).join('')}</div>`}
+  const inF=id=>{const c=cityById(id);return f==='All'||id===f||(f==='Japan'&&c&&c.country==='Japan')};
+  const hasJp=cs.some(c=>c.country==='Japan');
+  const ph=T.items.filter(i=>inF(i.city)&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));
+  const allPh=T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0);
+  const idc=cs.filter(c=>inF(c.id));const nIdeas=idc.reduce((s,c)=>s+(EXPLORE[c.name]||[]).length,0);
+  loadThumbs(idc.flatMap(c=>(EXPLORE[c.name]||[]).map(([t])=>wkT(t))));
+  const chips=[['All','All'],...cs.filter(c=>c.country!=='Japan').map(c=>[c.id,c.name]),...(hasJp?[['Japan','Japan']]:[])];
+  el.innerHTML=`<div class="pvh"><div><h2>How the trip will look</h2><div class="k">${allPh} photo${allPh===1?'':'s'} from the ${nPeople()===3?'three':nPeople()} of you · ${nIdeas} ideas to explore</div></div>
+  <div class="pvchips">${chips.map(([k,n])=>`<button class="${f===k?'on':''}" data-act="pvf" data-k="${k}">${esc(n)}</button>`).join('')}</div><button class="pri sm" data-act="panel" data-p="photo">${ic('plus',13,2.4)} Add photos</button></div>
+  <div class="pvcols"><div class="pvl"><div class="sl">Your photos</div>
+  ${ph.length?`<div class="mason">${ph.map(x=>{const c=cityById(x.i.city);return `<div class="mph" data-item="${x.i.id}"><img src="${esc(x.p)}" alt="${esc(x.i.title)}" loading="lazy"><div class="cap"><b>${esc(x.i.title)}</b><small>${c?`<span class="tdot" style="background:${c.color}"></span>${esc(c.name)}`:''}${dayOfItem(x.i)?' · Day '+dayOfItem(x.i):''}</small>${x.i.by?`<span class="pav">${av(x.i.by,20)}</span>`:''}</div></div>`}).join('')}</div>`
+   :`<div class="empty">${ic('cam',26)}<b>No photos ${f==='All'?'yet':'here yet'}</b>Add your own, paste a screenshot, or open a place: places found through Add a place bring a photo with them.</div>`}</div>
+  <div class="pvr"><div class="sl">Ideas to explore · tap + to drop one in No date yet</div>
+  ${idc.map(c=>`<div class="idc"><div class="row"><b>${esc(c.name)}</b><span class="k">${(EXPLORE[c.name]||[]).length} of many · Day ${cityStarts()[c.id]}</span>
+    <button class="chip" style="margin-left:auto;height:24px" data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',11)} More</button></div>
+    <div class="idg2">${(EXPLORE[c.name]||[]).map(([t,k])=>{const has=T.items.some(i=>i.title.toLowerCase().includes(t.toLowerCase().split(' ')[0])&&i.city===c.id);const th=THUMB[wkT(t)];const K=KIND[k];
+      return `<div class="idi"><span class="th" style="${th?`background-image:url('${esc(th)}')`:`background:${K.bg};color:${K.fg}`}">${th?'':ic(K.icon,16,2)}</span><div><b>${esc(t)}</b>${has?'<span class="k">in the trip</span>':`<button class="chip xs" data-act="xidea" data-t="${esc(t)}" data-k="${k}" data-c="${c.id}">${ic('plus',11,2.6)} Idea</button>`}</div></div>`}).join('')}</div></div>`).join('')}
+  </div></div>`}
 Object.assign(ACT,{pvf:t=>{UI.pv=t.dataset.k;renderPhotos()},
   xidea:t=>{const it=newItem({kind:t.dataset.k,title:t.dataset.t,city:t.dataset.c});change(()=>T.items.push(it),{text:'added the idea '+it.title,ref:it.id});toast('Added to No date yet in '+cityById(t.dataset.c).name,true)}});
 
