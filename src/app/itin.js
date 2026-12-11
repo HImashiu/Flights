@@ -11,10 +11,18 @@ function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);c
   const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':K.fg;
   return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list){const L=[];const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),e=s+Math.max(i.dur||60,Math.round(80/ixW()*(H1-H0)));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
+// a soft grey path along the day: thin between things, swelling smoothly around each one
+function laneRiver(bx,cy){const x0=LBL,x1=LBL+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
+  const up=new Float32Array(n).fill(cy-base),dn=new Float32Array(n).fill(cy+base);
+  for(const [a,b,t,bt] of bx){const i0=Math.max(0,Math.floor((a-reach-x0)/S)),i1=Math.min(n-1,Math.ceil((b+reach-x0)/S));for(let k=i0;k<=i1;k++){up[k]=Math.min(up[k],t-pad);dn[k]=Math.max(dn[k],bt+pad)}}
+  const blur=(A,r)=>{for(let p=0;p<3;p++){const B=Float32Array.from(A);for(let k=0;k<n;k++){let s=0,c=0;for(let j=Math.max(0,k-r);j<=Math.min(n-1,k+r);j++){s+=B[j];c++}A[k]=s/c}}};blur(up,4);blur(dn,4);
+  const P=(A,rev)=>{const idx=[...Array(n).keys()];if(rev)idx.reverse();return idx.map(k=>`${(x0+k*S).toFixed(1)},${A[k].toFixed(1)}`).join(' L')};
+  return `<svg class="lriver" width="${x1+8}" height="${Math.max(...dn)+8}" aria-hidden="true"><path d="M${x0},${cy} L${P(up)} L${x1},${cy} L${P(dn,1)} Z" /></svg>`}
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options);
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
-  let y=8,h='';for(const i of main)h+=wbox(i,y+at.get(i.id)*30);y+=lanes*30;
+  let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*30;bx.push([x,x+w,t,t+26]);h+=wbox(i,t)}
+  h=laneRiver(bx,y+13)+h;y+=lanes*30;
   if(untimed.length){let x=LBL;for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=30}
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
@@ -63,7 +71,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:8px auto 0"></div>
 <div class="ihd"><button class="ib" style="border:1px solid #e5e7eb;border-radius:50%" data-act="itin" aria-label="Close the itinerary">${ic('down',18,2.5)}</button>
-<div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span><span>Drag to move · drag the end to stretch · click to edit</span></div></div>
+<div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;

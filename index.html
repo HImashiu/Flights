@@ -623,6 +623,22 @@ a.chip{text-decoration:none;color:#111827}
 .tdadd{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.09);color:#6b7280}.tdadd input{flex:1;border:0;outline:0;font:inherit;font-size:13px;background:none}
 .tdempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px;background:#fff;border-radius:18px;color:#6b7280}.tdempty b{color:#111827}
 
+/* street tiles */
+.tiles{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s}
+.tiles .tile{position:absolute;left:0;top:0;width:256px;height:256px;transform-origin:0 0;opacity:0;transition:opacity .2s;user-select:none;will-change:transform}
+.tiles .tile.in{opacity:1}
+.attrib{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:#6b7280;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;z-index:5;display:none}.attrib a{color:inherit;text-decoration:none}
+.map.street .attrib{display:block}
+@media (max-width:820px){.attrib{bottom:auto;top:62px;right:8px}}
+
+.ipin.big{border:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:10px;box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(16,24,40,.25)}
+.ilbl{position:absolute;transform:translateY(-50%);margin-left:20px;background:#fff;border-radius:9px;padding:3px 8px 4px;box-shadow:0 1px 4px rgba(16,24,40,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;z-index:3;pointer-events:auto;cursor:pointer;box-sizing:border-box}
+.ilbl.l{transform:translate(-100%,-50%);margin-left:-20px}
+.ilbl b{display:block;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}.ilbl small{display:block;font-size:9.5px;color:#6b7280;font-weight:600}
+
+.lriver{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.lriver path{fill:#ECEEF1;stroke:none}
+.wrow.cur .lriver path{fill:#F3E7DA}
+
 </style>
 </head>
 <body>
@@ -649,6 +665,7 @@ a.chip{text-decoration:none;color:#111827}
 
   <main class="map" id="map">
     <img class="terr" id="terr" src="terrain.webp" alt="" draggable="false">
+    <div class="tiles" id="tiles"></div><div class="attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div>
     <div class="ov" id="ov"></div>
     <div class="ccard hide" id="ccard"></div>
   </main>
@@ -1049,7 +1066,7 @@ function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingCli
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     MAP.drag={x:e.clientX,y:e.clientY,cx:MAP.cx,cy:MAP.cy};moved=false;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
@@ -1064,13 +1081,31 @@ function initMap(){
     if(!MAP.drag)return;MAP.drag=null;el.classList.remove('drag');MAP.ov.style.transform='';drawMap();if(!moved){MAP.sel=null;closeCard();drawMap()}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
   el.addEventListener('wheel',e=>{if(e.target.closest('.side,.bsheet,.menu,.lpop,.ecard'))return;e.preventDefault();zoomAt(e.offsetX,e.offsetY,-e.deltaY*(e.ctrlKey?0.012:0.0025))},{passive:false});
-  let pinch=null;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoomAt(el.clientWidth/2,el.clientHeight/2,Math.log2(d/pinch));pinch=d}},{passive:true});
+  let pinch=null;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const rr=el.getBoundingClientRect();if(pinch)zoomAt((e.touches[0].clientX+e.touches[1].clientX)/2-rr.left,(e.touches[0].clientY+e.touches[1].clientY)/2-rr.top,Math.log2(d/pinch));pinch=d}},{passive:true});
   el.addEventListener('touchend',()=>pinch=null);
   window.addEventListener('resize',()=>drawMap());
 }
-let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,10);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
+let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,17.5);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
   if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()})}
-function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`}
+function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`;placeTiles(r)}
+// ---------- street tiles: fade in over the terrain when zoomed into a city ----------
+const TILES={el:null,imgs:new Map(),tz:-1};
+const TILE_SRC=(z,x,y)=>`https://${'abcd'[(x+y)%4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}${devicePixelRatio>1?'@2x':''}.png`;
+const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+function placeTiles(r){const L=TILES.el||(TILES.el=document.getElementById('tiles'));if(!L)return;
+  const op=clamp((MAP.z-5.6)/1.4,0,1);L.style.opacity=op;MAP.el.classList.toggle('street',op>0);if(!op){if(TILES.imgs.size){TILES.imgs.forEach(i=>i.remove());TILES.imgs.clear()}return}
+  const tz=clamp(Math.floor(MAP.z+.35),3,19),n=2**tz,ts=256*2**(MAP.z-tz),W=mW();const ox=-MAP.cx*W+r.width/2,oy=-MAP.cy*W+r.height/2;
+  const x0=Math.floor(-ox/ts),x1=Math.floor((r.width-ox)/ts),y0=Math.max(0,Math.floor(-oy/ts)),y1=Math.min(n-1,Math.floor((r.height-oy)/ts));
+  const want=new Set();let pending=0;
+  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n,k=tz+'/'+tx+'/'+ty;want.add(k);let im=TILES.imgs.get(k);
+    if(!im){im=new Image();im.alt='';im.draggable=false;im.className='tile';im.decoding='async';im.dataset.z=tz;im.onload=()=>{im.classList.add('in');if(TILES.tz===tz)sweep()};im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=TILE_ALT(tz,wx,ty)}};im.src=TILE_SRC(tz,wx,ty);L.appendChild(im);TILES.imgs.set(k,im)}
+    if(!im.complete)pending++;im.style.zIndex=20;im.style.transform=`translate(${tx*ts+ox}px,${ty*ts+oy}px) scale(${ts/256})`}
+  // older tiles stay underneath until the new ones have loaded, so zooming never flashes the blurry terrain
+  TILES.imgs.forEach((im,k)=>{if(want.has(k))return;const z=+im.dataset.z,[,X,Y]=k.split('/').map(Number),s2=256*2**(MAP.z-z);
+    im.style.zIndex=10-Math.abs(z-tz);im.style.transform=`translate(${X*s2+ox}px,${Y*s2+oy}px) scale(${s2/256})`});
+  TILES.tz=tz;TILES.want=want;if(!pending)sweep()}
+function sweep(){const w=TILES.want;if(!w)return;for(const k of w){const im=TILES.imgs.get(k);if(im&&!im.complete)return}
+  TILES.imgs.forEach((im,k)=>{if(!w.has(k)){im.remove();TILES.imgs.delete(k)}})}
 
 // ---------- rail paths (OSM high-speed lines, from the first version) ----------
 const RAILL=(typeof RAILD!=='undefined'?RAILD.lines||[]:[]).map(f=>{const c=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];c.push([x/1000,y/1000])}return c});
@@ -1129,8 +1164,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
       RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
   // other flights in the plan that are not city-to-city (the way in and out)
-  const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
-    const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(34,pf[1]-220)];
+  const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')&&MAP.z<7.5){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
+    const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(innerWidth<=820?96:34,pf[1]-220)];
     svg+=`<path d="${pathD(arc(p0,pf,.1))}" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/><path d="${pathD(arc(p0,pf,.1))}" stroke="#2563EB" stroke-width="3" fill="none" stroke-dasharray="8 7"/>`;
     html+=`<span class="edgechip" style="left:${p0[0]-40}px;top:${p0[1]-16}px" data-open="flight">${ic('plane',12,2.2)}from Bogotá · ${L.length} flight${L.length===1?'':'s'} · ${fmtN(tot)}</span>`}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
@@ -1159,8 +1194,11 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   for(const rb of RBS){const r=[rb.x-15,rb.y-15,rb.x+15,rb.y+15];if(rb.h.includes('ppill')||free(r)){placed.push(r);html+=rb.h}}
   // places with coordinates, zoomed in, where there is room
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
-    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const r=[x-14,y-14,x+14,y+14];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
-    html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
+    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
+    html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;
+    if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
+      const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
@@ -1452,10 +1490,18 @@ function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);c
   const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':K.fg;
   return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list){const L=[];const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),e=s+Math.max(i.dur||60,Math.round(80/ixW()*(H1-H0)));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
+// a soft grey path along the day: thin between things, swelling smoothly around each one
+function laneRiver(bx,cy){const x0=LBL,x1=LBL+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
+  const up=new Float32Array(n).fill(cy-base),dn=new Float32Array(n).fill(cy+base);
+  for(const [a,b,t,bt] of bx){const i0=Math.max(0,Math.floor((a-reach-x0)/S)),i1=Math.min(n-1,Math.ceil((b+reach-x0)/S));for(let k=i0;k<=i1;k++){up[k]=Math.min(up[k],t-pad);dn[k]=Math.max(dn[k],bt+pad)}}
+  const blur=(A,r)=>{for(let p=0;p<3;p++){const B=Float32Array.from(A);for(let k=0;k<n;k++){let s=0,c=0;for(let j=Math.max(0,k-r);j<=Math.min(n-1,k+r);j++){s+=B[j];c++}A[k]=s/c}}};blur(up,4);blur(dn,4);
+  const P=(A,rev)=>{const idx=[...Array(n).keys()];if(rev)idx.reverse();return idx.map(k=>`${(x0+k*S).toFixed(1)},${A[k].toFixed(1)}`).join(' L')};
+  return `<svg class="lriver" width="${x1+8}" height="${Math.max(...dn)+8}" aria-hidden="true"><path d="M${x0},${cy} L${P(up)} L${x1},${cy} L${P(dn,1)} Z" /></svg>`}
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options);
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
-  let y=8,h='';for(const i of main)h+=wbox(i,y+at.get(i.id)*30);y+=lanes*30;
+  let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*30;bx.push([x,x+w,t,t+26]);h+=wbox(i,t)}
+  h=laneRiver(bx,y+13)+h;y+=lanes*30;
   if(untimed.length){let x=LBL;for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=30}
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
@@ -1504,7 +1550,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:8px auto 0"></div>
 <div class="ihd"><button class="ib" style="border:1px solid #e5e7eb;border-radius:50%" data-act="itin" aria-label="Close the itinerary">${ic('down',18,2.5)}</button>
-<div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span><span>Drag to move · drag the end to stretch · click to edit</span></div></div>
+<div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;

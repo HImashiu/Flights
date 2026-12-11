@@ -14,7 +14,7 @@ function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingCli
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     MAP.drag={x:e.clientX,y:e.clientY,cx:MAP.cx,cy:MAP.cy};moved=false;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
@@ -29,13 +29,31 @@ function initMap(){
     if(!MAP.drag)return;MAP.drag=null;el.classList.remove('drag');MAP.ov.style.transform='';drawMap();if(!moved){MAP.sel=null;closeCard();drawMap()}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
   el.addEventListener('wheel',e=>{if(e.target.closest('.side,.bsheet,.menu,.lpop,.ecard'))return;e.preventDefault();zoomAt(e.offsetX,e.offsetY,-e.deltaY*(e.ctrlKey?0.012:0.0025))},{passive:false});
-  let pinch=null;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoomAt(el.clientWidth/2,el.clientHeight/2,Math.log2(d/pinch));pinch=d}},{passive:true});
+  let pinch=null;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const rr=el.getBoundingClientRect();if(pinch)zoomAt((e.touches[0].clientX+e.touches[1].clientX)/2-rr.left,(e.touches[0].clientY+e.touches[1].clientY)/2-rr.top,Math.log2(d/pinch));pinch=d}},{passive:true});
   el.addEventListener('touchend',()=>pinch=null);
   window.addEventListener('resize',()=>drawMap());
 }
-let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,10);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
+let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,17.5);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
   if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()})}
-function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`}
+function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`;placeTiles(r)}
+// ---------- street tiles: fade in over the terrain when zoomed into a city ----------
+const TILES={el:null,imgs:new Map(),tz:-1};
+const TILE_SRC=(z,x,y)=>`https://${'abcd'[(x+y)%4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}${devicePixelRatio>1?'@2x':''}.png`;
+const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+function placeTiles(r){const L=TILES.el||(TILES.el=document.getElementById('tiles'));if(!L)return;
+  const op=clamp((MAP.z-5.6)/1.4,0,1);L.style.opacity=op;MAP.el.classList.toggle('street',op>0);if(!op){if(TILES.imgs.size){TILES.imgs.forEach(i=>i.remove());TILES.imgs.clear()}return}
+  const tz=clamp(Math.floor(MAP.z+.35),3,19),n=2**tz,ts=256*2**(MAP.z-tz),W=mW();const ox=-MAP.cx*W+r.width/2,oy=-MAP.cy*W+r.height/2;
+  const x0=Math.floor(-ox/ts),x1=Math.floor((r.width-ox)/ts),y0=Math.max(0,Math.floor(-oy/ts)),y1=Math.min(n-1,Math.floor((r.height-oy)/ts));
+  const want=new Set();let pending=0;
+  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n,k=tz+'/'+tx+'/'+ty;want.add(k);let im=TILES.imgs.get(k);
+    if(!im){im=new Image();im.alt='';im.draggable=false;im.className='tile';im.decoding='async';im.dataset.z=tz;im.onload=()=>{im.classList.add('in');if(TILES.tz===tz)sweep()};im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=TILE_ALT(tz,wx,ty)}};im.src=TILE_SRC(tz,wx,ty);L.appendChild(im);TILES.imgs.set(k,im)}
+    if(!im.complete)pending++;im.style.zIndex=20;im.style.transform=`translate(${tx*ts+ox}px,${ty*ts+oy}px) scale(${ts/256})`}
+  // older tiles stay underneath until the new ones have loaded, so zooming never flashes the blurry terrain
+  TILES.imgs.forEach((im,k)=>{if(want.has(k))return;const z=+im.dataset.z,[,X,Y]=k.split('/').map(Number),s2=256*2**(MAP.z-z);
+    im.style.zIndex=10-Math.abs(z-tz);im.style.transform=`translate(${X*s2+ox}px,${Y*s2+oy}px) scale(${s2/256})`});
+  TILES.tz=tz;TILES.want=want;if(!pending)sweep()}
+function sweep(){const w=TILES.want;if(!w)return;for(const k of w){const im=TILES.imgs.get(k);if(im&&!im.complete)return}
+  TILES.imgs.forEach((im,k)=>{if(!w.has(k)){im.remove();TILES.imgs.delete(k)}})}
 
 // ---------- rail paths (OSM high-speed lines, from the first version) ----------
 const RAILL=(typeof RAILD!=='undefined'?RAILD.lines||[]:[]).map(f=>{const c=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];c.push([x/1000,y/1000])}return c});
@@ -94,8 +112,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
       RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
   // other flights in the plan that are not city-to-city (the way in and out)
-  const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
-    const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(34,pf[1]-220)];
+  const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')&&MAP.z<7.5){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
+    const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(innerWidth<=820?96:34,pf[1]-220)];
     svg+=`<path d="${pathD(arc(p0,pf,.1))}" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/><path d="${pathD(arc(p0,pf,.1))}" stroke="#2563EB" stroke-width="3" fill="none" stroke-dasharray="8 7"/>`;
     html+=`<span class="edgechip" style="left:${p0[0]-40}px;top:${p0[1]-16}px" data-open="flight">${ic('plane',12,2.2)}from Bogotá · ${L.length} flight${L.length===1?'':'s'} · ${fmtN(tot)}</span>`}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
@@ -124,8 +142,11 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   for(const rb of RBS){const r=[rb.x-15,rb.y-15,rb.x+15,rb.y+15];if(rb.h.includes('ppill')||free(r)){placed.push(r);html+=rb.h}}
   // places with coordinates, zoomed in, where there is room
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
-    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const r=[x-14,y-14,x+14,y+14];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
-    html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
+    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
+    html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;
+    if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
+      const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;

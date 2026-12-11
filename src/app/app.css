@@ -612,3 +612,19 @@ a.chip{text-decoration:none;color:#111827}
 .today .bar{height:7px;border-radius:4px;background:#EEF0F2;overflow:hidden}.today .bar i{display:block;height:100%;background:#E8590C;border-radius:4px}
 .tdadd{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.09);color:#6b7280}.tdadd input{flex:1;border:0;outline:0;font:inherit;font-size:13px;background:none}
 .tdempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px;background:#fff;border-radius:18px;color:#6b7280}.tdempty b{color:#111827}
+
+/* street tiles */
+.tiles{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s}
+.tiles .tile{position:absolute;left:0;top:0;width:256px;height:256px;transform-origin:0 0;opacity:0;transition:opacity .2s;user-select:none;will-change:transform}
+.tiles .tile.in{opacity:1}
+.attrib{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:#6b7280;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;z-index:5;display:none}.attrib a{color:inherit;text-decoration:none}
+.map.street .attrib{display:block}
+@media (max-width:820px){.attrib{bottom:auto;top:62px;right:8px}}
+
+.ipin.big{border:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:10px;box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(16,24,40,.25)}
+.ilbl{position:absolute;transform:translateY(-50%);margin-left:20px;background:#fff;border-radius:9px;padding:3px 8px 4px;box-shadow:0 1px 4px rgba(16,24,40,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;z-index:3;pointer-events:auto;cursor:pointer;box-sizing:border-box}
+.ilbl.l{transform:translate(-100%,-50%);margin-left:-20px}
+.ilbl b{display:block;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}.ilbl small{display:block;font-size:9.5px;color:#6b7280;font-weight:600}
+
+.lriver{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.lriver path{fill:#ECEEF1;stroke:none}
+.wrow.cur .lriver path{fill:#F3E7DA}
