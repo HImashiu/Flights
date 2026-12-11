@@ -87,7 +87,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
       html+=sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`}}
   // other flights in the plan that are not city-to-city (the way in and out)
   const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
-    const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(10,pf[0]-260),Math.max(10,pf[1]-220)];
+    const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(34,pf[1]-220)];
     svg+=`<path d="${pathD(arc(p0,pf,.1))}" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/><path d="${pathD(arc(p0,pf,.1))}" stroke="#2563EB" stroke-width="3" fill="none" stroke-dasharray="8 7"/>`;
     html+=`<span class="edgechip" style="left:${p0[0]-40}px;top:${p0[1]-16}px" data-open="flight">${ic('plane',12,2.2)}from Bogotá · ${L.length} flight${L.length===1?'':'s'} · ${fmtN(tot)}</span>`}
   // city pins

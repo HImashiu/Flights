@@ -434,3 +434,4 @@ a.chip{text-decoration:none;color:#111827}
   .mgap{padding-left:104px}
   .mrow2 .kc{max-width:100%}
 }
+.facts2 input::placeholder,.fd input::placeholder{color:#9ca3af;font-weight:500}
