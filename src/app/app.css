@@ -729,6 +729,12 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .tssum em{display:none}
   .tssum~.hint{display:none}
   .tsc+.gr{padding:8px 14px 0}
+  /* the chart grows to fill the sheet, so nothing is left blank under the totals */
+  #itin .ibody>.tshape{flex:1 0 auto}
+  .tshape .tsc{flex:1 0 auto;display:flex;flex-direction:column}
+  .tsc>.gr[data-city-row]{flex:1 0 46px;max-height:80px;height:auto}
+  .tsc>.gr[data-city-row] .gt{height:auto;align-self:stretch}
+  .tsc>.gr[data-city-row] .gbar{top:50%;margin-top:-14px}
 }
 }
 

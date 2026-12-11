@@ -60,7 +60,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
   <div><small>Each person</small><b>${fmtN(te.total)}</b><em>moving ${fmtN(te.moves+te.est)} · stays ${fmtN(te.stays)} · food ${fmtN(te.food)} · other ${fmtN(te.other)}</em></div>
   <div class="${over>0?'over':'under'}"><small>${over>0?'Over budget':'Left in budget'}</small><b>${fmtN(Math.abs(over))}</b><em>${over>0?'≈ estimates in grey count too':'≈ room for '+Math.floor(-over/((T.stayRate.China||150000)+(T.food.perDay||0)))+' more nights in China'}</em></div></div>
   <div class="hint" style="margin-top:8px">${ic('info',13)}<span>Only <b>${fmtDay(1)}</b> is fixed. Change nights with − and +, or drag the end of a bar: every date after it moves, and things planned in a city move with it. Grey prices with ≈ come from the fare tables and typical stay prices until you choose a real one.</span></div>`;
-  return `<div style="display:flex;flex-direction:column;gap:2px">${h}</div>`}
+  return `<div class="tshape" style="display:flex;flex-direction:column;gap:2px">${h}</div>`}
 function renderScrub(){const n=tripDays();const w=$('#ibody')?$('#ibody').clientWidth:900;const CW=w/n;const st=cityStarts();
   let h='<div class="strk">';for(let d=1;d<=n;d++){const c=cityOnDay(d);h+=`<span class="scd" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small><i style="background:${c?c.color:'#e5e7eb'}"></i></span>`}
   let s,len;if(UI.scope==='day'){s=UI.day;len=1}else if(UI.scope==='city'){const c=cityOnDay(UI.day);s=st[c.id];len=c.nights+1}else if(UI.scope==='trip'){s=1;len=n}else{[s,len]=UI.win}
