@@ -5,12 +5,22 @@ const OFM='https://tiles.openfreemap.org';
 // road widths at zoom 16 (casing, fill), as on the hand-drawn board
 const RW={motorway:[32,23],trunk:[26,18],primary:[21,14.5],secondary:[17,11.5],tertiary:[15,10],minor:[13,8.6],service:[7.5,4.6],ramp:[15,10]};
 const RMIN={motorway:5,trunk:6,primary:8,secondary:10,tertiary:11,minor:12.5,service:14,ramp:12};
-const PLACEF=['match',['get','class'],['city','town','suburb','neighbourhood','quarter'],true,false];
+let ROADF=true;const PLACEF=['match',['get','class'],['city','town','suburb','neighbourhood','quarter'],true,false];
 // the trip's stations sit where the map would print those cities' names: leave a clear ring round each, sized for the zoom
-let AVOIDK='';function avoidStations(map,pts){const k=pts.map(p=>p.join()).join(';');if(!map||k===AVOIDK||!map.isStyleLoaded())return;AVOIDK=k;
-  const ring=(r)=>({type:'MultiPolygon',coordinates:pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]})});
-  const f=r=>['all',PLACEF,['!',['within',{type:'Feature',properties:{},geometry:ring(r)}]]];
-  map.setFilter('place-label',pts.length?['step',['zoom'],f(2.6),5,f(1.3),6,f(.55),7.5,f(.25),9,PLACEF]:PLACEF)}
+// The trip's stations and tags sit where the map would print its own names: those names give way.
+// Stations get a clear ring sized for the zoom; tags and pills get their box, refreshed a moment after the map stops moving.
+let AVOID={pts:[],rects:[],k:'',t:0};
+function avoidStations(map,pts){AVOID.pts=pts;applyAvoid(map)}
+function hideUnder(map,rects){AVOID.rects=rects;clearTimeout(AVOID.t);AVOID.t=setTimeout(()=>applyAvoid(map),160)}
+function applyAvoid(map){if(!map||!map.isStyleLoaded())return;const {pts,rects}=AVOID;
+  const k=pts.map(p=>p.join()).join(';')+'|'+rects.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';');if(k===AVOID.k)return;AVOID.k=k;
+  const ring=r=>pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]});
+  const boxes=rects.map(([[x0,y0],[x1,y1]])=>[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]);
+  const out=polys=>polys.length?['!',['within',{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:polys}}]]:true;
+  const f=(base,r)=>['all',base,out(r==null?boxes:ring(r).concat(boxes))];
+  map.setFilter('place-label',pts.length?['step',['zoom'],f(PLACEF,2.6),5,f(PLACEF,1.3),6,f(PLACEF,.55),7.5,f(PLACEF,.25),9,f(PLACEF)]:f(PLACEF));
+  map.setFilter('water-label',f(true));
+}
 function gameStyle(){const ph=innerWidth<=820;
   const L=[],cls=['match',['get','class'],['motorway'],'motorway',['trunk'],'trunk',['primary'],'primary',['secondary'],'secondary',['tertiary'],'tertiary',['minor'],'minor',['service'],'service','other'];
   const latin=['upcase',['coalesce',['get','name:latin'],['get','name:en'],['get','name']]];
@@ -63,7 +73,8 @@ function gameStyle(){const ph=innerWidth<=820;
   rl('br-fill',lvl.bridge,{'line-color':MS.fill,'line-width':W(1)});
   // labels: small letter-spaced capitals
   const hasLatin=['any',['has','name:latin'],['has','name:en']];
-  L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]],
+  ROADF=['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]];
+  L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:ROADF,
     layout:{'symbol-placement':'line','text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13,8,17,10.5],'text-letter-spacing':.14,'symbol-spacing':260,'text-max-angle':30,'text-padding':12},
     paint:{'text-color':MS.label,'text-halo-color':MS.fill,'text-halo-width':1}});
   L.push({id:'water-label',type:'symbol',source:'o','source-layer':'water_name',minzoom:ph?5:3,layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':11,'text-letter-spacing':.3},paint:{'text-color':MS.wlabel}});

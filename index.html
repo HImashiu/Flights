@@ -1497,7 +1497,7 @@ let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.
 // (our zoom counts 256 px tiles, MapLibre's 512 px tiles, hence the -1)
 function initBase(){const go=()=>{if(MAP.ml||!window.maplibregl)return;try{
     MAP.ml=new maplibregl.Map({container:'base',style:gameStyle(),interactive:false,attributionControl:false,fadeDuration:0,maxZoom:19,renderWorldCopies:true,trackResize:false});
-    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOIDK='';drawMap()});placeTerrain()}catch(e){MAP.ml=null}};
+    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOID.k='';drawMap()});placeTerrain()}catch(e){MAP.ml=null}};
   if(window.maplibregl)go();else{const s=document.getElementById('mlsrc');s&&s.addEventListener('load',go)}}
 let BSZ='';function placeTerrain(){const m=MAP.ml;if(!m)return;const r=MAP.el.getBoundingClientRect(),k=r.width+'x'+r.height;if(k!==BSZ){BSZ=k;m.resize()}
   const [lon,lat]=unscr(r.width/2,r.height/2);m.jumpTo({center:[((lon+540)%360)-180,clamp(lat,-85,85)],zoom:Math.max(0,MAP.z-1)})}
@@ -1587,7 +1587,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
     pts=octi(pa,pb,mode!=='train');
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
     const col=mode==='train'?TRAINC:FLIGHTC;
-    for(let k=1;k<pts.length;k++){const a2=pts[k-1],b2=pts[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pa[0],y-pa[1])<18||Math.hypot(x-pb[0],y-pb[1])<18)continue;LINEB.push([x-LW/2-2,y-LW/2-2,x+LW/2+2,y+LW/2+2])}}
+    for(let k=1;k<pts.length;k++){const a2=pts[k-1],b2=pts[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pa[0],y-pa[1])<18||Math.hypot(x-pb[0],y-pb[1])<18)continue;{const hw=mode==='train'?LW*.5+3:LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}}
     const len=plen(pts);svg+=est?tunnelLine(d,col,LW):vehicleLine(d,mode==='train'?'train':'flight',col,len,LW,sel);
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="18" fill="none" data-leg="${b.id}"/>`;
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
@@ -1601,20 +1601,22 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       const y=clamp(pc[1]-(side==='l'?110:70),ph?170:70,H-(ph?250:90)),x=side==='l'?(ph?96:120):W-24;
       const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],P=octi(p0,p1,side!=='l'),d=pathD(P);
       svg+=vehicleLine(d,'flight',FLIGHTC,plen(P),LW,false);
+      for(let k=1;k<P.length;k++){const a2=P[k-1],b2=P[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18)continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
       // the stub ends in a bar, like a Mini Metro line end
       const e=side==='l'?P[0]:P[P.length-1],f=side==='l'?P[1]:P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
       svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`;
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
+      const bw=day.length*6.6+64;LINEB.push(side==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16],[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
       html+=`<span class="btag ${side}" style="top:${e[1]}px;left:${e[0]}px" data-open="flight"><i>${day}</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect(),obs=[];
-  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}
+  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
-  for(const g of groups)placed.push([g.x-9.5,g.y-9.5,g.x+9.5,g.y+9.5]);for(const r of LINEB)placed.push(r);
+  for(const g of groups)placed.push([g.x-9.5,g.y-9.5,g.x+9.5,g.y+9.5]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
@@ -1623,23 +1625,28 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
     const today=UI.day&&cs.some(o=>UI.day>=st[o.id]&&UI.day<st[o.id]+Math.max(1,o.nights)),jp=c.country==='Japan';
     pins+=`<span class="stn${today?' now':''}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="30" height="30" viewBox="-15 -15 30 30">${today?`<circle r="13.5" fill="none" stroke="${c.color}" stroke-width="3" opacity=".5"/>`:''}${jp?'<path d="M0 -8.6L8.6 6.4H-8.6Z" fill="#fff" stroke="'+INK+'" stroke-width="3.6" stroke-linejoin="round"/>':`<circle r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`}${cs.length>1?`<text y="3.6" text-anchor="middle" font-size="9.5" font-weight="800" fill="${INK}">${cs.length}</text>`:''}</svg></span>`;
     // beside the station first, then above or below, then off a corner; every spot keeps 4 px clear of the others
-    const m4=r=>[r[0]-3,r[1]-3,r[2]+3,r[3]+3],dg=h*.5+19;
+    const m4=r=>[r[0]-3,r[1]-3,r[2]+3,r[3]+3],dg=h*.5+19,dg2=h+30;
     let side=null;for(const [sd,r,dy] of [['sr',[x+14,y-h/2,x+14+w,y+h/2],0],['sl',[x-14-w,y-h/2,x-14,y+h/2],0],['up',[x-w/2,y-16-h,x+w/2,y-14],0],['bl',[x-w/2,y+14,x+w/2,y+16+h],0],['up',[x-14,y-16-h,x-14+w,y-14],0],['bl',[x-14,y+14,x-14+w,y+16+h],0],['up',[x+14-w,y-16-h,x+14,y-14],0],['bl',[x+14-w,y+14,x+14,y+16+h],0],
-      ['sr',[x+14,y-dg-h/2,x+14+w,y-dg+h/2],-dg],['sr',[x+14,y+dg-h/2,x+14+w,y+dg+h/2],dg],['sl',[x-14-w,y-dg-h/2,x-14,y-dg+h/2],-dg],['sl',[x-14-w,y+dg-h/2,x-14,y+dg+h/2],dg]]){if(free(m4(r))){side=[sd,r,dy];break}}
+      ['sr',[x+14,y-dg-h/2,x+14+w,y-dg+h/2],-dg],['sr',[x+14,y+dg-h/2,x+14+w,y+dg+h/2],dg],['sl',[x-14-w,y-dg-h/2,x-14,y-dg+h/2],-dg],['sl',[x-14-w,y+dg-h/2,x-14,y+dg+h/2],dg],
+      ['up',[x+6,y-14-h,x+6+w,y-14],0],['up',[x-6-w,y-14-h,x-6,y-14],0],['bl',[x+6,y+14,x+6+w,y+14+h],0],['bl',[x-6-w,y+14,x-6,y+14+h],0],
+      ['sr',[x+14,y-dg2-h/2,x+14+w,y-dg2+h/2],-dg2],['sr',[x+14,y+dg2-h/2,x+14+w,y+dg2+h/2],dg2],['sl',[x-14-w,y-dg2-h/2,x-14,y-dg2+h/2],-dg2],['sl',[x-14-w,y+dg2-h/2,x-14,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
     if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
-    else labels+=`<span class="ctag mini sr" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`;
+    else{const mw=sub.length*6.6+16,cands=[['sr',[x+14,y-13,x+14+mw,y+13]],['sl',[x-14-mw,y-13,x-14,y+13]],['up',[x-mw/2,y-42,x+mw/2,y-14]],['bl',[x-mw/2,y+14,x+mw/2,y+42]]];
+      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
+      labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`}
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;
-  if(close)html+=edgePins(W,H,on);
+  if(close)html+=edgePins(W,H,on,placed);
   // the chosen leg's fare
-  for(const rb of RBS){placed.push([rb.x-60,rb.y-14,rb.x+60,rb.y+14]);html+=rb.h}
+  for(const rb of RBS)html+=rb.h;
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===UI.day&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
     const P=ds.map(i=>scr(i.lon,i.lat));
     P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
+    for(let k=1;k<P.length;k++){const a2=P[k-1],b2=P[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;placed.push([x-5,y-5,x+5,y+5])}}
     if(P.length>1){for(let k=1;k<P.length;k++){const d=`M${P[k-1][0].toFixed(1)} ${P[k-1][1].toFixed(1)}L${P[k][0].toFixed(1)} ${P[k][1].toFixed(1)}`,walk=km(ds[k-1],ds[k])*1.3<2;
         svg+=`<path d="${d}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="${dc.color}" stroke-width="${walk?3.2:3.4}" fill="none" stroke-linecap="round" ${walk?'stroke-dasharray="0.1 6.5"':''}/>`}
       for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],kk=km(a,b)*1.3;if(kk<.15||kk>90)continue;const mx=(P[k-1][0]+P[k][0])/2,my=(P[k-1][1]+P[k][1])/2;
@@ -1666,6 +1673,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       if(MAP.z>=14.2){const w=Math.min(150,p.t.length*6.2+8),R=[x+15,y-8,x+15+w,y+8];if(free(R)&&R[2]<W){placed.push(R);html+=`<span class="wlbl" style="left:${x+15}px;top:${y}px;max-width:${w}px" data-wp="${p.id}">${esc(p.t)}</span>`}}}}
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
+  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
 }
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
@@ -1685,12 +1693,12 @@ function loadNear(lat,lon){const k=(Math.round(lat*50)/50).toFixed(2)+','+(Math.
 function nearById(id){for(const k in NEAR.cache){const p=NEAR.cache[k].find(p=>p.id===+id);if(p)return p}return null}
 
 // ---------- street level: the trip's neighbouring cities as pins held at the screen edge (tap to fly there) ----------
-function edgePins(W,H,on){const cs=T.cities.filter(c=>!c.travel);if(!cs.length)return '';const [clon,clat]=unscr(W/2,H/2);const here={lon:clon,lat:clat};
+function edgePins(W,H,on,placed){const cs=T.cities.filter(c=>!c.travel);if(!cs.length)return '';const [clon,clat]=unscr(W/2,H/2);const here={lon:clon,lat:clat};
   const cur=cs.reduce((a,c)=>km(here,c)<km(here,a)?c:a,cs[0]);const k=cs.indexOf(cur);const st=cityStarts();
   const ph=innerWidth<=820,T0=ph?96:64,B0=ph?196:104,L0=ph?30:96,R0=30;const cx=W/2,cy=(T0+H-B0)/2;let h='';
   for(const c of [cs[k-1],cs[k+1]]){if(!c)continue;const [x,y]=scr(c.lon,c.lat);if(on(x,y,-30))continue;
     const dx=x-cx,dy=y-cy;const t=Math.min(dx?((dx>0?W-R0-cx:L0-cx)/dx):1e9,dy?((dy>0?H-B0-cy:T0-cy)/dy):1e9);let ex=cx+dx*t,ey=cy+dy*t;if(ph&&ex<100&&ey<250){ex=110;ey=T0}
-    const side=ex>W*.62?'l':'r';const d=Math.round(km(here,c));
+    const side=ex>W*.62?'l':'r';const d=Math.round(km(here,c));if(placed)placed.push(side==='r'?[ex-18,ey-18,ex+130,ey+18]:[ex-130,ey-18,ex+18,ey+18]);
     h+=`<span class="epin ${side}" style="left:${ex.toFixed(0)}px;top:${ey.toFixed(0)}px;--pc:${c.color}" data-goto="${c.id}" aria-label="Go to ${esc(c.name)}"><i style="transform:rotate(${Math.atan2(dy,dx).toFixed(3)}rad)"></i><b>${st[c.id]}</b><small><em>${esc(c.name.split(' · ')[0])}</em>${fmtN(d)} km</small></span>`}
   return h}
 
@@ -1702,12 +1710,22 @@ const OFM='https://tiles.openfreemap.org';
 // road widths at zoom 16 (casing, fill), as on the hand-drawn board
 const RW={motorway:[32,23],trunk:[26,18],primary:[21,14.5],secondary:[17,11.5],tertiary:[15,10],minor:[13,8.6],service:[7.5,4.6],ramp:[15,10]};
 const RMIN={motorway:5,trunk:6,primary:8,secondary:10,tertiary:11,minor:12.5,service:14,ramp:12};
-const PLACEF=['match',['get','class'],['city','town','suburb','neighbourhood','quarter'],true,false];
+let ROADF=true;const PLACEF=['match',['get','class'],['city','town','suburb','neighbourhood','quarter'],true,false];
 // the trip's stations sit where the map would print those cities' names: leave a clear ring round each, sized for the zoom
-let AVOIDK='';function avoidStations(map,pts){const k=pts.map(p=>p.join()).join(';');if(!map||k===AVOIDK||!map.isStyleLoaded())return;AVOIDK=k;
-  const ring=(r)=>({type:'MultiPolygon',coordinates:pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]})});
-  const f=r=>['all',PLACEF,['!',['within',{type:'Feature',properties:{},geometry:ring(r)}]]];
-  map.setFilter('place-label',pts.length?['step',['zoom'],f(2.6),5,f(1.3),6,f(.55),7.5,f(.25),9,PLACEF]:PLACEF)}
+// The trip's stations and tags sit where the map would print its own names: those names give way.
+// Stations get a clear ring sized for the zoom; tags and pills get their box, refreshed a moment after the map stops moving.
+let AVOID={pts:[],rects:[],k:'',t:0};
+function avoidStations(map,pts){AVOID.pts=pts;applyAvoid(map)}
+function hideUnder(map,rects){AVOID.rects=rects;clearTimeout(AVOID.t);AVOID.t=setTimeout(()=>applyAvoid(map),160)}
+function applyAvoid(map){if(!map||!map.isStyleLoaded())return;const {pts,rects}=AVOID;
+  const k=pts.map(p=>p.join()).join(';')+'|'+rects.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';');if(k===AVOID.k)return;AVOID.k=k;
+  const ring=r=>pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]});
+  const boxes=rects.map(([[x0,y0],[x1,y1]])=>[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]);
+  const out=polys=>polys.length?['!',['within',{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:polys}}]]:true;
+  const f=(base,r)=>['all',base,out(r==null?boxes:ring(r).concat(boxes))];
+  map.setFilter('place-label',pts.length?['step',['zoom'],f(PLACEF,2.6),5,f(PLACEF,1.3),6,f(PLACEF,.55),7.5,f(PLACEF,.25),9,f(PLACEF)]:f(PLACEF));
+  map.setFilter('water-label',f(true));
+}
 function gameStyle(){const ph=innerWidth<=820;
   const L=[],cls=['match',['get','class'],['motorway'],'motorway',['trunk'],'trunk',['primary'],'primary',['secondary'],'secondary',['tertiary'],'tertiary',['minor'],'minor',['service'],'service','other'];
   const latin=['upcase',['coalesce',['get','name:latin'],['get','name:en'],['get','name']]];
@@ -1760,7 +1778,8 @@ function gameStyle(){const ph=innerWidth<=820;
   rl('br-fill',lvl.bridge,{'line-color':MS.fill,'line-width':W(1)});
   // labels: small letter-spaced capitals
   const hasLatin=['any',['has','name:latin'],['has','name:en']];
-  L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]],
+  ROADF=['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]];
+  L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:ROADF,
     layout:{'symbol-placement':'line','text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13,8,17,10.5],'text-letter-spacing':.14,'symbol-spacing':260,'text-max-angle':30,'text-padding':12},
     paint:{'text-color':MS.label,'text-halo-color':MS.fill,'text-halo-width':1}});
   L.push({id:'water-label',type:'symbol',source:'o','source-layer':'water_name',minzoom:ph?5:3,layout:{'text-field':latin,'text-font':['Noto Sans Bold'],'text-size':11,'text-letter-spacing':.3},paint:{'text-color':MS.wlabel}});
