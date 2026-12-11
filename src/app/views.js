@@ -154,7 +154,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const gm=(i,w)=>`https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${w?'walking':'driving'}`;
   const am=i=>`https://uri.amap.com/marker?position=${i.lon},${i.lat}&name=${encodeURIComponent(i.local||i.title)}`;
   const n=tripDays(),f0=Math.max(1,Math.min(d-3,n-6));
-  const strip=`<div class="tdstrip">${Array.from({length:Math.min(7,n)},(_,k)=>{const x=f0+k,cc=cityOnDay(x);return `<button class="${x===d?'on':''}" data-act="tdday" data-d="${x}"><i style="background:${cc?cc.color:'#9CA3AF'}"></i>${x}</button>`}).join('')}</div>`;
+  const strip=`<div class="tdstrip">${Array.from({length:Math.min(7,n)},(_,k)=>{const x=f0+k,cc=cityOnDay(x),dx=new Date(D0().getTime()+(x-1)*864e5);return `<button class="${x===d?'on':''}" data-act="tdday" data-d="${x}" aria-label="Day ${x}"><small>${dx.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small><b>${dx.getUTCDate()}</b><i style="background:${cc?cc.color:'#9CA3AF'}"></i></button>`}).join('')}</div>`;
   const left=Math.ceil((D0().getTime()-Date.now())/864e5);
   const pre=live?'':`<div class="tdpre"><span class="pd"></span>Preview${left>0?` · the trip starts in ${left} days`:''}<span class="off">${navigator.onLine?ic('check',11,3)+' Saved offline':ic('wifioff',11,2.4)+' Offline'}</span></div>`;
   let hero='';const tot=its.reduce((s,i)=>s+(eachCost(i)||0),0);
@@ -171,8 +171,8 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     <div class="tdacts">${next.lat?`<a class="btn s" href="${gm(next,ride&&ride.kind==='walk')}" target="_blank" rel="noopener">${ic('nav',14)} Directions</a>${c&&c.country!=='Japan'?`<a class="btn s" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',14)} Amap</a>`:''}`:''}<button class="btn g" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.6)} Done</button></div></div></div>`}
   const cal=dayCal(its,null,live?nm:null);
   const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
-  const dt=new Date(D0().getTime()+(d-1)*864e5);const cityC=c?c.color:'#E8590C';
-  el.innerHTML=`<div class="tdhead"><div class="tdtop"><span class="calic" style="--cc:${cityC}"><small>${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}).toUpperCase()}</small><b>${dt.getUTCDate()}</b></span><div class="tdti"><b>${esc(dayLabel(d))}</b><small>${dt.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})} · Day ${d} of ${n}</small></div>${live?'':'<span class="tdpv">Preview</span>'}</div>${strip}</div>
+  const dt=new Date(D0().getTime()+(d-1)*864e5);
+  el.innerHTML=`<div class="tdhead"><div class="tdtop"><b>${esc(dayLabel(d))}</b><span>${dt.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})} · Day ${d} of ${n}</span></div>${strip}</div>
   ${next?hero:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
   ${cal}
   <div class="spent"><div class="spr"><div><small>Spent today · each</small><b>${fmtN(spent)}</b></div><span class="k">of ${fmtN(bud)}</span></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>

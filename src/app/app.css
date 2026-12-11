@@ -723,3 +723,15 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .gr:not([data-city-row]){margin:0 14px;height:auto}
   .tssum{grid-template-columns:1fr 1fr;margin:10px 14px 20px}.tssum>div:last-child{grid-column:1/-1}
 }
+.tiles .tile.in{filter:saturate(.75) brightness(1.03)}
+/* Today header v3: title, then the week like a calendar */
+.tdhead .tdtop{display:flex;align-items:baseline;gap:10px;padding:14px 16px 6px}
+.tdhead .tdtop b{flex:1;min-width:0;font-size:19px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdhead .tdtop span{font-size:12px;color:#6b7280;font-weight:500;white-space:nowrap}
+.tdhead .tdstrip{background:none;border:0;padding:4px 8px 10px;gap:2px}
+.tdhead .tdstrip button{height:auto;padding:6px 0 9px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px}
+.tdhead .tdstrip small{font-size:10.5px;font-weight:600;color:#9CA3AF;transition:color .22s}
+.tdhead .tdstrip b{font-size:16px;font-weight:600;color:#111827;font-variant-numeric:tabular-nums;transition:color .22s}
+.tdhead .tdstrip button i{position:static;width:14px;height:3px;border-radius:2px;margin-top:3px;opacity:1}
+.tdhead .tdstrip .on small{color:rgba(255,255,255,.7)}.tdhead .tdstrip .on b{color:#fff}.tdhead .tdstrip .on i{opacity:1}
+.tdhead .tdstrip>.ind{border-radius:12px}

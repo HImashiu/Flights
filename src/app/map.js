@@ -11,26 +11,35 @@ function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingCli
   const sideW=UI.panel||UI.sheet?470:0;const w=Math.max(200,r.width-pad*2-sideW),h=Math.max(200,r.height-pad*2-90);
   MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
   MAP.cx=(x0+x1)/2+sideW/2/W;MAP.cy=(y0+y1)/2+40/W;drawMap()}
+const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
   el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
-    MAP.drag={x:e.clientX,y:e.clientY,cx:MAP.cx,cy:MAP.cy};moved=false;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
+    PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
+    if(PT.size===2){MAP.drag=null;MAP.ov.style.transform='';moved=true;const [a,b]=[...PT.values()],r=el.getBoundingClientRect();const mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+      PINCH={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:MAP.z,at:unscr(mx,my)};drawMap();return}
+    if(PT.size>2)return;
+    MAP.drag={x:e.clientX,y:e.clientY,cx:MAP.cx,cy:MAP.cy};moved=false;el.classList.add('drag')});
   el.addEventListener('pointermove',e=>{
     if(MAP.pen){MAP.pen.push(unscr(e.offsetX,e.offsetY));drawPenPreview();return}
+    if(PT.has(e.pointerId))PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(PINCH&&PT.size>=2){const [a,b]=[...PT.values()],r=el.getBoundingClientRect();const mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+      MAP.z=clamp(PINCH.z+Math.log2(Math.hypot(a.x-b.x,a.y-b.y)/PINCH.d),2,17.5);const [wx,wy]=wxy(PINCH.at[0],PINCH.at[1]),W=mW();MAP.cx=wx-(mx-r.width/2)/W;MAP.cy=wy-(my-r.height/2)/W;
+      if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()});return}
     if(!MAP.drag)return;const W=mW();const dx=e.clientX-MAP.drag.x,dy=e.clientY-MAP.drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
     MAP.cx=MAP.drag.cx-dx/W;MAP.cy=MAP.drag.cy-dy/W;placeTerrain();MAP.ov.style.transform=`translate(${dx}px,${dy}px)`});
   const end=e=>{if(MAP.pen){const pts=MAP.pen,kind=MAP.penKind||'pen';MAP.pen=null;const r4=p=>[+p[0].toFixed(4),+p[1].toFixed(4)];
       if(kind==='area'){const a=pts[0],b=pts[pts.length-1];const r=km({lon:a[0],lat:a[1]},{lon:b[0],lat:b[1]});if(r<.05){drawMap();return}const label=prompt('Name this area',r<15?'Stay around here':'Explore here');if(label===null){drawMap();return}
         change(()=>T.drawings.push({id:uid(),by:ME,kind:'area',c:r4(a),r:+r.toFixed(3),label,pts:[r4(a)]}),{text:'marked an area: '+label});return}
       if(pts.length>2)change(()=>T.drawings.push({id:uid(),by:ME,kind,pts:(kind==='route'?pts.filter((p,k)=>k%3===0||k===pts.length-1):pts).map(r4)}),{text:kind==='route'?'drew a route':'drew on the map'});return}
+    PT.delete(e.pointerId);
+    if(PINCH){if(PT.size<2){PINCH=null;const rest=[...PT.values()][0];if(rest)MAP.drag={x:rest.x,y:rest.y,cx:MAP.cx,cy:MAP.cy};drawMap()}return}
     if(!MAP.drag)return;MAP.drag=null;el.classList.remove('drag');MAP.ov.style.transform='';drawMap();if(!moved){MAP.sel=null;closeCard();drawMap()}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
   el.addEventListener('wheel',e=>{if(e.target.closest('.side,.bsheet,.menu,.lpop,.ecard'))return;e.preventDefault();zoomAt(e.offsetX,e.offsetY,-e.deltaY*(e.ctrlKey?0.012:0.0025))},{passive:false});
-  let pinch=null;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const rr=el.getBoundingClientRect();if(pinch)zoomAt((e.touches[0].clientX+e.touches[1].clientX)/2-rr.left,(e.touches[0].clientY+e.touches[1].clientY)/2-rr.top,Math.log2(d/pinch));pinch=d}},{passive:true});
-  el.addEventListener('touchend',()=>pinch=null);
   window.addEventListener('resize',()=>drawMap());
 }
 let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,17.5);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
@@ -38,8 +47,8 @@ let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.
 function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`;placeTiles(r)}
 // ---------- street tiles: fade in over the terrain when zoomed into a city ----------
 const TILES={el:null,imgs:new Map(),tz:-1};
-const TILE_SRC=(z,x,y)=>`https://${'abcd'[(x+y)%4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}${devicePixelRatio>1?'@2x':''}.png`;
-const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+const TILE_SRC=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.de/${z}/${x}/${y}.png`;
 function placeTiles(r){const L=TILES.el||(TILES.el=document.getElementById('tiles'));if(!L)return;
   const op=clamp((MAP.z-5.6)/1.4,0,1);L.style.opacity=op;MAP.el.classList.toggle('street',op>0);if(!op){if(TILES.imgs.size){TILES.imgs.forEach(i=>i.remove());TILES.imgs.clear()}return}
   const tz=clamp(Math.floor(MAP.z+.35),3,19),n=2**tz,ts=256*2**(MAP.z-tz),W=mW();const ox=-MAP.cx*W+r.width/2,oy=-MAP.cy*W+r.height/2;
