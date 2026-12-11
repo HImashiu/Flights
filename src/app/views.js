@@ -147,7 +147,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
   return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
 // ---------- a day's stops, the way travel apps lay them out: numbered pins, name, a line of detail, a photo; rides sit between ----------
-function stopList(its){const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));let h='<div class="stops">',n=0,prev=null,ride=null;
+function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));let h='<div class="stops">',n=0,prev=null,ride=null;
   const mv=i=>i.kind==='train'||i.kind==='flight';
   const pill=(icn,txt,link)=>`<div class="stx"><span class="stxp">${ic(icn,15,2.2)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
@@ -158,14 +158,24 @@ function stopList(its){const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=
     const meta=[i.t||'',i.dur?durTxt(i.dur):'',eachCost(i)?fmtN(eachCost(i))+' each':''].filter(Boolean).join(' · ');
     let desc=[i.local,i.sub].filter(Boolean).join(' · ');
     if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),e=i.t&&i.dur?toHHMM((toMin(i.t)+i.dur)%1440):'';desc=`${A?esc(A.name):''} → ${B?esc(B.name):''}${e?' · arrives '+e:''}`+(i.sub?'<br>'+esc(i.sub.split(' · ').slice(0,2).join(' · ')):'')}else desc=esc(desc);
+    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight',en=i.t&&i.dur?toMin(i.t)+i.dur:null;
+      h+=`<div class="st stk${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:en!=null?toHHMM(en%1440)+(en>=1440?'<sup>+1</sup>':''):'',midTop:esc((i.sub||'').split(' · ').slice(0,1).join('')),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.sub||'').split(' · ').slice(1,2).join('')||(fl?'Flight':'Train')),price:eachCost(i)?fmtN(eachCost(i)):'—'})}</div></div>`;prev=i;continue}
+    {const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null,stay=i.kind==='stay';const ec=eachCost(i);
+      const tone=K.fg;
+      const left=stay?['Check in',i.t||'—']:['Starts',i.t||'Any time'],right=stay?['Check out',(()=>{const cc=cityById(i.city),d0=dayOfItem(i);return cc&&d0?fmtDay(d0+cc.nights,{weekday:'short',day:'numeric'}):'—'})()]:['Ends',e0!=null?toHHMM(e0%1440):'—'];
+      h+=`<div class="st stk${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="tklist" style="--tk:${tone}"><div class="tkt on evt">
+        <div class="evh">${th?`<span class="evi ph" style="background-image:url('${esc(th)}')"></span>`:`<span class="evi">${ic(K.icon,18,2)}</span>`}<div><b>${esc(i.title)}</b>${desc?`<small>${desc}</small>`:''}</div></div>
+        <div class="tkm"><div class="tke"><small>${left[0]}</small><b>${esc(left[1])}</b></div><div class="tkmid"><div class="tkl"><i></i><span>${ic(stay?'bed':K.icon,14,2.2)}</span><i></i></div><small>${i.dur&&!stay?durTxt(i.dur):''}</small></div><div class="tke r"><small>${right[0]}</small><b>${esc(right[1])}</b></div></div>
+        <div class="tkf"><span class="tks">${K.n}${STATUS[i.status]&&i.status!=='idea'?' · '+STATUS[i.status][0]:''}</span><span class="tkp">${ec?fmtN(ec)+'<small>/each</small>':'free'}</span></div></div></div></div>`;prev=i;continue}
     h+=`<div class="st${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="stb"><div class="stm">${meta}</div><b class="stt">${esc(i.title)}</b>${desc?`<p>${desc}</p>`:''}</div>
       <span class="stimg" style="${th?`background-image:url('${esc(th)}')`:`background:${K.bg};color:${K.fg}`}">${th?'':ic(K.icon,22,1.9)}</span></div>`;prev=i}
   if(ride&&prev)h+=pill('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
   loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   return h+'</div>'}
 // days to pick from: weekday, date, the city in its colour; the chosen one filled in that colour
-function datePills(d,act){const n=tripDays();return `<div class="dsel">${Array.from({length:n},(_,k)=>{const x=k+1,dx=new Date(D0().getTime()+k*864e5),c=cityOnDay(x);
-  return `<button class="${x===d?'on':''}" data-act="${act}" data-d="${x}" style="--cc:${c?c.color:'#6B7280'}"><small>${dx.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small><b>${dx.getUTCDate()}</b><i>${esc(c?c.name.split(' ')[0]:'')}</i></button>`}).join('')}</div>`}
+function datePills(d,act){const n=tripDays();const gs=[];for(let x=1;x<=n;x++){const c=cityOnDay(x);const id=c?c.id:'-';if(!gs.length||gs[gs.length-1].id!==id)gs.push({id,c,days:[]});gs[gs.length-1].days.push(x)}
+  return `<div class="dsel">${gs.map(g=>`<div class="dgrp" style="--cc:${g.c?g.c.color:'#6B7280'}"><em>${esc(g.c?g.c.name.split(/ [·+–-] /)[0]:'')}</em><div>${g.days.map(x=>{const dx=new Date(D0().getTime()+(x-1)*864e5);
+    return `<button class="${x===d?'on':''}" data-act="${act}" data-d="${x}"><small>${dx.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small><b>${dx.getUTCDate()}</b></button>`}).join('')}</div></div>`).join('')}</div>`}
 function centerPill(root){setTimeout(()=>{const on=root&&root.querySelector('.dsel .on');if(on){const p=on.parentElement;p.scrollTo({left:on.offsetLeft-p.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}})}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
