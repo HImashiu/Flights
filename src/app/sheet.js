@@ -2,7 +2,7 @@
 function tbar(pct,label,over){return `<span class="tbcol"><span class="tbar"><i style="width:${clamp(pct,0,100)}%;${over?'background:#DC2626':''}"></i></span><small class="tbt">${label}</small></span>`}
 function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,status,id}=opts;
   const car=fold!=null?`<button class="tcar" data-act="fold" data-k="${fold}" aria-label="Open or close ${esc(name)}">${ic(UI.fold[fold]?'down':'chev',12,2.6)}</button>`:'<span class="tcar"></span>';
-  const lead=dot?`<span class="tdot" style="background:${dot}"></span>`:icn?`<span class="ii">${ic(icn,13)}</span>`:'';
+  const lead=dot?`<span class="tdot" style="background:${dot}"></span>`:icn?`<span class="ii" style="--k:${(Object.values(KIND).find(k=>k.icon===icn)||{fg:'#374151'}).fg}">${ic(icn,13)}</span>`:'';
   const mid=bar||(status?status:'<span></span>');
   const ev=each==null?`<span class="np" ${item?`data-act="price" data-id="${item}"`:''}>add price</span>`:each;
   return `<div class="tr l${level} ${cls}" ${item?`data-item="${item}" data-hov="${item}"`:''} ${id?`id="${id}"`:''}><span class="tn">${car}${lead}<span class="tx"><b>${esc(name)}</b><small>${sub||''}</small></span></span>${mid}<span class="te" ${item?`data-act="price" data-id="${item}"`:''}>${ev}</span></div>`}
@@ -23,8 +23,8 @@ function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
 <div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':'BUDGET'}</span><span>EACH</span></div>
 <div style="flex:1;overflow:auto" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}
 <label class="addrow">${ic('plus',14,2.4)}<input id="srow" placeholder="Type a row: “Lunch 120 CNY D3”"></label></div>
-<div class="sfoot"><div><div class="k">Chosen so far</div><b>${fmtN(confirmedEach())}</b></div>
-<div><div class="k">Whole plan</div><b style="color:${te.total>bud?'#B91C1C':'inherit'}">${fmtN(te.total)}</b></div>
+<div class="sfoot"><div><div class="k">Chosen</div><b>${fmtN(confirmedEach())}</b></div>
+<div><div class="k">Plan</div><b style="color:${te.total>bud?'#B91C1C':'inherit'}">${fmtN(te.total)}</b></div>
 <div><div class="k">To price</div><b>${unpriced} item${unpriced===1?'':'s'}</b></div></div></div>`}
 function sheetFiltered(){const q=(UI.sq||'').toLowerCase();let its=T.items.filter(i=>!q||(i.title+' '+(i.sub||'')+' '+(cityById(i.city)||{name:''}).name).toLowerCase().includes(q));
   if(UI.sf==='un')its=its.filter(i=>inPlan(i)&&(i.price==null||i.price===''));if(UI.sf==='bk')its=its.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status));

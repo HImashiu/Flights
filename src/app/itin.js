@@ -26,10 +26,10 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
   let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);h+=wbox(i,t)}
   h=laneRiver(bx,y+BH()/2+1)+h;y+=lanes*PITCH();
-  if(untimed.length){let x=LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
+  if(untimed.length){let x=PH()?tX(7*60)+4:LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-    h+=`<div class="wb opt" style="left:${LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
+    h+=`<div class="wb opt" style="left:${PH()?tX(7*60)+4:LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
     for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
   if(!its.length&&c&&!c.travel){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
     h+=`<div class="wempty" style="left:${LB()}px;top:6px">Nothing planned in ${esc(c.name)} yet.<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
@@ -73,7 +73,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   pill.classList.add('hide');it.classList.remove('hide');it.classList.toggle('full',!UI.sheet&&!UI.panel);
   const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
-  it.innerHTML=`<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:8px auto 0"></div>
+  it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><button class="ib" style="border:1px solid #e5e7eb;border-radius:50%" data-act="itin" aria-label="Close the itinerary">${ic('down',18,2.5)}</button>
 <div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
@@ -171,3 +171,10 @@ function laterPills(body){const L=body.scrollLeft,R=L+body.clientWidth-8;
     if(!bs.length){if(p)p.remove();return}if(!p){p=document.createElement('button');p.className='wlater';r.appendChild(p)}
     const first=Math.min(...bs.map(b=>b.offsetLeft));p.dataset.x=first;p.innerHTML=bs.length+' later '+ic('chevr',11,2.6);p.style.left=(R-p.offsetWidth-4)+'px';p.style.top=(bs[0].offsetTop+2)+'px'})}
 document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)return;e.stopPropagation();const b=$('#ibody');b.scrollTo({left:Math.max(0,+p.dataset.x-LB()-24),behavior:'smooth'})},true);
+
+// phone: the itinerary is a sheet; pull its handle down (or tap it) and it slides back to the map
+(function(){let D=null;const sheet=()=>$('#itin');
+  const close=()=>{const el=sheet();el.style.transition='transform .28s cubic-bezier(.3,.7,.4,1)';el.style.transform='translateY(100%)';setTimeout(()=>{el.style.transition='';el.style.transform='';UI.open=true;ACT.itin()},280)};
+  document.addEventListener('pointerdown',e=>{if(innerWidth>820)return;const g=e.target.closest('#itin .igrab,#itin .ihd>div:first-of-type');if(!g)return;D={y:e.clientY,t:Date.now(),dy:0,grab:g.classList.contains('igrab')}},true);
+  document.addEventListener('pointermove',e=>{if(!D)return;D.dy=Math.max(0,e.clientY-D.y);sheet().style.transform=`translateY(${D.dy}px)`},true);
+  document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=sheet();if(d.dy>90||d.grab&&d.dy<6&&Date.now()-d.t<300)close();else{el.style.transition='transform .25s cubic-bezier(.2,.9,.25,1)';el.style.transform='';setTimeout(()=>el.style.transition='',260)}},true)})();

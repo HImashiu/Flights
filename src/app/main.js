@@ -14,7 +14,7 @@ function render(){
   renderHeader();renderNav();renderTools();
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
   $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
-  document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
+  document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
   $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
   if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`<span>${ic('chevl',14,2.6)}</span><span class="rl">${ic('sheet',16)}<b>Trip sheet</b><small>${fmtN(tripEach().total)} each</small></span>`;
   renderItin();renderPhotos();renderToday();
@@ -44,7 +44,7 @@ function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
 function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
-  $('#menu').classList.toggle('hide',!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
+  $('#menu').classList.toggle('hide',!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
   if(UI.layers)$('#lpop').innerHTML=`<div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Terrain</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
@@ -104,7 +104,7 @@ function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],
 const ACT={
   undo:()=>undo(),
   menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu)setTimeout(()=>$('#qain').focus(),30)},
-  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();$('#lpop').style.top=($('.lbtn').offsetTop+146-130)+'px'},
+  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
   cleardraw:()=>{change(()=>{T.drawings=T.drawings.filter(d=>d.by!==ME);T.notes=T.notes.filter(n=>n.by!==ME)},{text:'cleared their drawings'})},
@@ -152,3 +152,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
   if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
 }
 ACT.wpadd=wpAdd;
+
+// phone keyboard: keep sheets above it
+if(window.visualViewport){const vv=visualViewport;const kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);kb()}
+document.addEventListener('pointerdown',e=>{if(UI.menu&&innerWidth<=820&&!e.target.closest('#menu,.tools'))ACT.menu()},true);

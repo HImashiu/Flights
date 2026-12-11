@@ -832,7 +832,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   #itin .ghostline b{background:#111827;color:#fff;border-radius:8px;padding:3px 7px}
 }
 @media (max-width:820px){
-  #itin .wb.opt,#itin .wb.hatch,#itin .wempty{transform:translateX(var(--sx,0px));max-width:calc(100vw - 72px);left:64px!important;z-index:3}
+  #itin .wempty{transform:translateX(var(--sx,0px));max-width:calc(100vw - 72px);left:64px!important;z-index:3}
   #itin .wb.opt{box-shadow:inset 0 0 0 1.5px #E5E7EB,0 1px 3px rgba(16,24,40,.06)}
   #itin .wempty{position:absolute}
   #itin .widea .wday small{display:none}
@@ -972,3 +972,41 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .xchip i{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:10px;background:#2F6FEB;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 #ov .veh{filter:drop-shadow(0 1px 2px rgba(16,24,40,.35))}
 .ctag.mini{padding:0 3px}
+.igrab{display:flex;justify-content:center;padding:10px 0 4px;cursor:grab;touch-action:none}
+.igrab i{width:40px;height:5px;border-radius:3px;background:#D1D5DB}
+@media (max-width:820px){
+  @keyframes sheetUp{from{transform:translateY(100%)}}
+  #itin.bsheet:not(.hide){animation:sheetUp .42s cubic-bezier(.2,.9,.25,1)}
+  #itin.bsheet{box-shadow:0 -8px 30px rgba(16,24,40,.12)}
+}
+@media (max-width:820px){
+  /* everything scrolls with the hours; the no-date tray docks at the bottom like the canvas board */
+  #itin .wb.opt,#itin .wb.hatch{transform:none}
+  #itin .ibody{display:flex;flex-direction:column;padding-bottom:0}
+  #itin .ibody>*{flex:none}
+  #itin .widea{margin-top:auto;position:sticky;bottom:0;left:0;z-index:6;background:#fff;box-shadow:0 -6px 16px rgba(16,24,40,.06);border-radius:18px 18px 0 0;padding-bottom:12px}
+  #itin .ibody{scrollbar-width:none}#itin .ibody::-webkit-scrollbar{display:none}
+}
+.lpop{z-index:45}@media (max-width:820px){.lpop{width:min(260px,calc(100vw - 90px))}}
+@media (max-width:820px){
+  /* the add menu is a bottom sheet that rides on top of the keyboard, the typing line nearest the thumbs */
+  .menu{position:fixed;left:0!important;right:0;top:auto!important;width:auto!important;bottom:var(--kb,0px);max-height:calc(var(--vvh,100vh) - 70px);overflow:auto;border-radius:22px 22px 0 0;padding:6px 12px calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column-reverse;box-shadow:0 -10px 40px rgba(16,24,40,.22)}
+  .menu.hide{display:none}
+  .menu .qa{position:sticky;bottom:0;background:#fff;padding-top:6px;z-index:1}
+}
+@media (max-width:820px){
+  body.mopen .mtabs,body.mopen .pillbar{display:none}
+  body.mopen #app::after{content:"";position:fixed;inset:0;background:rgba(17,24,39,.28);z-index:55;pointer-events:none}
+  .menu .mrow small,.menu [class*=mrow] small{display:none}
+}
+@media (max-width:820px){
+  /* sheet, in the app's own look: no table header, status as small pills, totals on one slim line */
+  .sheetv .thd,#sheet .thd,.thd{display:none}
+  .tr .st{justify-self:start;align-self:center;height:22px;line-height:22px;padding:0 9px;border-radius:999px;font-size:11px}
+  .sfoot{display:flex;align-items:center;gap:14px;padding:9px 16px;border-top:0;box-shadow:0 -6px 16px rgba(16,24,40,.06)}
+  .sfoot>div{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .sfoot .k{font-size:11px;font-weight:600;color:#6B7280;white-space:nowrap}
+  .sfoot b{font-size:14px;font-weight:800;white-space:nowrap}
+  .sfoot>div:last-child{margin-left:auto}
+}
+@media (max-width:820px){.ii{border-radius:50%;background:var(--k,#374151);color:#fff;width:28px;height:28px}}

@@ -842,7 +842,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   #itin .ghostline b{background:#111827;color:#fff;border-radius:8px;padding:3px 7px}
 }
 @media (max-width:820px){
-  #itin .wb.opt,#itin .wb.hatch,#itin .wempty{transform:translateX(var(--sx,0px));max-width:calc(100vw - 72px);left:64px!important;z-index:3}
+  #itin .wempty{transform:translateX(var(--sx,0px));max-width:calc(100vw - 72px);left:64px!important;z-index:3}
   #itin .wb.opt{box-shadow:inset 0 0 0 1.5px #E5E7EB,0 1px 3px rgba(16,24,40,.06)}
   #itin .wempty{position:absolute}
   #itin .widea .wday small{display:none}
@@ -982,6 +982,44 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .xchip i{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:10px;background:#2F6FEB;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 #ov .veh{filter:drop-shadow(0 1px 2px rgba(16,24,40,.35))}
 .ctag.mini{padding:0 3px}
+.igrab{display:flex;justify-content:center;padding:10px 0 4px;cursor:grab;touch-action:none}
+.igrab i{width:40px;height:5px;border-radius:3px;background:#D1D5DB}
+@media (max-width:820px){
+  @keyframes sheetUp{from{transform:translateY(100%)}}
+  #itin.bsheet:not(.hide){animation:sheetUp .42s cubic-bezier(.2,.9,.25,1)}
+  #itin.bsheet{box-shadow:0 -8px 30px rgba(16,24,40,.12)}
+}
+@media (max-width:820px){
+  /* everything scrolls with the hours; the no-date tray docks at the bottom like the canvas board */
+  #itin .wb.opt,#itin .wb.hatch{transform:none}
+  #itin .ibody{display:flex;flex-direction:column;padding-bottom:0}
+  #itin .ibody>*{flex:none}
+  #itin .widea{margin-top:auto;position:sticky;bottom:0;left:0;z-index:6;background:#fff;box-shadow:0 -6px 16px rgba(16,24,40,.06);border-radius:18px 18px 0 0;padding-bottom:12px}
+  #itin .ibody{scrollbar-width:none}#itin .ibody::-webkit-scrollbar{display:none}
+}
+.lpop{z-index:45}@media (max-width:820px){.lpop{width:min(260px,calc(100vw - 90px))}}
+@media (max-width:820px){
+  /* the add menu is a bottom sheet that rides on top of the keyboard, the typing line nearest the thumbs */
+  .menu{position:fixed;left:0!important;right:0;top:auto!important;width:auto!important;bottom:var(--kb,0px);max-height:calc(var(--vvh,100vh) - 70px);overflow:auto;border-radius:22px 22px 0 0;padding:6px 12px calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column-reverse;box-shadow:0 -10px 40px rgba(16,24,40,.22)}
+  .menu.hide{display:none}
+  .menu .qa{position:sticky;bottom:0;background:#fff;padding-top:6px;z-index:1}
+}
+@media (max-width:820px){
+  body.mopen .mtabs,body.mopen .pillbar{display:none}
+  body.mopen #app::after{content:"";position:fixed;inset:0;background:rgba(17,24,39,.28);z-index:55;pointer-events:none}
+  .menu .mrow small,.menu [class*=mrow] small{display:none}
+}
+@media (max-width:820px){
+  /* sheet, in the app's own look: no table header, status as small pills, totals on one slim line */
+  .sheetv .thd,#sheet .thd,.thd{display:none}
+  .tr .st{justify-self:start;align-self:center;height:22px;line-height:22px;padding:0 9px;border-radius:999px;font-size:11px}
+  .sfoot{display:flex;align-items:center;gap:14px;padding:9px 16px;border-top:0;box-shadow:0 -6px 16px rgba(16,24,40,.06)}
+  .sfoot>div{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .sfoot .k{font-size:11px;font-weight:600;color:#6B7280;white-space:nowrap}
+  .sfoot b{font-size:14px;font-weight:800;white-space:nowrap}
+  .sfoot>div:last-child{margin-left:auto}
+}
+@media (max-width:820px){.ii{border-radius:50%;background:var(--k,#374151);color:#fff;width:28px;height:28px}}
 
 </style>
 </head>
@@ -1639,7 +1677,7 @@ function render(){
   renderHeader();renderNav();renderTools();
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
   $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
-  document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
+  document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
   $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
   if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`<span>${ic('chevl',14,2.6)}</span><span class="rl">${ic('sheet',16)}<b>Trip sheet</b><small>${fmtN(tripEach().total)} each</small></span>`;
   renderItin();renderPhotos();renderToday();
@@ -1669,7 +1707,7 @@ function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
 function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
-  $('#menu').classList.toggle('hide',!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
+  $('#menu').classList.toggle('hide',!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
   if(UI.layers)$('#lpop').innerHTML=`<div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Terrain</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
@@ -1729,7 +1767,7 @@ function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],
 const ACT={
   undo:()=>undo(),
   menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu)setTimeout(()=>$('#qain').focus(),30)},
-  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();$('#lpop').style.top=($('.lbtn').offsetTop+146-130)+'px'},
+  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
   cleardraw:()=>{change(()=>{T.drawings=T.drawings.filter(d=>d.by!==ME);T.notes=T.notes.filter(n=>n.by!==ME)},{text:'cleared their drawings'})},
@@ -1778,12 +1816,16 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
 }
 ACT.wpadd=wpAdd;
 
+// phone keyboard: keep sheets above it
+if(window.visualViewport){const vv=visualViewport;const kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);kb()}
+document.addEventListener('pointerdown',e=>{if(UI.menu&&innerWidth<=820&&!e.target.closest('#menu,.tools'))ACT.menu()},true);
+
 // ===== sheet.js =====
 // ---------- trip sheet ----------
 function tbar(pct,label,over){return `<span class="tbcol"><span class="tbar"><i style="width:${clamp(pct,0,100)}%;${over?'background:#DC2626':''}"></i></span><small class="tbt">${label}</small></span>`}
 function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,status,id}=opts;
   const car=fold!=null?`<button class="tcar" data-act="fold" data-k="${fold}" aria-label="Open or close ${esc(name)}">${ic(UI.fold[fold]?'down':'chev',12,2.6)}</button>`:'<span class="tcar"></span>';
-  const lead=dot?`<span class="tdot" style="background:${dot}"></span>`:icn?`<span class="ii">${ic(icn,13)}</span>`:'';
+  const lead=dot?`<span class="tdot" style="background:${dot}"></span>`:icn?`<span class="ii" style="--k:${(Object.values(KIND).find(k=>k.icon===icn)||{fg:'#374151'}).fg}">${ic(icn,13)}</span>`:'';
   const mid=bar||(status?status:'<span></span>');
   const ev=each==null?`<span class="np" ${item?`data-act="price" data-id="${item}"`:''}>add price</span>`:each;
   return `<div class="tr l${level} ${cls}" ${item?`data-item="${item}" data-hov="${item}"`:''} ${id?`id="${id}"`:''}><span class="tn">${car}${lead}<span class="tx"><b>${esc(name)}</b><small>${sub||''}</small></span></span>${mid}<span class="te" ${item?`data-act="price" data-id="${item}"`:''}>${ev}</span></div>`}
@@ -1804,8 +1846,8 @@ function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
 <div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':'BUDGET'}</span><span>EACH</span></div>
 <div style="flex:1;overflow:auto" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}
 <label class="addrow">${ic('plus',14,2.4)}<input id="srow" placeholder="Type a row: “Lunch 120 CNY D3”"></label></div>
-<div class="sfoot"><div><div class="k">Chosen so far</div><b>${fmtN(confirmedEach())}</b></div>
-<div><div class="k">Whole plan</div><b style="color:${te.total>bud?'#B91C1C':'inherit'}">${fmtN(te.total)}</b></div>
+<div class="sfoot"><div><div class="k">Chosen</div><b>${fmtN(confirmedEach())}</b></div>
+<div><div class="k">Plan</div><b style="color:${te.total>bud?'#B91C1C':'inherit'}">${fmtN(te.total)}</b></div>
 <div><div class="k">To price</div><b>${unpriced} item${unpriced===1?'':'s'}</b></div></div></div>`}
 function sheetFiltered(){const q=(UI.sq||'').toLowerCase();let its=T.items.filter(i=>!q||(i.title+' '+(i.sub||'')+' '+(cityById(i.city)||{name:''}).name).toLowerCase().includes(q));
   if(UI.sf==='un')its=its.filter(i=>inPlan(i)&&(i.price==null||i.price===''));if(UI.sf==='bk')its=its.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status));
@@ -1927,10 +1969,10 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
   let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);h+=wbox(i,t)}
   h=laneRiver(bx,y+BH()/2+1)+h;y+=lanes*PITCH();
-  if(untimed.length){let x=LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
+  if(untimed.length){let x=PH()?tX(7*60)+4:LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-    h+=`<div class="wb opt" style="left:${LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
+    h+=`<div class="wb opt" style="left:${PH()?tX(7*60)+4:LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
     for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
   if(!its.length&&c&&!c.travel){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
     h+=`<div class="wempty" style="left:${LB()}px;top:6px">Nothing planned in ${esc(c.name)} yet.<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
@@ -1974,7 +2016,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   pill.classList.add('hide');it.classList.remove('hide');it.classList.toggle('full',!UI.sheet&&!UI.panel);
   const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
-  it.innerHTML=`<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:8px auto 0"></div>
+  it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><button class="ib" style="border:1px solid #e5e7eb;border-radius:50%" data-act="itin" aria-label="Close the itinerary">${ic('down',18,2.5)}</button>
 <div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
@@ -2072,6 +2114,13 @@ function laterPills(body){const L=body.scrollLeft,R=L+body.clientWidth-8;
     if(!bs.length){if(p)p.remove();return}if(!p){p=document.createElement('button');p.className='wlater';r.appendChild(p)}
     const first=Math.min(...bs.map(b=>b.offsetLeft));p.dataset.x=first;p.innerHTML=bs.length+' later '+ic('chevr',11,2.6);p.style.left=(R-p.offsetWidth-4)+'px';p.style.top=(bs[0].offsetTop+2)+'px'})}
 document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)return;e.stopPropagation();const b=$('#ibody');b.scrollTo({left:Math.max(0,+p.dataset.x-LB()-24),behavior:'smooth'})},true);
+
+// phone: the itinerary is a sheet; pull its handle down (or tap it) and it slides back to the map
+(function(){let D=null;const sheet=()=>$('#itin');
+  const close=()=>{const el=sheet();el.style.transition='transform .28s cubic-bezier(.3,.7,.4,1)';el.style.transform='translateY(100%)';setTimeout(()=>{el.style.transition='';el.style.transform='';UI.open=true;ACT.itin()},280)};
+  document.addEventListener('pointerdown',e=>{if(innerWidth>820)return;const g=e.target.closest('#itin .igrab,#itin .ihd>div:first-of-type');if(!g)return;D={y:e.clientY,t:Date.now(),dy:0,grab:g.classList.contains('igrab')}},true);
+  document.addEventListener('pointermove',e=>{if(!D)return;D.dy=Math.max(0,e.clientY-D.y);sheet().style.transform=`translateY(${D.dy}px)`},true);
+  document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=sheet();if(d.dy>90||d.grab&&d.dy<6&&Date.now()-d.t<300)close();else{el.style.transition='transform .25s cubic-bezier(.2,.9,.25,1)';el.style.transform='';setTimeout(()=>el.style.transition='',260)}},true)})();
 
 // ===== panels.js =====
 // ---------- side panels ----------
