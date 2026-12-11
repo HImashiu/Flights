@@ -66,5 +66,10 @@ prices = open(src('prices.json'), encoding='utf-8').read() if os.path.exists(src
 page = app('shell.html')
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__AIRPORTS__', airports), ('__RAIL__', rail), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
+# a build id: an open page asks for version.json when it comes back to the front and reloads if the site has moved on
+import hashlib
+bid = hashlib.sha1(page.encode('utf-8')).hexdigest()[:12]
+page = page.replace('__BUILD__', bid, 1)
+open(os.path.join(here, 'version.json'), 'w', encoding='utf-8').write(json.dumps({'build': bid}))
 open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(page)
 print('index.html', len(page), 'bytes')

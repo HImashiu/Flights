@@ -1,6 +1,6 @@
 // Keeps the planner working offline (on the trip, in the metro, abroad without data).
 // The page comes from the network when online; the map engine and every map tile already seen come from the cache.
-const CACHE = 'trip-v5';
+const CACHE = 'trip-v6';
 const CORE = ['./', 'index.html', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css', 'manifest.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'tiles').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  if (u.origin !== location.origin) return;
+  if (u.origin !== location.origin || u.pathname.endsWith('version.json')) return;
   // the page itself: always the newest when online, the saved copy only when offline
   if (e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html')) {
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(n => { if (n.ok) { const k = n.clone(); caches.open(CACHE).then(c => c.put(e.request, k)); } return n; })

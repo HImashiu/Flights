@@ -43,7 +43,7 @@ function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||i
       h+=`<div class="mgap">${gap>0?durTxt(gap)+' free':gap<0?'<span class="dang">overlaps by '+durTxt(-gap)+'</span>':'back to back'}${mv}</div>`}
     const K=KIND[i.kind]||KIND.other;h+=`<div class="mrow2" data-hov="${i.id}"><span class="tm"><input type="time" value="${i.t||''}" data-mt="${i.id}" aria-label="Start time of ${esc(i.title)}"></span><span style="display:flex;align-items:center;gap:8px">${kc(i)}<small class="k">${durTxt(i.dur||60)}${i.t?' · until '+toHHMM(toMin(i.t)+(i.dur||60)):''}</small></span><span style="text-align:right;font-weight:600">${eachCost(i)==null?'<span class="np">add price</span>':fmtN(eachCost(i))}</span></div>`;prev=i}
   return h+'</div>'}
-function tripShape(){const st=cityStarts(),n=tripDays();const PX=Math.max(12,Math.min(40,(ixW()+164-345-280-24)/n));const te=tripEach();
+function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.max(12,Math.min(40,(ixW()+164-345-280-24)/n));const te=tripEach();
   let h=`<div class="gr gax"><div class="gl2"></div><div class="gt">${Array.from({length:n},(_,k)=>`<span style="left:${k*PX}px;width:${PX}px">${k+1}</span>`).join('')}</div><div style="width:280px;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:10.5px;color:#9ca3af;font-weight:600;text-align:right"><span>GETTING THERE</span><span>STAY</span><span>CITY TOTAL</span></div></div>`;
   T.cities.forEach((c,k)=>{const s=st[c.id];const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
     const w=Math.max(c.nights,c.travel?1:.5)*PX-3;const bg=c.color+'26';
@@ -53,7 +53,8 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=Math.max(12,Mat
       <div style="width:280px;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;text-align:right;align-items:center">
         <span class="tipx" data-t="${esc(L.label||'')}${L.min?' · '+durTxt(L.min):''}" style="position:relative;color:${L.est?'#9ca3af':'#111827'};font-weight:600">${c.travel&&c.id==='out'?fmtN(T.items.filter(i=>i.city==='out'&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0)):L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):(k&&!c.fixed?'—':c.id==='home'?'<span class="np">add price</span>':'')}</span>
         <span style="color:${S.est?'#9ca3af':'#111827'}">${c.travel?'':(S.est?'≈ ':'')+fmtN(S.v)}</span><b>${c.travel?'':fmtN((L.v||0)+S.v+sp)}</b></div></div>`});
-  h+=`<div class="gr"><div class="gl2"><label class="fd" style="flex:none;width:230px;padding:2px 8px"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div></div>`;
+  const addc=`<div class="gr"><div class="gl2"><label class="fd" style="flex:none;width:230px;padding:2px 8px"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div></div>`;
+  h=`<div class="tsc" style="--tw:${n*PX+6}px">${h}</div>`;h+=addc;
   const over=te.total-T.budget;
   h+=`<div class="tssum"><div><small>Back in Bogotá</small><b>${fmtDay(n)}</b><em>${n} days · ${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})}</em></div>
   <div><small>Each person, whole plan</small><b>${fmtN(te.total)}</b><em>moving ${fmtN(te.moves+te.est)} · stays ${fmtN(te.stays)} · food ${fmtN(te.food)} · other ${fmtN(te.other)}</em></div>
@@ -80,7 +81,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');if(phone)centerPill($('#scrub'));
-  if(UI.scope==='trip'){body.innerHTML=tripShape();return}
+  if(UI.scope==='trip'){body.innerHTML=tripShape();const sc=body.querySelector('.tsc');if(phone&&sc)sc.scrollLeft=Math.max(0,(UI.day-3)*34);return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
   let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
