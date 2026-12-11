@@ -72,12 +72,12 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   it.innerHTML=`<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:8px auto 0"></div>
 <div class="ihd"><button class="ib" style="border:1px solid #e5e7eb;border-radius:50%" data-act="itin" aria-label="Close the itinerary">${ic('down',18,2.5)}</button>
 <div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
-<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
+<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
-  const body=$('#ibody');$('#scrub').innerHTML=renderScrub();
+  const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);if(phone)centerPill($('#scrub'));
   if(UI.scope==='trip'){body.innerHTML=tripShape();return}
-  if(UI.scope==='day'&&UI.mins){body.innerHTML=minutesView(UI.day);return}
+  if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820){body.innerHTML=agendaView(UI.scope==='day'?[UI.day]:days);return}
   let h=`<div class="axis">${[6,9,12,15,18,21,24].map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${[6,9,12,15,18,21,24].map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
   for(const d of days)h+=dayRow(d);h+='</div>';
@@ -136,7 +136,7 @@ function initItinDrag(){let D=null;
 }
 Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
-  goday:t=>{UI.day=+t.dataset.d;if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
+  goday:t=>{UI.day=+t.dataset.d;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.agd2[data-day="'+UI.day+'"]');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},

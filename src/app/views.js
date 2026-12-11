@@ -163,6 +163,10 @@ function stopList(its){const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=
   if(ride&&prev)h+=pill('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
   loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   return h+'</div>'}
+// days to pick from: weekday, date, the city in its colour; the chosen one filled in that colour
+function datePills(d,act){const n=tripDays();return `<div class="dsel">${Array.from({length:n},(_,k)=>{const x=k+1,dx=new Date(D0().getTime()+k*864e5),c=cityOnDay(x);
+  return `<button class="${x===d?'on':''}" data-act="${act}" data-d="${x}" style="--cc:${c?c.color:'#6B7280'}"><small>${dx.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small><b>${dx.getUTCDate()}</b><i>${esc(c?c.name.split(' ')[0]:'')}</i></button>`}).join('')}</div>`}
+function centerPill(root){setTimeout(()=>{const on=root&&root.querySelector('.dsel .on');if(on){const p=on.parentElement;p.scrollTo({left:on.offsetLeft-p.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}})}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
@@ -189,14 +193,14 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const cal=dayCal(its,null,live?nm:null);
   const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
   const dt=new Date(D0().getTime()+(d-1)*864e5);
-  const pills=`<div class="dpills">${Array.from({length:n},(_,k)=>{const x=k+1,dx=new Date(D0().getTime()+k*864e5);return `<button class="${x===d?'on':''}" data-act="tdday" data-d="${x}">${dx.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})} ${dx.getUTCDate()}/${dx.getUTCMonth()+1}</button>`}).join('')}</div>`;
+  const pills=datePills(d,'tdday');
   const nx=next&&next.lat?next:null;
   el.innerHTML=`${pills}<div class="dhd"><h2>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h2><div class="dsub">${esc(dayLabel(d))}</div>
     <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
   ${its.length?stopList(its):`<div class="dempty">Nothing planned yet.</div>`}
   <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
   <label class="dadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}: “Lunch 80 CNY 13:00”"></label>`;
-  setTimeout(()=>{const on=el.querySelector('.dpills .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})})}
+  centerPill(el)}
 ACT.tdfocus=(t,e)=>{const i=$('#tdadd');if(i)i.focus()};
 ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
 document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.target.value;renderToday()}});
