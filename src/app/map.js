@@ -121,13 +121,22 @@ function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx
 function tagTail(r,sx,sy,rad){const h=r[3]-r[1],my=(r[1]+r[3])/2,lo=r[0]+h/2,hi=r[2]-h/2,qx=clamp(sx,lo,hi),qy=my;
   const dx=sx-qx,dy=sy-qy,L=Math.hypot(dx,dy);if(L<h/2+rad+4)return '';const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,f=v=>v.toFixed(1);
   // where the line to the place leaves the pill: through a round end, or through the flat top or bottom
-  const t=(sx<lo||sx>hi)?h/2:Math.min(h/2/Math.max(Math.abs(uy),.01),h/2+40),ex=qx+ux*(t-4),ey=qy+uy*(t-4);
-  const ax=sx-ux*(rad+3),ay=sy-uy*(rad+3),len=Math.hypot(ax-ex,ay-ey);if(len<3)return '';
-  const bw=Math.min(8+len*.06,12,h*.46,len*.45),b1=[ex+nx*bw,ey+ny*bw],b2=[ex-nx*bw,ey-ny*bw];
-  // the sides bow outward a little and meet in a rounded tip, like a drawn speech bubble
-  const c1=[(b1[0]+ax)/2+nx*bw*.22,(b1[1]+ay)/2+ny*bw*.22],c2=[(b2[0]+ax)/2-nx*bw*.1,(b2[1]+ay)/2-ny*bw*.1];
-  const d=`M${f(b1[0])} ${f(b1[1])}Q${f(c1[0])} ${f(c1[1])} ${f(ax)} ${f(ay)}Q${f(c2[0])} ${f(c2[1])} ${f(b2[0])} ${f(b2[1])}Z`;
-  return `<path d="${d}" transform="translate(0 2)" fill="#101828" fill-opacity=".13" stroke="#101828" stroke-opacity=".13" stroke-width="3" stroke-linejoin="round"/><path d="${d}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`}
+  // where the line to the place leaves the pill: through a round end, or through the flat top or bottom
+  const round=sx<lo||sx>hi,t=round?h/2:Math.min(h/2/Math.max(Math.abs(uy),.01),h/2+40),ex=qx+ux*t,ey=qy+uy*t;
+  const ax=sx-ux*(rad+3),ay=sy-uy*(rad+3),len=Math.hypot(ax-ex,ay-ey);if(len<4)return '';
+  const bw=Math.min(7+len*.06,11,h*.42,len*.45),fr=Math.min(7,len*.35);
+  // the fillet starts a little way along the tag's own outline (a stadium: flat top and bottom, round ends)
+  const R=h/2,O=[];for(let i=0;i<=16;i++){const a=-Math.PI/2+Math.PI*i/16;O.push([hi+R*Math.cos(a),my+R*Math.sin(a)])}
+  for(let i=0;i<=16;i++){const a=Math.PI/2+Math.PI*i/16;O.push([lo+R*Math.cos(a),my+R*Math.sin(a)])}
+  let k0=0;O.forEach((p,i)=>{if(Math.hypot(p[0]-ex,p[1]-ey)<Math.hypot(O[k0][0]-ex,O[k0][1]-ey))k0=i});
+  const walk=(sgn,dist)=>{const n0=O.length,nb=O[(k0+1)%n0],dir=((nb[0]-ex)*nx+(nb[1]-ey)*ny)*sgn>0?1:-1;let p=[ex,ey],k=k0,acc=0;
+    for(let i=0;i<n0;i++){const q=O[((k+dir)%n0+n0)%n0],sg=Math.hypot(q[0]-p[0],q[1]-p[1]);if(acc+sg>=dist){const t2=(dist-acc)/sg;return [p[0]+(q[0]-p[0])*t2,p[1]+(q[1]-p[1])*t2]}acc+=sg;p=q;k+=dir}return p};
+  const side=sgn=>{const K=[ex+nx*bw*sgn,ey+ny*bw*sgn],F=walk(sgn,bw+fr),
+    da=Math.hypot(ax-K[0],ay-K[1]),G=[K[0]+(ax-K[0])/da*fr,K[1]+(ay-K[1])/da*fr];return {K,F,G}};
+  const s1=side(1),s2=side(-1),c1=[(s1.G[0]+ax)/2,(s1.G[1]+ay)/2],c2=[(s2.G[0]+ax)/2,(s2.G[1]+ay)/2];
+  // flared into the tag with a rounded fillet on each side, then gently bowed sides meeting in a round tip
+  const d=`M${f(ex-ux*8)} ${f(ey-uy*8)}L${f(s1.F[0]-ux*2)} ${f(s1.F[1]-uy*2)}L${f(s1.F[0])} ${f(s1.F[1])}Q${f(s1.K[0])} ${f(s1.K[1])} ${f(s1.G[0])} ${f(s1.G[1])}Q${f(c1[0])} ${f(c1[1])} ${f(ax)} ${f(ay)}Q${f(c2[0])} ${f(c2[1])} ${f(s2.G[0])} ${f(s2.G[1])}Q${f(s2.K[0])} ${f(s2.K[1])} ${f(s2.F[0])} ${f(s2.F[1])}L${f(s2.F[0]-ux*2)} ${f(s2.F[1]-uy*2)}Z`;
+  return `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`}
 function plen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
@@ -240,7 +249,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
-  MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}${tails}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
+  MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g filter="url(#tsh)">${tails}</g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
 }
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
   if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
