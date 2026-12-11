@@ -242,6 +242,9 @@ svg{display:block}
 .gbar{position:absolute;top:3px;height:22px;border-radius:7px;border:2px solid #fff;box-shadow:0 1px 4px rgba(16,24,40,.14);transition:left .2s,width .2s}
 .gbar .tsh{position:absolute;top:4px;bottom:4px;width:4px;border-radius:2px;background:currentColor;opacity:.45;cursor:ew-resize}
 .gbar .tsh.r{right:3px}
+.gbar[data-drag=cmove]{cursor:grab;touch-action:none}.gbar.dragging{cursor:grabbing;transition:none;box-shadow:0 6px 16px rgba(16,24,40,.22)}
+.gbar .tsh::after{content:"";position:absolute;inset:-10px -9px}
+[data-city-row].dropt{box-shadow:inset 0 2px 0 #E8590C}
 .tst{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:14px}
 .tst button{width:22px;height:22px;border:0;border-radius:6px;background:#F3F4F6;color:#374151;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tst em{font-style:normal;font-size:11px;font-weight:600;width:56px;text-align:center}
@@ -730,11 +733,11 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .tsc .gbar{top:9px;height:28px}
   .tsc .gr>div:last-child{padding-right:14px}
   .tsc .gr:not([data-city-row]):not(.gax) .gl2{width:230px;display:flex;padding-top:8px}
-  .tssum{display:flex;flex-direction:column;gap:0;margin:12px 14px 20px;background:#F7F8FA;border-radius:16px;padding:4px 0}
-  .tssum>div,.tssum .over,.tssum .under{background:none;border-radius:0;padding:9px 16px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline}
-  .tssum>div+div{border-top:1px solid #ECEEF1}
-  .tssum small{font-size:12px}.tssum b{grid-column:2;grid-row:1;font-size:15px;font-variant-numeric:tabular-nums}
-  .tssum em{grid-column:1/-1;font-size:11px}
+  .tssum{display:flex;gap:0;margin:10px 14px 18px;background:#F7F8FA;border-radius:12px;padding:6px 0}
+  .tssum>div,.tssum .over,.tssum .under{flex:1;min-width:0;background:none;border-radius:0;padding:0 12px;display:flex;flex-direction:column;gap:1px}
+  .tssum>div+div{border-left:1px solid #ECEEF1}
+  .tssum small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tssum b{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tssum em{display:none}
   .tssum~.hint{display:none}
   .tsc+.gr{padding:8px 14px 0}
 }
@@ -2124,7 +2127,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='234f2101d81b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='7a80d5313014';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -2310,7 +2313,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
     const w=Math.max(c.nights,c.travel?1:.5)*PX-3;const bg=c.color+'26';
     h+=`<div class="gr" data-city-row="${c.id}"><div class="gl2"><i style="background:${c.color}"></i><b title="${esc(c.name)}">${esc(c.name)}</b><small>${fmtDay(s,{day:'numeric',month:'short'})}${c.nights?' – '+fmtDay(s+c.nights,{day:'numeric',month:'short'}):''}</small>
       ${c.fixed?'<span class="tst"><em style="width:auto;color:#9ca3af">fixed</em></span>':`<span class="tst"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(c.name)}">${ic('minus',11,2.6)}</button><em>${c.nights} night${c.nights===1?'':'s'}</em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(c.name)}">${ic('plus',11,2.6)}</button><button data-act="cityx" data-id="${c.id}" aria-label="Remove ${esc(c.name)}" title="Remove">${ic('x',11,2.6)}</button></span>`}</div>
-      <div class="gt"><span class="gbar" style="left:${(s-1)*PX}px;width:${w}px;background:${bg};color:${c.color}" data-act="opencity" data-id="${c.id}">${c.fixed?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>
+      <div class="gt"><span class="gbar" style="left:${(s-1)*PX}px;width:${w}px;background:${bg};color:${c.color}" data-act="opencity" data-id="${c.id}"${c.fixed?'':' data-drag="cmove"'}>${c.fixed?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>
       <div style="width:280px;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;text-align:right;align-items:center">
         <span class="tipx" data-t="${esc(L.label||'')}${L.min?' · '+durTxt(L.min):''}" style="position:relative;color:${L.est?'#9ca3af':'#111827'};font-weight:600">${c.travel&&c.id==='out'?fmtN(T.items.filter(i=>i.city==='out'&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0)):L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):(k&&!c.fixed?'—':c.id==='home'?'<span class="np">add price</span>':'')}</span>
         <span style="color:${S.est?'#9ca3af':'#111827'}">${c.travel?'':(S.est?'≈ ':'')+fmtN(S.v)}</span><b>${c.travel?'':fmtN((L.v||0)+S.v+sp)}</b></div></div>`});
@@ -2318,7 +2321,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
   h=`<div class="tsc" style="--tw:${n*PX+6}px">${h}</div>`;h+=addc;
   const over=te.total-T.budget;
   h+=`<div class="tssum"><div><small>Back in Bogotá</small><b>${fmtDay(n)}</b><em>${n} days · ${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})}</em></div>
-  <div><small>Each person, whole plan</small><b>${fmtN(te.total)}</b><em>moving ${fmtN(te.moves+te.est)} · stays ${fmtN(te.stays)} · food ${fmtN(te.food)} · other ${fmtN(te.other)}</em></div>
+  <div><small>Each person</small><b>${fmtN(te.total)}</b><em>moving ${fmtN(te.moves+te.est)} · stays ${fmtN(te.stays)} · food ${fmtN(te.food)} · other ${fmtN(te.other)}</em></div>
   <div class="${over>0?'over':'under'}"><small>${over>0?'Over budget':'Left in budget'}</small><b>${fmtN(Math.abs(over))}</b><em>${over>0?'≈ estimates in grey count too':'≈ room for '+Math.floor(-over/((T.stayRate.China||150000)+(T.food.perDay||0)))+' more nights in China'}</em></div></div>
   <div class="hint" style="margin-top:8px">${ic('info',13)}<span>Only <b>${fmtDay(1)}</b> is fixed. Change nights with − and +, or drag the end of a bar: every date after it moves, and things planned in a city move with it. Grey prices with ≈ come from the fare tables and typical stay prices until you choose a real one.</span></div>`;
   return `<div style="display:flex;flex-direction:column;gap:2px">${h}</div>`}
@@ -2377,7 +2380,8 @@ function initItinDrag(){let D=null;
     if(kind==='rz'||kind==='item'||kind==='chip'){const box=h.closest('[data-item]');const i=T.items.find(x=>x.id===box.dataset.item);if(!i)return;
       D={kind:kind==='rz'?'rz':'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:kind==='chip',left:box.offsetLeft,w:box.offsetWidth}}
     else if(kind.startsWith('win')){const n=tripDays(),CW=$('#ibody').clientWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:[UI.day,1])],CW}}
-    else if(kind==='nights'){const c=cityById(h.dataset.id);D={kind,c,x0:e.clientX,n0:c.nights,PX:h.parentElement.offsetWidth/Math.max(c.nights,.5)}}
+    else if(kind==='cmove'){const c=cityById(h.dataset.id);D={kind,c,bar:h,x0:e.clientX,y0:e.clientY,PX:h.offsetWidth/Math.max(c.nights,.5)+.0001,ax:null}}
+    else if(kind==='nights'){e.stopPropagation();const c=cityById(h.dataset.id);D={kind,c,x0:e.clientX,n0:c.nights,PX:h.parentElement.offsetWidth/Math.max(c.nights,.5)}}
     if(D){e.preventDefault();h.setPointerCapture&&h.setPointerCapture(e.pointerId)}});
   document.addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x0,dy=e.clientY-(D.y0||0);if(Math.abs(dx)+Math.abs(dy)>4)D.moved=true;if(!D.moved)return;
     if(D.kind==='move'){if(D.chip){D.box.style.transform=`translate(${dx}px,${dy}px)`;D.box.style.position='relative';D.box.style.zIndex=20}else{D.box.style.left=(D.left+dx)+'px';D.box.style.transform=`translateY(${dy}px)`}
@@ -2387,6 +2391,11 @@ function initItinDrag(){let D=null;
     else if(D.kind==='rz'){D.box.style.width=Math.max(26,D.w+dx)+'px';D.dur=Math.max(15,Math.round((xT(D.left+D.w+dx)-xT(D.left))/15)*15)}
     else if(D.kind.startsWith('win')){const k=Math.round(dx/D.CW);const n=tripDays();let [s,len]=D.win;if(D.kind==='win')s=clamp(s+k,1,n-len+1);else if(D.kind==='winl'){const ns=clamp(s+k,1,s+len-1);len+=s-ns;s=ns}else len=clamp(len+k,1,n-s+1);
       UI.scope=len===1?'day':'week';UI.win=[s,len];UI.day=s;const sw=$('.swin');sw.style.left=(s-1)*D.CW+'px';sw.style.width=len*D.CW+'px'}
+    else if(D.kind==='cmove'){if(!D.ax)D.ax=Math.abs(dx)>=Math.abs(dy)?'h':'v';D.bar.classList.add('dragging');
+      if(D.ax==='h'){const ci=T.cities.indexOf(D.c),pv=T.cities[ci-1];const PX=(D.bar.parentElement.offsetWidth?$('.tsc')?parseFloat(getComputedStyle($('.tsc')).getPropertyValue('--tw'))/tripDays():D.PX:D.PX)||D.PX;
+        let k=Math.round(dx/PX);if(!pv||pv.fixed)k=Math.max(0,k);if(pv)k=Math.max(k,-pv.nights+(pv.fixed?0:0));D.k=pv&&!pv.fixed?k:0;D.bar.style.transform=`translateX(${D.k*PX}px)`}
+      else{D.bar.style.transform=`translateY(${dy}px)`;D.bar.style.zIndex=5;$$('[data-city-row].dropt').forEach(r=>r.classList.remove('dropt'));const r=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('[data-city-row]')).find(r=>r&&r.dataset.cityRow!==D.c.id);
+        const tc=r&&cityById(r.dataset.cityRow);D.to=tc&&!tc.fixed&&tc!==D.c?tc:null;if(D.to)r.classList.add('dropt')}}
     else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
   document.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;const g=$('#gline');if(g)g.remove();
     if(!d.moved){if(d.box)d.box.classList.remove('lift');return}
@@ -2397,6 +2406,10 @@ function initItinDrag(){let D=null;
       change(()=>{i.city=c.id;i.dOff=day-cityStarts()[c.id];if(m!=null&&m>=H0)i.t=toHHMM(m)},{text:'moved '+i.title+' to Day '+day+(m!=null?' · '+toHHMM(m):''),ref:i.id});toast('Moved to Day '+day+(m!=null?' · '+toHHMM(m):''),true)}
     else if(d.kind==='rz'){if(d.dur)change(()=>d.i.dur=d.dur,{text:'changed how long '+d.i.title+' takes'})}
     else if(d.kind.startsWith('win'))render();
+    else if(d.kind==='cmove'){$$('[data-city-row].dropt').forEach(r=>r.classList.remove('dropt'));const c=d.c;
+      if(d.ax==='h'&&d.k){const pv=T.cities[T.cities.indexOf(c)-1];change(()=>pv.nights+=d.k,{text:'moved '+c.name+' '+Math.abs(d.k)+' day'+(Math.abs(d.k)>1?'s':'')+(d.k>0?' later':' earlier')});toast(c.name+' now from '+fmtDay(cityStarts()[c.id],{day:'numeric',month:'short'}),true)}
+      else if(d.ax==='v'&&d.to){change(()=>{const a=T.cities;a.splice(a.indexOf(c),1);a.splice(a.indexOf(d.to)+(d.y0<e.clientY?1:0),0,c)},{text:'moved '+c.name+' in the order'});toast(c.name+' moved',true)}
+      else render()}
     else if(d.kind==='nights'&&d.n!=null&&d.n!==d.n0)change(()=>d.c.nights=d.n,{text:(d.n>d.n0?'added':'removed')+' nights in '+d.c.name})});
   document.addEventListener('dblclick',e=>{const r=e.target.closest('.wrow');if(!r||e.target.closest('.wb'))return;const b=$('#ibody').getBoundingClientRect();const m=Math.round(xT(e.clientX-b.left)/15)*15;const day=+r.dataset.day;
     const t=prompt('Add something to Day '+day+' at '+toHHMM(m)+' (you can add a price: “Lunch 120 CNY”)');if(!t)return;UI.qaDay=day;quickAdd(t+' '+toHHMM(m))});
