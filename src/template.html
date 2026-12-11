@@ -122,7 +122,7 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .city:hover circle{fill:var(--acc)}
 .city:hover text{fill:#202124}
 .cities.train .city circle{fill:var(--acc)}
-.arc{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1.5px 1.5px rgba(32,33,36,.28))}
+.arc{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px .6px rgba(32,33,36,.22))}
 .arc.train{stroke-dasharray:6 5;stroke-width:2.2}
 .arc.dim{opacity:.12}
 .apt circle{stroke:none}
@@ -137,7 +137,7 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .zoomstack button{box-shadow:none;border-radius:0}
 .zoomstack button+button{border-top:1px solid #e6e6e6}
 .tags{position:absolute;inset:0;pointer-events:none}
-.ptag{position:absolute;transform:translate(-50%,-50%);background:none;padding:0 2px;font:600 12.5px Roboto,Arial,sans-serif;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
+.ptag{position:absolute;background:#fff;border-radius:999px;padding:3px 9px;font:600 12.5px Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;will-change:auto;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
 .amt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px}.amt select{padding:0 22px 0 12px;background-position:calc(100% - 13px) 17px,calc(100% - 8px) 17px}
 .amt input{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
 .addto{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.addto b{font-weight:600;color:var(--ink)}.addto .sw{width:8px;height:8px}
@@ -867,7 +867,7 @@ function placeTags(){const done=[];const span=W*curT.k;
   for(const t of TAGS){const w=t.el.offsetWidth||60,h=t.el.offsetHeight||22;let pos=null;
     for(const ll of t.pts){const p=scr(ll);if(p[0]<w/2||p[0]>W-w/2||p[1]<h/2||p[1]>H-h/2)continue;
       if(!done.some(o=>Math.abs(o.x-p[0])<(o.w+w)/2+3&&Math.abs(o.y-p[1])<(o.h+h)/2+3)){pos=p;break}}
-    t.el.style.display=pos?'':'none';if(!pos)continue;done.push({x:pos[0],y:pos[1],w,h});t.el.style.left=pos[0]+'px';t.el.style.top=pos[1]+'px'}
+    t.el.style.display=pos?'':'none';if(!pos)continue;done.push({x:pos[0],y:pos[1],w,h});t.el.style.left=Math.round(pos[0]-w/2)+'px';t.el.style.top=Math.round(pos[1]-h/2)+'px'}
   // Gap in the line around each price: black rounded rects in the arcs' mask (in map coordinates, repeated for the wrapped copies).
   const k=curT.k,holes=[];for(const o of done){const c=curT.invert([o.x,o.y]),hw=(o.w/2+3)/k,hh=(o.h/2+1)/k;for(const dx of [-W,0,W])holes.push([c[0]+dx-hw,c[1]-hh,2*hw,2*hh])}
   tagHoles.selectAll('rect').data(holes).join('rect').attr('x',d=>d[0]).attr('y',d=>d[1]).attr('width',d=>d[2]).attr('height',d=>d[3]).attr('rx',d=>d[3]/2).attr('fill','#000')}
