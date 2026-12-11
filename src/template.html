@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head data-k>
+<meta charset="utf-8" data-k>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-k>
+<title data-k>Flight Planner</title>
+<meta name="claude:search" content="A simple flight and high-speed train planner that draws flight routes on a world map. You add flights with origin, destination, date, flight number and price, group them into trip options, and compare total cost and distance side by side. Clean two-panel layout with a list on the left and a map with great-circle arcs on the right, similar to a flight route tracker." data-k>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" data-k></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js" data-k></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" data-k>
+<style data-k>
+:root{--bg:#f3f4f4;--side:#fbfbfb;--panel:#fff;--card2:#f7f8f8;--ink:#16191a;--soft:#3d4447;--mute:#5f676b;--dim:#8a9196;--line:#e4e7e8;--field:#f0f2f2;--bd:#cfd4d6;
+--acc:#13836d;--acc2:#0f705d;--sel:#dcf2ec;--selink:#0b5a4b;--onacc:#fff;--gold:#8a5a00;--warnbg:#fdf4e3;--warnink:#7a4b00;
+--land:#f5f4ef;--landline:#a9adad;--sea:#9ad5e8;--hover:#eef0f1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif}
+.num,.opt-price,.leg .p,.leg .d{font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:460px 1fr;height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:22px 24px 40px}
+aside::before{content:'TRIP PLANNER';display:block;font-size:12px;letter-spacing:.16em;color:var(--mute);margin-bottom:6px}
+h1{font-size:28px;font-weight:400;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13.5px;margin-bottom:18px}
+.save{font-size:12px;color:var(--dim)}
+h2{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:600;margin:28px 0 12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mute);gap:6px;font-weight:500}
+input,select{font:14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid transparent;border-radius:12px;padding:0 14px;width:100%;min-width:0;height:42px}
+input::placeholder{color:var(--dim)}
+select{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 15px) 18px,calc(100% - 10px) 18px;background-size:5px 5px;background-repeat:no-repeat}
+input:hover,select:hover{border-color:var(--bd)}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(19,131,109,.15)}
+input[type=date]{color-scheme:light}
+input.bad{border-color:#d4513d;box-shadow:0 0 0 3px rgba(212,81,61,.12)}
+.hint{font-size:12px;font-weight:400;color:var(--mute);min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.full{grid-column:1/-1}
+button{font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer;border-radius:20px;border:0;background:#e9eced;color:var(--ink);height:40px;padding:0 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+button:hover{background:#dfe3e4}
+button.primary{background:var(--acc);color:var(--onacc);font-weight:600}
+button.primary:hover{background:var(--acc2)}
+button.ghost{background:transparent;color:var(--mute);height:32px;padding:0 10px}
+button.ghost:hover{background:var(--hover);color:var(--ink)}
+button.icon{padding:0;width:32px;height:32px;justify-content:center;border-radius:16px}
+button.icon svg{width:17px;height:17px}
+.row{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;gap:6px;justify-self:start}
+.segb{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--soft);font-size:13px}
+.segb:hover{background:var(--hover)}
+.segb.on{background:var(--sel);border-color:var(--sel);color:var(--selink)}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;transition:opacity .15s}
+.opt.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.opt.dim{opacity:.5}
+.opt-h{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer}
+.opt-h:hover{background:var(--card2)}
+.sw{width:10px;height:10px;border-radius:5px;flex:none}
+.opt-name{font-size:15px;font-weight:600}
+.opt-meta{color:var(--mute);font-size:12.5px;margin-top:2px}
+.opt-price{margin-left:auto;font-size:20px;font-weight:600;letter-spacing:-.02em;text-align:right}
+.opt-price .opt-meta{font-size:12px;font-weight:400;letter-spacing:0}
+.badge{display:inline-flex;font-size:11.5px;font-weight:500;background:#fbefd2;color:var(--gold);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.chain{padding:0 18px 12px 40px;color:var(--mute);font-size:12.5px}
+.leg{display:grid;grid-template-columns:52px 1fr auto auto;gap:10px;align-items:center;padding:11px 12px 11px 40px;border-top:1px solid var(--line)}
+.leg .d{color:var(--mute);font-size:12.5px}
+.leg .r b{font-weight:500;font-size:14.5px}
+.leg .r small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.leg .p{text-align:right;font-weight:500}
+.leg a{color:var(--acc2);text-decoration:none}
+.leg a:hover{text-decoration:underline}
+.warn{background:var(--warnbg);color:var(--warnink);font-size:12.5px;padding:8px 18px 8px 40px;border-top:1px solid var(--line)}
+.empty{color:var(--mute);border:1px dashed var(--bd);border-radius:16px;padding:22px;text-align:center}
+.tag{display:inline-flex;font-size:11.5px;padding:1px 8px;border-radius:999px;background:#eceff0;color:var(--soft);margin-right:6px;vertical-align:1px}
+.note{color:var(--dim);font-size:12px;margin-top:22px;line-height:1.5}
+main{position:relative;padding:16px;background:var(--bg)}
+.mapbox{position:relative;height:100%;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+svg#map{width:100%;height:100%;display:block}
+.land{fill:var(--land);stroke:none}
+.borders{fill:none;stroke:var(--landline);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+.coast{fill:none;stroke:#7fbfd3;stroke-width:.6;vector-effect:non-scaling-stroke}
+.grat{display:none}
+.arc{fill:none;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1.5px 1.5px rgba(32,33,36,.28))}
+.arc.train{stroke-dasharray:5 4;stroke-width:2;stroke-linecap:butt}
+.arc.dim{opacity:.12}
+.apt circle{stroke:#fff;stroke-width:2}
+.apt text{font:500 13px Roboto,Arial,sans-serif;fill:#3c4043;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.mapbtns{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.mapbtns button{background:#fff;color:#5f6368;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:0;width:40px;height:40px;justify-content:center;font:400 24px Roboto,Arial,sans-serif}
+.mapbtns button:hover{background:#f1f3f4;color:#202124}
+.mapbtns .round{border-radius:50%;width:48px;height:48px}
+.zoomstack{display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.3);border-radius:2px;overflow:hidden}
+.zoomstack button{box-shadow:none;border-radius:0}
+.zoomstack button+button{border-top:1px solid #e6e6e6}
+.tags{position:absolute;inset:0;pointer-events:none}
+.ptag{position:absolute;transform:translate(-50%,calc(-100% - 12px));background:#fff;border-radius:8px;padding:5px 10px 6px;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);font-family:Roboto,Arial,sans-serif;white-space:nowrap;line-height:1.25;pointer-events:auto}
+.ptag::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.ptag .c{font-size:13px;color:#3c4043}
+.ptag .v{font-size:17px;color:#202124}
+.ptag.dim{opacity:.35}
+.legend{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(20,30,35,.14);padding:8px;font-size:13px;display:flex;flex-direction:column;gap:2px;max-width:280px}
+.legend:empty{display:none}
+.legend div{display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 10px;border-radius:10px}
+.legend div:hover{background:var(--hover)}
+.dialog{position:fixed;inset:0;background:rgba(20,25,27,.35);display:none;align-items:center;justify-content:center;z-index:5}
+.dialog.on{display:flex}
+.dialog > div{background:#fff;border-radius:18px;padding:20px;min-width:300px;max-width:400px;box-shadow:0 12px 40px rgba(20,30,35,.2)}
+.dialog p{font-size:15px;margin:0 0 20px}
+@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:50vh auto;height:auto}main{grid-row:1;height:50vh;padding:10px}}
+</style>
+</head>
+<body data-k>
+<div class="app" data-k>
+  <aside>
+    <h1>Trip options</h1>
+    <div class="sub">Add flights and trains, group them into options, compare total prices. <span class="save" id="save"></span></div>
+
+    <form id="f" autocomplete="off">
+      <div class="full seg" role="tablist"><button type="button" class="segb on" data-mode="flight">Flight</button><button type="button" class="segb" data-mode="train">High-speed train</button></div>
+      <label>From<input id="from" list="apl" placeholder="MAD" maxlength="40" required><span class="hint" id="fromHint"></span></label>
+      <label>To<input id="to" list="apl" placeholder="PEK" maxlength="40" required><span class="hint" id="toHint"></span></label>
+      <label>Date<input id="date" type="date"></label>
+      <label>Flight #<input id="fno" placeholder="CA908" maxlength="20"></label>
+      <div class="full row" id="payRow"><span style="font-size:12px;color:var(--mute)">Pay with</span><div class="seg"><button type="button" class="segb payb on" data-pay="cash">Cash</button><button type="button" class="segb payb" data-pay="miles">LifeMiles</button></div></div>
+      <label id="milesWrap" style="display:none">Miles<input id="miles" type="number" min="0" step="1" placeholder="35000"></label>
+      <label><span id="priceLbl">Price</span><input id="price" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Option<input id="opt" list="optl" placeholder="Via Madrid" maxlength="30"></label>
+      <div class="full row"><button class="primary" type="submit" id="submitBtn">Add</button><button type="button" id="cancelEdit" style="display:none">Cancel</button>
+        <span style="margin-left:auto" class="row"><label style="flex-direction:row;align-items:center;gap:6px">Currency<select id="cur"><option>EUR</option><option>USD</option><option>MXN</option><option>COP</option><option>ARS</option><option>CLP</option><option>PEN</option><option>GBP</option><option>CNY</option><option>JPY</option></select></label></span></div>
+    </form>
+    <datalist id="apl"></datalist><datalist id="stl"></datalist><datalist id="optl"></datalist>
+
+    <div class="row" style="margin-top:12px;font-size:12px;color:var(--mute);gap:8px">LifeMiles cost per 1,000 miles<select id="kCur" style="width:84px;height:34px;padding:0 24px 0 10px;font-size:13.5px;background-position:calc(100% - 13px) 15px,calc(100% - 8px) 15px"><option>COP</option><option>USD</option><option>EUR</option></select><input id="k" type="number" min="0" step="any" style="width:100px;height:34px;padding:0 10px;font-size:13.5px"></div>
+    <h2>Options</h2>
+    <div id="list"></div>
+    <p class="note">Your LifeMiles quote: 21,000 miles for COP 1,124,515 = COP 53,548 per 1,000 miles (already set above). Train prices are reference fares (2nd class / reserved seat) for the main routes, converted at approximate rates. Spain fares are typical low prices; they change by date. Use “Check price” to confirm before booking. Flight prices are what you enter. For LifeMiles, the leg costs miles × your cost per mile + taxes, so you can compare it with cash fares. Set the cost per 1,000 miles to what you’d pay to buy them (it changes with LifeMiles promos).</p>
+  </aside>
+  <main>
+    <div class="mapbox"><svg id="map"></svg>
+    <div class="tags" id="tags"></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
+    <div class="legend" id="legend"></div></div>
+  </main>
+</div>
+<div class="dialog" id="dlg" data-k><div><p id="dlgMsg"></p><div class="row" style="justify-content:flex-end"><button id="dlgNo">Cancel</button><button class="primary" id="dlgYes" style="background:#d4513d;color:#fff">Delete</button></div></div></div>
+
+<script type="application/json" id="state" data-k>__STATE__</script>
+<script data-k>const AIRPORTS=__AIRPORTS__;const LAND=__LAND__;</script>
+<script data-k>
+(function(){
+// Snapshot the page as authored, for republishing with new state.
+const TEMPLATE=(function(){const c=document.documentElement.cloneNode(true);
+  [c.querySelector('head'),c.querySelector('body')].forEach(p=>{if(p)[...p.children].forEach(ch=>{if(!ch.hasAttribute('data-k'))ch.remove()})});return c})();
+
+const COLORS=['#13836d','#d4513d','#c98a00','#2f74d0','#8a55d6','#c2477e','#5f9a2a','#6d767a'];
+const AP=new Map();for(const a of AIRPORTS)AP.set(a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]});
+const $=id=>document.getElementById(id);
+for(const a of AP.values())a.key='A:'+a.code;
+// High-speed rail stations: [id, name, city, country, lat, lon]
+const STATIONS=[
+['BJS','Beijing South','Beijing','China',39.865,116.379],['BJW','Beijing West','Beijing','China',39.895,116.321],['TJN','Tianjin','Tianjin','China',39.136,117.211],
+['SHH','Shanghai Hongqiao','Shanghai','China',31.194,121.320],['SZH','Suzhou','Suzhou','China',31.330,120.610],['HZE','Hangzhou East','Hangzhou','China',30.291,120.213],
+['NJS','Nanjing South','Nanjing','China',31.968,118.797],['WHN','Wuhan','Wuhan','China',30.607,114.424],['ZZE','Zhengzhou East','Zhengzhou','China',34.759,113.777],
+['XAN',"Xi'an North",""+"Xi'an",'China',34.377,108.939],['CDE','Chengdu East','Chengdu','China',30.630,104.141],['CQN','Chongqing North','Chongqing','China',29.609,106.552],
+['GZS','Guangzhou South','Guangzhou','China',22.989,113.269],['SZN','Shenzhen North','Shenzhen','China',22.610,114.029],['GLW','Guilin West','Guilin','China',25.255,110.250],
+['HKW','Hong Kong West Kowloon','Hong Kong','Hong Kong',22.304,114.165],
+['TYO','Tokyo','Tokyo','Japan',35.681,139.767],['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],['SDJ','Sendai','Sendai','Japan',38.260,140.882],
+['KNZ','Kanazawa','Kanazawa','Japan',36.578,136.648],['NGY','Nagoya','Nagoya','Japan',35.171,136.882],['KYO','Kyoto','Kyoto','Japan',34.985,135.759],
+['OSA','Shin-Osaka','Osaka','Japan',34.733,135.500],['HIJ','Hiroshima','Hiroshima','Japan',34.398,132.475],['FUK','Hakata','Fukuoka','Japan',33.590,130.421],
+['MDA','Madrid Atocha','Madrid','Spain',40.407,-3.691],['BCS','Barcelona Sants','Barcelona','Spain',41.379,2.140],['SVQ','Sevilla Santa Justa','Seville','Spain',37.392,-5.975],
+['VLC','Valencia Joaquín Sorolla','Valencia','Spain',39.459,-0.383],['AGM','Málaga María Zambrano','Málaga','Spain',36.712,-4.432]];
+const ST=new Map();for(const a of STATIONS)ST.set(a[0],{code:a[0],key:'S:'+a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]});
+// Reference fares: [from, to, amount, currency, class]. Same both directions.
+const FARES=[
+['BJS','SHH',626,'CNY','2nd class'],['BJS','TJN',54,'CNY','2nd class'],['BJW','XAN',515,'CNY','2nd class'],['BJW','GZS',862,'CNY','2nd class'],['BJW','ZZE',309,'CNY','2nd class'],['BJW','WHN',520,'CNY','2nd class'],
+['SHH','HZE',73,'CNY','2nd class'],['SHH','SZH',40,'CNY','2nd class'],['SHH','NJS',140,'CNY','2nd class'],['SHH','WHN',300,'CNY','2nd class'],['SHH','GZS',793,'CNY','2nd class'],['SHH','XAN',670,'CNY','2nd class'],
+['ZZE','XAN',229,'CNY','2nd class'],['XAN','CDE',263,'CNY','2nd class'],['CDE','CQN',100,'CNY','2nd class'],['WHN','GZS',464,'CNY','2nd class'],
+['GZS','SZN',75,'CNY','2nd class'],['GZS','HKW',215,'CNY','2nd class'],['SZN','HKW',75,'CNY','2nd class'],['GZS','GLW',140,'CNY','2nd class'],
+['TYO','NGY',11300,'JPY','reserved seat'],['TYO','KYO',14370,'JPY','reserved seat'],['TYO','OSA',14920,'JPY','reserved seat'],['TYO','HIJ',19760,'JPY','reserved seat'],
+['TYO','KNZ',14380,'JPY','reserved seat'],['TYO','SDJ',11410,'JPY','reserved seat'],['NRS','TYO',3070,'JPY','reserved seat'],['NGY','KYO',5910,'JPY','reserved seat'],
+['NGY','OSA',6680,'JPY','reserved seat'],['KYO','OSA',1450,'JPY','non-reserved'],['OSA','HIJ',10620,'JPY','reserved seat'],['OSA','FUK',15600,'JPY','reserved seat'],
+['MDA','BCS',30,'EUR','typical low fare'],['MDA','SVQ',30,'EUR','typical low fare'],['MDA','VLC',20,'EUR','typical low fare'],['MDA','AGM',35,'EUR','typical low fare']];
+// Approximate units per 1 EUR
+const RATES={EUR:1,USD:1.10,MXN:20,COP:4500,ARS:1400,CLP:1050,PEN:4.1,GBP:0.85,CNY:7.9,JPY:165};
+function fareFor(a,b){const r=FARES.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));return r?{amt:r[2],cur:r[3],cls:r[4]}:null}
+function conv(amt,from,to){if(!RATES[from]||!RATES[to])return null;return amt/RATES[from]*RATES[to]}
+const fmtIn=(v,c)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:0}).format(v)}catch(e){return Math.round(v)+' '+c}};
+function legCost(f){let c=+f.price||0;if(f.pay==='miles'){const v=conv((+f.miles||0)*state.k/1000,state.kCur,state.currency);c+=v==null?0:v}return c}
+function P(f,k){return (f.mode==='train'?ST:AP).get(f[k])}
+let mode='flight';
+
+let state;
+try{state=JSON.parse($('state').textContent)}catch(e){state=null}
+if(!state||!Array.isArray(state.flights))state={flights:[],currency:'USD'};
+if(!(state.k>=0)){state.k=53548.33;state.kCur='COP'}
+if(!state.kCur)state.kCur='USD';
+const LS='flightplanner.v1';
+let artifactApi=null, focus=null, editing=null;
+
+// local fallback when shared saving is unavailable
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.flights)&&s.flights.length&&!state.flights.length)state=s}catch(e){}}
+loadLocal();
+try{focus=sessionStorage.getItem(LS+'.focus')}catch(e){}
+
+// datalist of airports
+(function(){const dl=$('apl');const frag=document.createDocumentFragment();
+  for(const a of AIRPORTS){const o=document.createElement('option');o.value=a[0];o.label=a[2]+' · '+a[1]+' · '+a[3];frag.appendChild(o)}dl.appendChild(frag)})();
+
+function parseCode(v){const M=mode==='train'?ST:AP;v=(v||'').trim();const u=v.toUpperCase();const m=u.match(/^([A-Z]{3})\b/);if(m&&M.has(m[1]))return m[1];
+  if(mode==='train'&&v.length>2){const l=v.toLowerCase();for(const s of M.values())if(s.name.toLowerCase().startsWith(l)||s.city.toLowerCase()===l)return s.code}return null}
+function hint(inp,h){const c=parseCode(inp.value);const a=c&&(mode==='train'?ST:AP).get(c);h.textContent=a?(mode==='train'?a.name:(a.city||a.name))+', '+a.country:(inp.value.trim()?(mode==='train'?'Unknown station':'Unknown airport code'):'');inp.classList.toggle('bad',!!inp.value.trim()&&!a)}
+['from','to'].forEach(k=>$(k).addEventListener('input',()=>{hint($(k),$(k+'Hint'));autoFare()}));
+(function(){const dl=$('stl');for(const a of STATIONS){const o=document.createElement('option');o.value=a[0];o.label=a[1]+' · '+a[3];dl.appendChild(o)}})();
+function setMode(m){mode=m;document.querySelectorAll('.segb').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  const l=m==='train'?'stl':'apl';$('from').setAttribute('list',l);$('to').setAttribute('list',l);
+  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');
+  ['from','to'].forEach(k=>hint($(k),$(k+'Hint')));}
+document.querySelectorAll('.segb').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);$('from').focus()});
+let autoPrice=false;
+function autoFare(){if(mode!=='train')return;const a=parseCode($('from').value),b=parseCode($('to').value);const fr=a&&b&&fareFor(a,b);
+  if(fr){const v=conv(fr.amt,fr.cur,state.currency);if($('price').value===''||autoPrice){$('price').value=v==null?'':Math.round(v);autoPrice=true}
+    $('toHint').textContent='≈ '+fmtIn(fr.amt,fr.cur)+' '+fr.cls+' (reference)';}
+  else if(a&&b){$('toHint').textContent='No reference fare for this pair. Enter the price.'}}
+$('price').addEventListener('input',()=>{autoPrice=false});
+
+function km(a,b){const R=6371,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const money=v=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:state.currency,maximumFractionDigits:0}).format(v)}catch(e){return Math.round(v)+' '+state.currency}};
+const fmtDate=d=>{if(!d)return '—';const t=new Date(d+'T00:00');return isNaN(t)?d:t.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+const gf=f=>f.mode==='train'?'https://www.google.com/search?q='+encodeURIComponent((P(f,'from')||{}).name+' to '+(P(f,'to')||{}).name+' high speed train price'+(f.date?' '+f.date:'')):'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+f.from+' to '+f.to+(f.date?' on '+f.date:'')+' one way');
+
+function groups(){const m=new Map();for(const f of state.flights){const k=f.opt||'A';if(!m.has(k))m.set(k,[]);m.get(k).push(f)}
+  const arr=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
+  return arr.map(([name,fl],i)=>{fl.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+    const total=fl.reduce((s,f)=>s+legCost(f),0);const dist=fl.reduce((s,f)=>{const a=P(f,'from'),b=P(f,'to');return s+(a&&b?km(a,b):0)},0);
+    return {name,flights:fl,total,dist,color:COLORS[i%COLORS.length],priced:fl.every(f=>f.price!==''&&f.price!=null)}})}
+
+// ---------- list ----------
+const optLabel=n=>n.length<=2?'Option '+n:n;
+function linked(x,y){const a=P(x,'to'),b=P(y,'from');return (x.to===y.from&&x.mode===y.mode)||!!(a&&b&&km(a,b)<80)}
+function render(){
+  $('cur').value=state.currency;$('k').value=state.k;$('kCur').value=state.kCur;
+  const G=groups();
+  if(focus&&!G.some(g=>g.name===focus))focus=null;
+  $('optl').innerHTML='';G.forEach(g=>{const o=document.createElement('option');o.value=g.name;$('optl').appendChild(o)});
+  const list=$('list');list.innerHTML='';
+  if(!G.length){const e=document.createElement('div');e.className='empty';e.textContent='Nothing here yet. Add a flight above, e.g. BOG → MAD, option “Via Madrid”.';list.appendChild(e)}
+  const pricedG=G.filter(g=>g.priced&&g.total>0);const cheapest=pricedG.length>1?pricedG.reduce((a,b)=>b.total<a.total?b:a):null;
+  for(const g of G){
+    const box=document.createElement('div');box.className='opt'+(focus&&focus!==g.name?' dim':'')+(focus===g.name?' sel':'');
+    const h=document.createElement('div');h.className='opt-h';h.title='Click to highlight on the map';
+    const sw=document.createElement('span');sw.className='sw';sw.style.background=g.color;
+    const t=document.createElement('div');const n=document.createElement('div');n.className='opt-name';n.textContent=optLabel(g.name);
+    if(g===cheapest){const b=document.createElement('span');b.className='badge';b.textContent='Cheapest';n.appendChild(b)}
+    const meta=document.createElement('div');meta.className='opt-meta';
+    const ds=g.flights.map(f=>f.date).filter(Boolean);
+    meta.textContent=g.flights.length+' flight'+(g.flights.length>1?'s':'')+' · '+Math.round(g.dist).toLocaleString()+' km'+(ds.length?' · '+fmtDate(ds[0])+(ds.length>1?' – '+fmtDate(ds[ds.length-1]):''):'');
+    t.append(n,meta);
+    const p=document.createElement('div');p.className='opt-price';p.textContent=money(g.total);
+    if(!g.priced){const s=document.createElement('div');s.className='opt-meta';s.textContent='some prices missing';p.appendChild(s)}
+    h.append(sw,t,p);h.onclick=()=>{focus=focus===g.name?null:g.name;try{sessionStorage.setItem(LS+'.focus',focus||'')}catch(e){};render()};
+    box.appendChild(h);
+    const chain=document.createElement('div');chain.className='chain';
+    const codes=[];g.flights.forEach((f,i)=>{if(i===0||!linked(g.flights[i-1],f))codes.push((i?'⋯ ':'')+f.from);codes.push(f.to)});chain.textContent=codes.join(' → ');box.appendChild(chain);
+    g.flights.forEach((f,i)=>{
+      if(i>0&&!linked(g.flights[i-1],f)){const w=document.createElement('div');w.className='warn';w.textContent='Gap: you arrive at '+g.flights[i-1].to+', next leg leaves from '+f.from;box.appendChild(w)}
+      const r=document.createElement('div');r.className='leg';
+      const d=document.createElement('div');d.className='d';d.textContent=fmtDate(f.date);
+      const rt=document.createElement('div');rt.className='r';if(f.mode==='train'){const tg=document.createElement('span');tg.className='tag';tg.textContent='Train';rt.appendChild(tg)}const b=document.createElement('b');b.textContent=f.from+' → '+f.to;rt.appendChild(b);
+      const a1=P(f,'from'),a2=P(f,'to');const sm=document.createElement('small');
+      sm.textContent=[f.ref,f.fno,a1&&a2?(a1.city||a1.code)+' → '+(a2.city||a2.code):'',a1&&a2?Math.round(km(a1,a2)).toLocaleString()+' km':''].filter(Boolean).join(' · ');rt.appendChild(sm);
+      const lk=document.createElement('a');lk.href=gf(f);lk.target='_blank';lk.rel='noopener';lk.textContent='Check price';rt.appendChild(document.createTextNode(' '));sm.appendChild(document.createTextNode(' · '));sm.appendChild(lk);
+      const pr=document.createElement('div');pr.className='p';if(f.pay==='miles'){pr.textContent='≈ '+money(legCost(f));const mm=document.createElement('small');mm.style.cssText='display:block;color:var(--mute);font-size:12px';mm.textContent=(+f.miles||0).toLocaleString()+' mi + '+money(+f.price||0);pr.appendChild(mm)}
+      else pr.textContent=f.price!==''&&f.price!=null?money(+f.price):'—';
+      const act=document.createElement('div');act.className='row';act.style.gap='0';
+      const e=iconBtn('M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z','Edit');e.onclick=()=>startEdit(f);
+      const x=iconBtn('M6 19c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z','Delete');x.onclick=()=>confirmDel(f);
+      act.append(e,x);r.append(d,rt,pr,act);box.appendChild(r)});
+    list.appendChild(box)}
+  drawRoutes(G);
+}
+
+function iconBtn(d,label){const b=document.createElement('button');b.className='ghost icon';b.title=label;b.setAttribute('aria-label',label);
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('width','18');sv.setAttribute('height','18');
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','currentColor');sv.appendChild(p);b.appendChild(sv);return b}
+// ---------- form ----------
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const from=parseCode($('from').value),to=parseCode($('to').value);
+  hint($('from'),$('fromHint'));hint($('to'),$('toHint'));
+  if(!from||!to){(!from?$('from'):$('to')).focus();return}
+  let ref='';if(mode==='train'){const fr=fareFor(from,to);if(fr)ref='ref. '+fmtIn(fr.amt,fr.cur)}
+  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').value,fno:$('fno').value.trim().toUpperCase(),price:$('price').value===''?'':+$('price').value,opt:($('opt').value.trim()||'Option A')};
+  if(editing){const i=state.flights.findIndex(x=>x.id===editing.id);if(i>=0)state.flights[i]=rec}else state.flights.push(rec);
+  const keepOpt=rec.opt;stopEdit();
+  // speed up chaining legs: next "from" = this "to"
+  $('from').value=to;hint($('from'),$('fromHint'));$('opt').value=keepOpt;$('to').focus();
+  changed();});
+function startEdit(f){editing=f;setMode(f.mode||'flight');setPay(f.pay||'cash');$('miles').value=f.miles||'';autoPrice=false;$('from').value=f.from;$('to').value=f.to;$('date').value=f.date||'';$('fno').value=f.fno||'';$('price').value=f.price;$('opt').value=f.opt;
+  hint($('from'),$('fromHint'));hint($('to'),$('toHint'));$('submitBtn').textContent='Save';$('cancelEdit').style.display='';$('from').focus()}
+function stopEdit(){editing=null;autoPrice=false;$('f').reset();setPay('cash');$('fromHint').textContent=$('toHint').textContent='';$('submitBtn').textContent='Add';$('cancelEdit').style.display='none'}
+$('cancelEdit').onclick=stopEdit;
+$('cur').onchange=()=>{state.currency=$('cur').value;changed()};
+$('k').onchange=()=>{const v=+$('k').value;if(v>=0){state.k=v;changed()}};
+$('kCur').onchange=()=>{state.kCur=$('kCur').value;changed()};
+let pay='cash';
+function setPay(p){pay=p;document.querySelectorAll('.payb').forEach(b=>b.classList.toggle('on',b.dataset.pay===p));$('milesWrap').style.display=p==='miles'?'':'none';$('priceLbl').textContent=p==='miles'?'Taxes & fees (in trip currency)':'Price'}
+document.querySelectorAll('.payb').forEach(b=>b.onclick=()=>{setPay(b.dataset.pay);(b.dataset.pay==='miles'?$('miles'):$('price')).focus()});
+let pendingDel=null;
+function confirmDel(f){pendingDel=f;$('dlgMsg').textContent='Delete '+f.from+' → '+f.to+(f.date?' on '+f.date:'')+'?';$('dlg').classList.add('on')}
+$('dlgNo').onclick=()=>{$('dlg').classList.remove('on');pendingDel=null};
+$('dlgYes').onclick=()=>{state.flights=state.flights.filter(x=>x!==pendingDel);$('dlg').classList.remove('on');pendingDel=null;changed()};
+
+// ---------- saving ----------
+let timer=null;
+function setSave(t){$('save').textContent=t}
+function changed(){render();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  if(artifactApi){setSave('Saving…');clearTimeout(timer);timer=setTimeout(publish,1500)}else setSave('Saved in this browser')}
+async function publish(){
+  const c=TEMPLATE.cloneNode(true);c.querySelector('#state').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
+  const html='<!DOCTYPE html>\n'+c.outerHTML;
+  try{await artifactApi.publish(html);setSave('Saved')}catch(e){const m=String(e&&e.message||e);setSave(/not_granted|not_writer/.test(m)?'Read-only view':/conflict/.test(m)?'Updated elsewhere':'Not saved: '+m.slice(0,40))}}
+(async()=>{try{if(window.claude&&window.claude.use){const a=await window.claude.use('artifact');if(a){artifactApi=a;setSave(state.flights.length?'Saved':'')}}}catch(e){}})();
+
+// ---------- map ----------
+const svg=d3.select('#map');const gRoot=svg.append('g');
+const proj=d3.geoMercator();const path=d3.geoPath(proj);
+const CO={...LAND.objects.countries,geometries:LAND.objects.countries.geometries.filter(g=>g.id!=='010')};
+const land=topojson.merge(LAND,CO.geometries);const borders=topojson.mesh(LAND,CO,(a,b)=>a!==b);
+const gLand=gRoot.append('path').attr('class','land');const gCoast=gRoot.append('path').attr('class','coast');const gGrat=gRoot.append('path').attr('class','borders');
+function setProj(){proj.rotate([rotLon||0,0]).center([0,24]).scale(W/(2*Math.PI)).translate([W/2,H/2])}
+function drawBase(){gLand.attr('d',path(land));gCoast.attr('d',path(land));gGrat.attr('d',path(borders))}
+const gArcs=gRoot.append('g');const gApt=gRoot.append('g');
+let W=0,H=0,curK=1;
+let curT=d3.zoomIdentity,TAGS=[];
+function placeTags(){const done=[];
+  for(const t of TAGS){const p=curT.apply(proj([t.lon,t.lat]));const w=t.el.offsetWidth||120,h=t.el.offsetHeight||44;let x=p[0],y=p[1]-6;
+    for(let n=0;n<12;n++){const hit=done.find(o=>Math.abs(o.x-x)<(o.w+w)/2+4&&Math.abs(o.y-y)<(o.h+h)/2+4);if(!hit)break;y=hit.y-(hit.h+h)/2-6}
+    done.push({x,y,w,h});t.el.style.left=x+'px';t.el.style.top=y+'px'}}
+const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;gRoot.attr('transform',ev.transform);curK=ev.transform.k;gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');placeTags()});
+svg.call(zoom);
+let rotLon=null;
+function bestRotation(G){const lines=[];G.forEach(g=>{if(focus&&g.name!==focus)return;g.flights.forEach(f=>{const a=P(f,'from'),b=P(f,'to');if(a&&b)lines.push([[a.lon,a.lat],[b.lon,b.lat]])})});
+  if(!lines.length)return 0;let best=0,bestS=Infinity;
+  for(let r=-180;r<180;r+=5){const p=d3.geoEquirectangular().rotate([r,0]),gp=d3.geoPath(p);let cuts=0,w=0;
+    for(const l of lines){const [[x0],[x1]]=gp.bounds({type:'LineString',coordinates:l});const ww=x1-x0;if(ww>480){cuts++}else w+=ww}
+    const sc=cuts*1e6+w;if(sc<bestS-1e-6){bestS=sc;best=r}}
+  const p=d3.geoEquirectangular().rotate([best,0]),gp=d3.geoPath(p);let X0=Infinity,X1=-Infinity;
+  for(const l of lines){const [[x0],[x1]]=gp.bounds({type:'LineString',coordinates:l});if(x1-x0<=480){X0=Math.min(X0,x0);X1=Math.max(X1,x1)}}
+  if(!isFinite(X0))return best;const mid=p.invert([(X0+X1)/2,p([0,0])[1]])[0];return best-mid}
+function layout(){const r=svg.node().getBoundingClientRect();W=r.width;H=r.height;setProj();drawBase()}
+let lastG=[];
+function drawRoutes(G){lastG=G;if(!W)return;
+  const rl=Math.round(bestRotation(G));if(rl!==rotLon){rotLon=rl;setProj();drawBase()}
+  const arcs=[];const apts=new Map();
+  G.forEach(g=>g.flights.forEach(f=>{const a=P(f,'from'),b=P(f,'to');if(!a||!b)return;arcs.push({g,f,a,b});[a,b].forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set()});apts.get(x.key).colors.add(g.name)})}));
+  const sel=gArcs.selectAll('path').data(arcs,d=>d.f.id);sel.exit().remove();
+  sel.enter().append('path').attr('class','arc').merge(sel).classed('train',d=>d.f.mode==='train')
+    .attr('d',d=>path({type:'LineString',coordinates:[[d.a.lon,d.a.lat],[d.b.lon,d.b.lat]]}))
+    .attr('stroke',d=>d.g.color).classed('dim',d=>focus&&focus!==d.g.name)
+    .each(function(d){d3.select(this).selectAll('title').data([0]).join('title').text(optLabel(d.g.name)+': '+d.f.from+' → '+d.f.to+(d.f.fno?' '+d.f.fno:'')+(d.f.date?' · '+d.f.date:'')+(d.f.price!==''?' · '+money(+d.f.price):''))});
+  if(focus)gArcs.selectAll('path').filter(d=>d.g.name===focus).raise();
+  const A=[...apts.values()];const as=gApt.selectAll('.apt').data(A,d=>d.key);as.exit().remove();
+  const en=as.enter().append('g').attr('class','apt');en.append('circle').attr('r',9);en.append('path').attr('d','M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z').attr('fill','#fff').attr('transform','translate(-6.6,-6.6) scale(.55)');en.append('text').attr('x',13).attr('y',4.5);en.append('title');
+  const m=en.merge(as);m.attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');
+  m.select('circle').attr('fill',d=>{const g=G.find(g=>d.colors.has(g.name));return d.colors.size>1?'#16191a':(g?g.color:'#888')}).style('opacity',d=>focus&&!d.colors.has(focus)?.25:1);
+  m.select('path').style('display',d=>d.key[0]==='S'?'none':null);m.select('circle').attr('r',d=>d.key[0]==='S'?6:9);
+  m.select('text').text(d=>d.city?d.city.replace(/ \(.*\)$/,''):d.code).style('opacity',d=>focus&&!d.colors.has(focus)?.25:1);
+  m.select('title').text(d=>(d.key[0]==='S'?'Station ':'')+d.code+' · '+d.name+' · '+(d.city?d.city+', ':'')+d.country);
+  const tagBox=$('tags');tagBox.innerHTML='';TAGS=[];const seen=new Set();
+  const finals=new Map();G.forEach(g=>{const f=g.flights[g.flights.length-1];const b=f&&P(f,'to');if(!b)return;if(!finals.has(b.key))finals.set(b.key,[]);finals.get(b.key).push(g)});
+  for(const [k,gs] of finals){if(gs.length<2)continue;const b=P(gs[0].flights[gs[0].flights.length-1],'to');const pr=gs.filter(g=>g.total>0);const best=pr.length?pr.reduce((a,c)=>c.total<a.total?c:a):null;
+    const el=document.createElement('div');el.className='ptag'+(focus&&!gs.some(g=>g.name===focus)?' dim':'');const cc=document.createElement('div');cc.className='c';cc.textContent=(b.city||b.code).replace(/ \(.*\)$/,'')+(best?' · from':'');
+    const v=document.createElement('div');v.className='v';v.textContent=best?money(best.total):'Add prices';el.append(cc,v);el.title=gs.map(g=>optLabel(g.name)+': '+money(g.total)).join('\n');tagBox.appendChild(el);TAGS.unshift({el,lon:b.lon,lat:b.lat});seen.add('*|'+k)}
+  G.forEach(g=>g.flights.forEach((f,i)=>{const b=P(f,'to');if(!b)return;const last=i===g.flights.length-1;const c=legCost(f);
+    if(last&&seen.has('*|'+b.key))return;
+    if(!last&&!c)return;const key=g.name+'|'+b.key;if(seen.has(key))return;seen.add(key);
+    const el=document.createElement('div');el.className='ptag'+(focus&&focus!==g.name?' dim':'');
+    const cc=document.createElement('div');cc.className='c';cc.textContent=(b.city||b.code).replace(/ \(.*\)$/,'')+(last?' · '+optLabel(g.name):'');
+    const v=document.createElement('div');v.className='v';v.textContent=last?(g.total?money(g.total):'Add prices'):money(c);if(!last)v.style.color=g.color;
+    el.append(cc,v);el.title=optLabel(g.name);el.onclick=()=>{focus=focus===g.name?null:g.name;render()};tagBox.appendChild(el);TAGS.push({el,lon:b.lon,lat:b.lat})}));
+  placeTags();
+  const lg=$('legend');lg.innerHTML='';G.forEach(g=>{const r=document.createElement('div');const s=document.createElement('span');s.className='sw';s.style.background=g.color;const t=document.createElement('span');t.textContent=optLabel(g.name)+' · '+money(g.total);r.append(s,t);r.style.opacity=focus&&focus!==g.name?.45:1;r.onclick=()=>{focus=focus===g.name?null:g.name;render()};lg.appendChild(r)});
+}
+function fitRoutes(animate){const pts=[];lastG.forEach(g=>{if(focus&&g.name!==focus)return;g.flights.forEach(f=>{[P(f,'from'),P(f,'to')].forEach(a=>{if(a)pts.push(a)})})});
+  if(!pts.length)return toWorld(animate);
+  const feat={type:'FeatureCollection',features:lastG.filter(g=>!focus||g.name===focus).flatMap(g=>g.flights.map(f=>{const a=P(f,'from'),b=P(f,'to');return a&&b?{type:'Feature',geometry:{type:'LineString',coordinates:[[a.lon,a.lat],[b.lon,b.lat]]}}:null}).filter(Boolean))};
+  const [[x0,y0],[x1,y1]]=path.bounds(feat);const pad=60;const k=Math.min(40,Math.max(1,.9/Math.max((x1-x0+pad)/W,(y1-y0+pad)/H)));
+  const t=d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);(animate?svg.transition().duration(600):svg).call(zoom.transform,t)}
+function toWorld(animate){(animate?svg.transition().duration(600):svg).call(zoom.transform,d3.zoomIdentity)}
+$('fit').onclick=()=>fitRoutes(true);$('world').onclick=()=>toWorld(true);
+$('zin').onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1.6);$('zout').onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1/1.6);
+new ResizeObserver(()=>{layout();drawRoutes(lastG)}).observe(svg.node());
+layout();render();fitRoutes(false);
+})();
+</script>
+</body>
+</html>
