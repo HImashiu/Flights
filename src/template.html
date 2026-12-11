@@ -104,8 +104,9 @@ button.icon svg{width:17px;height:17px}
 .note{color:var(--dim);font-size:12px;margin-top:14px;line-height:1.5}
 main{position:relative;padding:10px;background:var(--bg)}
 .mapbox{position:relative;height:100%;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
-svg#map{position:relative;width:100%;height:100%;display:block}
-canvas#base{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+svg#map{position:relative;width:100%;height:100%;display:block;overflow:visible}
+canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:block}
 .land{fill:var(--land);stroke:var(--land);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .borders{fill:none;stroke:var(--landline);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
 .coast{display:none}
@@ -175,7 +176,7 @@ canvas#base{position:absolute;inset:0;width:100%;height:100%;display:block}
     <p class="note">Your LifeMiles quote: 21,000 miles for COP 1,124,515 = COP 53,548 per 1,000 miles (already set above). Train prices: known reference fares for main routes; other China/Japan pairs get a rough estimate from distance (marked “est.”), converted at approximate rates. Spain fares are typical low prices; they change by date. Use “Check price” to confirm before booking. Flight prices are what you enter. For LifeMiles, the leg costs miles × your cost per mile + taxes, so you can compare it with cash fares. Set the cost per 1,000 miles to what you’d pay to buy them (it changes with LifeMiles promos).</p>
   </aside>
   <main>
-    <div class="mapbox"><canvas id="base"></canvas><svg id="map"></svg>
+    <div class="mapbox" id="mapbox"><div class="stage" id="stage"><canvas id="base"></canvas><svg id="map"></svg></div>
     <div class="tags" id="tags"></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
     <div class="legend" id="legend"></div></div>
   </main>
@@ -467,13 +468,15 @@ const geo=T=>{const CO={...T.objects.countries,geometries:T.objects.countries.ge
 const GEO=[geo(LAND110),geo(LAND)];let P2=null;
 const cv=document.getElementById('base'),cx=cv.getContext('2d');const css=getComputedStyle(document.documentElement);
 const COL={land:css.getPropertyValue('--land').trim()||'#f5f4ef',line:css.getPropertyValue('--landline').trim()||'#a9adad'};
-let baseQ=0;function paintBase(){if(baseQ)return;baseQ=requestAnimationFrame(()=>{baseQ=0;if(!P2||!W)return;const dpr=window.devicePixelRatio||1;
-  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
-  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);const k=curT.k,L=P2[k<2.5?0:1];
-  for(const dx of [-W,0,W]){const x0=curT.x+dx*k;if(x0>W||x0+W*k<0)continue;
-    cx.setTransform(dpr*k,0,0,dpr*k,dpr*x0,dpr*curT.y);
+// The canvas is 1.5x the map size so a pan shows land beyond the edges before the redraw.
+let baseQ=0;function paintBase(){if(!baseQ)baseQ=requestAnimationFrame(paintNow)}
+function paintNow(){cancelAnimationFrame(baseQ);baseQ=0;if(!P2||!W)return;const dpr=Math.min(2,window.devicePixelRatio||1),ox=W*.25,oy=H*.25;
+  const cw=Math.round(W*1.5*dpr),ch=Math.round(H*1.5*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cw,ch);const k=curT.k,L=P2[k<2.5?0:1];
+  for(const dx of [-W,0,W]){const x0=curT.x+dx*k;if(x0>W+ox||x0+W*k<-ox)continue;
+    cx.setTransform(dpr*k,0,0,dpr*k,dpr*(x0+ox),dpr*(curT.y+oy));
     cx.fillStyle=COL.land;cx.fill(L.land);cx.strokeStyle=COL.land;cx.lineWidth=1.2/k;cx.stroke(L.land);
-    cx.strokeStyle=COL.line;cx.lineWidth=0.7/k;cx.setLineDash([3/k,2/k]);cx.stroke(L.borders);cx.setLineDash([])}})}
+    cx.strokeStyle=COL.line;cx.lineWidth=0.7/k;cx.setLineDash([3/k,2/k]);cx.stroke(L.borders);cx.setLineDash([])}}
 function setProj(){proj.rotate([rotLon||0,0]).center([0,24]).scale(W/(2*Math.PI)).translate([W/2,H/2])}
 function drawBase(){if(typeof drawCities==='function')drawCities();copies[0].attr('x',-W);copies[1].attr('x',W);P2=GEO.map(g=>({land:new Path2D(path(g.land)),borders:new Path2D(path(g.borders))}));paintBase()}
 // High-speed rail corridors (schematic, station to station)
@@ -522,13 +525,24 @@ function placeTags(){const done=[];
     const w=t.el.offsetWidth||120,h=t.el.offsetHeight||44;let x=Math.min(W-w/2-8,Math.max(w/2+8,p[0])),y=Math.max(h+18,p[1]-6);
     for(let n=0;n<12;n++){const hit=done.find(o=>Math.abs(o.x-x)<(o.w+w)/2+4&&Math.abs(o.y-y)<(o.h+h)/2+4);if(!hit)break;y=hit.y-(hit.h+h)/2-6}
     done.push({x,y,w,h});t.el.style.left=x+'px';t.el.style.top=y+'px'}}
-const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;paintBase();gRoot.attr('transform',ev.transform);curK=ev.transform.k;gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');gCities.selectAll('.city').attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')');placeTags();declutter()});
-zoom.filter(ev=>ev.type!=='wheel'&&!ev.ctrlKey&&!ev.button);svg.call(zoom);
+// Smooth pan/zoom: during a gesture the rendered map (canvas + SVG) is moved as one GPU layer with a CSS transform.
+// When the gesture pauses (or drifts too far) the map is redrawn sharp at the new position: commit().
+const stage=document.getElementById('stage'),mb=d3.select('#mapbox');let T0=d3.zoomIdentity,commitTimer=0;
+function commit(){clearTimeout(commitTimer);commitTimer=0;T0=curT;curK=curT.k;gRoot.attr('transform',curT);
+  gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');gCities.selectAll('.city').attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')');
+  paintNow();stage.style.transform='';declutter()}
+const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;placeTags();
+  const s=curT.k/T0.k,tx=curT.x-T0.x*s,ty=curT.y-T0.y*s;
+  if(s<.7||s>1.6||Math.abs(tx)>W*.22||Math.abs(ty)>H*.22){commit();return}
+  stage.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';clearTimeout(commitTimer);commitTimer=setTimeout(commit,110)});
+zoom.filter(ev=>ev.type!=='wheel'&&!ev.ctrlKey&&!ev.button&&!ev.target.closest('.mapbtns,.legend,#legend,.tag'));mb.call(zoom).on('dblclick.zoom',null);
 // Trackpad: two-finger swipe pans, pinch zooms. Mouse wheel zooms.
-svg.on('wheel.pan',ev=>{ev.preventDefault();const k=ev.deltaMode===1?16:ev.deltaMode===2?H:1,dx=ev.deltaX*k,dy=ev.deltaY*k;
+mb.on('wheel.pan',ev=>{if(ev.target.closest('.mapbtns,#legend'))return;ev.preventDefault();const k=ev.deltaMode===1?16:ev.deltaMode===2?H:1,dx=ev.deltaX*k,dy=ev.deltaY*k;
   const mouse=!ev.ctrlKey&&ev.deltaX===0&&ev.deltaMode!==0||(!ev.ctrlKey&&ev.deltaX===0&&Number.isInteger(ev.deltaY)&&Math.abs(ev.deltaY)>=50&&Math.abs(ev.deltaY)%(ev.deltaY%120===0?120:100)===0);
-  if(ev.ctrlKey||mouse){svg.call(zoom.scaleBy,Math.pow(2,-dy*(ev.ctrlKey?0.01:0.002)),d3.pointer(ev,svg.node()))}
-  else svg.call(zoom.translateBy,-dx/curK,-dy/curK)},{passive:false});
+  const pt=d3.pointer(ev,mb.node());
+  if(ev.ctrlKey)mb.interrupt().call(zoom.scaleBy,Math.pow(2,-dy*0.01),pt);
+  else if(mouse)mb.interrupt().transition().duration(220).ease(d3.easeCubicOut).call(zoom.scaleBy,Math.pow(2,-dy*0.003),pt);
+  else mb.interrupt().call(zoom.translateBy,-dx/curT.k,-dy/curT.k)},{passive:false});
 let rotLon=null;
 function bestRotation(G){const lines=[];G.forEach(g=>{if(focus&&g.name!==focus)return;g.flights.forEach(f=>{const a=P(f,'from'),b=P(f,'to');if(a&&b)lines.push([[a.lon,a.lat],[b.lon,b.lat]])})});
   if(!lines.length)return 0;let best=0,bestS=Infinity;
@@ -538,7 +552,7 @@ function bestRotation(G){const lines=[];G.forEach(g=>{if(focus&&g.name!==focus)r
   const p=d3.geoEquirectangular().rotate([best,0]),gp=d3.geoPath(p);let X0=Infinity,X1=-Infinity;
   for(const l of lines){const [[x0],[x1]]=gp.bounds({type:'LineString',coordinates:l});if(x1-x0<=480){X0=Math.min(X0,x0);X1=Math.max(X1,x1)}}
   if(!isFinite(X0))return best;const mid=p.invert([(X0+X1)/2,p([0,0])[1]])[0];return best-mid}
-function layout(){const r=svg.node().getBoundingClientRect();W=r.width;H=r.height;setProj();drawBase()}
+function layout(){const n=svg.node();W=n.clientWidth;H=n.clientHeight;setProj();drawBase();commit()}
 let lastG=[];
 function drawRoutes(G){lastG=G;if(!W)return;
   const rl=Math.round(bestRotation(G));if(rl!==rotLon){rotLon=rl;setProj();drawBase()}
@@ -576,10 +590,10 @@ function fitRoutes(animate){const pts=[];lastG.forEach(g=>{if(focus&&g.name!==fo
   if(!pts.length)return toWorld(animate);
   const feat={type:'FeatureCollection',features:lastG.filter(g=>!focus||g.name===focus).flatMap(g=>g.flights.map(f=>{const a=P(f,'from'),b=P(f,'to');return a&&b?{type:'Feature',geometry:{type:'LineString',coordinates:[[a.lon,a.lat],[b.lon,b.lat]]}}:null}).filter(Boolean))};
   const [[x0,y0],[x1,y1]]=path.bounds(feat);const pad=60;const k=Math.min(40,Math.max(1,.9/Math.max((x1-x0+pad)/W,(y1-y0+pad)/H)));
-  const t=d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);(animate?svg.transition().duration(600):svg).call(zoom.transform,t)}
-function toWorld(animate){(animate?svg.transition().duration(600):svg).call(zoom.transform,d3.zoomIdentity)}
+  const t=d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);(animate?mb.transition().duration(600):mb).call(zoom.transform,t)}
+function toWorld(animate){(animate?mb.transition().duration(600):mb).call(zoom.transform,d3.zoomIdentity)}
 $('fit').onclick=()=>fitRoutes(true);$('world').onclick=()=>toWorld(true);
-$('zin').onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1.6);$('zout').onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1/1.6);
+$('zin').onclick=()=>mb.transition().duration(250).call(zoom.scaleBy,1.6,[W/2,H/2]);$('zout').onclick=()=>mb.transition().duration(250).call(zoom.scaleBy,1/1.6,[W/2,H/2]);
 new ResizeObserver(()=>{layout();drawRoutes(lastG)}).observe(svg.node());
 layout();render();fitRoutes(false);
 })();
