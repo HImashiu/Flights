@@ -424,7 +424,14 @@ function priceHint(){const h=$('priceHint');const n=parseAmt($('price').value);h
   const pc=$('pcur').value;if(mode==='stay'){const nn=Math.max(1,+$('nights').value||1),v=priceVal();h.textContent=v!=null&&!Number.isNaN(v)?'× '+nn+' night'+(nn>1?'s':'')+' = '+money(v*nn)+' in total':'';return}h.textContent=pc===state.currency?(/[km]/i.test($('price').value)?'= '+money(n):''):fmtIn(n,pc)+' ≈ '+money(priceVal())+' (approx. rate)'}
 function setPrice(v,cur){$('pcur').value=cur||state.currency;$('price').value=v===''||v==null?'':(+v).toLocaleString('en-US',{maximumFractionDigits:2});priceHint()}
 (function(){for(const c of Object.keys(RATES)){const o=document.createElement('option');o.textContent=c;$('pcur').appendChild(o)}$('pcur').value=state.currency})();
-$('price').addEventListener('input',()=>{autoPrice=false;priceHint()});$('pcur').onchange=priceHint;
+// Commas while typing: plain numbers get thousands separators as you type, keeping the cursor in place.
+function liveCommas(el){const v=el.value;if(!/^[\d,]*(\.\d*)?$/.test(v)||!/\d/.test(v))return;const [ip,dp]=v.split('.');const digits=ip.replace(/,/g,'');
+  const pos=el.selectionStart==null?v.length:el.selectionStart;const before=v.slice(0,pos).replace(/[^\d.]/g,'').length;
+  const out=digits.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',')+(dp!=null?'.'+dp:'');if(out===v)return;el.value=out;
+  let n=0,i=0;while(i<out.length&&n<before){if(/[\d.]/.test(out[i]))n++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
+$('price').addEventListener('input',()=>{autoPrice=false;liveCommas($('price'));priceHint()});
+$('price').addEventListener('beforeinput',e=>{const el=e.target,a=el.selectionStart,z=el.selectionEnd;if(a!==z)return;
+  if(e.inputType==='deleteContentBackward'&&el.value[a-1]===',')el.setSelectionRange(a-1,a-1);else if(e.inputType==='deleteContentForward'&&el.value[a]===',')el.setSelectionRange(a+1,a+1)});$('pcur').onchange=priceHint;
 $('price').addEventListener('blur',()=>{const n=parseAmt($('price').value);if(n!=null&&!isNaN(n))$('price').value=n.toLocaleString('en-US',{maximumFractionDigits:2});priceHint()});
 
 function km(a,b){const R=6371,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
