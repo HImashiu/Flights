@@ -24,7 +24,7 @@ Live at https://himashiu.github.io/Flights/ · the first planner is still at `cl
 - **Today** (and the phone's Today tab): the next stop, directions (Google Maps, Amap), the name in
   Chinese for drivers, the day's list. Works offline once opened.
 - **Sharing**: the people button → copy a link with the whole plan, or save/open a file. Opening a shared
-  copy merges it. Live sync is ready but off until the backend is set up: see `docs/BACKEND.md`.
+  copy merges it. Live sync between phones is on (Supabase): see `docs/BACKEND.md`.
 
 Everything is saved in the browser (localStorage). Prices: COP, CNY, JPY, USD, EUR (rates in Settings).
 
@@ -37,7 +37,7 @@ Everything is saved in the browser (localStorage). Prices: COP, CNY, JPY, USD, E
 - `src/template.html`: the first planner. `src/ap.json` airports ([OurAirports](https://ourairports.com/data/)),
   `src/rail.json` rail lines (OpenStreetMap, ODbL), `terrain.webp` the map image, `src/countries-*.json` borders.
 - `sw.js`, `manifest.json`: offline use and "add to home screen".
-- `supabase/schema.sql`, `docs/BACKEND.md`: live sync, waiting for your go-ahead.
+- `supabase/schema.sql`, `docs/BACKEND.md`: live sync between phones.
 
 ## Prices
 

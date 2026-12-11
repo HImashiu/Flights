@@ -29,13 +29,47 @@ Object.assign(ACT,{
     try{await navigator.clipboard.writeText(url);toast('Link copied · '+Math.round(url.length/1024)+' KB · photos you uploaded go only in the file')}catch(e){prompt('Copy this link',url)}},
   export:()=>{const b=new Blob([JSON.stringify(T)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
     a.download=(T.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved the trip file')}});
-// ---------- live sync between phones: ready, switched off until the backend exists (see BACKEND.md) ----------
-// To switch it on, fill SYNC_CFG with the Supabase project URL and its publishable (anon) key. Both are safe to publish.
-const SYNC_CFG={url:'',key:'',trip:'china-japan-2027'};
-const SYNC={on:false,timer:null,lastPull:0,
-  async start(){if(!SYNC_CFG.url||!SYNC_CFG.key)return;SYNC.on=true;await SYNC.pull();setInterval(()=>SYNC.pull(),15000);addEventListener('online',()=>SYNC.flush())},
-  h(){return {apikey:SYNC_CFG.key,Authorization:'Bearer '+SYNC_CFG.key,'Content-Type':'application/json'}},
-  async pull(){try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h()});const j=await r.json();
-    if(j[0]&&j[0].data&&(j[0].data.updated||0)>(T.updated||0)){const keep=T.updated;mergeTrip(j[0].data);if(T.updated===keep)render()}}catch(e){}},
-  push(){if(!SYNC.on)return;clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
-  async flush(){if(!navigator.onLine)return;try{await fetch(`${SYNC_CFG.url}/rest/v1/trips`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})})}catch(e){}}};
+// ---------- live sync between phones (Supabase, one row holds the whole trip) ----------
+// The URL and the publishable key are meant to be public; the table only accepts this one trip's row.
+const SYNC_CFG={url:'https://cuiutfjnqqoczwhvteyk.supabase.co',key:'sb_publishable_sXtM74efTN8sngd4yobzew_BKWldTt1',trip:'china-japan-2027'};
+// Deletions are remembered in T.gone: id -> time (positive = deleted, negative = brought back), so they reach every phone.
+const SYNC_LISTS=['items','todos','drawings','notes'];
+function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x=>x&&x.id&&s.add(x.id)));return s}
+function trackGone(){if(!SYNC.prev){SYNC.prev=syncIds(T);return}const now=syncIds(T);T.gone=T.gone||{};const t=Date.now();
+  SYNC.prev.forEach(id=>{if(!now.has(id))T.gone[id]=t});now.forEach(id=>{if(T.gone[id]>0)T.gone[id]=-t});SYNC.prev=now}
+function syncSig(k,x){return k==='items'?[x.kind,x.title,x.city,x.dOff,x.t].join('|'):k==='todos'?[x.g,x.title].join('|'):null}
+function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
+  // a phone that has only the sample trip takes the shared copy as it is
+  if(T.seed){const ph=new Map(T.items.filter(i=>i.photos&&i.photos.length).map(i=>[syncSig('items',i),i.photos]));T=JSON.parse(JSON.stringify(o));delete T.seed;
+    T.items.forEach(i=>{const p=ph.get(syncSig('items',i));if(p)i.photos=[...new Set([...(i.photos||[]),...p])]});SYNC.prev=syncIds(T);try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}return false}
+  const newer=(o.updated||0)>(T.updated||0);
+  const gone={...(o.gone||{})};for(const [id,v] of Object.entries(T.gone||{}))if(!(id in gone)||Math.abs(v)>Math.abs(gone[id]))gone[id]=v;T.gone=gone;
+  const dead=id=>gone[id]>0;
+  for(const k of SYNC_LISTS){const mine=T[k]||[],by=new Map(mine.map(x=>[x.id,x]));
+    const rid=new Set((o[k]||[]).map(x=>x&&x.id));const sigs=new Map(mine.filter(x=>!rid.has(x.id)&&syncSig(k,x)).map(x=>[syncSig(k,x),x]));
+    for(const x of o[k]||[]){if(!x||!x.id)continue;const m=by.get(x.id);if(!m){const twin=syncSig(k,x)&&sigs.get(syncSig(k,x));if(twin){if(newer){const ph=twin.photos;Object.assign(twin,x);if(ph)twin.photos=[...new Set([...ph,...(x.photos||[])])]}else twin.id=x.id;sigs.delete(syncSig(k,x));continue}mine.push(x)}
+      else if(newer){if(k==='items'){const ph=[...new Set([...(m.photos||[]),...(x.photos||[])])];Object.assign(m,x,{photos:ph})}else if(k==='todos'){const d={...m.done,...x.done};Object.assign(m,x,{done:d})}else Object.assign(m,x)}
+      else if(k==='todos')m.done={...x.done,...m.done}}
+    T[k]=mine.filter(x=>!dead(x.id))}
+  if(newer)for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','people','maybe','dayBudget','kindBudget','payments','didi','milesK'])if(o[k]!==undefined)T[k]=o[k];
+  const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
+  const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
+  if(!newer){const pid=new Set((T.payments||[]).map(m=>m.at));(o.payments||[]).forEach(m=>{if(!pid.has(m.at))(T.payments=T.payments||[]).push(m)})}
+  T.updated=Math.max(T.updated||0,o.updated||0);SYNC.prev=syncIds(T);
+  try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}
+  const strip=t=>{const c=lean(t);delete c.updated;return JSON.stringify(c)};return strip(T)!==strip(o)}
+const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
+  async start(){if(!SYNC_CFG.url||!SYNC_CFG.key)return;SYNC.on=true;SYNC.prev=syncIds(T);
+    const ahead=await SYNC.pull();if(ahead)SYNC.flush(true);
+    setInterval(()=>{if(!document.hidden)SYNC.pull()},15000);addEventListener('online',()=>SYNC.flush());
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)SYNC.pull()})},
+  h(){return {apikey:SYNC_CFG.key,'Content-Type':'application/json'}},
+  // returns true when this phone has something the server lacks
+  async pull(){if(!navigator.onLine)return false;try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
+      if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
+    catch(e){SYNC.ok=false;return false}},
+  push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
+  async flush(skipPull){if(!navigator.onLine||SYNC.busy)return;SYNC.busy=true;
+    try{if(!skipPull)await SYNC.pull();const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
+      if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true}catch(e){SYNC.ok=false}finally{SYNC.busy=false}}};

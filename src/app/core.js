@@ -108,7 +108,7 @@ function seedTrip(){
     {id:uid(),g:'Tickets · sale dates',title:'Buy Beijing → Shanghai train',sub:'Sale opens 15 days before the train',who:['A'],done:{},due:'auto:train',ref:'bjsh'},
     {id:uid(),g:'Tickets · sale dates',title:'China → Japan flight',sub:'Book once the China days are set',who:['C'],done:{},due:''},
     {id:uid(),g:'Tickets · sale dates',title:'Shinkansen Kyoto → Tokyo',sub:'Seats open 1 month before',who:['B'],done:{},due:''}];
-  return {v:2,name:'China + Japan',start:'2027-07-04',budget:10000000,currency:'COP',
+  return {v:2,seed:true,name:'China + Japan',start:'2027-07-04',budget:10000000,currency:'COP',
     rates:{COP:1,CNY:Math.round(4500/7.9*100)/100,JPY:30,USD:4500,EUR:4900},
     people:[{id:'A',name:'A'},{id:'B',name:'B'},{id:'C',name:'C'}],maybe:2,
     cities,items,todos,choice:{out:'A',bjsh:'A','stay-sh':'A'},
@@ -135,7 +135,7 @@ function save(why){
   if(typeof SYNC!=='undefined'&&SYNC.push)SYNC.push(T);
 }
 // Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
-function change(fn,log){
+function change(fn,log){if(T.seed)delete T.seed;
   UNDO.push(JSON.stringify(T));if(UNDO.length>60)UNDO.shift();
   fn();if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
   if(T.activity.length>200)T.activity.length=200;

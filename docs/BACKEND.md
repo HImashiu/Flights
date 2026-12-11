@@ -1,37 +1,35 @@
-# Live sync between phones (waiting for your go-ahead)
+# Live sync between phones
 
-The planner works today without any server: each phone keeps its own copy, and you share with
-**Share → Copy link** (the plan travels inside the link) or **Save file / Open file**. Opening a
-shared copy merges it: new items are added, the newer copy wins where both changed, nothing is deleted.
+Live sync is **on**. Every phone that opens the planner reads and writes one shared row in a
+Supabase project (`cuiutfjnqqoczwhvteyk`, region us-west-2), created for this trip only.
 
-Live sync (everyone sees changes in seconds) is written and switched off. It needs a small
-database, which needs your permission because it lives in your Supabase account.
+## How it works
 
-## What to decide
-
-1. **Which Supabase project.** Your account has one project, `ddes-panel`, in the DDES
-   organization (your business, free plan). Options:
-   - a new free project just for the trip (cleanest; the free plan allows two active projects), or
-   - one extra table in `ddes-panel` (no new project, but it mixes the trip with business data).
-2. **Who can write.** The simple setup below lets anyone who has the page write to the one trip row
-   (the page is public on GitHub Pages, but nobody finds the trip unless they know it exists).
-   If you want sign-in (email magic link per traveller), say so and it can be added on top.
-
-## Steps once you say yes (about 5 minutes)
-
-1. In the chosen project, open **SQL editor** and run `supabase/schema.sql` from this repository.
-2. In **Project settings → API**, copy the **Project URL** and the **publishable (anon) key**.
-   Both are meant to be public; do not use the service-role key.
-3. Put them in `src/app/share.js`:
-   ```js
-   const SYNC_CFG={url:'https://YOUR-PROJECT.supabase.co',key:'YOUR-ANON-KEY',trip:'china-japan-2027'};
-   ```
-4. Run `python3 build.py`, commit, push. Every phone that opens the site then syncs every 15 seconds
-   and right after each change (changes made offline are sent when the phone is back online).
+- The whole trip is stored as JSON in the table `public.trips`, in the row `china-japan-2027`
+  (see `supabase/schema.sql`).
+- A phone checks for changes every 15 seconds, when it comes back to the screen, and before
+  it sends its own change. After an edit it sends within about a second.
+- Copies are merged item by item, so two people editing at once both keep their work. Where
+  both changed the same thing, the newer edit wins.
+- Deletions are remembered (`gone` in the trip), so a deleted item does not come back from
+  another phone. Undo brings it back everywhere.
+- A phone that only has the sample trip takes the shared copy as it is. A phone that already
+  had its own copy merges it in, and matching items are kept once.
+- With no connection, the phone keeps working and sends its changes when it is back online.
 
 ## What is stored
 
-One row: the whole trip as JSON (cities, items, votes, comments, to-dos, chat, drawings). Photos you
-upload are stored inside the trip on each phone and in saved files, but **not** sent to the database
-(they would make every sync slow). Photo links (https addresses) are synced. Moving uploaded photos to
+The cities, items, votes, comments, to-dos, chat, drawings, payments and settings. Photos you
+upload stay on the phone and in saved files; photo links (https) are shared. Moving uploads to
 Supabase Storage is the next step if you want them shared too.
+
+## Access
+
+The page uses the project's publishable key, which is meant to be public. The table's row-level
+security only allows reading and writing this one trip's row: anyone who has the page can edit
+the trip, the same as with the share link. Add sign-in later if that should change.
+
+## Moving it
+
+To use another project: run `supabase/schema.sql` there, put its URL and publishable key in
+`SYNC_CFG` in `src/app/share.js`, then run `python3 build.py`, commit and push.
