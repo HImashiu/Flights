@@ -41,6 +41,46 @@
    "stops": 1,
    "numbers": "KE 706 / KE 859",
    "minutes": 340
+  },
+  {
+   "from": "PEK",
+   "to": "MAD",
+   "date": "2027-07-28",
+   "price": 2210272,
+   "airline": "Turkish Airlines",
+   "stops": 1,
+   "numbers": "TK 89 / TK 1857",
+   "minutes": 985
+  },
+  {
+   "from": "MAD",
+   "to": "BOG",
+   "date": "2027-07-29",
+   "price": 2836771,
+   "airline": "Air France",
+   "stops": 1,
+   "numbers": "AF 1401 / AF 436",
+   "minutes": 1225
+  },
+  {
+   "from": "PEK",
+   "to": "NRT",
+   "date": "2027-07-27",
+   "price": 901905,
+   "airline": "Korean Air",
+   "stops": 1,
+   "numbers": "KE 854 / KE 707",
+   "minutes": 335
+  },
+  {
+   "from": "NRT",
+   "to": "BOG",
+   "date": "2027-07-28",
+   "price": 4092339,
+   "airline": "China Airlines, Avianca",
+   "stops": 3,
+   "numbers": "CI 109 / CI 8 / AV 521 / AV 383",
+   "minutes": 1800
   }
  ]
 }
