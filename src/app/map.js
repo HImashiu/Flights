@@ -1,4 +1,4 @@
-// ---------- world map: terrain image + overlay, pan and zoom ----------
+// ---------- world map: game-style base map + overlay, pan and zoom ----------
 const MAP={z:4.6,cx:0,cy:0,el:null,img:null,ov:null,drag:null,tool:'sel',pen:null,sel:null,hoverCity:null};
 const merc=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
 const wxy=(lon,lat)=>[(lon+180)/360,merc(lat)];
@@ -16,9 +16,9 @@ function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingCli
   MAP.cx=(x0+x1)/2+sideW/2/W;MAP.cy=(y0+y1)/2+40/W;drawMap()}
 const PT=new Map();let PINCH=null;
 function initMap(){
-  MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
+  MAP.el=$('#map');MAP.ov=$('#ov');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.xchip,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.pbox2,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -30,7 +30,7 @@ function initMap(){
     if(MAP.pen){MAP.pen.push(unscr(e.offsetX,e.offsetY));drawPenPreview();return}
     if(PT.has(e.pointerId))PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(PINCH&&PT.size>=2){const [a,b]=[...PT.values()],r=el.getBoundingClientRect();const mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
-      MAP.z=clamp(PINCH.z+Math.log2(Math.hypot(a.x-b.x,a.y-b.y)/PINCH.d),2,17.5);const [wx,wy]=wxy(PINCH.at[0],PINCH.at[1]),W=mW();MAP.cx=wx-(mx-r.width/2)/W;MAP.cy=wy-(my-r.height/2)/W;
+      MAP.z=clamp(PINCH.z+Math.log2(Math.hypot(a.x-b.x,a.y-b.y)/PINCH.d),2,18.5);const [wx,wy]=wxy(PINCH.at[0],PINCH.at[1]),W=mW();MAP.cx=wx-(mx-r.width/2)/W;MAP.cy=wy-(my-r.height/2)/W;
       if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()});return}
     if(!MAP.drag)return;const W=mW();const dx=e.clientX-MAP.drag.x,dy=e.clientY-MAP.drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
     MAP.cx=MAP.drag.cx-dx/W;MAP.cy=MAP.drag.cy-dy/W;placeTerrain();MAP.ov.style.transform=`translate(${dx}px,${dy}px)`});
@@ -45,28 +45,16 @@ function initMap(){
   el.addEventListener('wheel',e=>{if(e.target.closest('.side,.bsheet,.menu,.lpop,.ecard'))return;e.preventDefault();zoomAt(e.offsetX,e.offsetY,-e.deltaY*(e.ctrlKey?0.012:0.0025))},{passive:false});
   window.addEventListener('resize',()=>drawMap());
 }
-let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,17.5);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
+let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.z+dz,2,18.5);const [nx,ny]=scr(lon,lat);const W=mW();MAP.cx+=(nx-px)/W;MAP.cy+=(ny-py)/W;
   if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()})}
-function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`;placeTiles(r)}
-// ---------- street tiles: fade in over the terrain when zoomed into a city ----------
-const TILES={el:null,imgs:new Map(),tz:-1};
-// the German OSM server writes Chinese and Japanese street names in Latin letters too
-const TILE_SRC=(z,x,y)=>`https://tile.openstreetmap.de/${z}/${x}/${y}.png`;
-const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-function placeTiles(r){const L=TILES.el||(TILES.el=document.getElementById('tiles'));if(!L)return;
-  const op=clamp((MAP.z-5.6)/1.4,0,1);L.style.opacity=op;MAP.el.classList.toggle('street',op>0);if(!op){if(TILES.imgs.size){TILES.imgs.forEach(i=>i.remove());TILES.imgs.clear()}return}
-  const tz=clamp(devicePixelRatio>=1.5?Math.ceil(MAP.z-.15):Math.floor(MAP.z+.35),3,19),n=2**tz,ts=256*2**(MAP.z-tz),W=mW();const ox=-MAP.cx*W+r.width/2,oy=-MAP.cy*W+r.height/2;
-  const x0=Math.floor(-ox/ts),x1=Math.floor((r.width-ox)/ts),y0=Math.max(0,Math.floor(-oy/ts)),y1=Math.min(n-1,Math.floor((r.height-oy)/ts));
-  const want=new Set();let pending=0;
-  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n,k=tz+'/'+tx+'/'+ty;want.add(k);let im=TILES.imgs.get(k);
-    if(!im){im=new Image();im.alt='';im.draggable=false;im.className='tile';im.decoding='async';im.dataset.z=tz;im.onload=()=>{im.classList.add('in');if(TILES.tz===tz)sweep()};im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=TILE_ALT(tz,wx,ty)}};im.src=TILE_SRC(tz,wx,ty);L.appendChild(im);TILES.imgs.set(k,im)}
-    if(!im.complete)pending++;im.style.zIndex=20;im.style.transform=`translate(${tx*ts+ox}px,${ty*ts+oy}px) scale(${ts/256})`}
-  // older tiles stay underneath until the new ones have loaded, so zooming never flashes the blurry terrain
-  TILES.imgs.forEach((im,k)=>{if(want.has(k))return;const z=+im.dataset.z,[,X,Y]=k.split('/').map(Number),s2=256*2**(MAP.z-z);
-    im.style.zIndex=10-Math.abs(z-tz);im.style.transform=`translate(${X*s2+ox}px,${Y*s2+oy}px) scale(${s2/256})`});
-  TILES.tz=tz;TILES.want=want;if(!pending)sweep()}
-function sweep(){const w=TILES.want;if(!w)return;for(const k of w){const im=TILES.imgs.get(k);if(im&&!im.complete)return}
-  TILES.imgs.forEach((im,k)=>{if(!w.has(k)){im.remove();TILES.imgs.delete(k)}})}
+// the base map: OpenStreetMap vector tiles drawn in the game style; it never takes input, it follows our camera
+// (our zoom counts 256 px tiles, MapLibre's 512 px tiles, hence the -1)
+function initBase(){const go=()=>{if(MAP.ml||!window.maplibregl)return;try{
+    MAP.ml=new maplibregl.Map({container:'base',style:gameStyle(),interactive:false,attributionControl:false,fadeDuration:0,maxZoom:19,renderWorldCopies:true,trackResize:false});
+    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOIDK='';drawMap()});placeTerrain()}catch(e){MAP.ml=null}};
+  if(window.maplibregl)go();else{const s=document.getElementById('mlsrc');s&&s.addEventListener('load',go)}}
+let BSZ='';function placeTerrain(){const m=MAP.ml;if(!m)return;const r=MAP.el.getBoundingClientRect(),k=r.width+'x'+r.height;if(k!==BSZ){BSZ=k;m.resize()}
+  const [lon,lat]=unscr(r.width/2,r.height/2);m.jumpTo({center:[((lon+540)%360)-180,clamp(lat,-85,85)],zoom:Math.max(0,MAP.z-1)})}
 
 // ---------- rail paths (OSM high-speed lines, from the first version) ----------
 const RAILL=(typeof RAILD!=='undefined'?RAILD.lines||[]:[]).map(f=>{const c=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];c.push([x/1000,y/1000])}return c});
@@ -97,35 +85,39 @@ function routeLegs(){ // consecutive cities, with the move that joins them
   for(let k=1;k<T.cities.length;k++){const a=T.cities[k-1],b=T.cities[k];if(a.travel&&a.id==='out')continue;if(b.id==='home')continue;
     const L=legInto(b);out.push({a,b,L})}
   return out}
-// a plane or a train gliding along a line, fading in and out at the ends; all of them keep one clock so redraws do not restart them
+// the trip layer, as on the game boards: Mini Metro lines (straight, then 45 degrees with a rounded corner),
+// a bordered plane or a one-piece bullet train riding each line, the line opening a round-ended gap around it
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-const PINP='M0 0C-.8 -3.4 -4.2 -6.6 -7.6 -10C-10.6 -13 -11.8 -16.2 -11.4 -19.6C-10.8 -25.4 -5.8 -29.4 0 -29.4C5.8 -29.4 10.8 -25.4 11.4 -19.6C11.8 -16.2 10.6 -13 7.6 -10C4.2 -6.6 .8 -3.4 0 0Z';
-const PLANE='M14 0C14 -1 13 -1.6 11.5 -1.6L3 -1.6L-4 -11L-6.5 -11L-2.5 -1.6L-9 -1.6L-11.5 -5.5L-13 -5.5L-11.8 0L-13 5.5L-11.5 5.5L-9 1.6L-2.5 1.6L-6.5 11L-4 11L3 1.6L11.5 1.6C13 1.6 14 1 14 0Z';
-// flat vehicles, nose to the right: solid colour, white outline, a flat offset shadow
-const NOSE='M-14 -5H-2C8 -5 16 -3 19 0C16 3 8 5 -2 5H-14Q-15 5 -15 4V-4Q-15 -5 -14 -5Z',WIND='M7 -3.4C12 -3.2 15.5 -1.7 16.6 0C15.5 1.7 12 3.2 7 3.4C8.4 1.2 8.4 -1.2 7 -3.4Z',MIDC='M-13 -5H13Q14.5 -5 14.5 -3.5V3.5Q14.5 5 13 5H-13Q-14.5 5 -14.5 3.5V-3.5Q-14.5 -5 -13 -5Z';
-const OUT='stroke="#fff" stroke-width="2" stroke-linejoin="round" paint-order="stroke"';
-// flat vehicles, nose to the right: solid colour, white outline, a flat offset shadow
-function vehShape(mode,col){if(mode==='flight')return `<path d="${PLANE}" transform="translate(1.5 2)" fill="#0F172A" opacity=".18"/><path d="${PLANE}" fill="${col}" ${OUT}/>`;
-  const sh=d=>`<path d="${d}" transform="translate(1.5 2)" fill="#0F172A" opacity=".18"/>`;
-  if(mode==='mid')return sh(MIDC)+`<path d="${MIDC}" fill="${col}" ${OUT}/><rect x="-12.5" y="-3.2" width="25" height="6.4" rx="2" fill="#fff" opacity=".22"/><rect x="-11" y="-.9" width="22" height="1.8" rx=".9" fill="#fff" opacity=".9"/><path d="M-3 -3.2L0 -1.4L3 -3.2M-3 3.2L0 1.4L3 3.2" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  const end=sh(NOSE)+`<path d="${NOSE}" fill="${col}" ${OUT}/><rect x="-13" y="-3.2" width="17" height="6.4" rx="2" fill="#fff" opacity=".22"/><path d="${WIND}" fill="#1E293B"/><rect x="-12" y="-.8" width="15" height="1.6" rx=".8" fill="#fff"/>`;
-  return mode==='tail'?`<g transform="scale(-1 1)">${end}</g>`:end}
-// a plane or a train flying along its line and drawing it on behind itself, then the line rests as a pale track;
-// all of them keep one clock so redraws do not restart them
-function vehicle(d,mode,col,len){if(RMQ.matches||len<70)return '';const dur=clamp(len/55,3.5,11),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`;
-  return `<path d="${d}" stroke="${col}" stroke-width="3.5" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" class="veh"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.88;1" ${t}/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.88;1" ${t}/></path>`
-    +(mode==='flight'?[['flight',0]]:[['nose',0],['mid',1],['tail',2]]).map(([m,k])=>{
-      // each car rides the line a car-length behind the one ahead, so the train bends with the curve
-      const lag=k*42/(len*1.02/dur),bk=(b0+lag).toFixed(2);const tk=`dur="${dur.toFixed(2)}s" begin="${bk}s" repeatCount="indefinite"`;
-      return `<g class="veh" opacity="0"><g transform="scale(${m==='flight'?1.05:1.05})">${vehShape(m,col)}</g><animateMotion ${tk} rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.86;.9;1" ${tk}/></g>`}).reverse().join('')}
-// a line between places: a pale track, solid when the motion is off; dotted while it is only an estimate
-function legLine(d,col,est,sel,len){if(est)return `<path d="${d}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="0.1 6" opacity=".75"/>`;
-  const w=sel?5:3.5,moving=!(RMQ.matches||len<70);
-  return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${moving&&!sel?.3:1}"/>`}
+let LW=8;const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',INK='#1E1E24';
+const PLANE='M15 0C15 -1.2 13.8 -1.7 12.4 -1.7L4 -1.7L-3.2 -11.6C-3.5 -12.1 -4 -12.3 -4.6 -12.3L-6.4 -12.3L-2.4 -1.7L-9.2 -1.7L-11.8 -5.4C-12 -5.7 -12.3 -5.8 -12.6 -5.8L-14 -5.8L-12.6 0L-14 5.8L-12.6 5.8C-12.3 5.8 -12 5.7 -11.8 5.4L-9.2 1.7L-2.4 1.7L-6.4 12.3L-4.6 12.3C-4 12.3 -3.5 12.1 -3.2 11.6L4 1.7L12.4 1.7C13.8 1.7 15 1.2 15 0Z';
+function trainD(w){const L=3.8*w,r=.975*w,n=L/2,f=v=>v.toFixed(2);
+  return `M${f(-n+r)} ${f(-r)}H${f(n-1.6*r)}C${f(n-.4*r)} ${f(-r)} ${f(n+.5*r)} ${f(-.45*r)} ${f(n+.5*r)} 0C${f(n+.5*r)} ${f(.45*r)} ${f(n-.4*r)} ${f(r)} ${f(n-1.6*r)} ${f(r)}H${f(-n+r)}A${f(r)} ${f(r)} 0 0 1 ${f(-n+r)} ${f(-r)}Z`}
+// the vehicle drawn nose to the right at the origin; its length behind and ahead, for the gap in the line
+function vehShape(mode,col,w){if(mode==='flight'){const s=w/5.2;
+    return {g:`<g transform="scale(${s.toFixed(3)})"><path d="${PLANE}" fill="#fff" stroke="#fff" stroke-width="${((PB*2+1.6*s)/s).toFixed(2)}" stroke-linejoin="round"/><path d="${PLANE}" fill="${col}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></g>`,back:14*s,front:15*s}}
+  const d=trainD(w),n=1.9*w;
+  return {g:`<path d="${d}" fill="#fff" stroke="#fff" stroke-width="${PB*2}" stroke-linejoin="round"/><path d="${d}" fill="${col}"/><path d="M${(-.25*w).toFixed(1)} ${(-.98*w).toFixed(1)}V${(.98*w).toFixed(1)}" stroke="#fff" stroke-width="${(.32*w).toFixed(1)}"/>`,back:n,front:n+.5*w}}
+// one leg: the line with a moving gap, and its vehicle on the shared clock (reduced motion parks it halfway)
+function vehicleLine(d,mode,col,len,w,sel){const V=vehShape(mode,col,w),gap=V.back+V.front+2*(PB+PG)+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
+  const glow=sel?`<path d="${d}" stroke="#FFD43B" stroke-width="${w+16}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`:'';
+  if(len<70||g>60)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dash=`pathLength="100" stroke-dasharray="${(100-g).toFixed(2)} ${g.toFixed(2)}"`;
+  if(RMQ.matches)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${dash} stroke-dashoffset="${(50-g/2-c0).toFixed(2)}"/><g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
+  const dur=clamp(len/60,4,12),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`;
+  return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${dash}><animate attributeName="stroke-dashoffset" values="${(100-g/2-c0).toFixed(2)};${(-g/2-c0).toFixed(2)}" ${t}/></path>`
+    +`<g class="veh">${V.g}<animateMotion ${t} rotate="auto" path="${d}"/></g>`}
+// a leg not booked yet: a dashed double line
+function tunnelLine(d,col,w){return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-dasharray="${w} ${(w*.7).toFixed(1)}" stroke-linejoin="round"/><path d="${d}" stroke="#F6F3EA" stroke-width="${(w*.4).toFixed(1)}" fill="none" stroke-linejoin="round"/>`}
+function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
+  const c=diagFirst?[p[0]+sx*d,p[1]+sy*d]:ax>ay?[p[0]+sx*(ax-d),p[1]]:[p[0],p[1]+sy*(ay-d)];
+  const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]);r=Math.min(r,l1*.9,l2*.9);if(r<1)return [p,q];
+  const u1=[(c[0]-p[0])/l1,(c[1]-p[1])/l1],u2=[(q[0]-c[0])/l2,(q[1]-c[1])/l2],a=[c[0]-u1[0]*r,c[1]-u1[1]*r],b=[c[0]+u2[0]*r,c[1]+u2[1]*r];
+  const out=[p,a];for(let i=1;i<10;i++){const t=i/10;out.push([(1-t)**2*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*c[1]+t*t*b[1]])}return out.concat([b,q])}
+function plen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
-function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP.el.getBoundingClientRect();
+function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWidth<=820?6:8;if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
@@ -141,25 +133,28 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   const legs=routeLegs();const RBS=[];
   for(const g of legs){if(close)break;const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
-    if(mode==='train'){if(!showT)continue;pts=arc(pa,pb,.08)}
-    else{if(!showF)continue;pts=arc(pa,pb)}
+    if(mode==='train'){if(!showT)continue}else if(!showF)continue;
+    pts=octi(pa,pb,mode!=='train');
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
-    const col=mode==='train'?'#E8590C':'#2F6FEB';
-    const len=Math.hypot(pb[0]-pa[0],pb[1]-pa[1]);svg+=legLine(d,col,est,sel,len);
-    svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
-    if(!est)svg+=vehicle(d,mode,col,len);
+    const col=mode==='train'?TRAINC:FLIGHTC;
+    const len=plen(pts);svg+=est?tunnelLine(d,col,LW):vehicleLine(d,mode==='train'?'train':'flight',col,len,LW,sel);
+    svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="18" fill="none" data-leg="${b.id}"/>`;
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
-      RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:innerWidth<=820?'':`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
+      if(sel)RBS.push({h:`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px;--pc:${col}" data-leg="${b.id}" title="${esc(tip)}"><i>${ic(mode==='train'?'train':'plane',12,2.4)}</i>${L.v!=null?fmtN(L.v)+'<small> each</small>':'no price'}</span>`,x:m[0],y:m[1]})}}
   // other flights in the plan that are not city-to-city (the way in and out)
   const first=T.cities.find(c=>!c.travel),lastC=[...T.cities].reverse().find(c=>!c.travel);
   if(first&&catOn('flight')&&!close){const ph=innerWidth<=820;
     const ends=[[first,T.items.filter(i=>i.city==='out'&&inPlan(i)),'l'],[lastC,T.items.filter(i=>i.city==='home'),'r']];
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);
       const y=clamp(pc[1]-(side==='l'?110:70),ph?170:70,H-(ph?250:90)),x=side==='l'?(ph?96:120):W-24;
-      const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],d=pathD(arc(p0,p1,side==='l'?.12:-.12));
-      const ln=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);svg+=legLine(d,'#2F6FEB',false,false,ln)+vehicle(d,'flight','#2F6FEB',ln);
-      html+=`<span class="xchip ${side}" style="top:${y}px;${side==='l'?'left:'+(x-6)+'px':'right:10px'}" data-open="flight"><i>${ic('plane',11,2.4)}BOG</i><b>Bogotá</b></span>`}}
+      const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],P=octi(p0,p1,side!=='l'),d=pathD(P);
+      svg+=vehicleLine(d,'flight',FLIGHTC,plen(P),LW,false);
+      // the stub ends in a bar, like a Mini Metro line end
+      const e=side==='l'?P[0]:P[P.length-1],f=side==='l'?P[1]:P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
+      svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`;
+      const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
+      html+=`<span class="btag ${side}" style="top:${e[1]}px;left:${e[0]}px" data-open="flight"><i>${day}</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect(),obs=[];
@@ -168,22 +163,23 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
-  for(const g of groups)placed.push([g.x-12,g.y-31,g.x+12,g.y+3]);
+  for(const g of groups)placed.push([g.x-11,g.y-11,g.x+11,g.y+11]);
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
     const nums=`<i>${sub}</i>`;
     const w=sub.length*6.6+name.length*7+30,h=26;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
-    pins+=`<span class="cpin" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="26" height="35" viewBox="-13 -31 26 35" overflow="visible"><path d="${PINP}" transform="matrix(1 0 -.9 .42 0 0)" fill="#0F172A" opacity=".13"/><path d="${PINP}" fill="${c.color}" ${OUT}/>${cs.length>1?`<text y="-15.3" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${cs.length}</text>`:'<circle cy="-19.6" r="4.2" fill="#fff"/>'}</svg></span>`;
-    let side=null;const hy=y-19.6;for(const [sd,r] of [['sr',[x+13,hy-h/2,x+13+w,hy+h/2]],['sl',[x-13-w,hy-h/2,x-13,hy+h/2]],['up',[x-w/2,y-42-h,x+w/2,y-34]],['bl',[x-w/2,y+5,x+w/2,y+7+h]],['up',[x-14,y-42-h,x-14+w,y-34]],['bl',[x-14,y+5,x-14+w,y+7+h]],['up',[x+14-w,y-42-h,x+14,y-34]],['bl',[x+14-w,y+5,x+14,y+7+h]]]){if(free(r)){side=[sd,r];break}}
+    const today=UI.day&&cs.some(o=>UI.day>=st[o.id]&&UI.day<st[o.id]+Math.max(1,o.nights)),jp=c.country==='Japan';
+    pins+=`<span class="stn${today?' now':''}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="30" height="30" viewBox="-15 -15 30 30">${today?`<circle r="13.5" fill="none" stroke="${c.color}" stroke-width="3" opacity=".5"/>`:''}${jp?'<path d="M0 -8.6L8.6 6.4H-8.6Z" fill="#fff" stroke="'+INK+'" stroke-width="3.6" stroke-linejoin="round"/>':`<circle r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`}${cs.length>1?`<text y="3.6" text-anchor="middle" font-size="9.5" font-weight="800" fill="${INK}">${cs.length}</text>`:''}</svg></span>`;
+    let side=null;for(const [sd,r] of [['sr',[x+14,y-h/2,x+14+w,y+h/2]],['sl',[x-14-w,y-h/2,x-14,y+h/2]],['up',[x-w/2,y-16-h,x+w/2,y-14]],['bl',[x-w/2,y+14,x+w/2,y+16+h]],['up',[x-14,y-16-h,x-14+w,y-14]],['bl',[x-14,y+14,x-14+w,y+16+h]],['up',[x+14-w,y-16-h,x+14,y-14]],['bl',[x+14-w,y+14,x+14,y+16+h]]]){if(free(r)){side=[sd,r];break}}
     if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
     else labels+=`<span class="ctag mini sr" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`;
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;
   if(close)html+=edgePins(W,H,on);
-  // the train or plane badge on each route, only where there is room
-  for(const rb of RBS){const r=[rb.x-15,rb.y-15,rb.x+15,rb.y+15];if(rb.h.includes('ppill')||free(r)){placed.push(r);html+=rb.h}}
+  // the chosen leg's fare
+  for(const rb of RBS){placed.push([rb.x-60,rb.y-14,rb.x+60,rb.y+14]);html+=rb.h}
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};

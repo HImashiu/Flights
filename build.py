@@ -38,12 +38,33 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'main', 'sheet', 'itin', 'panels', 'views', 'city', 'share', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'city', 'share', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
+# China, Taiwan and Japan as plain GeoJSON, so the base map can tint every other country at low zoom
+def home_land():
+    t = json.loads(world); tr = t.get('transform'); arcs = []
+    for a in t['arcs']:
+        x = y = 0; pts = []
+        for p in a:
+            if tr: x += p[0]; y += p[1]; pts.append([round(x * tr['scale'][0] + tr['translate'][0], 3), round(y * tr['scale'][1] + tr['translate'][1], 3)])
+            else: pts.append([round(p[0], 3), round(p[1], 3)])
+        arcs.append(pts)
+    def ring(r):
+        out = []
+        for i in r:
+            seg = arcs[i] if i >= 0 else arcs[~i][::-1]
+            out.extend(seg if not out else seg[1:])
+        return out
+    feats = []
+    for g in t['objects']['countries']['geometries']:
+        if g.get('properties', {}).get('name') not in ('China', 'Taiwan', 'Japan'): continue
+        polys = [g['arcs']] if g['type'] == 'Polygon' else g['arcs']
+        feats.append({'type': 'Feature', 'properties': {}, 'geometry': {'type': 'MultiPolygon', 'coordinates': [[ring(r) for r in p] for p in polys]}})
+    return json.dumps({'type': 'FeatureCollection', 'features': feats}, separators=(',', ':'))
 prices = open(src('prices.json'), encoding='utf-8').read() if os.path.exists(src('prices.json')) else '{"legs":[]}'
 page = app('shell.html')
-for key, val in (('__CSS__', app('app.css')), ('__AIRPORTS__', airports), ('__RAIL__', rail), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
+for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__AIRPORTS__', airports), ('__RAIL__', rail), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
 open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(page)
 print('index.html', len(page), 'bytes')

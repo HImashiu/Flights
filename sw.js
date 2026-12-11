@@ -1,15 +1,20 @@
 // Keeps the planner working offline (on the trip, in the metro, abroad without data).
-// The page and the map image come from the cache first and are refreshed in the background.
-const CACHE = 'trip-v3';
-const CORE = ['./', 'index.html', 'terrain.webp', 'manifest.json'];
+// The page comes from the network when online; the map engine and every map tile already seen come from the cache.
+const CACHE = 'trip-v4';
+const CORE = ['./', 'index.html', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css', 'manifest.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'tiles').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  // street map tiles: keep the ones already seen, so the city maps open offline
-  if (u.hostname === 'tile.openstreetmap.org' || u.hostname === 'tile.openstreetmap.de') {
-    e.respondWith(caches.open('tiles').then(c => c.match(e.request).then(r => r || fetch(e.request).then(n => { if (n.ok) c.put(e.request, n.clone()); return n; }))));
+  // the map: tiles and fonts never change for a given address, so keep every one seen and the city maps open offline;
+  // the tile index (/planet) points at the current build, so it is fetched fresh and kept only for offline use
+  if (u.hostname === 'tiles.openfreemap.org') {
+    const fresh = !/\.pbf$/.test(u.pathname);
+    e.respondWith(caches.open('tiles').then(c => c.match(e.request).then(r => {
+      if (r && !fresh) return r;
+      return fetch(e.request).then(n => { if (n.ok) c.put(e.request, n.clone()); return n; }).catch(() => r);
+    })));
     return;
   }
   if (u.origin !== location.origin) return;

@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#ffffff">
 <title>China + Japan · trip planner</title>
 <link rel="manifest" href="manifest.json">
-<link rel="preload" href="terrain.webp" as="image">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script src="vendor/maplibre-gl.js" async id="mlsrc"></script>
 <style>
 __CSS__
 </style>
@@ -34,8 +35,7 @@ __CSS__
     <div class="navr"><button class="ghostb" data-act="share" id="bShare"></button><button class="ghostb" data-act="sheet" id="bSheet"></button></div></nav>
 
   <main class="map" id="map">
-    <img class="terr" id="terr" src="terrain.webp" alt="" draggable="false">
-    <div class="tiles" id="tiles"></div><div class="attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <div class="base" id="base"></div><div class="attrib">© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     <div class="ov" id="ov"></div>
     <div class="ccard hide" id="ccard"></div>
   </main>
@@ -70,6 +70,7 @@ __CSS__
 <script>
 const AIRPORTS=__AIRPORTS__;
 const RAILD=__RAIL__;
+const HOME_LAND=__HOME__;
 const PRICES=__PRICES__;
 __JS__
 </script>
