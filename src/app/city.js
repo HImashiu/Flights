@@ -75,8 +75,8 @@ PANELS.ride=()=>{const c=cityById(UI.cityView);if(!c)return '';const st=dayStops
       <div class="dbar"><i style="width:${lo/sg*100}%"></i><i style="width:${(hi-lo)/sg*100}%;background:#FDBA74"></i></div>
       <div class="fdl k"><span>¥${Math.round(lo*cars)} optimistic</span><span style="margin-left:auto">¥${Math.round(hi*cars)} typical</span><span style="margin-left:12px">¥${Math.round(mx)} with 1.8× surge</span></div>
       <div class="fdl" style="border-top:1px solid #FDE68A;padding-top:6px"><span>${fmtN(lo*cars*rate('CNY'))} – ${fmtN(hi*cars*rate('CNY'))} COP</span><b style="margin-left:auto">${fmtN(lo*cars*rate('CNY')/r)} – ${fmtN(hi*cars*rate('CNY')/r)} each</b></div></div>
-    <div class="k">Rates are travel-guide ranges, not DiDi’s official card.${S.routed?' The route follows the streets.':' Straight-line estimate until the street route loads.'}${cars>1?' '+cars+' cars for '+r+' riders.':''}</div>`}
-  return phd('taxi','#FEF3C7','#92400E','Getting around · '+esc(c.name),'Day '+UI.day+' · the day’s stops, joined in order')+`<div class="pbody">
+    ${cars>1?`<div class="k">${cars} cars</div>`:''}`}
+  return phd('taxi','#FEF3C7','#92400E','Getting around · '+esc(c.name),'Day '+UI.day)+`<div class="pbody">
   <div class="segs">${days.map(d=>`<button class="${UI.day===d?'on':''}" data-act="rday" data-d="${d}">Day ${d}</button>`).join('')}</div>
   ${st.length<2?`<div class="empty">${ic('pin',24)}<b>${st.length?'Only one stop on this day':'No stops with a place on this day'}</b>Add places to Day ${UI.day} and the routes between them show up here.</div>`:''}
   ${L.map((x,k)=>{const co=legCost(x);const n=nm[x.mode];return `<div class="dleg ${sel===k?'on':''}" data-hov="${x.b.id}" data-act="leg2" data-k="${k}"><span class="dn">${k+1}</span><div class="dlt"><b>${esc(x.a.title)} → ${esc(x.b.title)}</b><small>${x.dist.toFixed(1)} km · ${Math.round(x.min)} min${x.mode==='walk'&&x.dist<1.5?' · short ride saves little':''}${x.routed||x.mode==='metro'?'':' · straight line'}</small></div>

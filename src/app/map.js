@@ -14,7 +14,7 @@ function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingCli
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.clbl2,.pbox2,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     MAP.drag={x:e.clientX,y:e.clientY,cx:MAP.cx,cy:MAP.cy};moved=false;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
@@ -80,10 +80,10 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     if(d.kind==='route'){svg+=`<path d="${pathD(p)}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(p)}" stroke="#2563EB" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;const l=p[p.length-1];svg+=`<circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>`;continue}
     svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
-  const legs=routeLegs();
+  const legs=routeLegs();const RBS=[];
   for(const g of legs){const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
-    if(mode==='train'){if(!showT)continue;const sa=STA.get(CITY_STA[a.name]),sb=STA.get(CITY_STA[b.name]);const rr=railRoute(sa||a,sb||b);pts=rr?rr.map(q=>scr(q[0],q[1])):[pa,pb]}
+    if(mode==='train'){if(!showT)continue;const sa=STA.get(CITY_STA[a.name]),sb=STA.get(CITY_STA[b.name]);const rr=railRoute(sa||a,sb||b);pts=rr?[pa,...rr.map(q=>scr(q[0],q[1])),pb]:[pa,pb]}
     else{if(!showF)continue;pts=arc(pa,pb)}
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
     const col=mode==='train'?'#E8590C':'#2563EB';
@@ -92,22 +92,40 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
-      html+=sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`}}
+      RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
   // other flights in the plan that are not city-to-city (the way in and out)
   const out=T.cities[0],first=T.cities[1];if(first&&catOn('flight')){const pf=scr(first.lon,first.lat);const L=T.items.filter(i=>i.city==='out'&&inPlan(i));
     const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);const p0=[Math.max(130,pf[0]-260),Math.max(34,pf[1]-220)];
     svg+=`<path d="${pathD(arc(p0,pf,.1))}" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/><path d="${pathD(arc(p0,pf,.1))}" stroke="#2563EB" stroke-width="3" fill="none" stroke-dasharray="8 7"/>`;
     html+=`<span class="edgechip" style="left:${p0[0]-40}px;top:${p0[1]-16}px" data-open="flight">${ic('plane',12,2.2)}from Bogotá · ${L.length} flight${L.length===1?'':'s'} · ${fmtN(tot)}</span>`}
-  // city pins
-  for(const c of T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y))continue;const s=st[c.id],e=s+c.nights;
-    html+=`<span class="cpin" style="left:${x}px;top:${y}px;background:${c.color}" data-city="${c.id}">${s}</span><span class="clbl" style="left:${x+16}px;top:${y}px" data-city="${c.id}">${esc(c.name)}<small>D${s}${c.nights?'–'+e:''} · ${c.nights} night${c.nights===1?'':'s'}</small></span>`}
-  // places with coordinates (zoomed in, or on the selected day)
-  if(LAYERS.places&&MAP.z>5.2)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
-    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const K=KIND[i.kind]||KIND.other;
+  // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
+  // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
+  const M=MAP.el.getBoundingClientRect(),obs=[];
+  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}
+  const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
+  const groups=[];for(const c of T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<26);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
+  if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
+  const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
+  for(const g of groups){const pw=g.cs.length>1?14+g.cs.length*20:22;placed.push([g.x-pw/2-2,g.y-13,g.x+pw/2+2,g.y+13])}
+  for(const g of groups){const {x,y,cs}=g;const c=cs[0];
+    if(cs.length>1){pins+=`<span class="cpin multi" style="left:${x}px;top:${y}px" data-zoomto="${cs.map(c=>c.id).join(',')}">${cs.map(c=>`<i style="background:${c.color}">${st[c.id]}</i>`).join('')}</span>`}
+    else pins+=`<span class="cpin" style="left:${x}px;top:${y}px;background:${c.color}" data-city="${c.id}">${st[c.id]}</span>`;
+    const pw=cs.length>1?14+cs.length*20:22;
+    const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
+    const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
+    const w=Math.max(tw(name),40),h=28;let lab=null;
+    for(const [lx,ly,cls] of [[x+pw/2+5,y-h/2,'r'],[x-pw/2-5-w,y-h/2,'l'],[x-w/2,y+14,'b'],[x-w/2,y-14-h,'t']]){const r=[lx,ly,lx+w,ly+h];if(free(r)){lab={lx,ly,cls};placed.push(r);break}}
+    if(lab)labels+=`<span class="clbl2 ${lab.cls}" style="left:${lab.lx}px;top:${lab.ly}px" ${cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`}><b>${esc(name)}</b><small>${sub}</small></span>`;
+    // photo box above the pin, for a city with photos
+    if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
+      if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-16-bh-3,x+bw/2+3,y-13];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-16-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
+  html+=boxes+pins+labels;
+  // the train or plane badge on each route, only where there is room
+  for(const rb of RBS){const r=[rb.x-15,rb.y-15,rb.x+15,rb.y+15];if(rb.h.includes('ppill')||free(r)){placed.push(r);html+=rb.h}}
+  // places with coordinates, zoomed in, where there is room
+  if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
+    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const r=[x-14,y-14,x+14,y+14];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
     html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
-  // photo markers: one per city that has photos
-  if(LAYERS.photos&&catOn('photo')){for(const c of T.cities){if(c.travel)continue;const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));if(!ph.length)continue;
-    const [x,y]=scr(c.lon,c.lat);if(!on(x,y))continue;html+=`<span class="phm" style="left:${x}px;top:${y-18}px" data-photos="${c.id}"><span class="phb"><img src="${esc(ph[0].p)}" alt="" loading="lazy"></span>${ph.length>1?`<span class="phn">${ph.length}</span>`:''}<span class="phcap">${esc(ph[0].i.title)}</span></span>`}}
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
