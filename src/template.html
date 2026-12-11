@@ -16,7 +16,8 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif}
 .num,.opt-price,.leg .p,.leg .d{font-variant-numeric:tabular-nums}
 .app{display:grid;grid-template-columns:460px 1fr;height:100vh}
-aside{background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:22px 24px 40px}
+aside::-webkit-scrollbar{display:none}
+aside{scrollbar-width:none;-ms-overflow-style:none;background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:22px 24px 40px}
 h1{font-size:28px;font-weight:400;letter-spacing:-.01em;margin:0 0 4px}
 .sub{color:var(--mute);font-size:13.5px;margin-bottom:18px}
 .save{font-size:12px;color:var(--dim)}
