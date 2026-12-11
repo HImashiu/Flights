@@ -1208,3 +1208,11 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 
 .swin .sh,.rscrub .swin .sh{box-shadow:none}
 .rscrub .strk .slns .sln,.strk .slns .sln{bottom:0;font-style:normal}
+/* ---- strip v4: thin city lines, names on one row under them ---- */
+.strk{height:72px}.rscrub .strk{height:66px}
+.slns,.rscrub .slns{bottom:18px;height:5px}
+.strk .slns .sln,.rscrub .strk .slns .sln{height:5px;border-radius:3px;overflow:visible;background:transparent;border:0;padding:0 2px;box-sizing:border-box}
+.strk .slns .sln::before{content:"";position:absolute;left:2px;right:2px;top:0;bottom:0;border-radius:3px;background:var(--c)}
+.rscrub .strk .slns .sln::before{left:1.5px;right:1.5px}
+.slns .sln span,.rscrub .slns .sln span{position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--c);font-size:10.5px;font-weight:700;line-height:1;overflow:hidden;text-overflow:clip}
+.rscrub .slns .sln span{font-size:10px;top:7px}
