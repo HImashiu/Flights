@@ -22,7 +22,7 @@ function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)
   const P=(A,rev)=>{const idx=[...Array(n).keys()];if(rev)idx.reverse();return idx.map(k=>`${(x0+k*S).toFixed(1)},${A[k].toFixed(1)}`).join(' L')};
   return `<svg class="lriver" width="${x1+8}" height="${Math.max(...dn)+8}" aria-hidden="true"><path d="M${x0},${cy} L${P(up)} L${x1},${cy} L${P(dn,1)} Z" /></svg>`}
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
-  const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options);
+  const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options&&!(PH()&&UI.scope==='week'));
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
   let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);h+=wbox(i,t)}
   h=laneRiver(bx,y+BH()/2+1)+h;y+=lanes*PITCH();
@@ -79,7 +79,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
-  const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);if(phone)centerPill($('#scrub'));
+  const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');if(phone)centerPill($('#scrub'));
   if(UI.scope==='trip'){body.innerHTML=tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}

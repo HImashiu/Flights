@@ -848,6 +848,46 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   #itin .widea .wday small{display:none}
   #itin .axis span{font-size:10.5px}
 }
+/* phone panels, as on the phone boards: big title, round close, orange main button; adding things takes the whole screen */
+@media (max-width:820px){
+  .side .phd{padding:34px 16px 12px;gap:12px}
+  .side .phd .mi{display:none}
+  .side .phd b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .side .phd .sub{font-size:12.5px;margin-top:2px}
+  .side .phd .ib{width:38px;height:38px;border-radius:50%;background:#F3F4F6;border:0}
+  .side .pfoot .pri{height:48px;padding:0 20px;border-radius:14px;background:#E8590C;font-size:14.5px;font-weight:700;box-shadow:0 4px 12px rgba(232,89,12,.3)}
+  .side .pfoot .pri:disabled{background:#F3B48F;box-shadow:none}
+  .side .pfoot .sec{height:48px;border-radius:14px}
+  body.pfull .mtabs,body.pfull .pillbar{display:none}
+  body.pfull .side{padding-bottom:0}
+  body.pfull .side .pfoot{padding-bottom:22px;box-shadow:0 -6px 20px rgba(16,24,40,.08);border-top:0}
+  .fdays{display:flex;flex-direction:column;gap:6px;margin:2px -16px 4px;padding:0 16px}
+  .fdays>small{font-size:11px;font-weight:600;color:#6b7280}
+  .fdays .dsel{margin:0 -16px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}
+  .fnod{align-self:flex-start;height:30px;padding:0 12px;border-radius:999px;border:0;background:#F3F4F6;font:600 12px Inter,system-ui,sans-serif;color:#374151}
+  .fnod.on{background:#111827;color:#fff}
+}
+/* phone audit: less filler, more content */
+@media (max-width:820px){
+  .side .phd .sub{display:none}
+  .side .phd{padding-top:26px}
+  body.ttalk .side .phd .ib{display:none}
+  .side .pfoot>div>.k:first-child:not(.keep){display:none}
+  .side .pfoot>div>.k.keep:empty{display:none}
+  .side .ffil>.k,.side .osl,.side .rsl,.side .cardb .k{display:none}
+  .side .pbody>.hint:not(.keep){display:none}
+  .agh2>span{display:none}
+  /* voice: one big mic */
+  .side .vrec{flex-direction:column;justify-content:center;background:none;padding:40px 0 6px;gap:14px;overflow:visible}
+  .side .vmic{width:96px;height:96px;background:#E8590C;box-shadow:0 0 0 14px rgba(232,89,12,.10),0 0 0 28px rgba(232,89,12,.05)}
+  .side .vmic svg{width:34px;height:34px}
+  .side .vmic.live{box-shadow:0 0 0 14px rgba(232,89,12,.18),0 0 0 28px rgba(232,89,12,.08)}
+  .side .vrec .wave{justify-content:center;width:200px;flex:none}.side .vrec .wave i{flex:none;width:3px}
+  .side .vrec .wave i{background:#E8590C}
+  .side .vrec b{color:#374151;font-size:13px}
+  .side .fd textarea{min-height:76px;max-height:180px}
+  .side .pbody>.fd{flex:none}
+}
 
 </style>
 </head>
@@ -1492,6 +1532,7 @@ function render(){
   renderHeader();renderNav();renderTools();
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
   $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
+  document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
   $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
   if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`<span>${ic('chevl',14,2.6)}</span><span class="rl">${ic('sheet',16)}<b>Trip sheet</b><small>${fmtN(tripEach().total)} each</small></span>`;
   renderItin();renderPhotos();renderToday();
@@ -1775,7 +1816,7 @@ function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)
   const P=(A,rev)=>{const idx=[...Array(n).keys()];if(rev)idx.reverse();return idx.map(k=>`${(x0+k*S).toFixed(1)},${A[k].toFixed(1)}`).join(' L')};
   return `<svg class="lriver" width="${x1+8}" height="${Math.max(...dn)+8}" aria-hidden="true"><path d="M${x0},${cy} L${P(up)} L${x1},${cy} L${P(dn,1)} Z" /></svg>`}
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
-  const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options);
+  const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options&&!(PH()&&UI.scope==='week'));
   const {lanes,at}=lanesFor(main.slice());const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
   let y=8,h='';const bx=[];for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);h+=wbox(i,t)}
   h=laneRiver(bx,y+BH()/2+1)+h;y+=lanes*PITCH();
@@ -1832,7 +1873,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
 <div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
-  const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);if(phone)centerPill($('#scrub'));
+  const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');if(phone)centerPill($('#scrub'));
   if(UI.scope==='trip'){body.innerHTML=tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
@@ -1992,11 +2033,11 @@ PANELS.flight=()=>{const f=UI.form;f.stops=f.stops||[];const codes=[f.from,...f.
   <div class="fchips"><label class="fchip">${ic('cal',13)}${daySelect('day',+f.day||null,false)}</label><span class="fchip">${ic('users',13)} ${nPeople()} travellers</span><span class="fchip">One way</span><div class="segs" style="margin-left:auto"><button class="${f.pay==='miles'?'':'on'}" data-act="fpay" data-v="cash">Cash</button><button class="${f.pay==='miles'?'on':''}" data-act="fpay" data-v="miles">Miles</button></div></div>
   ${alts.length?`<div class="sorts"><button class="${sortBy==='best'?'on':''}" data-act="fsort" data-s="best"><b>Best</b><span>${fmtN(best.tot)}</span><small>${durTxt(best.mins)}</small></button><button class="${sortBy==='cheap'?'on':''}" data-act="fsort" data-s="cheap"><b>Cheapest</b><span>${fmtN(cheap.tot)}</span><small>${durTxt(cheap.mins)}</small></button><button class="${sortBy==='fast'?'on':''}" data-act="fsort" data-s="fast"><b>Fastest</b><span>${fmtN(fast.tot)}</span><small>${durTxt(fast.mins)}</small></button></div>
   <div class="ffil"><label>Stops <select data-f="fstops" data-rerender><option value="any" ${fs==='any'?'selected':''}>Any</option><option value="0" ${fs==='0'?'selected':''}>Nonstop</option><option value="1" ${fs==='1'?'selected':''}>1 stop at most</option></select></label>${airlines.length>1?`<label>Airlines <select data-f="fair" data-rerender><option value="">All</option>${airlines.map(x=>`<option ${x===fa?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`:''}<span class="k">${shown.length} of ${alts.length} · each price is for one person</span></div>
-  <div class="sl">Options in the trip</div>${cards?`<div class="tklist" style="--tk:#1D4ED8">${cards}</div>`:'<div class="k">No option matches these filters.</div>'}`:''}
+  <div class="sl osl">Options in the trip</div>${cards?`<div class="tklist" style="--tk:#1D4ED8">${cards}</div>`:'<div class="k">No option matches these filters.</div>'}`:''}
   <div class="sl">${legs.length>1?'This route, leg by leg':'This flight'}</div>${legRows}
   ${f.pay==='miles'?'':'<!--'}<div class="res" style="cursor:default"><div style="display:flex;align-items:center;gap:8px"><b>Pay with LifeMiles</b><span class="k" style="margin-left:auto">1,000 miles ≈ ${fmtN(k)} COP</span></div><div class="frow">${fd('Miles',`<input data-f="miles" value="${esc(miles)}" placeholder="32,920">`)}${fd('Taxes (COP)',`<input data-f="mtax" value="${esc(F('mtax',''))}" placeholder="250k">`)}</div></div>${f.pay==='miles'?'':'-->'}
   <div class="hint">${ic('info',13)}<span>Fares come from Google Flights through the repository’s price action (${esc(typeof PRICES!=='undefined'?PRICES.fetched:'')}). To fetch new routes or dates, edit <a href="https://github.com/HImashiu/Flights/edit/main/src/price-request.json" target="_blank" rel="noopener">price-request.json</a>; the page updates itself.</span></div></div>
-  <div class="pfoot"><div><div class="k">${esc(codes[0]+' → '+codes[codes.length-1])} · ${legs.length} flight${legs.length===1?'':'s'} · Day ${day}</div><b>${fmtN(ftot)}</b> <span class="k">each · ×${nPeople()} = ${fmtN(ftot*nPeople())}</span></div><span style="margin-left:auto"></span><button class="sec" data-act="fsave" data-mode="opt">Add as an option</button><button class="pri" data-act="fsave">Add to Day ${day}</button></div>`};
+  <div class="pfoot"><div><div class="k">${esc(codes[0]+' → '+codes[codes.length-1])} · ${legs.length} flight${legs.length===1?'':'s'} · Day ${day}</div><b>${fmtN(ftot)}</b> <span class="k">each</span></div><span style="margin-left:auto"></span><button class="sec" data-act="fsave" data-mode="opt">Add as an option</button><button class="pri" data-act="fsave">Add to Day ${day}</button></div>`};
 Object.assign(ACT,{
   stopadd:()=>{UI.form.stops.push('');render()},stopx:t=>{UI.form.stops.splice(+t.dataset.k,1);render()},
   stopup:t=>{const k=+t.dataset.k,s=UI.form.stops;if(k>0){[s[k-1],s[k]]=[s[k],s[k-1]]}else{const f=UI.form.from;UI.form.from=s[0];s[0]=f}render()},
@@ -2039,7 +2080,7 @@ PANELS.train=()=>{const f=UI.form;if(f._dayFrom!==f.from){if(f._dayFrom!==undefi
   const po=sorted.find(o=>o.k===pick);
   return phd('train','#FFF7ED','#C2410C','Add a train','')+`<div class="pbody">
   <div class="frow" style="align-items:center">${fd('From',sel('from',a))}<button class="ib" data-act="tswap" aria-label="Swap" style="border:1px solid #e5e7eb;border-radius:50%">${ic('swap',14)}</button>${fd('To',sel('to',b))}</div>
-  <div class="frow">${fd('Day',daySelect('day',day,false))}${fd('Departs',`<input type="time" data-f="dep" value="${esc(f.dep||'08:00')}">`)}</div>
+  ${PH()?`<div class="fdays">${datePills(+day,'fday')}</div>`:''}<div class="frow">${PH()?'':fd('Day',daySelect('day',day,false))}${fd('Departs',`<input type="time" data-f="dep" value="${esc(f.dep||'08:00')}">`)}</div>
   <div class="sorts" style="grid-template-columns:1fr 1fr"><button class="${f.sort!=='cheap'?'on':''}" data-act="tsort" data-s="fast"><b>Fastest</b><small>${opts[0]&&opts[0].min?durTxt(opts[0].min):'—'}</small></button><button class="${f.sort==='cheap'?'on':''}" data-act="tsort" data-s="cheap"><b>Cheapest</b><small>${opts.length?fmtN(Math.min(...opts.map(o=>toCOP(o.amt,o.cur))))+' each':'—'}</small></button></div>
   <div class="tklist" style="--tk:#EA580C">${cards}</div>
   <div class="sl" style="justify-content:space-between">Fares · thousand COP<span class="segs" style="padding:2px">${[['cn','China'],['jp','Japan'],['es','Spain']].map(([k,n])=>`<button class="${(f.tab||'cn')===k?'on':''}" data-act="ttab" data-t="${k}">${n}</button>`).join('')}</span></div>${f.tab==='jp'?`<div class="jfl">${[['OSA','KYO'],['KYO','TYO'],['OSA','TYO'],['TYO','NRS'],['KYO','HIJ'],['TYO','KNZ']].map(([x,y])=>{const o=trainOpts(x,y)[0];if(!o)return '';const X=STA.get(x),Y=STA.get(y);
@@ -2117,8 +2158,8 @@ PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick
   return phd('pin','#ECFDF5','#047857','Add a place','')+`<div class="pbody">
   <div class="psbar">${ic('search',15)}<input data-f="q" data-live aria-label="Search a place" placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"><select data-f="city" data-rerender aria-label="City">${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===f.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div id="placeres">${placeResults()}</div>${det}
-  <div class="frow">${fd('Put it on',daySelect('day',f.day?+f.day:null))}${fd('At',`<input type="time" data-f="t" value="${esc(F('t',''))}">`)}</div></div>
-  <div class="pfoot"><div><div class="k">${nPeople()} tickets</div><b>${(()=>{const v=parseAmt(F('price',''));const n=typeof v==='number'?v:v&&toCOP(v.v,v.cur);return n?fmtN(n*nPeople()):'—'})()}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span><button class="pri" data-act="padd">${f.day?'Add to Day '+f.day:'Add to No date yet'}</button></div>`};
+  ${PH()?`<div class="fdays"><small>Put it on</small>${datePills(f.day?+f.day:0,'fday')}<button class="fnod${f.day?'':' on'}" data-act="fday" data-d="">No date yet</button></div>`:''}<div class="frow">${PH()?'':fd('Put it on',daySelect('day',f.day?+f.day:null))}${fd('At',`<input type="time" data-f="t" value="${esc(F('t',''))}">`)}</div></div>
+  <div class="pfoot">${(()=>{const v=parseAmt(F('price',''));const n=typeof v==='number'?v:v&&toCOP(v.v,v.cur);return n?`<div><div class="k">${nPeople()} tickets</div><b>${fmtN(n*nPeople())}</b> <span class="k">COP</span></div>`:''})()}<span style="margin-left:auto"></span><button class="pri" data-act="padd">${f.day?'Add to Day '+f.day:'Add to No date yet'}</button></div>`};
 Object.assign(ACT,{ppick:t=>{UI.form.pick=+t.dataset.id;render()},
   padd:()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);const name=p?p.title:f.name;if(!name){toast('Search a place or type its name');return}
     const pr=parseAmt(f.price||'');const dm=String(f.dur||'').match(/(\d+(?:\.\d+)?)\s*h/);const mm=String(f.dur||'').match(/(\d+)\s*m/);
@@ -2141,7 +2182,7 @@ PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTo
   <div class="segs">${[['all','All'],['mine','Mine'],['date','By date'],['done','Done']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="tmode" data-m="${k}">${n}</button>`).join('')}</div>
   ${groups.map(([g,l])=>`<div class="sl">${esc(g)}</div>`+l.map(row).join('')).join('')||'<div class="empty"><b>Nothing here</b></div>'}
   <div class="cardb"><div class="frow">${fd('New to-do',`<input data-f="tt" placeholder="Book the panda base" value="${esc(F('tt',''))}">`)}${fd('By',`<input type="date" data-f="td" value="${esc(F('td',''))}">`,'flex:.6')}</div><div style="display:flex;gap:6px;align-items:center"><span class="k">Who</span>${T.people.map(p=>`<span data-act="twho" data-w="${p.id}" style="cursor:pointer;opacity:${(UI.form.tw||[ME]).includes(p.id)?1:.3}">${av(p.id,22)}</span>`).join('')}<button class="sec sm" style="margin-left:auto" data-act="tadd">Add</button></div></div></div>
-  ${(()=>{const nx=all.filter(t=>!t.who.every(w=>t.done[w])).sort((a,b)=>(a.due||'9')>(b.due||'9')?1:-1)[0];return `<div class="pfoot"><div style="min-width:0"><div class="k">Next</div><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nx?esc(nx.title):'All done'}</b></div><span style="margin-left:auto"></span><button class="pri" data-act="tfocus">${ic('plus',13,2.4)} To-do</button></div>`})()}`};
+  ${(()=>{const nx=all.filter(t=>!t.who.every(w=>t.done[w])).sort((a,b)=>(a.due||'9')>(b.due||'9')?1:-1)[0];return `<div class="pfoot"><div style="min-width:0"><div class="k keep">Next</div><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nx?esc(nx.title):'All done'}</b></div><span style="margin-left:auto"></span><button class="pri" data-act="tfocus">${ic('plus',13,2.4)} To-do</button></div>`})()}`};
 ACT.tfocus=()=>{const i=$('[data-f="tt"]');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}};
 Object.assign(ACT,{tmode:t=>{UI.form.tm=t.dataset.m;render()},
   tdone:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td){const i=T.items.find(x=>'auto-'+x.id===t.dataset.id);if(i)change(()=>i.status='booked',{text:'booked '+i.title,ref:i.id});return}change(()=>{const all=td.who.every(w=>td.done[w]);td.who.forEach(w=>{if(all)delete td.done[w];else td.done[w]=1})},{text:'ticked '+td.title})},
@@ -2188,10 +2229,10 @@ PANELS.voice=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   ${SR?'':`<div class="hint keep">${ic('info',13)}<span>This browser cannot listen. Type or paste what you would say.</span></div>`}
   <label class="fd"><span>What you said · you can edit it</span><textarea data-f="vtext" data-live rows="4" placeholder="El día 4 podríamos ir al Bund por la mañana, almorzar dumplings cerca del Yu Garden y en la noche el crucero por el río, como 150 yuanes cada uno.">${esc(VO.text)}</textarea></label>
   <div id="vitems">${voiceItems()}</div></div>
-  <div class="pfoot"><div><div class="k">${its.filter(x=>x.on).length} items</div><b style="font-size:13px">${day?'Day '+day+' · '+fmtDay(day):'No date yet'}</b></div><span style="margin-left:auto"></span><button class="sec" data-act="vnote">Keep as a note</button><button class="pri" data-act="vadd" ${its.some(x=>x.on)?'':'disabled'}>Add ${its.filter(x=>x.on).length||''}</button></div>`};
+  <div class="pfoot"><div><div class="k keep">${its.filter(x=>x.on).length?its.filter(x=>x.on).length+' things':''}</div><b style="font-size:13px">${day?'Day '+day+' · '+fmtDay(day):'No date yet'}</b></div><span style="margin-left:auto"></span><button class="sec" data-act="vnote">Keep as a note</button><button class="pri" data-act="vadd" ${its.some(x=>x.on)?'':'disabled'}>Add ${its.filter(x=>x.on).length||''}</button></div>`};
 function voiceItems(){const its=VO.items;if(!its.length)return '';return `<div class="sl">Heard ${its.length} thing${its.length>1?'s':''}</div>`+its.map((x,k)=>{const K=KIND[x.kind]||KIND.other;return `<div class="vitem"><button class="cbx ${x.on?'on':''}" data-act="vtog" data-k="${k}">${x.on?ic('check',11,3):''}</button><span class="kc" style="background:${K.bg};color:${K.fg}">${ic(K.icon,12,2.2)}<span>${esc(x.title)}</span></span><span class="vw">${x.day?'Day '+x.day:'Day ?'}${x.t?' · '+x.t:''}</span><b class="vp">${x.price!=null?fmtN(toCOP(x.price,x.cur)):'<span class="np">no price</span>'}</b></div>`}).join('')}
 LIVE.voice=inp=>{VO.text=inp.value;VO.items=parseVoice(VO.text);$('#vitems').innerHTML=voiceItems();
-  const n=VO.items.filter(x=>x.on).length,d=VO.items[0]&&VO.items[0].day||UI.day,f=$('#side .pfoot');if(f){f.querySelector('.k').textContent=n+' item'+(n===1?'':'s');f.querySelector('b').textContent=d?'Day '+d+' · '+fmtDay(d):'No date yet';const b=f.querySelector('[data-act=vadd]');b.disabled=!n;b.textContent=n?'Add '+n+' to Day '+d:'Add'}};
+  const n=VO.items.filter(x=>x.on).length,d=VO.items[0]&&VO.items[0].day||UI.day,f=$('#side .pfoot');if(f){f.querySelector('.k').textContent=n?n+' thing'+(n===1?'':'s'):'';f.querySelector('b').textContent=d?'Day '+d+' · '+fmtDay(d):'No date yet';const b=f.querySelector('[data-act=vadd]');b.disabled=!n;b.textContent=n?'Add '+n+' to Day '+d:'Add'}};
 Object.assign(ACT,{
   vrec:()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('This browser cannot listen; type instead.');return}
     if(VO.live){VO.rec&&VO.rec.stop();return}const r=new SR();r.lang=navigator.language&&navigator.language.startsWith('en')?'en-US':'es-CO';r.interimResults=true;r.continuous=true;let base=VO.text?VO.text+' ':'';
@@ -2215,6 +2256,7 @@ async function addPhotoFiles(files,forId){const out=[];for(const f of files.slic
 function attachPhotos(srcs,forId){let it=forId&&T.items.find(i=>i.id===forId);
   change(()=>{if(!it){const c=cityOnDay(UI.day);it=newItem({kind:'photo',title:'Photos · '+(c?c.name:''),city:c&&!c.travel?c.id:null,lat:c&&c.lat,lon:c&&c.lon});T.items.push(it)}it.photos=[...(it.photos||[]),...srcs]},{text:'added '+srcs.length+' photo'+(srcs.length>1?'s':''),ref:null});toast('Added '+srcs.length+' photo'+(srcs.length>1?'s':''))}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.f==='tt'){UI.form.tt=e.target.value;ACT.tadd()}});
+ACT.fday=t=>{UI.form.day=t.dataset.d||null;render();const r=$('#side .fdays');if(r)centerPill(r)};
 
 // ===== views.js =====
 // ---------- item editor (opens on any item, anywhere) ----------
@@ -2508,7 +2550,7 @@ PANELS.ride=()=>{const c=cityById(UI.cityView);if(!c)return '';const st=dayStops
   const days=Array.from({length:Math.max(1,c.nights+1)},(_,k)=>s0+k).filter(d=>d<=tripDays());
   const nm={walk:['walk','Walk'],didi:['taxi','DiDi'],metro:['metro','Metro']};
   let det='';if(S&&S.mode==='didi'){const [lo,hi,sg]=didiCNY(S);const cars=Math.ceil(r/DCLS[g.cls][2]);const mx=sg*cars;
-    det=`<div class="sl">Ride ${sel+1} · ${esc(S.a.title)} → ${esc(S.b.title)}</div>
+    det=`<div class="sl rsl">Ride ${sel+1} · ${esc(S.a.title)} → ${esc(S.b.title)}</div>
     <div class="segs">${Object.entries(DCLS).map(([k,v])=>`<button class="${g.cls===k?'on':''}" data-act="dcls" data-v="${k}">${v[0]}</button>`).join('')}</div>
     <div class="frow">${fd('Per km (¥)',`<input data-dd="km" value="${g.km[0]} – ${g.km[1]}">`)}${fd('Per minute (¥)',`<input data-dd="min" value="${g.min[0]} – ${g.min[1]}">`)}${fd('Riders',`<input data-dd="riders" value="${r}">`)}</div>
     <div class="est"><div class="fdl"><span class="k">Optimistic</span><b style="margin-left:auto;font-size:20px">¥${Math.round(lo*cars)}</b></div>
@@ -2519,11 +2561,11 @@ PANELS.ride=()=>{const c=cityById(UI.cityView);if(!c)return '';const st=dayStops
   return phd('taxi','#FEF3C7','#92400E','Getting around · '+esc(c.name),'Day '+UI.day)+`<div class="pbody">
   <div class="segs">${days.map(d=>`<button class="${UI.day===d?'on':''}" data-act="rday" data-d="${d}">Day ${d}</button>`).join('')}</div>
   ${st.length<2?`<div class="empty">${ic('pin',24)}<b>${st.length?'Only one stop on this day':'No stops with a place on this day'}</b>Add places to Day ${UI.day} and the routes between them show up here.</div>`:''}
-  ${L.map((x,k)=>{const co=legCost(x);const n=nm[x.mode];return `<div class="dleg ${sel===k?'on':''}" data-hov="${x.b.id}" data-act="leg2" data-k="${k}"><span class="dn">${k+1}</span><div class="dlt"><b>${esc(x.a.title)} → ${esc(x.b.title)}</b><small>${x.dist.toFixed(1)} km · ${Math.round(x.min)} min${x.mode==='walk'&&x.dist<1.5?' · short ride saves little':''}${x.routed||x.mode==='metro'?'':' · straight line'}</small></div>
+  ${L.map((x,k)=>{const co=legCost(x);const n=nm[x.mode];return `<div class="dleg ${sel===k?'on':''}" data-hov="${x.b.id}" data-act="leg2" data-k="${k}"><span class="dn">${k+1}</span><div class="dlt"><b>${esc(x.a.title)} → ${esc(x.b.title)}</b><small>${x.dist.toFixed(1)} km · ${Math.round(x.min)} min${x.mode==='walk'&&x.dist<1.5?' · short ride saves little':''}</small></div>
     <button class="mbadge ${x.mode}" data-act="gomode" data-id="${x.b.id}" data-m="${x.mode==='walk'?'didi':x.mode==='didi'?'metro':'walk'}" title="Change: walk, DiDi or metro">${ic(n[0],12,2.2)} ${n[1]}</button><span class="dp">${co.yuan}</span></div>`}).join('')}
   <button class="addrow" data-act="panel" data-p="place" data-arg="${c.id}" style="margin:0;width:auto">${ic('plus',14,2.4)} Add a stop</button>
   ${det}
-  ${L.length?`<div class="sl">Directions on your phone</div>${st.slice(1).map((i,k)=>`<div class="fdl"><span>${esc(i.title)}</span><a class="chip" style="margin-left:auto" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${st[k].lat},${st[k].lon}&destination=${i.lat},${i.lon}&travelmode=${L[k].mode==='walk'?'walking':L[k].mode==='metro'?'transit':'driving'}">Google</a><a class="chip" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?from=${st[k].lon},${st[k].lat}&to=${i.lon},${i.lat},${encodeURIComponent(i.local||i.title)}&mode=${L[k].mode==='walk'?'walk':L[k].mode==='metro'?'bus':'car'}">Amap</a></div>`).join('')}`:''}
+  ${L.length?`<div class="sl rsl">Directions on your phone</div>${st.slice(1).map((i,k)=>`<div class="fdl"><span>${esc(i.title)}</span><a class="chip" style="margin-left:auto" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${st[k].lat},${st[k].lon}&destination=${i.lat},${i.lon}&travelmode=${L[k].mode==='walk'?'walking':L[k].mode==='metro'?'transit':'driving'}">Google</a><a class="chip" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?from=${st[k].lon},${st[k].lat}&to=${i.lon},${i.lat},${encodeURIComponent(i.local||i.title)}&mode=${L[k].mode==='walk'?'walk':L[k].mode==='metro'?'bus':'car'}">Amap</a></div>`).join('')}`:''}
   </div>
   ${L.length?`<div class="pfoot"><div><div class="k">Day ${UI.day} rides · split by ${r} · ${Math.round(tmin)} min moving</div><b>${fmtN(tot)}</b> <span class="k">each · typical</span></div><span style="margin-left:auto"></span><button class="pri" data-act="saverides">Save to Day ${UI.day}</button></div>`:''}`};
 Object.assign(ACT,{cityback:()=>{UI.cityView=null;if(UI.panel==='ride')UI.panel=null;render();fitTrip()},
