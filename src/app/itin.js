@@ -61,11 +61,11 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
   <div class="${over>0?'over':'under'}"><small>${over>0?'Over budget':'Left in budget'}</small><b>${fmtN(Math.abs(over))}</b><em>${over>0?'≈ estimates in grey count too':'≈ room for '+Math.floor(-over/((T.stayRate.China||150000)+(T.food.perDay||0)))+' more nights in China'}</em></div></div>
   <div class="hint" style="margin-top:8px">${ic('info',13)}<span>Only <b>${fmtDay(1)}</b> is fixed. Change nights with − and +, or drag the end of a bar: every date after it moves, and things planned in a city move with it. Grey prices with ≈ come from the fare tables and typical stay prices until you choose a real one.</span></div>`;
   return `<div class="tshape" style="display:flex;flex-direction:column;gap:2px">${h}</div>`}
-function renderScrub(){const n=tripDays();const w=$('#ibody')?$('#ibody').clientWidth:900;const CW=w/n;const st=cityStarts();
+function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();
   let h='<div class="strk">';for(let d=1;d<=n;d++){const c=cityOnDay(d);h+=`<span class="scd" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small><i style="background:${c?c.color:'#e5e7eb'}"></i></span>`}
   let s,len;if(UI.scope==='day'){s=UI.day;len=1}else if(UI.scope==='city'){const c=cityOnDay(UI.day);s=st[c.id];len=c.nights+1}else if(UI.scope==='trip'){s=1;len=n}else{[s,len]=UI.win}
   h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div><div class="slab">`;
-  for(const c of T.cities){if(c.travel)continue;h+=`<span style="left:${(st[c.id]-1)*CW+2}px;color:${c.color}">${esc(c.name)}</span>`}
+  for(const c of T.cities){if(c.travel)continue;h+=`<span style="left:${(st[c.id]-1)*CW+2}px;max-width:${Math.max(1,c.nights)*CW-4}px;color:${c.color}">${esc(c.name)}</span>`}
   return h+'</div>'}
 function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
@@ -107,11 +107,8 @@ function agendaView(days){let h='<div class="agenda2">';
 function cityEach(c){const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
   return c.travel?T.items.filter(i=>i.city===c.id&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):(L.v||0)+S.v+sp}
 function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=>fmtDay(o,{weekday:'short',day:'numeric'});
-  let cells='';for(let d=1;d<=n;d++){const c=cityOnDay(d);cells+=`<span class="scd${d===UI.day?' now':''}" data-act="goday" data-d="${d}"><b>${fmtDay(d,{day:'numeric'})}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small><i style="background:${c?c.color:'#e5e7eb'}"></i></span>`}
-  let knobs='';T.cities.forEach((c,k)=>{const nx=T.cities[k+1];if(!nx||c.travel)return;knobs+=`<span class="rknob" style="left:${(st[nx.id]-1)/n*100}%" data-drag="rknob" data-id="${c.id}"><i></i></span>`});
-  let labs='';T.cities.forEach(c=>{if(c.travel||c.nights<2)return;labs+=`<span style="left:${(st[c.id]-1)/n*100}%;max-width:${c.nights/n*100}%;color:${c.color}">${esc(c.name)}</span>`});
-  let h=`<div class="rstrip"><div class="rsh"><b>${fmtDay(1,{day:'numeric',month:'short'})} → ${fmtDay(n,{day:'numeric',month:'short'})}</b><small>${n} days · ${n-1} nights</small></div>
-  <div class="rdays" style="--n:${n}">${cells}${knobs}</div><div class="rcity">${labs}</div></div>`;
+  const bw=($('#ibody')?$('#ibody').clientWidth:390)-32;
+  let h=`<div class="rstrip"><div class="rsh"><b>${fmtDay(1,{day:'numeric',month:'short'})} → ${fmtDay(n,{day:'numeric',month:'short'})}</b><small>${n} days · ${n-1} nights</small></div><div class="rscrub">${renderScrub(bw)}</div></div>`;
   h+='<div class="rroute"><i class="rrail"></i>';
   T.cities.forEach((c,k)=>{const s=st[c.id];
     if(k>1&&!c.travel){const L=legInto(c);if(L.v!=null||L.min){const pl=L.mode==='flight';h+=`<div class="rleg${L.est?' rguess':''}"><i>${ic(pl?'plane':'train',11,2.3)}</i>${pl?'Flight':'Train'}${L.min?' · '+durTxt(L.min):''}<b>${L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):''}</b></div>`}}
@@ -160,7 +157,7 @@ function initItinDrag(){let D=null;
   document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin'))return;const kind=h.dataset.drag;if(e.pointerType==='touch'&&(kind==='item'||kind==='chip'||kind==='rz'))return;
     if(kind==='rz'||kind==='item'||kind==='chip'){const box=h.closest('[data-item]');const i=T.items.find(x=>x.id===box.dataset.item);if(!i)return;
       D={kind:kind==='rz'?'rz':'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:kind==='chip',left:box.offsetLeft,w:box.offsetWidth}}
-    else if(kind.startsWith('win')){const n=tripDays(),CW=$('#ibody').clientWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:[UI.day,1])],CW}}
+    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk').offsetWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:[UI.day,1])],CW}}
     else if(kind==='cmove'){const c=cityById(h.dataset.id);D={kind,c,bar:h,x0:e.clientX,y0:e.clientY,PX:h.offsetWidth/Math.max(c.nights,.5)+.0001,ax:null}}
     else if(kind==='nights'){e.stopPropagation();const c=cityById(h.dataset.id);D={kind,c,x0:e.clientX,n0:c.nights,PX:h.parentElement.offsetWidth/Math.max(c.nights,.5)}}
     if(D){e.preventDefault();h.setPointerCapture&&h.setPointerCapture(e.pointerId)}});
