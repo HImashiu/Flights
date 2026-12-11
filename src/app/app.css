@@ -1014,7 +1014,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .ctag::after{display:none}
 /* the way in and out: a stub ending in a bar, with its date tag */
 .btag{position:absolute;display:flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 3px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(16,24,40,.16);white-space:nowrap;cursor:pointer;pointer-events:auto;z-index:3}
-.btag.l{transform:translate(-50%,calc(-100% - 16px))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px))}
+.btag.l{transform:translate(-50%,calc(-100% - 16px))}.btag.q{transform:translate(-6px,calc(-100% - 16px))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px))}
 .btag i{font-style:normal;height:20px;display:grid;place-items:center;padding:0 7px;border-radius:10px;background:#2F64E0;color:#fff;font-size:11px;font-weight:800}
 .btag b{font-size:12.5px;font-weight:700;color:#111827}
 /* the chosen leg's fare: a white pill, the mode in a coloured chip */

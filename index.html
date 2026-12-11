@@ -1025,7 +1025,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .ctag::after{display:none}
 /* the way in and out: a stub ending in a bar, with its date tag */
 .btag{position:absolute;display:flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 3px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(16,24,40,.16);white-space:nowrap;cursor:pointer;pointer-events:auto;z-index:3}
-.btag.l{transform:translate(-50%,calc(-100% - 16px))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px))}
+.btag.l{transform:translate(-50%,calc(-100% - 16px))}.btag.q{transform:translate(-6px,calc(-100% - 16px))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px))}
 .btag i{font-style:normal;height:20px;display:grid;place-items:center;padding:0 7px;border-radius:10px;background:#2F64E0;color:#fff;font-size:11px;font-weight:800}
 .btag b{font-size:12.5px;font-weight:700;color:#111827}
 /* the chosen leg's fare: a white pill, the mode in a coloured chip */
@@ -1536,7 +1536,8 @@ function routeLegs(){ // consecutive cities, with the move that joins them
 // the trip layer, as on the game boards: Mini Metro lines (straight, then 45 degrees with a rounded corner),
 // a bordered plane or a one-piece bullet train riding each line, the line opening a round-ended gap around it
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-let LW=8;const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',INK='#1E1E24';
+let LW=8,VMID=0;
+const APLL={BOG:[-74.15,4.70],MAD:[-3.57,40.49],PEK:[116.60,40.08],PVG:[121.80,31.14],NRT:[140.39,35.77],HND:[139.78,35.55],KIX:[135.24,34.43],ICN:[126.45,37.46],DOH:[51.61,25.27],IST:[28.75,41.26],DXB:[55.36,25.25],AMS:[4.76,52.31],CDG:[2.55,49.01],FRA:[8.56,50.04],LHR:[-0.45,51.47],MEX:[-99.07,19.44],LAX:[-118.41,33.94],SFO:[-122.38,37.62],YVR:[-123.18,49.19],DFW:[-97.04,32.90],JFK:[-73.78,40.64],IAH:[-95.34,29.98],PTY:[-79.38,9.07],CAN:[113.30,23.39],HKG:[113.92,22.31],TFU:[104.44,30.32],CKG:[106.64,29.72]};const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',INK='#1E1E24';
 const PLANE='M15 0C15 -1.2 13.8 -1.7 12.4 -1.7L4 -1.7L-3.2 -11.6C-3.5 -12.1 -4 -12.3 -4.6 -12.3L-6.4 -12.3L-2.4 -1.7L-9.2 -1.7L-11.8 -5.4C-12 -5.7 -12.3 -5.8 -12.6 -5.8L-14 -5.8L-12.6 0L-14 5.8L-12.6 5.8C-12.3 5.8 -12 5.7 -11.8 5.4L-9.2 1.7L-2.4 1.7L-6.4 12.3L-4.6 12.3C-4 12.3 -3.5 12.1 -3.2 11.6L4 1.7L12.4 1.7C13.8 1.7 15 1.2 15 0Z';
 // the vehicle drawn nose to the right at the origin; its length behind and ahead, for the gap in the line
 function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4:5.2);
@@ -1552,12 +1553,17 @@ function vehicleLine(d,mode,col,len,w,sel){const V=vehShape(mode,col,w),gap=V.ba
   if(len<(innerWidth<=820?130:110)||g>30)return solid;
   const L=(100-g).toFixed(2),G=g.toFixed(2),off=p=>(100-g/2-p-c0).toFixed(2);
   if(RMQ.matches)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="${L} ${G}" stroke-dashoffset="${off(50)}"/><g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
-  // the vehicle runs between the stations, never over them: it fades in after leaving one and out before the next,
-  // and the gap in the line opens and closes with it
-  const dur=clamp(len/55,4,12),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`,kt='keyTimes="0;.12;.88;1"';
-  const p0=Math.min(30,(26+g/2)/len*100*2+8),p1=100-p0;
-  return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 0"><animate attributeName="stroke-dashoffset" values="${off(p0)};${off(p1)}" ${t}/><animate attributeName="stroke-dasharray" values="100 0;${L} ${G};${L} ${G};100 0" ${kt} ${t}/></path>`
-    +`<g class="veh" opacity="0">${V.g}<animateMotion ${t} rotate="auto" path="${d}" calcMode="linear" keyPoints="${(p0/100).toFixed(3)};${(p1/100).toFixed(3)}" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" ${kt} ${t}/></g>`}
+  // the vehicle grows out of the station it leaves while it speeds up, cruises, then slows and shrinks into the next one;
+  // the gap in the line is a moving cut-out (a mask) that grows and shrinks with it, so it stays centred at every size
+  const dur=clamp(len/55,4,12),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`;
+  const D=len,ga=Math.max(.095*D,V.back+V.front+18),tg=Math.min(2*ga/(D+2*ga),.36),a=Math.min(D*tg/(2*(1-tg))/D,.3),T1=tg.toFixed(3),T2=(1-tg).toFixed(3);
+  const kt=`keyTimes="0;${T1};${T2};1" calcMode="spline"`;
+  const move=`<animateMotion ${t} rotate="auto" path="${d}" keyPoints="0;${a.toFixed(3)};${(1-a).toFixed(3)};1" ${kt} keySplines=".333 0 .667 .333;0 0 1 1;.333 .667 .667 1"/>`;
+  const grow=`<animateTransform attributeName="transform" type="scale" values="0;1;1;0" ${kt} keySplines=".2 .6 .35 1;0 0 1 1;.65 0 .8 .4" ${t}/>`;
+  const id='vm'+(++VMID),gl=V.back+V.front+2*(PB+PG),gh=w+3;
+  return glow+`<mask id="${id}" maskUnits="userSpaceOnUse" x="-9999" y="-9999" width="19998" height="19998"><rect x="-9999" y="-9999" width="19998" height="19998" fill="#fff"/><g>${move}<g transform="scale(0)">${grow}<rect x="${(-V.back-PB-PG).toFixed(1)}" y="${(-gh/2).toFixed(1)}" width="${gl.toFixed(1)}" height="${gh}" rx="${gh/2}" fill="#000"/></g></g></mask>`
+    +`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#${id})"/>`
+    +`<g class="veh">${move}<g transform="scale(0)">${grow}${V.g}</g></g>`}
 // a leg not booked yet: a dashed double line
 function tunnelLine(d,col,w){return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-dasharray="${w} ${(w*.7).toFixed(1)}" stroke-linejoin="round"/><path d="${d}" stroke="#F6F3EA" stroke-width="${(w*.4).toFixed(1)}" fill="none" stroke-linejoin="round"/>`}
 function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
@@ -1580,10 +1586,12 @@ function tagTail(r,sx,sy,rad){const h=r[3]-r[1],my=(r[1]+r[3])/2,lo=r[0]+h/2,hi=
   const walk=(sgn,dist)=>{const n0=O.length,nb=O[(k0+1)%n0],dir=((nb[0]-ex)*nx+(nb[1]-ey)*ny)*sgn>0?1:-1;let p=[ex,ey],k=k0,acc=0;
     for(let i=0;i<n0;i++){const q=O[((k+dir)%n0+n0)%n0],sg=Math.hypot(q[0]-p[0],q[1]-p[1]);if(acc+sg>=dist){const t2=(dist-acc)/sg;return [p[0]+(q[0]-p[0])*t2,p[1]+(q[1]-p[1])*t2]}acc+=sg;p=q;k+=dir}return p};
   const side=sgn=>{const K=[ex+nx*bw*sgn,ey+ny*bw*sgn],F=walk(sgn,bw+fr),
-    da=Math.hypot(ax-K[0],ay-K[1]),G=[K[0]+(ax-K[0])/da*fr,K[1]+(ay-K[1])/da*fr];return {K,F,G}};
+    da=Math.hypot(ax-K[0],ay-K[1]),vx=(ax-K[0])/da,vy=(ay-K[1])/da,G=[K[0]+vx*fr,K[1]+vy*fr],F2=walk(sgn,bw+fr-1),tl=Math.hypot(F2[0]-F[0],F2[1]-F[1])||1,
+      // a cubic that leaves the tag along its own edge and meets the tail side along the side, so neither end has a corner
+      k=fr*.62,A=[F[0]+(F2[0]-F[0])/tl*k,F[1]+(F2[1]-F[1])/tl*k],B=[G[0]-vx*k,G[1]-vy*k];return {K,F,G,A,B}};
   const s1=side(1),s2=side(-1),c1=[(s1.G[0]+ax)/2,(s1.G[1]+ay)/2],c2=[(s2.G[0]+ax)/2,(s2.G[1]+ay)/2];
   // flared into the tag with a rounded fillet on each side, then gently bowed sides meeting in a round tip
-  const d=`M${f(ex-ux*8)} ${f(ey-uy*8)}L${f(s1.F[0]-ux*2)} ${f(s1.F[1]-uy*2)}L${f(s1.F[0])} ${f(s1.F[1])}Q${f(s1.K[0])} ${f(s1.K[1])} ${f(s1.G[0])} ${f(s1.G[1])}Q${f(c1[0])} ${f(c1[1])} ${f(ax)} ${f(ay)}Q${f(c2[0])} ${f(c2[1])} ${f(s2.G[0])} ${f(s2.G[1])}Q${f(s2.K[0])} ${f(s2.K[1])} ${f(s2.F[0])} ${f(s2.F[1])}L${f(s2.F[0]-ux*2)} ${f(s2.F[1]-uy*2)}Z`;
+  const d=`M${f(ex-ux*8)} ${f(ey-uy*8)}L${f(s1.F[0]-ux*2)} ${f(s1.F[1]-uy*2)}L${f(s1.F[0])} ${f(s1.F[1])}C${f(s1.A[0])} ${f(s1.A[1])} ${f(s1.B[0])} ${f(s1.B[1])} ${f(s1.G[0])} ${f(s1.G[1])}Q${f(c1[0])} ${f(c1[1])} ${f(ax)} ${f(ay)}Q${f(c2[0])} ${f(c2[1])} ${f(s2.G[0])} ${f(s2.G[1])}C${f(s2.B[0])} ${f(s2.B[1])} ${f(s2.A[0])} ${f(s2.A[1])} ${f(s2.F[0])} ${f(s2.F[1])}L${f(s2.F[0]-ux*2)} ${f(s2.F[1]-uy*2)}Z`;
   return `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`}
 function plen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
@@ -1619,17 +1627,29 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
   const first=T.cities.find(c=>!c.travel),lastC=[...T.cities].reverse().find(c=>!c.travel);
   if(first&&catOn('flight')&&!close){const ph=innerWidth<=820;
     const ends=[[first,T.items.filter(i=>i.city==='out'&&inPlan(i)),'l'],[lastC,T.items.filter(i=>i.city==='home'),'r']];
-    for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);
-      const y=clamp(pc[1]-(side==='l'?110:70),ph?170:70,H-(ph?250:90)),x=side==='l'?(ph?96:120):W-24;
-      const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],P=octi(p0,p1,side!=='l'),d=pathD(P);
-      svg+=vehicleLine(d,'flight',FLIGHTC,plen(P),LW,false);
-      for(let k=1;k<P.length;k++){const a2=P[k-1],b2=P[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18)continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
-      // the stub ends in a bar, like a Mini Metro line end
-      const e=side==='l'?P[0]:P[P.length-1],f=side==='l'?P[1]:P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
-      svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`;
+    for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);
+      // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
+      const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=CITY_AP[c.name]||'';
+      let aps=its.length?[its[0].from,...its.map(i=>i.to)]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
+      aps=aps.filter((a,i)=>APLL[a]&&a!==cap&&aps.indexOf(a)===i);
+      let lon=c.lon;const chain=[pc];for(const a of aps.reverse()){let l=APLL[a][0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,APLL[a][1]))}
+      let P=[];for(let k=1;k<chain.length;k++){const seg=octi(chain[k-1],chain[k],false,40);P=P.concat(k>1?seg.slice(1):seg)}
+      // keep what is on screen: from the city out to just past the edge
+      const inn=q=>q[0]>-60&&q[0]<W+60&&q[1]>-60&&q[1]<H+60,bogOn=inn(P[P.length-1])&&on(P[P.length-1][0],P[P.length-1][1]);
+      let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(inn(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;inn([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
+      if(Q.length<2||plen(Q)<20)continue;
+      const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0),Pd=side==='l'?[...Q].reverse():Q,d=pathD(Pd);
+      svg+=vehicleLine(d,'flight',FLIGHTC,plen(Pd),LW,false);
+      for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18||!on(x,y))continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
+      // the tag: at Bogotá when it is on screen (the line ends there in a bar), else where the line leaves the screen
+      const ph2=innerWidth<=820,ins=[ph2?16:100,ph2?160:80,W-(ph2?16:24),H-(ph2?240:90)];let e=Q[Q.length-1],f=Q[Q.length-2];
+      if(!bogOn){for(let k=1;k<Q.length;k++){const q=Q[k],o=Q[k-1],io=v=>v[0]>ins[0]&&v[0]<ins[2]&&v[1]>ins[1]&&v[1]<ins[3];if(!io(q)){let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;io([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}e=[o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2];f=o;break}}}
+      if(bogOn){const g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
+        svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`}
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
-      const bw=day.length*6.6+64,br=side==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16];LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
-      html+=`<span class="btag ${side}" style="top:${e[1]}px;left:${e[0]}px" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(LW*1.3).toFixed(1)}" data-open="flight"><i>${day}</i><b>Bogotá</b></span>`}}
+      const bw=day.length*6.6+64,ts=e[0]>Math.max(W*.7,W-bw/2-12)?'r':e[0]<Math.min(W*.3,bw/2+120)?'q':'l',br=ts==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:ts==='r'?[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16]:[e[0]-6,e[1]-16-26,e[0]-6+bw,e[1]-16];
+      LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
+      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flight" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect(),obs=[];
@@ -1703,7 +1723,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
 // each tag's white pill and its tail are one shape with one shadow, so the joint has no seam
 function bubbles(){const g=MAP.ov.querySelector('#tails');if(!g)return;const o=MAP.ov.getBoundingClientRect();let out='';
   MAP.ov.querySelectorAll('[data-t]').forEach(el=>{const b=el.getBoundingClientRect();if(!b.width)return;const [sx,sy,rad]=el.dataset.t.split(',').map(Number),r=[b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top],h=r[3]-r[1];
-    out+=`<rect x="${r[0].toFixed(1)}" y="${r[1].toFixed(1)}" width="${(r[2]-r[0]).toFixed(1)}" height="${h.toFixed(1)}" rx="${(h/2).toFixed(1)}" fill="#fff"/>`+tagTail(r,sx,sy,rad)});
+    out+=`<rect x="${(r[0]+1.5).toFixed(1)}" y="${(r[1]+1.5).toFixed(1)}" width="${(r[2]-r[0]-3).toFixed(1)}" height="${(h-3).toFixed(1)}" rx="${(h/2-1.5).toFixed(1)}" fill="#fff" stroke="#fff" stroke-width="3"/>`+tagTail([r[0]+1.5,r[1]+1.5,r[2]-1.5,r[3]-1.5],sx,sy,rad)});
   g.innerHTML=out}
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
   if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
