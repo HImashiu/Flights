@@ -127,6 +127,7 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .arc.dim{opacity:.12}
 .apt circle{stroke:#fff;stroke-width:2}
 .apt text{font:500 13px Roboto,Arial,sans-serif;fill:#3c4043;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.rtip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,30,35,.16);padding:7px 14px;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}.rtip b{font-weight:600}.rtip span{color:var(--mute)}
 .attrib{position:absolute;right:6px;bottom:2px;font-size:10px;color:#70757a;pointer-events:none}
 .mapbtns{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .mapbtns button{background:#fff;color:#5f6368;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:0;width:40px;height:40px;justify-content:center;font:400 24px Roboto,Arial,sans-serif}
@@ -266,7 +267,7 @@ button.outline{background:#fff;border:1px solid var(--bd);color:var(--acc)}butto
   </aside>
   <main>
     <div class="mapbox" id="mapbox"><div class="stage" id="stage"><canvas id="base"></canvas><svg id="map"></svg></div>
-    <div class="tags" id="tags"></div><div class="attrib" id="attrib"></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
+    <div class="tags" id="tags"></div><div class="attrib" id="attrib"></div><div class="rtip" id="rtip" hidden></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
     <div class="legend" id="legend"></div></div>
   </main>
 </div>
@@ -424,7 +425,8 @@ function drawFares(){const box=$('fareTable');box.hidden=mode!=='train';if(box.h
       const pv=document.createElement('b');pv.textContent=(cv!=null?(cv>=1e6?(cv/1e6).toFixed(2)+'M':Math.round(cv/1000)+'k'):f.amt)+(f.est?'*':'');td.appendChild(pv);
       if(f.min){const tm=document.createElement('small');tm.textContent=fmtMin(f.min).replace(' ','');td.appendChild(tm)}
       td.title=ST.get(a).city+' → '+ST.get(b).city+': '+f.cls+' · '+fmtIn(f.amt,f.cur)+(cv!=null?' ≈ '+money(cv):'')+(f.min?' · about '+hrs(f.min):'');
-      td.onclick=()=>{$('from').value=a;$('to').value=b;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));autoPrice=true;autoFare();if(itinReady)renderItin();$('date').focus()}}}
+      td.onmouseenter=()=>railPreview(a,b,f,cv,set);td.onmouseleave=()=>railPreview(null);
+      td.onclick=()=>{railPreview(null);$('from').value=a;$('to').value=b;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));autoPrice=true;autoFare();if(itinReady)renderItin();$('date').focus()}}}
   box.appendChild(t)}}
 function setMode(m){mode=m;document.querySelectorAll('.segb[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
 
@@ -808,6 +810,16 @@ function railRoute(a,b){if(!RAILL.length||!a||!b)return null;const k=a.code+'-'+
     while(h.length){const [dd,u]=pop();if(dd>dist[u])continue;if(u===t)break;const A=g.adj[u];for(let q=0;q<A.length;q+=2){const v=A[q],nd=dd+A[q+1];if(nd<dist[v]){dist[v]=nd;prev[v]=u;push([nd,v])}}}
     if(dist[t]<Infinity){const c=[[b.lon,b.lat]];for(let u=t;u>=0;u=prev[u])c.push([g.X[u],g.Y[u]]);c.push([a.lon,a.lat]);out=c.reverse()}}
   RCACHE.set(k,out);RCACHE.set(b.code+'-'+a.code,out&&out.slice().reverse());return out}
+// Hovering a fare: draw that trip along the tracks, say what it is, and bring the area into view if it is too small to see.
+let prevT=0;
+function railPreview(a,b,f,cv,set){const tip=$('rtip');clearTimeout(prevT);
+  if(!a){tip.hidden=true;railKey='';railHot();paintBase();return}
+  const A=ST.get(a),B=ST.get(b),r=railRoute(A,B);railKey='preview';railHotP=r?new Path2D(path({type:'LineString',coordinates:r})):null;paintBase();
+  tip.innerHTML='';const x=document.createElement('b');x.textContent=A.city+' → '+B.city;const y=document.createElement('span');y.textContent=' · '+[f.min?'about '+hrs(f.min):'',cv!=null?money(cv):fmtIn(f.amt,f.cur),f.cls.replace(/ \((reference|approx\.)\)/,'')].filter(Boolean).join(' · ')+(r?'':' · no track data');tip.append(x,y);tip.hidden=false;
+  if(!r||!W)return;prevT=setTimeout(()=>{const [[x0,y0],[x1,y1]]=path.bounds({type:'LineString',coordinates:r});const k=curT.k,X0=x0*k+curT.x,X1=x1*k+curT.x,Y0=y0*k+curT.y,Y1=y1*k+curT.y;
+    if(X1-X0>70&&X0>20&&Y0>60&&X1<W-20&&Y1<H-20)return;
+    const pts=set.map(c=>ST.get(c)).map(s=>[s.lon,s.lat]);const [[a0,b0],[a1,b1]]=path.bounds({type:'MultiPoint',coordinates:pts});const pad=120;
+    const kk=Math.min(40,Math.max(1,.9/Math.max((a1-a0+pad)/W,(b1-b0+pad)/H)));mb.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(kk).translate(-(a0+a1)/2,-(b0+b1)/2))},250)}
 function railHot(){const sel=[parseCode($('from').value),parseCode($('to').value)].map(c=>c&&(ST.get(c)||AP.get(c))).filter(Boolean);
   const key=mode+sel.map(a=>a.code).join();if(key===railKey&&railHotP!==undefined)return;railKey=key;
   if(mode!=='train'||!sel.length){railHotP=null;return}
