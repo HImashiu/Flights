@@ -137,6 +137,19 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .zoomstack button+button{border-top:1px solid #e6e6e6}
 .tags{position:absolute;inset:0;pointer-events:none}
 .ptag{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:2px 9px;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 4px rgba(60,64,67,.12);font:500 12.5px Roboto,Arial,sans-serif;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
+.amt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px}.amt select{padding:0 22px 0 12px;background-position:calc(100% - 13px) 17px,calc(100% - 8px) 17px}
+.amt input{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.addto{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.addto b{font-weight:600;color:var(--ink)}.addto .sw{width:8px;height:8px}
+.opt-name .nm[contenteditable=true]{outline:none;border-bottom:1.5px solid var(--acc)}
+.sug{position:fixed;z-index:30;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(60,64,67,.22);padding:4px;max-height:340px;overflow:auto}
+.sg{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg b{color:var(--ink);font-weight:600;min-width:34px}.sg:hover,.sg.on{background:var(--sel)}
+.more{border-top:1px solid var(--line);padding-top:6px}.more summary{cursor:pointer;font-size:12.5px;font-weight:500;color:var(--acc);list-style:none;padding:2px 0}
+.more summary::-webkit-details-marker{display:none}.more summary::before{content:'+ '}.more[open] summary::before{content:'− '}
+.moreg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px}
+.arrp{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px}.arrp select{padding:0 20px 0 8px;font-size:12.5px;background-position:calc(100% - 12px) 17px,calc(100% - 7px) 17px}
+.days{display:flex;align-items:center;gap:10px}.days .lbl{font-size:12.5px;color:var(--mute);font-weight:500}.days .segb{width:32px;padding:0;justify-content:center;font-size:12px}
+.leg2 .warn2{color:#b3261e}
 .ftop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .curpick select{height:32px;width:auto;padding:0 26px 0 10px;font-size:13px;border-radius:8px;background-position:calc(100% - 13px) 14px,calc(100% - 8px) 14px}
 .fromto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:relative}
@@ -189,22 +202,26 @@ button.outline{background:#fff;border:1px solid var(--bd);color:var(--acc)}butto
       <div class="full ftop"><div class="seg" role="tablist"><button type="button" class="segb on" data-mode="flight">Flight</button><button type="button" class="segb" data-mode="train">High-speed train</button></div>
         <label class="curpick" title="Currency for prices and totals"><select id="cur"><option>EUR</option><option>USD</option><option>MXN</option><option>COP</option><option>ARS</option><option>CLP</option><option>PEN</option><option>GBP</option><option>CNY</option><option>JPY</option></select></label></div>
       <div class="full fromto">
-        <label>From<input id="from" list="apl" placeholder="MAD" maxlength="40" required><span class="hint" id="fromHint"></span></label>
+        <label>From<input id="from" placeholder="MAD" maxlength="40" required><span class="hint" id="fromHint"></span></label>
         <button type="button" class="swap" id="swap" title="Swap From and To" aria-label="Swap From and To"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button>
-        <label>To<input id="to" list="apl" placeholder="PEK" maxlength="40" required><span class="hint" id="toHint"></span></label>
+        <label>To<input id="to" placeholder="PEK" maxlength="40" required><span class="hint" id="toHint"></span></label>
       </div>
       <label>Date<input id="date" readonly placeholder="Pick a date" style="cursor:pointer"></label>
-      <label>Option<input id="opt" list="optl" placeholder="Via Madrid" maxlength="30"></label>
       <label>Flight #<input id="fno" placeholder="CA908" maxlength="30"></label>
-      <label><span id="priceLbl">Price</span><input id="price" type="number" min="0" step="any" placeholder="0"></label>
       <div class="full payrow" id="payRow"><span class="lbl">Pay with</span><div class="seg"><button type="button" class="segb payb on" data-pay="cash">Cash</button><button type="button" class="segb payb" data-pay="miles">LifeMiles</button></div></div>
       <label id="milesWrap" style="display:none">Miles<input id="miles" type="number" min="0" step="1" placeholder="35000"></label>
       <label id="kWrap" style="display:none">Cost per 1,000 miles<span class="kpair"><select id="kCur"><option>COP</option><option>USD</option><option>EUR</option></select><input id="k" type="number" min="0" step="any"></span></label>
-      <div class="full factions"><button class="primary" type="submit" id="submitBtn">Add</button><button type="button" id="findBtn" class="outline">Find flights</button><button type="button" id="cancelEdit" style="display:none">Cancel</button></div>
+      <label class="full"><span id="priceLbl">Price</span><span class="amt"><select id="pcur" aria-label="Currency of this price"></select><input id="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.450.000, 2.45M or 850k"></span><span class="hint" id="priceHint"></span></label>
+      <details class="full more" id="more"><summary>Times, stops &amp; days</summary><div class="moreg">
+        <label>Departs<input id="dep" type="time"></label>
+        <label>Arrives<span class="arrp"><input id="arr" type="time"><select id="arrDay" aria-label="Arrival day"><option value="0">same day</option><option value="1">+1 day</option><option value="2">+2 days</option></select></span></label>
+        <label class="full">Stops<input id="stops" placeholder="e.g. IST 3h10, DOH 2h · leave empty if nonstop" autocomplete="off"><span class="hint" id="stopsHint"></span></label>
+        <div class="full days"><span class="lbl">Flies on</span><div class="seg" id="days"></div></div></div></details>
+      <div class="full addto" id="addTo"></div>
+      <div class="full factions"><button class="primary" type="submit" id="submitBtn">Add</button><button type="button" id="cancelEdit" style="display:none">Cancel</button></div>
     </form>
     <div id="fareTable" class="fares" hidden></div>
-    <div id="live" class="live" hidden></div>
-    <datalist id="apl"></datalist><datalist id="stl"></datalist><datalist id="optl"></datalist>
+    <div class="sug" id="sug" hidden role="listbox"></div>
 
     <h2>Options <span class="save" id="save" style="margin-left:auto;font-weight:400"></span></h2>
     <div id="list"></div>
@@ -297,12 +314,10 @@ state.seedSeen=[...new Set([...(state.seedSeen||[]),...SEED.flights.map(d=>d.id)
 if(state!==SEED)for(const f of state.flights){const d=SEED.flights.find(x=>x.id===f.id&&x.from===f.from&&x.to===f.to&&x.price);const auto=!f.price||/^(web fare|Google Flights|LifeMiles award)/.test(f.ref||'');if(d&&auto&&(!f.miles||f.pay==='miles')&&(d.ref!==f.ref||d.fno!==f.fno||d.price!==f.price)){f.price=d.price;f.fno=d.fno;f.ref=d.ref;if(d.date)f.date=d.date;if(d.pay){f.pay=d.pay;f.miles=d.miles}}}
 try{focus=sessionStorage.getItem(LS+'.focus')}catch(e){}
 
-// datalist of airports
-(function(){const dl=$('apl');const frag=document.createDocumentFragment();
-  for(const a of AIRPORTS){const o=document.createElement('option');o.value=a[0];o.label=a[2]+' · '+a[1]+' · '+a[3];frag.appendChild(o)}dl.appendChild(frag)})();
 
 const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function airportByCity(l){let best=null;for(const a of AP.values()){const c=norm(a.city);if(c===l||c.startsWith(l+' ')){return a}if(!best&&l.length>3&&(c.startsWith(l)||norm(a.name).startsWith(l)))best=a}return best}
+for(const a of AP.values()){a.nc=norm(a.city);a.nn=norm(a.name)}for(const a of ST.values()){a.nc=norm(a.city);a.nn=norm(a.name)}
+function airportByCity(l){let best=null;for(const a of AP.values()){const c=a.nc;if(c===l||c.startsWith(l+' ')){return a}if(!best&&l.length>3&&(c.startsWith(l)||a.nn.startsWith(l)))best=a}return best}
 function nearestStation(a){let b=null,d=60;for(const s of ST.values()){const k=km(a,s);if(k<d){d=k;b=s}}return b}
 const ALIAS={tokio:'tokyo',pekin:'beijing',canton:'guangzhou',londres:'london','nueva york':'new york',moscu:'moscow',estambul:'istanbul',munich:'munich',francfort:'frankfurt',ginebra:'geneva',roma:'rome',milan:'milan',atenas:'athens',el_cairo:'cairo','el cairo':'cairo',seul:'seoul',hong_kong:'hong kong',taipei:'taipei',dubai:'dubai',doha:'doha',sidney:'sydney',chongqing:'chongqing',xian:"xi'an",cantón:'guangzhou'};
 function parseCode(v){v=(v||'').trim();if(!v)return null;const u=v.toUpperCase();const m=u.match(/^([A-Z]{3})\b/);let l=norm(v);l=ALIAS[l]||l;
@@ -312,8 +327,25 @@ function parseCode(v){v=(v||'').trim();if(!v)return null;const u=v.toUpperCase()
   if(m&&AP.has(m[1]))return m[1];const a=l.length>2&&airportByCity(l);return a?a.code:null}
 function hint(inp,h){if(railReady){if(RAILL.length){railHot();paintBase()}else drawRail()}const c=parseCode(inp.value);const a=c&&(mode==='train'?(ST.get(c)||AP.get(c)):AP.get(c));const bad=!!inp.value.trim()&&!a;
   h.textContent=a?(mode==='train'?(ST.has(c)?a.name:(a.city||a.name)+' (no reference fare)'):(a.city||a.name)+' · '+a.code)+', '+a.country:(bad?'Not found. Try a city name or code':'');h.classList.toggle('err',bad);inp.classList.toggle('bad',bad)}
-['from','to'].forEach(k=>$(k).addEventListener('input',()=>{hint($(k),$(k+'Hint'));autoFare()}));
-(function(){const dl=$('stl');for(const a of STATIONS){const o=document.createElement('option');o.value=a[0];o.label=a[1]+' · '+a[3];dl.appendChild(o)}})();
+// Suggestions: the 8 best matches by code, city or name (a light list instead of a 3,000-item datalist).
+const sug=$('sug');let sugFor=null,sugI=-1,hintQ=0;
+function sugMatch(q){const u=q.toUpperCase(),l=ALIAS[norm(q)]||norm(q),out=[];if(!l)return out;
+  for(const a of (mode==='train'?ST:AP).values()){let sc=-1;if(a.code===u)sc=0;else if(a.code.startsWith(u))sc=1;else if(a.nc.startsWith(l))sc=2;else if(a.nn.startsWith(l))sc=3;else if(l.length>2&&(a.nc.includes(l)||a.nn.includes(l)))sc=4;
+    if(sc>=0){out.push([sc,a]);if(out.length>400)break}}
+  return out.sort((x,y)=>x[0]-y[0]||x[1].nc.localeCompare(y[1].nc)).slice(0,8).map(x=>x[1])}
+function sugShow(inp){const q=inp.value.trim();const list=q?sugMatch(q):[];sugFor=inp;sugI=-1;sug.innerHTML='';
+  if(!list.length){sug.hidden=true;return}
+  list.forEach((a,i)=>{const r=document.createElement('div');r.className='sg';r.setAttribute('role','option');const c=document.createElement('b');c.textContent=a.code;
+    const t=document.createElement('span');t.textContent=(a.city||a.name)+' · '+(a.city&&a.name!==a.city?a.name+' · ':'')+a.country;r.append(c,t);
+    r.onmousedown=e=>{e.preventDefault();e.stopPropagation();sugPick(a)};sug.appendChild(r)});
+  const rc=inp.getBoundingClientRect();sug.style.left=rc.left+'px';sug.style.top=(rc.bottom+4)+'px';sug.style.width=Math.max(rc.width,300)+'px';sug.hidden=false}
+function sugPick(a){const inp=sugFor;if(!inp)return;inp.value=a.code;sug.hidden=true;hint(inp,$(inp.id+'Hint'));autoFare();(inp.id==='from'?$('to'):$('date')).focus();if(inp.id==='to')openCal()}
+function sugMove(d){const rows=sug.children;if(!rows.length)return;sugI=(sugI+d+rows.length)%rows.length;[...rows].forEach((r,i)=>r.classList.toggle('on',i===sugI))}
+['from','to'].forEach(k=>{const inp=$(k);
+  inp.addEventListener('input',()=>{sugShow(inp);cancelAnimationFrame(hintQ);hintQ=requestAnimationFrame(()=>{hint(inp,$(k+'Hint'));autoFare()})});
+  inp.addEventListener('keydown',e=>{if(sug.hidden||sugFor!==inp)return;if(e.key==='ArrowDown'){e.preventDefault();sugMove(1)}else if(e.key==='ArrowUp'){e.preventDefault();sugMove(-1)}
+    else if(e.key==='Enter'&&sugI>=0){e.preventDefault();const l=sugMatch(inp.value.trim());if(l[sugI])sugPick(l[sugI])}else if(e.key==='Escape')sug.hidden=true});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(sugFor===inp)sug.hidden=true},120))});
 // Train mode: second-class fares between the five Chinese cities; click one to fill From and To.
 const FT=['BJS','SHH','GZS','SZN','CDE'];
 function drawFares(){const box=$('fareTable');box.hidden=mode!=='train';if(box.hidden)return;box.innerHTML='';
@@ -326,16 +358,30 @@ function drawFares(){const box=$('fareTable');box.hidden=mode!=='train';if(box.h
       td.onclick=()=>{$('from').value=a;$('to').value=b;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));if(typeof autoFare==='function')autoFare();$('date').focus()}}}
   box.appendChild(t)}
 function setMode(m){mode=m;document.querySelectorAll('.segb[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
-  const l=m==='train'?'stl':'apl';$('from').setAttribute('list',l);$('to').setAttribute('list',l);
-  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';$('findBtn').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');drawFares();
+
+  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');drawFares();
   ['from','to'].forEach(k=>hint($(k),$(k+'Hint')));if(W)drawCities();}
 document.querySelectorAll('.segb[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);$('from').focus()});
 let autoPrice=false;
 function autoFare(){if(mode!=='train')return;const a=parseCode($('from').value),b=parseCode($('to').value);const fr=a&&b&&fareFor(a,b);
-  if(fr){const v=conv(fr.amt,fr.cur,state.currency);if($('price').value===''||autoPrice){$('price').value=v==null?'':Math.round(v);autoPrice=true}
+  if(fr){const v=conv(fr.amt,fr.cur,state.currency);if($('price').value===''||autoPrice){setPrice(v==null?'':Math.round(v));autoPrice=true}
     $('toHint').textContent='≈ '+fmtIn(fr.amt,fr.cur)+' · '+fr.cls;}
   else if(a&&b){$('toHint').textContent='No reference fare for this pair. Enter the price.'}}
-$('price').addEventListener('input',()=>{autoPrice=false});
+// Price entry: any currency, thousands separators, shortcuts like 2.45M or 850k; stored in the trip currency.
+function parseAmt(v){let s=String(v||'').trim().toLowerCase().replace(/\s|[a-z]{3}(?=\d)|[$€£¥]/g,'');if(!s)return null;let mul=1;
+  const m=s.match(/(millones|millon|mill|mil|mm|m|k)$/);if(m){mul=/^(k|mil)$/.test(m[1])?1e3:1e6;s=s.slice(0,-m[1].length)}
+  if(!/^[\d.,]+$/.test(s))return NaN;const seps=s.match(/[.,]/g)||[];let ip=s,dp='';
+  if(seps.length){const last=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));const after=s.slice(last+1);const mixed=s.includes('.')&&s.includes(',');
+    const isDec=mixed||(seps.length===1&&(after.length!==3||mul>1));if(isDec){ip=s.slice(0,last);dp=after}}
+  const n=parseFloat(ip.replace(/[.,]/g,'')+(dp?'.'+dp:''));return isNaN(n)?NaN:n*mul}
+function priceVal(){const n=parseAmt($('price').value);if(n==null||isNaN(n))return n;const v=conv(n,$('pcur').value,state.currency);return v==null?n:Math.round(v)}
+function priceHint(){const h=$('priceHint');const n=parseAmt($('price').value);h.classList.toggle('err',Number.isNaN(n));
+  if(n==null){h.textContent='';return}if(Number.isNaN(n)){h.textContent='Type a number, e.g. 2.450.000 or 2.45M';return}
+  const pc=$('pcur').value;h.textContent=pc===state.currency?(/[km]/i.test($('price').value)?'= '+money(n):''):fmtIn(n,pc)+' ≈ '+money(priceVal())+' (approx. rate)'}
+function setPrice(v,cur){$('pcur').value=cur||state.currency;$('price').value=v===''||v==null?'':(+v).toLocaleString(undefined,{maximumFractionDigits:2});priceHint()}
+(function(){for(const c of Object.keys(RATES)){const o=document.createElement('option');o.textContent=c;$('pcur').appendChild(o)}$('pcur').value=state.currency})();
+$('price').addEventListener('input',()=>{autoPrice=false;priceHint()});$('pcur').onchange=priceHint;
+$('price').addEventListener('blur',()=>{const n=parseAmt($('price').value);if(n!=null&&!isNaN(n))$('price').value=n.toLocaleString(undefined,{maximumFractionDigits:2});priceHint()});
 
 function km(a,b){const R=6371,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 const money=v=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:state.currency,currencyDisplay:'code',maximumFractionDigits:0}).format(v)}catch(e){return Math.round(v)+' '+state.currency}};
@@ -355,7 +401,6 @@ function render(){
   $('cur').value=state.currency;$('k').value=state.k;$('kCur').value=state.kCur;
   const G=groups();
   if(focus&&!G.some(g=>g.name===focus))focus=null;
-  $('optl').innerHTML='';G.forEach(g=>{const o=document.createElement('option');o.value=g.name;$('optl').appendChild(o)});
   const list=$('list');list.innerHTML='';
   if(!G.length){const e=document.createElement('div');e.className='empty';e.textContent='Nothing here yet. Add a flight above, e.g. BOG → MAD, option “Via Madrid”.';list.appendChild(e)}
   const pricedG=G.filter(g=>g.priced&&g.total>0);const cheapest=pricedG.length>1?pricedG.reduce((a,b)=>b.total<a.total?b:a):null;
@@ -363,17 +408,19 @@ function render(){
     const box=document.createElement('div');box.className='opt'+(focus&&focus!==g.name?' dim':'')+(focus===g.name?' sel':'');
     const h=document.createElement('div');h.className='opt-h';h.title='Click to highlight on the map';
     const sw=document.createElement('span');sw.className='sw';sw.style.background=g.color;
-    const t=document.createElement('div');const n=document.createElement('div');n.className='opt-name';n.textContent=optLabel(g.name);
+    const t=document.createElement('div');const n=document.createElement('div');n.className='opt-name';const nm=document.createElement('span');nm.className='nm';nm.textContent=optLabel(g.name);nm.title='Double-click to rename';nm.onclick=ev=>{ev.stopPropagation();if(nm.isContentEditable)return;if(nm._t){clearTimeout(nm._t);nm._t=0;renameOpt(nm,g.name);return}nm._t=setTimeout(()=>{nm._t=0;h.onclick()},260)};n.appendChild(nm);
     if(g===cheapest){const b=document.createElement('span');b.className='badge';b.textContent='Cheapest';n.appendChild(b)}
     const A0=P(g.flights[0],'from'),Z=P(g.flights[g.flights.length-1],'to');const rt=g.flights.length>1&&A0&&Z&&(A0.code===Z.code||km(A0,Z)<80);
     {const b=document.createElement('span');b.className='badge trip'+(rt?' rt':'');b.textContent=rt?'Round trip':'One way';n.appendChild(b)}
     const meta=document.createElement('div');meta.className='opt-meta';
     const ds=g.flights.map(f=>f.date).filter(Boolean);
     meta.textContent=(ds.length?fmtDate(ds[0])+(ds.length>1?' – '+fmtDate(ds[ds.length-1]):'')+' · ':'')+g.flights.length+' flight'+(g.flights.length>1?'s':'');
+    const mi=g.flights.reduce((a,f)=>a+(f.pay==='miles'?(+f.miles||0):0),0);
+    if(mi){const cash=g.flights.reduce((a,f)=>a+(+f.price||0),0);const pay=document.createElement('div');pay.className='opt-meta';pay.textContent='You pay '+money(cash)+' + '+mi.toLocaleString()+' mi';t.appendChild(pay)}
     const route=document.createElement('div');route.className='route';
     g.flights.forEach((f,i)=>{if(i===0||!linked(g.flights[i-1],f)){if(i){const gap=document.createElement('i');gap.textContent='⋯';route.appendChild(gap)}const c=document.createElement('b');c.textContent=f.from;route.appendChild(c)}
       const ar=document.createElement('i');ar.textContent='→';const c=document.createElement('b');c.textContent=f.to;route.append(ar,c)});
-    t.append(n,meta,route);t.style.minWidth='0';t.style.flex='1';
+    t.prepend(n,meta);t.append(route);t.style.minWidth='0';t.style.flex='1';
     const p=document.createElement('div');p.className='opt-price';p.textContent=g.total?money(g.total):'—';
     if(!g.priced){const s=document.createElement('div');s.className='opt-meta';s.textContent='some prices missing';p.appendChild(s)}
     const xo=iconBtn('M6 19c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z','Delete option');xo.classList.add('optdel');xo.onclick=ev=>{ev.stopPropagation();confirmDel(g.flights,'Delete the option “'+optLabel(g.name)+'” and its '+g.flights.length+' flight'+(g.flights.length>1?'s':'')+'?')};
@@ -388,21 +435,25 @@ function render(){
       const mn=document.createElement('div');mn.className='mn';const a1=P(f,'from'),a2=P(f,'to');
       mn.title=(a1&&a2?(a1.city||a1.name)+' → '+(a2.city||a2.name)+' · '+num(km(a1,a2))+' km':'');
       const rt=document.createElement('div');rt.className='rt';rt.textContent=f.from+' → '+f.to;if(f.mode==='train'){const tg=document.createElement('span');tg.className='tag';tg.textContent='Train';rt.appendChild(tg)}
-      const sub=document.createElement('div');sub.className='sub2';sub.textContent=f.fno||(a1&&a2?(a1.city||a1.code)+' → '+(a2.city||a2.code):'');
+      const sub=document.createElement('div');sub.className='sub2';const stp=f.stops||[];
+      const parts=[f.fno,(f.dep||f.arr)?(f.dep||'?')+' → '+(f.arr||'?')+(f.arrDay?' +'+f.arrDay:''):'',stp.length?stp.length+' stop'+(stp.length>1?'s':'')+' '+stp.map(x=>x.code+(x.min!=null?' '+fmtMin(x.min):'')).join(', '):(f.stops&&f.dep?'nonstop':''),
+        (f.days||[]).length?(f.days.length===7?'daily':WDL.filter(d=>f.days.includes(d)).map(d=>WD[d]).join(' ')):''].filter(Boolean);
+      sub.textContent=parts.join(' · ')||(a1&&a2?(a1.city||a1.code)+' → '+(a2.city||a2.code):'');
       const src=document.createElement('div');src.className='src';
       const ref=(f.ref||'').replace(/(\d{4}-\d{2}-\d{2})/,m=>'· '+fmtDate(m)).replace(/^(est\.|ref\.) $/,m=>m==='est. '?'estimate':'reference fare');
+      if(f.date&&(f.days||[]).length&&!f.days.includes(new Date(f.date+'T12:00').getDay())){const w=document.createElement('span');w.className='warn2';w.textContent='Does not fly on '+new Date(f.date+'T12:00').toLocaleDateString(undefined,{weekday:'short'})+' · ';src.appendChild(w)}
       if(ref){src.appendChild(document.createTextNode(ref+' · '))}
       const lk=document.createElement('a');lk.href=gf(f);lk.target='_blank';lk.rel='noopener';lk.textContent='Check price';src.appendChild(lk);
       mn.append(rt,sub,src);
       const pr=document.createElement('div');pr.className='pp';
-      if(f.pay==='miles'){pr.textContent='≈ '+num(legCost(f));const mm=document.createElement('small');mm.textContent=(+f.miles||0).toLocaleString()+' mi + '+num(+f.price||0);pr.appendChild(mm)}
+      if(f.pay==='miles'){pr.textContent=(+f.miles||0).toLocaleString()+' mi';const mm=document.createElement('small');mm.textContent='+ '+money(+f.price||0);pr.appendChild(mm);pr.title='≈ '+money(legCost(f))+' in total, at your cost of '+fmtIn(state.k,state.kCur)+' per 1,000 miles'}
       else pr.textContent=f.price!==''&&f.price!=null?num(+f.price):'—';
       const act=document.createElement('div');act.className='acts';
       const e=iconBtn('M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z','Edit');e.onclick=()=>startEdit(f);
       const x=iconBtn('M6 19c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z','Delete');x.onclick=()=>confirmDel(f);
       act.append(e,x);r.append(d,mn,pr,act);box.appendChild(r)});
     list.appendChild(box)}
-  drawRoutes(G);
+  drawRoutes(G);addToLine();
 }
 
 function iconBtn(d,label){const b=document.createElement('button');b.className='ghost icon';b.title=label;b.setAttribute('aria-label',label);
@@ -414,23 +465,47 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
   hint($('from'),$('fromHint'));hint($('to'),$('toHint'));
   if(!from||!to){(!from?$('from'):$('to')).focus();return}
   if(from===to){$('toHint').textContent='From and To are the same';$('toHint').classList.add('err');$('to').focus();return}
+  const pv=priceVal();if(Number.isNaN(pv)){priceHint();$('price').focus();return}
+  const st=parseStops($('stops').value);if(st.bad){$('more').open=true;stopsHint();$('stops').focus();return}
   let ref='';if(mode==='train'){const fr=fareFor(from,to);if(fr)ref=(fr.est?'est. ':'ref. ')+fmtIn(fr.amt,fr.cur)}
-  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').dataset.iso||'',fno:$('fno').value.trim().toUpperCase(),price:$('price').value===''?'':+$('price').value,opt:($('opt').value.trim()||'Option A')};
+  const rec={mode,ref,pay,miles:pay==='miles'?(+$('miles').value||0):'',id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from,to,date:$('date').dataset.iso||'',fno:$('fno').value.trim(),price:pv==null?'':pv,opt:editing?editing.opt:targetOpt(),dep:$('dep').value,arr:$('arr').value,arrDay:+$('arrDay').value||0,stops:st,days:getDays()};
   if(editing){const i=state.flights.findIndex(x=>x.id===editing.id);if(i>=0)state.flights[i]=rec}else state.flights.push(rec);
-  const keepOpt=rec.opt;stopEdit();
+  const keepOpt=rec.opt;stopEdit();if(focus!==keepOpt){focus=keepOpt;try{sessionStorage.setItem(LS+'.focus',focus)}catch(e){}}
   // speed up chaining legs: next "from" = this "to"
-  $('from').value=to;hint($('from'),$('fromHint'));$('opt').value=keepOpt;$('to').focus();
+  $('from').value=to;hint($('from'),$('fromHint'));$('to').focus();
   changed();});
-function startEdit(f){editing=f;setMode(f.mode||'flight');setPay(f.pay||'cash');$('miles').value=f.miles||'';autoPrice=false;$('from').value=f.from;$('to').value=f.to;setDate(f.date||'');$('fno').value=f.fno||'';$('price').value=f.price;$('opt').value=f.opt;
-  hint($('from'),$('fromHint'));hint($('to'),$('toHint'));$('submitBtn').textContent='Save';$('cancelEdit').style.display='';$('from').focus()}
-function stopEdit(){editing=null;autoPrice=false;$('f').reset();setDate('');setPay('cash');$('fromHint').textContent=$('toHint').textContent='';$('submitBtn').textContent='Add';$('cancelEdit').style.display='none'}
+// New flights go into the option selected in the list; with none selected they start a new option.
+// Stops typed as "IST 3h10, DOH 2h": airport code or city + layover (3h10, 3h 10m, 3:10, 190m, 2.5h).
+const fmtMin=m=>m==null?'':(m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m');
+function parseStops(v){const out=[];for(const t of String(v||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean)){
+  const m=t.match(/^(.*?)\s*(?:(\d+(?:[.,]\d+)?)\s*h(?:\s*(\d+)\s*m?)?|(\d+):(\d{2})|(\d+)\s*m(?:in)?)?$/i);const name=(m&&m[1]||t).trim();
+  let min=null;if(m&&m[2]!=null)min=Math.round(parseFloat(m[2].replace(',','.'))*60)+(+m[3]||0);else if(m&&m[4]!=null)min=+m[4]*60+ +m[5];else if(m&&m[6]!=null)min=+m[6];
+  const u=name.toUpperCase();const a=(/^[A-Z]{3}$/.test(u)&&AP.get(u))||(name.length>2&&airportByCity(ALIAS[norm(name)]||norm(name)));if(!a)return {bad:name};out.push({code:a.code,min})}return out}
+function stopsHint(){const r=parseStops($('stops').value),h=$('stopsHint');h.classList.toggle('err',!!r.bad);
+  h.textContent=r.bad?'Not found: '+r.bad:r.map(x=>{const a=AP.get(x.code);return (a.city||a.name)+(x.min!=null?' ('+fmtMin(x.min)+')':'')}).join(' · ')}
+$('stops').addEventListener('input',stopsHint);
+const WD=['Su','Mo','Tu','We','Th','Fr','Sa'],WDL=[1,2,3,4,5,6,0];
+(function(){for(const d of WDL){const b=document.createElement('button');b.type='button';b.className='segb dayb';b.dataset.d=d;b.textContent=WD[d];b.onclick=()=>b.classList.toggle('on');$('days').appendChild(b)}})();
+const getDays=()=>[...document.querySelectorAll('.dayb.on')].map(b=>+b.dataset.d);
+const setDays=ds=>document.querySelectorAll('.dayb').forEach(b=>b.classList.toggle('on',(ds||[]).includes(+b.dataset.d)));
+function targetOpt(){if(focus&&state.flights.some(f=>(f.opt||'A')===focus))return focus;const names=new Set(state.flights.map(f=>f.opt||'A'));let n=1;while(names.has('Option '+n))n++;return 'Option '+n}
+function addToLine(){const b=$('addTo');if(!b)return;b.innerHTML='';if(editing){b.append('Editing a flight in ');const x=document.createElement('b');x.textContent=optLabel(editing.opt||'A');b.appendChild(x);return}
+  const t=targetOpt();const isNew=!(focus&&t===focus);b.append('Adding to ');const x=document.createElement('b');x.textContent=isNew?'a new option':optLabel(t);
+  if(!isNew){const g=(lastG||[]).find(g=>g.name===t);if(g){const sw=document.createElement('span');sw.className='sw';sw.style.background=g.color;b.appendChild(sw)}}
+  b.appendChild(x);const sm=document.createElement('span');sm.textContent=isNew?'· select an option below to add to it':'· click it again for a new option';b.appendChild(sm)}
+function renameOpt(nm,old){nm.contentEditable='true';nm.focus();document.getSelection().selectAllChildren(nm);
+  const done=save=>{nm.contentEditable='false';const v=nm.textContent.trim().slice(0,40);if(save&&v&&v!==old){state.flights.forEach(f=>{if((f.opt||'A')===old)f.opt=v});if(focus===old)focus=v;changed()}else nm.textContent=optLabel(old)};
+  nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(true)}if(e.key==='Escape')done(false)};nm.onblur=()=>done(true)}
+function startEdit(f){editing=f;setMode(f.mode||'flight');setPay(f.pay||'cash');$('miles').value=f.miles||'';autoPrice=false;$('from').value=f.from;$('to').value=f.to;setDate(f.date||'');$('fno').value=f.fno||'';setPrice(f.price);$('dep').value=f.dep||'';$('arr').value=f.arr||'';$('arrDay').value=f.arrDay||0;$('stops').value=(f.stops||[]).map(x=>x.code+(x.min!=null?' '+fmtMin(x.min).replace(' ',''):'')).join(', ');setDays(f.days);stopsHint();$('more').open=!!(f.dep||f.arr||(f.stops||[]).length||(f.days||[]).length);
+  hint($('from'),$('fromHint'));hint($('to'),$('toHint'));$('submitBtn').textContent='Save';$('cancelEdit').style.display='';addToLine();$('from').focus()}
+function stopEdit(){editing=null;autoPrice=false;$('f').reset();setDate('');setPay('cash');$('fromHint').textContent=$('toHint').textContent='';$('submitBtn').textContent='Add';$('cancelEdit').style.display='none';setPrice('');setDays([]);$('stopsHint').textContent='';$('more').open=false;addToLine()}
 $('cancelEdit').onclick=stopEdit;
-$('cur').onchange=()=>{state.currency=$('cur').value;changed()};
+$('cur').onchange=()=>{state.currency=$('cur').value;if($('price').value==='')$('pcur').value=state.currency;priceHint();changed()};
 $('swap').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));if(typeof autoFare==='function')autoFare()};
 $('k').onchange=()=>{const v=+$('k').value;if(v>=0){state.k=v;changed()}};
 $('kCur').onchange=()=>{state.kCur=$('kCur').value;changed()};
 let pay='cash';
-function setPay(p){pay=p;document.querySelectorAll('.payb').forEach(b=>b.classList.toggle('on',b.dataset.pay===p));$('milesWrap').style.display=p==='miles'?'':'none';$('kWrap').style.display=p==='miles'?'':'none';$('priceLbl').textContent=p==='miles'?'Taxes & fees':'Price'}
+function setPay(p){pay=p;document.querySelectorAll('.payb').forEach(b=>b.classList.toggle('on',b.dataset.pay===p));$('milesWrap').style.display=p==='miles'?'':'none';$('kWrap').style.display=p==='miles'?'':'none';$('priceLbl').textContent=p==='miles'?'Plus taxes & fees (cash)':'Price'}
 document.querySelectorAll('.payb').forEach(b=>b.onclick=()=>{setPay(b.dataset.pay);(b.dataset.pay==='miles'?$('miles'):$('price')).focus()});
 let pendingDel=null;
 function confirmDel(f,msg){pendingDel=Array.isArray(f)?f:[f];$('dlgMsg').textContent=msg||'Delete '+f.from+' → '+f.to+(f.date?' on '+f.date:'')+'?';$('dlg').classList.add('on')}
@@ -471,49 +546,8 @@ function closeCal(){cal.hidden=true}
 $('date').addEventListener('click',openCal);$('date').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();openCal()}});
 cal.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCal();$('date').focus()}});
 document.addEventListener('mousedown',e=>{if(!cal.hidden&&!cal.contains(e.target)&&e.target!==$('date'))closeCal()});
-// ---------- live flight search (Google Flights data through your SerpApi relay) ----------
-const LIVE_DEFAULT='';const LIVEKEY=LS+'.live';
-function liveUrl(){try{return localStorage.getItem(LIVEKEY)||LIVE_DEFAULT}catch(e){return LIVE_DEFAULT}}
-const fmtDur=m=>m==null?'':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');
-const hm=t=>{const m=(t||'').match(/(\d{1,2}):(\d{2})/);if(!m)return t||'';return new Date(2000,0,1,+m[1],+m[2]).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
-const dayOf=t=>{const m=(t||'').match(/^(\d{4}-\d{2}-\d{2})/);return m?new Date(m[1]+'T00:00'):null};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function liveStart(title){const b=$('live');b.innerHTML='';b.hidden=false;const h=el('div','live-h');h.appendChild(el('span',null,title));
-  const x=el('button','ghost icon');x.type='button';x.title='Close';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=()=>{b.hidden=true};h.appendChild(x);b.appendChild(h);return b}
-function liveSetup(again){const b=liveStart('Connect live flight search');
-  b.appendChild(el('div','live-msg','Live search uses Google Flights data through your own SerpApi relay, so your key stays private. Set it up once (README → “Live flight search”), then paste the relay link here:'));
-  const r=el('div','row');r.style.cssText='padding:0 16px 16px';const i=el('input');i.placeholder='https://….workers.dev';i.value=liveUrl();
-  const sv=el('button','primary','Save');sv.type='button';sv.onclick=()=>{const v=i.value.trim();if(!/^https:\/\//.test(v)){i.classList.add('bad');return}try{localStorage.setItem(LIVEKEY,v)}catch(e){}if(again)findFlights();else b.hidden=true};
-  r.append(i,sv);b.appendChild(r);i.focus()}
-async function findFlights(){if(mode==='train')return;
-  const from=parseCode($('from').value),to=parseCode($('to').value);hint($('from'),$('fromHint'));hint($('to'),$('toHint'));
-  if(!from||!to){(!from?$('from'):$('to')).focus();return}
-  const date=$('date').dataset.iso;if(!date){openCal();return}
-  const url=liveUrl();if(!url){liveSetup(true);return}
-  const d0=new Date(date+'T00:00');const title=from+' → '+to+' · '+d0.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
-  const b=liveStart(title);const wait=el('div','live-msg','Searching Google Flights…');b.appendChild(wait);
-  let d;try{const r=await fetch(url+(url.includes('?')?'&':'?')+new URLSearchParams({from,to,date,currency:state.currency}));d=await r.json();if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status))}
-  catch(e){wait.textContent=(e instanceof TypeError)?'Could not reach your relay. Live search works on the GitHub page (it is blocked inside claude.ai), and the relay link must be right.':'Search failed: '+String(e.message||e).slice(0,160);
-    const f=el('div','live-f');const ch=el('button','lnk','Change relay link');ch.type='button';ch.onclick=()=>liveSetup(true);f.appendChild(ch);b.appendChild(f);return}
-  wait.remove();const list=d.flights||[];
-  if(!list.length)b.appendChild(el('div','live-msg','No flights found for this day. Try another date or a nearby airport.'));
-  for(const o of list){const segs=o.flights||[];if(!segs.length)continue;const first=segs[0],last=segs[segs.length-1];
-    const row=el('div','live-r');const img=el('img');img.alt='';if(/^https:\/\//.test(first.logo||''))img.src=first.logo;row.appendChild(img);
-    const mid=el('div');const a=dayOf(first.dep),z=dayOf(last.arr);const plus=a&&z?Math.round((z-a)/864e5):0;
-    mid.appendChild(el('div','t',hm(first.dep)+' – '+hm(last.arr)+(plus>0?' +'+plus:'')));
-    const airlines=[...new Set(segs.map(x=>x.airline).filter(Boolean))].join(', ');
-    const lay=o.layovers||[];const stops=lay.length?lay.length+' stop'+(lay.length>1?'s':'')+' · '+lay.map(l=>l.id).filter(Boolean).join(', '):'Nonstop';
-    mid.appendChild(el('div','s',airlines));mid.appendChild(el('div','s',fmtDur(o.total_duration)+' · '+stops));row.appendChild(mid);
-    const pr=el('div','pr');pr.appendChild(el('b',null,o.price!=null?fmtIn(o.price,d.currency||state.currency):'—'));
-    const add=el('button','primary','Add');add.type='button';add.onclick=()=>{
-      $('fno').value=segs.map(x=>x.number).filter(Boolean).join(' / ');setPay('cash');
-      let v=o.price;if(v!=null&&d.currency&&d.currency!==state.currency){const c=conv(v,d.currency,state.currency);v=c==null?v:Math.round(c)}
-      $('price').value=v==null?'':v;b.hidden=true;$('f').requestSubmit()};
-    pr.appendChild(add);row.appendChild(pr);b.appendChild(row)}
-  const f=el('div','live-f');f.appendChild(el('span',null,'Google Flights prices via SerpApi'+(d.cached?' · saved search, up to 6 h old':'')));
-  if(/^https:\/\//.test(d.search_url||'')){const g=el('a',null,'Open in Google Flights');g.href=d.search_url;g.target='_blank';g.rel='noopener';f.appendChild(g)}
-  const ch=el('button','lnk','Relay settings');ch.type='button';ch.onclick=()=>liveSetup(false);f.appendChild(ch);b.appendChild(f)}
-$('findBtn').onclick=findFlights;
+
 // ---------- saving ----------
 let timer=null;
 function setSave(t){$('save').textContent=t}
@@ -634,10 +668,10 @@ let lastG=[];
 function drawRoutes(G){lastG=G;if(!W)return;
   const rl=Math.round(bestRotation(G));if(rl!==rotLon){rotLon=rl;setProj();drawBase()}
   const arcs=[];const apts=new Map();
-  G.forEach(g=>g.flights.forEach(f=>{const a=P(f,'from'),b=P(f,'to');if(!a||!b)return;arcs.push({g,f,a,b});[a,b].forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set()});apts.get(x.key).colors.add(g.name)})}));
+  G.forEach(g=>g.flights.forEach(f=>{const a=P(f,'from'),b=P(f,'to');if(!a||!b)return;const via=(f.stops||[]).map(x=>AP.get(x.code)).filter(Boolean);arcs.push({g,f,a,b,via});via.forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set(),stop:true});apts.get(x.key).colors.add(g.name)});[a,b].forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set()});apts.get(x.key).colors.add(g.name)})}));
   const sel=gArcs.selectAll('path').data(arcs,d=>d.f.id);sel.exit().remove();
   sel.enter().append('path').attr('class','arc').merge(sel).classed('train',d=>d.f.mode==='train')
-    .attr('d',d=>path({type:'LineString',coordinates:[[d.a.lon,d.a.lat],[d.b.lon,d.b.lat]]}))
+    .attr('d',d=>path({type:'LineString',coordinates:[d.a,...d.via,d.b].map(p=>[p.lon,p.lat])}))
     .attr('stroke',d=>d.g.color).classed('dim',d=>focus&&focus!==d.g.name)
     .each(function(d){d3.select(this).selectAll('title').data([0]).join('title').text(optLabel(d.g.name)+': '+d.f.from+' → '+d.f.to+(d.f.fno?' '+d.f.fno:'')+(d.f.date?' · '+d.f.date:'')+(d.f.price!==''?' · '+money(+d.f.price):''))});
   if(focus)gArcs.selectAll('path').filter(d=>d.g.name===focus).raise();
@@ -645,13 +679,13 @@ function drawRoutes(G){lastG=G;if(!W)return;
   const en=as.enter().append('g').attr('class','apt');en.append('circle').attr('r',9);en.append('path').attr('d','M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z').attr('fill','#fff').attr('transform','translate(-6.6,-6.6) scale(.55)');en.append('text').attr('x',13).attr('y',4.5);en.append('title');
   const m=en.merge(as);m.attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');
   m.select('circle').attr('fill',d=>{const g=G.find(g=>d.colors.has(g.name));return d.colors.size>1?'#16191a':(g?g.color:'#888')}).style('opacity',d=>focus&&!d.colors.has(focus)?.25:1);
-  m.select('path').style('display',d=>d.key[0]==='S'?'none':null);m.select('circle').attr('r',d=>d.key[0]==='S'?6:9);
+  m.select('path').style('display',d=>d.key[0]==='S'||d.stop?'none':null);m.select('circle').attr('r',d=>d.stop?4.5:d.key[0]==='S'?6:9);m.select('text').style('font-size',d=>d.stop?'11px':null);
   m.select('text').text(d=>d.city?d.city.replace(/ \(.*\)$/,''):d.code).style('opacity',d=>focus&&!d.colors.has(focus)?.25:1);
   m.select('title').text(d=>(d.key[0]==='S'?'Station ':'')+d.code+' · '+d.name+' · '+(d.city?d.city+', ':'')+d.country);
   // Price pills sit on each priced leg's line, price only, in the option's colour.
   const tagBox=$('tags');tagBox.innerHTML='';TAGS=[];
   const cmp=new Intl.NumberFormat(undefined,{notation:'compact',maximumFractionDigits:2});
-  arcs.forEach(({g,f,a,b})=>{const c=legCost(f);if(!c)return;
+  arcs.forEach(({g,f,a,b,via})=>{const c=legCost(f);if(!c)return;const pts=[a,...via,b];let bi=0,bl=-1;for(let i=1;i<pts.length;i++){const l=km(pts[i-1],pts[i]);if(l>bl){bl=l;bi=i}}a=pts[bi-1];b=pts[bi];
     const el=document.createElement('div');el.className='ptag'+(focus&&focus!==g.name?' dim':'');el.style.color=g.color;
     el.textContent=cmp.format(Math.round(c));el.title=optLabel(g.name)+' · '+f.from+' → '+f.to+(f.fno?' · '+f.fno:'')+' · '+money(c);
     el.onclick=()=>{focus=focus===g.name?null:g.name;render()};tagBox.appendChild(el);
