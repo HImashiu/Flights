@@ -162,6 +162,12 @@ button.outline{background:#fff;border:1px solid var(--bd);color:var(--acc)}butto
 .leg2 .acts{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;background:var(--panel);box-shadow:-12px 0 12px var(--panel);border-radius:16px;opacity:0;pointer-events:none;transition:opacity .12s}
 .leg2:hover .acts,.leg2:focus-within .acts{opacity:1;pointer-events:auto}
 @media (hover:none){.leg2 .acts{position:static;transform:none;box-shadow:none;opacity:1;pointer-events:auto;grid-column:3}.opt-h .optdel{opacity:1}}
+.fares{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}
+.fares .fh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13.5px;margin-bottom:6px}.fares .fh span{font-weight:400;font-size:11.5px;color:var(--mute)}
+.fares table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:12.5px}
+.fares th{font-weight:500;color:var(--soft);font-size:11px;padding:2px 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fares th.rh{text-align:left}
+.fares td{text-align:center;padding:6px 2px;border-radius:8px;background:var(--field);cursor:pointer;font-variant-numeric:tabular-nums}
+.fares td:hover{background:var(--sel);color:var(--selink)}.fares td.x{background:none;cursor:default;color:var(--dim)}
 .opt-h .optdel{flex:none;color:var(--dim);margin-right:-6px}.opt-h .optdel:hover{color:#d4513d}
 .ptag.dim{opacity:.35}
 .legend{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(20,30,35,.14);padding:8px;font-size:13px;display:flex;flex-direction:column;gap:2px;max-width:280px}
@@ -196,6 +202,7 @@ button.outline{background:#fff;border:1px solid var(--bd);color:var(--acc)}butto
       <label id="kWrap" style="display:none">Cost per 1,000 miles<span class="kpair"><select id="kCur"><option>COP</option><option>USD</option><option>EUR</option></select><input id="k" type="number" min="0" step="any"></span></label>
       <div class="full factions"><button class="primary" type="submit" id="submitBtn">Add</button><button type="button" id="findBtn" class="outline">Find flights</button><button type="button" id="cancelEdit" style="display:none">Cancel</button></div>
     </form>
+    <div id="fareTable" class="fares" hidden></div>
     <div id="live" class="live" hidden></div>
     <datalist id="apl"></datalist><datalist id="stl"></datalist><datalist id="optl"></datalist>
 
@@ -224,33 +231,34 @@ const AP=new Map();for(const a of AIRPORTS)AP.set(a[0],{code:a[0],name:a[1],city
 const $=id=>document.getElementById(id);
 for(const a of AP.values())a.key='A:'+a.code;
 // High-speed rail stations: [id, name, city, country, lat, lon]
+// China: the five biggest cities, one main high-speed station each (Beijing: South for Shanghai, West for the south and west).
 const STATIONS=[
-['BJS','Beijing South','Beijing','China',39.865,116.379],['BJW','Beijing West','Beijing','China',39.895,116.321],['TJN','Tianjin','Tianjin','China',39.136,117.211],
-['SHH','Shanghai Hongqiao','Shanghai','China',31.194,121.320],['SZH','Suzhou','Suzhou','China',31.330,120.610],['HZE','Hangzhou East','Hangzhou','China',30.291,120.213],
-['NJS','Nanjing South','Nanjing','China',31.968,118.797],['WHN','Wuhan','Wuhan','China',30.607,114.424],['ZZE','Zhengzhou East','Zhengzhou','China',34.759,113.777],
-['XAN',"Xi'an North",""+"Xi'an",'China',34.377,108.939],['CDE','Chengdu East','Chengdu','China',30.630,104.141],['CQN','Chongqing North','Chongqing','China',29.609,106.552],
-['GZS','Guangzhou South','Guangzhou','China',22.989,113.269],['SZN','Shenzhen North','Shenzhen','China',22.610,114.029],['GLW','Guilin West','Guilin','China',25.255,110.250],
-['HKW','Hong Kong West Kowloon','Hong Kong','Hong Kong',22.304,114.165],
-['TYO','Tokyo','Tokyo','Japan',35.681,139.767],['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],['SDJ','Sendai','Sendai','Japan',38.260,140.882],
-['KNZ','Kanazawa','Kanazawa','Japan',36.578,136.648],['NGY','Nagoya','Nagoya','Japan',35.171,136.882],['KYO','Kyoto','Kyoto','Japan',34.985,135.759],
-['OSA','Shin-Osaka','Osaka','Japan',34.733,135.500],['HIJ','Hiroshima','Hiroshima','Japan',34.398,132.475],['FUK','Hakata','Fukuoka','Japan',33.590,130.421],
-['MDA','Madrid Atocha','Madrid','Spain',40.407,-3.691],['BCS','Barcelona Sants','Barcelona','Spain',41.379,2.140],['SVQ','Sevilla Santa Justa','Seville','Spain',37.392,-5.975],
-['VLC','Valencia Joaquín Sorolla','Valencia','Spain',39.459,-0.383],['AGM','Málaga María Zambrano','Málaga','Spain',36.712,-4.432],
-['SZF','Shenzhen Futian','Shenzhen','China',22.540,114.050],['QDN','Qingdao North','Qingdao','China',36.169,120.379],['JNW','Jinan West','Jinan','China',36.669,116.890],
-['SJZ','Shijiazhuang','Shijiazhuang','China',38.010,114.480],['TYS','Taiyuan South','Taiyuan','China',37.790,112.590],['PYG','Pingyao Ancient City','Pingyao','China',37.190,112.180],
-['DTS','Datong South','Datong','China',40.040,113.390],['LYL','Luoyang Longmen','Luoyang','China',34.590,112.470],['HFS','Hefei South','Hefei','China',31.800,117.290],
-['HSN','Huangshan North','Huangshan','China',29.890,118.340],['CSS','Changsha South','Changsha','China',28.149,113.064],['ZJW','Zhangjiajie West','Zhangjiajie','China',29.130,110.420],
-['YCE','Yichang East','Yichang','China',30.700,111.340],['GYN','Guiyang North','Guiyang','China',26.620,106.680],['KMS','Kunming South','Kunming','China',24.880,102.870],
-['DLI','Dali','Dali','China',25.590,100.240],['LJG','Lijiang','Lijiang','China',26.810,100.270],['NNE','Nanning East','Nanning','China',22.830,108.430],
-['XMN','Xiamen North','Xiamen','China',24.650,118.070],['FZS','Fuzhou South','Fuzhou','China',25.980,119.370],['LZW','Lanzhou West','Lanzhou','China',36.070,103.740],
-['SYN','Shenyang North','Shenyang','China',41.820,123.440],['DLN','Dalian North','Dalian','China',38.980,121.600],['HBW','Harbin West','Harbin','China',45.710,126.600]];
+['BJS','Beijing South / West','Beijing','China',39.865,116.379],
+['SHH','Shanghai Hongqiao','Shanghai','China',31.194,121.320],
+['CDE','Chengdu East','Chengdu','China',30.630,104.141],
+['GZS','Guangzhou South','Guangzhou','China',22.989,113.269],
+['SZN','Shenzhen North','Shenzhen','China',22.610,114.029],
+['TYO','Tokyo','Tokyo','Japan',35.681,139.767],
+['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],
+['SDJ','Sendai','Sendai','Japan',38.260,140.882],
+['KNZ','Kanazawa','Kanazawa','Japan',36.578,136.648],
+['NGY','Nagoya','Nagoya','Japan',35.171,136.882],
+['KYO','Kyoto','Kyoto','Japan',34.985,135.759],
+['OSA','Shin-Osaka','Osaka','Japan',34.733,135.500],
+['HIJ','Hiroshima','Hiroshima','Japan',34.398,132.475],
+['FUK','Hakata','Fukuoka','Japan',33.590,130.421],
+['MDA','Madrid Atocha','Madrid','Spain',40.407,-3.691],
+['BCS','Barcelona Sants','Barcelona','Spain',41.379,2.140],
+['SVQ','Sevilla Santa Justa','Seville','Spain',37.392,-5.975],
+['VLC','Valencia Joaquín Sorolla','Valencia','Spain',39.459,-0.383],
+['AGM','Málaga María Zambrano','Málaga','Spain',36.712,-4.432]];
 const ST=new Map();for(const a of STATIONS)ST.set(a[0],{code:a[0],key:'S:'+a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]});
 // Reference fares: [from, to, amount, currency, class]. Same both directions.
 const FARES=[
-['BJS','SHH',626,'CNY','2nd class'],['BJS','TJN',54,'CNY','2nd class'],['BJW','XAN',515,'CNY','2nd class'],['BJW','GZS',862,'CNY','2nd class'],['BJW','ZZE',309,'CNY','2nd class'],['BJW','WHN',520,'CNY','2nd class'],
-['SHH','HZE',73,'CNY','2nd class'],['SHH','SZH',40,'CNY','2nd class'],['SHH','NJS',140,'CNY','2nd class'],['SHH','WHN',300,'CNY','2nd class'],['SHH','GZS',793,'CNY','2nd class'],['SHH','XAN',670,'CNY','2nd class'],
-['ZZE','XAN',229,'CNY','2nd class'],['XAN','CDE',263,'CNY','2nd class'],['CDE','CQN',100,'CNY','2nd class'],['WHN','GZS',464,'CNY','2nd class'],
-['GZS','SZN',75,'CNY','2nd class'],['GZS','HKW',215,'CNY','2nd class'],['SZN','HKW',75,'CNY','2nd class'],['GZS','GLW',140,'CNY','2nd class'],
+// China: second-class fares between the five cities (typical off-peak; fares are dynamic).
+['BJS','SHH',626,'CNY','2nd class'],['BJS','GZS',862,'CNY','2nd class'],['BJS','SZN',941,'CNY','2nd class'],['BJS','CDE',784,'CNY','2nd class'],
+['SHH','GZS',793,'CNY','2nd class'],['SHH','SZN',552,'CNY','2nd class'],['SHH','CDE',721,'CNY','2nd class'],
+['GZS','SZN',75,'CNY','2nd class'],['GZS','CDE',520,'CNY','2nd class'],['SZN','CDE',721,'CNY','2nd class'],
 ['TYO','NGY',11300,'JPY','reserved seat'],['TYO','KYO',14370,'JPY','reserved seat'],['TYO','OSA',14920,'JPY','reserved seat'],['TYO','HIJ',19760,'JPY','reserved seat'],
 ['TYO','KNZ',14380,'JPY','reserved seat'],['TYO','SDJ',11410,'JPY','reserved seat'],['NRS','TYO',3070,'JPY','reserved seat'],['NGY','KYO',5910,'JPY','reserved seat'],
 ['NGY','OSA',6680,'JPY','reserved seat'],['KYO','OSA',1450,'JPY','non-reserved'],['OSA','HIJ',10620,'JPY','reserved seat'],['OSA','FUK',15600,'JPY','reserved seat'],
@@ -306,9 +314,20 @@ function hint(inp,h){if(railReady){if(RAILL.length){railHot();paintBase()}else d
   h.textContent=a?(mode==='train'?(ST.has(c)?a.name:(a.city||a.name)+' (no reference fare)'):(a.city||a.name)+' · '+a.code)+', '+a.country:(bad?'Not found. Try a city name or code':'');h.classList.toggle('err',bad);inp.classList.toggle('bad',bad)}
 ['from','to'].forEach(k=>$(k).addEventListener('input',()=>{hint($(k),$(k+'Hint'));autoFare()}));
 (function(){const dl=$('stl');for(const a of STATIONS){const o=document.createElement('option');o.value=a[0];o.label=a[1]+' · '+a[3];dl.appendChild(o)}})();
+// Train mode: second-class fares between the five Chinese cities; click one to fill From and To.
+const FT=['BJS','SHH','GZS','SZN','CDE'];
+function drawFares(){const box=$('fareTable');box.hidden=mode!=='train';if(box.hidden)return;box.innerHTML='';
+  const h=document.createElement('div');h.className='fh';h.textContent='China high-speed fares';const sm=document.createElement('span');sm.textContent='2nd class, one way · click to use';h.appendChild(sm);box.appendChild(h);
+  const t=document.createElement('table');const hr=t.insertRow();{const c0=document.createElement('th');c0.style.width='70px';hr.appendChild(c0)}
+  for(const c of FT){const th=document.createElement('th');th.textContent=ST.get(c).city;hr.appendChild(th)}
+  for(const a of FT){const r=t.insertRow();const th=document.createElement('th');th.className='rh';th.textContent=ST.get(a).city;r.appendChild(th);
+    for(const b of FT){const td=r.insertCell();if(a===b){td.className='x';td.textContent='·';continue}
+      const f=fareFor(a,b);td.textContent='¥'+f.amt;const v=conv(f.amt,f.cur,state.currency);td.title=ST.get(a).city+' → '+ST.get(b).city+': CN¥'+f.amt+(v!=null?' ≈ '+money(v):'');
+      td.onclick=()=>{$('from').value=a;$('to').value=b;hint($('from'),$('fromHint'));hint($('to'),$('toHint'));if(typeof autoFare==='function')autoFare();$('date').focus()}}}
+  box.appendChild(t)}
 function setMode(m){mode=m;document.querySelectorAll('.segb[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
   const l=m==='train'?'stl':'apl';$('from').setAttribute('list',l);$('to').setAttribute('list',l);
-  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';$('findBtn').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');
+  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';$('findBtn').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');drawFares();
   ['from','to'].forEach(k=>hint($(k),$(k+'Hint')));if(W)drawCities();}
 document.querySelectorAll('.segb[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);$('from').focus()});
 let autoPrice=false;
@@ -542,7 +561,7 @@ function railHot(){const sel=[parseCode($('from').value),parseCode($('to').value
   const near=RAILL.filter(l=>sel.some(a=>l.some(p=>Math.abs(p[0]-a.lon)<.04&&Math.abs(p[1]-a.lat)<.04)));
   railHotP=mode==='train'&&near.length?new Path2D(path({type:'MultiLineString',coordinates:near})):null}
 function drawRail(){if(RAILL.length){gRail.classed('on',false);if(!W)return;railP=new Path2D(path({type:'MultiLineString',coordinates:RAILL}));railKey='';railHot();paintBase();return}
-  const segs=[];for(const l of RAIL)for(let i=1;i<l.length;i++)segs.push([l[i-1],l[i]]);
+  const segs=[];for(const l of RAIL)for(let i=1;i<l.length;i++)if(ST.has(l[i-1])&&ST.has(l[i]))segs.push([l[i-1],l[i]]);
   const sel=[parseCode($('from').value),parseCode($('to').value)];
   gRail.classed('on',mode==='train').selectAll('path').data(segs,d=>d.join()).join(e=>{const p=e.append('path');p.append('title').text(d=>ST.get(d[0]).city+' – '+ST.get(d[1]).city);return p})
     .attr('d',d=>'M'+d.map(c=>proj([ST.get(c).lon,ST.get(c).lat])).join('L')).classed('hot',d=>mode==='train'&&(sel.includes(d[0])||sel.includes(d[1])))}
@@ -570,7 +589,7 @@ let declTimer=0;function declutter(){cancelAnimationFrame(declTimer);declTimer=r
     const out=p[0]<0||p[0]>W||p[1]<0||p[1]>H;const hit=out||boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]);
     it.n.querySelector('text').style.display=hit?'none':'';if(!hit)boxes.push(bx)}})}
 const firstSt=new Map();for(const s of ST.values())if(!firstSt.has(s.city))firstSt.set(s.city,s.code);
-function drawCities(){drawRail();const list=mode==='train'?[...ST.values()].map(s=>[s.name,s.lat,s.lon,Math.min(3,(TIER1.has(s.city)?1:TIER2.has(s.city)?2:3)+(firstSt.get(s.city)===s.code?0:1)),s.city]):CITIES;
+function drawCities(){drawRail();const list=mode==='train'?[...ST.values()].map(s=>[s.name,s.lat,s.lon,FT.includes(s.code)?1:Math.min(3,(TIER1.has(s.city)?1:TIER2.has(s.city)?2:3)+(firstSt.get(s.city)===s.code?0:1)),s.city]):CITIES;
   const sel=gCities.classed('train',mode==='train').selectAll('.city').data(list,d=>mode+d[0]);sel.exit().remove();
   const en=sel.enter().append('g').attr('class','city');en.append('circle').attr('r',3.5);en.append('text').attr('x',6).attr('y',4);en.append('title');
   en.on('click',(ev,d)=>{ev.stopPropagation();pickCity(d)});
