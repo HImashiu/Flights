@@ -15,7 +15,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.tear,.rpill,.wpin,.wlbl,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -100,6 +100,8 @@ function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],
 function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
+  // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
+  const close=MAP.z>=10;
   // drawings
   if(LAYERS.drawings)for(const d of T.drawings){
     if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
@@ -109,7 +111,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
   const legs=routeLegs();const RBS=[];
-  for(const g of legs){const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
+  for(const g of legs){if(close)break;const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
     if(mode==='train'){if(!showT)continue;const sa=STA.get(CITY_STA[a.name]),sb=STA.get(CITY_STA[b.name]);const rr=railRoute(sa||a,sb||b);pts=rr?[pa,...rr.map(q=>scr(q[0],q[1])),pb]:[pa,pb]}
     else{if(!showF)continue;pts=arc(pa,pb)}
@@ -131,7 +133,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   const M=MAP.el.getBoundingClientRect(),obs=[];
   for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
-  const groups=[];for(const c of T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<26);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
+  const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<26);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
   for(const g of groups){const pw=g.cs.length>1?14+g.cs.length*20:22;placed.push(g.cs.length>1?[g.x-pw/2-2,g.y-13,g.x+pw/2+2,g.y+13]:[g.x-14,g.y-34,g.x+14,g.y+2])}
@@ -148,6 +150,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-38-bh-3,x+bw/2+3,y-35];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-38-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;
+  if(close)html+=edgePins(W,H,on);
   // the train or plane badge on each route, only where there is room
   for(const rb of RBS){const r=[rb.x-15,rb.y-15,rb.x+15,rb.y+15];if(rb.h.includes('ppill')||free(r)){placed.push(r);html+=rb.h}}
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
@@ -199,3 +202,13 @@ function loadNear(lat,lon){const k=(Math.round(lat*50)/50).toFixed(2)+','+(Math.
     NEAR.ask=null;const ks=Object.keys(NEAR.cache);if(ks.length>60)delete NEAR.cache[ks[0]];try{localStorage.setItem('trip-near',JSON.stringify(NEAR.cache))}catch(e){}drawMap()})
   .catch(()=>{NEAR.ask=null;NEAR.fail=Date.now()})}
 function nearById(id){for(const k in NEAR.cache){const p=NEAR.cache[k].find(p=>p.id===+id);if(p)return p}return null}
+
+// ---------- street level: the trip's neighbouring cities as pins held at the screen edge (tap to fly there) ----------
+function edgePins(W,H,on){const cs=T.cities.filter(c=>!c.travel);if(!cs.length)return '';const [clon,clat]=unscr(W/2,H/2);const here={lon:clon,lat:clat};
+  const cur=cs.reduce((a,c)=>km(here,c)<km(here,a)?c:a,cs[0]);const k=cs.indexOf(cur);const st=cityStarts();
+  const ph=innerWidth<=820,T0=ph?96:64,B0=ph?196:104,L0=ph?30:96,R0=30;const cx=W/2,cy=(T0+H-B0)/2;let h='';
+  for(const c of [cs[k-1],cs[k+1]]){if(!c)continue;const [x,y]=scr(c.lon,c.lat);if(on(x,y,-30))continue;
+    const dx=x-cx,dy=y-cy;const t=Math.min(dx?((dx>0?W-R0-cx:L0-cx)/dx):1e9,dy?((dy>0?H-B0-cy:T0-cy)/dy):1e9);let ex=cx+dx*t,ey=cy+dy*t;if(ph&&ex<100&&ey<250){ex=110;ey=T0}
+    const side=ex>W*.62?'l':'r';const d=Math.round(km(here,c));
+    h+=`<span class="epin ${side}" style="left:${ex.toFixed(0)}px;top:${ey.toFixed(0)}px;--pc:${c.color}" data-goto="${c.id}" aria-label="Go to ${esc(c.name)}"><i style="transform:rotate(${Math.atan2(dy,dx).toFixed(3)}rad)"></i><b>${st[c.id]}</b><small><em>${esc(c.name.split(' · ')[0])}</em>${fmtN(d)} km</small></span>`}
+  return h}
