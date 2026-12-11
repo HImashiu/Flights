@@ -122,7 +122,7 @@ Object.assign(ACT,{pvf:t=>{UI.pv=t.dataset.k;renderPhotos()},
 // ---------- Today: the phone view on the day itself ----------
 function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-D0().getTime())/864e5)+1;return d>=1&&d<=tripDays()?{d,live:true}:{d:UI.day,live:false}}
 function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.bg};color:${K.fg}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
-function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15)return '';
+function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15||k>90)return '';
   return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
    :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
 function tdEnd(i,end){const M=i.kind==='flight'?AP:STA;const c=M.get(end?i.to:i.from);return c||null}

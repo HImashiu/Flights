@@ -697,6 +697,42 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .tr.l2 .tn{padding-left:10px}.tr.l3 .tn{padding-left:20px}
   .tbcol .k,.tbcol small,.tbcol em{display:none}
 }
+/* phone itinerary: an agenda */
+.agenda{display:flex;flex-direction:column;gap:10px;padding:4px 14px 20px}
+.agd{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(16,24,40,.09);overflow:hidden}
+.agd.cur{box-shadow:0 0 0 2px #111827,0 4px 14px rgba(16,24,40,.1)}
+.agh{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer}
+.agh .wn{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.2)}
+.agh>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.agh b{font-size:14px}.agh small{font-size:11.5px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agt{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#374151}
+.agl{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
+.agr{display:flex;align-items:center;gap:10px;background:#F7F8FA;border-radius:12px;padding:7px 10px 7px 8px;cursor:pointer}
+.agr.done{opacity:.5}.agr:active{scale:.98}
+.agr .tm{width:38px;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;color:#374151;flex:none}
+.agr .tt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.agr .tt b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agr .tt small{font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agr .tp{font-size:12px;font-weight:600;color:#374151;font-variant-numeric:tabular-nums}
+.agl .hop{display:flex;margin:-1px 0 -1px 56px}.agl .hop span{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:999px;background:#ECEEF1;color:#4b5563;font-size:10.5px;font-weight:600}
+.agempty{display:flex;gap:6px;padding:0 12px 12px 48px}
+.agopts{border-top:1px solid #F0F1F3}
+.agopts summary{list-style:none;cursor:pointer;padding:9px 12px 9px 48px;font-size:12px;font-weight:600;color:#C2410C;display:flex;align-items:center;gap:6px}.agopts summary::-webkit-details-marker{display:none}
+.agopts summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;margin-left:2px;translate:0 -2px;transition:rotate .2s}.agopts[open] summary::after{rotate:225deg;translate:0 2px}
+.ago{display:flex;align-items:center;gap:8px;width:calc(100% - 20px);margin:0 10px 6px;border:0;background:#F7F8FA;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;text-align:left;cursor:pointer;color:#374151}
+.ago .agot{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ago em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.wleg{display:none}.ihd .rng{display:none}}
+@media (max-width:820px){
+  .gax{display:none}
+  .gr[data-city-row]{position:relative;height:auto;flex-wrap:wrap;padding:10px 12px;margin:0 14px 8px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.09)}
+  .gr[data-city-row] .gl2{width:100%;flex-wrap:wrap;row-gap:3px}
+  .gr[data-city-row] .gl2 b{width:auto;flex:1;font-size:14px}
+  .gr[data-city-row] .gl2 small{display:block;order:9;flex-basis:100%;width:auto;padding-left:16px}
+  .gr[data-city-row] .tst{margin-right:0}
+  .gr[data-city-row] .gt{display:none}
+  .gr[data-city-row]>div:last-child{position:absolute;right:12px;bottom:9px;width:auto!important;display:block!important}
+  .gr[data-city-row]>div:last-child>span{display:none}
+  .gr[data-city-row]>div:last-child b{font-size:13px}
+  .gr:not([data-city-row]){margin:0 14px;height:auto}
+  .tssum{grid-template-columns:1fr 1fr;margin:10px 14px 20px}.tssum>div:last-child{grid-column:1/-1}
+}
 
 </style>
 </head>
@@ -1616,11 +1652,27 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const body=$('#ibody');$('#scrub').innerHTML=renderScrub();
   if(UI.scope==='trip'){body.innerHTML=tripShape();return}
   if(UI.scope==='day'&&UI.mins){body.innerHTML=minutesView(UI.day);return}
+  if(innerWidth<=820){body.innerHTML=agendaView(UI.scope==='day'?[UI.day]:days);return}
   let h=`<div class="axis">${[6,9,12,15,18,21,24].map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${[6,9,12,15,18,21,24].map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
   for(const d of days)h+=dayRow(d);h+='</div>';
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>drag onto a day</small></span></div><div class="wchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-hov="${i.id}" data-drag="chip" style="color:${K.fg};background:${K.bg}">${ic(K.icon,12,2.2)}${esc(i.title)}<small>${esc(pname(i.by))}${i.price!=null?' · '+fmtN(eachCost(i)):''}</small></span>`}).join('')}<button class="wchip add" data-act="menu">${ic('plus',12,2.4)}Idea</button></div></div>`;
   body.innerHTML=h}
+
+// ---------- phone: the days as an agenda, one card a day ----------
+function agendaView(days){let h='<div class="agenda">';
+  for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));
+    const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));const opts=its.filter(i=>i.grp&&!isChosen(i));
+    const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const tot=main.reduce((s,i)=>s+(eachCost(i)||0),0);
+    let rows='',prev=null;for(const i of main){if(prev&&prev.kind!=='ride'&&i.kind!=='ride'&&prev.t&&i.t){const a=prev.kind==='train'||prev.kind==='flight'?tdEnd(prev,1):prev,b=i.kind==='train'||i.kind==='flight'?tdEnd(i):i;rows+=tdHop(a,b)}
+      const sub=[i.dur?durTxt(i.dur):'',i.local,i.sub].filter(Boolean).join(' · ');
+      rows+=`<div class="agr${i.done?' done':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${tdKb(i.kind,30)}<div class="tt"><b>${esc(i.title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><span class="tp">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`;prev=i}
+    const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
+      return `<button class="ago" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+    h+=`<section class="agd${d===UI.day?' cur':''}" data-day="${d}"><div class="agh" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><div><b>${fmtDay(d,{weekday:'short',day:'numeric',month:'short'})}</b><small>${esc(dayLabel(d))}</small></div>${tot?`<span class="agt">${fmtN(tot)}</span>`:''}</div>
+      ${rows?`<div class="agl">${rows}</div>`:`<div class="agempty"><button class="chip" data-act="panel" data-p="place" data-arg="${c?c.id:''}">${ic('search',12)} Find places</button><button class="chip" data-act="tpl" data-d="${d}" data-k="slow">Slow day</button></div>`}
+      ${og.length?`<details class="agopts"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
+  return h+'</div>'}
 
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
@@ -1661,7 +1713,7 @@ function initItinDrag(){let D=null;
     if(e.target.dataset.mt){const i=T.items.find(x=>x.id===e.target.dataset.mt);change(()=>i.t=e.target.value||null,{text:'changed the time of '+i.title})}});
 }
 Object.assign(ACT,{
-  itin:()=>{UI.open=!UI.open;render()},
+  itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
   goday:t=>{UI.day=+t.dataset.d;if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
@@ -2101,7 +2153,7 @@ Object.assign(ACT,{pvf:t=>{UI.pv=t.dataset.k;renderPhotos()},
 // ---------- Today: the phone view on the day itself ----------
 function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-D0().getTime())/864e5)+1;return d>=1&&d<=tripDays()?{d,live:true}:{d:UI.day,live:false}}
 function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.bg};color:${K.fg}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
-function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15)return '';
+function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15||k>90)return '';
   return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
    :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
 function tdEnd(i,end){const M=i.kind==='flight'?AP:STA;const c=M.get(end?i.to:i.from);return c||null}

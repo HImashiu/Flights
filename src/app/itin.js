@@ -78,11 +78,27 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   const body=$('#ibody');$('#scrub').innerHTML=renderScrub();
   if(UI.scope==='trip'){body.innerHTML=tripShape();return}
   if(UI.scope==='day'&&UI.mins){body.innerHTML=minutesView(UI.day);return}
+  if(innerWidth<=820){body.innerHTML=agendaView(UI.scope==='day'?[UI.day]:days);return}
   let h=`<div class="axis">${[6,9,12,15,18,21,24].map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${[6,9,12,15,18,21,24].map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
   for(const d of days)h+=dayRow(d);h+='</div>';
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>drag onto a day</small></span></div><div class="wchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-hov="${i.id}" data-drag="chip" style="color:${K.fg};background:${K.bg}">${ic(K.icon,12,2.2)}${esc(i.title)}<small>${esc(pname(i.by))}${i.price!=null?' · '+fmtN(eachCost(i)):''}</small></span>`}).join('')}<button class="wchip add" data-act="menu">${ic('plus',12,2.4)}Idea</button></div></div>`;
   body.innerHTML=h}
+
+// ---------- phone: the days as an agenda, one card a day ----------
+function agendaView(days){let h='<div class="agenda">';
+  for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));
+    const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));const opts=its.filter(i=>i.grp&&!isChosen(i));
+    const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const tot=main.reduce((s,i)=>s+(eachCost(i)||0),0);
+    let rows='',prev=null;for(const i of main){if(prev&&prev.kind!=='ride'&&i.kind!=='ride'&&prev.t&&i.t){const a=prev.kind==='train'||prev.kind==='flight'?tdEnd(prev,1):prev,b=i.kind==='train'||i.kind==='flight'?tdEnd(i):i;rows+=tdHop(a,b)}
+      const sub=[i.dur?durTxt(i.dur):'',i.local,i.sub].filter(Boolean).join(' · ');
+      rows+=`<div class="agr${i.done?' done':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${tdKb(i.kind,30)}<div class="tt"><b>${esc(i.title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><span class="tp">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`;prev=i}
+    const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
+      return `<button class="ago" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+    h+=`<section class="agd${d===UI.day?' cur':''}" data-day="${d}"><div class="agh" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><div><b>${fmtDay(d,{weekday:'short',day:'numeric',month:'short'})}</b><small>${esc(dayLabel(d))}</small></div>${tot?`<span class="agt">${fmtN(tot)}</span>`:''}</div>
+      ${rows?`<div class="agl">${rows}</div>`:`<div class="agempty"><button class="chip" data-act="panel" data-p="place" data-arg="${c?c.id:''}">${ic('search',12)} Find places</button><button class="chip" data-act="tpl" data-d="${d}" data-k="slow">Slow day</button></div>`}
+      ${og.length?`<details class="agopts"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
+  return h+'</div>'}
 
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
@@ -123,7 +139,7 @@ function initItinDrag(){let D=null;
     if(e.target.dataset.mt){const i=T.items.find(x=>x.id===e.target.dataset.mt);change(()=>i.t=e.target.value||null,{text:'changed the time of '+i.title})}});
 }
 Object.assign(ACT,{
-  itin:()=>{UI.open=!UI.open;render()},
+  itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
   goday:t=>{UI.day=+t.dataset.d;if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
