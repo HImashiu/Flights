@@ -1183,6 +1183,40 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .strk .sln{position:absolute;bottom:7px;height:3px;border-radius:2px;z-index:1;box-sizing:border-box;border:0 solid transparent;border-left-width:2px;border-right-width:2px;background-clip:padding-box!important;pointer-events:none}
 .rscrub .strk .sln{bottom:6px;border-left-width:1.5px;border-right-width:1.5px}
 
+/* ---- timeline bars under each city, in the strip's language ---- */
+.rtl{height:18px;border-radius:6px;background:#F1F2F4 repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 1px),rgba(255,255,255,.9) calc(100%/var(--n) - 1px) calc(100%/var(--n)));background-clip:padding-box}
+.rtl .gbar{top:0;height:18px;border:0;border-radius:6px;box-sizing:border-box;background:var(--c);background-clip:padding-box;border:0 solid transparent;border-left-width:1.5px;border-right-width:1.5px;box-shadow:none;color:#fff;transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1),box-shadow .18s,transform .18s}
+.rtl .gbar::before{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:inset 0 0 0 .5px rgba(16,24,40,.08),inset 0 1px 0 rgba(255,255,255,.22)}
+.rtl .gbar.fx{background:color-mix(in srgb,var(--c) 32%,#fff);background-clip:padding-box}
+.rtl .gbar[data-drag=cmove]{cursor:grab}
+.rtl .gbar.dragging{transition:none;cursor:grabbing;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 45%,transparent),0 1px 3px rgba(16,24,40,.18);z-index:3}
+.rtl .gbar .tsh{top:50%;bottom:auto;height:8px;margin-top:-4px;width:2.5px;right:4px;border-radius:2px;background:#fff;opacity:.85}
+.rtl .gbar .tsh::after{content:"";position:absolute;inset:-10px -12px -10px -8px}
+.rstop{row-gap:7px}
+.rtl{flex-basis:auto;width:calc(100% + 36px);margin-left:-36px}
+
+/* ---- strip v3: bigger, one line of city bars with names inside, bright only under the window ---- */
+.strk{height:62px;border-radius:14px}
+.strk .scd{padding-top:7px}
+.strk .scd b{font-size:14px}.strk .scd small{font-size:10px}
+.strk .sln{display:none}
+.slns{position:absolute;left:0;right:0;bottom:6px;height:16px;z-index:1;pointer-events:none;opacity:.38;transition:clip-path .22s cubic-bezier(.3,.7,.2,1)}
+.slns.hi{opacity:1}
+.sthumb.drag~.slns.hi,.strk:has(.swin.drag) .slns.hi{transition:none}
+.slns .sln{display:flex;position:absolute;bottom:0;height:16px;border-radius:5px;box-sizing:border-box;border:0 solid transparent;border-left-width:2px;border-right-width:2px;background:var(--c);background-clip:padding-box;align-items:center;justify-content:center;overflow:hidden}
+.slns .sln span{color:#fff;font-size:11px;font-weight:700;letter-spacing:.01em;white-space:nowrap;line-height:1}
+.sthumb::before{inset:3px 1px}
+.swin .sh{height:18px;margin-top:-17px}
+/* phone */
+.rscrub .strk{height:56px;border-radius:13px}
+.rscrub .strk .scd{padding-top:6px}
+.rscrub .strk .scd b{font-size:13.5px}.rscrub .strk .scd small{font-size:9px}
+.rscrub .slns{bottom:5px;height:15px}.rscrub .slns .sln{height:15px;border-radius:4.5px;border-left-width:1.5px;border-right-width:1.5px}
+.rscrub .slns .sln span{font-size:10px}
+.rscrub .sthumb::before{inset:3px .5px}
+.rscrub .swin .sh{height:16px;margin-top:-15px}
+.slab{display:none!important}
+
 </style>
 </head>
 <body>
@@ -2252,7 +2286,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='9b9d5821af5e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='c9298d0decb0';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -2453,18 +2487,18 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
 // the day strip: days on a grey track, the chosen days under a white thumb; each city one joined colour line; names placed where they fit whole
 let SCRUBF=null;const scrubW=(t,px)=>{if(!SCRUBF){SCRUBF=document.createElement('canvas').getContext('2d')}SCRUBF.font=`600 ${px}px ${getComputedStyle(document.body).fontFamily}`;return SCRUBF.measureText(t).width};
 function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')return [UI.day,1];if(UI.scope==='city'){const c=cityOnDay(UI.day);return [st[c.id],c.nights+1]}if(UI.scope==='trip')return [1,n];return UI.win}
-function scrubMark(k,s,len){$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len)})}
+function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(0 ${(n-(s+len-1))*CW}px 0 ${(s-1)*CW}px)`}
+const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
+const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
   let h='<div class="strk">';for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
     const cls=['scd',d>=s&&d<s+len?'in':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
-  for(let d=1;d<=n;){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;h+=`<i class="sln" style="left:${(d-1)*CW}px;width:${(e-d+1)*CW}px;background:${c?c.color:'#e5e7eb'}"></i>`;d=e+1}
-  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div><div class="slab">`;
-  // names: centred on the city when they fit, else from its first day into free room; never cut, never over another name
-  const px=W?9.5:10.5,LH=W?13:15;const ends=[-1e9,-1e9];let rows=1;const cs=T.cities.filter(c=>!c.travel);
-  cs.forEach(c=>{const x0=(st[c.id]-1)*CW,span=Math.max(1,c.nights+(c.nights?0:1))*CW,tw=scrubW(c.name,px)+2;let x=tw<=span-4?x0+(span-tw)/2:x0+3;x=Math.min(x,w-tw);
-    const r=x>=ends[0]+6?0:x>=ends[1]+6?1:-1;if(r<0)return;ends[r]=x+tw;rows=Math.max(rows,r+1);h+=`<span style="left:${x}px;top:${r*LH}px;color:${c.color}">${esc(c.name)}</span>`});
-  return h.replace('<div class="slab">',`<div class="slab" style="height:${rows*LH+2}px">`)+'</div>'}
+  {const px=W?10:11;let L='';for(let d=1;d<=n;){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;const sw=(e-d+1)*CW-4;const nm=c?(c.travel?'':c.name):'';
+    const lab=!nm?'':scrubW(nm,px)<=sw-8?nm:scrubW(cityCode(c),px)<=sw-4?cityCode(c):'';L+=`<i class="sln" style="left:${(d-1)*CW}px;width:${(e-d+1)*CW}px;--c:${c?c.color:'#e5e7eb'}"><span>${esc(lab)}</span></i>`;d=e+1}
+   h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(0 ${(n-(s+len-1))*CW}px 0 ${(s-1)*CW}px)">${L}</div>`}
+  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div>`;
+  return h}
 function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${k+1}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
@@ -2513,7 +2547,7 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
     const dates=c.travel?(c.id==='out'?D(s)+' – '+fmtDay(s+1,{weekday:'short',day:'numeric',month:'short'}):fmtDay(s,{weekday:'short',day:'numeric',month:'short'})):D(s)+' – '+fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'});
     const tot=cityEach(c);const nd=c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',11,2.3)}</span>`:`<span class="rnd" style="--c:${c.color}"></span>`;
     const right=c.fixed||c.travel?'<span class="rfx">fixed</span>':`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(c.name)}">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(c.name)}">${ic('plus',12,2.6)}</button></span>`;
-    const w=Math.max(c.nights,c.travel?1:.5);const bar=`<div class="rtl"><span class="gbar" style="left:${(s-1)/n*100}%;width:calc(${w/n*100}% - 3px);background:${c.color}26;color:${c.color}"${c.fixed||c.travel?'':` data-drag="cmove" data-id="${c.id}"`} data-act="opencity" data-id="${c.id}">${c.fixed||c.travel?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>`;
+    const w=Math.max(c.nights,c.travel?1:.5);const bar=`<div class="rtl"><span class="gbar${c.fixed||c.travel?' fx':''}" style="left:${(s-1)/n*100}%;width:${w/n*100}%;--c:${c.color}"${c.fixed||c.travel?'':` data-drag="cmove" data-id="${c.id}"`} data-act="opencity" data-id="${c.id}">${c.fixed||c.travel?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>`;
     h+=`<div class="rswp" data-rc="${c.id}" data-city-row="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="opencity" data-id="${c.id}"><b>${esc(c.name)}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}${bar}</div></div>`});
   h+='</div>';
   h+=`<div class="rgr"><label class="fd"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div>`;
