@@ -5,7 +5,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = lambda name: os.path.join(here, 'src', name)
 s = open(src('template.html'), encoding='utf-8').read()
 airports = open(src('ap.json'), encoding='utf-8').read().replace('</', '<\\/')
-world = open(src('countries-110m.json'), encoding='utf-8').read()
+world = open(src('countries-50m.json'), encoding='utf-8').read()
 seed = {"currency": "COP", "k": 53548.33, "kCur": "COP", "flights": [
     {"id": "s1", "mode": "flight", "ref": "", "from": "BOG", "to": "MAD", "date": "", "fno": "", "price": "", "opt": "Via Madrid"},
     {"id": "s2", "mode": "flight", "ref": "", "from": "MAD", "to": "PEK", "date": "", "fno": "", "price": "", "opt": "Via Madrid"},

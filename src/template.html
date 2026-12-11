@@ -31,6 +31,7 @@ input:hover,select:hover{border-color:var(--bd)}
 input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(19,131,109,.15)}
 input[type=date]{color-scheme:light}
 input.bad{border-color:#d4513d;box-shadow:0 0 0 3px rgba(212,81,61,.12)}
+.hint.flash{color:var(--acc)}
 .hint.err{color:#c5221f}
 .hint{font-size:12px;font-weight:400;color:var(--mute);min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .full{grid-column:1/-1}
@@ -58,6 +59,20 @@ button.icon svg{width:17px;height:17px}
 .cal-nav:hover{background:#f1f3f4}
 .cal-nav:disabled{opacity:.35;cursor:default}
 .cal-f{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #e8eaed;margin-top:10px;padding-top:10px}
+.live{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
+.live[hidden]{display:none}
+.live-h{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;font-weight:600;font-size:14.5px}
+.live-h button{margin-left:auto}
+.live-msg{padding:4px 16px 16px;color:var(--mute);font-size:13px;line-height:1.5}
+.live-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px 11px 16px;border-top:1px solid var(--line)}
+.live-r img{width:28px;height:28px;object-fit:contain}
+.live-r .t{font-weight:500;font-size:14px}
+.live-r .s{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-r .pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.live-r .pr b{font-weight:600;font-size:14.5px}
+.live-r .pr button{height:30px;padding:0 12px;font-size:12.5px}
+.live-f{padding:10px 16px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.live-f a,.live-f .lnk{color:var(--acc);background:none;border:0;padding:0;height:auto;font-size:12px;cursor:pointer;text-decoration:none}
 .row{display:flex;gap:8px;align-items:center}
 .seg{display:inline-flex;gap:6px;justify-self:start}
 .segb{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--soft);font-size:13px}
@@ -93,6 +108,12 @@ svg#map{width:100%;height:100%;display:block}
 .borders{fill:none;stroke:var(--landline);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
 .coast{display:none}
 .grat{display:none}
+.city circle{fill:#fff;stroke:#5f6368;stroke-width:1.5}
+.city text{font:400 11.5px Roboto,Arial,sans-serif;fill:#5f6368;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.city{cursor:pointer}
+.city:hover circle{fill:var(--acc);stroke:var(--acc)}
+.city:hover text{fill:#202124}
+.cities.train .city circle{stroke:var(--acc)}
 .arc{fill:none;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1.5px 1.5px rgba(32,33,36,.28))}
 .arc.train{stroke-dasharray:5 4;stroke-width:2;stroke-linecap:butt}
 .arc.dim{opacity:.12}
@@ -136,9 +157,10 @@ svg#map{width:100%;height:100%;display:block}
       <label id="milesWrap" style="display:none">Miles<input id="miles" type="number" min="0" step="1" placeholder="35000"></label>
       <label><span id="priceLbl">Price</span><input id="price" type="number" min="0" step="any" placeholder="0"></label>
       <label>Option<input id="opt" list="optl" placeholder="Via Madrid" maxlength="30"></label>
-      <div class="full row"><button class="primary" type="submit" id="submitBtn">Add</button><button type="button" id="cancelEdit" style="display:none">Cancel</button>
+      <div class="full row"><button class="primary" type="submit" id="submitBtn">Add</button><button type="button" id="findBtn">Find flights</button><button type="button" id="cancelEdit" style="display:none">Cancel</button>
         <span style="margin-left:auto" class="row"><label style="flex-direction:row;align-items:center;gap:6px">Currency<select id="cur"><option>EUR</option><option>USD</option><option>MXN</option><option>COP</option><option>ARS</option><option>CLP</option><option>PEN</option><option>GBP</option><option>CNY</option><option>JPY</option></select></label></span></div>
     </form>
+    <div id="live" class="live" hidden></div>
     <datalist id="apl"></datalist><datalist id="stl"></datalist><datalist id="optl"></datalist>
 
     <div class="row" style="margin-top:12px;font-size:12px;color:var(--mute);gap:8px">LifeMiles cost per 1,000 miles<select id="kCur" style="width:84px;height:34px;padding:0 24px 0 10px;font-size:13.5px;background-position:calc(100% - 13px) 15px,calc(100% - 8px) 15px"><option>COP</option><option>USD</option><option>EUR</option></select><input id="k" type="number" min="0" step="any" style="width:100px;height:34px;padding:0 10px;font-size:13.5px"></div>
@@ -244,8 +266,8 @@ function hint(inp,h){const c=parseCode(inp.value);const a=c&&(mode==='train'?(ST
 (function(){const dl=$('stl');for(const a of STATIONS){const o=document.createElement('option');o.value=a[0];o.label=a[1]+' · '+a[3];dl.appendChild(o)}})();
 function setMode(m){mode=m;document.querySelectorAll('.segb').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
   const l=m==='train'?'stl':'apl';$('from').setAttribute('list',l);$('to').setAttribute('list',l);
-  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');
-  ['from','to'].forEach(k=>hint($(k),$(k+'Hint')));}
+  $('from').placeholder=m==='train'?'Station, e.g. BJS':'MAD';$('to').placeholder=m==='train'?'SHH':'PEK';$('fno').placeholder=m==='train'?'G1':'CA908';$('payRow').style.display=m==='train'?'none':'';$('findBtn').style.display=m==='train'?'none':'';if(m==='train')setPay('cash');
+  ['from','to'].forEach(k=>hint($(k),$(k+'Hint')));if(W)drawCities();}
 document.querySelectorAll('.segb').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);$('from').focus()});
 let autoPrice=false;
 function autoFare(){if(mode!=='train')return;const a=parseCode($('from').value),b=parseCode($('to').value);const fr=a&&b&&fareFor(a,b);
@@ -375,6 +397,49 @@ function closeCal(){cal.hidden=true}
 $('date').addEventListener('click',openCal);$('date').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();openCal()}});
 cal.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCal();$('date').focus()}});
 document.addEventListener('mousedown',e=>{if(!cal.hidden&&!cal.contains(e.target)&&e.target!==$('date'))closeCal()});
+// ---------- live flight search (Google Flights data through your SerpApi relay) ----------
+const LIVE_DEFAULT='';const LIVEKEY=LS+'.live';
+function liveUrl(){try{return localStorage.getItem(LIVEKEY)||LIVE_DEFAULT}catch(e){return LIVE_DEFAULT}}
+const fmtDur=m=>m==null?'':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');
+const hm=t=>{const m=(t||'').match(/(\d{1,2}):(\d{2})/);if(!m)return t||'';return new Date(2000,0,1,+m[1],+m[2]).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+const dayOf=t=>{const m=(t||'').match(/^(\d{4}-\d{2}-\d{2})/);return m?new Date(m[1]+'T00:00'):null};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function liveStart(title){const b=$('live');b.innerHTML='';b.hidden=false;const h=el('div','live-h');h.appendChild(el('span',null,title));
+  const x=el('button','ghost icon');x.type='button';x.title='Close';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=()=>{b.hidden=true};h.appendChild(x);b.appendChild(h);return b}
+function liveSetup(again){const b=liveStart('Connect live flight search');
+  b.appendChild(el('div','live-msg','Live search uses Google Flights data through your own SerpApi relay, so your key stays private. Set it up once (README → “Live flight search”), then paste the relay link here:'));
+  const r=el('div','row');r.style.cssText='padding:0 16px 16px';const i=el('input');i.placeholder='https://….workers.dev';i.value=liveUrl();
+  const sv=el('button','primary','Save');sv.type='button';sv.onclick=()=>{const v=i.value.trim();if(!/^https:\/\//.test(v)){i.classList.add('bad');return}try{localStorage.setItem(LIVEKEY,v)}catch(e){}if(again)findFlights();else b.hidden=true};
+  r.append(i,sv);b.appendChild(r);i.focus()}
+async function findFlights(){if(mode==='train')return;
+  const from=parseCode($('from').value),to=parseCode($('to').value);hint($('from'),$('fromHint'));hint($('to'),$('toHint'));
+  if(!from||!to){(!from?$('from'):$('to')).focus();return}
+  const date=$('date').dataset.iso;if(!date){openCal();return}
+  const url=liveUrl();if(!url){liveSetup(true);return}
+  const d0=new Date(date+'T00:00');const title=from+' → '+to+' · '+d0.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  const b=liveStart(title);const wait=el('div','live-msg','Searching Google Flights…');b.appendChild(wait);
+  let d;try{const r=await fetch(url+(url.includes('?')?'&':'?')+new URLSearchParams({from,to,date,currency:state.currency}));d=await r.json();if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status))}
+  catch(e){wait.textContent=(e instanceof TypeError)?'Could not reach your relay. Live search works on the GitHub page (it is blocked inside claude.ai), and the relay link must be right.':'Search failed: '+String(e.message||e).slice(0,160);
+    const f=el('div','live-f');const ch=el('button','lnk','Change relay link');ch.type='button';ch.onclick=()=>liveSetup(true);f.appendChild(ch);b.appendChild(f);return}
+  wait.remove();const list=d.flights||[];
+  if(!list.length)b.appendChild(el('div','live-msg','No flights found for this day. Try another date or a nearby airport.'));
+  for(const o of list){const segs=o.flights||[];if(!segs.length)continue;const first=segs[0],last=segs[segs.length-1];
+    const row=el('div','live-r');const img=el('img');img.alt='';if(/^https:\/\//.test(first.logo||''))img.src=first.logo;row.appendChild(img);
+    const mid=el('div');const a=dayOf(first.dep),z=dayOf(last.arr);const plus=a&&z?Math.round((z-a)/864e5):0;
+    mid.appendChild(el('div','t',hm(first.dep)+' – '+hm(last.arr)+(plus>0?' +'+plus:'')));
+    const airlines=[...new Set(segs.map(x=>x.airline).filter(Boolean))].join(', ');
+    const lay=o.layovers||[];const stops=lay.length?lay.length+' stop'+(lay.length>1?'s':'')+' · '+lay.map(l=>l.id).filter(Boolean).join(', '):'Nonstop';
+    mid.appendChild(el('div','s',airlines));mid.appendChild(el('div','s',fmtDur(o.total_duration)+' · '+stops));row.appendChild(mid);
+    const pr=el('div','pr');pr.appendChild(el('b',null,o.price!=null?fmtIn(o.price,d.currency||state.currency):'—'));
+    const add=el('button','primary','Add');add.type='button';add.onclick=()=>{
+      $('fno').value=segs.map(x=>x.number).filter(Boolean).join(' / ');setPay('cash');
+      let v=o.price;if(v!=null&&d.currency&&d.currency!==state.currency){const c=conv(v,d.currency,state.currency);v=c==null?v:Math.round(c)}
+      $('price').value=v==null?'':v;b.hidden=true;$('f').requestSubmit()};
+    pr.appendChild(add);row.appendChild(pr);b.appendChild(row)}
+  const f=el('div','live-f');f.appendChild(el('span',null,'Google Flights prices via SerpApi'+(d.cached?' · saved search, up to 6 h old':'')));
+  if(/^https:\/\//.test(d.search_url||'')){const g=el('a',null,'Open in Google Flights');g.href=d.search_url;g.target='_blank';g.rel='noopener';f.appendChild(g)}
+  const ch=el('button','lnk','Relay settings');ch.type='button';ch.onclick=()=>liveSetup(false);f.appendChild(ch);b.appendChild(f)}
+$('findBtn').onclick=findFlights;
 // ---------- saving ----------
 let timer=null;
 function setSave(t){$('save').textContent=t}
@@ -394,8 +459,34 @@ const CO={...LAND.objects.countries,geometries:LAND.objects.countries.geometries
 const land=topojson.merge(LAND,CO.geometries);const borders=topojson.mesh(LAND,CO,(a,b)=>a!==b);
 const gLand=gWorld.append('path').attr('class','land');const gCoast=gWorld.append('path').attr('class','coast');const gGrat=gWorld.append('path').attr('class','borders');
 function setProj(){proj.rotate([rotLon||0,0]).center([0,24]).scale(W/(2*Math.PI)).translate([W/2,H/2])}
-function drawBase(){copies[0].attr('x',-W);copies[1].attr('x',W);gLand.attr('d',path(land));gCoast.attr('d',path(land));gGrat.attr('d',path(borders))}
-const gArcs=gWorld.append('g');const gApt=gWorld.append('g');
+function drawBase(){if(typeof drawCities==='function')drawCities();copies[0].attr('x',-W);copies[1].attr('x',W);gLand.attr('d',path(land));gCoast.attr('d',path(land));gGrat.attr('d',path(borders))}
+const gCities=gWorld.append('g').attr('class','cities');const gArcs=gWorld.append('g');const gApt=gWorld.append('g');
+// Places to show and click on the map: [name, lat, lon, tier] (tier 1 always labelled, tier 2 when zoomed in)
+const CITIES=[['Beijing',39.90,116.40,1],['Shanghai',31.23,121.47,1],['Guangzhou',23.13,113.26,1],['Shenzhen',22.54,114.06,2],['Hong Kong',22.32,114.17,1],
+['Chengdu',30.57,104.07,1],['Chongqing',29.56,106.55,1],["Xi'an",34.34,108.94,1],['Hangzhou',30.27,120.16,2],['Suzhou',31.30,120.58,2],['Nanjing',32.06,118.80,2],
+['Wuhan',30.59,114.31,1],['Changsha',28.23,112.94,2],['Kunming',25.04,102.71,1],['Guilin',25.27,110.29,1],['Xiamen',24.48,118.09,2],['Qingdao',36.07,120.38,2],
+['Harbin',45.80,126.53,2],['Lhasa',29.65,91.17,1],['Zhangjiajie',29.12,110.48,2],['Lijiang',26.86,100.23,2],['Dali',25.61,100.27,2],['Huangshan',29.71,118.34,2],
+['Luoyang',34.62,112.45,2],['Pingyao',37.20,112.18,2],['Tianjin',39.34,117.36,2],['Zhengzhou',34.75,113.63,2],['Guiyang',26.65,106.63,2],['Nanning',22.82,108.32,2],
+['Urumqi',43.83,87.62,2],['Lanzhou',36.06,103.83,2],['Datong',40.08,113.30,2],['Shenyang',41.80,123.43,2],['Dalian',38.91,121.61,2],['Sanya',18.25,109.51,2],['Macau',22.20,113.54,2],
+['Tokyo',35.68,139.69,1],['Osaka',34.69,135.50,1],['Kyoto',35.01,135.77,2],['Seoul',37.57,126.98,1],['Taipei',25.03,121.57,2],['Bangkok',13.76,100.50,2],['Singapore',1.35,103.82,2],
+['Dubai',25.20,55.27,2],['Doha',25.29,51.53,2],['Istanbul',41.01,28.98,2],['Madrid',40.42,-3.70,1],['Paris',48.86,2.35,2],['London',51.51,-0.13,2],['Frankfurt',50.11,8.68,2],['Amsterdam',52.37,4.90,2],
+['Bogota',4.71,-74.07,1],['Panama City',8.98,-79.52,2],['Mexico City',19.43,-99.13,2],['Houston',29.76,-95.37,2],['Los Angeles',34.05,-118.24,2],['New York',40.71,-74.01,2],['Lima',-12.05,-77.04,2],['Sao Paulo',-23.55,-46.63,2],['San Francisco',37.77,-122.42,2]];
+let lastField='from';['from','to'].forEach(k=>$(k).addEventListener('focus',()=>{lastField=k}));
+function pickCity(c){const f=!$('from').value.trim()?'from':!$('to').value.trim()?'to':lastField;
+  $(f).value=c[0];hint($(f),$(f+'Hint'));autoFare();lastField=f==='from'?'to':'from';const st=$(f+'Hint');st.classList.add('flash');setTimeout(()=>st.classList.remove('flash'),700)}
+const TIER1=new Set(CITIES.filter(c=>c[3]===1).map(c=>c[0]));
+let declTimer=0;function declutter(){cancelAnimationFrame(declTimer);declTimer=requestAnimationFrame(()=>{const boxes=[];
+  gApt.selectAll('.apt').each(function(d){const p=curT.apply(proj([d.lon,d.lat]));boxes.push([p[0]-10,p[1]-10,p[0]+12+(d.city||d.code).length*7,p[1]+10])});
+  const items=[];gCities.selectAll('.city').each(function(d){if(this.style.display==='none')return;items.push({n:this,d})});
+  items.sort((a,b)=>a.d[3]-b.d[3]);
+  for(const it of items){const p=curT.apply(proj([it.d[2],it.d[1]]));const w=(it.d[4]||it.d[0]).length*6.3;const bx=[p[0]+4,p[1]-8,p[0]+8+w,p[1]+7];
+    const out=p[0]<0||p[0]>W||p[1]<0||p[1]>H;const hit=out||boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]);
+    it.n.querySelector('text').style.display=hit?'none':'';if(!hit)boxes.push(bx)}})}
+function drawCities(){const list=mode==='train'?[...ST.values()].map(s=>[s.name,s.lat,s.lon,TIER1.has(s.city)&&!/West|North|East/.test(s.name)?1:2,s.city]):CITIES;
+  const sel=gCities.classed('train',mode==='train').selectAll('.city').data(list,d=>mode+d[0]);sel.exit().remove();
+  const en=sel.enter().append('g').attr('class','city');en.append('circle').attr('r',3.5);en.append('text').attr('x',6).attr('y',4);en.append('title');
+  en.on('click',(ev,d)=>{ev.stopPropagation();pickCity(d)});
+  en.merge(sel).attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')').each(function(d){const g=d3.select(this);g.select('text').text(d[4]||d[0]);g.select('title').text(d[0]+': click to use as From / To')});declutter()}
 let W=0,H=0,curK=1;
 let curT=d3.zoomIdentity,TAGS=[];
 function placeTags(){const done=[];
@@ -404,7 +495,7 @@ function placeTags(){const done=[];
     const w=t.el.offsetWidth||120,h=t.el.offsetHeight||44;let x=Math.min(W-w/2-8,Math.max(w/2+8,p[0])),y=Math.max(h+18,p[1]-6);
     for(let n=0;n<12;n++){const hit=done.find(o=>Math.abs(o.x-x)<(o.w+w)/2+4&&Math.abs(o.y-y)<(o.h+h)/2+4);if(!hit)break;y=hit.y-(hit.h+h)/2-6}
     done.push({x,y,w,h});t.el.style.left=x+'px';t.el.style.top=y+'px'}}
-const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;gRoot.attr('transform',ev.transform);curK=ev.transform.k;gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');placeTags()});
+const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;gRoot.attr('transform',ev.transform);curK=ev.transform.k;gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');gCities.selectAll('.city').attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')');placeTags();declutter()});
 svg.call(zoom);
 let rotLon=null;
 function bestRotation(G){const lines=[];G.forEach(g=>{if(focus&&g.name!==focus)return;g.flights.forEach(f=>{const a=P(f,'from'),b=P(f,'to');if(a&&b)lines.push([[a.lon,a.lat],[b.lon,b.lat]])})});
@@ -427,7 +518,7 @@ function drawRoutes(G){lastG=G;if(!W)return;
     .attr('stroke',d=>d.g.color).classed('dim',d=>focus&&focus!==d.g.name)
     .each(function(d){d3.select(this).selectAll('title').data([0]).join('title').text(optLabel(d.g.name)+': '+d.f.from+' → '+d.f.to+(d.f.fno?' '+d.f.fno:'')+(d.f.date?' · '+d.f.date:'')+(d.f.price!==''?' · '+money(+d.f.price):''))});
   if(focus)gArcs.selectAll('path').filter(d=>d.g.name===focus).raise();
-  const A=[...apts.values()];const as=gApt.selectAll('.apt').data(A,d=>d.key);as.exit().remove();
+  const A=[...apts.values()];gCities.selectAll('.city').style('display',d=>A.some(a=>km(a,{lat:d[1],lon:d[2]})<40)?'none':null);setTimeout(declutter,0);const as=gApt.selectAll('.apt').data(A,d=>d.key);as.exit().remove();
   const en=as.enter().append('g').attr('class','apt');en.append('circle').attr('r',9);en.append('path').attr('d','M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z').attr('fill','#fff').attr('transform','translate(-6.6,-6.6) scale(.55)');en.append('text').attr('x',13).attr('y',4.5);en.append('title');
   const m=en.merge(as);m.attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');
   m.select('circle').attr('fill',d=>{const g=G.find(g=>d.colors.has(g.name));return d.colors.size>1?'#16191a':(g?g.color:'#888')}).style('opacity',d=>focus&&!d.colors.has(focus)?.25:1);
