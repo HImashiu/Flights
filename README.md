@@ -1,20 +1,43 @@
 # Flights · trip planner
 
-A simple planner for comparing trip options: add flights and high-speed trains, group them into options (e.g. "Via Madrid", "Via Japan"), and see total prices side by side on a map.
+A shared planner for the China + Japan trip (leaving Bogotá Sun 4 Jul 2027): a map of the whole trip,
+an itinerary you edit by dragging, and a trip sheet that adds up what each person pays.
+Live at https://himashiu.github.io/Flights/ · the first planner is still at `classic.html`.
 
-- **Flights:** type airport codes (3,200+ airports built in). Prices are what you enter; each leg has a "Check price" link to Google Flights.
-- **High-speed trains:** China, Japan and Spain. Reference fares for the main routes fill in automatically. They are approximate, so check them before booking.
-- **LifeMiles:** enter the miles and taxes for a redemption; the leg is costed as miles × your cost per 1,000 miles + taxes, so it compares directly with cash fares.
+## How it works
 
-Your trips are saved in your browser (localStorage).
+- **Map**: cities in order, trains along the real rail tracks (orange), flights (dashed blue). Click a
+  city for what it costs to get there, stay and do things; click a route for its fares. Draw, drop pins,
+  leave notes and add photos with the tools on the left. Click a city's *Open the city* for a street map
+  (OpenStreetMap) of the day, with walk / DiDi / metro between stops and their cost.
+- **Add** (the + button): type anything ("Hotpot 150 CNY D6 19:30", a link), say it with the mic, or open
+  Flight (stops, fetched Google Flights fares, LifeMiles), Train (China/Japan/Spain fares, same ticket
+  cards), Stay (propose, vote, choose), Place (Wikipedia places nearby, with photos), Photos, To-do.
+- **Itinerary** (bottom): Day / Week / City / Trip. Drag items between days and times, drag the end to
+  make them longer, click to edit everything. Rows marked B / C are options: click one to make it the plan.
+  *Trip* shows one row per city: change nights with − / + or by dragging, add or remove cities, and see
+  what getting there, staying and the whole city cost each. A new city is priced automatically
+  (fare tables for trains, distance for flights) until a real ticket is added.
+- **Trip sheet** (right): by place, day, kind or person, with budgets, a shared pot or "Mine", food as a
+  daily allowance or meal by meal, and who owes whom. Hover anything in the itinerary or on the map to see
+  its details here.
+- **Today** (and the phone's Today tab): the next stop, directions (Google Maps, Amap), the name in
+  Chinese for drivers, the day's list. Works offline once opened.
+- **Sharing**: the people button → copy a link with the whole plan, or save/open a file. Opening a shared
+  copy merges it. Live sync is ready but off until the backend is set up: see `docs/BACKEND.md`.
+
+Everything is saved in the browser (localStorage). Prices: COP, CNY, JPY, USD, EUR (rates in Settings).
 
 ## Files
 
-- `index.html`: the built page (served by GitHub Pages).
-- `src/template.html`: the page source.
-- `src/ap.json`: airports, from [OurAirports](https://ourairports.com/data/) (public domain).
-- `src/countries-50m.json`: world map, from [world-atlas](https://github.com/topojson/world-atlas) / Natural Earth (public domain).
-- `build.py`: run `python3 build.py` to rebuild `index.html` after editing the source.
+- `src/app/`: the planner: `shell.html` (page), `app.css`, and scripts (`core.js` data and costs,
+  `map.js`, `main.js`, `sheet.js`, `itin.js`, `panels.js`, `views.js` editor/popups/photos/today,
+  `city.js` street map, `share.js` sharing and sync, `ref.js` train fares, `icons.js`).
+- `build.py`: run `python3 build.py` to rebuild `index.html` (new planner) and `classic.html` (old one).
+- `src/template.html`: the first planner. `src/ap.json` airports ([OurAirports](https://ourairports.com/data/)),
+  `src/rail.json` rail lines (OpenStreetMap, ODbL), `terrain.webp` the map image, `src/countries-*.json` borders.
+- `sw.js`, `manifest.json`: offline use and "add to home screen".
+- `supabase/schema.sql`, `docs/BACKEND.md`: live sync, waiting for your go-ahead.
 
 ## Prices
 

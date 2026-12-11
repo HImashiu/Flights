@@ -1,4 +1,6 @@
-# Rebuilds index.html from src/template.html and the data files.
+# Builds the site from the source files.
+#   index.html   - the trip planner (src/app/*: shell, styles and scripts, all inlined)
+#   classic.html - the first planner (src/template.html), kept as it was
 # Usage: python3 build.py
 import json, os
 here = os.path.dirname(os.path.abspath(__file__))
@@ -31,5 +33,17 @@ if os.path.exists(src('prices.json')):
                 f.update(price=leg['price'], date=leg['date'], fno=leg['airline'].split(',')[0] + ' · ' + stops,
                          ref='Google Flights ' + pr['fetched'])
 s = s.replace('__STATE__', json.dumps(seed).replace('<', '\\u003c')).replace('__AIRPORTS__', airports).replace('__LAND110__', world110).replace('__RAIL__', rail).replace('__LAND__', world)
-open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(s)
-print('index.html', len(s), 'bytes')
+open(os.path.join(here, 'classic.html'), 'w', encoding='utf-8').write(s)
+print('classic.html', len(s), 'bytes')
+
+# ---- the new planner ----
+app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
+ORDER = ['icons', 'ref', 'core', 'map', 'main', 'sheet', 'itin', 'panels', 'views', 'city', 'share']
+js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
+js = js.replace('</script', '<\\/script')
+prices = open(src('prices.json'), encoding='utf-8').read() if os.path.exists(src('prices.json')) else '{"legs":[]}'
+page = app('shell.html')
+for key, val in (('__CSS__', app('app.css')), ('__AIRPORTS__', airports), ('__RAIL__', rail), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
+    page = page.replace(key, val, 1)
+open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(page)
+print('index.html', len(page), 'bytes')

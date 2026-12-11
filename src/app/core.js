@@ -1,0 +1,210 @@
+// ---------- small helpers ----------
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,s=18,sw=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const fmtN=v=>v==null||isNaN(v)?'':Math.round(v).toLocaleString('en-US');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const toMin=t=>{if(!t)return null;const m=String(t).match(/(\d{1,2}):?(\d{2})?/);return m?(+m[1])*60+(+(m[2]||0)):null};
+const toHHMM=m=>m==null?'':String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+const durTxt=m=>m==null?'':(m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' m':''):m+' min');
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+// "2.45M", "850k", "120 cny", "1.234.567" -> number (+ currency if typed)
+function parseAmt(v){let s=String(v??'').trim().toLowerCase();if(!s)return null;let cur=null;
+  const cm=s.match(/\b(cop|cny|rmb|yuan(?:es)?|jpy|yen(?:es)?|usd|eur|euros?|dollars?|d[oó]lares?)\b|[¥$€]/);
+  if(cm){const c=cm[0];cur=/cny|rmb|yuan/.test(c)?'CNY':/jpy|yen/.test(c)?'JPY':/eur|€/.test(c)?'EUR':/usd|dol|\$/.test(c)?'USD':c==='¥'?'CNY':'COP';s=s.replace(cm[0],'')}
+  s=s.replace(/\s/g,'');let mul=1;const m=s.match(/(millones|millon|mill|mil|mm|m|k)$/);if(m){mul=/^(k|mil)$/.test(m[1])?1e3:1e6;s=s.slice(0,-m[1].length)}
+  if(!/^[\d.,]+$/.test(s))return null;const seps=s.match(/[.,]/g)||[];let ip=s,dp='';
+  if(seps.length){const last=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));const after=s.slice(last+1);const mixed=s.includes('.')&&s.includes(',');
+    if(mixed||(seps.length===1&&(after.length!==3||mul>1))){ip=s.slice(0,last);dp=after}}
+  const n=parseFloat(ip.replace(/[.,]/g,'')+(dp?'.'+dp:''));if(isNaN(n))return null;return cur?{v:n*mul,cur}:n*mul}
+
+// ---------- reference places ----------
+const STA=new Map(STATIONS.map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
+// city name -> main station code (for fares and rail paths)
+const CITY_STA={Beijing:'BJS',Shanghai:'SHH',Chengdu:'CDE',Chongqing:'CQN',Guangzhou:'GZS',Shenzhen:'SZN',Tokyo:'TYO',Kyoto:'KYO',Osaka:'OSA','Osaka · Kyoto':'OSA',Nagoya:'NGY',Hiroshima:'HIJ',Fukuoka:'FUK',Sendai:'SDJ',Kanazawa:'KNZ'};
+const CITY_AP={Beijing:'PEK',Shanghai:'PVG',Chengdu:'TFU',Chongqing:'CKG',Guangzhou:'CAN',Shenzhen:'SZX',Tokyo:'NRT','Osaka · Kyoto':'KIX',Osaka:'KIX',Kyoto:'KIX',Bogotá:'BOG',Madrid:'MAD',Xian:'XIY',"Xi'an":'XIY',Guilin:'KWL',Hangzhou:'HGH',Fukuoka:'FUK',Sapporo:'CTS',Seoul:'ICN','Hong Kong':'HKG'};
+// Quick-pick cities with coordinates, so adding a city needs no lookup.
+const KNOWN_CITIES=[['Beijing','China',39.9042,116.4074],['Shanghai','China',31.2304,121.4737],['Chengdu','China',30.5728,104.0665],['Chongqing','China',29.563,106.5516],['Guangzhou','China',23.1291,113.2644],['Shenzhen','China',22.5431,114.0579],["Xi'an",'China',34.3416,108.9398],['Hangzhou','China',30.2741,120.1551],['Guilin','China',25.2736,110.29],['Zhangjiajie','China',29.117,110.479],['Hong Kong','China',22.3193,114.1694],['Osaka · Kyoto','Japan',34.6937,135.5023],['Tokyo','Japan',35.6895,139.6917],['Kyoto','Japan',35.0116,135.7681],['Osaka','Japan',34.6937,135.5023],['Hiroshima','Japan',34.3853,132.4553],['Fukuoka','Japan',33.5904,130.4017],['Nagoya','Japan',35.1815,136.9066],['Sapporo','Japan',43.0618,141.3545],['Seoul','South Korea',37.5665,126.978]];
+const CCOL=['#0891B2','#E8590C','#16A34A','#CA8A04','#4F46E5','#BE123C','#DB2777','#7C3AED','#0D9488','#9333EA','#B45309'];
+
+// ---------- kinds ----------
+const KIND={
+ flight:{n:'Flight',icon:'plane',bg:'#DBEAFE',fg:'#1E40AF',cat:'Flights'},
+ train:{n:'Train',icon:'train',bg:'#FFEDD5',fg:'#C2410C',cat:'Trains'},
+ ride:{n:'Ride',icon:'taxi',bg:'#FEF3C7',fg:'#92400E',cat:'Rides'},
+ stay:{n:'Stay',icon:'bed',bg:'#EDE9FE',fg:'#6D28D9',cat:'Stays'},
+ food:{n:'Food',icon:'food',bg:'#FCE7F3',fg:'#BE185D',cat:'Food'},
+ place:{n:'Place',icon:'sight',bg:'#DCFCE7',fg:'#15803D',cat:'Sights'},
+ walk:{n:'Walk',icon:'walk',bg:'#DCFCE7',fg:'#15803D',cat:'Sights'},
+ shop:{n:'Shopping',icon:'bag',bg:'#FDF2F8',fg:'#BE185D',cat:'Sights'},
+ photo:{n:'Photo',icon:'cam',bg:'#FDF2F8',fg:'#BE185D',cat:'Photos'},
+ idea:{n:'Idea',icon:'idea',bg:'#FEF9C3',fg:'#854D0E',cat:'Ideas'},
+ note:{n:'Note',icon:'note',bg:'#F3F4F6',fg:'#374151',cat:'Ideas'},
+ other:{n:'Other',icon:'wallet',bg:'#F3F4F6',fg:'#374151',cat:'Ideas'}};
+const STATUS={idea:['Idea','#F3F4F6','#4b5563'],option:['Option','#FFF7ED','#C2410C'],chosen:['Chosen','#ECFDF5','#047857'],booked:['Booked','#DBEAFE','#1E40AF'],paid:['Paid','#111827','#fff']};
+const PCOL=[['#FFEDD5','#9A3412'],['#DBEAFE','#1E40AF'],['#DCFCE7','#166534'],['#F3E8FF','#6B21A8'],['#FCE7F3','#9D174D'],['#E0F2FE','#075985']];
+
+// ---------- the starting trip (everything here can be changed in the page) ----------
+function seedTrip(){
+  const P=typeof PRICES!=='undefined'?PRICES:{legs:[]};const leg=(f,t)=>(P.legs||[]).find(l=>l.from===f&&l.to===t)||{};
+  const c=(id,name,country,lat,lon,nights,color,budget,extra={})=>({id,name,country,lat,lon,nights,color,budget,...extra});
+  const cities=[
+    c('out','Bogotá → Beijing','',4.7016,-74.1469,1,'#2563EB',null,{fixed:true,travel:true}),
+    c('bj','Beijing','China',39.9042,116.4074,1,'#0891B2',null),
+    c('sh','Shanghai','China',31.2304,121.4737,2,'#E8590C',3000000),
+    c('cd','Chengdu','China',30.5728,104.0665,2,'#16A34A',null),
+    c('cq','Chongqing','China',29.563,106.5516,1,'#CA8A04',null),
+    c('gz','Guangzhou','China',23.1291,113.2644,2,'#4F46E5',null),
+    c('ky','Osaka · Kyoto','Japan',34.6937,135.5023,3,'#BE123C',null),
+    c('tk','Tokyo','Japan',35.6895,139.6917,3,'#DB2777',null),
+    c('home','Fly home','',4.7016,-74.1469,0,'#2563EB',null,{fixed:true,travel:true})];
+  const L1=leg('BOG','MAD'),L2=leg('MAD','PEK'),L3=leg('BOG','NRT'),L4=leg('NRT','PEK');
+  const it=(o)=>Object.assign({id:uid(),kind:'idea',title:'',city:null,dOff:null,t:null,dur:60,price:null,cur:'COP',per:'each',who:null,status:'idea',by:'A',votes:[],comments:[],photos:[],at:Date.now()},o);
+  const items=[
+    it({kind:'flight',title:'Bogotá → Madrid',city:'out',dOff:0,t:'17:00',dur:L1.minutes||580,price:L1.price||2450650,from:'BOG',to:'MAD',sub:(L1.airline||'Iberia')+' · '+(L1.numbers||'IB 156')+' · nonstop',air:'IB',grp:'out',alt:'A',status:'option',by:'A',src:'Google Flights '+(P.fetched||'')}),
+    it({kind:'flight',title:'Madrid → Beijing',city:'out',dOff:0,t:'13:30',dur:L2.minutes||1010,price:L2.price||2376458,from:'MAD',to:'PEK',sub:(L2.airline||'Turkish Airlines')+' · '+(L2.numbers||'TK 1360 / TK 196')+' · 1 stop',air:'TK',grp:'out',alt:'A',status:'option',by:'A',dayShift:1,src:'Google Flights '+(P.fetched||'')}),
+    it({kind:'flight',title:'Bogotá → Tokyo',city:'out',dOff:0,t:'10:00',dur:L3.minutes||2135,price:L3.price||5279777,from:'BOG',to:'NRT',sub:(L3.airline||'Qatar Airways')+' · 2 stops',air:'QR',grp:'out',alt:'B',status:'option',by:'C'}),
+    it({kind:'flight',title:'Tokyo → Beijing',city:'out',dOff:1,t:'14:00',dur:L4.minutes||340,price:L4.price||1439037,from:'NRT',to:'PEK',sub:(L4.airline||'Korean Air')+' · 1 stop',air:'KE',grp:'out',alt:'B',status:'option',by:'C'}),
+    it({kind:'train',title:'Beijing → Shanghai',city:'sh',dOff:0,t:'08:00',dur:258,price:626,cur:'CNY',from:'BJS',to:'SHH',sub:'G train · 2nd class · 1,310 km',grp:'bjsh',alt:'A',status:'chosen',by:'A',votes:['A','C']}),
+    it({kind:'train',title:'Beijing → Shanghai · sleeper',city:'bj',dOff:1,t:'20:30',dur:720,price:304,cur:'CNY',from:'BJS',to:'SHH',sub:'Overnight · hard sleeper · saves a hotel night',grp:'bjsh',alt:'B',status:'option',by:'B',votes:['B'],comments:[{by:'B',at:Date.now()-36e5,text:'Then we keep Day 3 for the Great Wall?'},{by:'A',at:Date.now()-3e6,text:'Yes, but no shower that night.'}]}),
+    it({kind:'ride',title:'DiDi Hongqiao → hotel',city:'sh',dOff:0,t:'12:35',dur:35,price:53,cur:'CNY',per:'total',sub:'20 km · split by 3',lat:31.194,lon:121.3203,status:'idea',by:'C'}),
+    it({kind:'stay',title:'Family room near Nanjing Rd',city:'sh',dOff:0,t:'14:00',dur:60,price:620,cur:'CNY',per:'night',sub:'Huangpu · 900 m to the Bund',tags:['3 beds','breakfast','free cancel to 1 Jul'],lat:31.236,lon:121.48,grp:'stay-sh',alt:'A',status:'option',by:'C',votes:['A','C'],link:''}),
+    it({kind:'stay',title:'Old-town guesthouse',city:'sh',dOff:0,t:'14:00',dur:60,price:430,cur:'CNY',per:'night',sub:'Next to Yu Garden · 400 m',tags:['2 rooms','no lift','quiet street'],lat:31.226,lon:121.489,grp:'stay-sh',alt:'B',status:'option',by:'B',votes:['B']}),
+    it({kind:'stay',title:'Private room in a hostel',city:'sh',dOff:0,t:'14:00',dur:60,price:360,cur:'CNY',per:'night',sub:'Jing’an · metro 2 stops',tags:['3 beds','shared kitchen'],lat:31.229,lon:121.447,grp:'stay-sh',alt:'C',status:'option',by:'A'}),
+    it({kind:'place',title:'Yu Garden',local:'豫园',city:'sh',dOff:0,t:'15:30',dur:120,price:40,cur:'CNY',sub:'Classical garden from 1559 · old town',hours:'09:00–16:30',lat:31.2272,lon:121.4921,status:'idea',by:'B',wiki:'Yu Garden'}),
+    it({kind:'walk',title:'Bund at night',local:'外滩',city:'sh',dOff:0,t:'19:30',dur:90,price:0,sub:'Walk along the river',lat:31.24,lon:121.4904,status:'idea',by:'B',wiki:'The Bund'}),
+    it({kind:'walk',title:'Bund in the morning',local:'外滩',city:'sh',dOff:1,t:'09:30',dur:90,price:0,lat:31.24,lon:121.4904,status:'idea',by:'A'}),
+    it({kind:'place',title:'Shanghai Tower',local:'上海中心大厦',city:'sh',dOff:1,t:'12:00',dur:90,price:180,cur:'CNY',lat:31.2335,lon:121.5056,status:'idea',by:'C',wiki:'Shanghai Tower'}),
+    it({kind:'food',title:'Dinner',city:'sh',dOff:1,t:'19:00',dur:90,price:null,status:'idea',by:'A'}),
+    it({kind:'place',title:'Great Wall at Mutianyu',local:'慕田峪长城',city:'bj',dOff:0,t:'09:00',dur:300,price:45,cur:'CNY',lat:40.4319,lon:116.5704,status:'idea',by:'B',wiki:'Mutianyu'}),
+    it({kind:'place',title:'Forbidden City',local:'故宫',city:'bj',dOff:null,price:60,cur:'CNY',lat:39.9169,lon:116.3972,status:'idea',by:'A',wiki:'Forbidden City',sub:'Book 7 days ahead, passport needed'}),
+    it({kind:'flight',title:'Shanghai → Chengdu',city:'cd',dOff:0,t:null,dur:180,price:null,from:'PVG',to:'TFU',status:'idea',by:'A',sub:'or train · 721 CNY · 11 h'}),
+    it({kind:'place',title:'Giant Panda Base',local:'成都大熊猫繁育研究基地',city:'cd',dOff:1,t:'07:30',dur:180,price:55,cur:'CNY',lat:30.7333,lon:104.1464,status:'idea',by:'C',wiki:'Chengdu Research Base of Giant Panda Breeding'}),
+    it({kind:'food',title:'Hotpot',city:'cd',dOff:null,price:120,cur:'CNY',status:'idea',by:'B'}),
+    it({kind:'train',title:'Chengdu → Chongqing',city:'cq',dOff:0,t:'10:00',dur:65,price:154,cur:'CNY',from:'CDE',to:'CQN',sub:'G train · 2nd class',status:'chosen',by:'A'}),
+    it({kind:'place',title:'Hongyadong at night',local:'洪崖洞',city:'cq',dOff:0,t:'20:00',dur:90,price:0,lat:29.563,lon:106.579,status:'idea',by:'B'}),
+    it({kind:'train',title:'Chongqing → Guangzhou',city:'gz',dOff:0,t:'09:00',dur:360,price:583,cur:'CNY',from:'CQN',to:'GZS',sub:'G train · 2nd class',status:'chosen',by:'A'}),
+    it({kind:'place',title:'Canton Tower',local:'广州塔',city:'gz',dOff:1,t:'18:00',dur:120,price:150,cur:'CNY',lat:23.1064,lon:113.3245,status:'idea',by:'C'}),
+    it({kind:'flight',title:'Guangzhou → Osaka',city:'ky',dOff:0,t:'09:30',dur:240,price:600000,from:'CAN',to:'KIX',sub:'China → Japan · estimate',status:'idea',by:'C'}),
+    it({kind:'place',title:'Fushimi Inari',local:'伏見稲荷大社',city:'ky',dOff:1,t:'07:30',dur:150,price:0,lat:34.9671,lon:135.7727,status:'idea',by:'B'}),
+    it({kind:'food',title:'Dotonbori street food',city:'ky',dOff:0,t:'19:00',dur:120,price:3000,cur:'JPY',lat:34.6687,lon:135.5013,status:'idea',by:'A'}),
+    it({kind:'train',title:'Kyoto → Tokyo',city:'tk',dOff:0,t:'10:00',dur:135,price:14170,cur:'JPY',from:'KYO',to:'TYO',sub:'Shinkansen Nozomi · reserved',status:'chosen',by:'B'}),
+    it({kind:'place',title:'Senso-ji',local:'浅草寺',city:'tk',dOff:1,t:'08:00',dur:90,price:0,lat:35.7148,lon:139.7967,status:'idea',by:'A'}),
+    it({kind:'walk',title:'Shibuya Crossing',city:'tk',dOff:1,t:'18:00',dur:60,price:0,lat:35.6595,lon:139.7005,status:'idea',by:'C'}),
+    it({kind:'flight',title:'Tokyo → Bogotá',city:'home',dOff:0,t:'18:00',dur:1500,price:null,from:'NRT',to:'BOG',status:'idea',by:'A',sub:'not searched yet'}),
+    it({kind:'shop',title:'Mall day',city:'sh',dOff:null,price:600000,who:['B'],status:'idea',by:'B',sub:'B wants · somewhere big for clothes and snacks'}),
+    it({kind:'idea',title:'Light show cruise',city:'sh',dOff:null,price:150,cur:'CNY',status:'idea',by:'A'}),
+  ];
+  const todos=[
+    {id:uid(),g:'Papers',title:'China visa for Colombian passports',sub:'Check the rule that applies to you · apply 1–3 months before',who:['A','B','C'],done:{},due:'2027-05-01'},
+    {id:uid(),g:'Papers',title:'Japan entry rule',sub:'Check if a visa is needed for your passport',who:['A','B','C'],done:{},due:'2027-05-01'},
+    {id:uid(),g:'Papers',title:'Passports valid 6 months after return',sub:'',who:['A','B','C'],done:{A:1,B:1,C:1},due:''},
+    {id:uid(),g:'Papers',title:'Travel insurance',sub:'One that covers China and Japan',who:['A','B','C'],done:{},due:'2027-06-01'},
+    {id:uid(),g:'Money and phone',title:'Alipay linked to a card',sub:'Most shops and DiDi take it',who:['A','B','C'],done:{A:1,B:1},due:''},
+    {id:uid(),g:'Money and phone',title:'WeChat Pay linked to a card',sub:'Backup for places without Alipay',who:['A','B','C'],done:{},due:''},
+    {id:uid(),g:'Money and phone',title:'eSIM that works in China',sub:'Roaming eSIMs keep Google, WhatsApp and maps working',who:['A','B','C'],done:{},due:'2027-06-25'},
+    {id:uid(),g:'Tickets · sale dates',title:'12306 account with passport check',sub:'Needed for China trains',who:['A'],done:{A:1},due:''},
+    {id:uid(),g:'Tickets · sale dates',title:'Buy Beijing → Shanghai train',sub:'Sale opens 15 days before the train',who:['A'],done:{},due:'auto:train',ref:'bjsh'},
+    {id:uid(),g:'Tickets · sale dates',title:'China → Japan flight',sub:'Book once the China days are set',who:['C'],done:{},due:''},
+    {id:uid(),g:'Tickets · sale dates',title:'Shinkansen Kyoto → Tokyo',sub:'Seats open 1 month before',who:['B'],done:{},due:''}];
+  return {v:2,name:'China + Japan',start:'2027-07-04',budget:10000000,currency:'COP',
+    rates:{COP:1,CNY:Math.round(4500/7.9*100)/100,JPY:30,USD:4500,EUR:4900},
+    people:[{id:'A',name:'A'},{id:'B',name:'B'},{id:'C',name:'C'}],maybe:2,
+    cities,items,todos,choice:{out:'A',bjsh:'A','stay-sh':'A'},
+    food:{mode:'day',perDay:120000,perDayJp:180000,meals:{b:15000,l:35000,d:70000}},
+    stayRate:{China:150000,Japan:300000},
+    activity:[{by:'C',at:Date.now()-12e4,text:'proposed a stay',ref:null},{by:'A',at:Date.now()-108e5,text:'moved Bund at night to Day 3'}],
+    drawings:[],notes:[],seen:{}}
+}
+
+// ---------- state ----------
+const LS='trip-planner-v2', LSME='trip-planner-me';
+let T=null; // the trip
+let ME=localStorage.getItem(LSME)||'A';
+const UNDO=[];
+function load(){
+  try{const h=location.hash.match(/#trip=([^&]+)/);if(h){/* handled by share.js after load */}}catch(e){}
+  try{const s=localStorage.getItem(LS);if(s)T=JSON.parse(s)}catch(e){}
+  if(!T||T.v!==2)T=seedTrip();
+}
+let saveTimer=null;
+function save(why){
+  T.updated=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){toast('This browser is out of space for photos: remove some, or keep them as links.')}
+  if(typeof SYNC!=='undefined'&&SYNC.push)SYNC.push(T);
+}
+// Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
+function change(fn,log){
+  UNDO.push(JSON.stringify(T));if(UNDO.length>60)UNDO.shift();
+  fn();if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
+  if(T.activity.length>200)T.activity.length=200;
+  save();render();
+}
+function undo(){if(!UNDO.length)return;T=JSON.parse(UNDO.pop());save();render();toast('Undone')}
+
+// ---------- derived: days, dates, money ----------
+const D0=()=>new Date(T.start+'T00:00:00Z');
+const dateOf=n=>new Date(D0().getTime()+(n-1)*864e5);
+const fmtDay=(n,o={weekday:'short',day:'numeric',month:'short'})=>dateOf(n).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+function cityStarts(){let d=1;const out={};for(const c of T.cities){out[c.id]=d;d+=c.nights}return out}
+function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // last day = the day you fly home
+const cityById=id=>T.cities.find(c=>c.id===id);
+function dayOfItem(i){if(i.city==null||i.dOff==null)return null;const s=cityStarts()[i.city];return s==null?null:s+i.dOff}
+function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities){if(st[c.id]<=n)cur=c}return cur}
+function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
+  if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];if(prev&&prev.nights>0||prev)return (prev?prev.name.replace(/ → .*/,''):'')+' → '+arr[arr.length-1].name}
+  return here?here.name:''}
+const rate=c=>T.rates[c]||1;
+const toCOP=(v,c)=>v==null?null:v*rate(c||'COP');
+const nPeople=()=>T.people.length;
+function sharers(i){return i.who&&i.who.length?i.who:T.people.map(p=>p.id)}
+// cost for one person, in COP
+function eachCost(i){if(i.price==null||i.price==='')return null;let v=toCOP(+i.price,i.cur);
+  if(i.per==='night'){const c=cityById(i.city);v=v*(c?Math.max(c.nights,1):1)/sharers(i).length}
+  else if(i.per==='total')v=v/sharers(i).length;
+  return v}
+function totalCost(i){const e=eachCost(i);return e==null?null:e*sharers(i).length}
+// is this item in the plan? (options: only the chosen letter of its group)
+function isChosen(i){return !!i.grp&&(T.choice[i.grp]||'A')===i.alt}
+// in the plan: chosen option of a group, or anything with a day (ideas without a day are not counted)
+function inPlan(i){if(i.grp)return isChosen(i);return dayOfItem(i)!=null}
+// confirmed: in the plan and decided (chosen, booked or paid)
+function confirmed(i){return inPlan(i)&&(i.grp?true:i.status!=='idea')}
+function counts(i){return inPlan(i)}
+function groupItems(g){return T.items.filter(i=>i.grp===g)}
+function altsOf(g){return [...new Set(groupItems(g).map(i=>i.alt))].sort()}
+function altCost(g,a){return groupItems(g).filter(i=>i.alt===a).reduce((s,i)=>s+(eachCost(i)||0),0)}
+function stInfo(i){if(i.grp)return isChosen(i)?(i.status==='booked'||i.status==='paid'?STATUS[i.status]:STATUS.chosen):STATUS.option;return STATUS[i.status]||STATUS.idea}
+function stKey(i){if(i.grp&&!isChosen(i))return 'option';if(i.grp&&isChosen(i)&&!(i.status==='booked'||i.status==='paid'))return 'chosen';return i.status}
+
+// Food, auto: allowance a day, or each meal
+function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities){if(c.travel)continue;const n=Math.max(c.nights,0)+(c===T.cities[T.cities.length-2]?1:0);if(c.country==='Japan')jp+=c.nights;else cn+=c.nights}return {cn,jp}}
+function foodEach(){const f=T.food,{cn,jp}=foodDays();if(f.mode==='day')return cn*f.perDay+jp*f.perDayJp;
+  const m=f.meals;const base=(cn+jp)*(m.b+m.l+m.d);const planned=T.items.filter(i=>i.kind==='food'&&dayOfItem(i)&&i.price!=null).reduce((s,i)=>s+Math.max(0,(eachCost(i)||0)-m.d),0);return base+planned}
+// Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
+function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
+  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*(T.stayRate[c.country]||150000),est:true}}
+// Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
+const isMove=i=>i.kind==='train'||i.kind==='flight';
+function legInto(c){const its=T.items.filter(i=>isMove(i)&&i.city===c.id&&inPlan(i));
+  if(its.length){const pr=its.filter(i=>i.price!=null&&i.price!=='');const v=pr.reduce((s,i)=>s+(eachCost(i)||0),0);
+    if(pr.length)return {v,items:its,label:its.map(i=>i.title).join(' + '),min:its.reduce((s,i)=>s+(i.dur||0),0),est:false,mode:its[0].kind};
+    const prev=T.cities[T.cities.indexOf(c)-1];const f=prev&&!prev.travel&&!c.travel&&refFare(prev,c);
+    return f?{v:f.cop,items:its,label:f.label,est:true,min:f.min,mode:f.mode}:{v:null,items:its,label:'not priced yet',est:false,mode:its[0].kind}}
+  const idx=T.cities.indexOf(c),prev=T.cities[idx-1];if(!prev||prev.travel||c.travel)return {v:null,items:[],label:c.travel?'not priced yet':'',est:true};
+  const f=refFare(prev,c);return f?{v:f.cop,items:[],label:f.label,est:true,min:f.min,mode:f.mode}:{v:null,items:[],label:'no fare yet',est:true}}
+function refFare(a,b){const sa=CITY_STA[a.name],sb=CITY_STA[b.name];const pr=x=>(x[0]===sa&&x[1]===sb)||(x[0]===sb&&x[1]===sa);
+  const r=sa&&sb&&FARES.find(pr);const t=sa&&sb&&(ETA[sa+'-'+sb]||ETA[sb+'-'+sa]);
+  if(r)return {cop:toCOP(r[2],r[3]),cur:r[3],amt:r[2],label:'Train '+(r[3]==='JPY'?'Shinkansen':'G')+' · '+(t?durTxt(t):'')+' · '+r[2].toLocaleString()+' '+r[3],min:t,mode:'train'};
+  if(a.country===b.country&&a.lat){const d=km(a,b);if(a.country==='China'&&d<1500){const amt=Math.round(d*.5/5)*5;return {cop:toCOP(amt,'CNY'),label:'Train · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/250*60),mode:'train'}}
+    if(a.country==='Japan'&&d<1000){const amt=Math.round(d*33/10)*10;return {cop:toCOP(amt,'JPY'),label:'Shinkansen · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/220*60),mode:'train'}}}
+  if(a.lat){const d=km(a,b);return {cop:Math.round((250000+d*180)/1000)*1000,label:'Flight · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/700*60+90),mode:'flight'}}
+  return null}
+// Whole trip for one person (ME): moves between cities, stays, food, and everything else in the plan
+function tripEach(who=ME){const r={moves:0,stays:0,food:foodEach(),other:0,est:0,unpriced:0};
+  for(const c of T.cities){const L=legInto(c);if(L.v!=null){if(L.est)r.est+=L.v;else r.moves+=L.v}else if(!L.est||c.travel)r.unpriced++;
+    r.stays+=stayEach(c).v}
+  for(const i of T.items){if(!inPlan(i)||isMove(i)||i.kind==='stay')continue;if(!sharers(i).includes(who))continue;const e=eachCost(i);if(e==null){r.unpriced++;continue}r.other+=e}
+  r.total=r.moves+r.stays+r.food+r.other+r.est;return r}
+function confirmedEach(who=ME){return T.items.filter(i=>confirmed(i)&&sharers(i).includes(who)).reduce((s,i)=>s+(eachCost(i)||0),0)}

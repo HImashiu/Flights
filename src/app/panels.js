@@ -1,0 +1,263 @@
+// ---------- side panels ----------
+const AP=new Map((typeof AIRPORTS!=='undefined'?AIRPORTS:[]).map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
+const PANEL_INIT={};
+function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${bg};color:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b><div class="sub">${sub}</div></div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}
+function fd(label,inner,style=''){return `<label class="fd" style="${style}"><span>${label}</span>${inner}</label>`}
+function daySelect(name,val,withNone=true){const n=tripDays();return `<select data-f="${name}">${withNone?`<option value="" ${val==null?'selected':''}>No date yet</option>`:''}${Array.from({length:n},(_,k)=>`<option value="${k+1}" ${val===k+1?'selected':''}>Day ${k+1} · ${fmtDay(k+1,{weekday:'short',day:'numeric',month:'short'})} · ${esc(cityOnDay(k+1).name)}</option>`).join('')}</select>`}
+function curSelect(name,val){return `<select data-f="${name}">${Object.keys(T.rates).map(c=>`<option ${c===val?'selected':''}>${c}</option>`).join('')}</select>`}
+function renderPanel(){const p=UI.panel;const F=PANELS[p];return F?F():''}
+function F(k,d){return UI.form&&UI.form[k]!=null?UI.form[k]:d}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||!e.target.closest('.side,.modal'))return;UI.form=UI.form||{};UI.form[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(e.target.dataset.live!=null){const fn=LIVE[UI.panel];if(fn)fn(e.target)}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||!e.target.closest('.side'))return;if(e.target.tagName==='SELECT'&&e.target.dataset.rerender!=null){UI.form[k]=e.target.value;render()}});
+const LIVE={};
+function newItem(o){return Object.assign({id:uid(),kind:'idea',title:'',city:null,dOff:null,t:null,dur:60,price:null,cur:'COP',per:'each',who:null,status:'idea',by:ME,votes:[],comments:[],photos:[],at:Date.now()},o)}
+function placeOnDay(it,day){if(!day){it.dOff=null;return}const c=cityOnDay(+day);it.city=c.id;it.dOff=+day-cityStarts()[c.id]}
+// the fetched fare for a leg, as the form's starting value
+function fxD(a,b,k){const fx=((typeof PRICES!=='undefined'?PRICES.legs:[])||[]).find(l=>l.from===a&&l.to===b);return fx?(k==='p'?fmtN(fx.price):durTxt(fx.minutes)):''}
+function nextAlt(g){const a=altsOf(g);return String.fromCharCode(65+a.length)}
+
+// airport field with suggestions
+function apField(name,label,val){return `<label class="fd" style="position:relative"><span>${label}</span><input data-f="${name}" data-ap value="${esc(val||'')}" placeholder="City or code" autocomplete="off"><div class="sug hide"></div></label>`}
+document.addEventListener('input',e=>{if(e.target.dataset.ap==null)return;const q=e.target.value.trim().toLowerCase();const box=e.target.parentElement.querySelector('.sug');if(q.length<2){box.classList.add('hide');return}
+  const res=[];for(const a of AP.values()){if(a.code.toLowerCase()===q||a.city.toLowerCase().startsWith(q)||a.name.toLowerCase().includes(q))res.push(a);if(res.length>40)break}
+  res.sort((a,b)=>(b.code.toLowerCase()===q)-(a.code.toLowerCase()===q));
+  box.innerHTML=res.slice(0,8).map(a=>`<div data-pick="${a.code}"><b>${a.code}</b><span>${esc(a.city)}</span><small>${esc(a.country)}</small></div>`).join('')||'<div>No airport found</div>';box.classList.remove('hide')});
+document.addEventListener('mousedown',e=>{const p=e.target.closest('[data-pick]');if(!p)return;e.preventDefault();const inp=p.closest('.fd').querySelector('input');inp.value=p.dataset.pick;UI.form[inp.dataset.f]=p.dataset.pick;p.parentElement.classList.add('hide');render()});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.ap!=null)setTimeout(()=>{const b=e.target.parentElement&&e.target.parentElement.querySelector('.sug');if(b)b.classList.add('hide')},150)});
+
+const AIRC={IB:'#D7192D',TK:'#C8102E',QR:'#5C0632',KE:'#00256C',AV:'#DA291C',CA:'#E60012',MU:'#1A4A8D',CZ:'#0B5FA5',NH:'#13448F',JL:'#C8102E',LH:'#05164D',AF:'#002157',KL:'#00A1DE',EK:'#D71921',UX:'#1F3F7A',LA:'#1B0088',CM:'#0F4D92',AM:'#0B2343'};
+function airLogo(code){code=(code||'').slice(0,2).toUpperCase()||'✈';return `<span class="alt" style="background:${AIRC[code]||'#374151'}">${esc(code)}</span>`}
+function codeOf(i){return i.air||(i.sub||'').match(/\b([A-Z0-9]{2}) ?\d{2,4}\b/)?.[1]||''}
+
+// ---------- FLIGHT ----------
+PANEL_INIT.flight=()=>{const a=UI.arg;UI.form={};if(a&&a.includes('>')){const [x,y]=a.split('>').map(cityById);UI.form.from=CITY_AP[x.name]||'';UI.form.to=CITY_AP[y.name]||'';UI.form.day=String(cityStarts()[y.id]);UI.form.stops=[]}
+  else{UI.form.from='BOG';UI.form.to='PEK';UI.form.stops=['MAD'];UI.form.day='1';UI.form.grp='out'}render()};
+var PANELS={};
+PANELS.flight=()=>{const f=UI.form;f.stops=f.stops||[];const codes=[f.from,...f.stops,f.to].filter(Boolean);const day=+(f.day||1);
+  const legs=[];for(let k=1;k<codes.length;k++)legs.push([codes[k-1],codes[k]]);
+  const fetched=(typeof PRICES!=='undefined'?PRICES.legs:[])||[];
+  // options already in the trip for this route, and fetched fares
+  const sameRoute=T.items.filter(i=>i.kind==='flight'&&(i.from===f.from||i.to===f.to));const grps=[...new Set(sameRoute.map(i=>i.grp).filter(Boolean))];
+  let cards='';const alts=[];
+  for(const g of grps)for(const a of altsOf(g)){const its=groupItems(g).filter(i=>i.alt===a);const tot=its.reduce((s,i)=>s+(eachCost(i)||0),0);const mins=its.reduce((s,i)=>s+(i.dur||0),0);alts.push({g,a,its,tot,mins,stops:its.length-1+its.reduce((s,i)=>s+(+((i.sub||'').match(/(\d) stop/)||[0,0])[1]),0)})}
+  const best=alts.slice().sort((x,y)=>(x.tot/1e5+x.mins/60)-(y.tot/1e5+y.mins/60))[0],cheap=alts.slice().sort((x,y)=>x.tot-y.tot)[0],fast=alts.slice().sort((x,y)=>x.mins-y.mins)[0];
+  const sortBy=f.sort||'best';const shown=alts.slice().sort(sortBy==='cheap'?(x,y)=>x.tot-y.tot:sortBy==='fast'?(x,y)=>x.mins-y.mins:(x,y)=>(x.tot/1e5+x.mins/60)-(y.tot/1e5+y.mins/60));
+  for(const o of shown){const first=o.its[0],last=o.its[o.its.length-1];const on=T.choice[o.g]===o.a;const tag=o===best?['Best','#ECFDF5','#047857']:o===cheap?['Cheapest','#EFF6FF','#1D4ED8']:o===fast?['Fastest','#FFF7ED','#C2410C']:null;
+    cards+=`<div class="tkt ${on?'on':''}" data-act="choose" data-g="${o.g}" data-a="${o.a}"><div class="kh"><span style="display:flex;gap:3px">${[...new Set(o.its.map(codeOf))].map(airLogo).join('')}</span><span class="kan">${esc((first.sub||'').split('·')[0])}</span>${tag?`<span class="ktg" style="background:${tag[1]};color:${tag[2]}">${tag[0]}</span>`:'<span class="ktg"></span>'}${on?`<span class="kc" style="background:#111827;color:#fff;height:20px;padding:0 6px">${ic('check',11,3)}</span>`:''}</div>
+      <div class="km"><div><b>${esc(first.t||'—')}</b><small>${esc(first.from||'')}</small></div><div class="kmid"><span>${durTxt(o.mins)}</span><div class="kln">${o.its.slice(1).map((_,k)=>`<i style="left:${(k+1)/o.its.length*100}%"></i>`).join('')}</div><span>${o.its.length>1?'via '+o.its.slice(0,-1).map(i=>i.to).join(', '):'nonstop'}</span></div><div style="text-align:right"><b>${last.t&&last.dur?toHHMM(toMin(last.t)+last.dur):'—'}</b><small>${esc(last.to||'')}</small></div></div>
+      <div class="kf">Option ${o.a} · ${o.its.map(i=>i.from+'→'+i.to).join(' · ')}${first.src?' · '+esc(first.src):''}<b>${fmtN(o.tot)}</b><span class="k">each</span></div></div>`}
+  const legRows=legs.map(([a,b])=>{const fx=fetched.find(l=>l.from===a&&l.to===b);const A=AP.get(a),B=AP.get(b);const dist=A&&B?Math.round(km(A,B)):null;
+    const gf='https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+a+' to '+b+' on '+dateOf(day).toISOString().slice(0,10)+' one way');
+    return `<div class="res"><div style="display:flex;align-items:center;gap:8px">${airLogo(fx?(fx.numbers||'').slice(0,2):'')}<b>${a} → ${b}</b><span class="k">${dist?fmtN(dist)+' km':''}</span><a class="k" style="margin-left:auto;color:#1D4ED8;font-weight:600" href="${gf}" target="_blank" rel="noopener">Google Flights ↗</a></div>
+      ${fx?`<div class="k">${esc(fx.airline)} · ${esc(fx.numbers||'')} · ${fx.stops?fx.stops+' stop'+(fx.stops>1?'s':''):'nonstop'} · ${durTxt(fx.minutes)} · found ${esc(PRICES.fetched)} for ${esc(fx.date)}</div>`:'<div class="k">No fetched fare for this leg yet. Type the price you see.</div>'}
+      <div class="frow">${fd('Price each',`<input data-f="p_${a}_${b}" value="${esc(F('p_'+a+'_'+b,fx?fmtN(fx.price):''))}" placeholder="2.4M or 850k">`)}${fd('Departs',`<input type="time" data-f="t_${a}_${b}" value="${esc(F('t_'+a+'_'+b,''))}">`)}${fd('Takes',`<input data-f="m_${a}_${b}" value="${esc(F('m_'+a+'_'+b,fx?durTxt(fx.minutes):''))}" placeholder="9 h 40 m">`)}</div></div>`}).join('');
+  const miles=F('miles','');const k=T.milesK||53548.33;
+  return phd('plane','#EFF6FF','#1D4ED8','Add a flight','Real fares where we have them · type the rest')+`<div class="pbody">
+  <div class="stops">${apField('from','From',f.from)}
+  ${f.stops.map((s,k)=>`<div class="stopr"><span class="dot"></span>${apField('stop'+k,'Stop '+(k+1),s)}<button class="ib" data-act="stopup" data-k="${k}" aria-label="Move stop up">${ic('up',14)}</button><button class="ib" data-act="stopx" data-k="${k}" aria-label="Remove stop">${ic('x',14)}</button></div>`).join('')}
+  <button class="ghostb" data-act="stopadd" style="align-self:flex-start">${ic('plus',13,2.4)}Add a stop</button>
+  ${apField('to','To',f.to)}</div>
+  <div class="frow">${fd('Day',daySelect('day',+f.day||null,false))}${fd('Travellers',`<input value="${nPeople()}" readonly>`)}</div>
+  ${alts.length?`<div class="sorts"><button class="${sortBy==='best'?'on':''}" data-act="fsort" data-s="best"><b>Best</b><span>${fmtN(best.tot)}</span><small>${durTxt(best.mins)}</small></button><button class="${sortBy==='cheap'?'on':''}" data-act="fsort" data-s="cheap"><b>Cheapest</b><span>${fmtN(cheap.tot)}</span><small>${durTxt(cheap.mins)}</small></button><button class="${sortBy==='fast'?'on':''}" data-act="fsort" data-s="fast"><b>Fastest</b><span>${fmtN(fast.tot)}</span><small>${durTxt(fast.mins)}</small></button></div>
+  <div class="sl">Options in the trip · click one to make it the plan</div>${cards}`:''}
+  <div class="sl">${legs.length>1?'This route, leg by leg':'This flight'}</div>${legRows}
+  <div class="res" style="cursor:default"><div style="display:flex;align-items:center;gap:8px"><b>Pay with LifeMiles</b><span class="k" style="margin-left:auto">1,000 miles ≈ ${fmtN(k)} COP</span></div><div class="frow">${fd('Miles',`<input data-f="miles" value="${esc(miles)}" placeholder="32,920">`)}${fd('Taxes (COP)',`<input data-f="mtax" value="${esc(F('mtax',''))}" placeholder="250k">`)}</div><div class="k">The leg then costs miles × your price per 1,000 miles + taxes, so it compares with cash fares.</div></div>
+  <div class="hint">${ic('info',13)}<span>Fares come from Google Flights through the repository’s price action (${esc(typeof PRICES!=='undefined'?PRICES.fetched:'')}). To fetch new routes or dates, edit <a href="https://github.com/HImashiu/Flights/edit/main/src/price-request.json" target="_blank" rel="noopener">price-request.json</a>; the page updates itself.</span></div></div>
+  <div class="pfoot"><div><div class="k">${legs.length} flight${legs.length===1?'':'s'} · Day ${day}</div><b>${fmtN(legs.reduce((s,[a,b])=>{const v=parseAmt(F('p_'+a+'_'+b,fxD(a,b,'p')));return s+(typeof v==='number'?v:0)},0))}</b> <span class="k">each</span></div><span style="margin-left:auto"></span><button class="sec" data-act="fsave" data-mode="opt">Add as an option</button><button class="pri" data-act="fsave">Add to Day ${day}</button></div>`};
+Object.assign(ACT,{
+  stopadd:()=>{UI.form.stops.push('');render()},stopx:t=>{UI.form.stops.splice(+t.dataset.k,1);render()},
+  stopup:t=>{const k=+t.dataset.k,s=UI.form.stops;if(k>0){[s[k-1],s[k]]=[s[k],s[k-1]]}else{const f=UI.form.from;UI.form.from=s[0];s[0]=f}render()},
+  fsort:t=>{UI.form.sort=t.dataset.s;render()},
+  fsave:t=>{const f=UI.form;f.stops=(f.stops||[]).map((s,k)=>UI.form['stop'+k]??s);const codes=[f.from,...f.stops,f.to].filter(Boolean);const day=+(f.day||1);if(codes.length<2){toast('Choose where from and where to');return}
+    const asOpt=t.dataset.mode==='opt';const c=cityOnDay(day);let grp=f.grp||null,alt=null;
+    if(asOpt){grp=grp||T.items.find(i=>i.kind==='flight'&&i.from===codes[0]&&i.grp)?.grp||('f-'+uid());alt=nextAlt(grp)}
+    const its=[];let t0=null;for(let k=1;k<codes.length;k++){const a=codes[k-1],b=codes[k];const p=parseAmt(F('p_'+a+'_'+b,fxD(a,b,'p')));const m=F('m_'+a+'_'+b,fxD(a,b,'m'));const mins=(m.match(/(\d+)\s*h/)?+m.match(/(\d+)\s*h/)[1]*60:0)+(m.match(/(\d+)\s*m(?!i?l)/)?+m.match(/(\d+)\s*m(?!i?l)/)[1]:0)||(AP.get(a)&&AP.get(b)?Math.round(km(AP.get(a),AP.get(b))/780*60+40):180);
+      const it=newItem({kind:'flight',title:(AP.get(a)||{city:a}).city+' → '+(AP.get(b)||{city:b}).city,from:a,to:b,price:typeof p==='number'?p:(p&&p.v)||null,cur:p&&p.cur||'COP',t:F('t_'+a+'_'+b,'')||null,dur:mins,status:asOpt?'option':'chosen',grp:grp||undefined,alt:alt||undefined});
+      if(f.miles){const mi=parseAmt(f.miles),tx=parseAmt(f.mtax||0)||0;if(typeof mi==='number'){it.price=mi/1000*(T.milesK||53548.33)+(+tx||0);it.cur='COP';it.sub=fmtN(mi)+' LifeMiles + taxes'}}
+      placeOnDay(it,day);its.push(it)}
+    change(()=>T.items.push(...its),{text:'added '+(asOpt?'option '+alt+': ':'')+codes.join(' → ')});UI.panel=null;render();toast('Added '+codes.join(' → ')+(asOpt?' as option '+alt:''),true)},
+});
+
+// ---------- TRAIN (same ticket design as flights) ----------
+PANEL_INIT.train=()=>{const a=UI.arg;UI.form={};let x,y;if(a&&a.includes('>')){[x,y]=a.split('>').map(cityById)}else{const c=cityOnDay(UI.day),k=T.cities.indexOf(c);x=T.cities[k];y=T.cities[k+1]}
+  UI.form.from=x&&CITY_STA[x.name]||'BJS';UI.form.to=y&&CITY_STA[y.name]||'SHH';UI.form.day=String(y?cityStarts()[y.id]:UI.day);UI.form.dep='08:00';UI.form.tab=STA.get(UI.form.from)&&STA.get(UI.form.from).country==='Japan'?'jp':'cn';render()};
+function trainOpts(a,b){const pr=x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);const out=[];const t=ETA[a+'-'+b]||ETA[b+'-'+a];const r=FARES.find(pr);const c=CHEAP.find(pr);
+  const A=STA.get(a),B=STA.get(b);
+  if(r)out.push({k:'fast',name:r[3]==='JPY'?'Shinkansen · reserved':r[3]==='EUR'?'High-speed':'G train · 2nd class',logo:r[3]==='JPY'?'新':'G',col:r[3]==='JPY'?'#1E40AF':'#E8590C',amt:r[2],cur:r[3],min:t,note:'reference fare · changes by date'});
+  if(c)out.push({k:'cheap',name:c[4],logo:/sleeper|night/i.test(c[4])?'Z':'K',col:'#7C3AED',amt:c[2],cur:c[3],min:c[5],note:/sleeper/.test(c[4])?'saves a hotel night':'slower, cheaper',night:/sleeper|overnight/i.test(c[4])});
+  if(!r&&A&&B){const d=km(A,B);if(A.country==='China'&&B.country==='China')out.push({k:'fast',name:'G train · 2nd class',logo:'G',col:'#E8590C',amt:Math.max(20,Math.round(d*.5/5)*5),cur:'CNY',min:Math.round(d/250*60),note:'rough estimate from distance'});
+    if(A.country==='Japan'&&B.country==='Japan')out.push({k:'fast',name:'Shinkansen · reserved',logo:'新',col:'#1E40AF',amt:Math.max(1000,Math.round(d*33/10)*10),cur:'JPY',min:Math.round(d/220*60),note:'rough estimate from distance'})}
+  return out}
+PANELS.train=()=>{const f=UI.form;const a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const day=+(f.day||UI.day);const dep=toMin(f.dep||'08:00');
+  const sorted=opts.slice().sort(f.sort==='cheap'?(x,y)=>toCOP(x.amt,x.cur)-toCOP(y.amt,y.cur):(x,y)=>(x.min||999)-(y.min||999));const pick=f.pick||(sorted[0]&&sorted[0].k);
+  const st=[...STA.values()].filter(s=>f.tab==='jp'?s.country==='Japan':f.tab==='es'?s.country==='Spain':s.country==='China'||s.country==='Hong Kong');
+  const sel=(n,v)=>`<select data-f="${n}" data-rerender>${[...STA.values()].map(s=>`<option value="${s.code}" ${s.code===v?'selected':''}>${esc(s.name)} · ${esc(s.city)}</option>`).join('')}</select>`;
+  const cards=sorted.map(o=>{const cop=toCOP(o.amt,o.cur);const dp=o.night?20*60+30:dep;const ar=dp+(o.min||0);const isB=o.k==='fast'&&opts.length>1?['Fastest','#FFF7ED','#C2410C']:o.k==='cheap'?['Cheapest','#EFF6FF','#1D4ED8']:null;
+    return `<div class="tkt ${pick===o.k?'on':''}" data-act="tpick" data-k="${o.k}"><div class="kh"><span class="alt" style="background:${o.col}">${o.logo}</span><span class="kan">${esc(o.name)}</span>${isB?`<span class="ktg" style="background:${isB[1]};color:${isB[2]}">${isB[0]}</span>`:'<span class="ktg"></span>'}</div>
+     <div class="km"><div><b>${toHHMM(dp)}</b><small>${esc(A?A.name:a)}</small></div><div class="kmid"><span>${o.min?'≈ '+durTxt(o.min):''}</span><div class="kln"></div><span>${A&&B?fmtN(km(A,B)*1.15)+' km':''}</span></div><div style="text-align:right"><b>${o.min?'≈ '+toHHMM(ar%1440):'—'}${ar>=1440?'<sup>+1</sup>':''}</b><small>${esc(B?B.name:b)}</small></div></div>
+     <div class="kf">${fmtN(o.amt)} ${o.cur} each · ${esc(o.note)}<b>${fmtN(cop)}</b><span class="k">each</span></div></div>`}).join('')||`<div class="empty">${ic('train',22)}<b>No fare for this pair yet</b>Pick two stations in the same country, or type a price after adding.</div>`;
+  const codes=st.map(s=>s.code).filter(c=>st.length<=8||['BJS','SHH','CDE','CQN','GZS','SZN','TYO','KYO','OSA','NGY','HIJ','FUK','MDA','BCS','SVQ','VLC'].includes(c)).slice(0,7);
+  let mt=`<table class="mx"><thead><tr><th></th>${codes.map(c=>`<th scope="col">${esc(STA.get(c).city.slice(0,4))}</th>`).join('')}</tr></thead><tbody>`;
+  for(const x of codes){mt+=`<tr><th scope="row">${esc(STA.get(x).city)}</th>`;for(const y of codes){if(x===y){mt+='<td class="x"></td>';continue}const o=trainOpts(x,y)[0];mt+=o?`<td class="${(x===a&&y===b)||(x===b&&y===a)?'on':''}" data-act="tcell" data-a="${x}" data-b="${y}"><b>${fmtN(toCOP(o.amt,o.cur)/1000)}k</b><small>${o.min?durTxt(o.min).replace(' m',''):''}</small></td>`:'<td class="x">—</td>'}mt+='</tr>'}mt+='</tbody></table>';
+  const po=sorted.find(o=>o.k===pick);
+  return phd('train','#FFF7ED','#C2410C','Add a train','The line on the map follows the real rail tracks')+`<div class="pbody">
+  <div class="frow" style="align-items:center">${fd('From',sel('from',a))}<button class="ib" data-act="tswap" aria-label="Swap" style="border:1px solid #e5e7eb;border-radius:50%">${ic('swap',14)}</button>${fd('To',sel('to',b))}</div>
+  <div class="frow">${fd('Day',daySelect('day',day,false))}${fd('Departs',`<input type="time" data-f="dep" value="${esc(f.dep||'08:00')}">`)}</div>
+  <div class="sorts" style="grid-template-columns:1fr 1fr"><button class="${f.sort!=='cheap'?'on':''}" data-act="tsort" data-s="fast"><b>Fastest</b><small>${opts[0]&&opts[0].min?durTxt(opts[0].min):'—'}</small></button><button class="${f.sort==='cheap'?'on':''}" data-act="tsort" data-s="cheap"><b>Cheapest</b><small>${opts.length?fmtN(Math.min(...opts.map(o=>toCOP(o.amt,o.cur))))+' each':'—'}</small></button></div>
+  ${cards}
+  <div class="sl" style="justify-content:space-between">Fares between cities · thousand COP each<span class="segs" style="padding:2px">${[['cn','China'],['jp','Japan'],['es','Spain']].map(([k,n])=>`<button class="${(f.tab||'cn')===k?'on':''}" data-act="ttab" data-t="${k}">${n}</button>`).join('')}</span></div>${mt}
+  <div class="hint">${f.tab==='jp'?ic('yen',13):ic('info',13)}<span>${f.tab==='jp'?'Japan fares are kept in yen and shown in COP at ¥1 ≈ '+T.rates.JPY+' COP (change it in Settings). A 7-day JR Pass is ¥50,000 ≈ '+fmtN(toCOP(50000,'JPY'))+': only worth it with two long rides.':'Click a cell to fill From and To. China tickets go on sale 15 days before the train, on 12306 or Trip.com.'}</span></div></div>
+  <div class="pfoot"><div><div class="k">Day ${day} · ${nPeople()} tickets</div><b>${po?fmtN(toCOP(po.amt,po.cur)*nPeople()):'—'}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span><button class="sec" data-act="tsave" data-mode="opt">Add as an option</button><button class="pri" data-act="tsave" ${po?'':'disabled'}>Add to Day ${day}</button></div>`};
+Object.assign(ACT,{tswap:()=>{const f=UI.form;[f.from,f.to]=[f.to,f.from];render()},tsort:t=>{UI.form.sort=t.dataset.s;UI.form.pick=null;render()},tpick:t=>{UI.form.pick=t.dataset.k;render()},
+  ttab:t=>{UI.form.tab=t.dataset.t;render()},tcell:t=>{UI.form.from=t.dataset.a;UI.form.to=t.dataset.b;UI.form.pick=null;render()},
+  tsave:t=>{const f=UI.form,a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const o=opts.find(x=>x.k===(f.pick||opts[0]&&opts[0].k))||opts[0];const day=+(f.day||UI.day);
+    let grp=null,alt=null;const ex=T.items.find(i=>i.kind==='train'&&((i.from===a&&i.to===b)||(i.from===b&&i.to===a)));
+    if(t.dataset.mode==='opt'||ex){grp=ex&&ex.grp||('t-'+uid());if(ex&&!ex.grp){ex.grp=grp;ex.alt='A';T.choice[grp]='A'}alt=nextAlt(grp)}
+    const it=newItem({kind:'train',title:(A?A.city:a)+' → '+(B?B.city:b)+(o&&o.night?' · sleeper':''),from:a,to:b,price:o?o.amt:null,cur:o?o.cur:'CNY',t:o&&o.night?'20:30':f.dep||'08:00',dur:o&&o.min||120,sub:o?o.name:'',status:grp?'option':'chosen',grp:grp||undefined,alt:alt||undefined});
+    placeOnDay(it,day);if(B){const c=T.cities.find(c=>CITY_STA[c.name]===b);if(c&&!o.night){it.city=c.id;it.dOff=0}}
+    change(()=>T.items.push(it),{text:'added a train '+it.title+(alt?' as option '+alt:'')});UI.panel=null;render();toast('Train added'+(alt?' as option '+alt+' · pick it in the itinerary':''),true)}});
+
+// ---------- STAY: compare proposals, vote, choose ----------
+PANEL_INIT.stay=()=>{UI.form={city:UI.arg||(cityOnDay(UI.day)||{}).id};if(cityById(UI.form.city)?.travel)UI.form.city=T.cities.find(c=>!c.travel).id;render()};
+PANELS.stay=()=>{const f=UI.form;const c=cityById(f.city)||T.cities.find(x=>!x.travel);const g='stay-'+c.id;const props=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
+  props.forEach(i=>{if(!i.grp){i.grp=g;i.alt=nextAlt(g)}});const ch=T.choice[g];const s=cityStarts()[c.id];
+  const cards=props.map(i=>{const tot=toCOP(i.price,i.cur)*Math.max(c.nights,1);const each=eachCost(i);const on=ch===i.alt;const vs=i.votes||[];
+    return `<div class="scard ${on?'on':''}" data-act="choose" data-g="${i.grp}" data-a="${i.alt}">${i.photos&&i.photos[0]?`<img class="sph" src="${esc(i.photos[0])}" alt="">`:`<label class="sph" style="display:flex;align-items:center;justify-content:center;color:#9ca3af;cursor:pointer" title="Add a photo">${ic('cam',20)}<input type="file" accept="image/*" class="hide" data-photofor="${i.id}"></label>`}
+     <div class="sinfo"><div class="sname"><b>${esc(i.title)}</b><span class="srd">${ic('check',11,3)}</span></div><small>${esc(i.sub||'')}${i.link?` · <a href="${esc(i.link)}" target="_blank" rel="noopener" style="color:#1D4ED8">link ↗</a>`:''}</small><div class="stags">${(i.tags||[]).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
+     <div class="sprice"><span><b>${i.price!=null?fmtN(i.price)+' '+i.cur+' a night':'price?'}</b><small>${i.price!=null?fmtN(tot)+' for '+c.nights+' night'+(c.nights===1?'':'s'):''}</small></span><span class="each"><b>${each!=null?fmtN(each):'—'}</b><small>each</small></span></div>
+     <div class="svote">${av(i.by,18)}<small>${esc(pname(i.by))} proposed</small><span style="margin-left:auto;display:flex;align-items:center;gap:2px">${vs.map(v=>av(v,20)).join('')||'<small>no votes yet</small>'}</span><button class="vb ${vs.includes(ME)?'on':''}" data-act="vote" data-id="${i.id}" aria-label="Vote for ${esc(i.title)}">${ic('heart',12,2.2)}</button><button class="vb" style="background:#F3F4F6;color:#374151" data-item="${i.id}" aria-label="Edit">${ic('pen',12,2.2)}</button></div></div></div>`}).join('');
+  const lead=props.slice().sort((a,b)=>(b.votes||[]).length-(a.votes||[]).length)[0];
+  return phd('bed','#F5F3FF','#6D28D9','Stays · '+esc(c.name),`${c.nights} night${c.nights===1?'':'s'} · ${fmtDay(s,{day:'numeric',month:'short'})} – ${fmtDay(s+c.nights,{day:'numeric',month:'short'})} · ${nPeople()} people`)+`<div class="pbody">
+  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}${fd('Typical price a night, each',`<input data-f="rate" value="${fmtN(T.stayRate[c.country]||150000)}" data-act-change="rate">`)}</div>
+  ${cards||`<div class="empty">${ic('bed',22)}<b>No stays proposed for ${esc(c.name)} yet</b>Until someone proposes one, the sheet counts the typical price: ${fmtN((T.stayRate[c.country]||150000)*c.nights)} each.</div>`}
+  <div class="cardb"><b style="font-size:13px">Propose a stay</b>
+  <div class="frow">${fd('Name',`<input data-f="sname" placeholder="Hotel near the Bund" value="${esc(F('sname',''))}">`)}</div>
+  <div class="frow">${fd('Price a night',`<input data-f="sprice" placeholder="620" value="${esc(F('sprice',''))}">`)}${fd('Currency',curSelect('scur',F('scur',c.country==='Japan'?'JPY':'CNY')))}${fd('Beds / rooms',`<input data-f="stags" placeholder="3 beds, breakfast" value="${esc(F('stags',''))}">`)}</div>
+  <div class="frow">${fd('Link (Booking, Trip.com, Airbnb…)',`<input data-f="slink" placeholder="https://" value="${esc(F('slink',''))}">`)}</div>
+  <button class="sec sm" data-act="sadd" style="align-self:flex-start">${ic('plus',12,2.4)}Add the proposal</button></div>
+  <div class="hint">${ic('info',13)}<span>Prices are a night for the whole room, split by everyone. The chosen one counts in the sheet; vote with the heart.</span></div></div>
+  <div class="pfoot"><div><div class="k">${lead?'Most votes · '+(lead.votes||[]).length+' of '+nPeople():'No proposals'}</div><b>${lead&&eachCost(lead)!=null?fmtN(eachCost(lead)):'—'}</b> <span class="k">each</span></div><span style="margin-left:auto"></span>${lead?`<button class="pri" data-act="choose" data-g="${lead.grp}" data-a="${lead.alt}">Choose ${esc(lead.title.slice(0,22))}</button>`:''}</div>`};
+Object.assign(ACT,{
+  vote:(t,e)=>{e.stopPropagation();const i=T.items.find(x=>x.id===t.dataset.id);change(()=>{i.votes=i.votes||[];i.votes=i.votes.includes(ME)?i.votes.filter(v=>v!==ME):[...i.votes,ME]},{text:'voted for '+i.title,ref:i.id})},
+  sadd:()=>{const f=UI.form,c=cityById(f.city);if(!f.sname){toast('Give the stay a name');return}const g='stay-'+c.id;const p=parseAmt(f.sprice);
+    const it=newItem({kind:'stay',title:f.sname,city:c.id,dOff:0,t:'14:00',price:typeof p==='number'?p:p&&p.v,cur:p&&p.cur||f.scur||'CNY',per:'night',tags:(f.stags||'').split(',').map(s=>s.trim()).filter(Boolean),link:f.slink||'',grp:g,alt:nextAlt(g),status:'option'});
+    change(()=>{T.items.push(it);if(!T.choice[g])T.choice[g]=it.alt},{text:'proposed a stay '+it.title,ref:it.id});UI.form={city:c.id};render()}});
+document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel==='stay'){const c=cityById(UI.form.city);const v=parseAmt(e.target.value);if(typeof v==='number')change(()=>T.stayRate[c.country]=v,{text:'changed the typical stay price in '+c.country})}
+  if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
+
+// ---------- PLACE: search Wikipedia, facts, put on a day ----------
+PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);UI.form={city:c&&!c.travel?c.id:T.cities.find(x=>!x.travel).id,q:'',res:null,pick:null,day:''};render();setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
+async function wiki(params){const u='https://en.wikipedia.org/w/api.php?format=json&origin=*&'+new URLSearchParams(params);const r=await fetch(u);if(!r.ok)throw new Error('wiki');return r.json()}
+const WP={prop:'coordinates|pageimages|extracts|description',exintro:1,explaintext:1,exsentences:3,piprop:'thumbnail',pithumbsize:600,exlimit:20,pilimit:20,colimit:20};
+async function nearby(){const c=cityById(UI.form.city);if(!c||c.lat==null)return;UI.form.loading=true;
+  try{const j=await wiki({action:'query',generator:'geosearch',ggscoord:c.lat+'|'+c.lon,ggsradius:10000,ggslimit:20,...WP});UI.form.res=Object.values((j.query||{}).pages||{}).filter(p=>p.thumbnail).sort((a,b)=>(a.index||0)-(b.index||0));UI.form.near=true}
+  catch(e){UI.form.err='Wikipedia did not answer. Check the connection, or type the place yourself.'}UI.form.loading=false;if(UI.panel==='place')render()}
+let wt=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const q=UI.form.q;if(q.length<2)return;const c=cityById(UI.form.city);
+  try{const j=await wiki({action:'query',generator:'search',gsrsearch:q+(c&&!q.toLowerCase().includes(c.name.toLowerCase())?' '+c.name.split(' ')[0]:''),gsrlimit:8,...WP});UI.form.res=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);UI.form.near=false;UI.form.err=null}
+  catch(e){UI.form.err='Wikipedia did not answer. You can still add it by hand below.'}
+  const el=$('#placeres');if(el)el.innerHTML=placeResults()},450)};
+function placeResults(){const f=UI.form;if(f.err)return `<div class="hint">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k">Looking for places nearby…</div>':'';
+  if(!f.res.length)return `<div class="empty">${ic('search',22)}<b>No places found</b>Try the English name, or add it by hand below.</div>`;
+  return (f.near?'<div class="sl">Near the centre of '+esc((cityById(f.city)||{}).name||'')+'</div>':'')+'<div class="plist">'+f.res.map(p=>`<div class="pres ${f.pick===p.pageid?'on':''}" data-act="ppick" data-id="${p.pageid}">${p.thumbnail?`<img src="${esc(p.thumbnail.source)}" alt="" style="width:36px;height:36px;border-radius:9px;object-fit:cover;flex:none">`:`<span class="mi" style="width:36px;height:36px;background:#DCFCE7;color:#15803D">${ic('sight',14)}</span>`}<div style="min-width:0"><b>${esc(p.title)}</b><small>${esc(p.description||(p.extract||'').slice(0,90))}</small></div></div>`).join('')+'</div>'}
+PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);const c=cityById(f.city);
+  const det=p?`<div class="cardb"><div class="phero">${p.thumbnail?`<img class="pst2 a" src="${esc(p.thumbnail.source)}" alt=""><img class="pst2 b" src="${esc(p.thumbnail.source)}" alt="" style="object-position:30% 40%"><img class="pst2 c" src="${esc(p.thumbnail.source)}" alt="" style="object-position:70% 60%">`:''}</div>
+   <div><b style="font-size:15px">${esc(p.title)}</b><p class="psum">${esc(p.extract||'')} <a href="https://en.wikipedia.org/?curid=${p.pageid}" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:600;text-decoration:none">Wikipedia ↗</a></p></div>
+   <div class="facts2"><label>${ic('clock',14)}<span><small>Open</small><input data-f="hours" placeholder="09:00–17:00" value="${esc(F('hours',''))}"></span></label><label>${ic('cal',14)}<span><small>Time needed</small><input data-f="dur" placeholder="2 h" value="${esc(F('dur','2 h'))}"></span></label>
+   <label>${ic('ticket',14)}<span><small>Ticket each</small><input data-f="price" placeholder="40 CNY" value="${esc(F('price',''))}"></span></label><label>${ic('walk',14)}<span><small>From the stay</small><b style="font-size:12.5px;color:#111827">${(()=>{const st=T.items.find(i=>i.kind==='stay'&&i.city===f.city&&isChosen(i)&&i.lat);if(!st||!p.coordinates)return '—';const k=km(st,{lat:p.coordinates[0].lat,lon:p.coordinates[0].lon})*1.3;return k.toFixed(1)+' km · '+(k<2.5?Math.round(k/4.5*60)+' min walk':Math.round(k/25*60+5)+' min DiDi')})()}</b></span></label></div></div>`
+   :`<div class="cardb"><b style="font-size:13px">Or add it by hand</b><div class="frow">${fd('Name',`<input data-f="name" placeholder="Night market" value="${esc(F('name',''))}">`)}${fd('Ticket each',`<input data-f="price" placeholder="free, 40 CNY" value="${esc(F('price',''))}">`)}</div></div>`;
+  return phd('pin','#ECFDF5','#047857','Add a place','Facts, photos and where it is, filled in for you')+`<div class="pbody">
+  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===f.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`,'flex:.8')}<label class="fd" style="flex:1.6"><span>Search a place</span><input data-f="q" data-live placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"></label></div>
+  <div id="placeres">${placeResults()}</div>${det}
+  <div class="frow">${fd('Put it on',daySelect('day',f.day?+f.day:null))}${fd('At',`<input type="time" data-f="t" value="${esc(F('t',''))}">`)}</div></div>
+  <div class="pfoot"><div><div class="k">${nPeople()} tickets</div><b>${(()=>{const v=parseAmt(F('price',''));const n=typeof v==='number'?v:v&&toCOP(v.v,v.cur);return n?fmtN(n*nPeople()):'—'})()}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span><button class="pri" data-act="padd">${f.day?'Add to Day '+f.day:'Add to No date yet'}</button></div>`};
+Object.assign(ACT,{ppick:t=>{UI.form.pick=+t.dataset.id;render()},
+  padd:()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);const name=p?p.title:f.name;if(!name){toast('Search a place or type its name');return}
+    const pr=parseAmt(f.price||'');const dm=String(f.dur||'').match(/(\d+(?:\.\d+)?)\s*h/);const mm=String(f.dur||'').match(/(\d+)\s*m/);
+    const it=newItem({kind:/market|street|walk|bund|road/i.test(name)?'walk':'place',title:name,city:f.city,sub:p?(p.description||''):'',hours:f.hours||'',price:typeof pr==='number'?pr:pr&&pr.v,cur:pr&&pr.cur||'COP',dur:dm?Math.round(+dm[1]*60):mm?+mm[1]:120,t:f.t||null,
+      lat:p&&p.coordinates?p.coordinates[0].lat:null,lon:p&&p.coordinates?p.coordinates[0].lon:null,wiki:p?p.title:null,photos:p&&p.thumbnail?[p.thumbnail.source]:[]});
+    if(/free|gratis/i.test(f.price||''))it.price=0;placeOnDay(it,f.day?+f.day:null);if(!f.day)it.city=f.city;
+    change(()=>T.items.push(it),{text:'added '+name,ref:it.id});toast('Added '+name+(f.day?' to Day '+f.day:' to No date yet'),true);UI.form.pick=null;UI.form.q='';render()}});
+
+// ---------- TO-DOS ----------
+function autoTodos(){const out=[];for(const i of T.items){if(!inPlan(i)||i.kind!=='train'||['booked','paid'].includes(i.status))continue;const d=dayOfItem(i);if(!d)continue;
+  const jp=i.cur==='JPY';const open=new Date(dateOf(d).getTime()-(jp?30:15)*864e5);out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Buy '+i.title,sub:(jp?'Seats open 1 month before':'Sale opens 15 days before')+' · ticks itself when marked Booked',who:[i.by],done:{},due:open.toISOString().slice(0,10),auto:true})}return out}
+PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTodos()];const done=all.filter(t=>t.who.every(w=>t.done[w])).length;const f=UI.form;const mode=f.tm||'all';
+  let list=all;if(mode==='mine')list=all.filter(t=>t.who.includes(ME));if(mode==='done')list=all.filter(t=>t.who.every(w=>t.done[w]));else if(mode!=='date')list=list.filter(t=>mode==='mine'||true);
+  if(mode==='date')list=list.slice().sort((a,b)=>(a.due||'9')>(b.due||'9')?1:-1);
+  const groups=mode==='date'?[['By date',list]]:[...new Set(list.map(t=>t.g))].map(g=>[g,list.filter(t=>t.g===g)]);
+  const row=t=>{const all=t.who.every(w=>t.done[w]);const dueS=t.due&&t.due.match(/^\d{4}/)?new Date(t.due+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'';const soon=t.due&&!all&&new Date(t.due)-Date.now()<45*864e5;
+    return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"><b>${esc(t.title)}</b><small>${esc(t.sub||'')}</small></div><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,18,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span><span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span>${t.auto?'':`<button class="ib" style="width:24px;height:24px" data-act="tdx" data-id="${t.id}" aria-label="Delete">${ic('x',12)}</button>`}</div>`};
+  return phd('check','#ECFDF5','#047857','Before the trip',`${done} of ${all.length} done · you leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`)+`<div class="pbody">
+  <div class="tprog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>
+  <div class="segs">${[['all','All'],['mine','Mine'],['date','By date'],['done','Done']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="tmode" data-m="${k}">${n}</button>`).join('')}</div>
+  ${groups.map(([g,l])=>`<div class="sl">${esc(g)}</div>`+l.map(row).join('')).join('')||'<div class="empty"><b>Nothing here</b></div>'}
+  <div class="cardb"><div class="frow">${fd('New to-do',`<input data-f="tt" placeholder="Book the panda base" value="${esc(F('tt',''))}">`)}${fd('By',`<input type="date" data-f="td" value="${esc(F('td',''))}">`,'flex:.6')}</div><div style="display:flex;gap:6px;align-items:center"><span class="k">Who</span>${T.people.map(p=>`<span data-act="twho" data-w="${p.id}" style="cursor:pointer;opacity:${(UI.form.tw||[ME]).includes(p.id)?1:.3}">${av(p.id,22)}</span>`).join('')}<button class="sec sm" style="margin-left:auto" data-act="tadd">Add</button></div></div></div>`};
+Object.assign(ACT,{tmode:t=>{UI.form.tm=t.dataset.m;render()},
+  tdone:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td){const i=T.items.find(x=>'auto-'+x.id===t.dataset.id);if(i)change(()=>i.status='booked',{text:'booked '+i.title,ref:i.id});return}change(()=>{const all=td.who.every(w=>td.done[w]);td.who.forEach(w=>{if(all)delete td.done[w];else td.done[w]=1})},{text:'ticked '+td.title})},
+  tdw:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td)return;const w=t.dataset.w;change(()=>{if(td.done[w])delete td.done[w];else td.done[w]=1})},
+  tdx:t=>change(()=>T.todos=T.todos.filter(x=>x.id!==t.dataset.id)),
+  twho:t=>{const w=t.dataset.w;let l=UI.form.tw||[ME];l=l.includes(w)?l.filter(x=>x!==w):[...l,w];UI.form.tw=l;render()},
+  tadd:()=>{const f=UI.form;if(!f.tt)return;change(()=>T.todos.push({id:uid(),g:'Added by you',title:f.tt,sub:'',who:f.tw||[ME],done:{},due:f.td||''}),{text:'added a to-do: '+f.tt});UI.form={tm:f.tm};render()}});
+
+// ---------- TALK: votes, comments, changes ----------
+PANELS.talk=()=>{const mode=UI.form.am||'all';const groups=[...new Set(T.items.filter(i=>i.grp).map(i=>i.grp))];
+  const votes=groups.map(g=>{const alts=altsOf(g);if(alts.length<2)return '';const its=groupItems(g);const t=its[0];const max=Math.max(1,...alts.map(a=>new Set(its.filter(i=>i.alt===a).flatMap(i=>i.votes||[])).size));const voted=new Set(its.flatMap(i=>i.votes||[]));const left=T.people.filter(p=>!voted.has(p.id));
+    return `<div class="vcard"><div style="display:flex;align-items:center;gap:8px"><b>${esc(g.startsWith('stay')?'Stay in '+(cityById(t.city)||{}).name:g==='out'?'How we get to China':t.title)}</b><small class="k" style="margin-left:auto">${left.length?esc(left.map(p=>p.name).join(', '))+' still to vote':'everyone voted'}</small></div>`+
+      alts.map(a=>{const ai=its.filter(i=>i.alt===a);const vs=[...new Set(ai.flatMap(i=>i.votes||[]))];return `<button class="vopt ${T.choice[g]===a?'on':''} ${vs.includes(ME)?'mine':''}" data-act="avote" data-g="${g}" data-a="${a}"><span class="wol">${a}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ai.map(i=>i.title).join(' + '))} · ${fmtN(altCost(g,a))}</span><span class="vbar"><i style="width:${vs.length/max*100}%"></i></span>${vs.map(v=>av(v,18)).join('')}</button>`}).join('')+'</div>'}).join('');
+  const feed=[];T.activity.forEach(a=>feed.push({at:a.at,by:a.by,h:`${esc(a.text)}`,ref:a.ref,type:'change'}));
+  T.items.forEach(i=>(i.comments||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'commented on '+kc(i),q:c.text,type:'comment'})));(T.chat||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'wrote',q:c.text,type:'comment'}));
+  feed.sort((a,b)=>b.at-a.at);const show=feed.filter(x=>mode==='all'||(mode==='comments'&&x.type==='comment')||(mode==='changes'&&x.type==='change')).slice(0,80);
+  return phd('chat','#EFF6FF','#1D4ED8','Talk and changes','Votes, comments and edits by everyone')+`<div class="pbody">
+  <div class="segs">${[['all','All'],['votes','Votes'],['comments','Comments'],['changes','Changes']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="amode" data-m="${k}">${n}</button>`).join('')}</div>
+  ${mode==='all'||mode==='votes'?votes:''}
+  ${mode!=='votes'?show.map(x=>{const it=x.ref&&T.items.find(i=>i.id===x.ref);return `<div class="aev">${av(x.by,26)}<div class="abody"><div class="aline"><b>${esc(pname(x.by))}</b> ${x.h} ${it&&x.type==='change'?kc(it):''}<small>${when(x.at)}</small></div>${x.q?`<div class="aq">${esc(x.q)}</div>`:''}</div></div>`}).join(''):''}</div>
+  <div class="pfoot"><label class="compose">${ic('chat',14)}<input id="chatin" placeholder="Write to ${esc(T.people.filter(p=>p.id!==ME).map(p=>p.name).join(' and '))}…"></label><button class="ib" style="width:40px;height:40px;border-radius:12px;background:#FDF2F8;color:#BE185D" data-act="voice" aria-label="Record a voice note">${ic('mic',16)}</button><button class="pri" style="width:40px;padding:0" data-act="chatsend" aria-label="Send">${ic('send',15)}</button></div>`};
+Object.assign(ACT,{amode:t=>{UI.form.am=t.dataset.m;render()},
+  avote:t=>{const g=t.dataset.g,a=t.dataset.a;change(()=>{for(const i of groupItems(g)){i.votes=(i.votes||[]).filter(v=>v!==ME);if(i.alt===a)i.votes.push(ME)}},{text:'voted for option '+a})},
+  chatsend:()=>{const v=$('#chatin').value.trim();if(!v)return;change(()=>{T.chat=T.chat||[];T.chat.push({by:ME,at:Date.now(),text:v})})}});
+document.addEventListener('keydown',e=>{if(e.target.id==='chatin'&&e.key==='Enter')ACT.chatsend()});
+
+// ---------- VOICE NOTE -> items ----------
+const VO={rec:null,text:'',live:false,items:[]};
+function parseVoice(text){const out=[];const parts=text.split(/(?:,|\.|;|\by luego\b|\bluego\b|\by después\b|\bthen\b|\band then\b|\by en la\b|\by\s+(?=(?:en|por|a|al)\b)|\by\s+(?=\w+ar\b))/i).map(s=>s&&s.trim()).filter(s=>s&&s.length>3);
+  let day=null;const dm=text.match(/\b(?:d[ií]a|day)\s+(\d{1,2}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b/i);const W={uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10};
+  if(dm)day=+dm[1]||W[dm[1].toLowerCase()];
+  for(let p of parts){let t=null;if(/mañana|morning|desayun|breakfast/i.test(p))t='09:30';else if(/almuerz|lunch|mediod/i.test(p))t='13:00';else if(/tarde|afternoon/i.test(p))t='16:00';else if(/noche|night|cena|dinner/i.test(p))t='19:30';
+    let price=null,cur='COP';const pm=p.match(/(\d[\d.,]*)\s*(k|mil|millones)?\s*(yuan(?:es)?|cny|rmb|yenes|yen|jpy|pesos|cop|d[oó]lares|usd)?/i);
+    if(pm&&(pm[3]||pm[2]||+pm[1]>99)&&!/d[ií]a\s*$/i.test(p.slice(0,pm.index))){const v=parseAmt(pm[1]+(pm[2]?' '+pm[2]:'')+(pm[3]?' '+pm[3]:''));if(v!=null){if(typeof v==='object'){price=v.v;cur=v.cur}else price=v}p=p.replace(pm[0],'')}
+    let title=p.replace(/\b(el|la|los|las|un|una)?\s*d[ií]a\s+\w+\b/ig,'').replace(/\b(podr[ií]amos|podemos|vamos a|quiero|queremos|we could|let'?s|i want to|ir al|ir a la|ir a|go to|hacer|ver|almorzar|cenar|desayunar|por la mañana|en la mañana|por la noche|en la noche|como|cada uno|each|about|around|en la|cerca del?|near)\b/ig,' ').replace(/\s+/g,' ').trim();
+    if(/almorz|lunch/i.test(p)&&!/lunch|almuerzo/i.test(title))title='Lunch: '+title;if(/cen|dinner/i.test(p)&&!/dinner|cena/i.test(title))title='Dinner: '+title;
+    if(title.length<3)continue;title=title[0].toUpperCase()+title.slice(1);out.push({on:true,title,t,price,cur,kind:guessKind(p+' '+title),day})}
+  return out}
+PANELS.voice=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const its=VO.items;const day=its[0]&&its[0].day||UI.day;
+  return phd('mic','#FDF2F8','#BE185D','Voice note','Say an idea in Spanish or English; it turns into items')+`<div class="pbody">
+  <div class="vrec"><button class="vmic ${VO.live?'live':''}" data-act="vrec" aria-label="${VO.live?'Stop':'Start'} recording">${ic('mic',22,2.2)}</button><div class="wave">${Array.from({length:28},(_,k)=>`<i style="height:${VO.live?6+Math.round(Math.abs(Math.sin(k*1.7+Date.now()/300))*20):4}px"></i>`).join('')}</div><b>${VO.live?'listening':SR?'tap to talk':'typing only'}</b></div>
+  ${SR?'':`<div class="hint">${ic('info',13)}<span>This browser cannot listen. Type or paste what you would say.</span></div>`}
+  <label class="fd"><span>What you said · you can edit it</span><textarea data-f="vtext" data-live rows="4" placeholder="El día 4 podríamos ir al Bund por la mañana, almorzar dumplings cerca del Yu Garden y en la noche el crucero por el río, como 150 yuanes cada uno.">${esc(VO.text)}</textarea></label>
+  <div id="vitems">${voiceItems()}</div></div>
+  <div class="pfoot"><div><div class="k">${its.filter(x=>x.on).length} items</div><b style="font-size:13px">${day?'Day '+day+' · '+fmtDay(day):'No date yet'}</b></div><span style="margin-left:auto"></span><button class="sec" data-act="vnote">Keep as a note</button><button class="pri" data-act="vadd" ${its.some(x=>x.on)?'':'disabled'}>Add ${its.filter(x=>x.on).length||''}</button></div>`};
+function voiceItems(){const its=VO.items;if(!its.length)return '';return `<div class="sl">Heard ${its.length} thing${its.length>1?'s':''}</div>`+its.map((x,k)=>{const K=KIND[x.kind]||KIND.other;return `<div class="vitem"><button class="cbx ${x.on?'on':''}" data-act="vtog" data-k="${k}">${x.on?ic('check',11,3):''}</button><span class="kc" style="background:${K.bg};color:${K.fg}">${ic(K.icon,12,2.2)}<span>${esc(x.title)}</span></span><span class="vw">${x.day?'Day '+x.day:'Day ?'}${x.t?' · '+x.t:''}</span><b class="vp">${x.price!=null?fmtN(toCOP(x.price,x.cur)):'<span class="np">no price</span>'}</b></div>`}).join('')}
+LIVE.voice=inp=>{VO.text=inp.value;VO.items=parseVoice(VO.text);$('#vitems').innerHTML=voiceItems()};
+Object.assign(ACT,{
+  vrec:()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('This browser cannot listen; type instead.');return}
+    if(VO.live){VO.rec&&VO.rec.stop();return}const r=new SR();r.lang=navigator.language&&navigator.language.startsWith('en')?'en-US':'es-CO';r.interimResults=true;r.continuous=true;let base=VO.text?VO.text+' ':'';
+    r.onresult=e=>{let s='';for(let k=0;k<e.results.length;k++)s+=e.results[k][0].transcript;VO.text=base+s;VO.items=parseVoice(VO.text);const ta=$('[data-f="vtext"]');if(ta)ta.value=VO.text;const vi=$('#vitems');if(vi)vi.innerHTML=voiceItems()};
+    r.onend=()=>{VO.live=false;render()};r.onerror=e=>{VO.live=false;toast('Could not listen: '+e.error);render()};VO.rec=r;VO.live=true;r.start();render();
+    const tick=()=>{if(!VO.live)return;$$('.wave i').forEach((w,k)=>w.style.height=(6+Math.round(Math.abs(Math.sin(k*1.7+Date.now()/180))*22))+'px');requestAnimationFrame(tick)};tick()},
+  vtog:t=>{const x=VO.items[+t.dataset.k];x.on=!x.on;render()},
+  vadd:()=>{const its=VO.items.filter(x=>x.on).map(x=>{const it=newItem({kind:x.kind,title:x.title,t:x.t,price:x.price,cur:x.cur,note:'From a voice note: '+VO.text});placeOnDay(it,x.day||null);if(!x.day){const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}return it});
+    change(()=>T.items.push(...its),{text:'added '+its.length+' items from a voice note'});VO.items=[];VO.text='';UI.panel=null;render();toast('Added '+its.length+' items',true)},
+  vnote:()=>{if(!VO.text)return;change(()=>{T.chat=T.chat||[];T.chat.push({by:ME,at:Date.now(),text:'🎙 '+VO.text})},{text:'left a voice note'});VO.text='';VO.items=[];openPanel('talk')}});
+
+// ---------- PHOTOS ----------
+PANELS.photo=()=>{const c=cityOnDay(UI.day);return phd('cam','#FDF2F8','#BE185D','Add photos','Pin them to a place or a city · they show on the map')+`<div class="pbody">
+  <label class="cardb" style="align-items:center;text-align:center;cursor:pointer;padding:28px 12px;background:#FDF2F8">${ic('upload',26)}<b>Choose photos</b><span class="k">or paste them anywhere on the page · they are made smaller to keep the trip light</span><input type="file" accept="image/*" multiple class="hide" id="phin"></label>
+  <div class="frow">${fd('Attach to',`<select data-f="pfor"><option value="">The city · ${esc(c&&!c.travel?c.name:'')}</option>${T.items.filter(i=>i.lat||i.kind==='place'||i.kind==='stay').map(i=>`<option value="${i.id}">${esc(i.title)}</option>`).join('')}</select>`)}</div>
+  <div class="frow">${fd('Or a photo link',`<input data-f="purl" placeholder="https://…jpg">`)}<button class="sec" data-act="purl" style="align-self:stretch">Add</button></div></div>`};
+document.addEventListener('change',e=>{if(e.target.id==='phin')addPhotoFiles([...e.target.files],UI.form&&UI.form.pfor||null)});
+ACT.purl=()=>{const u=UI.form.purl;if(!u)return;attachPhotos([u],UI.form.pfor||null)};
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(img.src)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
+async function addPhotoFiles(files,forId){const out=[];for(const f of files.slice(0,12)){const d=await shrink(f);if(d)out.push(d)}if(out.length)attachPhotos(out,forId)}
+function attachPhotos(srcs,forId){let it=forId&&T.items.find(i=>i.id===forId);
+  change(()=>{if(!it){const c=cityOnDay(UI.day);it=newItem({kind:'photo',title:'Photos · '+(c?c.name:''),city:c&&!c.travel?c.id:null,lat:c&&c.lat,lon:c&&c.lon});T.items.push(it)}it.photos=[...(it.photos||[]),...srcs]},{text:'added '+srcs.length+' photo'+(srcs.length>1?'s':''),ref:null});toast('Added '+srcs.length+' photo'+(srcs.length>1?'s':''))}

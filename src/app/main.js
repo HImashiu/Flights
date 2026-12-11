@@ -1,0 +1,135 @@
+// ---------- UI state (per device, not shared) ----------
+const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'P',fold:{sh:1,'d:3':1},
+  hover:null,menu:false,layers:false,qaDay:null,tab:'today',edit:null,cityView:null,pv:'All'};
+function toast(msg,undoable){const t=$('#toast');t.innerHTML=esc(msg)+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hide'),4200)}
+const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];
+  return `<span class="av" title="${esc(p.name)}" style="width:${s}px;height:${s}px;background:${bg};color:${fg};font-size:${Math.round(s*.42)}px;${extra}">${esc((p.name||id).slice(0,1).toUpperCase())}</span>`};
+const pname=id=>(T.people.find(p=>p.id===id)||{name:id}).name;
+const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc" style="background:${K.bg};color:${K.fg};${extra}" data-item="${i.id}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}</span></span>`};
+const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
+const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)return Math.round(d/60)+' min';if(d<86400)return Math.round(d/3600)+' h';return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+
+function render(){
+  document.title=T.name+' · trip planner';
+  renderHeader();renderNav();renderTools();
+  $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
+  $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
+  $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));
+  if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`<span>${ic('chevl',14,2.6)}</span><span class="rl">${ic('sheet',16)}<b>Trip sheet</b><small>${fmtN(tripEach().total)} each</small></span>`;
+  renderItin();renderPhotos();renderToday();
+  $('#pview').classList.toggle('hide',UI.view!=='photos');
+  if(UI.cityView)renderCity();else{$('#city').classList.add('hide')}
+  drawMap();if(UI.edit)renderEditor();
+  $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
+}
+function renderHeader(){const n=tripDays();
+  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span>Leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${n} days so far</span>`;
+  const cs=T.cities.filter(c=>!c.travel);const countries=[...new Set(cs.map(c=>c.country))].join(' + ');
+  $('#pWhere').textContent=countries||'Add a city';$('#pWhen').textContent=fmtDay(1,{day:'numeric',month:'short'})+' – '+fmtDay(n,{day:'numeric',month:'short'});
+  $('#pWho').textContent=T.people.length+' travellers'+(T.maybe?' · maybe '+T.maybe:'');
+  const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
+  $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
+  const unseen=T.activity.filter(a=>a.by!==ME&&a.at>(T.seen[ME]||0)).length;
+  $('#hTalk').innerHTML=ic('chat',16,2.2)+(unseen?'<i class="hdot"></i>':'');
+  $('#avs').innerHTML=T.people.map(p=>av(p.id,32)).join('');
+  $$('#vseg button').forEach(b=>b.classList.toggle('on',b.dataset.view===UI.view));
+}
+const CATS=[['All','grid'],['Flights','plane'],['Trains','train'],['Rides','taxi'],['Stays','bed'],['Food','food'],['Sights','sight'],['Photos','cam'],['Ideas','idea']];
+function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
+  $('#cats').innerHTML=CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
+   `<span class="showing">Showing <b>${UI.cat==='All'?'everything':UI.cat.toLowerCase()}</b> · ${cnt(UI.cat)} items</span>`;
+}
+const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['pen','pen','Draw on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
+function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
+  $('#map').classList.toggle('pen',MAP.tool!=='sel');
+  $('#menu').classList.toggle('hide',!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
+  if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
+    $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
+  if(UI.layers)$('#lpop').innerHTML=[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
+    `<div class="swr" data-act="fit">${ic('globe',14)} Show the whole trip</div><div class="swr" data-act="cleardraw">${ic('trash',14)} Clear my drawings</div>`;
+}
+
+// ---------- small card on the map for a city or a route ----------
+function openCard(kind,id,x,y){const c=$('#ccard');let h='';
+  if(kind==='city'){const ct=cityById(id),s=cityStarts()[id],L=legInto(ct),S=stayEach(ct);const its=T.items.filter(i=>i.city===id);
+    const sp=its.filter(i=>inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);const tot=(L.v||0)+S.v+sp;
+    h=`<div class="eh" style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:${ct.color}22;color:${ct.color}">${ic('pin',16)}</span><div style="flex:1"><b style="font-size:14px">${esc(ct.name)}</b><div class="k">Day ${s}${ct.nights?'–'+(s+ct.nights):''} · ${fmtDay(s,{day:'numeric',month:'short'})} · ${ct.nights} night${ct.nights===1?'':'s'}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+      <div class="fdl"><span>${ic(L.mode==='flight'?'plane':'train',12)} Getting there</span><b style="margin-left:auto">${L.v!=null?fmtN(L.v):'—'}</b></div><div class="k" style="margin-top:-6px">${esc(L.label||'')}${L.est?' · estimate':''}</div>
+      <div class="fdl"><span>${ic('bed',12)} ${ct.nights} night${ct.nights===1?'':'s'}</span><b style="margin-left:auto">${fmtN(S.v)}</b></div>${S.est?'<div class="k" style="margin-top:-6px">typical price · no stay chosen yet</div>':''}
+      <div class="fdl"><span>${ic('sight',12)} Things planned</span><b style="margin-left:auto">${fmtN(sp)}</b></div>
+      <div class="fdl" style="border-top:1px solid #f0f1f3;padding-top:6px"><b>Each, in this city</b><b style="margin-left:auto">${fmtN(tot)}</b></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="citymap" data-id="${id}">Open the city</button><button class="sec sm" data-act="panel" data-p="stay" data-arg="${id}">Stays</button><button class="sec sm" data-act="panel" data-p="place" data-arg="${id}">Add a place</button><button class="sec sm" data-act="nights" data-id="${id}">Nights</button></div>`}
+  else if(kind==='leg'){const b=cityById(id),a=T.cities[T.cities.indexOf(b)-1],L=legInto(b);
+    h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#FFF7ED;color:#C2410C">${ic(L.mode==='flight'?'plane':'train',16)}</span><div style="flex:1"><b style="font-size:14px">${esc(a.name)} → ${esc(b.name)}</b><div class="k">Day ${cityStarts()[b.id]} · ${esc(L.label||'')}</div></div><button class="ib" data-act="closecard">${ic('x',14)}</button></div>
+      <div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:22px">${L.v!=null?fmtN(L.v):'—'}</b><span class="k">each${L.est?' · estimate from the fare tables':''}${L.min?' · '+durTxt(L.min):''}</span></div>
+      ${L.items.map(i=>`<div style="display:flex;gap:6px;align-items:center">${kc(i)}${stPill(i)}</div>`).join('')}
+      <div style="display:flex;gap:6px"><button class="pri sm" data-act="panel" data-p="train" data-arg="${a.id}>${b.id}">Trains</button><button class="sec sm" data-act="panel" data-p="flight" data-arg="${a.id}>${b.id}">Flights</button></div>`}
+  c.innerHTML=h;c.classList.remove('hide');const r=$('#map').getBoundingClientRect();c.style.left=clamp(x+18,10,r.width-360)+'px';c.style.top=clamp(y-60,10,r.height-300)+'px'}
+function closeCard(){$('#ccard').classList.add('hide')}
+
+// ---------- events (one delegated handler) ----------
+function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-tab],[data-view],[data-qad]');if(!t)return;
+  const d=t.dataset;
+  if(d.cat){UI.cat=d.cat;render();return}
+  if(d.view){UI.view=d.view;UI.cityView=null;render();return}
+  if(d.tab){UI.tab=d.tab;mobileTab();return}
+  if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(d.tool==='pen'?'drag on the map':'click on the map'));return}
+  if(d.layer){LAYERS[d.layer]=!LAYERS[d.layer];renderTools();drawMap();return}
+  if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();return}
+  if(d.leg&&!d.act){const r=$('#map').getBoundingClientRect();MAP.sel='leg:'+d.leg;drawMap();openCard('leg',d.leg,e.clientX-r.left,e.clientY-r.top);return}
+  if(d.city&&!d.act){const r=$('#map').getBoundingClientRect();openCard('city',d.city,e.clientX-r.left,e.clientY-r.top);return}
+  if(d.photos){UI.view='photos';UI.pv=d.photos;render();return}
+  if(d.note){const n=T.notes.find(x=>x.id===d.note);if(n){const v=prompt('Edit the note (empty to delete)',n.text);if(v===null)return;change(()=>{if(v)n.text=v;else T.notes=T.notes.filter(x=>x!==n)})}return}
+  if(d.open&&!d.act){openPanel(d.open);return}
+  if(d.item&&!d.act){if(e.target.closest('.wb')&&e.target.closest('.wb').dataset.moved)return;openEditor(d.item,e);return}
+  const A=ACT[d.act];if(A){e.preventDefault();A(t,e)}
+}
+const ACT={
+  undo:()=>undo(),
+  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu)setTimeout(()=>$('#qain').focus(),30)},
+  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();$('#lpop').style.top=($('.lbtn').offsetTop+146-130)+'px'},
+  fit:()=>fitTrip(),
+  cleardraw:()=>{change(()=>{T.drawings=T.drawings.filter(d=>d.by!==ME);T.notes=T.notes.filter(n=>n.by!==ME)},{text:'cleared their drawings'})},
+  zin:()=>zoomAt($('#map').clientWidth/2,$('#map').clientHeight/2,.6),zout:()=>zoomAt($('#map').clientWidth/2,$('#map').clientHeight/2,-.6),
+  sheet:()=>{UI.sheet=!UI.sheet;UI.panel=null;render()},
+  panel:t=>{openPanel(t.dataset.p,t.dataset.arg)},
+  close:()=>{UI.panel=null;UI.arg=null;render()},
+  closecard:()=>{closeCard();MAP.sel=null;drawMap()},
+  citymap:t=>{closeCard();openCity(t.dataset.id)},
+  nights:t=>{closeCard();UI.open=true;UI.scope='trip';render()},
+  rename:()=>{const v=prompt('Trip name',T.name);if(v)change(()=>T.name=v)},
+  people:()=>openModal('people'),settings:()=>openModal('settings'),share:()=>openModal('people'),
+  todo:()=>openPanel('todo'),talk:()=>{T.seen[ME]=Date.now();openPanel('talk')},
+  voice:()=>openPanel('voice'),
+  where:()=>{UI.open=true;UI.scope='trip';render()},when:()=>openModal('settings'),who:()=>openModal('people'),
+  search:()=>openModal('search'),
+};
+function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();UI.form={};if(innerWidth<=820)UI.tab='map';render();if(PANEL_INIT[p])PANEL_INIT[p]()}
+function fitTrip(){const pts=T.cities.filter(c=>!c.travel).map(c=>[c.lon,c.lat]);fitMap(pts)}
+
+// quick add: "Lunch 120 CNY D3", a link, or plain text -> an idea on the chosen day
+function quickAdd(text){text=text.trim();if(!text)return;const it={id:uid(),kind:'idea',title:text,city:null,dOff:null,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
+  const url=text.match(/https?:\/\/\S+/);if(url){it.link=url[0];it.title=text.replace(url[0],'').trim()||new URL(url[0]).hostname.replace(/^www\./,'');if(/booking|airbnb|trip\.com|agoda|hotel/i.test(url[0]))it.kind='stay'}
+  const dm=text.match(/\b(?:d|day|d[ií]a)\s?(\d{1,2})\b/i);let day=UI.qaDay;if(dm){day=+dm[1];it.title=it.title.replace(dm[0],'').trim()}
+  const tm=text.match(/\b(\d{1,2}):(\d{2})\b/);if(tm){it.t=tm[0];it.title=it.title.replace(tm[0],'').trim()}
+  const pm=it.title.match(/(\d[\d.,]*\s?(?:k|m|mil)?\s?(?:cop|cny|rmb|yuan|jpy|yen|usd|eur|¥|\$|€)?)\s*$/i);if(pm&&/\d/.test(pm[1])){const p=parseAmt(pm[1]);if(p!=null){if(typeof p==='object'){it.price=p.v;it.cur=p.cur}else it.price=p;it.title=it.title.slice(0,pm.index).trim()}}
+  it.kind=it.kind!=='idea'?it.kind:guessKind(it.title);
+  if(day){const c=cityOnDay(day);if(c){it.city=c.id;it.dOff=day-cityStarts()[c.id]}}else{const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}
+  change(()=>T.items.push(it),{text:'added '+it.title,ref:it.id});toast('Added “'+it.title+'”'+(day?' to Day '+day:' to No date yet'),true)}
+function guessKind(s){s=s.toLowerCase();if(/lunch|dinner|breakfast|food|hotpot|dumpling|ramen|sushi|almuerzo|cena|desayuno|comida|restaurant/.test(s))return 'food';
+  if(/hotel|hostel|stay|room|airbnb|hostal/.test(s))return 'stay';if(/didi|taxi|uber|metro|bus/.test(s))return 'ride';if(/flight|vuelo/.test(s))return 'flight';if(/train|tren/.test(s))return 'train';
+  if(/mall|shop|market|compras|tienda/.test(s))return 'shop';if(/walk|caminar|bund|street|calle/.test(s))return 'walk';if(/temple|museum|garden|tower|park|palace|wall|templo|museo|jard[ií]n|parque/.test(s))return 'place';return 'idea'}
+
+function boot(){shellInit();load();if(typeof readShareHash==='function')readShareHash();
+  document.addEventListener('click',onClick);
+  initMap();initItinDrag();
+  $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
+    if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
+  document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));
+    if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
+  if(innerWidth<=820){UI.tab='today';UI.sheet=false}
+  render();fitTrip();mobileTab();
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
+}

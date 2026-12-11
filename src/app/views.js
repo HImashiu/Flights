@@ -1,0 +1,130 @@
+// ---------- item editor (opens on any item, anywhere) ----------
+function openEditor(id,e){UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
+  let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);y=clamp(y,80,innerHeight-560);c.style.left=x+'px';c.style.top=y+'px';renderEditor()}
+function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
+  const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
+  c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
+  ${i.local?`<div class="k" style="margin-top:-6px">${esc(i.local)}</div>`:''}
+  <div class="stseg">${i.grp?altsOf(i.grp).map(a=>`<button class="${T.choice[i.grp]===a?'on':''}" data-act="choose" data-g="${i.grp}" data-a="${a}">Option ${a}${a===i.alt?' · this':''}</button>`).join('')+`<button data-act="ealt">+ Option</button>`:statuses.map(s=>`<button class="${i.status===s?'on':''}" data-act="est" data-s="${s}">${STATUS[s][0]}</button>`).join('')+`<button data-act="ealt" title="Make another option to compare">+ Option</button>`}</div>
+  ${i.grp?`<div class="stseg">${['option','booked','paid'].map(s=>`<button class="${(i.status||'option')===s?'on':''}" data-act="est" data-s="${s}">${s==='option'?'Not booked':STATUS[s][0]}</button>`).join('')}</div>`:''}
+  <div class="frow">${fd('Kind',`<select data-e="kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${k===i.kind?'selected':''}>${v.n}</option>`).join('')}</select>`)}${fd('City',`<select data-e="city"><option value="">None</option>${T.cities.map(x=>`<option value="${x.id}" ${x.id===i.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}</div>
+  <div class="frow">${fd('Day',`<select data-e="day"><option value="">No date yet</option>${Array.from({length:tripDays()},(_,k)=>`<option value="${k+1}" ${d===k+1?'selected':''}>Day ${k+1} · ${fmtDay(k+1,{day:'numeric',month:'short'})}</option>`).join('')}</select>`)}${fd('Starts',`<input type="time" data-e="t" value="${esc(i.t||'')}">`,'flex:.7')}${fd('Takes',`<input data-e="dur" value="${durTxt(i.dur||60)}">`,'flex:.7')}</div>
+  <div class="frow">${fd('Price',`<input data-e="price" value="${i.price!=null?fmtN(i.price):''}" placeholder="add price">`)}${fd('In',`<select data-e="cur">${Object.keys(T.rates).map(k=>`<option ${k===i.cur?'selected':''}>${k}</option>`).join('')}</select>`,'flex:.6')}${fd('Per',`<select data-e="per">${[['each','person'],['total','total · split'],['night','night · room']].map(([k,n])=>`<option value="${k}" ${k===(i.per||'each')?'selected':''}>${n}</option>`).join('')}</select>`,'flex:.9')}</div>
+  <div style="display:flex;align-items:center;gap:8px"><span class="k">Who</span><span class="who">${T.people.map(p=>`<span data-act="ewho" data-w="${p.id}">${av(p.id,24,sharers(i).includes(p.id)?'':'opacity:.3')}</span>`).join('')}</span><span class="k" style="margin-left:auto">${e==null?'':fmtN(e)+' each'}</span></div>
+  ${['booked','paid'].includes(i.status)?`<div class="frow">${fd('Paid by',`<select data-e="paidBy"><option value="">—</option>${T.people.map(p=>`<option value="${p.id}" ${i.paidBy===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`)}</div>`:''}
+  <div class="frow">${fd('Link',`<input data-e="link" value="${esc(i.link||'')}" placeholder="https://">`)}${fd('Name in Chinese / Japanese',`<input data-e="local" value="${esc(i.local||'')}" placeholder="for taxi drivers">`)}</div>
+  ${fd('Notes',`<textarea data-e="note" rows="2" placeholder="Opening hours, booking code, why it matters">${esc(i.note||i.sub||'')}</textarea>`)}
+  <div class="ephotos">${(i.photos||[]).map((p,k)=>`<img src="${esc(p)}" alt="" title="Click to remove" data-act="ephx" data-k="${k}">`).join('')}<label title="Add photos">${ic('cam',18)}<input type="file" accept="image/*" multiple class="hide" data-photofor="${i.id}"></label></div>
+  <div class="cmts">${(i.comments||[]).map(c=>`<div class="cmt">${av(c.by,22)}<div>${esc(c.text)}<small>${esc(pname(c.by))} · ${when(c.at)}</small></div></div>`).join('')}</div>
+  <div class="cin"><input id="ecmt" placeholder="Comment for the others…"><button class="vb ${(i.votes||[]).includes(ME)?'on':''}" data-act="vote" data-id="${i.id}" aria-label="Vote">${ic('heart',13,2.2)}</button></div>
+  <div style="display:flex;gap:6px;align-items:center">${i.lat?`<button class="sec sm" data-act="ego">${ic('pin',12)} On the map</button>`:''}${i.lat&&dayOfItem(i)?`<button class="sec sm" data-act="eride">${ic('taxi',12)} Getting there</button>`:''}<button class="sec sm dang" style="margin-left:auto" data-act="edel">${ic('trash',12)} Delete</button></div>
+  <div class="k">Added by ${esc(pname(i.by))}${i.src?' · '+esc(i.src):''}</div>`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.e;if(!k)return;const i=T.items.find(x=>x.id===UI.edit);if(!i)return;let v=e.target.value;
+  change(()=>{if(k==='price'){const p=parseAmt(v);if(p==null)i.price=null;else if(typeof p==='object'){i.price=p.v;i.cur=p.cur}else i.price=p;if(/free|gratis/i.test(v))i.price=0}
+    else if(k==='day'){if(!v){i.dOff=null}else{const c=cityOnDay(+v);i.city=c.id;i.dOff=+v-cityStarts()[c.id]}}
+    else if(k==='city'){i.city=v||null;if(!v)i.dOff=null;else if(i.dOff!=null){const c=cityById(v);i.dOff=Math.min(i.dOff,c.nights)}}
+    else if(k==='dur'){const h=v.match(/(\d+(?:\.\d+)?)\s*h/),m=v.match(/(\d+)\s*m/),n=v.match(/^\s*(\d+)\s*$/);i.dur=Math.round((h?+h[1]*60:0)+(m?+m[1]:0)+(n?+n[1]:0))||60}
+    else if(k==='t')i.t=v||null;else if(k==='note'){i.note=v;if(i.sub&&!i.note)i.sub=''}else i[k]=v},{text:'edited '+i.title,ref:i.id})});
+document.addEventListener('keydown',e=>{if(e.target.id==='ecmt'&&e.key==='Enter'&&e.target.value.trim()){const i=T.items.find(x=>x.id===UI.edit);const v=e.target.value.trim();change(()=>{i.comments=i.comments||[];i.comments.push({by:ME,at:Date.now(),text:v})},{text:'commented on '+i.title,ref:i.id})}
+  if(e.target.dataset&&e.target.dataset.e==='title'&&e.key==='Enter')e.target.blur()});
+Object.assign(ACT,{
+  eclose:()=>{UI.edit=null;UI.sel=null;$('#ecard').classList.add('hide');render()},
+  est:t=>{const i=T.items.find(x=>x.id===UI.edit);change(()=>{i.status=t.dataset.s;if(t.dataset.s==='paid'&&!i.paidBy)i.paidBy=ME},{text:'marked '+i.title+' '+STATUS[t.dataset.s][0],ref:i.id})},
+  ewho:t=>{const i=T.items.find(x=>x.id===UI.edit);const w=t.dataset.w;let l=sharers(i);l=l.includes(w)?l.filter(x=>x!==w):[...l,w];if(!l.length)return;change(()=>i.who=l.length===nPeople()?null:l)},
+  ephx:t=>{const i=T.items.find(x=>x.id===UI.edit);if(confirm('Remove this photo?'))change(()=>i.photos.splice(+t.dataset.k,1))},
+  edel:()=>{const i=T.items.find(x=>x.id===UI.edit);change(()=>T.items=T.items.filter(x=>x!==i),{text:'deleted '+i.title});UI.edit=null;$('#ecard').classList.add('hide');toast('Deleted '+i.title,true)},
+  ealt:()=>{const i=T.items.find(x=>x.id===UI.edit);const g=i.grp||('g-'+uid());const c=JSON.parse(JSON.stringify(i));
+    change(()=>{if(!i.grp){i.grp=g;i.alt='A';T.choice[g]='A'}c.id=uid();c.alt=nextAlt(g);c.grp=g;c.title=i.title+' (other)';c.votes=[];c.comments=[];c.by=ME;c.status='option';T.items.push(c)},{text:'added another option for '+i.title});UI.edit=c.id;renderEditor()},
+  ego:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.view='map';UI.cityView=null;MAP.z=12;const [x,y]=wxy(i.lon,i.lat);MAP.cx=x;MAP.cy=y;render()},
+  eride:()=>{const i=T.items.find(x=>x.id===UI.edit);UI.day=dayOfItem(i);openCity(i.city)},
+});
+
+// ---------- modals: people, settings, search ----------
+function openModal(k){UI.modal=k;$('#modal').classList.remove('hide');renderModal()}
+function closeModal(){UI.modal=null;$('#modal').classList.add('hide')}
+function renderModal(){const k=UI.modal;let h='';
+  if(k==='people'){const n=nPeople(),te=T.people.map(p=>tripEach(p.id).total);
+    h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#FFF7ED;color:#C2410C">${ic('users',16)}</span><div><b style="font-size:16px">Who’s going</b><div class="k">Everyone can add, price, vote and mark Booked or Paid</div></div><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
+    ${T.people.map((p,k)=>`<div class="mem">${av(p.id,32)}<div style="flex:1"><input data-pn="${p.id}" value="${esc(p.name)}" aria-label="Name"><small>${p.id===ME?'This is you on this device':'Traveller '+(k+1)} · ${fmtN(te[k])} planned</small></div>${p.id===ME?'<span class="st" style="background:#111827;color:#fff">You</span>':`<button class="sec sm" data-act="beme" data-id="${p.id}">I’m ${esc(p.name)}</button>`}${n>1?`<button class="ib" data-act="prm" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ic('x',14)}</button>`:''}</div>`).join('')}
+    <button class="ghostb" data-act="padd2" style="align-self:flex-start">${ic('plus',13,2.4)}Add a ${['first','second','third','fourth','fifth','sixth'][n]||'new'} person</button>
+    <div class="split"><div><small>People</small><b>${n}</b></div><div><small>Shared pot</small><b>${fmtN(T.budget*n)}</b></div><div><small>Each, planned</small><b>${fmtN(tripEach().total)}</b></div><div><small>Budget each</small><b>${fmtN(T.budget)}</b></div></div>
+    <div class="sl">Share the trip</div>
+    <div class="ilink">${ic('link',14)}<span>A link with the whole plan inside it</span><button class="sec sm" data-act="sharelink">Copy link</button></div>
+    <div class="ilink">${ic('download',14)}<span>A file with everything, photos too</span><button class="sec sm" data-act="export">Save file</button><label class="sec sm" style="display:inline-flex;align-items:center;cursor:pointer">Open file<input type="file" accept=".json,application/json" class="hide" id="impf"></label></div>
+    <div class="hint">${ic('info',13)}<span>${typeof SYNC!=='undefined'&&SYNC.on?'Live sync is on: changes reach everyone in seconds.':'Live sync between phones is ready but switched off until the backend is set up (see BACKEND.md in the repository). Until then, share with the link or the file: opening it merges the changes, newest edit wins.'}</span></div>`}
+  else if(k==='settings'){h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#F3F4F6">${ic('gear',16)}</span><b style="font-size:16px">Trip settings</b><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
+    <div class="frow">${fd('Leave on (the one fixed date)',`<input type="date" data-s="start" value="${T.start}">`)}${fd('Budget each (COP)',`<input data-s="budget" value="${fmtN(T.budget)}">`)}</div>
+    <div class="sl">Exchange rates · COP for 1</div><div class="frow">${Object.keys(T.rates).filter(c=>c!=='COP').map(c=>fd(c,`<input data-rate="${c}" value="${T.rates[c]}">`)).join('')}</div>
+    <div class="sl">Typical stay price a night, each (used until a stay is chosen)</div><div class="frow">${Object.keys(T.stayRate).map(c=>fd(c,`<input data-srate="${c}" value="${fmtN(T.stayRate[c])}">`)).join('')}</div>
+    <div class="sl">LifeMiles</div><div class="frow">${fd('COP for 1,000 miles',`<input data-s="milesK" value="${fmtN(T.milesK||53548.33)}">`)}</div>
+    <div class="hint">${ic('info',13)}<span>Rates are estimates; prices typed in yuan or yen stay in that currency and convert with these. The old planner is still at <a href="classic.html">classic.html</a>.</span></div>
+    <button class="sec sm dang" data-act="reset" style="align-self:flex-start">Start over with the example trip</button>`}
+  else if(k==='search'){const q=(UI.gq||'').toLowerCase();const res=q?T.items.filter(i=>(i.title+' '+(i.sub||'')+' '+(i.note||'')).toLowerCase().includes(q)).slice(0,30):[];
+    h=`<label class="srch" style="height:44px;font-size:14px">${ic('search',16)}<input id="gq" placeholder="Search everything in the trip" value="${esc(UI.gq||'')}" autofocus></label>
+    ${res.map(i=>`<div class="pres" data-item="${i.id}">${kc(i)}<small style="margin-left:auto">${dayOfItem(i)?'Day '+dayOfItem(i):'No date'} · ${esc((cityById(i.city)||{name:''}).name)}</small></div>`).join('')||(q?'<div class="empty"><b>Nothing found</b></div>':'<div class="k">Type a place, a person’s idea or a price.</div>')}
+    <div class="sl">Cities</div><div style="display:flex;gap:6px;flex-wrap:wrap">${T.cities.filter(c=>!c.travel).map(c=>`<button class="chip" data-act="mcity" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`}
+  $('#modal').innerHTML=`<div class="scrim" data-act="mclose"></div><div class="modal" role="dialog">${h}</div>`;if(k==='search')setTimeout(()=>{const g=$('#gq');g.focus();g.setSelectionRange(g.value.length,g.value.length)})}
+document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.value;renderModal()}});
+document.addEventListener('change',e=>{const d=e.target.dataset||{};
+  if(d.pn)change(()=>T.people.find(p=>p.id===d.pn).name=e.target.value||d.pn);
+  if(d.s){const v=d.s==='start'?e.target.value:parseAmt(e.target.value);if(v!=null&&v!=='')change(()=>T[d.s]=v,{text:'changed the trip '+d.s});renderModal()}
+  if(d.rate){const v=parseFloat(String(e.target.value).replace(',','.'));if(v>0)change(()=>T.rates[d.rate]=v)}
+  if(d.srate){const v=parseAmt(e.target.value);if(typeof v==='number')change(()=>T.stayRate[d.srate]=v)}
+  if(e.target.id==='impf'&&e.target.files[0]){e.target.files[0].text().then(t=>{try{mergeTrip(JSON.parse(t));closeModal()}catch(x){toast('That file is not a trip file')}})}});
+Object.assign(ACT,{mclose:()=>closeModal(),
+  beme:t=>{ME=t.dataset.id;localStorage.setItem(LSME,ME);renderModal();render()},
+  prm:t=>{const p=T.people.find(x=>x.id===t.dataset.id);if(!confirm('Remove '+p.name+'? Their items stay in the trip.'))return;change(()=>{T.people=T.people.filter(x=>x!==p);T.items.forEach(i=>{if(i.who)i.who=i.who.filter(w=>w!==p.id)})},{text:'removed '+p.name});if(ME===p.id){ME=T.people[0].id;localStorage.setItem(LSME,ME)}renderModal()},
+  padd2:()=>{const name=prompt('Name of the new person');if(!name)return;const id='P'+uid().slice(0,4);change(()=>T.people.push({id,name}),{text:'added '+name+' to the trip'});renderModal()},
+  reset:()=>{if(confirm('Replace this trip with the example trip? Save a file first if you want to keep it.')){T=seedTrip();save();closeModal();render();fitTrip()}},
+  mcity:t=>{closeModal();const c=cityById(t.dataset.id);UI.view='map';render();fitMap([[c.lon,c.lat]],300);MAP.z=8;drawMap()}});
+
+// ---------- photos view: how the trip will look, and ideas to explore ----------
+const EXPLORE={Beijing:[['Forbidden City','place'],['Temple of Heaven','place'],['Hutong walk','walk'],['Peking duck dinner','food']],Shanghai:[['Yu Garden','place'],['The Bund at night','walk'],['Tianzifang lanes','walk'],['Xiaolongbao lunch','food']],
+  Chengdu:[['Giant Panda Base','place'],['Jinli Street','walk'],['Sichuan opera','place'],['Hotpot dinner','food']],Chongqing:[['Hongyadong','walk'],['Liziba metro station','place'],['Yangtze cable car','place'],['Chongqing noodles','food']],
+  Guangzhou:[['Canton Tower','place'],['Shamian Island','walk'],['Dim sum breakfast','food'],['Pearl River cruise','place']],'Osaka · Kyoto':[['Fushimi Inari','place'],['Arashiyama bamboo','walk'],['Dotonbori','food'],['Nara deer park','place']],
+  Tokyo:[['Senso-ji','place'],['Shibuya Crossing','walk'],['teamLab Planets','place'],['Tsukiji outer market','food']]};
+function renderPhotos(){const el=$('#pview');if(UI.view!=='photos'){el.innerHTML='';return}const cs=T.cities.filter(c=>!c.travel);const f=UI.pv||'All';
+  const ph=T.items.filter(i=>(f==='All'||i.city===f)&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));
+  el.innerHTML=`<div class="pvh"><h2>How the trip will look</h2><div class="segs" style="margin-left:12px">${['All',...cs.map(c=>c.id)].map(k=>`<button class="${f===k?'on':''}" data-act="pvf" data-k="${k}">${k==='All'?'All':esc(cityById(k).name)}</button>`).join('')}</div><button class="pri sm" style="margin-left:auto" data-act="panel" data-p="photo">${ic('upload',13)} Add photos</button></div>
+  ${ph.length?`<div class="mason">${ph.map(x=>`<div class="mph" data-item="${x.i.id}"><img src="${esc(x.p)}" alt="${esc(x.i.title)}" loading="lazy"><div class="cap">${esc(x.i.title)}${dayOfItem(x.i)?' · Day '+dayOfItem(x.i):''}</div></div>`).join('')}</div>`:`<div class="empty">${ic('cam',26)}<b>No photos ${f==='All'?'yet':'for '+esc(cityById(f).name)+' yet'}</b>Add your own, paste a screenshot, or open a place: places found through Add a place bring a photo with them.</div>`}
+  <h2 style="font-size:18px;margin:26px 0 4px">Ideas to explore</h2><div class="k">One click puts an idea on No date yet in that city; drag it onto a day later.</div>
+  <div class="idg">${cs.filter(c=>f==='All'||c.id===f).map(c=>`<div class="idc"><div class="row"><span class="tdot" style="background:${c.color}"></span><b>${esc(c.name)}</b><span class="k" style="margin-left:auto">Day ${cityStarts()[c.id]}</span></div>
+  ${(EXPLORE[c.name]||[]).map(([t,k])=>{const has=T.items.some(i=>i.title.toLowerCase().includes(t.toLowerCase().split(' ')[0])&&i.city===c.id);const K=KIND[k];return `<div class="row"><span class="kc" style="background:${K.bg};color:${K.fg}">${ic(K.icon,12,2.2)}<span>${esc(t)}</span></span>${has?'<span class="k" style="margin-left:auto">in the trip</span>':`<button class="chip" style="margin-left:auto;height:26px" data-act="xidea" data-c="${c.id}" data-t="${esc(t)}" data-k="${k}">+ Idea</button>`}</div>`}).join('')}
+  <button class="chip" style="height:26px;align-self:flex-start" data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',12)} More near ${esc(c.name)}</button></div>`).join('')}</div>`}
+Object.assign(ACT,{pvf:t=>{UI.pv=t.dataset.k;renderPhotos()},
+  xidea:t=>{const it=newItem({kind:t.dataset.k,title:t.dataset.t,city:t.dataset.c});change(()=>T.items.push(it),{text:'added the idea '+it.title,ref:it.id});toast('Added to No date yet in '+cityById(t.dataset.c).name,true)}});
+
+// ---------- Today: the phone view on the day itself ----------
+function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-D0().getTime())/864e5)+1;return d>=1&&d<=tripDays()?{d,live:true}:{d:UI.day,live:false}}
+function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
+  const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
+  const prevStop=next&&its.slice(0,its.indexOf(next)).reverse().find(i=>i.lat)||T.items.find(i=>i.kind==='stay'&&i.city===(c||{}).id&&isChosen(i)&&i.lat);
+  let ride='';if(next&&next.lat&&prevStop&&prevStop.lat){const k=km(prevStop,next)*1.3;const lo=k*1.5+k/25*60*0.3,hi=k*2.5+k/25*60*0.5;ride=k<2?`Walk ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`:`DiDi ≈ ¥${Math.round(lo+8)}–${Math.round(hi+10)} · ${k.toFixed(1)} km · ${Math.round(k/25*60+5)} min`}
+  const gm=i=>`https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${ride.startsWith('Walk')?'walking':'driving'}`;
+  const am=i=>`https://uri.amap.com/marker?position=${i.lon},${i.lat}&name=${encodeURIComponent(i.local||i.title)}`;
+  const tickets=its.filter(i=>['booked','paid'].includes(i.status)&&(i.link||i.photos&&i.photos.length));
+  el.innerHTML=`<div class="tdhd"><div><b>${live?'Today':'Day '+d+' preview'}</b><div class="k">Day ${d} · ${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(dayLabel(d))}</div></div><span class="off" style="margin-left:auto">${navigator.onLine?ic('check',11,3)+' Saved offline':ic('wifioff',11,2.4)+' Offline · all here'}</span></div>
+  ${live?'':`<div class="hint">${ic('info',13)}<span>The trip starts ${fmtDay(1,{day:'numeric',month:'long',year:'numeric'})}. Until then this shows the day you pick: <select id="tdsel">${Array.from({length:tripDays()},(_,k)=>`<option value="${k+1}" ${k+1===d?'selected':''}>Day ${k+1}</option>`).join('')}</select></span></div>`}
+  ${next?`<div class="next"><small>NEXT${next.t?' · '+next.t:''}</small><b>${esc(next.title)}</b>${ride?`<small style="color:#e5e7eb">${esc(ride)}</small>`:''}
+    ${next.local?`<div class="zh">${esc(next.local)}</div><small>Show this to the driver</small>`:''}
+    <div class="acts">${next.lat?`<a href="${gm(next)}" target="_blank" rel="noopener">${ic('nav',15)} Directions</a><a class="alt2" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',15)} Amap</a>`:''}<button class="alt2" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.4)} Done</button></div></div>`
+   :`<div class="empty" style="background:#fff;border-radius:18px">${ic('sun',24)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b>${its.length?'Rest, or open the map for ideas nearby.':'Add a place, or drop one of the city’s ideas on this day.'}</div>`}
+  <div class="sl">The day</div><div class="tdlist">${its.map(i=>`<div class="tdi ${i.done?'done':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${kc(i)}<span class="k" style="margin-left:auto">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`).join('')||'<div class="k">No items yet.</div>'}</div>
+  ${tickets.length?`<div class="sl">Tickets for today</div>${tickets.map(i=>`<div class="tdi">${kc(i)}${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener" class="chip" style="margin-left:auto">Open</a>`:''}</div>`).join('')}`:''}
+  <div class="sl">Spent today · each</div><div class="tdi"><b>${fmtN(its.reduce((s,i)=>s+(eachCost(i)||0),0))}</b><span class="k" style="margin-left:auto">food allowance ${fmtN(c&&c.country==='Japan'?T.food.perDayJp:T.food.perDay)}</span></div>
+  <label class="addrow" style="width:auto;margin:0;background:#fff">${ic('plus',14,2.4)}<input id="tdadd" placeholder="Add to today: “Lunch 80 CNY 13:00”"></label>`}
+document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.target.value;renderToday()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='tdadd'&&e.key==='Enter'){UI.qaDay=todayDay().d;quickAdd(e.target.value);e.target.value=''}});
+ACT.tdone2=t=>{const i=T.items.find(x=>x.id===t.dataset.id);change(()=>i.done=true,{text:'did '+i.title})};
+ACT.today=()=>{UI.todayDesk=!UI.todayDesk;render()};
+function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}render();if(t==='map')setTimeout(fitTrip,30)}
+
+// ---------- static parts of the page: buttons, the add menu, phone tabs ----------
+const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add stops'],['train','train','#FFEDD5','#C2410C','Train','China, Japan and Europe fares'],
+  ['stay','bed','#EDE9FE','#6D28D9','Stay','Propose places, vote, choose'],['place','sight','#DCFCE7','#15803D','Place','Find sights nearby, with photos'],
+  ['photo','cam','#FDF2F8','#BE185D','Photos','Pin them to a place or a city'],['voice','mic','#FDF2F8','#BE185D','Say it','Talk, and it becomes items'],['todo','check','#F3F4F6','#374151','To-do','Things to book or prepare']];
+function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'Share';
+  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=ic('layers',20);$('#bMic').innerHTML=ic('mic',14,2.2);
+  $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="panel" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
+  $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
