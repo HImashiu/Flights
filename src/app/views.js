@@ -146,6 +146,23 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const river=`<svg class="dcr" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join(' L')} L${pts2.map(p=>p.join(',')).join(' L')} Z"/></svg>`;
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
   return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
+// ---------- a day's stops, the way travel apps lay them out: numbered pins, name, a line of detail, a photo; rides sit between ----------
+function stopList(its){const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));let h='<div class="stops">',n=0,prev=null,ride=null;
+  const mv=i=>i.kind==='train'||i.kind==='flight';
+  const pill=(icn,txt,link)=>`<div class="stx"><span class="stxp">${ic(icn,15,2.2)}${txt}</span>${link||''}</div>`;
+  for(const i of main){if(i.kind==='ride'){ride=i;continue}
+    if(prev){if(ride){const k=ride.dist||null;h+=pill('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'')}
+      else{const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90){const walk=d<2;
+        h+=pill(walk?'walk':'taxi',walk?`${Math.round(d/4.5*60)} min · ${d.toFixed(1)} km`:`${Math.round(d/25*60+5)} min · ${Math.round(d)} km`,i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${walk?'walking':'driving'}" target="_blank" rel="noopener">Directions</a>`:'')}}}}
+    ride=null;n++;const c=cityById(i.city);const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');
+    const meta=[i.t||'',i.dur?durTxt(i.dur):'',eachCost(i)?fmtN(eachCost(i))+' each':''].filter(Boolean).join(' · ');
+    let desc=[i.local,i.sub].filter(Boolean).join(' · ');
+    if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),e=i.t&&i.dur?toHHMM((toMin(i.t)+i.dur)%1440):'';desc=`${A?esc(A.name):''} → ${B?esc(B.name):''}${e?' · arrives '+e:''}`+(i.sub?'<br>'+esc(i.sub.split(' · ').slice(0,2).join(' · ')):'')}else desc=esc(desc);
+    h+=`<div class="st${i.done?' done':''}" data-item="${i.id}"><span class="stpin" style="--pc:${c?c.color:'#4F46E5'}"><b>${n}</b></span><div class="stb"><div class="stm">${meta}</div><b class="stt">${esc(i.title)}</b>${desc?`<p>${desc}</p>`:''}</div>
+      <span class="stimg" style="${th?`background-image:url('${esc(th)}')`:`background:${K.bg};color:${K.fg}`}">${th?'':ic(K.icon,22,1.9)}</span></div>`;prev=i}
+  if(ride&&prev)h+=pill('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
+  loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
+  return h+'</div>'}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
@@ -172,11 +189,15 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const cal=dayCal(its,null,live?nm:null);
   const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
   const dt=new Date(D0().getTime()+(d-1)*864e5);
-  el.innerHTML=`<div class="tdhead"><div class="tdtop"><b>${esc(dayLabel(d))}</b><span>${dt.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})} · Day ${d} of ${n}</span></div>${strip}</div>
-  ${next?hero:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
-  ${cal}
-  <div class="spent"><div class="spr"><div><small>Spent today · each</small><b>${fmtN(spent)}</b></div><span class="k">of ${fmtN(bud)}</span></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
-  <label class="tdadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}"></label>`}
+  const pills=`<div class="dpills">${Array.from({length:n},(_,k)=>{const x=k+1,dx=new Date(D0().getTime()+k*864e5);return `<button class="${x===d?'on':''}" data-act="tdday" data-d="${x}">${dx.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})} ${dx.getUTCDate()}/${dx.getUTCMonth()+1}</button>`}).join('')}</div>`;
+  const nx=next&&next.lat?next:null;
+  el.innerHTML=`${pills}<div class="dhd"><h2>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h2><div class="dsub">${esc(dayLabel(d))}</div>
+    <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
+  ${its.length?stopList(its):`<div class="dempty">Nothing planned yet.</div>`}
+  <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
+  <label class="dadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}: “Lunch 80 CNY 13:00”"></label>`;
+  setTimeout(()=>{const on=el.querySelector('.dpills .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})})}
+ACT.tdfocus=(t,e)=>{const i=$('#tdadd');if(i)i.focus()};
 ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
 document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.target.value;renderToday()}});
 document.addEventListener('keydown',e=>{if(e.target.id==='tdadd'&&e.key==='Enter'){UI.qaDay=todayDay().d;quickAdd(e.target.value);e.target.value=''}});

@@ -86,18 +86,14 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
   body.innerHTML=h}
 
 // ---------- phone: the days as an agenda, one card a day ----------
-function agendaView(days){let h='<div class="agenda">';
-  for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));
-    const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));const opts=its.filter(i=>i.grp&&!isChosen(i));
-    const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const tot=main.reduce((s,i)=>s+(eachCost(i)||0),0);
-    let rows='',prev=null;for(const i of main){if(prev&&prev.kind!=='ride'&&i.kind!=='ride'&&prev.t&&i.t){const a=prev.kind==='train'||prev.kind==='flight'?tdEnd(prev,1):prev,b=i.kind==='train'||i.kind==='flight'?tdEnd(i):i;rows+=tdHop(a,b)}
-      const sub=[i.dur?durTxt(i.dur):'',i.local,i.sub].filter(Boolean).join(' · ');
-      rows+=`<div class="agr${i.done?' done':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${tdKb(i.kind,30)}<div class="tt"><b>${esc(i.title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><span class="tp">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`;prev=i}
+function agendaView(days){let h='<div class="agenda2">';
+  for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const opts=its.filter(i=>i.grp&&!isChosen(i));
+    const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const dt=new Date(D0().getTime()+(d-1)*864e5);
     const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-      return `<button class="ago" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
-    h+=`<section class="agd${d===UI.day?' cur':''}" data-day="${d}"><div class="agh" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><div><b>${fmtDay(d,{weekday:'short',day:'numeric',month:'short'})}</b><small>${esc(dayLabel(d))}</small></div>${tot?`<span class="agt">${fmtN(tot)}</span>`:''}</div>
-      ${rows?`<div class="agl">${rows}</div>`:`<div class="agempty"><button class="chip" data-act="panel" data-p="place" data-arg="${c?c.id:''}">${ic('search',12)} Find places</button><button class="chip" data-act="tpl" data-d="${d}" data-k="slow">Slow day</button></div>`}
-      ${og.length?`<details class="agopts"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
+      return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+    h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}"><div class="agh2" data-act="goday" data-d="${d}"><h3>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h3><span>Day ${d}</span></div><div class="dsub">${esc(dayLabel(d))}</div>
+      ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its):`<div class="dempty"><button data-act="panel" data-p="place" data-arg="${c?c.id:''}">${ic('search',13,2.2)} Find places in ${esc(c?c.name:'')}</button></div>`}
+      ${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
   return h+'</div>'}
 
 // ---------- dragging: items, chips, the day window, city nights ----------
