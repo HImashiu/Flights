@@ -99,10 +99,29 @@ function routeLegs(){ // consecutive cities, with the move that joins them
   return out}
 // a plane or a train gliding along a line, fading in and out at the ends; all of them keep one clock so redraws do not restart them
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-function vehicle(d,mode,col,len){if(RMQ.matches||len<70)return '';const dur=clamp(len/55,3.5,11),b0=-((performance.now()/1000)%dur);
-  const shape=mode==='flight'?`<path d="M17 9c0-.8-.7-1.2-1.4-1.2H11.5L7.2 2H5.6l2.2 5.8H4L2.6 5.8H1.4L2.3 9l-.9 3.2h1.2L4 10.2h3.8L5.6 16h1.6l4.3-5.8h4.1c.7 0 1.4-.4 1.4-1.2z" fill="#fff" stroke="${col}" stroke-width="1.1" stroke-linejoin="round"/>`
-    :`<rect x="1" y="5" width="16" height="8" rx="4" fill="#fff" stroke="${col}" stroke-width="1.3"/><rect x="11.4" y="7" width="3.2" height="2.6" rx="1" fill="${col}"/>`;
-  return `<g class="veh" opacity="0"><g transform="translate(-11 -11) scale(1.22)">${shape}</g><animateMotion dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"/></g>`}
+const PINP='M0 0C-.8 -3.4 -4.2 -6.6 -7.6 -10C-10.6 -13 -11.8 -16.2 -11.4 -19.6C-10.8 -25.4 -5.8 -29.4 0 -29.4C5.8 -29.4 10.8 -25.4 11.4 -19.6C11.8 -16.2 10.6 -13 7.6 -10C4.2 -6.6 .8 -3.4 0 0Z';
+const PLANE='M14 0C14 -1 13 -1.6 11.5 -1.6L3 -1.6L-4 -11L-6.5 -11L-2.5 -1.6L-9 -1.6L-11.5 -5.5L-13 -5.5L-11.8 0L-13 5.5L-11.5 5.5L-9 1.6L-2.5 1.6L-6.5 11L-4 11L3 1.6L11.5 1.6C13 1.6 14 1 14 0Z';
+// flat vehicles, nose to the right: solid colour, white outline, a flat offset shadow
+const NOSE='M-14 -5H-2C8 -5 16 -3 19 0C16 3 8 5 -2 5H-14Q-15 5 -15 4V-4Q-15 -5 -14 -5Z',WIND='M7 -3.4C12 -3.2 15.5 -1.7 16.6 0C15.5 1.7 12 3.2 7 3.4C8.4 1.2 8.4 -1.2 7 -3.4Z',MIDC='M-13 -5H13Q14.5 -5 14.5 -3.5V3.5Q14.5 5 13 5H-13Q-14.5 5 -14.5 3.5V-3.5Q-14.5 -5 -13 -5Z';
+const OUT='stroke="#fff" stroke-width="2" stroke-linejoin="round" paint-order="stroke"';
+// flat vehicles, nose to the right: solid colour, white outline, a flat offset shadow
+function vehShape(mode,col){if(mode==='flight')return `<path d="${PLANE}" transform="translate(1.5 2)" fill="#0F172A" opacity=".18"/><path d="${PLANE}" fill="${col}" ${OUT}/>`;
+  const sh=d=>`<path d="${d}" transform="translate(1.5 2)" fill="#0F172A" opacity=".18"/>`;
+  if(mode==='mid')return sh(MIDC)+`<path d="${MIDC}" fill="${col}" ${OUT}/><rect x="-12.5" y="-3.2" width="25" height="6.4" rx="2" fill="#fff" opacity=".22"/><rect x="-11" y="-.9" width="22" height="1.8" rx=".9" fill="#fff" opacity=".9"/><path d="M-3 -3.2L0 -1.4L3 -3.2M-3 3.2L0 1.4L3 3.2" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  const end=sh(NOSE)+`<path d="${NOSE}" fill="${col}" ${OUT}/><rect x="-13" y="-3.2" width="17" height="6.4" rx="2" fill="#fff" opacity=".22"/><path d="${WIND}" fill="#1E293B"/><rect x="-12" y="-.8" width="15" height="1.6" rx=".8" fill="#fff"/>`;
+  return mode==='tail'?`<g transform="scale(-1 1)">${end}</g>`:end}
+// a plane or a train flying along its line and drawing it on behind itself, then the line rests as a pale track;
+// all of them keep one clock so redraws do not restart them
+function vehicle(d,mode,col,len){if(RMQ.matches||len<70)return '';const dur=clamp(len/55,3.5,11),b0=-((performance.now()/1000)%dur),t=`dur="${dur.toFixed(2)}s" begin="${b0.toFixed(2)}s" repeatCount="indefinite"`;
+  return `<path d="${d}" stroke="${col}" stroke-width="3.5" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" class="veh"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.88;1" ${t}/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.88;1" ${t}/></path>`
+    +(mode==='flight'?[['flight',0]]:[['nose',0],['mid',1],['tail',2]]).map(([m,k])=>{
+      // each car rides the line a car-length behind the one ahead, so the train bends with the curve
+      const lag=k*42/(len*1.02/dur),bk=(b0+lag).toFixed(2);const tk=`dur="${dur.toFixed(2)}s" begin="${bk}s" repeatCount="indefinite"`;
+      return `<g class="veh" opacity="0"><g transform="scale(${m==='flight'?1.05:1.05})">${vehShape(m,col)}</g><animateMotion ${tk} rotate="auto" path="${d}"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.86;.9;1" ${tk}/></g>`}).reverse().join('')}
+// a line between places: a pale track, solid when the motion is off; dotted while it is only an estimate
+function legLine(d,col,est,sel,len){if(est)return `<path d="${d}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="0.1 6" opacity=".75"/>`;
+  const w=sel?5:3.5,moving=!(RMQ.matches||len<70);
+  return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${moving&&!sel?.3:1}"/>`}
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
@@ -126,10 +145,9 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     else{if(!showF)continue;pts=arc(pa,pb)}
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
     const col=mode==='train'?'#E8590C':'#2F6FEB';
-    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?12:9}" fill="none" stroke-linecap="round" opacity="${est?0:.16}"/>`;
-    svg+=`<path d="${d}" stroke="${col}" stroke-width="${sel?4:2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${est?'opacity=".55" stroke-dasharray="1 6"':''}/>`;
+    const len=Math.hypot(pb[0]-pa[0],pb[1]-pa[1]);svg+=legLine(d,col,est,sel,len);
     svg+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-leg="${b.id}"/>`;
-    if(!est)svg+=vehicle(d,mode,col,Math.hypot(pb[0]-pa[0],pb[1]-pa[1]));
+    if(!est)svg+=vehicle(d,mode,col,len);
     const m=pts[Math.floor(pts.length/2)];if(on(m[0],m[1])){
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
       RBS.push(sel?`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px" data-leg="${b.id}">${L.v!=null?fmtN(L.v):'no price'}</span>`:innerWidth<=820?'':`<span class="rb" style="left:${m[0]}px;top:${m[1]}px;color:${col}" data-leg="${b.id}" data-t="${esc(tip)}">${ic(mode==='train'?'train':'plane',13,2.2)}</span>`);RBS[RBS.length-1]={h:RBS[RBS.length-1],x:m[0],y:m[1]}}}
@@ -140,7 +158,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0);
       const y=clamp(pc[1]-(side==='l'?110:70),ph?170:70,H-(ph?250:90)),x=side==='l'?(ph?96:120):W-24;
       const p0=side==='l'?[x,y]:pc,p1=side==='l'?pc:[x,y],d=pathD(arc(p0,p1,side==='l'?.12:-.12));
-      svg+=`<path d="${d}" stroke="#2F6FEB" stroke-width="9" fill="none" opacity=".14" stroke-linecap="round"/><path d="${d}" stroke="#2F6FEB" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+vehicle(d,'flight','#2563EB',Math.hypot(p1[0]-p0[0],p1[1]-p0[1]));
+      const ln=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);svg+=legLine(d,'#2F6FEB',false,false,ln)+vehicle(d,'flight','#2F6FEB',ln);
       html+=`<span class="xchip ${side}" style="top:${y}px;${side==='l'?'left:'+(x-6)+'px':'right:10px'}" data-open="flight"><i>${ic('plane',11,2.4)}BOG</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
@@ -150,14 +168,14 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
-  for(const g of groups)placed.push([g.x-6,g.y-6,g.x+6,g.y+6]);
+  for(const g of groups)placed.push([g.x-12,g.y-31,g.x+12,g.y+3]);
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
     const nums=`<i>${sub}</i>`;
     const w=sub.length*6.6+name.length*7+30,h=26;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
-    pins+=`<span class="cdot" style="left:${x}px;top:${y}px;--pc:${c.color}"></span>`;
-    let side=null;for(const [sd,r] of [['sr',[x+9,y-h/2,x+9+w,y+h/2]],['sl',[x-9-w,y-h/2,x-9,y+h/2]],['up',[x-w/2,y-10-h,x+w/2,y-8]],['bl',[x-w/2,y+8,x+w/2,y+10+h]],['up',[x-14,y-10-h,x-14+w,y-8]],['bl',[x-14,y+8,x-14+w,y+10+h]],['up',[x+14-w,y-10-h,x+14,y-8]],['bl',[x+14-w,y+8,x+14,y+10+h]]]){if(free(r)){side=[sd,r];break}}
+    pins+=`<span class="cpin" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="26" height="35" viewBox="-13 -31 26 35" overflow="visible"><path d="${PINP}" transform="matrix(1 0 -.9 .42 0 0)" fill="#0F172A" opacity=".13"/><path d="${PINP}" fill="${c.color}" ${OUT}/>${cs.length>1?`<text y="-15.3" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${cs.length}</text>`:'<circle cy="-19.6" r="4.2" fill="#fff"/>'}</svg></span>`;
+    let side=null;const hy=y-19.6;for(const [sd,r] of [['sr',[x+13,hy-h/2,x+13+w,hy+h/2]],['sl',[x-13-w,hy-h/2,x-13,hy+h/2]],['up',[x-w/2,y-42-h,x+w/2,y-34]],['bl',[x-w/2,y+5,x+w/2,y+7+h]],['up',[x-14,y-42-h,x-14+w,y-34]],['bl',[x-14,y+5,x-14+w,y+7+h]],['up',[x+14-w,y-42-h,x+14,y-34]],['bl',[x+14-w,y+5,x+14,y+7+h]]]){if(free(r)){side=[sd,r];break}}
     if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
     else labels+=`<span class="ctag mini sr" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`;
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
@@ -172,8 +190,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===UI.day&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
     const P=ds.map(i=>scr(i.lon,i.lat));
     P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
-    if(P.length>1){const d='M'+P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
-      svg+=`<path d="${d}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${dc.color}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(P.length>1){for(let k=1;k<P.length;k++){const d=`M${P[k-1][0].toFixed(1)} ${P[k-1][1].toFixed(1)}L${P[k][0].toFixed(1)} ${P[k][1].toFixed(1)}`,walk=km(ds[k-1],ds[k])*1.3<2;
+        svg+=`<path d="${d}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="${dc.color}" stroke-width="${walk?3.2:3.4}" fill="none" stroke-linecap="round" ${walk?'stroke-dasharray="0.1 6.5"':''}/>`}
       for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],kk=km(a,b)*1.3;if(kk<.15||kk>90)continue;const mx=(P[k-1][0]+P[k][0])/2,my=(P[k-1][1]+P[k][1])/2;
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<90||!on(mx,my))continue;const r=[mx-46,my-12,mx+46,my+12];if(!free(r))continue;placed.push(r);
         const walk=kk<2,min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);

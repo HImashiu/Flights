@@ -1010,3 +1010,17 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .sfoot>div:last-child{margin-left:auto}
 }
 @media (max-width:820px){.ii{border-radius:50%;background:var(--k,#374151);color:#fff;width:28px;height:28px}}
+
+/* flat vector map: target dots, vehicles carry their own outline and shadow */
+.cdot{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#fff;box-shadow:0 0 0 5.5px color-mix(in srgb,var(--pc) 22%,transparent)}
+.cdot::after{content:'';position:absolute;inset:2.5px;border-radius:50%;background:var(--pc)}
+#ov .veh{filter:none}
+
+/* organic city pins: the point sits on the place, the tag rides at the head */
+.cpin{position:absolute;width:26px;height:35px;margin:-31px 0 0 -13px;border-radius:0;background:none;box-shadow:none;transform-origin:50% 31px;cursor:pointer;pointer-events:auto;z-index:2}
+.cpin svg{display:block;overflow:visible}
+.ctag{z-index:3}
+.ctag.sr{transform:translate(13px,calc(-50% - 19.6px))}.ctag.sl{transform:translate(calc(-100% - 13px),calc(-50% - 19.6px))}
+.ctag:not(.sr):not(.sl):not(.bl){transform:translate(-50%,calc(-100% - 36px))}
+.ctag.bl{transform:translate(-50%,6px)}
+.ctag::after{display:none}
