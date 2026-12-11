@@ -89,6 +89,7 @@ button.icon svg{width:17px;height:17px}
 .opt-meta{color:var(--mute);font-size:12.5px;margin-top:2px}
 .opt-price{margin-left:auto;font-size:20px;font-weight:600;letter-spacing:-.02em;text-align:right}
 .opt-price .opt-meta{font-size:12px;font-weight:400;letter-spacing:0}
+.badge.trip{background:#eceff0;color:var(--soft)}.badge.trip.rt{background:var(--sel);color:var(--selink)}
 .badge{display:inline-flex;font-size:11.5px;font-weight:500;background:#fbefd2;color:var(--gold);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
 .chain{padding:0 14px 8px 34px;color:var(--mute);font-size:12.5px}
 .leg{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 10px 7px 34px;border-top:1px solid var(--line)}
@@ -318,6 +319,8 @@ function render(){
     const sw=document.createElement('span');sw.className='sw';sw.style.background=g.color;
     const t=document.createElement('div');const n=document.createElement('div');n.className='opt-name';n.textContent=optLabel(g.name);
     if(g===cheapest){const b=document.createElement('span');b.className='badge';b.textContent='Cheapest';n.appendChild(b)}
+    const A0=P(g.flights[0],'from'),Z=P(g.flights[g.flights.length-1],'to');const rt=g.flights.length>1&&A0&&Z&&(A0.code===Z.code||km(A0,Z)<80);
+    {const b=document.createElement('span');b.className='badge trip'+(rt?' rt':'');b.textContent=rt?'Round trip':'One way';n.appendChild(b)}
     const meta=document.createElement('div');meta.className='opt-meta';
     const ds=g.flights.map(f=>f.date).filter(Boolean);
     meta.textContent=g.flights.length+' flight'+(g.flights.length>1?'s':'')+' · '+Math.round(g.dist).toLocaleString()+' km'+(ds.length?' · '+fmtDate(ds[0])+(ds.length>1?' – '+fmtDate(ds[ds.length-1]):''):'');

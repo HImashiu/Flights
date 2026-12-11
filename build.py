@@ -14,7 +14,13 @@ seed = {"currency": "COP", "k": 53548.33, "kCur": "COP", "flights": [
     {"id": "s3", "mode": "flight", "ref": "web fare Dec 2026", "from": "BOG", "to": "NRT", "date": "", "fno": "1-2 stops", "price": 2520000, "opt": "Via Japan"},
     {"id": "s4", "mode": "flight", "ref": "web fare Dec 2026", "from": "NRT", "to": "PEK", "date": "", "fno": "Hainan nonstop", "price": 675000, "opt": "Via Japan"},
     {"id": "s5", "mode": "flight", "ref": "LifeMiles award, AwardTool Dec 2026", "from": "BOG", "to": "MAD", "date": "2027-07-07", "fno": "Iberia/Avianca award", "pay": "miles", "miles": 32920, "price": 489273, "opt": "Via Madrid + LifeMiles"},
-    {"id": "s6", "mode": "flight", "ref": "web fare Dec 2026", "from": "MAD", "to": "PEK", "date": "", "fno": "", "price": 2376458, "opt": "Via Madrid + LifeMiles"}]}
+    {"id": "s6", "mode": "flight", "ref": "web fare Dec 2026", "from": "MAD", "to": "PEK", "date": "", "fno": "", "price": 2376458, "opt": "Via Madrid + LifeMiles"},
+    {"id": "s7", "mode": "flight", "ref": "", "from": "PEK", "to": "MAD", "date": "2027-07-28", "fno": "", "price": "", "opt": "Via Madrid"},
+    {"id": "s8", "mode": "flight", "ref": "", "from": "MAD", "to": "BOG", "date": "2027-07-29", "fno": "", "price": "", "opt": "Via Madrid"},
+    {"id": "s9", "mode": "flight", "ref": "", "from": "PEK", "to": "NRT", "date": "2027-07-27", "fno": "", "price": "", "opt": "Via Japan"},
+    {"id": "s10", "mode": "flight", "ref": "", "from": "NRT", "to": "BOG", "date": "2027-07-28", "fno": "", "price": "", "opt": "Via Japan"},
+    {"id": "s11", "mode": "flight", "ref": "", "from": "PEK", "to": "MAD", "date": "2027-07-28", "fno": "", "price": "", "opt": "Via Madrid + LifeMiles"},
+    {"id": "s12", "mode": "flight", "ref": "LifeMiles award estimate, like BOG-MAD", "from": "MAD", "to": "BOG", "date": "2027-07-29", "fno": "Iberia/Avianca award", "pay": "miles", "miles": 32920, "price": 593182, "opt": "Via Madrid + LifeMiles"}]}
 # Real prices fetched by the "Fetch flight prices" action (tools/prices.py) replace the reference fares.
 if os.path.exists(src('prices.json')):
     pr = json.load(open(src('prices.json'), encoding='utf-8'))

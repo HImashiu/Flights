@@ -6,7 +6,17 @@ if not key: sys.exit('SERPAPI_KEY secret is not set: add it under Settings > Sec
 req = json.load(open('src/price-request.json'))
 cur = req.get('currency', 'COP')
 out = {'currency': cur, 'fetched': datetime.date.today().isoformat(), 'legs': []}
+# Reuse results under 3 days old for the same leg and date, to save searches (free plan: 100 a month).
+old = {}
+try:
+    o = json.load(open('src/prices.json'))
+    if o.get('currency') == cur and (datetime.date.today() - datetime.date.fromisoformat(o['fetched'])).days < 3:
+        old = {(l['from'], l['to'], l['date']): l for l in o['legs']}
+except Exception:
+    pass
 for leg in req['legs']:
+    if (leg['from'], leg['to'], leg['date']) in old:
+        out['legs'].append(old[(leg['from'], leg['to'], leg['date'])]); print(leg, 'reused'); continue
     q = {'engine': 'google_flights', 'departure_id': leg['from'], 'arrival_id': leg['to'], 'outbound_date': leg['date'],
          'type': '2', 'currency': cur, 'hl': 'en', 'api_key': key}
     try:

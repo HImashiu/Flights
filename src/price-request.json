@@ -1,9 +1,45 @@
 {
-  "currency": "COP",
-  "legs": [
-    {"from": "BOG", "to": "MAD", "date": "2027-07-07"},
-    {"from": "MAD", "to": "PEK", "date": "2027-07-08"},
-    {"from": "BOG", "to": "NRT", "date": "2027-07-07"},
-    {"from": "NRT", "to": "PEK", "date": "2027-07-09"}
-  ]
+ "currency": "COP",
+ "legs": [
+  {
+   "from": "BOG",
+   "to": "MAD",
+   "date": "2027-07-07"
+  },
+  {
+   "from": "MAD",
+   "to": "PEK",
+   "date": "2027-07-08"
+  },
+  {
+   "from": "BOG",
+   "to": "NRT",
+   "date": "2027-07-07"
+  },
+  {
+   "from": "NRT",
+   "to": "PEK",
+   "date": "2027-07-09"
+  },
+  {
+   "from": "PEK",
+   "to": "MAD",
+   "date": "2027-07-28"
+  },
+  {
+   "from": "MAD",
+   "to": "BOG",
+   "date": "2027-07-29"
+  },
+  {
+   "from": "PEK",
+   "to": "NRT",
+   "date": "2027-07-27"
+  },
+  {
+   "from": "NRT",
+   "to": "BOG",
+   "date": "2027-07-28"
+  }
+ ]
 }
