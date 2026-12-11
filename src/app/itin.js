@@ -111,21 +111,22 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
   let h=`<div class="rstrip"><div class="rsh"><b>${fmtDay(1,{day:'numeric',month:'short'})} → ${fmtDay(n,{day:'numeric',month:'short'})}</b><small>${n} days · ${n-1} nights</small></div><div class="rscrub">${renderScrub(bw)}</div></div>`;
   h+='<div class="rroute"><i class="rrail"></i>';
   T.cities.forEach((c,k)=>{const s=st[c.id];
-    if(k>1&&!c.travel){const L=legInto(c);if(L.v!=null||L.min){const pl=L.mode==='flight';h+=`<div class="rleg${L.est?' rguess':''}"><i>${ic(pl?'plane':'train',11,2.3)}</i>${pl?'Flight':'Train'}${L.min?' · '+durTxt(L.min):''}<b>${L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):''}</b></div>`}}
+    if(false){const L=legInto(c);if(L.v!=null||L.min){const pl=L.mode==='flight';h+=`<div class="rleg${L.est?' rguess':''}"><i>${ic(pl?'plane':'train',11,2.3)}</i>${pl?'Flight':'Train'}${L.min?' · '+durTxt(L.min):''}<b>${L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):''}</b></div>`}}
     const dates=c.travel?(c.id==='out'?D(s)+' – '+fmtDay(s+1,{weekday:'short',day:'numeric',month:'short'}):fmtDay(s,{weekday:'short',day:'numeric',month:'short'})):D(s)+' – '+fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'});
     const tot=cityEach(c);const nd=c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',11,2.3)}</span>`:`<span class="rnd" style="--c:${c.color}"></span>`;
     const right=c.fixed||c.travel?'<span class="rfx">fixed</span>':`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(c.name)}">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(c.name)}">${ic('plus',12,2.6)}</button></span>`;
-    h+=`<div class="rswp" data-rc="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="opencity" data-id="${c.id}"><b>${esc(c.name)}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}</div></div>`});
+    const w=Math.max(c.nights,c.travel?1:.5);const bar=`<div class="rtl"><span class="gbar" style="left:${(s-1)/n*100}%;width:calc(${w/n*100}% - 3px);background:${c.color}26;color:${c.color}"${c.fixed||c.travel?'':` data-drag="cmove" data-id="${c.id}"`} data-act="opencity" data-id="${c.id}">${c.fixed||c.travel?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>`;
+    h+=`<div class="rswp" data-rc="${c.id}" data-city-row="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="opencity" data-id="${c.id}"><b>${esc(c.name)}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}${bar}</div></div>`});
   h+='</div>';
   h+=`<div class="rgr"><label class="fd"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div>`;
   const over=te.total-T.budget;
   h+=`<div class="tssum"><div><small>Back in Bogotá</small><b>${fmtDay(n)}</b></div><div><small>Each person</small><b>${fmtN(te.total)}</b></div><div class="${over>0?'over':'under'}"><small>${over>0?'Over budget':'Left in budget'}</small><b>${fmtN(Math.abs(over))}</b></div></div>`;
-  return `<div class="troute">${h}</div>`}
+  return `<div class="troute" style="--n:${n}">${h}</div>`}
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
   // phone route: drag a divider in the strip, swipe a stop left to remove, hold a stop to move it in the order
   let R=null;
-  document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
+  document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&!e.target.closest('.gbar')&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
     $$('.rswp.open').forEach(x=>{if(!row||x!==row.parentElement)x.classList.remove('open')});
     if(k){const c=cityById(k.dataset.id),nx=T.cities[T.cities.indexOf(c)+1];const bar=k.parentElement;R={kind:'knob',k,c,nx,x0:e.clientX,n0:c.nights,m0:nx&&!nx.travel?nx.nights:null,DW:bar.offsetWidth/tripDays()};k.classList.add('on');e.preventDefault();k.setPointerCapture&&k.setPointerCapture(e.pointerId);return}
     const sw=row.parentElement;R={kind:'row',row,sw,c:cityById(row.dataset.id),x0:e.clientX,y0:e.clientY,ax:null,open:sw.classList.contains('open'),t:setTimeout(()=>{if(R&&!R.ax){R.ax='v';R.row.classList.add('lift');navigator.vibrate&&navigator.vibrate(12)}},e.pointerType==='touch'?320:180),pid:e.pointerId}},true);
