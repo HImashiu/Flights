@@ -126,6 +126,7 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .arc.dim{opacity:.12}
 .apt circle{stroke:#fff;stroke-width:2}
 .apt text{font:500 13px Roboto,Arial,sans-serif;fill:#3c4043;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.attrib{position:absolute;right:6px;bottom:2px;font-size:10px;color:#70757a;pointer-events:none}
 .mapbtns{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .mapbtns button{background:#fff;color:#5f6368;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:0;width:40px;height:40px;justify-content:center;font:400 24px Roboto,Arial,sans-serif}
 .mapbtns button:hover{background:#f1f3f4;color:#202124}
@@ -177,14 +178,14 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
   </aside>
   <main>
     <div class="mapbox" id="mapbox"><div class="stage" id="stage"><canvas id="base"></canvas><svg id="map"></svg></div>
-    <div class="tags" id="tags"></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
+    <div class="tags" id="tags"></div><div class="attrib" id="attrib"></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
     <div class="legend" id="legend"></div></div>
   </main>
 </div>
 <div class="dialog" id="dlg" data-k><div><p id="dlgMsg"></p><div class="row" style="justify-content:flex-end"><button id="dlgNo">Cancel</button><button class="primary" id="dlgYes" style="background:#d4513d;color:#fff">Delete</button></div></div></div>
 
 <script type="application/json" id="state" data-k>__STATE__</script>
-<script data-k>const AIRPORTS=__AIRPORTS__;const LAND=__LAND__;const LAND110=__LAND110__;</script>
+<script data-k>const AIRPORTS=__AIRPORTS__;const LAND=__LAND__;const LAND110=__LAND110__;const RAILD=__RAIL__;</script>
 <script data-k>
 (function(){
 // Snapshot the page as authored, for republishing with new state.
@@ -250,8 +251,12 @@ const LS='flightplanner.v1';
 let artifactApi=null, focus=null, editing=null;
 
 // local fallback when shared saving is unavailable
-function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.flights)&&s.flights.length&&!state.flights.length)state=s}catch(e){}}
+// The newer copy wins: what this browser saved, or the state embedded in the page.
+const SEED=state;
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.flights)&&s.flights.length&&(!state.flights.length||!state.savedAt||(s.savedAt||0)>state.savedAt))state=s}catch(e){}}
 loadLocal();
+// Fill blank prices on the example legs with the reference fares shipped in the page.
+if(state!==SEED)for(const f of state.flights){const d=SEED.flights.find(x=>x.id===f.id&&x.from===f.from&&x.to===f.to&&x.price);if(d&&!f.price&&!f.miles){f.price=d.price;if(!f.fno)f.fno=d.fno;if(!f.ref)f.ref=d.ref}}
 try{focus=sessionStorage.getItem(LS+'.focus')}catch(e){}
 
 // datalist of airports
@@ -267,7 +272,7 @@ function parseCode(v){v=(v||'').trim();if(!v)return null;const u=v.toUpperCase()
     if(l.length>2)for(const s of ST.values())if(norm(s.name).startsWith(l)||norm(s.city)===l)return s.code;
     const a=(m&&AP.get(m[1]))||(l.length>2&&airportByCity(l));if(a){const s=nearestStation(a);return s?s.code:a.code}return null}
   if(m&&AP.has(m[1]))return m[1];const a=l.length>2&&airportByCity(l);return a?a.code:null}
-function hint(inp,h){if(railReady)drawRail();const c=parseCode(inp.value);const a=c&&(mode==='train'?(ST.get(c)||AP.get(c)):AP.get(c));const bad=!!inp.value.trim()&&!a;
+function hint(inp,h){if(railReady){if(RAILL.length){railHot();paintBase()}else drawRail()}const c=parseCode(inp.value);const a=c&&(mode==='train'?(ST.get(c)||AP.get(c)):AP.get(c));const bad=!!inp.value.trim()&&!a;
   h.textContent=a?(mode==='train'?(ST.has(c)?a.name:(a.city||a.name)+' (no reference fare)'):(a.city||a.name)+' · '+a.code)+', '+a.country:(bad?'Not found. Try a city name or code':'');h.classList.toggle('err',bad);inp.classList.toggle('bad',bad)}
 ['from','to'].forEach(k=>$(k).addEventListener('input',()=>{hint($(k),$(k+'Hint'));autoFare()}));
 (function(){const dl=$('stl');for(const a of STATIONS){const o=document.createElement('option');o.value=a[0];o.label=a[1]+' · '+a[3];dl.appendChild(o)}})();
@@ -450,7 +455,7 @@ $('findBtn').onclick=findFlights;
 // ---------- saving ----------
 let timer=null;
 function setSave(t){$('save').textContent=t}
-function changed(){render();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+function changed(){state.savedAt=Date.now();render();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
   if(artifactApi){setSave('Saving…');clearTimeout(timer);timer=setTimeout(publish,1500)}else setSave('Saved in this browser')}
 async function publish(){
   const c=TEMPLATE.cloneNode(true);c.querySelector('#state').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
@@ -467,7 +472,7 @@ const proj=d3.geoMercator();const path=d3.geoPath(proj);
 const geo=T=>{const CO={...T.objects.countries,geometries:T.objects.countries.geometries.filter(g=>g.id!=='010')};return{land:topojson.merge(T,CO.geometries),borders:topojson.mesh(T,CO,(a,b)=>a!==b)}};
 const GEO=[geo(LAND110),geo(LAND)];let P2=null;
 const cv=document.getElementById('base'),cx=cv.getContext('2d');const css=getComputedStyle(document.documentElement);
-const COL={land:css.getPropertyValue('--land').trim()||'#f5f4ef',line:css.getPropertyValue('--landline').trim()||'#a9adad'};
+const COL={land:css.getPropertyValue('--land').trim()||'#f5f4ef',line:css.getPropertyValue('--landline').trim()||'#a9adad',acc:css.getPropertyValue('--acc').trim()||'#13836d'};
 // The canvas is 1.5x the map size so a pan shows land beyond the edges before the redraw.
 let baseQ=0;function paintBase(){if(!baseQ)baseQ=requestAnimationFrame(paintNow)}
 function paintNow(){cancelAnimationFrame(baseQ);baseQ=0;if(!P2||!W)return;const dpr=Math.min(2,window.devicePixelRatio||1),ox=W*.25,oy=H*.25;
@@ -476,7 +481,8 @@ function paintNow(){cancelAnimationFrame(baseQ);baseQ=0;if(!P2||!W)return;const 
   for(const dx of [-W,0,W]){const x0=curT.x+dx*k;if(x0>W+ox||x0+W*k<-ox)continue;
     cx.setTransform(dpr*k,0,0,dpr*k,dpr*(x0+ox),dpr*(curT.y+oy));
     cx.fillStyle=COL.land;cx.fill(L.land);cx.strokeStyle=COL.land;cx.lineWidth=1.2/k;cx.stroke(L.land);
-    cx.strokeStyle=COL.line;cx.lineWidth=0.7/k;cx.setLineDash([3/k,2/k]);cx.stroke(L.borders);cx.setLineDash([])}}
+    cx.strokeStyle=COL.line;cx.lineWidth=0.7/k;cx.setLineDash([3/k,2/k]);cx.stroke(L.borders);cx.setLineDash([]);
+    if(mode==='train'&&railP){cx.lineJoin='round';cx.strokeStyle='#8a9196';cx.lineWidth=1.4/k;cx.stroke(railP);if(railHotP){cx.strokeStyle=COL.acc;cx.lineWidth=3/k;cx.stroke(railHotP)}}}}
 function setProj(){proj.rotate([rotLon||0,0]).center([0,24]).scale(W/(2*Math.PI)).translate([W/2,H/2])}
 function drawBase(){if(typeof drawCities==='function')drawCities();copies[0].attr('x',-W);copies[1].attr('x',W);P2=GEO.map(g=>({land:new Path2D(path(g.land)),borders:new Path2D(path(g.borders))}));paintBase()}
 // High-speed rail corridors (schematic, station to station)
@@ -485,10 +491,19 @@ const RAIL=[['BJS','TJN','JNW','NJS','SZH','SHH'],['BJW','SJZ','ZZE','WHN','CSS'
 ['JNW','QDN'],['BJS','DTS','TYS','PYG','XAN'],['SJZ','TYS'],['CQN','GYN','GLW','GZS'],['NNE','GZS'],['KMS','NNE'],['KMS','DLI','LJG'],['HFS','HSN','FZS'],['CSS','ZJW'],
 ['NRS','TYO','NGY','KYO','OSA','HIJ','FUK'],['TYO','SDJ'],['TYO','KNZ'],['MDA','BCS'],['MDA','SVQ'],['MDA','VLC'],['MDA','AGM']];
 const gRail=gWorld.append('g').attr('class','rail');railReady=true;
-function drawRail(){const segs=[];for(const l of RAIL)for(let i=1;i<l.length;i++)segs.push([l[i-1],l[i]]);
+// Real high-speed track from OpenStreetMap (src/rail.json), drawn on the canvas in train mode.
+const RAILL=(RAILD.lines||[]).map(f=>{const c=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];c.push([x/1000,y/1000])}return c});
+let railP=null,railHotP=null,railKey='';
+function railHot(){const sel=[parseCode($('from').value),parseCode($('to').value)].map(c=>c&&(ST.get(c)||AP.get(c))).filter(Boolean);
+  const key=mode+sel.map(a=>a.code).join();if(key===railKey&&railHotP!==undefined)return;railKey=key;
+  const near=RAILL.filter(l=>sel.some(a=>l.some(p=>Math.abs(p[0]-a.lon)<.04&&Math.abs(p[1]-a.lat)<.04)));
+  railHotP=mode==='train'&&near.length?new Path2D(path({type:'MultiLineString',coordinates:near})):null}
+function drawRail(){if(RAILL.length){gRail.classed('on',false);if(!W)return;railP=new Path2D(path({type:'MultiLineString',coordinates:RAILL}));railKey='';railHot();paintBase();return}
+  const segs=[];for(const l of RAIL)for(let i=1;i<l.length;i++)segs.push([l[i-1],l[i]]);
   const sel=[parseCode($('from').value),parseCode($('to').value)];
   gRail.classed('on',mode==='train').selectAll('path').data(segs,d=>d.join()).join(e=>{const p=e.append('path');p.append('title').text(d=>ST.get(d[0]).city+' – '+ST.get(d[1]).city);return p})
     .attr('d',d=>'M'+d.map(c=>proj([ST.get(c).lon,ST.get(c).lat])).join('L')).classed('hot',d=>mode==='train'&&(sel.includes(d[0])||sel.includes(d[1])))}
+if(RAILL.length)document.getElementById('attrib').textContent='Rail © OpenStreetMap contributors';
 const gCities=gWorld.append('g').attr('class','cities');const gArcs=gWorld.append('g');const gApt=gWorld.append('g');
 // Places to show and click on the map: [name, lat, lon, tier] (tier 1 always shown, tier 2 from zoom 2, tier 3 from zoom 3.5)
 const CITIES=[['Beijing',39.90,116.40,1],['Shanghai',31.23,121.47,1],['Guangzhou',23.13,113.26,1],['Shenzhen',22.54,114.06,2],['Hong Kong',22.32,114.17,1],
