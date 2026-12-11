@@ -730,7 +730,11 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .tsc .gbar{top:9px;height:28px}
   .tsc .gr>div:last-child{padding-right:14px}
   .tsc .gr:not([data-city-row]):not(.gax) .gl2{width:230px;display:flex;padding-top:8px}
-  .tssum{grid-template-columns:1fr 1fr;margin:10px 14px 20px}.tssum>div:last-child{grid-column:1/-1}
+  .tssum{display:flex;flex-direction:column;gap:0;margin:12px 14px 20px;background:#F7F8FA;border-radius:16px;padding:4px 0}
+  .tssum>div,.tssum .over,.tssum .under{background:none;border-radius:0;padding:9px 16px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline}
+  .tssum>div+div{border-top:1px solid #ECEEF1}
+  .tssum small{font-size:12px}.tssum b{grid-column:2;grid-row:1;font-size:15px;font-variant-numeric:tabular-nums}
+  .tssum em{grid-column:1/-1;font-size:11px}
   .tssum~.hint{display:none}
   .tsc+.gr{padding:8px 14px 0}
 }
@@ -2120,7 +2124,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='9e9eae3a8d6d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='234f2101d81b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}

@@ -719,7 +719,11 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .tsc .gbar{top:9px;height:28px}
   .tsc .gr>div:last-child{padding-right:14px}
   .tsc .gr:not([data-city-row]):not(.gax) .gl2{width:230px;display:flex;padding-top:8px}
-  .tssum{grid-template-columns:1fr 1fr;margin:10px 14px 20px}.tssum>div:last-child{grid-column:1/-1}
+  .tssum{display:flex;flex-direction:column;gap:0;margin:12px 14px 20px;background:#F7F8FA;border-radius:16px;padding:4px 0}
+  .tssum>div,.tssum .over,.tssum .under{background:none;border-radius:0;padding:9px 16px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline}
+  .tssum>div+div{border-top:1px solid #ECEEF1}
+  .tssum small{font-size:12px}.tssum b{grid-column:2;grid-row:1;font-size:15px;font-variant-numeric:tabular-nums}
+  .tssum em{grid-column:1/-1;font-size:11px}
   .tssum~.hint{display:none}
   .tsc+.gr{padding:8px 14px 0}
 }
