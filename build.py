@@ -28,7 +28,7 @@ if os.path.exists(src('prices.json')):
         for f in seed['flights']:
             if f['from'] == leg['from'] and f['to'] == leg['to'] and f.get('pay') != 'miles':
                 stops = 'nonstop' if leg['stops'] == 0 else f"{leg['stops']} stop{'s' if leg['stops'] > 1 else ''}"
-                f.update(price=leg['price'], date=leg['date'], fno=leg['airline'].split(',')[0].replace(' Airlines', '').replace(' Airways', '') + ' ' + stops,
+                f.update(price=leg['price'], date=leg['date'], fno=leg['airline'].split(',')[0] + ' · ' + stops,
                          ref='Google Flights ' + pr['fetched'])
 s = s.replace('__STATE__', json.dumps(seed).replace('<', '\\u003c')).replace('__AIRPORTS__', airports).replace('__LAND110__', world110).replace('__RAIL__', rail).replace('__LAND__', world)
 open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(s)
