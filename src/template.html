@@ -255,8 +255,8 @@ let artifactApi=null, focus=null, editing=null;
 const SEED=state;
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.flights)&&s.flights.length&&(!state.flights.length||!state.savedAt||(s.savedAt||0)>state.savedAt))state=s}catch(e){}}
 loadLocal();
-// Fill blank prices on the example legs with the reference fares shipped in the page.
-if(state!==SEED)for(const f of state.flights){const d=SEED.flights.find(x=>x.id===f.id&&x.from===f.from&&x.to===f.to&&x.price);if(d&&!f.price&&!f.miles){f.price=d.price;if(!f.fno)f.fno=d.fno;if(!f.ref)f.ref=d.ref}}
+// Example legs whose price was not typed in by you get the newest fares shipped in the page.
+if(state!==SEED)for(const f of state.flights){const d=SEED.flights.find(x=>x.id===f.id&&x.from===f.from&&x.to===f.to&&x.price);const auto=!f.price||/^(web fare|Google Flights)/.test(f.ref||'');if(d&&auto&&!f.miles&&d.ref!==f.ref){f.price=d.price;f.fno=d.fno;f.ref=d.ref;if(d.date)f.date=d.date}}
 try{focus=sessionStorage.getItem(LS+'.focus')}catch(e){}
 
 // datalist of airports

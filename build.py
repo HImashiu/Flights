@@ -13,6 +13,15 @@ seed = {"currency": "COP", "k": 53548.33, "kCur": "COP", "flights": [
     {"id": "s2", "mode": "flight", "ref": "web fare Dec 2026", "from": "MAD", "to": "PEK", "date": "", "fno": "Air China nonstop", "price": 1980000, "opt": "Via Madrid"},
     {"id": "s3", "mode": "flight", "ref": "web fare Dec 2026", "from": "BOG", "to": "NRT", "date": "", "fno": "1-2 stops", "price": 2520000, "opt": "Via Japan"},
     {"id": "s4", "mode": "flight", "ref": "web fare Dec 2026", "from": "NRT", "to": "PEK", "date": "", "fno": "Hainan nonstop", "price": 675000, "opt": "Via Japan"}]}
+# Real prices fetched by the "Fetch flight prices" action (tools/prices.py) replace the reference fares.
+if os.path.exists(src('prices.json')):
+    pr = json.load(open(src('prices.json'), encoding='utf-8'))
+    for leg in pr.get('legs', []):
+        for f in seed['flights']:
+            if f['from'] == leg['from'] and f['to'] == leg['to']:
+                stops = 'nonstop' if leg['stops'] == 0 else f"{leg['stops']} stop{'s' if leg['stops'] > 1 else ''}"
+                f.update(price=leg['price'], date=leg['date'], fno=(leg['airline'].split(',')[0] + ' ' + stops)[:20],
+                         ref='Google Flights ' + pr['fetched'])
 s = s.replace('__STATE__', json.dumps(seed).replace('<', '\\u003c')).replace('__AIRPORTS__', airports).replace('__LAND110__', world110).replace('__RAIL__', rail).replace('__LAND__', world)
 open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(s)
 print('index.html', len(s), 'bytes')

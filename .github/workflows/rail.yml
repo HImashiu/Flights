@@ -16,9 +16,10 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install shapely
       - run: python tools/rail.py
+      - run: python build.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add src/rail.json
+          git add src/rail.json index.html
           git diff --cached --quiet || (git commit -m "Update rail track data from OpenStreetMap" && git pull --rebase && git push)
