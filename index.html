@@ -122,8 +122,8 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .city:hover circle{fill:var(--acc)}
 .city:hover text{fill:#202124}
 .cities.train .city circle{fill:var(--acc)}
-.arc{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px .6px rgba(32,33,36,.22))}
-.arc.train{stroke-dasharray:6 5;stroke-width:2.2}
+.arc{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px .6px rgba(32,33,36,.22))}
+.arc.train{stroke-dasharray:7 6;stroke-width:3}
 .arc.dim{opacity:.12}
 .apt circle{stroke:none}
 .apt text{font:500 13px Roboto,Arial,sans-serif;fill:#3c4043;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
@@ -137,7 +137,7 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .zoomstack button{box-shadow:none;border-radius:0}
 .zoomstack button+button{border-top:1px solid #e6e6e6}
 .tags{position:absolute;inset:0;pointer-events:none}
-.ptag{position:absolute;background:#fff;border-radius:999px;padding:3px 9px;font:600 12.5px Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;will-change:auto;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
+.ptag{position:absolute;background:#fff;border-radius:999px;box-shadow:0 0 0 2px rgba(60,64,67,.22),0 1px 4px rgba(60,64,67,.2);padding:3px 9px;font:600 12.5px Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;will-change:auto;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
 .amt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px}.amt select{padding:0 22px 0 12px;background-position:calc(100% - 13px) 17px,calc(100% - 8px) 17px}
 .amt input{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
 .addto{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.addto b{font-weight:600;color:var(--ink)}.addto .sw{width:8px;height:8px}
@@ -834,7 +834,7 @@ function drawRail(){if(RAILL.length){gRail.classed('on',false);if(!W)return;rail
 if(RAILL.length)document.getElementById('attrib').textContent='Rail © OpenStreetMap contributors';
 const gCities=gWorld.append('g').attr('class','cities');const tagMask=svg.append('defs').append('mask').attr('id','tagcut').attr('maskUnits','userSpaceOnUse').attr('x',-1e5).attr('y',-1e5).attr('width',2e5).attr('height',2e5);
 tagMask.append('rect').attr('x',-1e5).attr('y',-1e5).attr('width',2e5).attr('height',2e5).attr('fill','#fff');const tagHoles=tagMask.append('g');
-const gArcs=gWorld.append('g').attr('mask','url(#tagcut)');const gApt=gWorld.append('g');
+const gArcs=gWorld.append('g');const gApt=gWorld.append('g');
 // Places to show and click on the map: [name, lat, lon, tier] (tier 1 always shown, tier 2 from zoom 2, tier 3 from zoom 3.5)
 const CITIES=[['Beijing',39.90,116.40,1],['Shanghai',31.23,121.47,1],['Guangzhou',23.13,113.26,1],['Shenzhen',22.54,114.06,2],['Hong Kong',22.32,114.17,1],
 ['Chengdu',30.57,104.07,1],['Chongqing',29.56,106.55,1],["Xi'an",34.34,108.94,1],['Hangzhou',30.27,120.16,2],['Suzhou',31.30,120.58,2],['Nanjing',32.06,118.80,2],
@@ -864,6 +864,19 @@ function drawCities(){drawRail();const list=mode==='train'?[...ST.values()].map(
   en.merge(sel).attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')').each(function(d){const g=d3.select(this);g.select('text').text(d[4]||d[0]);g.select('title').text(d[0]+': click to use as From / To')});declutter()}
 let W=0,H=0,curK=1;
 let curT=d3.zoomIdentity,TAGS=[];
+// Real gaps in each solid route line around the price tags, so the cut ends are rounded (round line caps):
+// points along each line are sampled once; the parts inside a tag (plus a margin) become gaps in a dash pattern.
+const GAP=7,CAP=1.8;
+function arcSamples(el){if(el._smp)return el._smp;const L=el.getTotalLength(),n=Math.max(40,Math.min(1500,Math.round(L*2))),out=[];for(let i=0;i<=n;i++){const l=L*i/n,p=el.getPointAtLength(l);out.push([l,p.x,p.y])}el._smp={L,pts:out};return el._smp}
+let lastDone=[];
+function cutLines(done){lastDone=done;gArcs.selectAll('path').each(function(d){const multi=(this.getAttribute('d')||'').indexOf('M',1)>0;this.setAttribute('mask',d.f.mode==='train'||multi?'url(#tagcut)':'');if(d.f.mode==='train'||multi){this.style.strokeDasharray='';return}
+    if(!done.length){this.style.strokeDasharray='';return}const {L,pts}=arcSamples(this);const span=W*curT.k,gaps=[];let st=null;
+    for(const [l,x,y] of pts){const p=curT.apply([x,y]);let inside=false;for(const dx of [-span,0,span]){for(const o of done){const hx=Math.max(0,Math.abs(p[0]+dx-o.x)-(o.w-o.h)/2),r=o.h/2+GAP;if(hx*hx+(p[1]-o.y)**2<r*r){inside=true;break}}if(inside)break}
+      if(inside&&st==null)st=l;if(!inside&&st!=null){gaps.push([st,l]);st=null}}if(st!=null)gaps.push([st,L]);
+    if(!gaps.length){this.style.strokeDasharray='';return}const kk=curK,arr=[];let pos=0;
+    for(let i=gaps.length-1;i>0;i--)if((gaps[i][0]-gaps[i-1][1])*curK<10){gaps[i-1][1]=gaps[i][1];gaps.splice(i,1)}
+    for(const [a,b] of gaps){arr.push(Math.max(0,(a-pos)*kk-CAP),(b-a)*kk+2*CAP);pos=b}arr.push(Math.max(0,(L-pos)*kk)+1e4,0);
+    this.style.strokeDasharray=arr.map(v=>v.toFixed(1)).join(' ')})}
 function placeTags(){const done=[];const span=W*curT.k;
   const scr=ll=>{let p=curT.apply(proj(ll));for(const dx of [-span,span])if(Math.abs(p[0]+dx-W/2)<Math.abs(p[0]-W/2))p=[p[0]+dx,p[1]];return p};
   for(const t of TAGS){const w=t.el.offsetWidth||60,h=t.el.offsetHeight||22;let pos=null;
@@ -871,12 +884,13 @@ function placeTags(){const done=[];const span=W*curT.k;
       if(!done.some(o=>Math.abs(o.x-p[0])<(o.w+w)/2+3&&Math.abs(o.y-p[1])<(o.h+h)/2+3)){pos=p;break}}
     t.el.style.display=pos?'':'none';if(!pos)continue;done.push({x:pos[0],y:pos[1],w,h});t.el.style.left=Math.round(pos[0]-w/2)+'px';t.el.style.top=Math.round(pos[1]-h/2)+'px'}
   // Gap in the line around each price: black rounded rects in the arcs' mask (in map coordinates, repeated for the wrapped copies).
-  const k=curT.k,holes=[];for(const o of done){const c=curT.invert([o.x,o.y]),hw=(o.w/2+3)/k,hh=(o.h/2+1)/k;for(const dx of [-W,0,W])holes.push([c[0]+dx-hw,c[1]-hh,2*hw,2*hh])}
+  const k=curT.k,holes=[];for(const o of done){const c=curT.invert([o.x,o.y]),hw=(o.w/2+9)/k,hh=(o.h/2+7)/k;for(const dx of [-W,0,W])holes.push([c[0]+dx-hw,c[1]-hh,2*hw,2*hh])}
+  cutLines(done)
   tagHoles.selectAll('rect').data(holes).join('rect').attr('x',d=>d[0]).attr('y',d=>d[1]).attr('width',d=>d[2]).attr('height',d=>d[3]).attr('rx',d=>d[3]/2).attr('fill','#000')}
 // Smooth pan/zoom: during a gesture the rendered map (canvas + SVG) is moved as one GPU layer with a CSS transform.
 // When the gesture pauses (or drifts too far) the map is redrawn sharp at the new position: commit().
 const stage=document.getElementById('stage'),mb=d3.select('#mapbox');let T0=d3.zoomIdentity,commitTimer=0;
-function commit(){clearTimeout(commitTimer);commitTimer=0;T0=curT;curK=curT.k;gRoot.attr('transform',curT);
+function commit(){clearTimeout(commitTimer);commitTimer=0;T0=curT;curK=curT.k;gRoot.attr('transform',curT);cutLines(lastDone);
   gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');gCities.selectAll('.city').attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')');
   paintNow();stage.style.transform='';declutter()}
 const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;placeTags();
@@ -909,7 +923,7 @@ function drawRoutes(G){lastG=G;if(!W)return;
   G.forEach(g=>g.flights.forEach(f=>{if(isStay(f))return;const a=P(f,'from'),b=P(f,'to');if(!a||!b)return;const via=(f.stops||[]).map(x=>AP.get(x.code)).filter(Boolean);arcs.push({g,f,a,b,via});via.forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set(),stop:true});apts.get(x.key).colors.add(g.name)});[a,b].forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set()});apts.get(x.key).colors.add(g.name)})}));
   const sel=gArcs.selectAll('path').data(arcs,d=>d.f.id);sel.exit().remove();
   sel.enter().append('path').attr('class','arc').merge(sel).classed('train',d=>d.f.mode==='train')
-    .attr('d',d=>{const r=d.f.mode==='train'&&railRoute(d.a,d.b);if(r)return smoothLine(r.map(c=>proj(c)));proj.precision(.02);const out=path({type:'LineString',coordinates:[d.a,...d.via,d.b].map(p=>[p.lon,p.lat])});proj.precision(Math.SQRT1_2);return out})
+    .each(function(){this._smp=null}).attr('d',d=>{const r=d.f.mode==='train'&&railRoute(d.a,d.b);if(r)return smoothLine(r.map(c=>proj(c)));proj.precision(.02);const out=path({type:'LineString',coordinates:[d.a,...d.via,d.b].map(p=>[p.lon,p.lat])});proj.precision(Math.SQRT1_2);return out})
     .attr('stroke',d=>d.g.color).classed('dim',d=>focus&&focus!==d.g.name)
     .each(function(d){d3.select(this).selectAll('title').data([0]).join('title').text(optLabel(d.g.name)+': '+d.f.from+' → '+d.f.to+(d.f.fno?' '+d.f.fno:'')+(d.f.date?' · '+d.f.date:'')+(d.f.price!==''?' · '+money(+d.f.price):''))});
   if(focus)gArcs.selectAll('path').filter(d=>d.g.name===focus).raise();
