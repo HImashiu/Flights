@@ -15,7 +15,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.img=$('#terr');MAP.ov=$('#ov');
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.tear,.rpill,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.cpin,.tear,.rpill,.wpin,.wlbl,.clbl2,.pbox2,.ilbl,.clbl,.rb,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -47,11 +47,12 @@ let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.
 function placeTerrain(){const W=mW(),r=MAP.el.getBoundingClientRect();const s=W/4096;MAP.img.style.transform=`translate(${-MAP.cx*W+r.width/2}px,${-MAP.cy*W+r.height/2}px) scale(${s})`;placeTiles(r)}
 // ---------- street tiles: fade in over the terrain when zoomed into a city ----------
 const TILES={el:null,imgs:new Map(),tz:-1};
-const TILE_SRC=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.de/${z}/${x}/${y}.png`;
+// the German OSM server writes Chinese and Japanese street names in Latin letters too
+const TILE_SRC=(z,x,y)=>`https://tile.openstreetmap.de/${z}/${x}/${y}.png`;
+const TILE_ALT=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 function placeTiles(r){const L=TILES.el||(TILES.el=document.getElementById('tiles'));if(!L)return;
   const op=clamp((MAP.z-5.6)/1.4,0,1);L.style.opacity=op;MAP.el.classList.toggle('street',op>0);if(!op){if(TILES.imgs.size){TILES.imgs.forEach(i=>i.remove());TILES.imgs.clear()}return}
-  const tz=clamp(Math.floor(MAP.z+.35),3,19),n=2**tz,ts=256*2**(MAP.z-tz),W=mW();const ox=-MAP.cx*W+r.width/2,oy=-MAP.cy*W+r.height/2;
+  const tz=clamp(devicePixelRatio>=1.5?Math.ceil(MAP.z-.15):Math.floor(MAP.z+.35),3,19),n=2**tz,ts=256*2**(MAP.z-tz),W=mW();const ox=-MAP.cx*W+r.width/2,oy=-MAP.cy*W+r.height/2;
   const x0=Math.floor(-ox/ts),x1=Math.floor((r.width-ox)/ts),y0=Math.max(0,Math.floor(-oy/ts)),y1=Math.min(n-1,Math.floor((r.height-oy)/ts));
   const want=new Set();let pending=0;
   for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n,k=tz+'/'+tx+'/'+ty;want.add(k);let im=TILES.imgs.get(k);
@@ -173,6 +174,12 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
     if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}
+  // sights around, from Wikipedia, when zoomed into a city: a small photo pin each, a name when there is room
+  if(LAYERS.places&&MAP.z>=13){const [clon,clat]=unscr(W/2,H/2);loadNear(clat,clon);const have=new Set(T.items.map(i=>(i.wiki||i.title).toLowerCase()));const seen=new Set();
+    for(const k in NEAR.cache)for(const p of NEAR.cache[k]){if(seen.has(p.id)||have.has(p.t.toLowerCase()))continue;seen.add(p.id);const [x,y]=scr(p.lon,p.lat);if(!on(x,y))continue;
+      const r=[x-13,y-13,x+13,y+13];if(!free(r))continue;placed.push(r);
+      html+=`<span class="wpin${NEAR.sel===p.id?' on':''}" style="left:${x}px;top:${y}px" data-wp="${p.id}" aria-label="${esc(p.t)}">${p.th?`<img src="${esc(p.th)}" alt="" loading="lazy">`:ic('sight',12,2.2)}</span>`;
+      if(MAP.z>=14.2){const w=Math.min(150,p.t.length*6.2+8),R=[x+15,y-8,x+15+w,y+8];if(free(R)&&R[2]<W){placed.push(R);html+=`<span class="wlbl" style="left:${x+15}px;top:${y}px;max-width:${w}px" data-wp="${p.id}">${esc(p.t)}</span>`}}}}
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false">${svg}<path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
@@ -183,3 +190,12 @@ function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MA
 function addMapThing(tool,lon,lat){if(tool==='text'){const text=prompt('Text on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,kind:'text',text,lon,lat}),{text:'wrote on the map: '+text});return}if(tool==='note'){const text=prompt('Note on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,text,lon,lat}),{text:'left a note: '+text})}
   else{const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km({lat,lon},a)-km({lat,lon},b))[0];const it={id:uid(),kind:'place',title:'New place',city:near?near.id:null,dOff:null,lat,lon,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
     change(()=>T.items.push(it),{text:'dropped a pin'});MAP.tool='sel';renderTools();openEditor(it.id)}}
+
+// ---------- sights near the map centre (Wikipedia geosearch), cached per 2 km cell ----------
+const NEAR=(()=>{let c={};try{c=JSON.parse(localStorage.getItem('trip-near')||'{}')}catch(e){}return {cache:c,ask:null,fail:0,sel:null}})();
+function loadNear(lat,lon){const k=(Math.round(lat*50)/50).toFixed(2)+','+(Math.round(lon*50)/50).toFixed(2);if(NEAR.cache[k]||NEAR.ask||Date.now()-NEAR.fail<30000)return;NEAR.ask=k;
+  wiki({action:'query',generator:'geosearch',ggscoord:lat.toFixed(4)+'|'+lon.toFixed(4),ggsradius:3000,ggslimit:40,prop:'coordinates|pageimages|description',piprop:'thumbnail',pithumbsize:160})
+  .then(j=>{NEAR.cache[k]=Object.values((j.query||{}).pages||{}).filter(p=>p.coordinates).map(p=>({id:p.pageid,t:p.title,d:p.description||'',lat:p.coordinates[0].lat,lon:p.coordinates[0].lon,th:p.thumbnail?p.thumbnail.source:''}));
+    NEAR.ask=null;const ks=Object.keys(NEAR.cache);if(ks.length>60)delete NEAR.cache[ks[0]];try{localStorage.setItem('trip-near',JSON.stringify(NEAR.cache))}catch(e){}drawMap()})
+  .catch(()=>{NEAR.ask=null;NEAR.fail=Date.now()})}
+function nearById(id){for(const k in NEAR.cache){const p=NEAR.cache[k].find(p=>p.id===+id);if(p)return p}return null}

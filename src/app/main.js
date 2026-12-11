@@ -70,12 +70,19 @@ function openCard(kind,id,x,y){const c=$('#ccard');let h='';
     h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#FFF7ED;color:#C2410C">${ic(L.mode==='flight'?'plane':'train',16)}</span><div style="flex:1;min-width:0"><b style="font-size:14px">${esc(f&&f.from&&f.to?(STA.get(f.from)||AP.get(f.from)||{name:a.name}).name+' → '+(STA.get(f.to)||AP.get(f.to)||{name:b.name}).name:a.name+' → '+b.name)}</b><div class="k">Day ${d}${t0?' · '+t0+(t1?'–'+t1:''):''} · ${fmtN(dist)} km${L.est?' · estimate':''}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
       ${chips?`<div class="lopts">${chips}</div>`:`<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:20px">${L.v!=null?fmtN(L.v):'—'}</b><span class="k">each${L.est?' · from the fare tables':''}</span></div>`}
       <div style="display:flex;align-items:center;gap:6px">${voters.map(v=>av(v,20)).join('')}<span class="k">${grp?voters.length+' of '+nPeople()+' picked '+pick:esc(L.label||'')}</span><button class="lnk" data-act="panel" data-p="${L.mode==='flight'?'flight':'train'}" data-arg="${a.id}>${b.id}" style="margin-left:auto">Open</button></div>`}
+  else if(kind==='wp'){const p=nearById(id);const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];const st=cityStarts()[near.id];const d=UI.day>=st&&UI.day<=st+near.nights?UI.day:st;
+    h=`<div style="display:flex;gap:10px;align-items:flex-start">${p.th?`<img class="wpph" src="${esc(p.th)}" alt="">`:`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:14px">${esc(p.t)}</b><div class="k">${esc(p.d||near.name)}</div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="wpadd" data-wp="${p.id}" data-d="${d}">Add to Day ${d}</button><button class="sec sm" data-act="wpadd" data-wp="${p.id}" data-d="">Save as idea</button></div>`}
   c.innerHTML=h;c.classList.remove('hide');const r=$('#map').getBoundingClientRect();c.style.left=clamp(x+18,10,r.width-360)+'px';c.style.top=clamp(y-60,10,r.height-300)+'px'}
-function closeCard(){$('#ccard').classList.add('hide')}
+function closeCard(){$('#ccard').classList.add('hide');if(typeof NEAR!=='undefined'&&NEAR.sel){NEAR.sel=null;drawMap()}}
+function wpAdd(t){const p=nearById(t.dataset.wp);if(!p)return;const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];
+  const it=newItem({kind:'place',title:p.t,city:near.id,sub:p.d,dur:90,lat:p.lat,lon:p.lon,wiki:p.t,photos:p.th?[p.th]:[]});placeOnDay(it,t.dataset.d?+t.dataset.d:null);if(!t.dataset.d)it.city=near.id;
+  change(()=>T.items.push(it),{text:'added '+p.t,ref:it.id});closeCard();toast('Added '+p.t+(t.dataset.d?' to Day '+t.dataset.d:' to No date yet'),true)}
 
 // ---------- events (one delegated handler) ----------
-function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto]');if(!t)return;
+function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp]');if(!t)return;
   const d=t.dataset;
+  if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}
   if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);return}
   if(d.cat){UI.cat=d.cat;render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
@@ -142,3 +149,4 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
 }
+ACT.wpadd=wpAdd;
