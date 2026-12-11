@@ -104,7 +104,8 @@ button.icon svg{width:17px;height:17px}
 .note{color:var(--dim);font-size:12px;margin-top:14px;line-height:1.5}
 main{position:relative;padding:10px;background:var(--bg)}
 .mapbox{position:relative;height:100%;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
-svg#map{width:100%;height:100%;display:block}
+svg#map{position:relative;width:100%;height:100%;display:block}
+canvas#base{position:absolute;inset:0;width:100%;height:100%;display:block}
 .land{fill:var(--land);stroke:var(--land);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .borders{fill:none;stroke:var(--landline);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
 .coast{display:none}
@@ -174,7 +175,7 @@ svg#map{width:100%;height:100%;display:block}
     <p class="note">Your LifeMiles quote: 21,000 miles for COP 1,124,515 = COP 53,548 per 1,000 miles (already set above). Train prices: known reference fares for main routes; other China/Japan pairs get a rough estimate from distance (marked “est.”), converted at approximate rates. Spain fares are typical low prices; they change by date. Use “Check price” to confirm before booking. Flight prices are what you enter. For LifeMiles, the leg costs miles × your cost per mile + taxes, so you can compare it with cash fares. Set the cost per 1,000 miles to what you’d pay to buy them (it changes with LifeMiles promos).</p>
   </aside>
   <main>
-    <div class="mapbox"><svg id="map"></svg>
+    <div class="mapbox"><canvas id="base"></canvas><svg id="map"></svg>
     <div class="tags" id="tags"></div><div class="mapbtns"><button class="round" id="fit" title="Fit routes" aria-label="Fit routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><div class="zoomstack"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button></div><button id="world" style="display:none">World</button></div>
     <div class="legend" id="legend"></div></div>
   </main>
@@ -182,7 +183,7 @@ svg#map{width:100%;height:100%;display:block}
 <div class="dialog" id="dlg" data-k><div><p id="dlgMsg"></p><div class="row" style="justify-content:flex-end"><button id="dlgNo">Cancel</button><button class="primary" id="dlgYes" style="background:#d4513d;color:#fff">Delete</button></div></div></div>
 
 <script type="application/json" id="state" data-k>__STATE__</script>
-<script data-k>const AIRPORTS=__AIRPORTS__;const LAND=__LAND__;</script>
+<script data-k>const AIRPORTS=__AIRPORTS__;const LAND=__LAND__;const LAND110=__LAND110__;</script>
 <script data-k>
 (function(){
 // Snapshot the page as authored, for republishing with new state.
@@ -460,11 +461,21 @@ async function publish(){
 const svg=d3.select('#map');const gRoot=svg.append('g');const gWorld=gRoot.append('g').attr('id','world');
 const copies=[gRoot.append('use').attr('href','#world'),gRoot.append('use').attr('href','#world')];
 const proj=d3.geoMercator();const path=d3.geoPath(proj);
-const CO={...LAND.objects.countries,geometries:LAND.objects.countries.geometries.filter(g=>g.id!=='010')};
-const land=topojson.merge(LAND,CO.geometries);const borders=topojson.mesh(LAND,CO,(a,b)=>a!==b);
-const gLand=gWorld.append('path').attr('class','land');const gCoast=gWorld.append('path').attr('class','coast');const gGrat=gWorld.append('path').attr('class','borders');
+// Land and borders are drawn on a canvas under the SVG: much faster to pan and zoom than SVG paths.
+// Two detail levels: 110m when zoomed out, 50m when zoomed in.
+const geo=T=>{const CO={...T.objects.countries,geometries:T.objects.countries.geometries.filter(g=>g.id!=='010')};return{land:topojson.merge(T,CO.geometries),borders:topojson.mesh(T,CO,(a,b)=>a!==b)}};
+const GEO=[geo(LAND110),geo(LAND)];let P2=null;
+const cv=document.getElementById('base'),cx=cv.getContext('2d');const css=getComputedStyle(document.documentElement);
+const COL={land:css.getPropertyValue('--land').trim()||'#f5f4ef',line:css.getPropertyValue('--landline').trim()||'#a9adad'};
+let baseQ=0;function paintBase(){if(baseQ)return;baseQ=requestAnimationFrame(()=>{baseQ=0;if(!P2||!W)return;const dpr=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);const k=curT.k,L=P2[k<2.5?0:1];
+  for(const dx of [-W,0,W]){const x0=curT.x+dx*k;if(x0>W||x0+W*k<0)continue;
+    cx.setTransform(dpr*k,0,0,dpr*k,dpr*x0,dpr*curT.y);
+    cx.fillStyle=COL.land;cx.fill(L.land);cx.strokeStyle=COL.land;cx.lineWidth=1.2/k;cx.stroke(L.land);
+    cx.strokeStyle=COL.line;cx.lineWidth=0.7/k;cx.setLineDash([3/k,2/k]);cx.stroke(L.borders);cx.setLineDash([])}})}
 function setProj(){proj.rotate([rotLon||0,0]).center([0,24]).scale(W/(2*Math.PI)).translate([W/2,H/2])}
-function drawBase(){if(typeof drawCities==='function')drawCities();copies[0].attr('x',-W);copies[1].attr('x',W);gLand.attr('d',path(land));gCoast.attr('d',path(land));gGrat.attr('d',path(borders))}
+function drawBase(){if(typeof drawCities==='function')drawCities();copies[0].attr('x',-W);copies[1].attr('x',W);P2=GEO.map(g=>({land:new Path2D(path(g.land)),borders:new Path2D(path(g.borders))}));paintBase()}
 // High-speed rail corridors (schematic, station to station)
 const RAIL=[['BJS','TJN','JNW','NJS','SZH','SHH'],['BJW','SJZ','ZZE','WHN','CSS','GZS','SZN','HKW'],['SHH','HZE','CSS','GYN','KMS'],
 ['ZZE','LYL','XAN','LZW'],['XAN','CDE','CQN'],['SHH','NJS','HFS','WHN','YCE','CQN'],['BJS','SYN','HBW'],['SYN','DLN'],['HZE','FZS','XMN','SZF','SZN'],
@@ -511,7 +522,7 @@ function placeTags(){const done=[];
     const w=t.el.offsetWidth||120,h=t.el.offsetHeight||44;let x=Math.min(W-w/2-8,Math.max(w/2+8,p[0])),y=Math.max(h+18,p[1]-6);
     for(let n=0;n<12;n++){const hit=done.find(o=>Math.abs(o.x-x)<(o.w+w)/2+4&&Math.abs(o.y-y)<(o.h+h)/2+4);if(!hit)break;y=hit.y-(hit.h+h)/2-6}
     done.push({x,y,w,h});t.el.style.left=x+'px';t.el.style.top=y+'px'}}
-const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;gRoot.attr('transform',ev.transform);curK=ev.transform.k;gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');gCities.selectAll('.city').attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')');placeTags();declutter()});
+const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{curT=ev.transform;paintBase();gRoot.attr('transform',ev.transform);curK=ev.transform.k;gApt.selectAll('.apt').attr('transform',d=>'translate('+proj([d.lon,d.lat])+') scale('+(1/curK)+')');gCities.selectAll('.city').attr('transform',d=>'translate('+proj([d[2],d[1]])+') scale('+(1/curK)+')');placeTags();declutter()});
 zoom.filter(ev=>ev.type!=='wheel'&&!ev.ctrlKey&&!ev.button);svg.call(zoom);
 // Trackpad: two-finger swipe pans, pinch zooms. Mouse wheel zooms.
 svg.on('wheel.pan',ev=>{ev.preventDefault();const k=ev.deltaMode===1?16:ev.deltaMode===2?H:1,dx=ev.deltaX*k,dy=ev.deltaY*k;
