@@ -255,8 +255,10 @@ let artifactApi=null, focus=null, editing=null;
 const SEED=state;
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.flights)&&s.flights.length&&(!state.flights.length||!state.savedAt||(s.savedAt||0)>state.savedAt))state=s}catch(e){}}
 loadLocal();
+// Example legs added to the page after you first saved get added once (deleted ones stay deleted).
+if(state!==SEED){const seen=new Set(state.seedSeen||['s1','s2','s3','s4']);for(const d of SEED.flights)if(!seen.has(d.id)&&!state.flights.some(f=>f.id===d.id))state.flights.push({...d});state.seedSeen=SEED.flights.map(d=>d.id)}
 // Example legs whose price was not typed in by you get the newest fares shipped in the page.
-if(state!==SEED)for(const f of state.flights){const d=SEED.flights.find(x=>x.id===f.id&&x.from===f.from&&x.to===f.to&&x.price);const auto=!f.price||/^(web fare|Google Flights)/.test(f.ref||'');if(d&&auto&&!f.miles&&d.ref!==f.ref){f.price=d.price;f.fno=d.fno;f.ref=d.ref;if(d.date)f.date=d.date}}
+if(state!==SEED)for(const f of state.flights){const d=SEED.flights.find(x=>x.id===f.id&&x.from===f.from&&x.to===f.to&&x.price);const auto=!f.price||/^(web fare|Google Flights|LifeMiles award)/.test(f.ref||'');if(d&&auto&&(!f.miles||f.pay==='miles')&&d.ref!==f.ref){f.price=d.price;f.fno=d.fno;f.ref=d.ref;if(d.date)f.date=d.date;if(d.pay){f.pay=d.pay;f.miles=d.miles}}}
 try{focus=sessionStorage.getItem(LS+'.focus')}catch(e){}
 
 // datalist of airports
