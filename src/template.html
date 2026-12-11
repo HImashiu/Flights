@@ -112,20 +112,20 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .borders{fill:none;stroke:var(--landline);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
 .coast{display:none}
 .grat{display:none}
-.city circle{fill:#fff;stroke:#5f6368;stroke-width:1.5}
+.city circle{fill:#80868b;stroke:none}
 .city text{font:400 11.5px Roboto,Arial,sans-serif;fill:#5f6368;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .city{cursor:pointer}
 .city.far{display:none}
 .rail{display:none}.rail.on{display:block}
 .rail path{fill:none;stroke:#9aa0a6;stroke-width:2;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .rail path.hot{stroke:var(--acc);stroke-width:3;stroke-dasharray:none}
-.city:hover circle{fill:var(--acc);stroke:var(--acc)}
+.city:hover circle{fill:var(--acc)}
 .city:hover text{fill:#202124}
-.cities.train .city circle{stroke:var(--acc)}
-.arc{fill:none;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1.5px 1.5px rgba(32,33,36,.28))}
-.arc.train{stroke-dasharray:5 4;stroke-width:2;stroke-linecap:butt}
+.cities.train .city circle{fill:var(--acc)}
+.arc{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1.5px 1.5px rgba(32,33,36,.28))}
+.arc.train{stroke-dasharray:6 5;stroke-width:2.2}
 .arc.dim{opacity:.12}
-.apt circle{stroke:#fff;stroke-width:2}
+.apt circle{stroke:none}
 .apt text{font:500 13px Roboto,Arial,sans-serif;fill:#3c4043;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .rtip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,30,35,.16);padding:7px 14px;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}.rtip b{font-weight:600}.rtip span{color:var(--mute)}
 .attrib{position:absolute;right:6px;bottom:2px;font-size:10px;color:#70757a;pointer-events:none}
@@ -137,7 +137,7 @@ canvas#base{position:absolute;left:-25%;top:-25%;width:150%;height:150%;display:
 .zoomstack button{box-shadow:none;border-radius:0}
 .zoomstack button+button{border-top:1px solid #e6e6e6}
 .tags{position:absolute;inset:0;pointer-events:none}
-.ptag{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:2px 9px;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 4px rgba(60,64,67,.12);font:500 12.5px Roboto,Arial,sans-serif;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
+.ptag{position:absolute;transform:translate(-50%,-50%);background:none;padding:0 2px;font:600 12.5px Roboto,Arial,sans-serif;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap;line-height:1.35;pointer-events:auto;cursor:pointer;font-variant-numeric:tabular-nums}
 .amt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px}.amt select{padding:0 22px 0 12px;background-position:calc(100% - 13px) 17px,calc(100% - 8px) 17px}
 .amt input{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
 .addto{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.addto b{font-weight:600;color:var(--ink)}.addto .sw{width:8px;height:8px}
@@ -830,7 +830,9 @@ function drawRail(){if(RAILL.length){gRail.classed('on',false);if(!W)return;rail
   gRail.classed('on',mode==='train').selectAll('path').data(segs,d=>d.join()).join(e=>{const p=e.append('path');p.append('title').text(d=>ST.get(d[0]).city+' – '+ST.get(d[1]).city);return p})
     .attr('d',d=>'M'+d.map(c=>proj([ST.get(c).lon,ST.get(c).lat])).join('L')).classed('hot',d=>mode==='train'&&(sel.includes(d[0])||sel.includes(d[1])))}
 if(RAILL.length)document.getElementById('attrib').textContent='Rail © OpenStreetMap contributors';
-const gCities=gWorld.append('g').attr('class','cities');const gArcs=gWorld.append('g');const gApt=gWorld.append('g');
+const gCities=gWorld.append('g').attr('class','cities');const tagMask=svg.append('defs').append('mask').attr('id','tagcut').attr('maskUnits','userSpaceOnUse').attr('x',-1e5).attr('y',-1e5).attr('width',2e5).attr('height',2e5);
+tagMask.append('rect').attr('x',-1e5).attr('y',-1e5).attr('width',2e5).attr('height',2e5).attr('fill','#fff');const tagHoles=tagMask.append('g');
+const gArcs=gWorld.append('g').attr('mask','url(#tagcut)');const gApt=gWorld.append('g');
 // Places to show and click on the map: [name, lat, lon, tier] (tier 1 always shown, tier 2 from zoom 2, tier 3 from zoom 3.5)
 const CITIES=[['Beijing',39.90,116.40,1],['Shanghai',31.23,121.47,1],['Guangzhou',23.13,113.26,1],['Shenzhen',22.54,114.06,2],['Hong Kong',22.32,114.17,1],
 ['Chengdu',30.57,104.07,1],['Chongqing',29.56,106.55,1],["Xi'an",34.34,108.94,1],['Hangzhou',30.27,120.16,2],['Suzhou',31.30,120.58,2],['Nanjing',32.06,118.80,2],
@@ -865,7 +867,10 @@ function placeTags(){const done=[];const span=W*curT.k;
   for(const t of TAGS){const w=t.el.offsetWidth||60,h=t.el.offsetHeight||22;let pos=null;
     for(const ll of t.pts){const p=scr(ll);if(p[0]<w/2||p[0]>W-w/2||p[1]<h/2||p[1]>H-h/2)continue;
       if(!done.some(o=>Math.abs(o.x-p[0])<(o.w+w)/2+3&&Math.abs(o.y-p[1])<(o.h+h)/2+3)){pos=p;break}}
-    t.el.style.display=pos?'':'none';if(!pos)continue;done.push({x:pos[0],y:pos[1],w,h});t.el.style.left=pos[0]+'px';t.el.style.top=pos[1]+'px'}}
+    t.el.style.display=pos?'':'none';if(!pos)continue;done.push({x:pos[0],y:pos[1],w,h});t.el.style.left=pos[0]+'px';t.el.style.top=pos[1]+'px'}
+  // Gap in the line around each price: black rounded rects in the arcs' mask (in map coordinates, repeated for the wrapped copies).
+  const k=curT.k,holes=[];for(const o of done){const c=curT.invert([o.x,o.y]),hw=(o.w/2+3)/k,hh=(o.h/2+1)/k;for(const dx of [-W,0,W])holes.push([c[0]+dx-hw,c[1]-hh,2*hw,2*hh])}
+  tagHoles.selectAll('rect').data(holes).join('rect').attr('x',d=>d[0]).attr('y',d=>d[1]).attr('width',d=>d[2]).attr('height',d=>d[3]).attr('rx',d=>d[3]/2).attr('fill','#000')}
 // Smooth pan/zoom: during a gesture the rendered map (canvas + SVG) is moved as one GPU layer with a CSS transform.
 // When the gesture pauses (or drifts too far) the map is redrawn sharp at the new position: commit().
 const stage=document.getElementById('stage'),mb=d3.select('#mapbox');let T0=d3.zoomIdentity,commitTimer=0;
@@ -895,13 +900,14 @@ function bestRotation(G){const lines=[];G.forEach(g=>{if(focus&&g.name!==focus)r
   if(!isFinite(X0))return best;const mid=p.invert([(X0+X1)/2,p([0,0])[1]])[0];return best-mid}
 function layout(){const n=svg.node();W=n.clientWidth;H=n.clientHeight;setProj();drawBase();commit()}
 let lastG=[];
+const smoothLine=d3.line().curve(d3.curveCatmullRom.alpha(.5));
 function drawRoutes(G){lastG=G;if(!W)return;
   const rl=Math.round(bestRotation(G));if(rl!==rotLon){rotLon=rl;setProj();drawBase()}
   const arcs=[];const apts=new Map();
   G.forEach(g=>g.flights.forEach(f=>{if(isStay(f))return;const a=P(f,'from'),b=P(f,'to');if(!a||!b)return;const via=(f.stops||[]).map(x=>AP.get(x.code)).filter(Boolean);arcs.push({g,f,a,b,via});via.forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set(),stop:true});apts.get(x.key).colors.add(g.name)});[a,b].forEach(x=>{if(!apts.has(x.key))apts.set(x.key,{...x,colors:new Set()});apts.get(x.key).colors.add(g.name)})}));
   const sel=gArcs.selectAll('path').data(arcs,d=>d.f.id);sel.exit().remove();
   sel.enter().append('path').attr('class','arc').merge(sel).classed('train',d=>d.f.mode==='train')
-    .attr('d',d=>path({type:'LineString',coordinates:(d.f.mode==='train'&&railRoute(d.a,d.b))||[d.a,...d.via,d.b].map(p=>[p.lon,p.lat])}))
+    .attr('d',d=>{const r=d.f.mode==='train'&&railRoute(d.a,d.b);if(r)return smoothLine(r.map(c=>proj(c)));proj.precision(.02);const out=path({type:'LineString',coordinates:[d.a,...d.via,d.b].map(p=>[p.lon,p.lat])});proj.precision(Math.SQRT1_2);return out})
     .attr('stroke',d=>d.g.color).classed('dim',d=>focus&&focus!==d.g.name)
     .each(function(d){d3.select(this).selectAll('title').data([0]).join('title').text(optLabel(d.g.name)+': '+d.f.from+' → '+d.f.to+(d.f.fno?' '+d.f.fno:'')+(d.f.date?' · '+d.f.date:'')+(d.f.price!==''?' · '+money(+d.f.price):''))});
   if(focus)gArcs.selectAll('path').filter(d=>d.g.name===focus).raise();
@@ -919,7 +925,7 @@ function drawRoutes(G){lastG=G;if(!W)return;
     const el=document.createElement('div');el.className='ptag'+(focus&&focus!==g.name?' dim':'');el.style.color=g.color;
     el.textContent=cmp.format(Math.round(c));el.title=optLabel(g.name)+' · '+f.from+' → '+f.to+(f.fno?' · '+f.fno:'')+' · '+money(c);
     el.onclick=()=>{focus=focus===g.name?null:g.name;render()};tagBox.appendChild(el);
-    const ip=d3.geoInterpolate([a.lon,a.lat],[b.lon,b.lat]);TAGS.push({el,focus:focus===g.name,pts:[.5,.38,.62,.28,.72,.2,.8].map(ip)})});
+    const rr=f.mode==='train'&&railRoute(a,b);const ip=rr?(t=>rr[Math.round(t*(rr.length-1))]):d3.geoInterpolate([a.lon,a.lat],[b.lon,b.lat]);TAGS.push({el,focus:focus===g.name,pts:[.5,.38,.62,.28,.72,.2,.8].map(ip)})});
   TAGS.sort((x,y)=>y.focus-x.focus);
   placeTags();
   const lg=$('legend');lg.innerHTML='';G.forEach(g=>{const r=document.createElement('div');const s=document.createElement('span');s.className='sw';s.style.background=g.color;const t=document.createElement('span');t.textContent=optLabel(g.name)+' · '+(g.total?money(g.total):'no prices yet');r.append(s,t);r.style.opacity=focus&&focus!==g.name?.45:1;r.onclick=()=>{focus=focus===g.name?null:g.name;render()};lg.appendChild(r)});
