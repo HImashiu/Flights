@@ -95,7 +95,7 @@ function initItinDrag(){let D=null;
     else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
   document.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;const g=$('#gline');if(g)g.remove();
     if(!d.moved){return}
-    if(d.box)d.box.dataset.moved='1';
+    window.JUSTDRAG=Date.now();if(d.box)d.box.dataset.moved='1';
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'));$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
       if(day==null){render();return}const c=cityOnDay(day);

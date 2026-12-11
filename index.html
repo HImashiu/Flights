@@ -953,7 +953,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   // places with coordinates (zoomed in, or on the selected day)
   if(LAYERS.places&&MAP.z>5.2)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const K=KIND[i.kind]||KIND.other;
-    html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
+    html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
   // photo markers: one per city that has photos
   if(LAYERS.photos&&catOn('photo')){for(const c of T.cities){if(c.travel)continue;const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));if(!ph.length)continue;
     const [x,y]=scr(c.lon,c.lat);if(!on(x,y))continue;html+=`<span class="phm" style="left:${x}px;top:${y-18}px" data-photos="${c.id}"><span class="phb"><img src="${esc(ph[0].p)}" alt="" loading="lazy"></span>${ph.length>1?`<span class="phn">${ph.length}</span>`:''}<span class="phcap">${esc(ph[0].i.title)}</span></span>`}}
@@ -1050,7 +1050,7 @@ function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],
   if(d.photos){UI.view='photos';UI.pv=d.photos;render();return}
   if(d.note){const n=T.notes.find(x=>x.id===d.note);if(n){const v=prompt('Edit the note (empty to delete)',n.text);if(v===null)return;change(()=>{if(v)n.text=v;else T.notes=T.notes.filter(x=>x!==n)})}return}
   if(d.open&&!d.act){openPanel(d.open);return}
-  if(d.item&&!d.act){if(e.target.closest('.wb')&&e.target.closest('.wb').dataset.moved)return;openEditor(d.item,e);return}
+  if(d.item&&!d.act){if(Date.now()-(window.JUSTDRAG||0)<400)return;openEditor(d.item,e);return}
   const A=ACT[d.act];if(A){e.preventDefault();A(t,e)}
 }
 const ACT={
@@ -1211,7 +1211,7 @@ Object.assign(ACT,{
 document.addEventListener('input',e=>{if(e.target.id==='sq'){UI.sq=e.target.value;const b=$('#sbody');const keep=e.target.selectionStart;render();const s=$('#sq');s.focus();s.setSelectionRange(keep,keep)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='srow'&&e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.food;if(k){const v=parseAmt(e.target.value);if(typeof v!=='number')return;change(()=>{if(k in T.food.meals)T.food.meals[k]=v;else T.food[k]=v})}});
-document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov,.today'))setHover(h.dataset.hov)});
+document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov,#city,.today'))setHover(h.dataset.hov)});
 document.addEventListener('mouseout',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov')&&!h.contains(e.relatedTarget))setHover(null)});
 
 // ===== itin.js =====
@@ -1312,7 +1312,7 @@ function initItinDrag(){let D=null;
     else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
   document.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;const g=$('#gline');if(g)g.remove();
     if(!d.moved){return}
-    if(d.box)d.box.dataset.moved='1';
+    window.JUSTDRAG=Date.now();if(d.box)d.box.dataset.moved='1';
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'));$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
       if(day==null){render();return}const c=cityOnDay(day);

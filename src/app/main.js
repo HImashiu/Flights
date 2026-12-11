@@ -81,7 +81,7 @@ function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],
   if(d.photos){UI.view='photos';UI.pv=d.photos;render();return}
   if(d.note){const n=T.notes.find(x=>x.id===d.note);if(n){const v=prompt('Edit the note (empty to delete)',n.text);if(v===null)return;change(()=>{if(v)n.text=v;else T.notes=T.notes.filter(x=>x!==n)})}return}
   if(d.open&&!d.act){openPanel(d.open);return}
-  if(d.item&&!d.act){if(e.target.closest('.wb')&&e.target.closest('.wb').dataset.moved)return;openEditor(d.item,e);return}
+  if(d.item&&!d.act){if(Date.now()-(window.JUSTDRAG||0)<400)return;openEditor(d.item,e);return}
   const A=ACT[d.act];if(A){e.preventDefault();A(t,e)}
 }
 const ACT={

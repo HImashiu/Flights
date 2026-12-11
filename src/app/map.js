@@ -96,7 +96,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();const r=MAP
   // places with coordinates (zoomed in, or on the selected day)
   if(LAYERS.places&&MAP.z>5.2)for(const i of T.items){if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const K=KIND[i.kind]||KIND.other;
-    html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
+    html+=`<span class="ipin tipx" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,13,2.2)}</span>`}
   // photo markers: one per city that has photos
   if(LAYERS.photos&&catOn('photo')){for(const c of T.cities){if(c.travel)continue;const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos.map(p=>({p,i})));if(!ph.length)continue;
     const [x,y]=scr(c.lon,c.lat);if(!on(x,y))continue;html+=`<span class="phm" style="left:${x}px;top:${y-18}px" data-photos="${c.id}"><span class="phb"><img src="${esc(ph[0].p)}" alt="" loading="lazy"></span>${ph.length>1?`<span class="phn">${ph.length}</span>`:''}<span class="phcap">${esc(ph[0].i.title)}</span></span>`}}

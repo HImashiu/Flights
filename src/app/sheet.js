@@ -105,5 +105,5 @@ Object.assign(ACT,{
 document.addEventListener('input',e=>{if(e.target.id==='sq'){UI.sq=e.target.value;const b=$('#sbody');const keep=e.target.selectionStart;render();const s=$('#sq');s.focus();s.setSelectionRange(keep,keep)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='srow'&&e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.food;if(k){const v=parseAmt(e.target.value);if(typeof v!=='number')return;change(()=>{if(k in T.food.meals)T.food.meals[k]=v;else T.food[k]=v})}});
-document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov,.today'))setHover(h.dataset.hov)});
+document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov,#city,.today'))setHover(h.dataset.hov)});
 document.addEventListener('mouseout',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov')&&!h.contains(e.relatedTarget))setHover(null)});
