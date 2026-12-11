@@ -5,42 +5,42 @@
   {
    "from": "BOG",
    "to": "MAD",
-   "date": "2027-02-10",
-   "price": 2391234,
-   "airline": "Air Canada",
-   "stops": 1,
-   "numbers": "AC 99 / AC 834",
-   "minutes": 1020
+   "date": "2027-07-07",
+   "price": 2450650,
+   "airline": "Iberia",
+   "stops": 0,
+   "numbers": "IB 156",
+   "minutes": 580
   },
   {
    "from": "MAD",
    "to": "PEK",
-   "date": "2027-02-11",
-   "price": 1817020,
-   "airline": "Hainan",
+   "date": "2027-07-08",
+   "price": 2376458,
+   "airline": "Turkish Airlines",
    "stops": 1,
-   "numbers": "HU 728 / HU 7268",
-   "minutes": 1055
+   "numbers": "TK 1360 / TK 196",
+   "minutes": 1010
   },
   {
    "from": "BOG",
    "to": "NRT",
-   "date": "2027-02-10",
-   "price": 4558760,
-   "airline": "Avianca, China Airlines",
-   "stops": 3,
-   "numbers": "AV 382 / AV 560 / CI 3 / CI 100",
-   "minutes": 2030
+   "date": "2027-07-07",
+   "price": 5279777,
+   "airline": "Qatar Airways",
+   "stops": 2,
+   "numbers": "QR 783 / QR 783 / QR 806",
+   "minutes": 2135
   },
   {
    "from": "NRT",
    "to": "PEK",
-   "date": "2027-02-12",
-   "price": 1510673,
-   "airline": "MIAT",
+   "date": "2027-07-09",
+   "price": 1439037,
+   "airline": "Korean Air",
    "stops": 1,
-   "numbers": "OM 502 / OM 223",
-   "minutes": 1200
+   "numbers": "KE 706 / KE 859",
+   "minutes": 340
   }
  ]
 }
