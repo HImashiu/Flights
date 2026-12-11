@@ -48,7 +48,7 @@ function gameStyle(){const ph=innerWidth<=820;
     paint:{'fill-color':MS.shadow,'fill-opacity':['interpolate',['linear'],['zoom'],14,0,15,.06],'fill-translate':[d,d],'fill-antialias':false}}));
   L.push({id:'bside',type:'fill',source:'o','source-layer':'building',minzoom:14,paint:{'fill-color':MS.bside,'fill-translate':[1.6,2.4]}});
   L.push({id:'btop',type:'fill',source:'o','source-layer':'building',minzoom:14,paint:{'fill-color':MS.btop}});
-  // roads, three levels: tunnels faded, ground, bridges with a shadow and dark rails
+  // roads: ground, then bridges with a soft shadow and light rails
   const ramp=['==',['get','ramp'],1];
   // MapLibre only allows ["zoom"] at the top level of an expression: build per-class interpolations whose stops are matches
   function W(k,add=0){
@@ -60,20 +60,20 @@ function gameStyle(){const ph=innerWidth<=820;
   const roadf=['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor','service'],true,false];
   const minz=['step',['zoom'],['match',['get','class'],['motorway'],true,false],6,['match',['get','class'],['motorway','trunk'],true,false],8,['match',['get','class'],['motorway','trunk','primary'],true,false],10,['match',['get','class'],['motorway','trunk','primary','secondary','tertiary'],true,false],12.5,['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],14,roadf];
   const lvl={tunnel:['==',['get','brunnel'],'tunnel'],ground:['all',['!=',['get','brunnel'],'tunnel'],['!=',['get','brunnel'],'bridge']],bridge:['==',['get','brunnel'],'bridge']};
-  const rl=(id,f,paint,minzoom=5)=>L.push({id,type:'line',source:'o','source-layer':'transportation',minzoom,filter:['all',minz,f],layout:{'line-cap':'round','line-join':'round','line-sort-key':['match',['get','class'],'motorway',7,'trunk',6,'primary',5,'secondary',4,'tertiary',3,'minor',2,1]},paint});
+  const rl=(id,f,paint,minzoom=5,cap='round')=>L.push({id,type:'line',source:'o','source-layer':'transportation',minzoom,filter:['all',minz,f],layout:{'line-cap':cap,'line-join':'round','line-sort-key':['match',['get','class'],'motorway',7,'trunk',6,'primary',5,'secondary',4,'tertiary',3,'minor',2,1]},paint});
   L.push({id:'ped-cas',type:'line',source:'o','source-layer':'transportation',minzoom:14.5,filter:['all',['==',['get','class'],'path'],['match',['get','subclass'],['pedestrian','living_street','footway'],true,false],['!=',['get','brunnel'],'tunnel']],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':MS.cas,'line-width':['interpolate',['exponential',1.6],['zoom'],14.5,2,16,6,19,14]}});
   L.push({id:'ped-fill',type:'line',source:'o','source-layer':'transportation',minzoom:14.5,filter:['all',['==',['get','class'],'path'],['match',['get','subclass'],['pedestrian','living_street','footway'],true,false],['!=',['get','brunnel'],'tunnel']],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':MS.fill,'line-width':['interpolate',['exponential',1.6],['zoom'],14.5,1,16,3.6,19,9]}});
-  rl('tun-cas',lvl.tunnel,{'line-color':MS.cas,'line-opacity':.35,'line-width':W(0)});
-  rl('tun-fill',lvl.tunnel,{'line-color':MS.fill,'line-opacity':.5,'line-width':W(1)});
+  // tunnels are not drawn: under water or blocks they would read as streets floating on top
   rl('road-cas',lvl.ground,{'line-color':MS.cas,'line-width':W(0)});
   rl('road-fill',lvl.ground,{'line-color':MS.fill,'line-width':W(1)});
-  rl('br-shadow',lvl.bridge,{'line-color':MS.shadow,'line-opacity':.2,'line-width':W(0),'line-translate':[7,9]},13);
-  rl('br-rail',lvl.bridge,{'line-color':'#5E6B78','line-width':W(0,3)},14);
-  rl('br-cas',lvl.bridge,{'line-color':MS.casUp,'line-width':W(0)});
+  // bridge edges end flat, so a bridge runs straight into the road it meets with no outlined stub
+  rl('br-shadow',lvl.bridge,{'line-color':MS.shadow,'line-opacity':.13,'line-width':W(0),'line-translate':[3,5]},13,'butt');
+  rl('br-rail',lvl.bridge,{'line-color':'#A3ADB8','line-width':W(0,1.8)},14,'butt');
+  rl('br-cas',lvl.bridge,{'line-color':MS.casUp,'line-width':W(0)},5,'butt');
   rl('br-fill',lvl.bridge,{'line-color':MS.fill,'line-width':W(1)});
   // labels: small letter-spaced capitals
   const hasLatin=['any',['has','name:latin'],['has','name:en']];
-  ROADF=['all',['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]];
+  ROADF=['all',['!=',['get','brunnel'],'tunnel'],['match',['get','class'],['motorway','trunk','primary','secondary','tertiary','minor'],true,false],['any',hasLatin,['>=',['zoom'],16]]];
   L.push({id:'road-label',type:'symbol',source:'o','source-layer':'transportation_name',minzoom:13,filter:ROADF,
     layout:{'symbol-placement':'line','text-field':latin,'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13,8,17,10.5],'text-letter-spacing':.14,'symbol-spacing':260,'text-max-angle':30,'text-padding':12},
     paint:{'text-color':MS.label,'text-halo-color':MS.fill,'text-halo-width':1}});
