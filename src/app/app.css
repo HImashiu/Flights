@@ -1021,3 +1021,5 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .ppill{display:flex;align-items:center;gap:7px;height:28px;padding:0 11px 0 3px;background:#fff;color:#111827;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(16,24,40,.18);z-index:3}
 .ppill i{width:22px;height:22px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center}
 .ppill small{font-size:11px;font-weight:600;color:#6B7280}
+/* the pill and its tail are drawn together in the overlay's svg (bubbles) */
+.ctag,.btag{background:transparent;box-shadow:none}

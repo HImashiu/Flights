@@ -154,7 +154,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
     if(d.kind==='route'){svg+=`<path d="${pathD(p)}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(p)}" stroke="#2563EB" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;const l=p[p.length-1];svg+=`<circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>`;continue}
     svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
-  const legs=routeLegs();const RBS=[],LINEB=[];let tails='';
+  const legs=routeLegs();const RBS=[],LINEB=[];
   for(const g of legs){if(close)break;const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
     if(mode==='train'){if(!showT)continue}else if(!showF)continue;
@@ -180,8 +180,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       const e=side==='l'?P[0]:P[P.length-1],f=side==='l'?P[1]:P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
       svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`;
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
-      const bw=day.length*6.6+64,br=side==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16];tails+=tagTail(br,e[0],e[1],LW*1.3);LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
-      html+=`<span class="btag ${side}" style="top:${e[1]}px;left:${e[0]}px" data-open="flight"><i>${day}</i><b>Bogotá</b></span>`}}
+      const bw=day.length*6.6+64,br=side==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16];LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
+      html+=`<span class="btag ${side}" style="top:${e[1]}px;left:${e[0]}px" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(LW*1.3).toFixed(1)}" data-open="flight"><i>${day}</i><b>Bogotá</b></span>`}}
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect(),obs=[];
@@ -205,10 +205,10 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       ['up',[x+6,y-14-h,x+6+w,y-14],0],['up',[x-6-w,y-14-h,x-6,y-14],0],['bl',[x+6,y+14,x+6+w,y+14+h],0],['bl',[x-6-w,y+14,x-6,y+14+h],0],
       ['sr',[x+14,y-dg2-h/2,x+14+w,y-dg2+h/2],-dg2],['sr',[x+14,y+dg2-h/2,x+14+w,y+dg2+h/2],dg2],['sl',[x-14-w,y-dg2-h/2,x-14,y-dg2+h/2],-dg2],['sl',[x-14-w,y+dg2-h/2,x-14,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
     const rad=today?13:9;
-    if(side){placed.push(side[1]);tails+=tagTail(side[1],x,y,rad);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" ${act}>${nums}<b>${esc(name)}</b></span>`}
+    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}<b>${esc(name)}</b></span>`}
     else{const mw=sub.length*6.6+16,cands=[['sr',[x+14,y-13,x+14+mw,y+13]],['sl',[x-14-mw,y-13,x-14,y+13]],['up',[x-mw/2,y-42,x+mw/2,y-14]],['bl',[x-mw/2,y+14,x+mw/2,y+42]]];
-      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);tails+=tagTail(pick[1],x,y,rad);
-      labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}>${nums}</span>`}
+      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
+      labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}</span>`}
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
       if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
   html+=boxes+pins+labels;
@@ -249,8 +249,14 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
-  MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g filter="url(#tsh)">${tails}</g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
+  MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g id="tails" filter="url(#tsh)"></g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
+  bubbles();
 }
+// each tag's white pill and its tail are one shape with one shadow, so the joint has no seam
+function bubbles(){const g=MAP.ov.querySelector('#tails');if(!g)return;const o=MAP.ov.getBoundingClientRect();let out='';
+  MAP.ov.querySelectorAll('[data-t]').forEach(el=>{const b=el.getBoundingClientRect();if(!b.width)return;const [sx,sy,rad]=el.dataset.t.split(',').map(Number),r=[b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top],h=r[3]-r[1];
+    out+=`<rect x="${r[0].toFixed(1)}" y="${r[1].toFixed(1)}" width="${(r[2]-r[0]).toFixed(1)}" height="${h.toFixed(1)}" rx="${(h/2).toFixed(1)}" fill="#fff"/>`+tagTail(r,sx,sy,rad)});
+  g.innerHTML=out}
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
   if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
   p.setAttribute('stroke',MAP.penKind==='route'?'#2563EB':'#7C3AED');p.setAttribute('d',pathD(pts))}
