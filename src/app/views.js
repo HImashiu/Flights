@@ -94,7 +94,7 @@ function loadThumbs(titles){const need=titles.filter(t=>!(t in THUMB));if(!need.
   const run=async()=>{for(let k=0;k<need.length;k+=20){const part=need.slice(k,k+20);try{const j=await wiki({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'160',redirects:'1',titles:part.join('|')});
       const map={};(j.query.normalized||[]).concat(j.query.redirects||[]).forEach(x=>map[x.to]=x.from);
       part.forEach(t=>THUMB[t]='');Object.values(j.query.pages||{}).forEach(pg=>{let t=pg.title;while(map[t])t=map[t];if(pg.thumbnail)THUMB[t]=pg.thumbnail.source})}catch(e){thumbAsk=0;thumbFail=Date.now();return}}
-    try{localStorage.setItem('trip-thumbs',JSON.stringify(THUMB))}catch(e){}thumbAsk=0;if(UI.view==='photos')renderPhotos();else if(typeof drawMap==='function')drawMap()};run()}
+    try{localStorage.setItem('trip-thumbs',JSON.stringify(THUMB))}catch(e){}thumbAsk=0;if(UI.view==='photos')renderPhotos();else if(typeof drawMap==='function')drawMap();if($('#today.on'))renderToday()};run()}
 const WIKI_T={'Hutong walk':'Hutong','Peking duck dinner':'Peking duck','The Bund at night':'The Bund','Tianzifang lanes':'Tianzifang','Xiaolongbao lunch':'Xiaolongbao','Giant Panda Base':'Chengdu Research Base of Giant Panda Breeding','Jinli Street':'Jinli','Sichuan opera':'Sichuan opera','Hotpot dinner':'Hot pot','Liziba metro station':'Liziba station','Yangtze cable car':'Yangtze River Cableway','Chongqing noodles':'Chongqing noodles','Dim sum breakfast':'Dim sum','Pearl River cruise':'Pearl River','Fushimi Inari':'Fushimi Inari-taisha','Arashiyama bamboo':'Arashiyama','Nara deer park':'Nara Park','Shibuya Crossing':'Shibuya Crossing','Tsukiji outer market':'Tsukiji fish market','Senso-ji':'Sensō-ji','teamLab Planets':'TeamLab Planets'};
 const wkT=t=>WIKI_T[t]||t;
 function renderPhotos(){const el=$('#pview');if(UI.view!=='photos'){el.innerHTML='';return}const cs=T.cities.filter(c=>!c.travel);const f=UI.pv||'All';
@@ -121,24 +121,44 @@ Object.assign(ACT,{pvf:t=>{UI.pv=t.dataset.k;renderPhotos()},
 
 // ---------- Today: the phone view on the day itself ----------
 function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-D0().getTime())/864e5)+1;return d>=1&&d<=tripDays()?{d,live:true}:{d:UI.day,live:false}}
+function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.bg};color:${K.fg}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
+function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15)return '';
+  return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
+   :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
+function tdEnd(i,end){const M=i.kind==='flight'?AP:STA;const c=M.get(end?i.to:i.from);return c||null}
 function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&UI.tab==='today')&&!UI.todayDesk){el.classList.remove('on');el.innerHTML='';return}el.classList.add('on');if(innerWidth>820){$('#side').classList.add('hide');$('#rail').classList.add('hide')}
   const {d,live}=todayDay();const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const now=new Date();const nm=live?now.getHours()*60+now.getMinutes():0;const next=its.find(i=>!i.done&&(toMin(i.t)??0)+(i.dur||60)>=nm)||its.find(i=>!i.done);
-  const prevStop=next&&its.slice(0,its.indexOf(next)).reverse().find(i=>i.lat)||T.items.find(i=>i.kind==='stay'&&i.city===(c||{}).id&&isChosen(i)&&i.lat);
-  let ride='';if(next&&next.lat&&prevStop&&prevStop.lat){const k=km(prevStop,next)*1.3;const lo=k*1.5+k/25*60*0.3,hi=k*2.5+k/25*60*0.5;ride=k<2?`Walk ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`:`DiDi ≈ ¥${Math.round(lo+8)}–${Math.round(hi+10)} · ${k.toFixed(1)} km · ${Math.round(k/25*60+5)} min`}
-  const gm=i=>`https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${ride.startsWith('Walk')?'walking':'driving'}`;
+  const stay=T.items.find(i=>i.kind==='stay'&&i.city===(c||{}).id&&isChosen(i)&&i.lat);
+  const prevStop=next&&its.slice(0,its.indexOf(next)).reverse().find(i=>i.lat)||stay;
+  const gm=(i,w)=>`https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${w?'walking':'driving'}`;
   const am=i=>`https://uri.amap.com/marker?position=${i.lon},${i.lat}&name=${encodeURIComponent(i.local||i.title)}`;
-  const tickets=its.filter(i=>['booked','paid'].includes(i.status)&&(i.link||i.photos&&i.photos.length));
-  el.innerHTML=`<div class="tdhd"><div><b>${live?'Today':'Day '+d+' preview'}</b><div class="k">Day ${d} · ${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(dayLabel(d))}</div></div><span class="off" style="margin-left:auto">${navigator.onLine?ic('check',11,3)+' Saved offline':ic('wifioff',11,2.4)+' Offline · all here'}</span></div>
-  ${live?'':`<div class="hint">${ic('info',13)}<span>The trip starts ${fmtDay(1,{day:'numeric',month:'long',year:'numeric'})}. Until then this shows the day you pick: <select id="tdsel">${Array.from({length:tripDays()},(_,k)=>`<option value="${k+1}" ${k+1===d?'selected':''}>Day ${k+1}</option>`).join('')}</select></span></div>`}
-  ${next?`<div class="next"><small>NEXT${next.t?' · '+next.t:''}</small><b>${esc(next.title)}</b>${ride?`<small style="color:#e5e7eb">${esc(ride)}</small>`:''}
-    ${next.local?`<div class="zh">${esc(next.local)}</div><small>Show this to the driver</small>`:''}
-    <div class="acts">${next.lat?`<a href="${gm(next)}" target="_blank" rel="noopener">${ic('nav',15)} Directions</a><a class="alt2" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',15)} Amap</a>`:''}<button class="alt2" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.4)} Done</button></div></div>`
-   :`<div class="empty" style="background:#fff;border-radius:18px">${ic('sun',24)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b>${its.length?'Rest, or open the map for ideas nearby.':'Add a place, or drop one of the city’s ideas on this day.'}</div>`}
-  <div class="sl">The day</div><div class="tdlist">${its.map(i=>`<div class="tdi ${i.done?'done':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${kc(i)}<span class="k" style="margin-left:auto">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`).join('')||'<div class="k">No items yet.</div>'}</div>
-  ${tickets.length?`<div class="sl">Tickets for today</div>${tickets.map(i=>`<div class="tdi">${kc(i)}${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener" class="chip" style="margin-left:auto">Open</a>`:''}</div>`).join('')}`:''}
-  <div class="sl">Spent today · each</div><div class="tdi"><b>${fmtN(its.reduce((s,i)=>s+(eachCost(i)||0),0))}</b><span class="k" style="margin-left:auto">food allowance ${fmtN(c&&c.country==='Japan'?T.food.perDayJp:T.food.perDay)}</span></div>
-  <label class="addrow" style="width:auto;margin:0;background:#fff">${ic('plus',14,2.4)}<input id="tdadd" placeholder="Add to today: “Lunch 80 CNY 13:00”"></label>`}
+  const n=tripDays(),f0=Math.max(1,Math.min(d-3,n-6));
+  const strip=`<div class="tdstrip">${Array.from({length:Math.min(7,n)},(_,k)=>{const x=f0+k,cc=cityOnDay(x);return `<button class="${x===d?'on':''}" data-act="tdday" data-d="${x}"><i style="background:${cc?cc.color:'#9CA3AF'}"></i>${x}</button>`}).join('')}</div>`;
+  const left=Math.ceil((D0().getTime()-Date.now())/864e5);
+  const pre=live?'':`<div class="tdpre"><span class="pd"></span>Preview${left>0?` · the trip starts in ${left} days`:''}<span class="off">${navigator.onLine?ic('check',11,3)+' Saved offline':ic('wifioff',11,2.4)+' Offline'}</span></div>`;
+  let hero='';const tot=its.reduce((s,i)=>s+(eachCost(i)||0),0);
+  if(next&&(next.kind==='train'||next.kind==='flight')){const A=tdEnd(next),B=tdEnd(next,1);const sm=toMin(next.t);const eTime=sm!=null&&next.dur?toHHMM((sm+next.dur)%1440):'';
+    const bk=['booked','paid'].includes(next.status);const dur=next.dur?`${Math.floor(next.dur/60)} h ${next.dur%60?String(next.dur%60).padStart(2,'0')+' m':''}`:'';
+    hero=`<div class="tdtk" style="--tk:${next.kind==='flight'?'#1D4ED8':'#EA580C'}">${tkCard({on:true,attrs:`data-item="${next.id}"`,fromName:A?A.name:next.title.split(' → ')[0],fromCode:next.from||'',fromTime:next.t,toName:B?B.name:next.title.split(' → ')[1]||'',toCode:next.to||'',toTime:eTime,icon:next.kind==='flight'?'plane':'train',midTop:esc((next.sub||'').split(' · ').slice(0,2).join(' · ')),dur,status:bk?ic('check',12,3)+' Booked · '+T.people.length+' tickets':ic('clock',12,2.4)+' Not booked yet',price:eachCost(next)?fmtN(eachCost(next)):'—'})}</div>
+    <div class="tdacts">${A&&A.lat?`<a class="btn s" href="${gm(A)}" target="_blank" rel="noopener">${ic('nav',14)} To the ${next.kind==='flight'?'airport':'station'}</a>`:''}${next.link?`<a class="btn p" href="${esc(next.link)}" target="_blank" rel="noopener">${ic('ticket',14)} Show ticket</a>`:`<button class="btn p" data-act="tdone2" data-id="${next.id}">${ic('check',14,2.6)} Done</button>`}</div>`}
+  else if(next){const k=prevStop&&next.lat&&prevStop!==next?km(prevStop,next)*1.3:0;const th=next.photos&&next.photos[0]||THUMB[wkT(next.title)];if(!next.photos||!next.photos[0])loadThumbs([wkT(next.title)]);
+    const ride=k?(k<2?{kind:'walk',b:'Walk from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`}:{kind:'ride',b:'DiDi from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)} · split by ${T.people.length}`}):null;
+    hero=`<div class="tdhero" data-item="${next.id}"><div class="hph" ${th?`style="background-image:url('${esc(th)}')"`:''}><span class="hk">${tdKb(next.kind,30)}</span>${eachCost(next)?`<span class="hpr">${fmtN(eachCost(next))} <small>each</small></span>`:''}</div>
+    <div class="hb"><div class="hrow"><b>${esc(next.title)}</b>${next.sub?`<small>${esc(next.sub)}</small>`:''}</div>
+    ${next.local?`<div class="zh"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></div>`:''}
+    ${ride?`<div class="ride">${tdKb(ride.kind,28)}<div><b>${ride.b}</b><small>${ride.s}</small></div></div>`:''}
+    <div class="tdacts">${next.lat?`<a class="btn s" href="${gm(next,ride&&ride.kind==='walk')}" target="_blank" rel="noopener">${ic('nav',14)} Directions</a>${c&&c.country!=='Japan'?`<a class="btn s" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',14)} Amap</a>`:''}`:''}<button class="btn g" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.6)} Done</button></div></div></div>`}
+  const rest=next&&next.kind!=='train'&&next.kind!=='flight'?its.filter(i=>i!==next&&(toMin(i.t)??9999)>=(toMin(next.t)??0)&&!i.done):its;
+  const rows=[];let prev=null;rest.forEach(i=>{if(prev&&prev.kind!=='ride'&&i.kind!=='ride')rows.push(tdHop(prev.kind==='train'||prev.kind==='flight'?tdEnd(prev,1):prev,i.kind==='train'||i.kind==='flight'?tdEnd(i):i));
+    rows.push(`<div class="tr${i.done?' done':''}${i===next?' now':''}" data-item="${i.id}"><span class="tm">${i.t||'—'}</span>${tdKb(i.kind)}<div class="tt"><b>${esc(i.title)}</b>${i.local||i.sub?`<small>${esc([i.local,i.sub].filter(Boolean).join(' · '))}</small>`:''}</div><span class="tp">${eachCost(i)?fmtN(eachCost(i)):''}</span></div>`);prev=i});
+  const bud=T.dayBudget||450000;const spent=its.filter(i=>i.kind!=='train'&&i.kind!=='flight').reduce((s,i)=>s+(eachCost(i)||0),0);
+  el.innerHTML=`<div class="tddh"><small>${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})}</small><b>Day ${d} · ${esc(dayLabel(d))}</b></div>${strip}${pre}
+  ${next?`<div class="sl">Next${next.t?' · '+next.t:''}</div>${hero}`:`<div class="tdempty">${ic('sun',22)}<b>${its.length?'All done for today':'Nothing planned for Day '+d}</b></div>`}
+  ${rows.length?`<div class="sl">${rest===its?`The day · ${its.length} things · ${fmtN(tot)} each`:'Later today'}</div><div class="tdl">${rows.join('')}</div>`:''}
+  <div class="spent"><div class="spr"><div><small>Spent today · each</small><b>${fmtN(spent)}</b></div><span class="k">of ${fmtN(bud)}</span></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
+  <label class="tdadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}"></label>`}
+ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
 document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.target.value;renderToday()}});
 document.addEventListener('keydown',e=>{if(e.target.id==='tdadd'&&e.key==='Enter'){UI.qaDay=todayDay().d;quickAdd(e.target.value);e.target.value=''}});
 ACT.tdone2=t=>{const i=T.items.find(x=>x.id===t.dataset.id);change(()=>i.done=true,{text:'did '+i.title})};
