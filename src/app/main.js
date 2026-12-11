@@ -81,7 +81,7 @@ function wpAdd(t){const p=nearById(t.dataset.wp);if(!p)return;const near=T.citie
   change(()=>T.items.push(it),{text:'added '+p.t,ref:it.id});closeCard();toast('Added '+p.t+(t.dataset.d?' to Day '+t.dataset.d:' to No date yet'),true)}
 
 // ---------- events (one delegated handler) ----------
-function onClick(e){const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp],[data-goto]');if(!t)return;
+function onClick(e){if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.target.closest('.troute'))return;const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp],[data-goto]');if(!t)return;
   const d=t.dataset;
   if(d.goto){const c=cityById(d.goto);if(!c)return;const [x,y]=wxy(c.lon,c.lat);camTo(Math.max(MAP.z,11),x,y);return}
   if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}

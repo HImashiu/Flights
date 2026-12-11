@@ -64,7 +64,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
 function renderScrub(){const n=tripDays();const w=$('#ibody')?$('#ibody').clientWidth:900;const CW=w/n;const st=cityStarts();
   let h='<div class="strk">';for(let d=1;d<=n;d++){const c=cityOnDay(d);h+=`<span class="scd" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small><i style="background:${c?c.color:'#e5e7eb'}"></i></span>`}
   let s,len;if(UI.scope==='day'){s=UI.day;len=1}else if(UI.scope==='city'){const c=cityOnDay(UI.day);s=st[c.id];len=c.nights+1}else if(UI.scope==='trip'){s=1;len=n}else{[s,len]=UI.win}
-  h+=`<div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div><div class="slab">`;
+  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div><div class="slab">`;
   for(const c of T.cities){if(c.travel)continue;h+=`<span style="left:${(st[c.id]-1)*CW+2}px;color:${c.color}">${esc(c.name)}</span>`}
   return h+'</div>'}
 function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
@@ -81,7 +81,7 @@ function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;$('#scrub').innerHTML=phone?datePills(UI.day,'goday'):renderScrub();$('#scrub').classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');if(phone)centerPill($('#scrub'));
-  if(UI.scope==='trip'){body.innerHTML=tripShape();const sc=body.querySelector('.tsc');if(phone&&sc)sc.scrollLeft=Math.max(0,(UI.day-3)*34);return}
+  if(UI.scope==='trip'){body.innerHTML=phone?tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
   let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
@@ -102,8 +102,53 @@ function agendaView(days){let h='<div class="agenda2">';
       ${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
   return h+'</div>'}
 
+
+// ---------- phone trip: one strip for the whole trip, then the route top to bottom ----------
+function cityEach(c){const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
+  return c.travel?T.items.filter(i=>i.city===c.id&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):(L.v||0)+S.v+sp}
+function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=>fmtDay(o,{weekday:'short',day:'numeric'});
+  let cells='';for(let d=1;d<=n;d++){const c=cityOnDay(d);cells+=`<span class="scd${d===UI.day?' now':''}" data-act="goday" data-d="${d}"><b>${fmtDay(d,{day:'numeric'})}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small><i style="background:${c?c.color:'#e5e7eb'}"></i></span>`}
+  let knobs='';T.cities.forEach((c,k)=>{const nx=T.cities[k+1];if(!nx||c.travel)return;knobs+=`<span class="rknob" style="left:${(st[nx.id]-1)/n*100}%" data-drag="rknob" data-id="${c.id}"><i></i></span>`});
+  let labs='';T.cities.forEach(c=>{if(c.travel||c.nights<2)return;labs+=`<span style="left:${(st[c.id]-1)/n*100}%;max-width:${c.nights/n*100}%;color:${c.color}">${esc(c.name)}</span>`});
+  let h=`<div class="rstrip"><div class="rsh"><b>${fmtDay(1,{day:'numeric',month:'short'})} → ${fmtDay(n,{day:'numeric',month:'short'})}</b><small>${n} days · ${n-1} nights</small></div>
+  <div class="rdays" style="--n:${n}">${cells}${knobs}</div><div class="rcity">${labs}</div></div>`;
+  h+='<div class="rroute"><i class="rrail"></i>';
+  T.cities.forEach((c,k)=>{const s=st[c.id];
+    if(k>1&&!c.travel){const L=legInto(c);if(L.v!=null||L.min){const pl=L.mode==='flight';h+=`<div class="rleg${L.est?' rguess':''}"><i>${ic(pl?'plane':'train',11,2.3)}</i>${pl?'Flight':'Train'}${L.min?' · '+durTxt(L.min):''}<b>${L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):''}</b></div>`}}
+    const dates=c.travel?(c.id==='out'?D(s)+' – '+fmtDay(s+1,{weekday:'short',day:'numeric',month:'short'}):fmtDay(s,{weekday:'short',day:'numeric',month:'short'})):D(s)+' – '+fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'});
+    const tot=cityEach(c);const nd=c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',11,2.3)}</span>`:`<span class="rnd" style="--c:${c.color}"></span>`;
+    const right=c.fixed||c.travel?'<span class="rfx">fixed</span>':`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(c.name)}">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(c.name)}">${ic('plus',12,2.6)}</button></span>`;
+    h+=`<div class="rswp" data-rc="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="opencity" data-id="${c.id}"><b>${esc(c.name)}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}</div></div>`});
+  h+='</div>';
+  h+=`<div class="rgr"><label class="fd"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div>`;
+  const over=te.total-T.budget;
+  h+=`<div class="tssum"><div><small>Back in Bogotá</small><b>${fmtDay(n)}</b></div><div><small>Each person</small><b>${fmtN(te.total)}</b></div><div class="${over>0?'over':'under'}"><small>${over>0?'Over budget':'Left in budget'}</small><b>${fmtN(Math.abs(over))}</b></div></div>`;
+  return `<div class="troute">${h}</div>`}
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
+  // phone route: drag a divider in the strip, swipe a stop left to remove, hold a stop to move it in the order
+  let R=null;
+  document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
+    $$('.rswp.open').forEach(x=>{if(!row||x!==row.parentElement)x.classList.remove('open')});
+    if(k){const c=cityById(k.dataset.id),nx=T.cities[T.cities.indexOf(c)+1];const bar=k.parentElement;R={kind:'knob',k,c,nx,x0:e.clientX,n0:c.nights,m0:nx&&!nx.travel?nx.nights:null,DW:bar.offsetWidth/tripDays()};k.classList.add('on');e.preventDefault();k.setPointerCapture&&k.setPointerCapture(e.pointerId);return}
+    const sw=row.parentElement;R={kind:'row',row,sw,c:cityById(row.dataset.id),x0:e.clientX,y0:e.clientY,ax:null,open:sw.classList.contains('open'),t:setTimeout(()=>{if(R&&!R.ax){R.ax='v';R.row.classList.add('lift');navigator.vibrate&&navigator.vibrate(12)}},e.pointerType==='touch'?320:180),pid:e.pointerId}},true);
+  document.addEventListener('pointermove',e=>{if(!R)return;const dx=e.clientX-R.x0,dy=e.clientY-(R.y0||0);
+    if(R.kind==='knob'){let d=Math.round(dx/R.DW);d=Math.max(d,1-R.n0);if(R.m0!=null)d=Math.min(d,R.m0-1);if(R.n0+d<1)d=1-R.n0;R.d=d;
+      let tip=$('#rtip');if(!tip){tip=document.createElement('span');tip.id='rtip';tip.className='rtip';R.k.parentElement.appendChild(tip)}tip.style.left=R.k.style.left;
+      tip.textContent=R.c.name+' '+(R.n0+d)+(R.m0!=null?' · '+R.nx.name+' '+(R.m0-d):' nights');const lo=(1-R.n0)*R.DW,hi=R.m0!=null?(R.m0-1)*R.DW:1e4,fx=Math.max(lo,Math.min(hi,dx));R.k.style.transition='none';R.k.style.transform=`translateX(${fx}px)`;tip.style.transform=`translateX(calc(-50% + ${d*R.DW}px))`;return}
+    if(!R.ax){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){R.ax='h';clearTimeout(R.t)}else if(Math.abs(dy)>8){clearTimeout(R.t);R=null;return}else return}
+    e.preventDefault();if(!R.cap){R.cap=1;try{R.row.setPointerCapture(R.pid)}catch(_){}}
+    if(R.ax==='h'){const off=Math.min(0,Math.max(-110,dx+(R.open?-92:0)));R.row.style.transition='none';R.row.style.transform=`translateX(${off}px)`;R.off=off}
+    else{R.row.style.transform=`translateY(${dy}px)`;$$('.rswp.dropt').forEach(x=>x.classList.remove('dropt'));const t=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('.rswp')).find(x=>x&&x!==R.sw);
+      const tc=t&&cityById(t.dataset.rc);R.to=tc&&!tc.travel&&!tc.fixed?tc:null;if(R.to)t.classList.add(dy>0?'dropt':'dropb')}},{passive:false});
+  document.addEventListener('touchmove',e=>{if(R&&R.ax)e.preventDefault()},{passive:false});
+  const rEnd=e=>{if(!R)return;const r=R;R=null;clearTimeout(r.t);
+    if(r.kind==='knob'){$('#rtip')&&$('#rtip').remove();r.k.classList.remove('on');r.k.style.transition='';r.k.style.transform=r.d?`translateX(${r.d*r.DW}px)`:'';if(r.d){window.JUSTDRAG=Date.now();change(()=>{r.c.nights=r.n0+r.d;if(r.m0!=null)r.nx.nights=r.m0-r.d},{text:'changed nights in '+r.c.name+(r.m0!=null?' and '+r.nx.name:'')});toast(r.c.name+' '+(r.n0+r.d)+' nights'+(r.m0!=null?' · '+r.nx.name+' '+(r.m0-r.d):''),true)}return}
+    r.row.style.transition='';r.row.style.transform='';r.row.classList.remove('lift');$$('.rswp.dropt,.rswp.dropb').forEach(x=>x.classList.remove('dropt','dropb'));
+    if(r.ax==='h'){window.JUSTDRAG=Date.now();r.sw.classList.toggle('open',(r.off||0)<-46)}
+    else if(r.ax==='v'&&r.to){window.JUSTDRAG=Date.now();const down=e.clientY>r.y0;change(()=>{const a=T.cities;a.splice(a.indexOf(r.c),1);a.splice(a.indexOf(r.to)+(down?1:0),0,r.c)},{text:'moved '+r.c.name+' in the order'});toast(r.c.name+' moved',true)}
+    else if(r.ax==='v'){}};
+  document.addEventListener('pointerup',rEnd,true);document.addEventListener('pointercancel',rEnd,true);
   // on a touch screen a block or chip lifts only after a long press, so a swipe still scrolls the timeline
   let LP=null;const lpCancel=()=>{if(LP){clearTimeout(LP.t);LP=null}};
   document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const h=e.target.closest('[data-drag="item"],[data-drag="chip"]');if(!h||!h.closest('#itin'))return;
@@ -126,7 +171,8 @@ function initItinDrag(){let D=null;
       let g=$('#gline');if(!g){g=document.createElement('div');g.id='gline';g.className='ghostline';$('#ibody').appendChild(g)}const mm=D.chip?Math.round(xT(e.clientX-body.left)/15)*15:Math.round(xT(D.left+dx)/15)*15;g.style.left=tX(mm)+'px';g.innerHTML='<b>'+toHHMM(mm)+'</b>';D.m=mm}
     else if(D.kind==='rz'){D.box.style.width=Math.max(26,D.w+dx)+'px';D.dur=Math.max(15,Math.round((xT(D.left+D.w+dx)-xT(D.left))/15)*15)}
     else if(D.kind.startsWith('win')){const k=Math.round(dx/D.CW);const n=tripDays();let [s,len]=D.win;if(D.kind==='win')s=clamp(s+k,1,n-len+1);else if(D.kind==='winl'){const ns=clamp(s+k,1,s+len-1);len+=s-ns;s=ns}else len=clamp(len+k,1,n-s+1);
-      UI.scope=len===1?'day':'week';UI.win=[s,len];UI.day=s;const sw=$('.swin');sw.style.left=(s-1)*D.CW+'px';sw.style.width=len*D.CW+'px'}
+      UI.scope=len===1?'day':'week';UI.win=[s,len];UI.day=s;const sw=$('.swin'),th=$('.sthumb');const [s0,l0]=D.win;sw.classList.add('drag');th&&th.classList.add('drag');
+      if(D.kind==='win'){sw.style.left=clamp((s0-1)*D.CW+dx,0,(n-l0)*D.CW)+'px'}else if(D.kind==='winl'){const L=clamp((s0-1)*D.CW+dx,0,(s0+l0-2)*D.CW);sw.style.left=L+'px';sw.style.width=((s0-1+l0)*D.CW-L)+'px'}else sw.style.width=clamp(l0*D.CW+dx,D.CW,(n-s0+1)*D.CW)+'px';if(th){th.style.left=sw.style.left;th.style.width=sw.style.width}}
     else if(D.kind==='cmove'){if(!D.ax)D.ax=Math.abs(dx)>=Math.abs(dy)?'h':'v';D.bar.classList.add('dragging');
       if(D.ax==='h'){const ci=T.cities.indexOf(D.c),pv=T.cities[ci-1];const PX=(D.bar.parentElement.offsetWidth?$('.tsc')?parseFloat(getComputedStyle($('.tsc')).getPropertyValue('--tw'))/tripDays():D.PX:D.PX)||D.PX;
         let k=Math.round(dx/PX);if(!pv||pv.fixed)k=Math.max(0,k);if(pv)k=Math.max(k,-pv.nights+(pv.fixed?0:0));D.k=pv&&!pv.fixed?k:0;D.bar.style.transform=`translateX(${D.k*PX}px)`}
@@ -141,7 +187,7 @@ function initItinDrag(){let D=null;
       if(day==null){render();return}const c=cityOnDay(day);
       change(()=>{i.city=c.id;i.dOff=day-cityStarts()[c.id];if(m!=null&&m>=H0)i.t=toHHMM(m)},{text:'moved '+i.title+' to Day '+day+(m!=null?' · '+toHHMM(m):''),ref:i.id});toast('Moved to Day '+day+(m!=null?' · '+toHHMM(m):''),true)}
     else if(d.kind==='rz'){if(d.dur)change(()=>d.i.dur=d.dur,{text:'changed how long '+d.i.title+' takes'})}
-    else if(d.kind.startsWith('win'))render();
+    else if(d.kind.startsWith('win')){for(const sw of $$('.swin,.sthumb')){sw.classList.remove('drag');sw.style.left=(UI.win[0]-1)*d.CW+'px';sw.style.width=UI.win[1]*d.CW+'px'}setTimeout(render,230)}
     else if(d.kind==='cmove'){$$('[data-city-row].dropt').forEach(r=>r.classList.remove('dropt'));const c=d.c;
       if(d.ax==='h'&&d.k){const pv=T.cities[T.cities.indexOf(c)-1];change(()=>pv.nights+=d.k,{text:'moved '+c.name+' '+Math.abs(d.k)+' day'+(Math.abs(d.k)>1?'s':'')+(d.k>0?' later':' earlier')});toast(c.name+' now from '+fmtDay(cityStarts()[c.id],{day:'numeric',month:'short'}),true)}
       else if(d.ax==='v'&&d.to){change(()=>{const a=T.cities;a.splice(a.indexOf(c),1);a.splice(a.indexOf(d.to)+(d.y0<e.clientY?1:0),0,c)},{text:'moved '+c.name+' in the order'});toast(c.name+' moved',true)}
@@ -169,6 +215,7 @@ Object.assign(ACT,{
   nightsp:t=>{const c=cityById(t.dataset.id);change(()=>c.nights++,{text:'one more night in '+c.name})},
   cityx:t=>{const c=cityById(t.dataset.id);const n=T.items.filter(i=>i.city===c.id).length;if(!confirm('Remove '+c.name+' from the trip?'+(n?' Its '+n+' items move to No date yet.':'')))return;
     change(()=>{T.items.filter(i=>i.city===c.id).forEach(i=>{i.city=null;i.dOff=null});T.cities=T.cities.filter(x=>x!==c)},{text:'removed '+c.name})},
+  rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
   putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id]},{text:'put '+i.title+' on Day '+d})},
   tpl:t=>{const d=+t.dataset.d,c=cityOnDay(d),off=d-cityStarts()[c.id];const mk=(title,kind,tm,dur)=>({id:uid(),kind,title,city:c.id,dOff:off,t:tm,dur,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',price:null});

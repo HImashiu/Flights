@@ -1052,3 +1052,67 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .ppill small{font-size:11px;font-weight:600;color:#6B7280}
 /* the pill and its tail are drawn together in the overlay's svg (bubbles) */
 .ctag,.btag{background:transparent;box-shadow:none}
+
+/* phone trip as a route: the strip, the route line, steppers, swipe and hold */
+.troute{display:flex;flex-direction:column;min-height:100%;background:#fff}
+.rstrip{position:relative;padding:4px 16px 12px;border-bottom:8px solid #F4F5F7}
+.rsh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}.rsh b{font-size:15px}.rsh small{font-size:12px;color:#6b7280;font-weight:600}
+.rbar{position:relative;display:flex;gap:2px;height:16px}
+.rbar i{display:block;height:100%;border-radius:4px;cursor:pointer}.rbar i:first-of-type{border-radius:8px 4px 4px 8px}.rbar i:last-of-type{border-radius:4px 8px 8px 4px}
+.rknob{position:absolute;top:-7px;width:22px;height:30px;margin-left:-11px;display:grid;place-items:center;z-index:2;touch-action:none;cursor:ew-resize}
+.rknob::before{content:"";position:absolute;left:5px;right:5px;top:0;bottom:0;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(16,24,40,.3),0 0 0 1px rgba(16,24,40,.06);opacity:0;transition:opacity .15s}
+.rknob::after{content:"";position:relative;width:2px;height:12px;border-radius:1px;background:#C4C9D0;opacity:0;transition:opacity .15s}
+.rknob.on::before,.rknob.on::after{opacity:1}
+@media (hover:none){.rknob::before,.rknob::after{opacity:1}}
+.rbar:hover .rknob::before,.rbar:hover .rknob::after{opacity:1}
+.rtip{position:absolute;top:-40px;left:0;transform:translateX(-50%);background:#111827;color:#fff;border-radius:10px;padding:5px 9px;font-size:11.5px;font-weight:600;white-space:nowrap;z-index:3;pointer-events:none}
+.rtip::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;width:8px;height:8px;background:#111827;transform:rotate(45deg)}
+.rticks{position:relative;height:15px;margin-top:5px}.rticks span{position:absolute;font-size:10.5px;color:#9CA3AF;font-weight:600;transform:translateX(-50%);white-space:nowrap}.rticks .a{transform:none}.rticks .z{transform:translateX(-100%)}
+.rroute{position:relative;padding:4px 0}
+.rrail{position:absolute;left:31px;top:30px;bottom:30px;width:2px;background:#E5E7EB}
+.rswp{position:relative;overflow:hidden}
+.rrm{visibility:hidden;position:absolute;right:0;top:0;bottom:0;width:92px;border:0;background:#DC2626;color:#fff;font:inherit;font-weight:700;font-size:13px}
+.rstop{position:relative;display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 14px 6px 52px;background:#fff;transition:transform .2s,box-shadow .2s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rswp.open .rstop{transform:translateX(-92px)}
+.rstop.lift{z-index:5;border-radius:14px;box-shadow:0 10px 28px rgba(16,24,40,.22);transition:box-shadow .2s}
+.rswp.dropt{box-shadow:inset 0 -2px 0 #E8590C}.rswp.dropb{box-shadow:inset 0 2px 0 #E8590C}.rswp:has(.lift){overflow:visible;z-index:5}
+.rswp.flash .rstop{background:#FFF4EC}
+.rnd{position:absolute;left:25px;top:50%;margin-top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3.5px var(--c)}
+.rnd.pl{width:22px;height:22px;left:21px;margin-top:-11px;background:color-mix(in srgb,var(--c) 14%,#fff);box-shadow:none;color:var(--c);display:grid;place-items:center}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;cursor:pointer}.rtx b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rtx small{font-size:11.5px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rstp{display:flex;align-items:center;height:34px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #E5E7EB;padding:0 3px;gap:1px;flex:none}
+.rstp button{width:28px;height:28px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:#374151;padding:0;cursor:pointer}.rstp button:active{background:#F3F4F6}
+.rstp em{font-style:normal;font-size:12.5px;font-weight:700;min-width:48px;text-align:center;white-space:nowrap}.rstp em small{font-weight:600;color:#6b7280;font-size:11px}
+.rfx{font-size:11.5px;color:#9CA3AF;font-weight:600}
+.rleg{position:relative;height:26px;display:flex;align-items:center;padding-left:52px;gap:6px;font-size:11px;color:#6b7280;font-weight:600}
+.rleg i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:#F3F4F6;color:#4B5563}
+.rleg b{color:#111827;font-weight:600;margin-left:auto;margin-right:14px;font-variant-numeric:tabular-nums}.rleg.rguess b{color:#9CA3AF;font-weight:500}
+.rgr{padding:6px 14px 0}.rgr .fd{display:flex;width:100%;box-sizing:border-box}
+.troute .tssum{margin-top:10px}
+
+/* the day window: a white thumb on a grey track, under the numbers; it follows the finger and settles on a day */
+.strk{background:#F1F2F4;border-radius:12px}
+.strk .scd{z-index:1}
+.sthumb{position:absolute;top:0;height:40px;z-index:0;background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.08),0 3px 10px rgba(16,24,40,.10);transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1)}
+.swin{z-index:2;border:0;background:none;transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1)}
+.swin.drag,.sthumb.drag{transition:none}.swin.drag{cursor:grabbing}.sthumb.drag{box-shadow:0 2px 4px rgba(16,24,40,.1),0 8px 20px rgba(16,24,40,.14)}
+.swin .sh{z-index:2;top:12px;bottom:12px;width:4px;background:#C4C9D0}.swin .sh.l{left:3px}.swin .sh.r{right:3px}
+.swin .sh::after{content:"";position:absolute;inset:-12px -8px}
+/* phone trip strip: the same days, a white handle on each line between two cities */
+.rdays{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);background:#F1F2F4;border-radius:12px;padding:5px 0 4px}
+.rdays .scd{position:relative;top:auto;height:auto;display:flex;flex-direction:column;align-items:center;line-height:1.1;cursor:pointer;min-width:0}
+.rdays .scd b{font-size:11.5px;font-weight:700;color:#374151}.rdays .scd small{font-size:8.5px;color:#9CA3AF;font-weight:600}
+.rdays .scd i{position:static;display:block;border-radius:0;align-self:stretch;height:4px;margin:4px 0 0;background:#e5e7eb}
+.rdays .scd.now b{color:#E8590C}
+.rknob{position:absolute;top:2px;bottom:2px;width:24px;margin-left:-12px;display:flex;justify-content:center;z-index:2;touch-action:none;cursor:ew-resize;transition:transform .22s cubic-bezier(.3,.7,.2,1)}
+.rknob i{width:8px;height:100%;border-radius:4px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.25),0 0 0 .5px rgba(16,24,40,.08);display:block}
+.rknob.on i{box-shadow:0 3px 10px rgba(16,24,40,.28)}
+.rknob::before,.rknob::after{display:none}
+.rcity{position:relative;height:16px;margin-top:4px}.rcity span{position:absolute;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:3px}
+.rtip{top:-34px}
+.rswp.open .rrm,.rswp:has(.rstop[style*="translateX"]) .rrm{visibility:visible}
+/* strip handles: a white dot on the colour line between two cities, with a wide grip */
+.rknob{top:auto;bottom:-6px;height:30px;width:30px;margin-left:-15px;align-items:flex-end;padding-bottom:1px}
+.rknob i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.3),0 0 0 .5px rgba(16,24,40,.08)}
+.rknob.on i{transform:scale(1.25);box-shadow:0 3px 10px rgba(16,24,40,.3)}
+.rdays{padding-bottom:6px}.rdays .scd i{height:5px;margin-top:5px}
