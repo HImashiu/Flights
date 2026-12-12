@@ -324,7 +324,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
 }
 // each tag's white pill and its tail are one shape with one shadow, so the joint has no seam
 function bubbles(){const g=MAP.ov.querySelector('#tails');if(!g)return;const o=MAP.ov.getBoundingClientRect();let out='';
-  MAP.ov.querySelectorAll('[data-t]').forEach(el=>{const b=el.getBoundingClientRect();if(!b.width)return;const [sx,sy,rad]=el.dataset.t.split(',').map(Number),r=[b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top],h=r[3]-r[1];
+  MAP.ov.querySelectorAll('[data-t]').forEach(el=>{if(el.classList.contains('tipx'))return;const b=el.getBoundingClientRect();if(!b.width)return;const [sx,sy,rad]=el.dataset.t.split(',').map(Number);if(isNaN(sx)||isNaN(sy))return;const r=[b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top],h=r[3]-r[1];
     const op=el.style.opacity;out+=(op&&op<1?`<g opacity="${op}">`:'<g>')+`<rect x="${(r[0]+1.5).toFixed(1)}" y="${(r[1]+1.5).toFixed(1)}" width="${(r[2]-r[0]-3).toFixed(1)}" height="${(h-3).toFixed(1)}" rx="${(h/2-1.5).toFixed(1)}" fill="#fff" stroke="#fff" stroke-width="3"/>`+tagTail([r[0]+1.5,r[1]+1.5,r[2]-1.5,r[3]-1.5],sx,sy,rad)+'</g>'});
   g.innerHTML=out}
 // ---------- streets for the day's hops: a graph from the road features the base map has loaded, searched with A* ----------
