@@ -2,8 +2,9 @@
 const H0=6*60,H1=24*60;
 // on a phone the day column narrows and the hours get room: the timeline scrolls sideways under the fixed day column
 const PH=()=>innerWidth<=820,LB=()=>PH()?56:156,PITCH=()=>PH()?40:30,BH=()=>PH()?34:24;
-const HRS=()=>PH()?Array.from({length:18},(_,k)=>k+6):[6,9,12,15,18,21,24];
-function ixW(){if(PH())return 18*88*(UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)}
+const hzMin=()=>Math.max(.15,(innerWidth-LB()-12)/(18*88));
+const HRS=()=>{if(!PH())return [6,9,12,15,18,21,24];const hp=ixW()/18,st=hp<40?3:hp<64?2:1;return Array.from({length:18},(_,k)=>k+6).filter(h=>(h-6)%st===0)};
+function ixW(){if(PH())return 18*88*Math.max(hzMin(),UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)}
 const tX=m=>LB()+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
 const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
@@ -145,15 +146,17 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
   // two fingers on the day strip: spread or pinch to scale the window, the middle between the fingers sets where it sits
+  {let last=0;document.addEventListener('touchend',e=>{if(!PH()||e.changedTouches.length!==1||e.touches.length)return;const ax=e.target.closest&&e.target.closest('#ibody .axis');if(!ax)return;const now=Date.now();
+    if(now-last<320){last=0;const whole=(UI.hz||1)<=hzMin()+.01;UI.hz=whole?1:hzMin();renderItin.at=null;renderItin();const b=$('#ibody');if(b&&!whole)b.scrollLeft=0;e.preventDefault()}else last=now},true)}
   // two fingers on the phone timeline stretch the hours; the time under the fingers stays put
   {let Z=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
    document.addEventListener('touchstart',e=>{if(!PH()||e.touches.length!==2)return;const body=$('#ibody');if(!body||!body.contains(e.touches[0].target)||!body.contains(e.touches[1].target))return;if(!body.querySelector('.axis'))return;
      const r=body.getBoundingClientRect(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;
      const els=[...body.querySelectorAll('.axis>span,.gl,.wb,#gline')].map(el=>({el,l:parseFloat(el.style.left)||0,w:el.classList.contains('wb')&&!el.classList.contains('opt')?parseFloat(el.style.width)||0:0}));
      const rows=[...body.querySelectorAll('.wrow,.axis')].map(el=>({el,w:parseFloat(el.style.width)||el.offsetWidth}));
-     Z={body,els,rows,d0:dist(e.touches),k0:UI.hz||1,r:1,mx,cx:mx+body.scrollLeft,raf:0};e.preventDefault()},{passive:false,capture:true});
+     Z={body,els,rows,d0:dist(e.touches),k0:Math.max(hzMin(),UI.hz||1),r:1,mx,cx:mx+body.scrollLeft,raf:0};e.preventDefault()},{passive:false,capture:true});
    const frame=()=>{if(!Z)return;Z.raf=0;const L=LB(),r=Z.r;for(const o of Z.els){o.el.style.left=(L+(o.l-L)*r)+'px';if(o.w)o.el.style.width=Math.max(26,o.w*r)+'px'}for(const o of Z.rows)o.el.style.width=(L+(o.w-L)*r)+'px';Z.body.scrollLeft=L+(Z.cx-L)*r-Z.mx};
-   document.addEventListener('touchmove',e=>{if(!Z)return;e.preventDefault();if(e.touches.length<2)return;const k=clamp(Z.k0*dist(e.touches)/Z.d0,.45,3.5);Z.r=k/Z.k0;if(!Z.raf)Z.raf=requestAnimationFrame(frame)},{passive:false,capture:true});
+   document.addEventListener('touchmove',e=>{if(!Z)return;e.preventDefault();if(e.touches.length<2)return;const k=clamp(Z.k0*dist(e.touches)/Z.d0,hzMin(),3.5);Z.r=k/Z.k0;if(!Z.raf)Z.raf=requestAnimationFrame(frame)},{passive:false,capture:true});
    const end=e=>{if(!Z||(e.touches&&e.touches.length>=2))return;const z=Z;Z=null;if(z.raf)cancelAnimationFrame(z.raf);window.JUSTDRAG=Date.now();if(Math.abs(z.r-1)<.01)return;
      UI.hz=z.k0*z.r;renderItin();const b=$('#ibody');if(b)b.scrollLeft=LB()+(z.cx-LB())*z.r-z.mx};
    document.addEventListener('touchend',end,true);document.addEventListener('touchcancel',end,true)}

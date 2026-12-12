@@ -1791,3 +1791,4 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
   #itin .wb:not(.ic1)>span{position:sticky;left:86px;overflow:hidden;text-overflow:ellipsis}
 }
 .lktm sup{font-size:9px;font-weight:800;margin-left:1px;color:#C2410C}
+.intk{font-size:12px;font-weight:600;opacity:.65;white-space:nowrap}

@@ -247,3 +247,7 @@ function setCityAt(day,k,m){const C0=T.cities,st=cityStarts();const first=C0.fin
     if(own&&d>=ns[own.id]&&d<ns[own.id]+Math.max(1,own.nights)){i.dOff=d-ns[own.id];continue}
     const here=cityOnDay(d);if(here&&!here.open&&!here.travel&&(!own||here.name===own.name)){i.city=here.id;i.dOff=d-ns[here.id]}else{i.dOff=null;if(!own)i.city=null}}
   return ref}
+
+// a later leg of a ticket with stops: its price is on the first leg
+function inTicket(i){return !!(i&&i.tkOf&&T.items.some(x=>x.id===i.tkOf))}
+const TKL='<span class="intk">in ticket</span>';

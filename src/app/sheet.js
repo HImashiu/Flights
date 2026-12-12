@@ -10,7 +10,7 @@ function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,stat
 function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
   const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='night'?' a night':i.per==='total'?' total':''):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
-  return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
+  return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:inTicket(i)?TKL:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
   {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
@@ -128,7 +128,7 @@ function sheetTable(){const n=tripDays();let h='';const st=cityStarts();
   const row=i=>{const e=eachCost(i),K=KIND[i.kind]||KIND.other,c=cityById(i.city),stt=stInfo(i)[0];
     return `<div class="tg tr" data-item="${i.id}" data-hov="${i.id}"><span class="tgt" data-ed="t" data-id="${i.id}">${i.t||'<i>—</i>'}</span>
       <span class="tgw"><span class="ii" style="--k:${K.fg}">${ic(K.icon,13)}</span><span class="tx"><b data-ed="title" data-id="${i.id}">${esc(i.title)}</b><small>${esc([c&&!c.travel?c.name.split(' · ')[0]:'',/^(booked|paid)$/i.test(stt)?stt:''].filter(Boolean).join(' · '))}</small></span></span>
-      <span class="te" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span></div>`};
+      <span class="te" ${inTicket(i)?'':`data-act="price" data-id="${i.id}"`}>${inTicket(i)?TKL:e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span></div>`};
   for(let d=1;d<=n;d++){const its=T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));const c=cityOnDay(d);
     const tot=its.reduce((a,i)=>a+(eachCost(i)||0),0);
     h+=`<div class="tgd${UI.day===d?' cur':''}" data-act="goday" data-d="${d}"><b>Day ${d}</b><span>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</span>${c?`<em style="--c:${c.color}">${esc(c.name.split(' · ')[0])}</em>`:''}<strong>${tot?fmtN(tot):''}</strong></div>`;
@@ -156,7 +156,7 @@ function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s
   return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}
 function lkDayItems(d){const k=i=>(i.dayShift||0)*1440+(toMin(i.t)??1439);return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>k(a)-k(b))}
 function lkAlts(d){const out=[];const gs=new Set(lkDayItems(d).filter(i=>i.grp).map(i=>i.grp));gs.forEach(g=>{const ch=T.items.find(i=>i.grp===g&&isChosen(i));T.items.filter(i=>i.grp===g&&!isChosen(i)&&dayOfItem(i)===d).forEach(i=>out.push([i,(eachCost(i)||0)-(eachCost(ch)||0)]))});return out}
-function lkPrice(i){const e=eachCost(i);return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
+function lkPrice(i){const e=eachCost(i);if(inTicket(i))return `<span class="lkpr">${TKL}</span>`;return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
 function lkWday(d){const c=cityOnDay(d);return `<div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i></div>`}
 function lkNoDate(){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp&&!isChosen(i)));if(!nd.length)return '';
   return `<div class="lknd"><div class="lkndh"><span class="wn">?</span><b>No date yet</b></div><div class="wchips lkchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" style="color:${K.fg};background:${K.bg}">${ic(K.icon,13,2.2)}${esc(i.title)}<small>${i.price!=null?fmtN(eachCost(i)):''}</small></span>`}).join('')}</div></div>`}

@@ -4,7 +4,7 @@ function tkCard(o){return `<div class="tkt ${o.on?'on':''}" ${o.attrs}><div clas
   <div class="tke"><small>${esc(o.fromName)}</small><b>${esc(o.fromCode)}</b><small>${esc(o.fromTime||'—')}</small></div>
   <div class="tkmid"><small>${o.midTop}</small><div class="tkl"><i></i><span>${ic(o.icon,15,2.2)}</span><i></i></div><small>${esc(o.dur||'')}</small></div>
   <div class="tke r"><small>${esc(o.toName)}</small><b>${esc(o.toCode)}</b><small>${o.toTime||'—'}</small></div></div>
-  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.price}<small>/each</small></span></div></div>`}
+  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.tk?TKL:o.price+'<small>/each</small>'}</span></div></div>`}
 const AP=new Map((typeof AIRPORTS!=='undefined'?AIRPORTS:[]).map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
 const PANEL_INIT={};
 function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${bg};color:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}
@@ -175,11 +175,11 @@ Object.assign(ACT,{
     const o=fPlan(P,day);const tot=fTotal();const n=P.length-1;let grp=null,alt=null;
     if(f.replace){grp=f.grp;alt=f.alt}else{const v=f.into||'new';if(v!=='new'){[grp,alt]=v.split(':')}else{const rs=fRoutes(P.map(p=>p.ap));if(rs.length){grp=rs[0].grp;alt=nextAlt(grp)}}}
     const its=[];for(let k=0;k<n;k++){const a=P[k].ap,b=P[k+1].ap;const dur=o.dur[k]!=null?o.dur[k]:(o.est[k]||180);
-      const it=newItem({kind:'flight',title:apCity(a)+' → '+apCity(b),from:a,to:b,price:tot?Math.round(tot/n):null,cur:'COP',t:P[k].dep||null,dur,status:'chosen',sub:(P[k].fno||'').trim()||(f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':''),grp:grp||undefined,alt:alt||undefined});
+      const it=newItem({kind:'flight',title:apCity(a)+' → '+apCity(b),from:a,to:b,price:k===0?(tot||null):0,cur:'COP',t:P[k].dep||null,dur,status:'chosen',sub:(P[k].fno||'').trim()||(f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':''),grp:grp||undefined,alt:alt||undefined});
       if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
       if(f.replace){const old=T.items.find(x=>x.id===f.replace[Math.min(k,f.replace.length-1)])||{};['by','comments','votes','paidBy','link','local','photos','src'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});
         if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
-      if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day+(o.dep[k]||0));its.push(it)}
+      if(k>0&&its[0])it.tkOf=its[0].id;if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day+(o.dep[k]||0));its.push(it)}
     const lbl=P.map(p=>p.ap).join(' → ');
     change(()=>{if(f.replace)T.items=T.items.filter(i=>!f.replace.includes(i.id));T.items.push(...its);if(grp&&!T.choice[grp]&&!f.replace)T.choice[grp]=alt},{text:(f.replace?'changed ':'added ')+(alt&&!f.replace?'option '+alt+': ':'')+lbl});
     UI.panel=null;render();toast((f.replace?'Saved ':'Added ')+lbl+(alt&&!f.replace?' as option '+alt:''),true)},
@@ -424,7 +424,7 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.c
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);row.style.transform='';if(to!==from){const P=fPts();const fn=P.map(p=>p.fno);const [p]=P.splice(from,1);P.splice(to,0,p);P.forEach((q,k)=>q.fno=fn[k]||'');P.forEach(q=>{q.arr=q.arr;})}render()};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)},true);
 
-document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('ftm')&&UI.panel==='flight'){setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest('.frt'))render();else{const v=normT(e.target.value);e.target.value=v;}},0)}});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('ftm')&&UI.panel==='flight'){setTimeout(()=>{const a=document.activeElement;if(!a||!a.closest('.frt')){const k=a&&a.dataset&&a.dataset.f,cs=a&&a.selectionStart;render();if(k){const n=document.querySelector(`#side [data-f="${k}"]`);if(n){n.focus();try{if(cs!=null)n.setSelectionRange(cs,cs)}catch(_){}}}}else{const v=normT(e.target.value);e.target.value=v;}},0)}});
 
 // hovering a fare draws its route on the map, and brings both ends into view
 {let tk=0;const show=(a,b)=>{const k=a&&b?a+'>'+b:null;if((UI.thov?UI.thov.join('>'):null)===k)return;UI.thov=k?[a,b]:null;drawMap();clearTimeout(tk);
