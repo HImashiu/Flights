@@ -1530,3 +1530,20 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .icph.none{aspect-ratio:16/6}
 .icards{grid-template-columns:repeat(auto-fill,minmax(210px,260px))}
 @media (max-width:820px){.icards{grid-template-columns:1fr 1fr}}
+/* ---------- Trip sheet: Table ---------- */
+.tg{grid-template-columns:52px 1fr 92px!important}
+.thd.tg span:nth-child(2){text-align:left}
+.tg.tr{padding:7px 18px}
+.tgt{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:6px;padding:3px 4px;margin:-3px -4px}
+.tgt i{font-style:normal;color:#9CA3AF}
+.tgw{display:flex;align-items:center;gap:9px;min-width:0}
+.tgw .tx{min-width:0}.tgw .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;border-radius:6px;padding:2px 4px;margin:-2px -4px}
+.tgw .tx small{display:block;font-size:11.5px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){.tgt:hover,.tgw .tx b:hover{background:#EEF2FF;cursor:text}}
+.tgin{width:100%;box-sizing:border-box;height:28px;border:1.5px solid #4F46E5;border-radius:7px;padding:0 6px;font:600 12.5px/1 inherit;color:#111827;outline:0;background:#fff}
+.tgd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:9px 18px 7px;background:#F7F8FA;border-bottom:1px solid #EDEFF2;font-size:12.5px;cursor:pointer}
+.tgd b{font-size:13px}.tgd span{color:#4B5563;font-weight:600}
+.tgd em{font-style:normal;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#111)}
+.tgd strong{margin-left:auto;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tgd.cur{background:#FFF4EC}
+.tgnone{padding:8px 18px 8px 88px;font-size:12px;color:#9CA3AF;border-bottom:1px solid #f5f6f7}

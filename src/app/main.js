@@ -1,5 +1,5 @@
 // ---------- UI state (per device, not shared) ----------
-const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'P',fold:{'c:sh':1,'d:3':1},
+const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
   hover:null,menu:false,layers:false,qaDay:null,tab:'today',edit:null,cityView:null,pv:'All'};
 function toast(msg,undoable){const t=$('#toast');t.innerHTML=esc(msg)+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hide'),4200)}
 const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];

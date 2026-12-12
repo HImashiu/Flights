@@ -12,17 +12,17 @@ function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
   return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
-  const segs=[['P','Place'],['D','Day'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
+  const segs=[['T','Table'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
   const unpriced=T.items.filter(i=>inPlan(i)&&(i.price==null||i.price==='')).length,tobook=T.items.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   let body='';
-  if(v==='P')body=sheetPlace();else if(v==='D')body=sheetDay();else if(v==='K')body=sheetKind();else body=sheetPerson();
+  if(v==='T')body=sheetTable();else if(v==='P')body=sheetPlace();else if(v==='D')body=sheetDay();else if(v==='K')body=sheetKind();else body=sheetPerson();
   return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner">
 <div class="phd" style="padding:16px 18px 10px"><span class="mi" style="background:#F3F4F6">${ic('sheet',16)}</span><div style="min-width:0"><b>Trip sheet</b><div class="sub" style="display:flex;align-items:center;gap:5px"><i style="width:7px;height:7px;border-radius:50%;background:#16A34A;display:inline-block"></i>${T.activity[0]?esc(pname(T.activity[0].by))+' · '+when(T.activity[0].at)+' ago':'Live'}</div></div>
 <button class="ghostb sadd" style="margin-left:auto" data-act="menu" aria-label="Add">${ic('plus',14,2.4)}<span>Add</span></button></div>
 <div style="padding:0 18px 10px"><div class="segs">${segs}</div></div>
 <div style="padding:0 18px 10px;display:flex;gap:6px;align-items:center"><label class="srch">${ic('search',13)}<input id="sq" placeholder="Search ${T.items.length} items" value="${esc(UI.sq||'')}"></label><button class="chip ${UI.sf==='un'?'on':''}" data-act="sf" data-f="un">Unpriced <em>${unpriced}</em></button><button class="chip ${UI.sf==='bk'?'on':''}" data-act="sf" data-f="bk">To book <em>${tobook}</em></button></div>
 <div id="sfocus">${focusCard()}</div>
-<div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':v==='D'?'OF '+fmtK(T.dayBudget||450000):'BUDGET'}</span><span>EACH</span></div>
+${v==='T'?'<div class="thd tg"><span>TIME</span><span>WHAT</span><span>EACH</span></div>':`<div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':v==='D'?'OF '+fmtK(T.dayBudget||450000):'BUDGET'}</span><span>EACH</span></div>`}
 <div style="flex:1;overflow:auto" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}
 <label class="addrow">${ic('plus',14,2.4)}<input id="srow" placeholder="Type a row: “Lunch 120 CNY D3”"></label></div>
 <div class="sfoot"><div><div class="k">Chosen</div><b>${fmtN(confirmedEach())}</b></div>
@@ -118,3 +118,24 @@ document.addEventListener('keydown',e=>{if(e.target.id==='srow'&&e.key==='Enter'
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.food;if(k){const v=parseAmt(e.target.value);if(typeof v!=='number')return;change(()=>{if(k in T.food.meals)T.food.meals[k]=v;else T.food[k]=v})}});
 document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov,#city,.today'))setHover(h.dataset.hov)});
 document.addEventListener('mouseout',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov')&&!h.contains(e.relatedTarget))setHover(null)});
+
+// ---------- Table: the plan as one grid, a group a day; time, name and price are edited in place ----------
+function sheetTable(){const n=tripDays();let h='';const st=cityStarts();
+  const row=i=>{const e=eachCost(i),K=KIND[i.kind]||KIND.other,c=cityById(i.city),stt=stInfo(i)[0];
+    return `<div class="tg tr" data-item="${i.id}" data-hov="${i.id}"><span class="tgt" data-ed="t" data-id="${i.id}">${i.t||'<i>—</i>'}</span>
+      <span class="tgw"><span class="ii" style="--k:${K.fg}">${ic(K.icon,13)}</span><span class="tx"><b data-ed="title" data-id="${i.id}">${esc(i.title)}</b><small>${esc([c&&!c.travel?c.name.split(' · ')[0]:'',/^(booked|paid)$/i.test(stt)?stt:''].filter(Boolean).join(' · '))}</small></span></span>
+      <span class="te" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span></div>`};
+  for(let d=1;d<=n;d++){const its=T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));const c=cityOnDay(d);
+    const tot=its.reduce((a,i)=>a+(eachCost(i)||0),0);
+    h+=`<div class="tgd${UI.day===d?' cur':''}" data-act="goday" data-d="${d}"><b>Day ${d}</b><span>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</span>${c?`<em style="--c:${c.color}">${esc(c.name.split(' · ')[0])}</em>`:''}<strong>${tot?fmtN(tot):''}</strong></div>`;
+    h+=its.length?its.map(row).join(''):`<div class="tgnone">Nothing yet</div>`}
+  const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp&&!isChosen(i)));
+  if(nd.length)h+=`<div class="tgd"><b>No date yet</b><span>${nd.length} idea${nd.length===1?'':'s'}</span></div>`+nd.map(row).join('');
+  return h}
+// a cell becomes an input; Enter or leaving it saves, Escape puts it back
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#side [data-ed]');if(!c||c.querySelector('input'))return;e.stopPropagation();e.preventDefault();
+  const i=T.items.find(x=>x.id===c.dataset.id);if(!i)return;const k=c.dataset.ed,inp=document.createElement('input');inp.className='tgin';inp.type=k==='t'?'time':'text';inp.value=k==='t'?(i.t||''):i.title;
+  const old=c.innerHTML;c.innerHTML='';c.appendChild(inp);inp.focus();if(inp.select)inp.select();let done=false;
+  const save=ok=>{if(done)return;done=true;const v=inp.value.trim();if(!ok||(k==='title'&&!v)||v===(k==='t'?(i.t||''):i.title)){c.innerHTML=old;return}
+    change(()=>{if(k==='t')i.t=v||null;else i.title=v},{text:(k==='t'?'set the time of ':'renamed ')+i.title,ref:i.id})};
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')save(true);if(ev.key==='Escape')save(false);ev.stopPropagation()});inp.addEventListener('blur',()=>save(true));inp.addEventListener('click',ev=>ev.stopPropagation())},true);
