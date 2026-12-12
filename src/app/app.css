@@ -1584,3 +1584,32 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .wpx{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#1F2937;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pvtip{margin:-4px 0 0;padding:0 14px;display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#92400E}
 .pvtip svg{flex:none;margin-top:2px}
+/* ---------- add a place: results you can add with one tap ---------- */
+body.panel-on #xview{display:none!important}
+.pcities{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 0;padding:0 2px}
+.pcities::-webkit-scrollbar{display:none}
+.pcities button{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:0;background:#F3F4F6;font-family:inherit;font-size:13px;font-weight:600;color:#374151;cursor:pointer}
+.pcities button i{width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.pcities button.on{background:#111827;color:#fff}
+.plist2{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.pres2{display:flex;align-items:center;gap:6px;border-radius:14px}
+.pres2:hover{background:#F7F8FA}
+.prow{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:#111827}
+.ptile{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#ECEEF1;display:grid;place-items:center}
+.ptx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ptx b{font-size:14px;font-weight:700;line-height:1.25}
+.ptx small{font-size:12px;color:#4B5563;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.ptx em{font-style:normal;font-size:11.5px;color:#6B7280}
+.pplus{flex:none;width:40px;height:40px;margin-right:6px;border-radius:50%;border:0;background:#111827;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.pplus.ok{background:#16A34A}
+.phand{display:flex;align-items:center;gap:6px;margin:10px 0 4px;border:0;background:none;padding:6px 4px;font-family:inherit;font-size:13px;font-weight:600;color:#1D4ED8;cursor:pointer}
+.pback{display:inline-flex;align-items:center;gap:4px;margin:10px 0 6px;border:0;background:none;padding:4px 0;font-family:inherit;font-size:13px;font-weight:600;color:#374151;cursor:pointer}
+.pdet .pdimg{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block}
+.pdet .ptile.none{width:100%;height:120px}
+.pdays{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -2px 0;padding:0 2px 2px}
+.pdays::-webkit-scrollbar{display:none}
+.pdays button{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:9px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #ECEEF1;font-family:inherit;font-size:12.5px;font-weight:600;color:#374151;cursor:pointer;white-space:nowrap}
+.pdays button i{width:6px;height:6px;border-radius:50%;background:var(--cc)}
+.pdays button.on{background:#111827;color:#fff;box-shadow:none}
+.prow{justify-content:flex-start}
+.ptx{flex:1;text-align:left;align-items:flex-start}

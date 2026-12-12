@@ -15,7 +15,7 @@ function render(){if(typeof MAP!=='undefined')MAP.obsT=0;
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
   $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
   document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
-  $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
+  $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('panel-on',!!UI.panel);document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
   if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`<span>${ic('chevl',14,2.6)}</span><span class="rl">${ic('sheet',16)}<b>Trip sheet</b><small>${fmtN(tripEach().total)} each</small></span>`;
   renderItin();renderPhotos();renderToday();renderExplore();
   $('#pview').classList.toggle('hide',UI.view!=='photos');

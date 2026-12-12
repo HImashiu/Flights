@@ -77,7 +77,7 @@ function exDetail(p){const L=EXD.countries[UI.xc]||[],n=exNear(p),far=exNear(p,4
 async function exGal(p){if(p.g||p._gl)return;p._gl=1;
   const u='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=images&gimlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800&titles='+encodeURIComponent(p.t);
   try{const d=await (await fetch(u)).json();const BAD=/(map|logo|flag|icon|symbol|location|plan|diagram|seal|coat[_ ]of|locator|emblem|commons-|wiki|stub|svg|edit-clear|question_book|ambox|padlock|portal)/i;const lead=p.img.split('/').pop().split('px-').pop();
-    p.g=((d.query||{}).pages||[]).map(x=>({t:x.title||'',ii:(x.imageinfo||[])[0]||{}})).filter(({t,ii})=>ii.thumburl&&!BAD.test(t)&&/\.jpe?g$/i.test(t)&&ii.width>=700&&ii.height>=450&&!ii.thumburl.includes(lead)).slice(0,8)
+    p.g=((d.query||{}).pages||[]).map(x=>({t:x.title||'',ii:(x.imageinfo||[])[0]||{}})).filter(({t,ii})=>ii.thumburl&&!BAD.test(t)&&/\.jpe?g$/i.test(t)&&ii.width>=700&&ii.height>=450&&!(lead&&ii.thumburl.includes(lead))).slice(0,8)
       .map(({ii})=>({u:ii.thumburl.replace('https://thumb.wikimedia.org/','https://upload.wikimedia.org/').split('?')[0],w:ii.thumbwidth,h:ii.thumbheight,by:String((((ii.extmetadata||{}).Artist||{}).value)||'').replace(/<[^>]+>/g,'').trim().replace(/^(this image|unknown|see below|own work).*$/i,'').slice(0,60)}))}
   catch(e){p.g=[]}if(UI.xo===p.t)exShow()}
 // a photo that failed (busy image server) is asked for once more a moment later
