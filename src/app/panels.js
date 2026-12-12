@@ -191,25 +191,37 @@ document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel=
   if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
 
 // ---------- PLACE: search Wikipedia, facts, put on a day ----------
-PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);const pc=c&&!c.travel?c:T.cities.find(x=>!x.travel);const ps=cityStarts()[pc.id];UI.form={city:pc.id,q:'',res:null,pick:null,day:String(UI.day>=ps&&UI.day<=ps+pc.nights?UI.day:ps)};render();setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
+const placeCities=()=>T.cities.filter(x=>!x.travel&&x.name&&x.lat!=null);
+PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);const pc=c&&!c.travel&&c.lat!=null?c:placeCities()[0];const ps=pc?cityStarts()[pc.id]:null;
+  UI.form={city:pc?pc.id:'',q:'',res:null,pick:null,day:pc&&ps!=null?String(UI.day>=ps&&UI.day<=ps+pc.nights?UI.day:ps):null};render();
+  // on a phone the keyboard waits until the box is tapped, so the list is seen first
+  if(innerWidth>820)setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
 async function wiki(params){const u='https://en.wikipedia.org/w/api.php?format=json&origin=*&'+new URLSearchParams(params);const r=await fetch(u);if(!r.ok)throw new Error('wiki');return r.json()}
 const WP={prop:'coordinates|pageimages|extracts|description',exintro:1,explaintext:1,exsentences:3,piprop:'thumbnail',pithumbsize:600,exlimit:20,pilimit:20,colimit:20};
 async function nearby(){const c=cityById(UI.form.city);if(!c||c.lat==null)return;UI.form.loading=true;
   try{const j=await wiki({action:'query',generator:'geosearch',ggscoord:c.lat+'|'+c.lon,ggsradius:10000,ggslimit:20,...WP});UI.form.res=placeFilter(Object.values((j.query||{}).pages||{}).filter(p=>p.thumbnail).sort((a,b)=>(a.index||0)-(b.index||0)));UI.form.near=true;placeFill()}
   catch(e){UI.form.err='Wikipedia did not answer. Check the connection, or type the place yourself.'}UI.form.loading=false;if(UI.panel==='place')render()}
-let wt=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const q=UI.form.q;if(q.length<2)return;const c=cityById(UI.form.city);
-  try{const j=await wiki({action:'query',generator:'search',gsrsearch:q+(c&&!q.toLowerCase().includes(c.name.toLowerCase())?' '+c.name.split(' ')[0]:''),gsrlimit:14,...WP});UI.form.res=placeFilter(Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index));UI.form.near=false;UI.form.err=null;UI.form.pick=null;placeFill()}
-  catch(e){UI.form.err='Wikipedia did not answer. You can still add it by hand below.'}
+// the search only ever shows places on the map in the trip's part of the world, the ones near the chosen city first; a part of a word is enough
+function placeBox(){const cs=T.cities.filter(c=>c.lat!=null&&c.lon!=null&&!c.travel);if(!cs.length)return [18,73,46,146];const m=6;
+  return [Math.min(...cs.map(c=>c.lat))-m,Math.min(...cs.map(c=>c.lon))-m,Math.max(...cs.map(c=>c.lat))+m,Math.max(...cs.map(c=>c.lon))+m]}
+async function placeSearch(q,c){const run=async(g,lim)=>{const j=await wiki({action:'query',generator:'search',gsrsearch:g,gsrlimit:lim,...WP});return Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index)};
+  const w=q.trim().replace(/[*"]/g,'');const pre=/\s$/.test(q)?w:w+'*';
+  const near=c&&c.lat!=null?run(pre+' nearcoord:150km,'+c.lat.toFixed(3)+','+c.lon.toFixed(3),15).catch(()=>[]):Promise.resolve([]);
+  let all=await run(pre,40).catch(()=>null);if(!all||!all.length)all=await run(w,40);
+  const seen=new Set();return [...await near,...all].filter(p=>!seen.has(p.pageid)&&seen.add(p.pageid))}
+let wt=0,wn=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const f=UI.form,q=f.q||'';if(q.trim().length<2)return;const n=++wn;
+  try{const r=await placeSearch(q,cityById(f.city));if(n!==wn||UI.form!==f)return;f.res=placeFilter(r);f.near=false;f.err=null;f.pick=null;placeFill()}
+  catch(e){if(n!==wn)return;f.err='Wikipedia did not answer. You can still add it by hand below.'}
   const el=$('#placeres');if(el)el.innerHTML=placeResults()},450)};
 function placeKind(p){const t=((p.description||'')+' '+(p.extract||'').slice(0,160)+' '+p.title).toLowerCase();return /market|street|shopping|mall|bazaar|road\b/.test(t)?'shop':/restaurant|cuisine|food|dish|tea house/.test(t)?'food':/park|garden|lake|mountain|river|bamboo|walk/.test(t)?'walk':'place'}
 // only places: no disambiguation pages, and when enough results have a spot on the map, only those
-function placeFilter(arr){let r=arr.filter(p=>!/referred to by the same term|disambiguation|list of/i.test((p.description||'')+' '+p.title)&&!/may refer to/i.test(p.extract||''));const wc=r.filter(p=>p.coordinates);if(wc.length>=3)r=wc;return r.slice(0,8)}
+function placeFilter(arr){const [a,b,c,d]=placeBox();return arr.filter(p=>p.coordinates&&!/referred to by the same term|disambiguation|^list of/i.test((p.description||'')+' '+p.title)&&!/may refer to/i.test(p.extract||'')&&(o=>o.lat>=a&&o.lat<=c&&o.lon>=b&&o.lon<=d)(p.coordinates[0])).slice(0,8)}
 // a result without a picture takes the first good photo of its article
 async function placeFill(){const f=UI.form;const need=(f.res||[]).filter(p=>!p.thumbnail).slice(0,4);for(const p of need){const q={t:p.title,img:''};await exGal(q);if(q.g&&q.g[0])p.thumbnail={source:q.g[0].u}}
   if(need.some(p=>p.thumbnail)&&UI.panel==='place'&&UI.form===f&&!f.pick&&!f.hand){const el=$('#placeres');if(el)el.innerHTML=placeResults()}}
 function placeDist(p,c){if(!p.coordinates||!c||c.lat==null)return '';const k=km(c,{lat:p.coordinates[0].lat,lon:p.coordinates[0].lon});return k<1?Math.round(k*1000)+' m from the centre':k<100?k.toFixed(k<10?1:0)+' km from the centre':Math.round(k)+' km away'}
 function placeTile(p,sz){return p.thumbnail?`<img class="ptile" src="${esc(p.thumbnail.source)}" alt="" loading="lazy" onerror="exRetry(this)">`:(K=>`<span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(K.icon,sz||20,1.8)}</span>`)(KIND[placeKind(p)]||KIND.place)}
-function placeResults(){const f=UI.form;if(f.err)return `<div class="hint keep">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k">Looking for places nearby…</div>':'';
+function placeResults(){const f=UI.form;if(f.err)return `<div class="hint keep">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k">Looking for places nearby…</div>':'<div class="k" style="padding:14px 4px">Type a place in China or Japan.</div>';
   const c=cityById(f.city);const hand=f.q&&f.q.length>1?`<button class="phand" data-act="phand">${ic('pen',13,2.2)} Not here? Add “${esc(f.q)}” by hand</button>`:'';
   if(!f.res.length)return `<div class="empty">${ic('search',22)}<b>No places found</b>Try the English name.</div>`+hand;
   return (f.near?'<div class="sl">Near the centre of '+esc((c||{}).name||'')+'</div>':'')+'<div class="plist2">'+f.res.map(p=>{const ok=f.added&&f.added[p.pageid];const dd=placeDist(p,c);
@@ -221,7 +233,7 @@ PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick
    :f.hand?`<button class="pback" data-act="phand">${ic('chevl',15,2.4)} All results</button><div class="cardb"><b style="font-size:13px">Add it by hand</b><div class="frow">${fd('Name',`<input data-f="name" placeholder="Night market" value="${esc(F('name',f.q||''))}">`)}</div>${facts}</div>`:'';
   return phd('pin','#ECFDF5','#047857','Add a place','')+`<div class="pbody">
   <div class="psbar">${ic('search',15)}<input data-f="q" data-live aria-label="Search a place" placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"></div>
-  <div class="pcities">${T.cities.filter(x=>!x.travel).map(x=>`<button class="${x.id===f.city?'on':''}" data-act="pcity" data-id="${x.id}" style="--cc:${x.color}"><i></i>${esc(x.name.split(/ [·+–-] /)[0])}</button>`).join('')}</div>
+  ${placeCities().length?`<div class="pcities">${placeCities().map(x=>`<button class="${x.id===f.city?'on':''}" data-act="pcity" data-id="${x.id}" style="--cc:${x.color}"><i></i>${esc(x.name.split(/ [·+–-] /)[0])}</button>`).join('')}</div>`:''}
   <div class="pdays"><button class="${f.day?'':'on'}" data-act="fday" data-d="">No date</button>${Array.from({length:tripDays()},(_,k)=>k+1).map(d=>{const cc=cityOnDay(d);return `<button class="${+f.day===d?'on':''}" data-act="fday" data-d="${d}" style="--cc:${cc?cc.color:'#9CA3AF'}" title="${esc(cc?cc.name:'')}"><i></i>${esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`}).join('')}</div>
   ${det||`<div id="placeres">${placeResults()}</div>`}</div>
   ${det?`<div class="pfoot"><span style="margin-left:auto"></span><button class="pri" data-act="padd">Add to ${dl}</button></div>`:''}`};

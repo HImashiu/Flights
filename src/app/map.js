@@ -174,7 +174,7 @@ function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.i
   return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1],next:fc||null}}
 function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
-  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
+  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead

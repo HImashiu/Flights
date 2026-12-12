@@ -107,7 +107,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
   if(d.tab){UI.tab=d.tab;mobileTab();return}
   if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
   if(d.layer){LAYERS[d.layer]=!LAYERS[d.layer];renderTools();drawMap();return}
-  if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();return}
+  if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();if(innerWidth<=820)$('#qain').focus();return}
   if(d.leg&&!d.act){const r=$('#map').getBoundingClientRect();MAP.sel='leg:'+d.leg;drawMap();openCard('leg',d.leg,e.clientX-r.left,e.clientY-r.top);return}
   if(d.city&&!d.act){const r=$('#map').getBoundingClientRect();openCard('city',d.city,e.clientX-r.left,e.clientY-r.top);return}
   if(d.photos){UI.view='photos';UI.pv=d.photos;render();return}
@@ -119,7 +119,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
 }
 const ACT={
   undo:()=>undo(),
-  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu)setTimeout(()=>$('#qain').focus(),30)},
+  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
   layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
@@ -161,6 +161,13 @@ function loadData(){const v='?v='+DATAV;
 function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
   initMap();initItinDrag();
+  // on a phone, typing shows only the line and its days, right on the keyboard; the tiles come back a moment after, so a tap on a day still lands
+  {const q=$('#qain');let tb=0;if(innerWidth<=820)q.placeholder='Type it: Hotpot 120 CNY D5 19:00';
+   q.addEventListener('focus',()=>{clearTimeout(tb);if(innerWidth<=820)document.body.classList.add('qtyping')});
+   q.addEventListener('blur',()=>{clearTimeout(tb);tb=setTimeout(()=>{if(document.activeElement!==q)document.body.classList.remove('qtyping')},380)})}
+  // the place search, too, leaves the list in view above the keyboard
+  {let tp=0;document.addEventListener('focusin',e=>{if(innerWidth<=820&&e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);$('#side').classList.add('ptyping')}});
+   document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('#side [data-f="q"]')))$('#side').classList.remove('ptyping')},380)}})}
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
     if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});

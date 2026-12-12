@@ -1623,6 +1623,25 @@ body.panel-on #xview{display:none!important}
 .pdays button.on{background:#111827;color:#fff;box-shadow:none}
 .prow{justify-content:flex-start}
 .ptx{flex:1;text-align:left;align-items:flex-start}
+/* the phone add menu: big tiles, the typing line under them, the keyboard only when it is tapped */
+@media (max-width:820px){
+  .menu .mlbl{display:none}
+  .menu #mrows{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;padding:10px 2px 6px}
+  .menu .mrow{flex-direction:column;align-items:center;gap:6px;padding:8px 2px;text-align:center;border-radius:14px}
+  .menu .mrow .mi{width:52px;height:52px;border-radius:16px}
+  .menu .mrow .mi svg{width:24px;height:24px}
+  .menu .mrow b{font-size:12.5px;font-weight:600}
+  .menu .qa{background:#fff;padding:4px 0 0;margin:0}
+  .menu .qin{height:48px;border-radius:14px;background:#F3F4F6;box-shadow:none;padding:0 6px 0 14px}
+  .menu .qin input{font-size:15px}
+  .menu .qto{display:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .menu .qto button{flex:none;padding:6px 12px;font-size:13px;border-radius:9px;background:#F3F4F6}
+  .menu .qto button.on{background:#111827}
+  body.qtyping .menu #mrows{display:none}
+  body.qtyping .menu .qto{display:flex}
+  /* add a place while typing: the list starts right under the box */
+  #side.ptyping .pcities,#side.ptyping .pdays{display:none}
+}
 
 </style>
 </head>
@@ -2252,7 +2271,7 @@ function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.i
   return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1],next:fc||null}}
 function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
-  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
+  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
@@ -2721,7 +2740,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
   if(d.tab){UI.tab=d.tab;mobileTab();return}
   if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
   if(d.layer){LAYERS[d.layer]=!LAYERS[d.layer];renderTools();drawMap();return}
-  if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();return}
+  if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();if(innerWidth<=820)$('#qain').focus();return}
   if(d.leg&&!d.act){const r=$('#map').getBoundingClientRect();MAP.sel='leg:'+d.leg;drawMap();openCard('leg',d.leg,e.clientX-r.left,e.clientY-r.top);return}
   if(d.city&&!d.act){const r=$('#map').getBoundingClientRect();openCard('city',d.city,e.clientX-r.left,e.clientY-r.top);return}
   if(d.photos){UI.view='photos';UI.pv=d.photos;render();return}
@@ -2733,7 +2752,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
 }
 const ACT={
   undo:()=>undo(),
-  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu)setTimeout(()=>$('#qain').focus(),30)},
+  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
   layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
@@ -2775,6 +2794,13 @@ function loadData(){const v='?v='+DATAV;
 function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
   initMap();initItinDrag();
+  // on a phone, typing shows only the line and its days, right on the keyboard; the tiles come back a moment after, so a tap on a day still lands
+  {const q=$('#qain');let tb=0;if(innerWidth<=820)q.placeholder='Type it: Hotpot 120 CNY D5 19:00';
+   q.addEventListener('focus',()=>{clearTimeout(tb);if(innerWidth<=820)document.body.classList.add('qtyping')});
+   q.addEventListener('blur',()=>{clearTimeout(tb);tb=setTimeout(()=>{if(document.activeElement!==q)document.body.classList.remove('qtyping')},380)})}
+  // the place search, too, leaves the list in view above the keyboard
+  {let tp=0;document.addEventListener('focusin',e=>{if(innerWidth<=820&&e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);$('#side').classList.add('ptyping')}});
+   document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('#side [data-f="q"]')))$('#side').classList.remove('ptyping')},380)}})}
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
     if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
@@ -2782,7 +2808,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='a45c83a4f8f3';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='b42d3e0ea82a';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3470,25 +3496,37 @@ document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel=
   if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
 
 // ---------- PLACE: search Wikipedia, facts, put on a day ----------
-PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);const pc=c&&!c.travel?c:T.cities.find(x=>!x.travel);const ps=cityStarts()[pc.id];UI.form={city:pc.id,q:'',res:null,pick:null,day:String(UI.day>=ps&&UI.day<=ps+pc.nights?UI.day:ps)};render();setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
+const placeCities=()=>T.cities.filter(x=>!x.travel&&x.name&&x.lat!=null);
+PANEL_INIT.place=()=>{const c=cityById(UI.arg)||cityOnDay(UI.day);const pc=c&&!c.travel&&c.lat!=null?c:placeCities()[0];const ps=pc?cityStarts()[pc.id]:null;
+  UI.form={city:pc?pc.id:'',q:'',res:null,pick:null,day:pc&&ps!=null?String(UI.day>=ps&&UI.day<=ps+pc.nights?UI.day:ps):null};render();
+  // on a phone the keyboard waits until the box is tapped, so the list is seen first
+  if(innerWidth>820)setTimeout(()=>{const q=$('[data-f="q"]');q&&q.focus()},50);nearby()};
 async function wiki(params){const u='https://en.wikipedia.org/w/api.php?format=json&origin=*&'+new URLSearchParams(params);const r=await fetch(u);if(!r.ok)throw new Error('wiki');return r.json()}
 const WP={prop:'coordinates|pageimages|extracts|description',exintro:1,explaintext:1,exsentences:3,piprop:'thumbnail',pithumbsize:600,exlimit:20,pilimit:20,colimit:20};
 async function nearby(){const c=cityById(UI.form.city);if(!c||c.lat==null)return;UI.form.loading=true;
   try{const j=await wiki({action:'query',generator:'geosearch',ggscoord:c.lat+'|'+c.lon,ggsradius:10000,ggslimit:20,...WP});UI.form.res=placeFilter(Object.values((j.query||{}).pages||{}).filter(p=>p.thumbnail).sort((a,b)=>(a.index||0)-(b.index||0)));UI.form.near=true;placeFill()}
   catch(e){UI.form.err='Wikipedia did not answer. Check the connection, or type the place yourself.'}UI.form.loading=false;if(UI.panel==='place')render()}
-let wt=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const q=UI.form.q;if(q.length<2)return;const c=cityById(UI.form.city);
-  try{const j=await wiki({action:'query',generator:'search',gsrsearch:q+(c&&!q.toLowerCase().includes(c.name.toLowerCase())?' '+c.name.split(' ')[0]:''),gsrlimit:14,...WP});UI.form.res=placeFilter(Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index));UI.form.near=false;UI.form.err=null;UI.form.pick=null;placeFill()}
-  catch(e){UI.form.err='Wikipedia did not answer. You can still add it by hand below.'}
+// the search only ever shows places on the map in the trip's part of the world, the ones near the chosen city first; a part of a word is enough
+function placeBox(){const cs=T.cities.filter(c=>c.lat!=null&&c.lon!=null&&!c.travel);if(!cs.length)return [18,73,46,146];const m=6;
+  return [Math.min(...cs.map(c=>c.lat))-m,Math.min(...cs.map(c=>c.lon))-m,Math.max(...cs.map(c=>c.lat))+m,Math.max(...cs.map(c=>c.lon))+m]}
+async function placeSearch(q,c){const run=async(g,lim)=>{const j=await wiki({action:'query',generator:'search',gsrsearch:g,gsrlimit:lim,...WP});return Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index)};
+  const w=q.trim().replace(/[*"]/g,'');const pre=/\s$/.test(q)?w:w+'*';
+  const near=c&&c.lat!=null?run(pre+' nearcoord:150km,'+c.lat.toFixed(3)+','+c.lon.toFixed(3),15).catch(()=>[]):Promise.resolve([]);
+  let all=await run(pre,40).catch(()=>null);if(!all||!all.length)all=await run(w,40);
+  const seen=new Set();return [...await near,...all].filter(p=>!seen.has(p.pageid)&&seen.add(p.pageid))}
+let wt=0,wn=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const f=UI.form,q=f.q||'';if(q.trim().length<2)return;const n=++wn;
+  try{const r=await placeSearch(q,cityById(f.city));if(n!==wn||UI.form!==f)return;f.res=placeFilter(r);f.near=false;f.err=null;f.pick=null;placeFill()}
+  catch(e){if(n!==wn)return;f.err='Wikipedia did not answer. You can still add it by hand below.'}
   const el=$('#placeres');if(el)el.innerHTML=placeResults()},450)};
 function placeKind(p){const t=((p.description||'')+' '+(p.extract||'').slice(0,160)+' '+p.title).toLowerCase();return /market|street|shopping|mall|bazaar|road\b/.test(t)?'shop':/restaurant|cuisine|food|dish|tea house/.test(t)?'food':/park|garden|lake|mountain|river|bamboo|walk/.test(t)?'walk':'place'}
 // only places: no disambiguation pages, and when enough results have a spot on the map, only those
-function placeFilter(arr){let r=arr.filter(p=>!/referred to by the same term|disambiguation|list of/i.test((p.description||'')+' '+p.title)&&!/may refer to/i.test(p.extract||''));const wc=r.filter(p=>p.coordinates);if(wc.length>=3)r=wc;return r.slice(0,8)}
+function placeFilter(arr){const [a,b,c,d]=placeBox();return arr.filter(p=>p.coordinates&&!/referred to by the same term|disambiguation|^list of/i.test((p.description||'')+' '+p.title)&&!/may refer to/i.test(p.extract||'')&&(o=>o.lat>=a&&o.lat<=c&&o.lon>=b&&o.lon<=d)(p.coordinates[0])).slice(0,8)}
 // a result without a picture takes the first good photo of its article
 async function placeFill(){const f=UI.form;const need=(f.res||[]).filter(p=>!p.thumbnail).slice(0,4);for(const p of need){const q={t:p.title,img:''};await exGal(q);if(q.g&&q.g[0])p.thumbnail={source:q.g[0].u}}
   if(need.some(p=>p.thumbnail)&&UI.panel==='place'&&UI.form===f&&!f.pick&&!f.hand){const el=$('#placeres');if(el)el.innerHTML=placeResults()}}
 function placeDist(p,c){if(!p.coordinates||!c||c.lat==null)return '';const k=km(c,{lat:p.coordinates[0].lat,lon:p.coordinates[0].lon});return k<1?Math.round(k*1000)+' m from the centre':k<100?k.toFixed(k<10?1:0)+' km from the centre':Math.round(k)+' km away'}
 function placeTile(p,sz){return p.thumbnail?`<img class="ptile" src="${esc(p.thumbnail.source)}" alt="" loading="lazy" onerror="exRetry(this)">`:(K=>`<span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(K.icon,sz||20,1.8)}</span>`)(KIND[placeKind(p)]||KIND.place)}
-function placeResults(){const f=UI.form;if(f.err)return `<div class="hint keep">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k">Looking for places nearby…</div>':'';
+function placeResults(){const f=UI.form;if(f.err)return `<div class="hint keep">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k">Looking for places nearby…</div>':'<div class="k" style="padding:14px 4px">Type a place in China or Japan.</div>';
   const c=cityById(f.city);const hand=f.q&&f.q.length>1?`<button class="phand" data-act="phand">${ic('pen',13,2.2)} Not here? Add “${esc(f.q)}” by hand</button>`:'';
   if(!f.res.length)return `<div class="empty">${ic('search',22)}<b>No places found</b>Try the English name.</div>`+hand;
   return (f.near?'<div class="sl">Near the centre of '+esc((c||{}).name||'')+'</div>':'')+'<div class="plist2">'+f.res.map(p=>{const ok=f.added&&f.added[p.pageid];const dd=placeDist(p,c);
@@ -3500,7 +3538,7 @@ PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick
    :f.hand?`<button class="pback" data-act="phand">${ic('chevl',15,2.4)} All results</button><div class="cardb"><b style="font-size:13px">Add it by hand</b><div class="frow">${fd('Name',`<input data-f="name" placeholder="Night market" value="${esc(F('name',f.q||''))}">`)}</div>${facts}</div>`:'';
   return phd('pin','#ECFDF5','#047857','Add a place','')+`<div class="pbody">
   <div class="psbar">${ic('search',15)}<input data-f="q" data-live aria-label="Search a place" placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"></div>
-  <div class="pcities">${T.cities.filter(x=>!x.travel).map(x=>`<button class="${x.id===f.city?'on':''}" data-act="pcity" data-id="${x.id}" style="--cc:${x.color}"><i></i>${esc(x.name.split(/ [·+–-] /)[0])}</button>`).join('')}</div>
+  ${placeCities().length?`<div class="pcities">${placeCities().map(x=>`<button class="${x.id===f.city?'on':''}" data-act="pcity" data-id="${x.id}" style="--cc:${x.color}"><i></i>${esc(x.name.split(/ [·+–-] /)[0])}</button>`).join('')}</div>`:''}
   <div class="pdays"><button class="${f.day?'':'on'}" data-act="fday" data-d="">No date</button>${Array.from({length:tripDays()},(_,k)=>k+1).map(d=>{const cc=cityOnDay(d);return `<button class="${+f.day===d?'on':''}" data-act="fday" data-d="${d}" style="--cc:${cc?cc.color:'#9CA3AF'}" title="${esc(cc?cc.name:'')}"><i></i>${esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`}).join('')}</div>
   ${det||`<div id="placeres">${placeResults()}</div>`}</div>
   ${det?`<div class="pfoot"><span style="margin-left:auto"></span><button class="pri" data-act="padd">Add to ${dl}</button></div>`:''}`};
