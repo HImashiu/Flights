@@ -12,6 +12,10 @@ function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
   return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
+  if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
+  {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
+   return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner lk">${H.html}<div class="rstrip lkstrip lktop"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">each</small></b>${lkPills(H.unpriced,H.tobook)}</div></div><div id="sfocus">${focusCard()}</div>
+<div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':v==='D'?'OF '+fmtK(T.dayBudget||450000):'BUDGET'}</span><span>EACH</span></div><div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}</div></div>`}
   const segs=[['T','Table'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
   const unpriced=T.items.filter(i=>inPlan(i)&&(i.price==null||i.price==='')).length,tobook=T.items.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   let body='';
@@ -139,3 +143,47 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
   const save=ok=>{if(done)return;done=true;const v=inp.value.trim();if(!ok||(k==='title'&&!v)||v===(k==='t'?(i.t||''):i.title)){c.innerHTML=old;return}
     change(()=>{if(k==='t')i.t=v||null;else i.title=v},{text:(k==='t'?'set the time of ':'renamed ')+i.title,ref:i.id})};
   inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')save(true);if(ev.key==='Escape')save(false);ev.stopPropagation()});inp.addEventListener('blur',()=>save(true));inp.addEventListener('click',ev=>ev.stopPropagation())},true);
+
+// ---------- Trip sheet pieces shared by every tab ----------
+function lkHead(){const te=tripEach(),bud=T.budget,plan=T.items.filter(inPlan),unpriced=plan.filter(i=>i.price==null||i.price==='').length,tobook=plan.filter(i=>(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
+  const live=T.activity[0]?esc(pname(T.activity[0].by))+' · '+when(T.activity[0].at)+' ago':'Live';
+  const segs=[['T','Day'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${UI.sv===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
+  return {te,bud,unpriced,tobook,html:`<div class="phd lkhd"><div style="min-width:0"><b>Trip sheet</b><div class="sub"><i class="lkdot"></i>${live}</div></div><button class="lkplus" data-act="menu" aria-label="Add">${ic('plus',18,2.4)}</button></div>
+<div class="lkseg"><div class="segs">${segs}</div></div>`}}
+function lkPills(unpriced,tobook){return `<span class="lkpills">${unpriced?`<button class="lkp${UI.sf==='un'?' on':''}" data-act="sf" data-f="un">${unpriced} to price${ic('chev',11,2.6)}</button>`:''}${tobook?`<button class="lkp${UI.sf==='bk'?' on':''}" data-act="sf" data-f="bk">${tobook} to book${ic('chev',11,2.6)}</button>`:''}</span>`}
+function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s=renderScrub(Math.max(300,innerWidth-32));UI.scope=sw;
+  return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}
+function lkDayItems(d){return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'))}
+function lkAlts(d){const out=[];const gs=new Set(lkDayItems(d).filter(i=>i.grp).map(i=>i.grp));gs.forEach(g=>{const ch=T.items.find(i=>i.grp===g&&isChosen(i));T.items.filter(i=>i.grp===g&&!isChosen(i)&&dayOfItem(i)===d).forEach(i=>out.push([i,(eachCost(i)||0)-(eachCost(ch)||0)]))});return out}
+function lkPrice(i){const e=eachCost(i);return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
+function lkWday(d){const c=cityOnDay(d);return `<div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i></div>`}
+function lkNoDate(){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp&&!isChosen(i)));if(!nd.length)return '';
+  return `<div class="lknd"><div class="lkndh"><span class="wn">?</span><b>No date yet</b></div><div class="wchips lkchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" style="color:${K.fg};background:${K.bg}">${ic(K.icon,13,2.2)}${esc(i.title)}<small>${i.price!=null?fmtN(eachCost(i)):''}</small></span>`}).join('')}</div></div>`}
+// The Trip sheet: cities as sections (the Trip view's rows), days inside them (the Week view's day column and coloured pills)
+function lkOpenRun(d,n){const c=cityOnDay(d);let e=d;while(e<n&&!lkDayItems(e+1).length&&cityOnDay(e+1)===c)e++;return [e,c]}
+function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),tot=its.reduce((a,i)=>a+(eachCost(i)||0),0),c=cityOnDay(d);
+  return `<div class="lkrow${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i>${tot?`<em>${fmtK(tot)}</em>`:''}</div><div class="lkrr">${its.map(i=>{const K=KIND[i.kind]||KIND.other;const solid=i.grp&&i.kind==='train';
+    return `<div class="lkpill${solid?' solid':''}" data-item="${i.id}" data-hov="${i.id}" style="--bg:${K.bg};--fg:${K.fg}"><span class="lktm">${i.t||'—'}</span>${ic(K.icon,15,2.2)}<b class="lkt">${esc(i.title)}</b>${lkPrice(i)}</div>`}).join('')}
+    ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div></div>`}
+function lkOpen(d,e,c){const cnt=e-d+1;const col=c&&!c.travel?c.color:'#9CA3AF';const nm='';
+  return `<div class="lkrow lkempty${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}${cnt>1?'–'+fmtDay(e,{weekday:'short'}):''}</small><b>${fmtDay(d,{day:'numeric'})}${cnt>1?'<span>–'+fmtDay(e,{day:'numeric'})+'</span>':''}</b><i style="background:${col}"></i></div>
+    <div class="lkrr"><button class="lkfree" style="--c:${col}" data-act="${c&&c.open?'cityday':'goday'}" data-d="${d}"><span>${c&&c.open?(cnt>1?cnt+' open days · choose a city':'Open day · choose a city'):(cnt>1?cnt+' open days':'Open day')+nm}</span>${ic('plus',14,2.6)}</button></div></div>`}
+function lkCityHead(c,s,e,its){const n=tripDays();const tot=its.reduce((a,i)=>a+(eachCost(i)||0),0),np=its.filter(i=>i.price==null||i.price==='').length;
+  const dates=esc(fmtDay(s,{weekday:'short',day:'numeric'}))+(e>s?' – '+esc(fmtDay(e,{weekday:'short',day:'numeric',month:'short'})):' '+esc(fmtDay(s,{month:'short'})));
+  const act=c.open?`data-act="cityday" data-d="${s}"`:c.travel?`data-act="goday" data-d="${s}"`:`data-act="citycard" data-id="${c.id}" data-d="${s}"`;
+  return `<div class="lkch" style="--c:${c.color};--n:${n}" ${act}>${c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',13,2.2)}</span>`:c.open?`<span class="rnd" style="--c:#D1D5DB"></span>`:`<span class="rnd" style="--c:${c.color}"></span>`}
+    <div class="rtx"><b>${c.open?'Open days':esc(c.name)}</b><small>${dates}${c.nights&&!c.travel?' · '+c.nights+' night'+(c.nights>1?'s':''):''}</small></div>
+    ${tot||np?`<span class="lkctot"><b>${tot?fmtN(tot):''}</b>${np?`<small>${np} to price</small>`:''}</span>`:''}
+    <div class="rtl"><span class="gbar" style="left:${(s-1)/n*100}%;width:${(e-s+1)/n*100}%;--c:${c.open?'#D1D5DB':c.color}"></span></div></div>`}
+function look4(){const H=lkHead();const n=tripDays();const st=cityStarts();let b='';
+  // a section per stretch of days that share a city
+  let d=1;while(d<=n){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;
+    if(c&&c.id==='home'&&!T.items.some(i=>dayOfItem(i)>=d&&dayOfItem(i)<=e&&inPlan(i))){d=e+1;continue}
+    const its=T.items.filter(i=>{const x=dayOfItem(i);return x>=d&&x<=e&&inPlan(i)});
+    let body='';let k=d;while(k<=e){if(lkDayItems(k).length){body+=lkDay(k);k++}else{let z=k;while(z<e&&!lkDayItems(z+1).length)z++;body+=lkOpen(k,z,c);k=z+1}}
+    b+=`<section class="lksec">${c?lkCityHead(c,d,e,its):''}${body}</section>`;d=e+1}
+  return `<div class="inner lk">${H.html}${lkStrip(H)}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():b}</div>${lkNoDate()}</div>`}
+
+// in the sheet, picking a day scrolls the sheet to it
+{const g=ACT.goday;ACT.goday=t=>{g(t);if(!(UI.sheet&&UI.sv==='T'&&t.closest&&t.closest('#side')))return;const d=+t.dataset.d;
+  setTimeout(()=>{const b=$('#sbody');if(!b)return;const r=[...b.querySelectorAll('[data-sd]')].find(x=>+x.dataset.sd<=d&&d<=+(x.dataset.sd2||x.dataset.sd))||[...b.querySelectorAll('[data-sd]')].filter(x=>+x.dataset.sd<=d).pop();if(r)b.scrollTo({top:r.offsetTop-b.offsetTop,behavior:'smooth'})},40)}}

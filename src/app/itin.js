@@ -36,7 +36,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
     h+=`<div class="wempty" style="left:${LB()}px;top:8px"><button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
   if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${h}</div>`;
-  return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small>${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
+  return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
 function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(!its.length)return `<div class="empty">${ic('cal',22)}<b>Day ${d} is empty</b>Add something with the + button, or drop an idea from No date yet.</div>`;
   let h='<div class="mins">',prev=null;
@@ -136,7 +136,7 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
     const tot=cityEach(c);const nd=c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',11,2.3)}</span>`:`<span class="rnd" style="--c:${c.color}"></span>`;
     const right=c.open?`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One day less">${ic('minus',12,2.6)}</button><em>${c.nights} <small>day${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One day more">${ic('plus',12,2.6)}</button></span>`:c.fixed||c.travel?'<span class="rfx">fixed</span>':`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(c.name)}">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(c.name)}">${ic('plus',12,2.6)}</button></span>`;
     const w=Math.max(c.nights,c.travel?1:.5);const bar=`<div class="rtl"><span class="gbar${c.fixed||c.travel?' fx':''}" style="left:${(s-1)/n*100}%;width:${w/n*100}%;--c:${c.color}"${c.fixed||c.travel?'':` data-drag="cmove" data-id="${c.id}"`} data-act="opencity" data-id="${c.id}">${c.fixed||c.travel?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>`;
-    h+=`<div class="rswp" data-rc="${c.id}" data-city-row="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="${c.open?'cityday':'opencity'}" data-id="${c.id}" data-d="${s}"><b${c.open?' class="ropen"':''}>${c.open?ic('plus',14,2.6)+'Choose a city':esc(c.name)}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}${bar}</div></div>`});
+    h+=`<div class="rswp" data-rc="${c.id}" data-city-row="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="${c.open?'cityday':c.travel?'opencity':'citycard'}" data-id="${c.id}" data-d="${s}"><b${c.open?' class="ropen"':''}>${c.open?ic('plus',14,2.6)+'Choose a city':esc(c.name)}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}${bar}</div></div>`});
   h+='</div>';
   h+=`<div class="rgr"><label class="fd"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div>`;
   const over=te.total-T.budget;
@@ -234,7 +234,7 @@ function initItinDrag(){let D=null;
 }
 Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render();if(UI.open)setTimeout(ihFit,80)},
-  goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk')&&!(gc&&gc.fixed))){UI.day=gd;openCityDay(gd);render();return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
+  goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk')&&!(gc&&gc.fixed))){UI.day=gd;render();if(gc&&!gc.open&&!gc.travel)openCityCard(gc.id,gd);else openCityDay(gd);return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render();
     // the day you were on stays in view
@@ -243,8 +243,7 @@ Object.assign(ACT,{
   choose:t=>{const g=t.dataset.g,a=t.dataset.a;change(()=>T.choice[g]=a,{text:'made option '+a+' the plan'});toast('Option '+a+' is now the plan',true)},
   nightsm:t=>{const c=cityById(t.dataset.id);if(c.nights>0)change(()=>c.nights--,{text:'one night less in '+c.name})},
   nightsp:t=>{const c=cityById(t.dataset.id);change(()=>c.nights++,{text:'one more night in '+c.name})},
-  cityx:t=>{const c=cityById(t.dataset.id);const n=T.items.filter(i=>i.city===c.id).length;if(!confirm('Remove '+c.name+' from the trip?'+(n?' Its '+n+' items move to No date yet.':'')))return;
-    change(()=>{T.items.filter(i=>i.city===c.id).forEach(i=>{i.city=null;i.dOff=null});T.cities=T.cities.filter(x=>x!==c)},{text:'removed '+c.name})},
+  cityx:t=>{const c=cityById(t.dataset.id);const s=cityStarts()[c.id];if(cityRemove(c,s,Math.max(1,c.nights))){render();toast('Removed '+c.name.split(' · ')[0]+' · its days are open',true)}},
   rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
   putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id]},{text:'put '+i.title+' on Day '+d})},
@@ -335,3 +334,26 @@ function ideasBoard(){const L=ideasAll();if(!L.length)return `<div class="iempty
 Object.assign(ACT,{
   iput:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const d=+t.dataset.d;change(()=>placeOnDay(i,d),{text:'put '+i.title+' on day '+d,ref:i.id});toast(i.title+' · '+fmtDay(d)+' · '+i.t,true)},
   idel:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{T.items=T.items.filter(x=>x!==i)},{text:'removed '+i.title});toast('Removed',true)}});
+
+// ---------- City card: nights, free one day, remove the city; other cities keep their dates ----------
+function cityRange(c){const s=cityStarts()[c.id];return [s,s+Math.max(c.nights,1)-1]}
+function openCityCard(id,d){const c=cityById(id);if(!c)return;if(c.open||c.travel&&!c.nights){openCityDay(d||cityStarts()[c.id]);return}UI.ccId=id;UI.ccDay=d||null;openModal('citycard')}
+function cityCardModal(){const c=cityById(UI.ccId);if(!c)return '';const s=cityStarts()[c.id],e=s+c.nights;const d=UI.ccDay;const nm=esc(c.name.split(' · ')[0]);
+  const dd=x=>esc(fmtDay(x,{weekday:'short',day:'numeric',month:'short'}));const inside=d&&d>=s&&d<e&&c.nights>1;
+  return `<div class="cdh"><span class="rnd ccr" style="--c:${c.color}"></span><div><b>${esc(c.name)}</b><small>${dd(s)}${c.nights?' – '+dd(e):''}</small></div><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
+  ${c.fixed||c.travel?'':`<div class="ccn"><span>Nights</span><span class="rstp"><button data-act="ccn" data-k="-1" aria-label="One night less">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="ccn" data-k="1" aria-label="One more night">${ic('plus',12,2.6)}</button></span></div>`}
+  <div class="ccacts">
+    ${inside?`<button class="ccb" data-act="ccfree">${ic('cal',15)}<span><b>Free ${dd(d)}</b><small>${nm} keeps ${dd(s)}${c.nights>2?' and the rest':''}</small></span></button>`:''}
+    <button class="ccb" data-act="ccdays">${ic('list',15)}<span><b>Open its days</b></span></button>
+    ${c.fixed?'':`<button class="ccb" data-act="ccchange">${ic('swap',15)}<span><b>Change city</b></span></button>
+    <button class="ccb dang" data-act="ccrm">${ic('trash',15)}<span><b>Remove ${nm}</b><small>its days become open · flights stay on their dates</small></span></button>`}
+  </div>`}
+function cityRemove(c,d0,m){const nm=c.name;let r;change(()=>{r=setCityAt(d0,null,m)},{text:m>=c.nights?'removed '+nm:'freed day '+d0+' from '+nm});return r!==false}
+Object.assign(ACT,{
+  citycard:t=>{const d=+t.dataset.d||null;const id=t.dataset.id||(d&&cityOnDay(d)&&cityOnDay(d).id);if(id)openCityCard(id,d)},
+  ccn:t=>{const c=cityById(UI.ccId);const k=+t.dataset.k;if(k<0&&c.nights<=1){ACT.ccrm();return}change(()=>c.nights+=k,{text:(k>0?'one more night in ':'one night less in ')+c.name});renderModal()},
+  ccfree:()=>{const c=cityById(UI.ccId),d=UI.ccDay;if(cityRemove(c,d,1)){closeModal();UI.day=d;render();toast(fmtDay(d,{weekday:'short',day:'numeric'})+' is open now',true)}},
+  ccrm:()=>{const c=cityById(UI.ccId);const s=cityStarts()[c.id];if(cityRemove(c,s,Math.max(1,c.nights))){closeModal();render();toast('Removed '+c.name.split(' · ')[0]+' · its days are open',true)}},
+  ccchange:()=>{const c=cityById(UI.ccId);const d=UI.ccDay||cityStarts()[c.id];closeModal();openCityDay(d)},
+  ccdays:()=>{const c=cityById(UI.ccId);closeModal();UI.day=cityStarts()[c.id];UI.scope='city';UI.open=true;render()},
+});
