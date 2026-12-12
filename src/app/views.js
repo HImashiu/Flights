@@ -1,6 +1,19 @@
 // ---------- item editor (opens on any item, anywhere) ----------
 function openEditor(id,e){UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
-  let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);y=clamp(y,80,innerHeight-560);c.style.left=x+'px';c.style.top=y+'px';renderEditor()}
+  let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
+  // the whole card stays on screen, whatever its height
+  const h=Math.min(c.offsetHeight,innerHeight-80);c.style.top=clamp(y,70,innerHeight-h-10)+'px';
+  const i=T.items.find(v=>v.id===id);if(i)showOnMap(i)}
+// the item comes into view on the map, above the itinerary when it is open
+function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
+  if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
+  if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
+  const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
+  const [x,y]=scr(ll[0],ll[1]);const ecb=$('#ecard').getBoundingClientRect(),under=x+r.left>ecb.left-20&&x+r.left<ecb.right+20;const near=i.lat!=null?MAP.z>=11:MAP.z>=5;if(near&&!under&&x>60&&x<r.width-60&&y>40&&y<r.height-sh-30)return;
+  // the widest gap left of or right of the open card, between the tools and the side panel
+  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
+  let tx=r.width/2;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;tx=cl-L>R-cr?(L+cl)/2:(cr+R)/2}
+  const ty=(40+r.height-sh)/2;const z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
 function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
   const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
   c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
