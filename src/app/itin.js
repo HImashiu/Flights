@@ -91,7 +91,7 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${k+1}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
     setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
-  pill.classList.add('hide');it.classList.remove('hide');it.classList.toggle('full',!UI.sheet&&!UI.panel);
+  pill.classList.add('hide');it.classList.remove('hide');if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);
   const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
@@ -233,7 +233,7 @@ function initItinDrag(){let D=null;
     if(e.target.dataset.mt){const i=T.items.find(x=>x.id===e.target.dataset.mt);change(()=>i.t=e.target.value||null,{text:'changed the time of '+i.title})}});
 }
 Object.assign(ACT,{
-  itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
+  itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render();if(UI.open)setTimeout(ihFit,80)},
   goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk')&&!(gc&&gc.fixed))){UI.day=gd;openCityDay(gd);render();return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
@@ -264,6 +264,22 @@ document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)
   document.addEventListener('pointerdown',e=>{if(innerWidth>820)return;const g=e.target.closest('#itin .igrab,#itin .ihd>div:first-of-type');if(!g)return;D={y:e.clientY,t:Date.now(),dy:0,grab:g.classList.contains('igrab')}},true);
   document.addEventListener('pointermove',e=>{if(!D)return;D.dy=Math.max(0,e.clientY-D.y);sheet().style.transform=`translateY(${D.dy}px)`},true);
   document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=sheet();if(d.dy>90||d.grab&&d.dy<6&&Date.now()-d.t<300)close();else{el.style.transition='transform .25s cubic-bezier(.2,.9,.25,1)';el.style.transform='';setTimeout(()=>el.style.transition='',260)}},true)})();
+// desktop: the handle resizes the itinerary (a strip of map always stays); a tap switches between low and tall
+const ihMax=()=>{const m=MAP.el?MAP.el.getBoundingClientRect().height:innerHeight-130;return Math.max(220,m-126)};
+function ihClamp(h){return Math.round(clamp(h,200,ihMax()))}
+UI.ih=+localStorage.ih||0;
+function ihFit(){if(innerWidth<=820||!MAP.el)return;const el=$('#itin');if(!el||el.classList.contains('hide'))return;const sh=el.offsetHeight+16;
+  const cs=T.cities.filter(c=>!c.travel&&c.lat!=null).map(c=>[c.lon,c.lat]);let pts=cs;
+  if(!pts.length){const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i));pts=[...new Set(o.flatMap(i=>[i.from,i.to]))].filter(a=>APLL[a]&&a!=='BOG').map(a=>APLL[a])}
+  if(!pts.length)return;const r=MAP.el.getBoundingClientRect(),vis=pts.some(p=>{const [x,y]=scr(p[0],p[1]);return x>0&&x<r.width&&y>0&&y<r.height-sh});if(vis)return;
+  const W0=256*Math.pow(2,MAP.z);if(pts.length===1){const [x,y]=wxy(pts[0][0],pts[0][1]);const z=clamp(MAP.z,3,8),W=256*Math.pow(2,z);camTo(z,x,y+(sh/2)/W);return}
+  fitMap(pts);const W=256*Math.pow(2,MAP.z);MAP.cy+=(sh/2)/W;drawMap()}
+(function(){let D=null;
+  document.addEventListener('pointerdown',e=>{if(innerWidth<=820)return;const g=e.target.closest('#itin .igrab');if(!g)return;e.preventDefault();const el=$('#itin');D={y:e.clientY,h:el.offsetHeight,t:Date.now(),dy:0}},true);
+  document.addEventListener('pointermove',e=>{if(!D)return;D.dy=e.clientY-D.y;$('#itin').style.setProperty('--ih',ihClamp(D.h-D.dy)+'px')},true);
+  document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=$('#itin');let h;
+    if(Math.abs(d.dy)<6&&Date.now()-d.t<300)h=d.h>260?240:ihClamp(Math.min(480,(ihMax()+126)*.5));else h=ihClamp(d.h-d.dy);
+    UI.ih=h;localStorage.ih=h;el.style.setProperty('--ih',h+'px');setTimeout(ihFit,60)},true)})();
 // ---------- choosing the city of a day: tap an open day, or the day already selected ----------
 function cityDayModal(){const d=UI.cdDay||UI.day,c=cityOnDay(d),m=UI.cdN||2,q=(UI.cdQ||'').toLowerCase();const real=c&&!c.travel;
   const trip=[...new Map(T.cities.filter(x=>!x.travel).map(x=>[x.name,x])).values()];

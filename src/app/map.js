@@ -295,6 +295,10 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
+  // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
+  if(LAYERS.photos&&!exOn()&&!close)for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
+    const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;placed.push(r);dayIds.add(i.id);
+    html+=`<span class="xpin${dayOfItem(i)?' in':''}" style="left:${x}px;top:${y}px" data-item="${i.id}" title="${esc(i.title)}"><img src="${esc(typeof exSmall==='function'?exSmall(i.photos[0]):i.photos[0])}" alt="" loading="lazy" decoding="async"></span>`}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
     html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:#fff;color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;

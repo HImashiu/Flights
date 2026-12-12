@@ -170,7 +170,7 @@ svg{display:block}
 .dchipb i{position:absolute;left:6px;right:6px;top:3px;height:2px;border-radius:1px;background:var(--c)}
 .dchipb.on{background:#111827;color:#fff}.dchipb:hover:not(.on){background:#F3F4F6}
 .dtt{display:flex;flex-direction:column;line-height:1.2;margin-left:4px;min-width:0}.dtt b{font-size:12.5px;white-space:nowrap}.dtt small{font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bsheet{position:absolute;left:16px;right:472px;bottom:16px;height:480px;background:#fff;border-radius:22px;box-shadow:0 -4px 30px rgba(0,0,0,.2);z-index:22;display:flex;flex-direction:column}
+.bsheet{position:absolute;left:16px;right:472px;bottom:16px;height:var(--ih,clamp(240px,calc((100vh - 130px)*.5),480px));background:#fff;border-radius:22px;box-shadow:0 -4px 30px rgba(0,0,0,.2);z-index:22;display:flex;flex-direction:column}
 .bsheet.full{right:16px}
 .ihd{display:flex;align-items:center;gap:14px;padding:8px 20px 8px}
 .wleg{display:flex;gap:10px;font-size:11px;color:#6b7280;flex-wrap:wrap}.wleg span{display:flex;align-items:center;gap:4px}
@@ -1395,3 +1395,4 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .wempty .wcity{background:#111827;color:#fff;display:inline-flex;align-items:center;gap:6px}
 @media (max-width:820px){.cdc{height:42px;font-size:15px}}
 .rtx b.ropen{display:flex;align-items:center;gap:6px}
+@media (min-width:821px){#itin .ibody{scrollbar-width:none}#itin .ibody::-webkit-scrollbar{display:none}#itin .igrab{cursor:ns-resize}}
