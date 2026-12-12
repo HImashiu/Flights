@@ -64,12 +64,12 @@ function tripShape(){const st=cityStarts(),n=tripDays();const PX=PH()?34:Math.ma
 // the day strip: days on a grey track, the chosen days under a white thumb; each city one joined colour line; names placed where they fit whole
 let SCRUBF=null;const scrubW=(t,px)=>{if(!SCRUBF){SCRUBF=document.createElement('canvas').getContext('2d')}SCRUBF.font=`600 ${px}px ${getComputedStyle(document.body).fontFamily}`;return SCRUBF.measureText(t).width};
 function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')return [UI.day,1];if(UI.scope==='city'){const c=cityOnDay(UI.day);return [st[c.id],c.nights+1]}if(UI.scope==='trip')return [1,n];return UI.win}
-function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW}px 5px ${(s-1)*CW}px round 11px)`}
+function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
   let h='<div class="strk">';for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
-    const cls=['scd',d>=s&&d<s+len?'in':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
+    const cls=['scd',d>=s&&d<s+len?'in':'',d===s?'wl':'',d===s+len-1?'wr':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
   {const px=W?10:11,e2=s+len-1;let L='',Lh='';const lb=(c,w)=>{const nm=c?(c.travel?'':c.name):'';w-=4;return !nm?'':scrubW(nm,px)<=w-8?nm:scrubW(cityCode(c),px)<=w-4?cityCode(c):''};
    for(let d=1;d<=n;){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;const st=`left:${(d-1)*CW}px;width:${(e-d+1)*CW}px;--c:${c?c.color:'#e5e7eb'}`;
@@ -78,7 +78,7 @@ function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').c
     const oa=cut?(a>d?d:z+1):d,oz=cut?(a>d?a-1:e):e;
     L+=`<i class="sln" style="${st}"><span${cut?` style="left:${(oa-d)*CW}px;right:${(e-oz)*CW}px"`:''}>${esc(lb(c,(oz-oa+1)*CW-(cut?6:0)))}</span></i>`;
     Lh+=`<i class="sln" style="${st}"><span${cut?` style="left:${(a-d)*CW}px;right:${(e-z)*CW}px"`:''}>${esc(lb(c,cut?(z-a+1)*CW:(e-d+1)*CW))}</span></i>`;d=e+1}
-   h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(5px ${(n-e2)*CW}px 5px ${(s-1)*CW}px round 11px)">${Lh}</div>`}
+   h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(5px ${(n-e2)*CW+5}px 5px ${(s-1)*CW+5}px round 10px)">${Lh}</div>`}
   h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div>`;
   return h}
 function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);

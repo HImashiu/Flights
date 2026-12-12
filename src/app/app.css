@@ -1262,3 +1262,9 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .swin .sh.l,.rscrub .swin .sh.l{left:-7px}.swin .sh.r,.rscrub .swin .sh.r{right:-7px}
 .sthumb::before,.rscrub .sthumb::before{inset:2px -6px}
 .swin .sh.l,.rscrub .swin .sh.l{left:-4.5px}.swin .sh.r,.rscrub .swin .sh.r{right:-4.5px}
+.sthumb::before,.rscrub .sthumb::before{inset:2px 0}
+.swin .sh,.rscrub .swin .sh{width:2.5px}
+.swin .sh.l,.rscrub .swin .sh.l{left:1.25px}.swin .sh.r,.rscrub .swin .sh.r{right:1.25px}
+.strk .scd{transition:transform .18s}
+.strk .scd.wl{transform:translateX(2.5px)}.strk .scd.wr{transform:translateX(-2.5px)}
+.strk .scd.wl.wr{transform:none}
