@@ -1374,3 +1374,8 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
   .xgal{margin:0 -12px;padding:0 12px;scroll-padding:0 12px}
   .xgal figure{height:170px}
 }
+/* an empty day: just the ways to fill it, no line through it, no scrollbar */
+.wempty{gap:6px;scrollbar-width:none}
+.wempty::-webkit-scrollbar{display:none}
+.wempty button{flex:none;font-weight:600}
+@media (max-width:820px){#itin .wempty button{height:30px;border-radius:10px;padding:0 12px;font-size:12.5px}}
