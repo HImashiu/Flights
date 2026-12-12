@@ -18,7 +18,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||!e.target.closest('.side'))return;if(e.target.tagName==='SELECT'&&e.target.dataset.rerender!=null){UI.form[k]=e.target.value;render()}});
 const LIVE={};
 function newItem(o){return Object.assign({id:uid(),kind:'idea',title:'',city:null,dOff:null,t:null,dur:60,price:null,cur:'COP',per:'each',who:null,status:'idea',by:ME,votes:[],comments:[],photos:[],at:Date.now()},o)}
-function placeOnDay(it,day){if(!day){it.dOff=null;return}const c=cityOnDay(+day);it.city=c.id;it.dOff=+day-cityStarts()[c.id]}
+function placeOnDay(it,day){if(!day){it.dOff=null;return}const c=cityOnDay(+day);it.city=c.id;it.dOff=+day-cityStarts()[c.id];if(!it.t)it.t=freeSlot(+day,it.dur,it.id)}
 // the fetched fare for a leg, as the form's starting value
 function fxD(a,b,k){const fx=((typeof PRICES!=='undefined'?PRICES.legs:[])||[]).find(l=>l.from===a&&l.to===b);return fx?(k==='p'?fmtN(fx.price):durTxt(fx.minutes)):''}
 function nextAlt(g){const a=altsOf(g);return String.fromCharCode(65+a.length)}

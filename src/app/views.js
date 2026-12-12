@@ -34,7 +34,7 @@ function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecar
   <div class="k">Added by ${esc(pname(i.by))}${i.src?' · '+esc(i.src):''}</div>`}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.e;if(!k)return;const i=T.items.find(x=>x.id===UI.edit);if(!i)return;let v=e.target.value;
   change(()=>{if(k==='price'){const p=parseAmt(v);if(p==null)i.price=null;else if(typeof p==='object'){i.price=p.v;i.cur=p.cur}else i.price=p;if(/free|gratis/i.test(v))i.price=0}
-    else if(k==='day'){if(!v){i.dOff=null}else{const c=cityOnDay(+v);i.city=c.id;i.dOff=+v-cityStarts()[c.id]}}
+    else if(k==='day'){if(!v){i.dOff=null}else{const c=cityOnDay(+v);i.city=c.id;i.dOff=+v-cityStarts()[c.id];if(!i.t)i.t=freeSlot(+v,i.dur,i.id)}}
     else if(k==='city'){i.city=v||null;if(!v)i.dOff=null;else if(i.dOff!=null){const c=cityById(v);i.dOff=Math.min(i.dOff,c.nights)}}
     else if(k==='dur'){const h=v.match(/(\d+(?:\.\d+)?)\s*h/),m=v.match(/(\d+)\s*m/),n=v.match(/^\s*(\d+)\s*$/);i.dur=Math.round((h?+h[1]*60:0)+(m?+m[1]:0)+(n?+n[1]:0))||60}
     else if(k==='t')i.t=v||null;else if(k==='note'){i.note=v;if(i.sub&&!i.note)i.sub=''}else i[k]=v},{text:'edited '+i.title,ref:i.id})});

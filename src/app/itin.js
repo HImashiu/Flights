@@ -92,14 +92,15 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${k+1}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
     setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
   pill.classList.add('hide');it.classList.remove('hide');if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);
-  const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
+  const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip'],['ideas','Ideas'+(ideasAll().length?' '+ideasAll().length:'')]].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
-<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?tripDates():`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?tripDates():UI.scope==='ideas'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(sc.clientWidth-32)):renderScrub();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
+  if(UI.scope==='ideas'){sc.classList.add('hide');body.innerHTML=ideasBoard();return}
   if(UI.scope==='trip'){body.innerHTML=phone?tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
@@ -315,3 +316,22 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.datase
   const L=[...T.cities].reverse().find(c=>c.id!=='home'&&!c.fixed&&(c.open||!c.travel));if(!L){toast('Add a city first');render();return}
   if(L.nights+diff<1){toast('That would leave '+L.name.split(' · ')[0]+' with no nights');render();return}
   change(()=>{L.nights+=diff},{text:'the trip now ends on '+t.value})});
+
+// ---------- a free time on a day: the first gap between 09:00 and 22:00 long enough, so an added idea joins the day's lane ----------
+function freeSlot(day,dur=60,skip){const busy=T.items.filter(i=>i.id!==skip&&dayOfItem(i)===day&&i.t&&(!i.grp||isChosen(i))).map(i=>[toMin(i.t),toMin(i.t)+(i.dur||60)]).sort((a,b)=>a[0]-b[0]);
+  let t=9*60;const need=Math.max(30,dur||60);for(const [a,b] of busy){if(a-t>=need)break;t=Math.max(t,b)}if(t+need>23*60)t=busy.length?Math.min(22*60,busy[busy.length-1][1]):9*60;
+  t=Math.ceil(t/15)*15;return toHHMM(t)}
+// ---------- Ideas: everything saved without a day, as a board of cards by city ----------
+const ideasAll=()=>T.items.filter(i=>i.dOff==null&&!isMove(i)&&i.kind!=='ride'&&!(i.grp&&!isChosen(i))&&i.city!=='out'&&i.city!=='home');
+function ideasBoard(){const L=ideasAll();if(!L.length)return `<div class="iempty">${ic('idea',22)}<b>No ideas yet</b><span>Save places from Explore, or add one with +</span><button class="pri sm" data-act="explore">Open Explore</button></div>`;
+  const st=cityStarts(),groups=new Map();for(const i of L){const k=i.city||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)}
+  const order=[...groups.keys()].sort((a,b)=>(st[a]??999)-(st[b]??999));
+  return `<div class="iboard">${order.map(k=>{const c=cityById(k),s=c?st[c.id]:null,n=c?Math.max(1,c.nights):0;
+    return `<section class="igrp"><h4>${c?`<i style="background:${c.color}"></i>${esc(c.name)}<small>${n>1?`Days ${s}–${s+n-1}`:'Day '+s}</small>`:'No city yet'}<em>${groups.get(k).length}</em></h4>
+    <div class="icards">${groups.get(k).map(i=>{const K=KIND[i.kind]||KIND.other,ph=i.photos&&i.photos[0];
+      return `<div class="icard" data-hov="${i.id}"><button class="icph${ph?'':' none'}" data-item="${i.id}" aria-label="Open ${esc(i.title)}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span style="background:${K.bg};color:${K.fg}">${ic(K.icon,26,1.8)}</span>`}</button>
+        <div class="ictx"><b data-item="${i.id}">${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}</div>
+        <div class="icput">${c?Array.from({length:n},(_,j)=>`<button data-act="iput" data-id="${i.id}" data-d="${s+j}" title="${esc(fmtDay(s+j,{weekday:'long',day:'numeric',month:'short'}))}">${esc(fmtDay(s+j,{weekday:'short',day:'numeric'}))}</button>`).join(''):''}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove ${esc(i.title)}">${ic('trash',13,2.2)}</button></div></div>`}).join('')}</div></section>`}).join('')}</div>`}
+Object.assign(ACT,{
+  iput:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const d=+t.dataset.d;change(()=>placeOnDay(i,d),{text:'put '+i.title+' on day '+d,ref:i.id});toast(i.title+' · '+fmtDay(d)+' · '+i.t,true)},
+  idel:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{T.items=T.items.filter(x=>x!==i)},{text:'removed '+i.title});toast('Removed',true)}});
