@@ -9,7 +9,7 @@ const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc
 const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
 const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)return Math.round(d/60)+' min';if(d<86400)return Math.round(d/3600)+' h';return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 
-function render(){if(typeof MAP!=='undefined')MAP.obsT=0;
+function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=1;return}if(typeof MAP!=='undefined')MAP.obsT=0;
   document.title=T.name+' · trip planner';
   renderHeader();renderNav();renderTools();
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');

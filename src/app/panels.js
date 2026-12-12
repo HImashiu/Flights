@@ -83,14 +83,24 @@ function fPriceHTML(){const f=UI.form,P=fPts(),codes=P.map(p=>p.ap).filter(Boole
   ${pay==='miles'?`<div class="frow">${fd('Miles',`<input data-f="miles" value="${esc(F('miles',''))}" placeholder="35,000" inputmode="numeric">`)}${fd('Plus taxes & fees',`<input data-f="mtax" value="${esc(F('mtax',''))}" placeholder="250k">`)}</div><div class="k">1,000 miles ≈ ${fmtN(k)} COP</div>`
   :`<label class="fd"><span>Price each${codes.length>2?' · whole trip':''}</span><span class="famt"><select data-f="pcur">${curs.map(c=>`<option ${c===F('pcur','COP')?'selected':''}>${c}</option>`).join('')}</select><input data-f="price" value="${esc(F('price',sug))}" placeholder="e.g. 2.450.000, 2.45M or 850k" inputmode="decimal"></span></label>`}
   <details class="fdays"${(f.days||[]).length?' open':''}><summary>${ic('plus',12,2.6)} Days it flies (optional)</summary><div class="segs fdw">${[['1','Mo'],['2','Tu'],['3','We'],['4','Th'],['5','Fr'],['6','Sa'],['0','Su']].map(([d,n])=>`<button class="${(f.days||[]).includes(+d)?'on':''}" data-act="fday2" data-d="${d}">${n}</button>`).join('')}</div></details>`}
-function fIntoHTML(){const f=UI.form,codes=fPts().map(p=>p.ap).filter(Boolean);if(f.replace)return `<div class="finto">Editing <b>${esc(f.replaceLbl||'this flight')}</b></div>`;
+function fEditExtras(){const f=UI.form,its=(f.replace||[]).map(id=>T.items.find(x=>x.id===id)).filter(Boolean),i=its[0];if(!i)return '';
+  const alts=i.grp?altsOf(i.grp):[];
+  return `${alts.length>1?`<div class="finto"><span class="k">Option</span><div class="fichips">${alts.map(a=>`<button class="wchip ${a===i.alt?'on':''}" data-act="faltpick" data-a="${a}">Option ${a}${T.choice[i.grp]===a?' · the plan':''}</button>`).join('')}</div></div>`:''}
+  <div class="stseg">${[['','Not booked'],['booked','Booked'],['paid','Paid']].map(([k,n])=>`<button class="${(f.st||'')===k?'on':''}" data-act="fst" data-s="${k}">${n}</button>`).join('')}</div>
+  <div style="display:flex;align-items:center;gap:8px"><span class="k">Who</span><span class="who">${T.people.map(p=>`<span data-act="fwho" data-w="${p.id}">${av(p.id,24,(f.who||[]).includes(p.id)?'':'opacity:.3')}</span>`).join('')}</span></div>
+  ${fd('Notes',`<textarea data-f="note" rows="2" placeholder="Booking code, baggage, seats">${esc(f.note||'')}</textarea>`)}`}
+function fIntoHTML(){const f=UI.form,codes=fPts().map(p=>p.ap).filter(Boolean);if(f.replace)return fEditExtras();
   const rs=fRoutes(codes);if(!rs.length)return '';const v=f.into||'new';
   return `<div class="finto"><span>Adding to</span><div class="fichips"><button class="${v==='new'?'on':''}" data-act="finto" data-v="new">A new option</button>${rs.map(r=>{const id=r.grp+':'+r.a,tot=r.its.reduce((s,i)=>s+(eachCost(i)||0),0);return `<button class="${v===id?'on':''}" data-act="finto" data-v="${id}">Option ${r.a} · ${esc(r.its[0].from+' → '+r.its[r.its.length-1].to)}${tot?' · '+fmtK(tot):''}</button>`}).join('')}</div></div>`}
-function fEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;const its=i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i];its.sort((p,q)=>(dayOfItem(p)||0)-(dayOfItem(q)||0)||(p.t||'').localeCompare(q.t||''));
-  openPanel('flight','edit');const f=UI.form;f.replace=its.map(x=>x.id);f.replaceLbl=its[0].from+' → '+its[its.length-1].to;f.grp=i.grp||null;f.alt=i.alt||null;f.day=String(dayOfItem(its[0])||1);
+// legs in travel order: follow the airports (to → from), then day and time
+function legChain(its){const dd=x=>(dayOfItem(x)||0)+(x.dayShift||0);const a=its.slice().sort((p,q)=>dd(p)-dd(q)||(p.t||'').localeCompare(q.t||''));
+  const tos=new Set(a.map(x=>x.to));let cur=a.find(x=>!tos.has(x.from))||a[0];const out=[];const left=a.slice();
+  while(cur){out.push(cur);left.splice(left.indexOf(cur),1);cur=left.find(x=>x.from===cur.to)||left[0]}return out}
+function fEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;const its=legChain(i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i]);
+  openPanel('flight','edit');const f=UI.form;f.replace=its.map(x=>x.id);f.replaceLbl=its[0].from+' → '+its[its.length-1].to;f.grp=i.grp||null;f.alt=i.alt||null;f.day=String((dayOfItem(its[0])||1)+(its[0].dayShift||0));
   f.pts=[...its.map((x,k)=>({ap:x.from||'',arr:k&&its[k-1].dur&&its[k-1].t?'':'',dep:x.t||'',fno:x.sub&&!/LifeMiles/.test(x.sub)?x.sub:''})),{ap:its[its.length-1].to||'',arr:'',dep:'',fno:''}];
   its.forEach((x,k)=>{if(x.t&&x.dur){const a=fTz(x.from,1),b=fTz(x.to,1);if(a!=null&&b!=null)f.pts[k+1].arr=toHHMM(((toMin(x.t)-a+x.dur+b)%1440+1440)%1440)}});
-  const tot=its.reduce((s,x)=>s+(eachCost(x)||0),0);if(tot)f.price=fmtN(tot);f.pcur='COP';f.days=its[0].days||[];render()}
+  const tot=its.reduce((s,x)=>s+(eachCost(x)||0),0);if(tot)f.price=fmtN(tot);f.pcur='COP';f.days=its[0].days||[];f.st=its[0].status==='booked'||its[0].status==='paid'?its[0].status:'';f.who=sharers(its[0]).slice();f.note=its[0].note||'';f.link=its[0].link||'';render()}
 PANEL_INIT.flight=()=>{const a=UI.arg;if(a==='edit')return;UI.form={};const E=()=>({ap:'',arr:'',dep:'',fno:''});
   if(a&&a.includes('>')){const [x,y]=a.split('>').map(cityById);UI.form.pts=[{...E(),ap:CITY_AP[x.name]||''},{...E(),ap:CITY_AP[y.name]||''}];UI.form.day=String(cityStarts()[y.id])}
   else{UI.form.pts=[E(),E()];UI.form.day=String(UI.day||1)}render()};
@@ -119,7 +129,7 @@ PANELS.flight=()=>{const f=UI.form;const P0=fPts();f.from=P0[0].ap;f.to=P0[P0.le
       ${fx?`<div class="k">${esc(fx.airline)} · ${esc(fx.numbers||'')} · ${fx.stops?fx.stops+' stop'+(fx.stops>1?'s':''):'nonstop'} · ${durTxt(fx.minutes)} · found ${esc(PRICES.fetched)} for ${esc(fx.date)}</div>`:''}
       <div class="frow">${fd('Price each',`<input data-f="p_${a}_${b}" value="${esc(F('p_'+a+'_'+b,fx?fmtN(fx.price):''))}" placeholder="2.4M or 850k">`)}${fd('Departs',`<input type="time" data-f="t_${a}_${b}" value="${esc(F('t_'+a+'_'+b,''))}">`)}${fd('Takes',`<input data-f="m_${a}_${b}" value="${esc(F('m_'+a+'_'+b,fx?durTxt(fx.minutes):''))}" placeholder="9 h 40 m">`)}</div></div>`}).join('');
   const miles=F('miles','');const k=T.milesK||53548.33;const ftot=legs.reduce((s,[a,b])=>{const v=parseAmt(F('p_'+a+'_'+b,fxD(a,b,'p')));return s+(typeof v==='number'?v:0)},0);
-  return phd('plane','#EFF6FF','#1D4ED8','Add a flight','')+`<div class="pbody">
+  return phd('plane','#EFF6FF','#1D4ED8',f.replace?'Edit flight':'Add a flight','')+`<div class="pbody">
   <div class="fdate"><label class="fchip">${ic('cal',13)}${daySelect('day',+f.day||null,false)}</label><span class="fchip">${ic('users',13)} ${nPeople()} travellers</span></div>
   ${fRouteHTML()}
   ${fPriceHTML()}
@@ -154,6 +164,9 @@ Object.assign(ACT,{
   fptx:t=>{const P=fPts();P.splice(+t.dataset.k,1);render()},
   finto:t=>{UI.form.into=t.dataset.v;render()},
   fday2:t=>{const f=UI.form,d=+t.dataset.d;f.days=f.days||[];f.days=f.days.includes(d)?f.days.filter(x=>x!==d):[...f.days,d];render()},
+  fst:t=>{UI.form.st=t.dataset.s;render()},
+  fwho:t=>{const f=UI.form,w=t.dataset.w;f.who=f.who||T.people.map(p=>p.id);f.who=f.who.includes(w)?f.who.filter(x=>x!==w):[...f.who,w];if(!f.who.length)f.who=[w];render()},
+  faltpick:t=>{const f=UI.form,i=T.items.find(x=>x.id===(f.replace||[])[0]);if(!i)return;const o=groupItems(i.grp).find(x=>x.alt===t.dataset.a);if(o)fEditOpen(o.id)},
   fdel:()=>{const ids=UI.form.replace||[];change(()=>T.items=T.items.filter(i=>!ids.includes(i.id)),{text:'deleted a flight'});UI.panel=null;render();toast('Flight deleted',true)},
   fsort:t=>{UI.form.sort=t.dataset.s;render()},
   fpay:t=>{UI.form.pay=t.dataset.v;render()},
@@ -164,6 +177,8 @@ Object.assign(ACT,{
     const its=[];for(let k=0;k<n;k++){const a=P[k].ap,b=P[k+1].ap;const dur=o.dur[k]!=null?o.dur[k]:(o.est[k]||180);
       const it=newItem({kind:'flight',title:apCity(a)+' → '+apCity(b),from:a,to:b,price:tot?Math.round(tot/n):null,cur:'COP',t:P[k].dep||null,dur,status:'chosen',sub:(P[k].fno||'').trim()||(f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':''),grp:grp||undefined,alt:alt||undefined});
       if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
+      if(f.replace){const old=T.items.find(x=>x.id===f.replace[Math.min(k,f.replace.length-1)])||{};['by','comments','votes','paidBy','link','local','photos','src'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});
+        if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
       if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day+(o.dep[k]||0));its.push(it)}
     const lbl=P.map(p=>p.ap).join(' → ');
     change(()=>{if(f.replace)T.items=T.items.filter(i=>!f.replace.includes(i.id));T.items.push(...its);if(grp&&!T.choice[grp]&&!f.replace)T.choice[grp]=alt},{text:(f.replace?'changed ':'added ')+(alt&&!f.replace?'option '+alt+': ':'')+lbl});
