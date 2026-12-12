@@ -248,6 +248,18 @@ function setCityAt(day,k,m){const C0=T.cities,st=cityStarts();const first=C0.fin
     const here=cityOnDay(d);if(here&&!here.open&&!here.travel&&(!own||here.name===own.name)){i.city=here.id;i.dOff=d-ns[here.id]}else{i.dOff=null;if(!own)i.city=null}}
   return ref}
 
-// a later leg of a ticket with stops: its price is on the first leg
-function inTicket(i){return !!(i&&i.tkOf&&T.items.some(x=>x.id===i.tkOf))}
-const TKL='<span class="intk">in ticket</span>';
+// a flight with stops is one booking: legs saved apart by older versions are joined into the first one
+function foldLegs(L){const r=L[0],d0=dayOfItem(r)||1;const dd=x=>dayOfItem(x)||d0;const tz=(c,d)=>(typeof fTz==='function'?fTz(c,d):0)||0;
+  const okT=L.every(x=>x.t&&x.dur);const abs=x=>dd(x)*1440+toMin(x.t)-tz(x.from,dd(x));const s0=okT?abs(r):0;const stops=[];let end=okT?s0+r.dur:0;
+  for(let k=1;k<L.length;k++){const x=L[k],pv=L[k-1];if(okT){const pe=abs(pv)+pv.dur,loc=pe+tz(x.from,dd(x));stops.push({ap:x.from,arr:toHHMM(((loc%1440)+1440)%1440),dep:x.t,dArr:Math.floor(loc/1440)-d0,dDep:dd(x)-d0});end=abs(x)+x.dur}
+    else stops.push({ap:x.from,arr:'',dep:x.t||'',dArr:0,dDep:dd(x)-d0})}
+  const fn=L.map(x=>x.tkOf?(x.sub||''):(x.sub||''));const sameCur=L.every(x=>(x.cur||'COP')===(r.cur||'COP'));const pr=L.map(x=>x.price).filter(v=>v!=null&&v!=='');
+  r.to=L[L.length-1].to;r.title=r.title.split(' → ')[0]+' → '+(L[L.length-1].title.split(' → ')[1]||apCity(r.to));r.dur=okT?end-s0:L.reduce((a,x)=>a+(x.dur||0),0);r.stops=stops;r.fnos=fn;r.sub=fn.filter(Boolean).join(' · ');
+  if(pr.length)r.price=sameCur?pr.reduce((a,v)=>a+ +v,0):L.reduce((a,x)=>a+(eachCost(x)||0),0),r.cur=sameCur?(r.cur||'COP'):'COP';
+  for(const x of L.slice(1)){r.comments=(r.comments||[]).concat(x.comments||[]);r.votes=[...new Set([...(r.votes||[]),...(x.votes||[])])]}delete r.tkOf}
+function mergeTickets(){if(typeof AP==='undefined'||AP.size<500)return false;const fl=T.items.filter(i=>i.kind==='flight');const used=new Set(),groups=[];
+  for(const r of fl){if(used.has(r.id)||r.tkOf)continue;const L=[r];let cur=r;
+    for(;;){const nx=fl.find(x=>!used.has(x.id)&&x!==cur&&!L.includes(x)&&x.from===cur.to&&((x.tkOf&&x.tkOf===r.id)||(!x.tkOf&&!r.src&&!x.src&&!r.stops&&!x.stops&&x.by===r.by&&x.at&&cur.at&&x.at>cur.at&&x.at-cur.at<=60&&(x.grp||'')===(r.grp||'')&&(x.alt||'')===(r.alt||'')&&+x.price===+r.price)));if(!nx)break;L.push(nx);cur=nx}
+    if(L.length>1){L.forEach(x=>used.add(x.id));groups.push(L)}}
+  if(!groups.length)return false;
+  change(()=>{for(const L of groups){foldLegs(L);const gone=new Set(L.slice(1).map(x=>x.id));T.items=T.items.filter(x=>!gone.has(x.id))}},{text:'joined '+groups.length+' flight'+(groups.length>1?'s':'')+' with stops into one booking'});return true}

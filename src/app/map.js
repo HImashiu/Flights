@@ -210,7 +210,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);
       // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
       const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=c.ap||CITY_AP[c.name]||'';
-      let aps=its.length?[its[0].from,...its.map(i=>i.to)]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
+      let aps=its.length?[its[0].from,...its.flatMap(i=>[...(i.stops||[]).map(x=>x.ap),i.to])]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
       aps=aps.filter((a,i)=>APLL[a]&&a!==cap&&aps.indexOf(a)===i);
       let lon=c.lon;const chain=[pc];for(const a of aps.reverse()){let l=APLL[a][0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,APLL[a][1]))}
       let P=[];for(let k=1;k<chain.length;k++){const seg=octi(chain[k-1],chain[k],false,40);P=P.concat(k>1?seg.slice(1):seg)}

@@ -4,7 +4,7 @@ function tkCard(o){return `<div class="tkt ${o.on?'on':''}" ${o.attrs}><div clas
   <div class="tke"><small>${esc(o.fromName)}</small><b>${esc(o.fromCode)}</b><small>${esc(o.fromTime||'—')}</small></div>
   <div class="tkmid"><small>${o.midTop}</small><div class="tkl"><i></i><span>${ic(o.icon,15,2.2)}</span><i></i></div><small>${esc(o.dur||'')}</small></div>
   <div class="tke r"><small>${esc(o.toName)}</small><b>${esc(o.toCode)}</b><small>${o.toTime||'—'}</small></div></div>
-  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.tk?TKL:o.price+'<small>/each</small>'}</span></div></div>`}
+  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.price}<small>/each</small></span></div></div>`}
 const AP=new Map((typeof AIRPORTS!=='undefined'?AIRPORTS:[]).map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
 const PANEL_INIT={};
 function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${bg};color:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}
@@ -44,6 +44,8 @@ const ftzC=new Map();
 function fTz(code,day){const a=AP.get(code);if(!a)return null;const k=code+day;if(ftzC.has(k))return ftzC.get(k);let o=Math.round(a.lon/15)*60;const tz=FTZ[a.country];
   if(tz)try{const d=new Date(dateOf(day||1).getTime()+12*36e5);const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d);const g=t=>+p.find(x=>x.type===t).value;o=Math.round((Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-d.getTime())/6e4)}catch(e){}
   ftzC.set(k,o);return o}
+function flightStopsTxt(i){const st=i&&i.stops||[];if(!st.length)return '';return (st.length===1?'1 stop':st.length+' stops')+' · '+st.map(x=>apCity(x.ap)).join(', ')}
+function stopLay(x){const a=toMin(x.arr),b=toMin(x.dep);return a!=null&&b!=null?((x.dDep||0)-(x.dArr||0))*1440+b-a:null}
 const apCity=c=>{const a=AP.get(c);return a?a.city.replace(/ \(.*\)$/,''):c};
 const fEst=(a,b)=>{const A=AP.get(a),B=AP.get(b);return A&&B?Math.round(km(A,B)/830*60+30):null};
 // days after departure for each arrival and departure, flight times and layovers, from local times and time zones
@@ -96,7 +98,12 @@ function fIntoHTML(){const f=UI.form,codes=fPts().map(p=>p.ap).filter(Boolean);i
 function legChain(its){const dd=x=>(dayOfItem(x)||0)+(x.dayShift||0);const a=its.slice().sort((p,q)=>dd(p)-dd(q)||(p.t||'').localeCompare(q.t||''));
   const tos=new Set(a.map(x=>x.to));let cur=a.find(x=>!tos.has(x.from))||a[0];const out=[];const left=a.slice();
   while(cur){out.push(cur);left.splice(left.indexOf(cur),1);cur=left.find(x=>x.from===cur.to)||left[0]}return out}
-function fEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;const its=legChain(i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i]);
+function fEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;
+  if(i.stops&&i.stops.length){openPanel('flight','edit');const f=UI.form;f.replace=[i.id];f.replaceLbl=i.from+' → '+i.to;f.grp=i.grp||null;f.alt=i.alt||null;f.day=String(dayOfItem(i)||1);const fn=i.fnos||[];
+    const za=fTz(i.from,1),zb=fTz(i.to,1);const arr=i.t&&i.dur&&za!=null&&zb!=null?toHHMM(((toMin(i.t)-za+i.dur+zb)%1440+1440)%1440):'';
+    f.pts=[{ap:i.from,arr:'',dep:i.t||'',fno:fn[0]||''},...i.stops.map((x,k)=>({ap:x.ap,arr:x.arr||'',dep:x.dep||'',fno:fn[k+1]||''})),{ap:i.to,arr,dep:'',fno:''}];
+    if(eachCost(i))f.price=fmtN(eachCost(i));f.pcur='COP';f.days=i.days||[];f.st=['booked','paid'].includes(i.status)?i.status:'';f.who=sharers(i).slice();f.note=i.note||'';render();return}
+  const its=legChain(i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i]);
   openPanel('flight','edit');const f=UI.form;f.replace=its.map(x=>x.id);f.replaceLbl=its[0].from+' → '+its[its.length-1].to;f.grp=i.grp||null;f.alt=i.alt||null;f.day=String((dayOfItem(its[0])||1)+(its[0].dayShift||0));
   f.pts=[...its.map((x,k)=>({ap:x.from||'',arr:k&&its[k-1].dur&&its[k-1].t?'':'',dep:x.t||'',fno:x.sub&&!/LifeMiles/.test(x.sub)?x.sub:''})),{ap:its[its.length-1].to||'',arr:'',dep:'',fno:''}];
   its.forEach((x,k)=>{if(x.t&&x.dur){const a=fTz(x.from,1),b=fTz(x.to,1);if(a!=null&&b!=null)f.pts[k+1].arr=toHHMM(((toMin(x.t)-a+x.dur+b)%1440+1440)%1440)}});
@@ -174,12 +181,14 @@ Object.assign(ACT,{
   fsave:()=>{const f=UI.form,P=fPts();const day=+(f.day||1);if(P.some(p=>!p.ap)||P.length<2){toast(P[0].ap?'Fill in every airport, or remove the empty stop':'Choose where from and where to');return}
     const o=fPlan(P,day);const tot=fTotal();const n=P.length-1;let grp=null,alt=null;
     if(f.replace){grp=f.grp;alt=f.alt}else{const v=f.into||'new';if(v!=='new'){[grp,alt]=v.split(':')}else{const rs=fRoutes(P.map(p=>p.ap));if(rs.length){grp=rs[0].grp;alt=nextAlt(grp)}}}
-    const its=[];for(let k=0;k<n;k++){const a=P[k].ap,b=P[k+1].ap;const dur=o.dur[k]!=null?o.dur[k]:(o.est[k]||180);
-      const it=newItem({kind:'flight',title:apCity(a)+' → '+apCity(b),from:a,to:b,price:k===0?(tot||null):0,cur:'COP',t:P[k].dep||null,dur,status:'chosen',sub:(P[k].fno||'').trim()||(f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':''),grp:grp||undefined,alt:alt||undefined});
-      if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
-      if(f.replace){const old=T.items.find(x=>x.id===f.replace[Math.min(k,f.replace.length-1)])||{};['by','comments','votes','paidBy','link','local','photos','src'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});
-        if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
-      if(k>0&&its[0])it.tkOf=its[0].id;if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day+(o.dep[k]||0));its.push(it)}
+    const durs=P.slice(0,-1).map((_,k)=>o.dur[k]!=null?o.dur[k]:(o.est[k]||180)),lays=P.slice(1,-1).map((_,j)=>o.lay[j+1]!=null?o.lay[j+1]:90);
+    const fnos=P.slice(0,-1).map(p=>(p.fno||'').trim());const miles=f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':'';
+    const it=newItem({kind:'flight',title:apCity(P[0].ap)+' → '+apCity(P[n].ap),from:P[0].ap,to:P[n].ap,price:tot||null,cur:'COP',t:P[0].dep||null,dur:o.total!=null?o.total:durs.reduce((x,y)=>x+y,0)+lays.reduce((x,y)=>x+y,0),status:'chosen',sub:fnos.filter(Boolean).join(' · ')||miles,grp:grp||undefined,alt:alt||undefined});
+    if(n>1){it.stops=P.slice(1,-1).map((p,j)=>({ap:p.ap,arr:p.arr||(o.guess&&o.guess[j+1])||'',dep:p.dep||'',dArr:o.arr[j+1]||0,dDep:p.dep?o.dep[j+1]||0:o.arr[j+1]||0}));it.fnos=fnos}
+    if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
+    if(f.replace){const old=T.items.find(x=>x.id===f.replace[0])||{};['by','comments','votes','paidBy','link','local','photos','src','at'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});if(old.id)it.id=old.id;
+      if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
+    if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day);const its=[it];
     const lbl=P.map(p=>p.ap).join(' → ');
     change(()=>{if(f.replace)T.items=T.items.filter(i=>!f.replace.includes(i.id));T.items.push(...its);if(grp&&!T.choice[grp]&&!f.replace)T.choice[grp]=alt},{text:(f.replace?'changed ':'added ')+(alt&&!f.replace?'option '+alt+': ':'')+lbl});
     UI.panel=null;render();toast((f.replace?'Saved ':'Added ')+lbl+(alt&&!f.replace?' as option '+alt:''),true)},

@@ -1802,6 +1802,10 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 }
 .lktm sup{font-size:9px;font-weight:800;margin-left:1px;color:#C2410C}
 .intk{font-size:12px;font-weight:600;opacity:.65;white-space:nowrap}
+.lkvia{display:inline;margin-left:6px;font-size:11.5px;font-weight:600;opacity:.7}
+.tkstops{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
+.tkstops span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#EFF6FF;color:#1E40AF;font-size:12px;font-weight:600}
+.wstop{position:absolute;top:6px;bottom:6px;width:2px;border-radius:1px;background:#fff;opacity:.9;pointer-events:none}
 
 </style>
 </head>
@@ -2254,9 +2258,21 @@ function setCityAt(day,k,m){const C0=T.cities,st=cityStarts();const first=C0.fin
     const here=cityOnDay(d);if(here&&!here.open&&!here.travel&&(!own||here.name===own.name)){i.city=here.id;i.dOff=d-ns[here.id]}else{i.dOff=null;if(!own)i.city=null}}
   return ref}
 
-// a later leg of a ticket with stops: its price is on the first leg
-function inTicket(i){return !!(i&&i.tkOf&&T.items.some(x=>x.id===i.tkOf))}
-const TKL='<span class="intk">in ticket</span>';
+// a flight with stops is one booking: legs saved apart by older versions are joined into the first one
+function foldLegs(L){const r=L[0],d0=dayOfItem(r)||1;const dd=x=>dayOfItem(x)||d0;const tz=(c,d)=>(typeof fTz==='function'?fTz(c,d):0)||0;
+  const okT=L.every(x=>x.t&&x.dur);const abs=x=>dd(x)*1440+toMin(x.t)-tz(x.from,dd(x));const s0=okT?abs(r):0;const stops=[];let end=okT?s0+r.dur:0;
+  for(let k=1;k<L.length;k++){const x=L[k],pv=L[k-1];if(okT){const pe=abs(pv)+pv.dur,loc=pe+tz(x.from,dd(x));stops.push({ap:x.from,arr:toHHMM(((loc%1440)+1440)%1440),dep:x.t,dArr:Math.floor(loc/1440)-d0,dDep:dd(x)-d0});end=abs(x)+x.dur}
+    else stops.push({ap:x.from,arr:'',dep:x.t||'',dArr:0,dDep:dd(x)-d0})}
+  const fn=L.map(x=>x.tkOf?(x.sub||''):(x.sub||''));const sameCur=L.every(x=>(x.cur||'COP')===(r.cur||'COP'));const pr=L.map(x=>x.price).filter(v=>v!=null&&v!=='');
+  r.to=L[L.length-1].to;r.title=r.title.split(' → ')[0]+' → '+(L[L.length-1].title.split(' → ')[1]||apCity(r.to));r.dur=okT?end-s0:L.reduce((a,x)=>a+(x.dur||0),0);r.stops=stops;r.fnos=fn;r.sub=fn.filter(Boolean).join(' · ');
+  if(pr.length)r.price=sameCur?pr.reduce((a,v)=>a+ +v,0):L.reduce((a,x)=>a+(eachCost(x)||0),0),r.cur=sameCur?(r.cur||'COP'):'COP';
+  for(const x of L.slice(1)){r.comments=(r.comments||[]).concat(x.comments||[]);r.votes=[...new Set([...(r.votes||[]),...(x.votes||[])])]}delete r.tkOf}
+function mergeTickets(){if(typeof AP==='undefined'||AP.size<500)return false;const fl=T.items.filter(i=>i.kind==='flight');const used=new Set(),groups=[];
+  for(const r of fl){if(used.has(r.id)||r.tkOf)continue;const L=[r];let cur=r;
+    for(;;){const nx=fl.find(x=>!used.has(x.id)&&x!==cur&&!L.includes(x)&&x.from===cur.to&&((x.tkOf&&x.tkOf===r.id)||(!x.tkOf&&!r.src&&!x.src&&!r.stops&&!x.stops&&x.by===r.by&&x.at&&cur.at&&x.at>cur.at&&x.at-cur.at<=60&&(x.grp||'')===(r.grp||'')&&(x.alt||'')===(r.alt||'')&&+x.price===+r.price)));if(!nx)break;L.push(nx);cur=nx}
+    if(L.length>1){L.forEach(x=>used.add(x.id));groups.push(L)}}
+  if(!groups.length)return false;
+  change(()=>{for(const L of groups){foldLegs(L);const gone=new Set(L.slice(1).map(x=>x.id));T.items=T.items.filter(x=>!gone.has(x.id))}},{text:'joined '+groups.length+' flight'+(groups.length>1?'s':'')+' with stops into one booking'});return true}
 
 // ===== map.js =====
 // ---------- world map: game-style base map + overlay, pan and zoom ----------
@@ -2471,7 +2487,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);
       // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
       const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=c.ap||CITY_AP[c.name]||'';
-      let aps=its.length?[its[0].from,...its.map(i=>i.to)]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
+      let aps=its.length?[its[0].from,...its.flatMap(i=>[...(i.stops||[]).map(x=>x.ap),i.to])]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
       aps=aps.filter((a,i)=>APLL[a]&&a!==cap&&aps.indexOf(a)===i);
       let lon=c.lon;const chain=[pc];for(const a of aps.reverse()){let l=APLL[a][0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,APLL[a][1]))}
       let P=[];for(let k=1;k<chain.length;k++){const seg=octi(chain[k-1],chain[k],false,40);P=P.concat(k>1?seg.slice(1):seg)}
@@ -2957,7 +2973,7 @@ function guessKind(s){s=s.toLowerCase();if(/lunch|dinner|breakfast|food|hotpot|d
 
 // airports and rail lines arrive after the page is up; whatever needs them is drawn again once they are here
 function loadData(){const v='?v='+DATAV;
-  fetch('data/ap.json'+v).then(r=>r.json()).then(a=>{for(const x of a)AP.set(x[0],{code:x[0],name:x[1],city:x[2],country:x[3],lat:x[4],lon:x[5]});if(UI.panel||UI.cityView)render()}).catch(()=>{});
+  fetch('data/ap.json'+v).then(r=>r.json()).then(a=>{for(const x of a)AP.set(x[0],{code:x[0],name:x[1],city:x[2],country:x[3],lat:x[4],lon:x[5]});if(UI.panel||UI.cityView)render();mergeTickets()}).catch(()=>{});
   fetch('data/rail.json'+v).then(r=>r.json()).then(d=>{RAILL.push(...railDecode(d.lines||[]));RG=null;RCACHE.clear();drawMap()}).catch(()=>{})}
 function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
@@ -2975,8 +2991,8 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
-  render();fitTrip();mobileTab();
-  {const BUILD='893bcaf59954';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
+  {const BUILD='aca4261defa7';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3001,7 +3017,7 @@ function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,stat
 function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
   const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='night'?' a night':i.per==='total'?' total':''):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
-  return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:inTicket(i)?TKL:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
+  return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
   {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
@@ -3119,7 +3135,7 @@ function sheetTable(){const n=tripDays();let h='';const st=cityStarts();
   const row=i=>{const e=eachCost(i),K=KIND[i.kind]||KIND.other,c=cityById(i.city),stt=stInfo(i)[0];
     return `<div class="tg tr" data-item="${i.id}" data-hov="${i.id}"><span class="tgt" data-ed="t" data-id="${i.id}">${i.t||'<i>—</i>'}</span>
       <span class="tgw"><span class="ii" style="--k:${K.fg}">${ic(K.icon,13)}</span><span class="tx"><b data-ed="title" data-id="${i.id}">${esc(i.title)}</b><small>${esc([c&&!c.travel?c.name.split(' · ')[0]:'',/^(booked|paid)$/i.test(stt)?stt:''].filter(Boolean).join(' · '))}</small></span></span>
-      <span class="te" ${inTicket(i)?'':`data-act="price" data-id="${i.id}"`}>${inTicket(i)?TKL:e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span></div>`};
+      <span class="te" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span></div>`};
   for(let d=1;d<=n;d++){const its=T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));const c=cityOnDay(d);
     const tot=its.reduce((a,i)=>a+(eachCost(i)||0),0);
     h+=`<div class="tgd${UI.day===d?' cur':''}" data-act="goday" data-d="${d}"><b>Day ${d}</b><span>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</span>${c?`<em style="--c:${c.color}">${esc(c.name.split(' · ')[0])}</em>`:''}<strong>${tot?fmtN(tot):''}</strong></div>`;
@@ -3147,7 +3163,7 @@ function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s
   return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}
 function lkDayItems(d){const k=i=>(i.dayShift||0)*1440+(toMin(i.t)??1439);return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>k(a)-k(b))}
 function lkAlts(d){const out=[];const gs=new Set(lkDayItems(d).filter(i=>i.grp).map(i=>i.grp));gs.forEach(g=>{const ch=T.items.find(i=>i.grp===g&&isChosen(i));T.items.filter(i=>i.grp===g&&!isChosen(i)&&dayOfItem(i)===d).forEach(i=>out.push([i,(eachCost(i)||0)-(eachCost(ch)||0)]))});return out}
-function lkPrice(i){const e=eachCost(i);if(inTicket(i))return `<span class="lkpr">${TKL}</span>`;return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
+function lkPrice(i){const e=eachCost(i);return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
 function lkWday(d){const c=cityOnDay(d);return `<div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i></div>`}
 function lkNoDate(){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp&&!isChosen(i)));if(!nd.length)return '';
   return `<div class="lknd"><div class="lkndh"><span class="wn">?</span><b>No date yet</b></div><div class="wchips lkchips">${nd.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" style="color:${K.fg};background:${K.bg}">${ic(K.icon,13,2.2)}${esc(i.title)}<small>${i.price!=null?fmtN(eachCost(i)):''}</small></span>`}).join('')}</div></div>`}
@@ -3155,7 +3171,7 @@ function lkNoDate(){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp
 function lkOpenRun(d,n){const c=cityOnDay(d);let e=d;while(e<n&&!lkDayItems(e+1).length&&cityOnDay(e+1)===c)e++;return [e,c]}
 function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),tot=its.reduce((a,i)=>a+(eachCost(i)||0),0),c=cityOnDay(d);
   return `<div class="lkrow${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i>${tot?`<em>${fmtK(tot)}</em>`:''}</div><div class="lkrr">${its.map(i=>{const K=KIND[i.kind]||KIND.other;const solid=i.grp&&i.kind==='train';
-    return `<div class="lkpill${solid?' solid':''}" data-item="${i.id}" data-hov="${i.id}" style="--bg:${K.bg};--fg:${K.fg}"><span class="lktm">${i.t||'—'}${i.dayShift?`<sup>+${i.dayShift}</sup>`:''}</span>${ic(K.icon,15,2.2)}<b class="lkt">${esc(i.title)}</b>${lkPrice(i)}</div>`}).join('')}
+    return `<div class="lkpill${solid?' solid':''}" data-item="${i.id}" data-hov="${i.id}" style="--bg:${K.bg};--fg:${K.fg}"><span class="lktm">${i.t||'—'}${i.dayShift?`<sup>+${i.dayShift}</sup>`:''}</span>${ic(K.icon,15,2.2)}<b class="lkt">${esc(i.title)}${i.stops&&i.stops.length?`<small class="lkvia">via ${esc(i.stops.map(x=>apCity(x.ap)).join(", "))}</small>`:""}</b>${lkPrice(i)}</div>`}).join('')}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div></div>`}
 function lkOpen(d,e,c){const cnt=e-d+1;const col=c&&!c.travel?c.color:'#9CA3AF';const nm='';
   return `<div class="lkrow lkempty${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}${cnt>1?'–'+fmtDay(e,{weekday:'short'}):''}</small><b>${fmtDay(d,{day:'numeric'})}${cnt>1?'<span>–'+fmtDay(e,{day:'numeric'})+'</span>':''}</b><i style="background:${col}"></i></div>
@@ -3196,7 +3212,7 @@ function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);c
   const short=w<56;const cls=['wb',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
   const end=m+(i.dur||60);const cont=end>H1?'<i class="wcont">next day</i>':'';
   const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':K.fg;
-  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}<i class="rz" data-drag="rz"></i></div>`}
+  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za);const px=off/(H1-H0)*ixW();return px>4&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px" title="${esc(apCity(x.ap))}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list){const L=[];const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),w0=(i.dur||60)/(H1-H0)*ixW(),wd=w0<56?26:w0,e=s+Math.floor((wd-2)/ixW()*(H1-H0));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
 // a soft grey path along the day: thin between things, swelling smoothly around each one
 function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
@@ -3584,7 +3600,7 @@ function tkCard(o){return `<div class="tkt ${o.on?'on':''}" ${o.attrs}><div clas
   <div class="tke"><small>${esc(o.fromName)}</small><b>${esc(o.fromCode)}</b><small>${esc(o.fromTime||'—')}</small></div>
   <div class="tkmid"><small>${o.midTop}</small><div class="tkl"><i></i><span>${ic(o.icon,15,2.2)}</span><i></i></div><small>${esc(o.dur||'')}</small></div>
   <div class="tke r"><small>${esc(o.toName)}</small><b>${esc(o.toCode)}</b><small>${o.toTime||'—'}</small></div></div>
-  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.tk?TKL:o.price+'<small>/each</small>'}</span></div></div>`}
+  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.price}<small>/each</small></span></div></div>`}
 const AP=new Map((typeof AIRPORTS!=='undefined'?AIRPORTS:[]).map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
 const PANEL_INIT={};
 function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${bg};color:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}
@@ -3624,6 +3640,8 @@ const ftzC=new Map();
 function fTz(code,day){const a=AP.get(code);if(!a)return null;const k=code+day;if(ftzC.has(k))return ftzC.get(k);let o=Math.round(a.lon/15)*60;const tz=FTZ[a.country];
   if(tz)try{const d=new Date(dateOf(day||1).getTime()+12*36e5);const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d);const g=t=>+p.find(x=>x.type===t).value;o=Math.round((Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-d.getTime())/6e4)}catch(e){}
   ftzC.set(k,o);return o}
+function flightStopsTxt(i){const st=i&&i.stops||[];if(!st.length)return '';return (st.length===1?'1 stop':st.length+' stops')+' · '+st.map(x=>apCity(x.ap)).join(', ')}
+function stopLay(x){const a=toMin(x.arr),b=toMin(x.dep);return a!=null&&b!=null?((x.dDep||0)-(x.dArr||0))*1440+b-a:null}
 const apCity=c=>{const a=AP.get(c);return a?a.city.replace(/ \(.*\)$/,''):c};
 const fEst=(a,b)=>{const A=AP.get(a),B=AP.get(b);return A&&B?Math.round(km(A,B)/830*60+30):null};
 // days after departure for each arrival and departure, flight times and layovers, from local times and time zones
@@ -3676,7 +3694,12 @@ function fIntoHTML(){const f=UI.form,codes=fPts().map(p=>p.ap).filter(Boolean);i
 function legChain(its){const dd=x=>(dayOfItem(x)||0)+(x.dayShift||0);const a=its.slice().sort((p,q)=>dd(p)-dd(q)||(p.t||'').localeCompare(q.t||''));
   const tos=new Set(a.map(x=>x.to));let cur=a.find(x=>!tos.has(x.from))||a[0];const out=[];const left=a.slice();
   while(cur){out.push(cur);left.splice(left.indexOf(cur),1);cur=left.find(x=>x.from===cur.to)||left[0]}return out}
-function fEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;const its=legChain(i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i]);
+function fEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;
+  if(i.stops&&i.stops.length){openPanel('flight','edit');const f=UI.form;f.replace=[i.id];f.replaceLbl=i.from+' → '+i.to;f.grp=i.grp||null;f.alt=i.alt||null;f.day=String(dayOfItem(i)||1);const fn=i.fnos||[];
+    const za=fTz(i.from,1),zb=fTz(i.to,1);const arr=i.t&&i.dur&&za!=null&&zb!=null?toHHMM(((toMin(i.t)-za+i.dur+zb)%1440+1440)%1440):'';
+    f.pts=[{ap:i.from,arr:'',dep:i.t||'',fno:fn[0]||''},...i.stops.map((x,k)=>({ap:x.ap,arr:x.arr||'',dep:x.dep||'',fno:fn[k+1]||''})),{ap:i.to,arr,dep:'',fno:''}];
+    if(eachCost(i))f.price=fmtN(eachCost(i));f.pcur='COP';f.days=i.days||[];f.st=['booked','paid'].includes(i.status)?i.status:'';f.who=sharers(i).slice();f.note=i.note||'';render();return}
+  const its=legChain(i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i]);
   openPanel('flight','edit');const f=UI.form;f.replace=its.map(x=>x.id);f.replaceLbl=its[0].from+' → '+its[its.length-1].to;f.grp=i.grp||null;f.alt=i.alt||null;f.day=String((dayOfItem(its[0])||1)+(its[0].dayShift||0));
   f.pts=[...its.map((x,k)=>({ap:x.from||'',arr:k&&its[k-1].dur&&its[k-1].t?'':'',dep:x.t||'',fno:x.sub&&!/LifeMiles/.test(x.sub)?x.sub:''})),{ap:its[its.length-1].to||'',arr:'',dep:'',fno:''}];
   its.forEach((x,k)=>{if(x.t&&x.dur){const a=fTz(x.from,1),b=fTz(x.to,1);if(a!=null&&b!=null)f.pts[k+1].arr=toHHMM(((toMin(x.t)-a+x.dur+b)%1440+1440)%1440)}});
@@ -3754,12 +3777,14 @@ Object.assign(ACT,{
   fsave:()=>{const f=UI.form,P=fPts();const day=+(f.day||1);if(P.some(p=>!p.ap)||P.length<2){toast(P[0].ap?'Fill in every airport, or remove the empty stop':'Choose where from and where to');return}
     const o=fPlan(P,day);const tot=fTotal();const n=P.length-1;let grp=null,alt=null;
     if(f.replace){grp=f.grp;alt=f.alt}else{const v=f.into||'new';if(v!=='new'){[grp,alt]=v.split(':')}else{const rs=fRoutes(P.map(p=>p.ap));if(rs.length){grp=rs[0].grp;alt=nextAlt(grp)}}}
-    const its=[];for(let k=0;k<n;k++){const a=P[k].ap,b=P[k+1].ap;const dur=o.dur[k]!=null?o.dur[k]:(o.est[k]||180);
-      const it=newItem({kind:'flight',title:apCity(a)+' → '+apCity(b),from:a,to:b,price:k===0?(tot||null):0,cur:'COP',t:P[k].dep||null,dur,status:'chosen',sub:(P[k].fno||'').trim()||(f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':''),grp:grp||undefined,alt:alt||undefined});
-      if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
-      if(f.replace){const old=T.items.find(x=>x.id===f.replace[Math.min(k,f.replace.length-1)])||{};['by','comments','votes','paidBy','link','local','photos','src'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});
-        if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
-      if(k>0&&its[0])it.tkOf=its[0].id;if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day+(o.dep[k]||0));its.push(it)}
+    const durs=P.slice(0,-1).map((_,k)=>o.dur[k]!=null?o.dur[k]:(o.est[k]||180)),lays=P.slice(1,-1).map((_,j)=>o.lay[j+1]!=null?o.lay[j+1]:90);
+    const fnos=P.slice(0,-1).map(p=>(p.fno||'').trim());const miles=f.pay==='miles'&&f.miles?fmtN(parseAmt(f.miles))+' LifeMiles + taxes':'';
+    const it=newItem({kind:'flight',title:apCity(P[0].ap)+' → '+apCity(P[n].ap),from:P[0].ap,to:P[n].ap,price:tot||null,cur:'COP',t:P[0].dep||null,dur:o.total!=null?o.total:durs.reduce((x,y)=>x+y,0)+lays.reduce((x,y)=>x+y,0),status:'chosen',sub:fnos.filter(Boolean).join(' · ')||miles,grp:grp||undefined,alt:alt||undefined});
+    if(n>1){it.stops=P.slice(1,-1).map((p,j)=>({ap:p.ap,arr:p.arr||(o.guess&&o.guess[j+1])||'',dep:p.dep||'',dArr:o.arr[j+1]||0,dDep:p.dep?o.dep[j+1]||0:o.arr[j+1]||0}));it.fnos=fnos}
+    if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
+    if(f.replace){const old=T.items.find(x=>x.id===f.replace[0])||{};['by','comments','votes','paidBy','link','local','photos','src','at'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});if(old.id)it.id=old.id;
+      if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
+    if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day);const its=[it];
     const lbl=P.map(p=>p.ap).join(' → ');
     change(()=>{if(f.replace)T.items=T.items.filter(i=>!f.replace.includes(i.id));T.items.push(...its);if(grp&&!T.choice[grp]&&!f.replace)T.choice[grp]=alt},{text:(f.replace?'changed ':'added ')+(alt&&!f.replace?'option '+alt+': ':'')+lbl});
     UI.panel=null;render();toast((f.replace?'Saved ':'Added ')+lbl+(alt&&!f.replace?' as option '+alt:''),true)},
@@ -4192,7 +4217,7 @@ function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const
     ride=null;const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');const ec=eachCost(i);
     const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null;let body;
     if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight';
-      body=`<div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:e0!=null?toHHMM(e0%1440)+(e0>=1440?'<sup>+1</sup>':''):'',midTop:esc((i.sub||'').split(' · ')[0]),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.sub||'').split(' · ').slice(1,2).join('')||(fl?'Flight':'Train')),price:ec?fmtN(ec):'—',tk:inTicket(i)})}</div>`}
+      body=`<div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:(()=>{if(e0==null)return '';let e=e0;if(fl){const za=fTz(i.from,dayOfItem(i)||1),zb=fTz(i.to,dayOfItem(i)||1);if(za!=null&&zb!=null)e=e0-za+zb}const dp=Math.floor(e/1440);return toHHMM(((e%1440)+1440)%1440)+(dp>0?`<sup>+${dp}</sup>`:'')})(),midTop:esc(i.stops&&i.stops.length?flightStopsTxt(i):(i.sub||'').split(' · ')[0]),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.stops&&i.stops.length?i.sub:(i.sub||'').split(' · ').slice(1,2).join(''))||(fl?'Flight':'Train')),price:ec?fmtN(ec):'—'})}${i.stops&&i.stops.length?`<div class="tkstops">${i.stops.map(x=>{const l=stopLay(x);return `<span>${ic('clock',11,2.4)} ${esc(apCity(x.ap))}${l!=null?' · '+durTxt(l)+' layover':''}</span>`}).join('')}</div>`:''}</div>`}
     else if(i.kind==='stay'){const cc=cityById(i.city),d0=dayOfItem(i),nn=cc?cc.nights:0;
       body=`<div class="tlstay"><b class="tln">${esc(i.title)}</b>${i.sub?`<p>${esc(i.sub)}</p>`:''}<div class="tlbk"><div><small>Check in</small><b>${d0?fmtDay(d0,{weekday:'short',day:'numeric'}):'—'}${i.t?' · '+i.t:''}</b></div><span>${nn} night${nn===1?'':'s'}</span><div class="r"><small>Check out</small><b>${d0&&nn?fmtDay(d0+nn,{weekday:'short',day:'numeric'}):'—'}</b></div></div>${ec?`<div class="tlpr">${fmtN(ec)} <small>each</small></div>`:''}</div>`}
     else{const desc=[i.local,i.sub].filter(Boolean).join(' · ');
@@ -4739,7 +4764,7 @@ function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is no
   toast(`Merged: ${add} new, ${upd} updated`+(newer?'':' · your copy was newer, so your edits were kept'),true)}
 async function readShareHash(){const m=location.hash.match(/#trip=([^&]+)/);if(!m)return;
   try{const o=await unpack(m[1]);history.replaceState(null,'',location.pathname+location.search);
-    const fresh=!localStorage.getItem(LS);if(fresh){T=o;save();render();fitTrip();toast('Opened the shared trip')}
+    const fresh=!localStorage.getItem(LS);if(fresh){T=o;save();render();setTimeout(mergeTickets,0);fitTrip();toast('Opened the shared trip')}
     else if(confirm('Someone shared their copy of the trip. Merge it into yours? (Cancel keeps yours unchanged.)'))mergeTrip(o)}
   catch(e){toast('That trip link is broken or cut short')}}
 Object.assign(ACT,{
@@ -4785,7 +4810,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   // returns true when this phone has something the server lacks
   async pull(){if(!navigator.onLine)return false;try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
-      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   async flush(skipPull){if(!navigator.onLine||SYNC.busy)return;SYNC.busy=true;

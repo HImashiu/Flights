@@ -156,7 +156,7 @@ function guessKind(s){s=s.toLowerCase();if(/lunch|dinner|breakfast|food|hotpot|d
 
 // airports and rail lines arrive after the page is up; whatever needs them is drawn again once they are here
 function loadData(){const v='?v='+DATAV;
-  fetch('data/ap.json'+v).then(r=>r.json()).then(a=>{for(const x of a)AP.set(x[0],{code:x[0],name:x[1],city:x[2],country:x[3],lat:x[4],lon:x[5]});if(UI.panel||UI.cityView)render()}).catch(()=>{});
+  fetch('data/ap.json'+v).then(r=>r.json()).then(a=>{for(const x of a)AP.set(x[0],{code:x[0],name:x[1],city:x[2],country:x[3],lat:x[4],lon:x[5]});if(UI.panel||UI.cityView)render();mergeTickets()}).catch(()=>{});
   fetch('data/rail.json'+v).then(r=>r.json()).then(d=>{RAILL.push(...railDecode(d.lines||[]));RG=null;RCACHE.clear();drawMap()}).catch(()=>{})}
 function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
@@ -174,7 +174,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
-  render();fitTrip();mobileTab();
+  render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   {const BUILD='__BUILD__';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}

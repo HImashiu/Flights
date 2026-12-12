@@ -1792,3 +1792,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 }
 .lktm sup{font-size:9px;font-weight:800;margin-left:1px;color:#C2410C}
 .intk{font-size:12px;font-weight:600;opacity:.65;white-space:nowrap}
+.lkvia{display:inline;margin-left:6px;font-size:11.5px;font-weight:600;opacity:.7}
+.tkstops{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
+.tkstops span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#EFF6FF;color:#1E40AF;font-size:12px;font-weight:600}
+.wstop{position:absolute;top:6px;bottom:6px;width:2px;border-radius:1px;background:#fff;opacity:.9;pointer-events:none}

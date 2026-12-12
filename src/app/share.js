@@ -21,7 +21,7 @@ function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is no
   toast(`Merged: ${add} new, ${upd} updated`+(newer?'':' · your copy was newer, so your edits were kept'),true)}
 async function readShareHash(){const m=location.hash.match(/#trip=([^&]+)/);if(!m)return;
   try{const o=await unpack(m[1]);history.replaceState(null,'',location.pathname+location.search);
-    const fresh=!localStorage.getItem(LS);if(fresh){T=o;save();render();fitTrip();toast('Opened the shared trip')}
+    const fresh=!localStorage.getItem(LS);if(fresh){T=o;save();render();setTimeout(mergeTickets,0);fitTrip();toast('Opened the shared trip')}
     else if(confirm('Someone shared their copy of the trip. Merge it into yours? (Cancel keeps yours unchanged.)'))mergeTrip(o)}
   catch(e){toast('That trip link is broken or cut short')}}
 Object.assign(ACT,{
@@ -67,7 +67,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   // returns true when this phone has something the server lacks
   async pull(){if(!navigator.onLine)return false;try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
-      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   async flush(skipPull){if(!navigator.onLine||SYNC.busy)return;SYNC.busy=true;
