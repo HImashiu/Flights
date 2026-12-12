@@ -1547,3 +1547,26 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .tgd strong{margin-left:auto;font-size:12.5px;font-variant-numeric:tabular-nums}
 .tgd.cur{background:#FFF4EC}
 .tgnone{padding:8px 18px 8px 88px;font-size:12px;color:#9CA3AF;border-bottom:1px solid #f5f6f7}
+/* ---------- a place opened: photos first ---------- */
+.ecard.placecard{gap:10px;padding:0 0 14px;overflow:auto}
+.pvh{display:flex;align-items:center;gap:8px;padding:12px 10px 0 14px;margin-bottom:-2px}
+.pvh b{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;flex:1;min-width:0}
+.pvh small{font-size:12px;color:#6B7280}
+.pvh .ib{margin-left:auto;flex:none}
+.pvgal{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px;scroll-snap-type:x mandatory}
+.pvgal::-webkit-scrollbar{display:none}
+.pvgal img{flex:none;height:190px;max-width:88%;min-width:60%;object-fit:cover;border-radius:14px;background:#ECEEF1;scroll-snap-align:start}
+.pvgal img:only-child{width:100%;max-width:100%}
+.pvnone{height:110px;margin:0 14px;border-radius:14px;display:grid;place-items:center}
+.pvwhy{margin:0;padding:0 14px;font-size:13.5px;line-height:1.45;color:#1F2937}
+.pvfacts{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}
+.pvfacts span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:8px;background:#F1F2F4;font-size:12px;font-weight:600;color:#1F2937}
+.ecard .gused{padding:0 14px;margin-top:0}
+.pvwhen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px 0;border-top:1px solid #F0F1F3}
+.pvwhen>span{font-size:12.5px;font-weight:700;margin-right:2px}
+.pvwhen>b{font-size:13.5px}
+.pvwhen>button:not(.lnk){height:32px;padding:0 11px;border-radius:9px;border:0;background:#111827;color:#fff;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.pvwhen .lnk{margin-left:auto}
+.pvbtns{display:flex;gap:6px;padding:0 14px;align-items:center}
+.pvbtns a.sec{text-decoration:none;color:#111827;display:inline-flex;align-items:center}
+.wpbig{display:block;width:calc(100% + 28px);margin:-14px -14px 4px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#ECEEF1}

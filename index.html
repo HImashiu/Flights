@@ -1557,6 +1557,29 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .tgd strong{margin-left:auto;font-size:12.5px;font-variant-numeric:tabular-nums}
 .tgd.cur{background:#FFF4EC}
 .tgnone{padding:8px 18px 8px 88px;font-size:12px;color:#9CA3AF;border-bottom:1px solid #f5f6f7}
+/* ---------- a place opened: photos first ---------- */
+.ecard.placecard{gap:10px;padding:0 0 14px;overflow:auto}
+.pvh{display:flex;align-items:center;gap:8px;padding:12px 10px 0 14px;margin-bottom:-2px}
+.pvh b{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;flex:1;min-width:0}
+.pvh small{font-size:12px;color:#6B7280}
+.pvh .ib{margin-left:auto;flex:none}
+.pvgal{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px;scroll-snap-type:x mandatory}
+.pvgal::-webkit-scrollbar{display:none}
+.pvgal img{flex:none;height:190px;max-width:88%;min-width:60%;object-fit:cover;border-radius:14px;background:#ECEEF1;scroll-snap-align:start}
+.pvgal img:only-child{width:100%;max-width:100%}
+.pvnone{height:110px;margin:0 14px;border-radius:14px;display:grid;place-items:center}
+.pvwhy{margin:0;padding:0 14px;font-size:13.5px;line-height:1.45;color:#1F2937}
+.pvfacts{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}
+.pvfacts span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:8px;background:#F1F2F4;font-size:12px;font-weight:600;color:#1F2937}
+.ecard .gused{padding:0 14px;margin-top:0}
+.pvwhen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px 0;border-top:1px solid #F0F1F3}
+.pvwhen>span{font-size:12.5px;font-weight:700;margin-right:2px}
+.pvwhen>b{font-size:13.5px}
+.pvwhen>button:not(.lnk){height:32px;padding:0 11px;border-radius:9px;border:0;background:#111827;color:#fff;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.pvwhen .lnk{margin-left:auto}
+.pvbtns{display:flex;gap:6px;padding:0 14px;align-items:center}
+.pvbtns a.sec{text-decoration:none;color:#111827;display:inline-flex;align-items:center}
+.wpbig{display:block;width:calc(100% + 28px);margin:-14px -14px 4px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#ECEEF1}
 
 </style>
 </head>
@@ -2620,7 +2643,7 @@ function openCard(kind,id,x,y){const c=$('#ccard');let h='';
       ${chips?`<div class="lopts">${chips}</div>`:`<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:20px">${L.v!=null?fmtN(L.v):'—'}</b><span class="k">each${L.est?' · from the fare tables':''}</span></div>`}
       <div style="display:flex;align-items:center;gap:6px">${voters.map(v=>av(v,20)).join('')}<span class="k">${grp?voters.length+' of '+nPeople()+' picked '+pick:esc(L.label||'')}</span><button class="lnk" data-act="panel" data-p="${L.mode==='flight'?'flight':'train'}" data-arg="${a.id}>${b.id}" style="margin-left:auto">Open</button></div>`}
   else if(kind==='wp'){const p=nearById(id);const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];const st=cityStarts()[near.id];const d=UI.day>=st&&UI.day<=st+near.nights?UI.day:st;
-    h=`<div style="display:flex;gap:10px;align-items:flex-start">${p.th?`<img class="wpph" src="${esc(p.th)}" alt="">`:`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:14px">${esc(p.t)}</b><div class="k">${esc(p.d||near.name)}</div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+    h=`${p.th?`<img class="wpbig" src="${esc(p.th.replace(/\/\d+px-/,'/500px-'))}" alt="" onerror="this.src='${esc(p.th)}'">`:''}<div style="display:flex;gap:10px;align-items:flex-start">${p.th?'':`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:15px">${esc(p.t)}</b><div class="k" style="font-size:12.5px;color:#374151">${esc(p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):near.name)}</div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="wpadd" data-wp="${p.id}" data-d="${d}">Add to Day ${d}</button><button class="sec sm" data-act="wpadd" data-wp="${p.id}" data-d="">Save as idea</button></div>`}
   c.innerHTML=h;c.classList.remove('hide');const r=$('#map').getBoundingClientRect();c.style.left=clamp(x+18,10,r.width-360)+'px';c.style.top=clamp(y-60,10,r.height-300)+'px'}
 function closeCard(){$('#ccard').classList.add('hide');if(typeof NEAR!=='undefined'&&NEAR.sel){NEAR.sel=null;drawMap()}}
@@ -2700,7 +2723,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='be378ba50252';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='4f403cfc83ae';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3513,10 +3536,10 @@ ACT.fday=t=>{UI.form.day=t.dataset.d||null;render();const r=$('#side .fdays');if
 
 // ===== views.js =====
 // ---------- item editor (opens on any item, anywhere) ----------
-function openEditor(id,e){UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
+function openEditor(id,e){if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
   // the whole card stays on screen, whatever its height
-  const h=Math.min(c.offsetHeight,innerHeight-80);c.style.top=clamp(y,70,innerHeight-h-10)+'px';
+  const tb=Math.max(70,...['#top','#cats'].map(q=>{const el=$(q);return el&&el.offsetParent?el.getBoundingClientRect().bottom+8:0}));const h=Math.min(c.offsetHeight,innerHeight-tb-10);c.style.top=clamp(y,tb,innerHeight-h-10)+'px';
   const i=T.items.find(v=>v.id===id);if(i)showOnMap(i)}
 // the item comes into view on the map, above the itinerary when it is open
 function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
@@ -3529,6 +3552,7 @@ function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.l
   let tx=r.width/2;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;tx=cl-L>R-cr?(L+cl)/2:(cr+R)/2}
   const ty=(40+r.height-sh)/2;const z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
 function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
+  if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!i._gl&&(i.wiki||i.gp||i.xp))pvGal(i);return}c.classList.remove('placecard');
   const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
   c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${i.local?`<div class="k" style="margin-top:-6px">${esc(i.local)}</div>`:''}
@@ -3751,6 +3775,28 @@ function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$(
   $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=`<span>${ic('layers',14,2.4)}</span>`;$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="panel" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
   $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
+
+// ---------- a place opens as itself: photos, what it is, what to do, when; editing is one tap away ----------
+const PVIEW=['place','food','walk','stay','idea','shop','night'];
+const pvBig=u=>u?u.replace(/\/\d+px-/,'/500px-'):u;
+function placeView(i){const K=KIND[i.kind]||KIND.other,d=dayOfItem(i),c=cityById(i.city),g=i.gp&&typeof GD!=='undefined'&&GD&&GD.P[i.gp],e=eachCost(i);
+  const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...((i._g||[]).map(x=>x.u))])].filter(Boolean);
+  const why=g?g.y:(i.note||i.sub||'');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
+  const facts=[[K.icon,K.n],g&&g.a?['pin',g.a]:c&&!c.travel?['pin',c.name.split(' · ')[0]]:null,g&&g.w&&W[g.w]?['sun','Best in the '+W[g.w]]:null,['clock',i.dur?(i.dur>=60?(i.dur/60).toFixed(i.dur%60?1:0)+' h':i.dur+' min'):''],i.hours?['clock',i.hours]:null,e!=null?['yen',e===0?'Free':fmtN(e)+' each']:g&&g.p?['yen','¥'.repeat(g.p)]:null].filter(f=>f&&f[1]);
+  const days=c&&!c.travel?Array.from({length:Math.max(1,c.nights)},(_,j)=>cityStarts()[c.id]+j):[];
+  const used=g&&GD.days.filter(x=>x.s.some(s=>s[1]===g.id));
+  return `<div class="pvh"><b>${esc(i.title)}</b>${i.local?`<small>${esc(i.local)}</small>`:''}<button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
+  ${ph.length?`<div class="pvgal">${ph.map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">`).join('')}</div>`:`<div class="pvnone" style="background:${K.bg};color:${K.fg}">${ic(K.icon,30,1.6)}</div>`}
+  ${why?`<p class="pvwhy">${esc(why)}</p>`:''}
+  <div class="pvfacts">${facts.map(([n,t])=>`<span>${ic(n,13,2.2)}${esc(t)}</span>`).join('')}</div>
+  ${used&&used.length?`<div class="gused"><span>Part of</span>${used.map(x=>`<button data-act="pvday" data-g="${x.id}"><i style="background:${GTC[x.t]}"></i>${esc(x.n)}</button>`).join('')}</div>`:''}
+  <div class="pvwhen">${d?`<b>${esc(fmtDay(d,{weekday:'long',day:'numeric',month:'short'}))}${i.t?' · '+i.t:''}</b><button class="lnk" data-act="pvundate" data-id="${i.id}">Take off the day</button>`:days.length?`<span>Put on</span>${days.map(n=>`<button data-act="iput" data-id="${i.id}" data-d="${n}">${esc(fmtDay(n,{weekday:'short',day:'numeric'}))}</button>`).join('')}`:'<span class="k">Choose a city to put it on a day</span>'}</div>
+  <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
+async function pvGal(i){i._gl=1;const t=i.wiki||(i.gp&&GD&&GD.P[i.gp]&&GD.P[i.gp].wt)||i.xp;if(!t)return;const q={t,img:(i.photos||[])[0]||''};await exGal(q);i._g=(q.g||[]).slice(0,6);if(UI.edit===i.id&&!UI.emode)renderEditor()}
+Object.assign(ACT,{
+  pvedit:()=>{UI.emode='edit';renderEditor()},
+  pvundate:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(i)change(()=>{i.dOff=null},{text:'took '+i.title+' off its day',ref:i.id})},
+  pvday:t=>{UI.ex=true;UI.view='map';UI.xd='d:'+t.dataset.g;const d=GD.D[t.dataset.g];if(d){UI.xc=GD.C[d.c].co;UI.xg=d.c}ACT.eclose();render();setTimeout(()=>{gShow(true);gFit();drawMap()},80)}});
 
 // ===== explore.js =====
 // ---------- Explore: the best-known places, hidden gems, food and shopping of each trip country, on a sheet over the map ----------
@@ -4042,15 +4088,19 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
   return out}
 
 // ---- a photo card on the map when the pointer rests on a pin ----
-(()=>{let card=null,cur=null;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
+(()=>{let card=null,cur=null,dn=0;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
   const show=(el,o)=>{if(!card){card=document.createElement('div');card.className='ghov';document.body.appendChild(card)}
     card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt=""></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}</span>`;
     const b=el.getBoundingClientRect(),w=260,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';card.style.top=clamp(b.top+b.height/2-90,140,innerHeight-260)+'px';card.classList.add('on')};
-  document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
+  document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt],#ov [data-wp],#ov .ipin[data-item],#ov .xpin[data-item]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
+    // the pin just clicked is already open in its own card
+    if(Date.now()-dn<700||(t.dataset.wp&&typeof NEAR!=='undefined'&&+t.dataset.wp===NEAR.sel)||(t.dataset.item&&t.dataset.item===UI.edit&&!$('#ecard').classList.contains('hide')))return;
     if(t.dataset.gp&&GD){const p=GD.P[t.dataset.gp];if(p)show(t,{img:gImg(p.img,500),n:p.n,y:p.y,tag:GK[p.k][0]+(p.h?' · '+gHours(p.h):'')})}
     else if(t.dataset.gs&&GD){const [r,i]=t.dataset.gs.split(':'),s=GD.R[r]&&GD.R[r].s[+i];if(s)show(t,{img:gImg(s.img,500),n:s.n,y:s.y,tag:s.h})}
+    else if(t.dataset.wp&&typeof nearById==='function'){const p=nearById(t.dataset.wp);if(p)show(t,{img:p.th?p.th.replace(/\/\d+px-/,'/500px-'):'',n:p.t,y:p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):'',tag:'Nearby · click to add'})}
+    else if(t.dataset.item){const i=T.items.find(x=>x.id===t.dataset.item);if(i){const g=i.gp&&GD&&GD.P[i.gp],d=dayOfItem(i);show(t,{img:(i.photos&&i.photos[0]||'').replace(/\/\d+px-/,'/500px-')||(g&&g.img)||'',n:i.title,y:g?g.y:(i.sub||''),tag:(KIND[i.kind]||KIND.other).n+(d?' · '+fmtDay(d,{weekday:'short',day:'numeric'})+(i.t?' '+i.t:''):' · no date yet')})}}
     else if(t.dataset.xt&&EXD){const p=exFind(t.dataset.xt);if(p)show(t,{img:p.img,n:exName(p.t),y:p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):'',tag:XK[p.k]})}});
-  addEventListener('wheel',hide,{passive:true});document.addEventListener('pointerdown',hide)})();
+  addEventListener('wheel',hide,{passive:true});document.addEventListener('pointerdown',()=>{dn=Date.now();hide()})})();
 // ---- the list's cards draw themselves on the map while the pointer rests on them ----
 (()=>{let t=0,ft=0;const set=v=>{if(UI.xh===v)return;UI.xh=v;cancelAnimationFrame(t);t=requestAnimationFrame(drawMap);clearTimeout(ft);
   // resting on a day or route card for a moment brings all of it into view

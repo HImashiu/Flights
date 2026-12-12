@@ -1,8 +1,8 @@
 // ---------- item editor (opens on any item, anywhere) ----------
-function openEditor(id,e){UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
+function openEditor(id,e){if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
   // the whole card stays on screen, whatever its height
-  const h=Math.min(c.offsetHeight,innerHeight-80);c.style.top=clamp(y,70,innerHeight-h-10)+'px';
+  const tb=Math.max(70,...['#top','#cats'].map(q=>{const el=$(q);return el&&el.offsetParent?el.getBoundingClientRect().bottom+8:0}));const h=Math.min(c.offsetHeight,innerHeight-tb-10);c.style.top=clamp(y,tb,innerHeight-h-10)+'px';
   const i=T.items.find(v=>v.id===id);if(i)showOnMap(i)}
 // the item comes into view on the map, above the itinerary when it is open
 function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
@@ -15,6 +15,7 @@ function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.l
   let tx=r.width/2;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;tx=cl-L>R-cr?(L+cl)/2:(cr+R)/2}
   const ty=(40+r.height-sh)/2;const z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
 function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
+  if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!i._gl&&(i.wiki||i.gp||i.xp))pvGal(i);return}c.classList.remove('placecard');
   const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
   c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${i.local?`<div class="k" style="margin-top:-6px">${esc(i.local)}</div>`:''}
@@ -237,3 +238,25 @@ function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$(
   $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=`<span>${ic('layers',14,2.4)}</span>`;$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="panel" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
   $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
+
+// ---------- a place opens as itself: photos, what it is, what to do, when; editing is one tap away ----------
+const PVIEW=['place','food','walk','stay','idea','shop','night'];
+const pvBig=u=>u?u.replace(/\/\d+px-/,'/500px-'):u;
+function placeView(i){const K=KIND[i.kind]||KIND.other,d=dayOfItem(i),c=cityById(i.city),g=i.gp&&typeof GD!=='undefined'&&GD&&GD.P[i.gp],e=eachCost(i);
+  const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...((i._g||[]).map(x=>x.u))])].filter(Boolean);
+  const why=g?g.y:(i.note||i.sub||'');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
+  const facts=[[K.icon,K.n],g&&g.a?['pin',g.a]:c&&!c.travel?['pin',c.name.split(' · ')[0]]:null,g&&g.w&&W[g.w]?['sun','Best in the '+W[g.w]]:null,['clock',i.dur?(i.dur>=60?(i.dur/60).toFixed(i.dur%60?1:0)+' h':i.dur+' min'):''],i.hours?['clock',i.hours]:null,e!=null?['yen',e===0?'Free':fmtN(e)+' each']:g&&g.p?['yen','¥'.repeat(g.p)]:null].filter(f=>f&&f[1]);
+  const days=c&&!c.travel?Array.from({length:Math.max(1,c.nights)},(_,j)=>cityStarts()[c.id]+j):[];
+  const used=g&&GD.days.filter(x=>x.s.some(s=>s[1]===g.id));
+  return `<div class="pvh"><b>${esc(i.title)}</b>${i.local?`<small>${esc(i.local)}</small>`:''}<button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
+  ${ph.length?`<div class="pvgal">${ph.map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">`).join('')}</div>`:`<div class="pvnone" style="background:${K.bg};color:${K.fg}">${ic(K.icon,30,1.6)}</div>`}
+  ${why?`<p class="pvwhy">${esc(why)}</p>`:''}
+  <div class="pvfacts">${facts.map(([n,t])=>`<span>${ic(n,13,2.2)}${esc(t)}</span>`).join('')}</div>
+  ${used&&used.length?`<div class="gused"><span>Part of</span>${used.map(x=>`<button data-act="pvday" data-g="${x.id}"><i style="background:${GTC[x.t]}"></i>${esc(x.n)}</button>`).join('')}</div>`:''}
+  <div class="pvwhen">${d?`<b>${esc(fmtDay(d,{weekday:'long',day:'numeric',month:'short'}))}${i.t?' · '+i.t:''}</b><button class="lnk" data-act="pvundate" data-id="${i.id}">Take off the day</button>`:days.length?`<span>Put on</span>${days.map(n=>`<button data-act="iput" data-id="${i.id}" data-d="${n}">${esc(fmtDay(n,{weekday:'short',day:'numeric'}))}</button>`).join('')}`:'<span class="k">Choose a city to put it on a day</span>'}</div>
+  <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
+async function pvGal(i){i._gl=1;const t=i.wiki||(i.gp&&GD&&GD.P[i.gp]&&GD.P[i.gp].wt)||i.xp;if(!t)return;const q={t,img:(i.photos||[])[0]||''};await exGal(q);i._g=(q.g||[]).slice(0,6);if(UI.edit===i.id&&!UI.emode)renderEditor()}
+Object.assign(ACT,{
+  pvedit:()=>{UI.emode='edit';renderEditor()},
+  pvundate:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(i)change(()=>{i.dOff=null},{text:'took '+i.title+' off its day',ref:i.id})},
+  pvday:t=>{UI.ex=true;UI.view='map';UI.xd='d:'+t.dataset.g;const d=GD.D[t.dataset.g];if(d){UI.xc=GD.C[d.c].co;UI.xg=d.c}ACT.eclose();render();setTimeout(()=>{gShow(true);gFit();drawMap()},80)}});

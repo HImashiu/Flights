@@ -151,15 +151,19 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
   return out}
 
 // ---- a photo card on the map when the pointer rests on a pin ----
-(()=>{let card=null,cur=null;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
+(()=>{let card=null,cur=null,dn=0;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
   const show=(el,o)=>{if(!card){card=document.createElement('div');card.className='ghov';document.body.appendChild(card)}
     card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt=""></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}</span>`;
     const b=el.getBoundingClientRect(),w=260,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';card.style.top=clamp(b.top+b.height/2-90,140,innerHeight-260)+'px';card.classList.add('on')};
-  document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
+  document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt],#ov [data-wp],#ov .ipin[data-item],#ov .xpin[data-item]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
+    // the pin just clicked is already open in its own card
+    if(Date.now()-dn<700||(t.dataset.wp&&typeof NEAR!=='undefined'&&+t.dataset.wp===NEAR.sel)||(t.dataset.item&&t.dataset.item===UI.edit&&!$('#ecard').classList.contains('hide')))return;
     if(t.dataset.gp&&GD){const p=GD.P[t.dataset.gp];if(p)show(t,{img:gImg(p.img,500),n:p.n,y:p.y,tag:GK[p.k][0]+(p.h?' · '+gHours(p.h):'')})}
     else if(t.dataset.gs&&GD){const [r,i]=t.dataset.gs.split(':'),s=GD.R[r]&&GD.R[r].s[+i];if(s)show(t,{img:gImg(s.img,500),n:s.n,y:s.y,tag:s.h})}
+    else if(t.dataset.wp&&typeof nearById==='function'){const p=nearById(t.dataset.wp);if(p)show(t,{img:p.th?p.th.replace(/\/\d+px-/,'/500px-'):'',n:p.t,y:p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):'',tag:'Nearby · click to add'})}
+    else if(t.dataset.item){const i=T.items.find(x=>x.id===t.dataset.item);if(i){const g=i.gp&&GD&&GD.P[i.gp],d=dayOfItem(i);show(t,{img:(i.photos&&i.photos[0]||'').replace(/\/\d+px-/,'/500px-')||(g&&g.img)||'',n:i.title,y:g?g.y:(i.sub||''),tag:(KIND[i.kind]||KIND.other).n+(d?' · '+fmtDay(d,{weekday:'short',day:'numeric'})+(i.t?' '+i.t:''):' · no date yet')})}}
     else if(t.dataset.xt&&EXD){const p=exFind(t.dataset.xt);if(p)show(t,{img:p.img,n:exName(p.t),y:p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):'',tag:XK[p.k]})}});
-  addEventListener('wheel',hide,{passive:true});document.addEventListener('pointerdown',hide)})();
+  addEventListener('wheel',hide,{passive:true});document.addEventListener('pointerdown',()=>{dn=Date.now();hide()})})();
 // ---- the list's cards draw themselves on the map while the pointer rests on them ----
 (()=>{let t=0,ft=0;const set=v=>{if(UI.xh===v)return;UI.xh=v;cancelAnimationFrame(t);t=requestAnimationFrame(drawMap);clearTimeout(ft);
   // resting on a day or route card for a moment brings all of it into view
