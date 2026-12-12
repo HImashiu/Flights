@@ -5,7 +5,7 @@ let EXD=null,EXL=null;
 function exLoad(){fetch('data/explore.json?v='+DATAV).then(r=>r.json()).then(d=>{EXD=d;if(UI.ex){renderExplore();exFit();drawMap()}}).catch(()=>{exLoad.on=0})}
 const XK={gem:'Hidden gems',nature:'Nature',food:'Food',shop:'Shopping',temple:'Temples',city:'City',museum:'Museums',modern:'Modern'};
 const exOn=()=>!!UI.ex&&UI.view==='map'&&!UI.cityView;
-function exCountries(){if(!EXD)return [];const inTrip=[...new Set(T.cities.filter(c=>!c.travel).map(c=>c.country))];return ['China','Japan'].filter(c=>EXD.countries[c]&&(inTrip.includes(c)||!inTrip.length))}
+function exCountries(){const inTrip=[...new Set(T.cities.filter(c=>!c.travel).map(c=>c.country))];return ['China','Japan'].filter(c=>inTrip.includes(c)||!inTrip.some(x=>x==='China'||x==='Japan'))}
 // the trip city this place is close to (within 60 km), and the closest one at all
 function exNear(p,max=60){let best=null,bd=1e9;for(const c of T.cities){if(c.travel||c.lat==null)continue;const d=km(c,p);if(d<bd){bd=d;best=c}}return bd<=max?best:null}
 const exIn=p=>T.items.some(i=>i.xp===p.t||(i.title||'').toLowerCase()===p.t.toLowerCase());
@@ -23,8 +23,10 @@ function exCols(cards,list){const w=($('#xview')||{}).clientWidth||innerWidth,n=
 // ---- the sheet: low (the map), half, high; dragged by its top, or by the wall when the wall is at its top ----
 const XS={snap:'mid',off:0};
 function exFrame(){const ph=innerWidth<=820,top=ph?0:130,H=innerHeight-top;return {ph,top,H,high:ph?54:14,mid:Math.round(H*(ph?.44:.42)),low:H-(ph?212:150)}}
-function exPlace(anim){const el=$('#xview');if(!el)return;const f=exFrame(),y=f[XS.snap]??f.mid;XS.off=y-f.high;
-  el.style.top=(f.top+f.high)+'px';el.style.transition=anim?'':'none';el.style.transform=`translateY(${XS.off}px)`;
+function exPlace(anim){const el=$('#xview');if(!el)return;el.classList.toggle('xdock',gDock());
+  if(gDock()){XS.off=0;el.style.top='';el.style.setProperty('--xoff','0px');el.style.transform='';const sc=el.querySelector('.xsc');if(sc)sc.style.paddingBottom='28px';MAP.obsT=0;clearTimeout(exPlace.t);exPlace.t=setTimeout(drawMap,0);return}
+  const f=exFrame(),y=f[XS.snap]??f.mid;XS.off=y-f.high;
+  el.style.top=(f.top+f.high)+'px';el.style.setProperty('--xoff',XS.off+'px');el.style.transition=anim?'':'none';el.style.transform=`translateY(${XS.off}px)`;
   const sc=el.querySelector('.xsc');if(sc)sc.style.paddingBottom=(XS.off+(f.ph?96:28))+'px';if(!anim)void el.offsetWidth;el.style.transition='';
   MAP.obsT=0;clearTimeout(exPlace.t);exPlace.t=setTimeout(drawMap,anim?330:0)}
 function exSnapTo(s){XS.snap=s;exPlace(true)}
@@ -34,12 +36,16 @@ function renderExplore(){const el=$('#xview');if(!el)return;document.body.classL
   const fresh=el.classList.contains('hide');el.classList.remove('hide');
   if(!el.querySelector('.xsc')){el.innerHTML=`<span class="xgrab" aria-hidden="true"></span><div class="xsc"></div>`;el.dataset.k=''}
   const sc=el.querySelector('.xsc');if(fresh){XS.snap=UI.xo?'mid':(XS.snap||'mid');exPlace(false)}
-  if(!EXD){if(!exLoad.on){exLoad.on=1;exLoad()}sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
-  const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
+  gdLoad();if(!EXD&&!exLoad.on){exLoad.on=1;exLoad()}
+  if(!GD||(!EXD&&UI.xg==='')){sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
+  const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+UI.xdock+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
+  if(UI.xg===undefined||(UI.xg&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
+  if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+key;
+    if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}return}
   if(el.dataset.k!==key||!sc.querySelector('.xpage')){
     const all=EXD.countries[C]||[],list=exList();
     const kinds=Object.keys(XK).filter(k=>all.some(p=>k==='gem'?p.x:p.k===k));const nNear=all.filter(p=>exNear(p)).length;const st0=cityStarts();
-    sc.innerHTML=`<div class="xpage"><div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${EXD.countries[c].length}</small></button>`).join('')}</div>${exShut()}</div>
+    sc.innerHTML=`<div class="xpage">${exHead(cs,C)}
     <div class="xchips">${[['all','All'],...(nNear?[['near','Near your stops']]:[]),...kinds.map(k=>[k,XK[k]])].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="xf" data-k="${k}">${n}</button>`).join('')}</div>
     <div class="xwall">${exCols(list.map(p=>{const n=p.near,st=n?st0[n.id]:0,inT=exIn(p);
       return `<button class="xcard" data-act="xopen" data-xt="${esc(p.t)}" style="--ar:${p.w}/${p.h}"><span class="xph"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">${p.rank<=10&&F==='all'?`<em class="xrk">#${p.rank}</em>`:''}<em class="xq${inT?' on':''}" role="button" data-act="xquick" data-xt="${esc(p.t)}" aria-label="${inT?'Take out of the trip':'Add to the trip'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span>
@@ -89,19 +95,15 @@ function exPins(scr,on,free,placed){if(!exOn()||!EXD)return '';const L=exList();
     h+=`<span class="xpin${exIn(p)?' in':''}${p.x?' gem':''}" style="left:${x}px;top:${y}px" data-act="xopen" data-xt="${esc(p.t)}" aria-label="${esc(exName(p.t))}"><img src="${esc(exSmall(p.img))}" alt="" loading="lazy" decoding="async"></span>`;if(++n>=80)break}
   return h}
 // the open place goes to the middle of the map that the sheet leaves free
-function exFly(p){if(!MAP.el)return;const r=MAP.el.getBoundingClientRect(),f=exFrame(),sheetTop=f.top+f[XS.snap==='high'?'mid':XS.snap]-r.top,padT=f.ph?64:20;
-  const z=clamp(Math.max(MAP.z,13.2),3,16.5),W=256*Math.pow(2,z),[x,y]=wxy(p.lon,p.lat),want=(padT+Math.min(sheetTop,r.height))/2-24;camTo(z,x,y+(r.height/2-want)/W)}
+function exFly(p){if(!MAP.el)return;const F=exFree(),z=clamp(Math.max(MAP.z,13.2),3,16.5),W=256*Math.pow(2,z),[x,y]=wxy(p.lon,p.lat);camTo(z,x-((F.x0+F.x1)/2-F.r.width/2)/W,y-((F.y0+F.y1)/2+30-F.r.height/2)/W)}
 // the list's first places fill the free part of the map
-function exFit(){if(!EXD||!MAP.el||!exOn())return;const L=exList().slice(0,30);if(!L.length)return;const r=MAP.el.getBoundingClientRect(),f=exFrame(),sheetTop=Math.min(r.height,f.top+f[XS.snap]-r.top),padT=f.ph?70:30;
-  const pts=L.map(p=>wxy(p.lon,p.lat)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const w=r.width-60,h=Math.max(120,sheetTop-padT-40),z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1e-9),h/((y1-y0)*256||1e-9))),3,14);const W=256*Math.pow(2,z);
-  const want=(padT+sheetTop)/2;camTo(z,(x0+x1)/2,(y0+y1)/2+(r.height/2-want)/W)}
+function exFit(){if(!EXD||!MAP.el||!exOn())return;if(UI.xg)return gFit();const L=exList().slice(0,30);if(L.length)fitFree(L.map(p=>[p.lat,p.lon]),14)}
 
 Object.assign(ACT,{
-  explore:()=>{UI.ex=!exOn();UI.view='map';UI.xo=null;if(UI.ex&&innerWidth>820){UI.cityView=null;UI.sheet=false;UI.panel=null}render();if(UI.ex)setTimeout(exFit,40)},
-  xc:t=>{UI.xc=t.dataset.k;UI.xo=null;renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit();if(typeof slideInds==='function')requestAnimationFrame(slideInds)},
+  explore:()=>{UI.ex=!exOn();UI.view='map';UI.xo=null;UI.xd=null;UI.xh=null;if(UI.ex&&innerWidth>820){UI.cityView=null;UI.sheet=false;UI.panel=null}render();if(UI.ex)setTimeout(exFit,60)},
+  xc:t=>{UI.xc=t.dataset.k;UI.xo=null;UI.xd=null;UI.xg=gDefault(UI.xc);renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit();if(typeof slideInds==='function')requestAnimationFrame(slideInds)},
   xf:t=>{UI.xf=t.dataset.k;UI.xo=null;renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit()},
-  xopen:t=>{const p=exFind(t.dataset.xt);if(!p)return;UI.xo=p.t;if(XS.snap!=='mid')exSnapTo('mid');exShow();exFly(p);drawMap()},
+  xopen:t=>{const p=exFind(t.dataset.xt);if(!p)return;UI.xo=p.t;if(XS.snap!=='mid'&&!gDock())exSnapTo('mid');exShow();exFly(p);drawMap()},
   xclose:()=>{UI.xo=null;exShow();drawMap()},
   xadd:t=>{const p=exFind(t.dataset.xt);if(p)exAdd(p)},
   xquick:t=>{const p=exFind(t.dataset.xt);if(!p)return;if(!exIn(p))return exAdd(p);
@@ -112,7 +114,7 @@ addEventListener('resize',()=>{if(exOn())exPlace(false)});
 
 // dragging the sheet: by its top bar and header with a finger or the mouse, and by the wall itself when it is scrolled to the top
 (()=>{let d=null;const el=()=>$('#xview');
-  const begin=(y,x,src)=>{const f=exFrame();d={y0:y,x0:x,off0:XS.off,f,on:0,src,last:[[performance.now(),y]]}};
+  const begin=(y,x,src)=>{if(gDock())return;const f=exFrame();d={y0:y,x0:x,off0:XS.off,f,on:0,src,last:[[performance.now(),y]]}};
   const move=(y,x,e)=>{if(!d)return false;const dy=y-d.y0,dx=x-d.x0;
     if(!d.on){if(Math.abs(dy)<6||Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>10)d=null;return false}
       if(d.src==='wall'){const sc=el().querySelector('.xsc');const top=XS.off<=0;if(dy<0&&top){d=null;return false}if(dy>0&&sc.scrollTop>0){d=null;return false}}
@@ -129,4 +131,4 @@ addEventListener('resize',()=>{if(exOn())exPlace(false)});
   document.addEventListener('mousedown',e=>{const t=e.target;if(!t.closest||!t.closest('#xview .xgrab,#xview .xhd,#xview .xplh')||t.closest('button,a'))return;begin(e.clientY,e.clientX,'top');e.preventDefault()});
   document.addEventListener('mousemove',e=>{if(d)move(e.clientY,e.clientX,null)});document.addEventListener('mouseup',end);
   // a tap on the bar steps the sheet: low → half → high → half
-  document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#xview .xgrab'))return;exSnapTo(XS.snap==='low'?'mid':XS.snap==='mid'?'high':'mid')})})();
+  document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#xview .xgrab')||gDock())return;exSnapTo(XS.snap==='low'?'mid':XS.snap==='mid'?'high':'mid')})})();

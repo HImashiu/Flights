@@ -1,0 +1,307 @@
+# Explore guide: China. One place per line: kind|Name|Wikipedia title or -|Area|lat,lon|best time|hours|why
+# kinds: sight temple museum view nature food night shop gem exp hotel. Times: am pm eve night any.
+# Wikipedia gives the photo and corrects the position when a title is set.
+# @day type|Title|HH:MM Place > HH:MM Place ...|What the day is about
+# @route id|From|To|Title|mode|duration|blurb, then >Stop|Wiki|lat,lon|why|how long, optional @path lat,lon;...
+
+= beijing|Beijing|China|39.9042,116.4074|Capital of six centuries: the Forbidden City, hutong lanes, Peking duck and the Great Wall an hour away.
+sight|Forbidden City|Forbidden City|Dongcheng|39.9163,116.3972|am|4|The largest palace complex on earth, 980 buildings. Enter at the Meridian Gate, leave by the north gate. Tickets open 7 days ahead, passport needed.
+sight|Tiananmen Square|Tiananmen Square|Dongcheng|39.9055,116.3976|am|1|The vast square at the centre of Beijing. Flag raising at sunrise; passport check at the entrance.
+view|Jingshan Park|Jingshan Park|Dongcheng|39.9254,116.3961|am|1|Climb the hill behind the palace for the whole sea of golden roofs. Best right after the Forbidden City.
+temple|Temple of Heaven|Temple of Heaven|Dongcheng|39.8822,116.4066|am|3|Ming altar where emperors prayed for harvests. The park around it fills with tai chi, singing and cards in the morning.
+sight|Summer Palace|Summer Palace|Haidian|39.9999,116.2755|am|4|Imperial lake garden: the painted Long Corridor, the Marble Boat, a dragon boat across Kunming Lake.
+sight|Mutianyu Great Wall|Mutianyu|Huairou|40.4319,116.5704|am|6|Restored wall with 23 watchtowers over forest. Cable car up, toboggan down. Far calmer than Badaling.
+nature|Jiankou Great Wall|Jiankou|Huairou|40.4497,116.5172|am|7|Wild, crumbling wall on razor ridges: the most dramatic photos. A real hike, go with a guide.
+sight|Jinshanling Great Wall|Jinshanling|Hebei|40.6766,117.2440|am|6|Half-restored stretch with long views of broken towers. Quiet, superb at sunset.
+gem|Simatai at night|Simatai|Miyun|40.6560,117.2700|eve|5|The only stretch of wall open after dark, lit above the Gubei Water Town.
+temple|Lama Temple|Yonghe Temple|Dongcheng|39.9476,116.4171|am|1.5|A living Tibetan Buddhist temple. The last hall holds an 18 m Maitreya carved from one sandalwood tree.
+temple|Confucius Temple|Beijing Temple of Confucius|Dongcheng|39.9459,116.4129|am|1|Cypress courtyards and stone tablets of imperial exam graduates, two minutes from the Lama Temple.
+sight|Beihai Park|Beihai Park|Xicheng|39.9254,116.3893|pm|2|Lake park around the White Dagoba. Rent a pedal boat and drift toward the Nine-Dragon Wall.
+night|Houhai and Shichahai|Houhai|Xicheng|39.9405,116.3866|eve|2|Lakeside bars and live music. Cross the Silver Ingot Bridge and walk the lake loop at dusk.
+gem|Nanluoguxiang|Nanluoguxiang|Dongcheng|39.9369,116.4031|pm|1.5|800-year-old hutong lane. Duck into Mao'er and Ju'er hutongs either side for the quiet, lived-in version.
+gem|Wudaoying Hutong|-|Dongcheng|39.9489,116.4106|pm|1|Small cafés, vintage and design shops in a hutong behind the Lama Temple.
+sight|Drum and Bell Towers|Drum Tower and Bell Tower of Beijing|Dongcheng|39.9405,116.3953|pm|1|Drummers play on the hour. The square between the towers is where the neighbourhood hangs out at dusk.
+museum|National Museum of China|National Museum of China|Dongcheng|39.9050,116.4012|pm|3|From neolithic jade to Qing porcelain. Free with a passport, book the day before.
+museum|Capital Museum|Capital Museum|Xicheng|39.9056,116.3416|pm|2|Beijing's own story, bronzes and a gallery of opera costumes. Usually quiet.
+exp|798 Art District|798 Art Zone|Chaoyang|39.9841,116.4955|pm|3|Bauhaus factory halls turned into galleries; UCCA is the anchor. Good coffee and bookshops between.
+sight|Olympic Park at night|Beijing National Stadium|Chaoyang|39.9929,116.3965|eve|1.5|The Bird's Nest and the Water Cube lit up after dark.
+temple|Old Summer Palace|Old Summer Palace|Haidian|40.0080,116.2980|pm|2.5|Ruins of the European palaces in a huge lotus park, best in July when the lotus is in flower.
+nature|Fragrant Hills|Fragrant Hills|Haidian|39.9920,116.1880|am|3|Wooded hills on the west edge with temples, a chairlift and city views.
+temple|Tanzhe Temple|Tanzhe Temple|Mentougou|39.9028,116.0314|am|3|1,700-year-old mountain temple older than Beijing itself; a café now sits inside.
+gem|Cuandixia|Cuandixia|Mentougou|39.9970,115.6320|am|6|A Ming-era stone village on a mountainside two hours west. Stay overnight for the silence.
+exp|Universal Beijing Resort|Universal Beijing Resort|Tongzhou|39.8542,116.6788|am|10|Kung Fu Panda Land, the Wizarding World and Transformers. A whole day.
+exp|Peking opera at Huguang Guild Hall|Huguang Guild Hall|Xicheng|39.8870,116.3767|eve|1.5|Wooden 1807 theatre with nightly shows and English captions.
+exp|The Legend of Kung Fu show|-|Dongcheng|39.8930,116.4220|eve|1.5|Nightly kung fu stage show at the Red Theatre.
+night|Sanlitun|Sanlitun|Chaoyang|39.9346,116.4547|night|3|Bars, clubs and the Taikoo Li shopping blocks; the city's night centre.
+night|Qianmen and Dashilar|Zhengyangmen|Dongcheng|39.8960,116.3977|eve|1.5|Restored shopping street lit at night; the Dashilar lanes beside it are older and better.
+shop|Panjiayuan Antique Market|Panjiayuan antique market|Chaoyang|39.8724,116.4609|am|2|Flea market of antiques, jade and Mao-era curios. Saturday morning is liveliest.
+shop|Wangfujing|Wangfujing|Dongcheng|39.9113,116.4103|eve|2|Main shopping street and malls, a short walk from the palace.
+shop|SKP Beijing|-|Chaoyang|39.9095,116.4746|pm|2|China's top luxury department store; the SKP-S floors are part art show.
+view|CITIC Tower|China Zun|Chaoyang|39.9122,116.4618|eve|1|Beijing's tallest tower. The CBD skyline at dusk from the top floors.
+food|Siji Minfu by the palace|-|Dongcheng|39.9269,116.4031|eve|1.5|Peking duck with a view of the Forbidden City moat. Queue numbers by app. ¥¥
+food|Da Dong|-|Dongcheng|39.9330,116.4290|eve|1.5|Lean, crisp roast duck and elegant plates. ¥¥¥
+food|Jing Zun Peking Duck|-|Dongcheng|39.9380,116.4310|eve|1.5|Local favourite duck house with a terrace. ¥¥
+food|Huguosi snack street|-|Xicheng|39.9366,116.3732|am|1|Old Beijing breakfast: douzhi, jiaoquan, aiwowo, sesame cakes. ¥
+food|Mr Shi's Dumplings|-|Xicheng|39.9375,116.3956|pm|1|Handmade dumplings near Houhai for a few yuan. ¥
+food|Jubaoyuan copper-pot hotpot|-|Xicheng|39.9310,116.3770|eve|1.5|Old Beijing mutton hotpot in charcoal copper pots. ¥¥
+food|King's Joy|-|Dongcheng|39.9467,116.4161|pm|2|Three-Michelin-star vegetarian by the Lama Temple. ¥¥¥¥
+food|Ghost Street (Guijie)|-|Dongcheng|39.9405,116.4300|night|1.5|A kilometre of red-lantern restaurants open late; spicy crayfish is the thing. ¥¥
+gem|Temple of Heaven at 6am|-|Dongcheng|39.8810,116.4100|am|1.5|Arrive at opening: kites, group singing, ballroom dancing and tai chi under the cypresses.
+hotel|Aman Summer Palace|-|Haidian|39.9989,116.2700|any|0|Pavilions beside the Summer Palace with a private gate into it. ¥¥¥¥
+hotel|The Peninsula Beijing|-|Dongcheng|39.9147,116.4136|any|0|By Wangfujing, a walk from the Forbidden City. ¥¥¥¥
+hotel|Rosewood Beijing|-|Chaoyang|39.9150,116.4570|any|0|CBD luxury with one of the city's best restaurant floors. ¥¥¥¥
+hotel|The Temple Hotel|-|Dongcheng|39.9295,116.4010|any|0|Boutique rooms inside a restored temple near the palace. ¥¥¥
+hotel|The Orchid|-|Dongcheng|39.9417,116.3960|any|0|Courtyard hotel in a hutong with a rooftop over the Drum Tower. ¥¥
+hotel|Novotel Peace Beijing|-|Dongcheng|39.9150,116.4140|any|0|Reliable mid-range on Wangfujing. ¥¥
+@day classic|The imperial axis|07:30 Tiananmen Square > 08:30 Forbidden City > 12:30 Jingshan Park > 14:00 Beihai Park > 16:30 Nanluoguxiang > 19:00 Siji Minfu by the palace|The city's spine in one walk from south to north, ending with Peking duck by the palace moat.
+@day nature|Great Wall day|07:30 Mutianyu Great Wall > 16:00 Jing Zun Peking Duck|Leave by car at 7, cable car up, walk east to tower 23, toboggan down. Back in town for duck.
+@day nature|Wild wall hike|07:00 Jiankou Great Wall > 15:00 Mutianyu Great Wall|The classic ridge hike from wild Jiankou to restored Mutianyu. Needs a guide and good shoes.
+@day morning|Ideal morning|06:30 Temple of Heaven at 6am > 08:30 Lama Temple > 10:00 Confucius Temple > 11:00 Wudaoying Hutong|Beijing at its most local, then incense and courtyards before the crowds.
+@day afternoon|Ideal afternoon|13:00 Summer Palace > 16:30 Old Summer Palace|A long, slow lake afternoon in the imperial gardens; lotus season in July.
+@day evening|Ideal evening|17:30 Drum and Bell Towers > 18:30 Houhai and Shichahai > 19:30 Mr Shi's Dumplings > 21:00 Nanluoguxiang|Hutongs at dusk, the lake lit up, dumplings, a late lane walk.
+@day night|Night out|19:00 Ghost Street (Guijie) > 21:30 Sanlitun|Crayfish and beer on Ghost Street, then bars in Sanlitun.
+@day art|Art and design|10:00 798 Art District > 14:00 SKP Beijing > 17:30 CITIC Tower|Galleries in old factories, a department store that is half art show, then the skyline.
+@day culture|Opera and old trades|09:00 Panjiayuan Antique Market > 12:30 Qianmen and Dashilar > 15:00 National Museum of China > 19:30 Peking opera at Huguang Guild Hall|Antiques, old shopping lanes, the national collection and a night at the opera.
+@day nature|Western hills|08:30 Fragrant Hills > 13:00 Tanzhe Temple|Forest paths and a mountain temple older than the city.
+@day family|Universal Studios|09:00 Universal Beijing Resort|A full park day, best on a weekday.
+
+= shanghai|Shanghai|China|31.2304,121.4737|Art Deco Bund facing a sci-fi skyline, plane-tree lanes, soup dumplings and some of Asia's best bars.
+sight|The Bund|The Bund|Huangpu|31.2400,121.4900|eve|2|Colonial waterfront facing Pudong's towers. Come at dusk and stay for the lights.
+view|Shanghai Tower|Shanghai Tower|Pudong|31.2335,121.5055|eve|1.5|China's tallest building; the 118th floor deck and the new deck opened in 2026.
+view|Oriental Pearl Tower|Oriental Pearl Tower|Pudong|31.2417,121.4947|eve|1.5|The retro pink TV tower, with a glass-floor ring.
+view|Shanghai World Financial Center|Shanghai World Financial Center|Pudong|31.2346,121.5036|eve|1|The bottle opener; a glass skywalk 474 m up.
+sight|Yu Garden|Yu Garden|Huangpu|31.2272,121.4921|am|2|Ming garden of rockeries, ponds and carp beside the zigzag teahouse. Come at opening.
+gem|Old City lanes|-|Huangpu|31.2230,121.4880|am|1|The lanes south of Yu Garden: wet markets, laundry poles, mahjong, real life.
+sight|Former French Concession|French concession of Shanghai|Xuhui|31.2100,121.4500|pm|3|Plane-tree streets, villas and cafés. Walk Wukang, Anfu and Yongkang roads.
+gem|Wukang Mansion|Normandie Apartments|Xuhui|31.2056,121.4371|pm|0.5|The flatiron Art Deco block at the end of Wukang Road.
+sight|Tianzifang|Tianzifang|Huangpu|31.2087,121.4693|pm|1.5|A maze of shikumen lanes with studios and small shops.
+sight|Xintiandi|Xintiandi|Huangpu|31.2195,121.4747|eve|1.5|Restored stone-gate houses full of restaurants and bars.
+temple|Jing'an Temple|Jing'an Temple|Jing'an|31.2235,121.4456|pm|1|A golden temple among skyscrapers.
+temple|Jade Buddha Temple|Jade Buddha Temple|Putuo|31.2420,121.4430|am|1|Two Burmese jade Buddhas and a vegetarian noodle hall.
+museum|Shanghai Museum East|-|Pudong|31.2090,121.5450|pm|3|The huge new east branch (2024): bronzes, ceramics, calligraphy.
+museum|Power Station of Art|Power Station of Art|Huangpu|31.2027,121.4947|pm|2|Contemporary art in a former power plant with a chimney thermometer.
+museum|West Bund Museum|-|Xuhui|31.1730,121.4610|pm|2|Shows with the Centre Pompidou on the riverside.
+museum|Long Museum West Bund|Long Museum|Xuhui|31.1770,121.4620|pm|2|Concrete vaults of contemporary Chinese art.
+nature|West Bund riverside|-|Xuhui|31.1800,121.4650|eve|1.5|Kilometres of riverside paths, old cranes and a skate park. Sunset.
+sight|Nanjing Road|Nanjing Road|Huangpu|31.2350,121.4750|eve|1.5|Neon pedestrian street from People's Square to the Bund.
+shop|West Nanjing Road malls|-|Jing'an|31.2290,121.4500|pm|2|Plaza 66, HKRI Taikoo Hui, Reel: Shanghai's luxury mile.
+shop|Starbucks Reserve Roastery|-|Jing'an|31.2287,121.4498|pm|1|One of the largest coffee roasteries in the world.
+shop|TX Huaihai|-|Huangpu|31.2190,121.4730|pm|1|Youth-culture mall with pop-ups and art.
+gem|Columbia Circle|-|Changning|31.2030,121.4290|pm|1.5|A 1920s country club turned design campus with a pool and cafés.
+gem|Duolun Road|Duolun Road|Hongkou|31.2650,121.4840|pm|1.5|Literary street of Lu Xun's era with old bookshops.
+gem|1933 Old Millfun|1933 Old Millfun|Hongkou|31.2560,121.4990|pm|1|Concrete slaughterhouse full of ramps and bridges.
+gem|Jewish Refugees Museum|Shanghai Jewish Refugees Museum|Hongkou|31.2570,121.5130|pm|1.5|Ohel Moishe synagogue and the lanes of the wartime ghetto.
+nature|Century Park|Century Park (Shanghai)|Pudong|31.2160,121.5510|am|2|Big lake park; rent a bike.
+nature|Chenshan Botanical Garden|Chenshan Botanical Garden|Songjiang|31.0790,121.1830|am|3|A garden in a quarry pit and huge glasshouses.
+gem|Zhujiajiao Water Town|Zhujiajiao|Qingpu|31.1100,121.0560|am|4|Canal town with stone bridges, an hour out on metro line 17.
+exp|Shanghai Disneyland|Shanghai Disneyland Park|Pudong|31.1440,121.6570|am|10|Tron coaster and Zootopia land.
+exp|Huangpu night cruise|-|Huangpu|31.2420,121.4910|night|1|Boat from Shiliupu wharf past both lit skylines.
+exp|ERA acrobatics show|-|Jing'an|31.2380,121.4560|eve|1.5|Shanghai Circus World's acrobatics show.
+night|Speak Low|-|Xuhui|31.2120,121.4580|night|2|Speakeasy behind a bar-tools shop; regularly among Asia's best bars.
+night|Flair Rooftop|-|Pudong|31.2370,121.5010|night|1.5|Ritz-Carlton rooftop eye to eye with the Pearl Tower.
+night|Bar Rouge|-|Huangpu|31.2400,121.4890|night|2|Terrace bar on the Bund.
+food|Jia Jia Tang Bao|-|Huangpu|31.2370,121.4700|am|1|Soup dumplings; get the crab ones. ¥
+food|Yang's Fried Dumplings|-|Huangpu|31.2340,121.4740|pm|0.5|Shengjian bao with crisp bottoms; bite carefully. ¥
+food|Lao Zheng Xing|-|Huangpu|31.2350,121.4790|eve|1.5|Shanghainese classics since 1862: red-braised pork, river shrimp. ¥¥
+food|Fu 1088|-|Changning|31.2200,121.4310|eve|2|Shanghainese in a 1930s villa. ¥¥¥
+food|Ultraviolet by Paul Pairet|-|Huangpu|31.2300,121.4800|eve|3|Ten seats, a multisensory tasting menu, three stars. ¥¥¥¥
+food|Lost Heaven|-|Huangpu|31.2330,121.4880|eve|1.5|Yunnan food in a lantern-lit house by the Bund. ¥¥
+food|Wujiang Road food street|-|Jing'an|31.2290,121.4590|eve|1|Street snacks off West Nanjing Road. ¥
+food|A Niang scallion noodles|-|Huangpu|31.2110,121.4720|am|0.5|Tiny shop, scallion oil noodles and yellow croaker noodles. ¥
+hotel|The Peninsula Shanghai|-|Huangpu|31.2430,121.4880|any|0|On the Bund with a rooftop facing Pudong. ¥¥¥¥
+hotel|Bulgari Shanghai|-|Jing'an|31.2460,121.4840|any|0|By Suzhou Creek, a terrace over the Bund. ¥¥¥¥
+hotel|Fairmont Peace Hotel|Peace Hotel|Huangpu|31.2400,121.4870|any|0|The Art Deco icon on the Bund, with the old jazz band. ¥¥¥
+hotel|Park Hyatt Shanghai|-|Pudong|31.2346,121.5036|any|0|From floor 79 of the bottle opener. ¥¥¥¥
+hotel|The Middle House|-|Jing'an|31.2290,121.4520|any|0|Piero Lissoni design hotel in Jing'an. ¥¥¥
+hotel|Ascott Huaihai Road|-|Huangpu|31.2190,121.4710|any|0|Serviced flats in the centre, good for three. ¥¥
+@day classic|First day in Shanghai|08:30 Yu Garden > 10:30 Old City lanes > 12:00 Jia Jia Tang Bao > 14:00 Former French Concession > 17:30 The Bund > 19:30 Lost Heaven > 21:00 Huangpu night cruise|Old town, plane trees, the Bund at dusk and both skylines from the river.
+@day evening|Ideal evening: two skylines|17:00 The Bund > 18:30 Shanghai Tower > 20:00 Lao Zheng Xing > 21:30 Flair Rooftop|Golden hour on the Bund, the view from 546 m, Shanghainese dinner, a rooftop drink.
+@day afternoon|Ideal afternoon under the plane trees|13:00 Wukang Mansion > 14:00 Former French Concession > 16:00 Columbia Circle > 18:00 Tianzifang|The slow Shanghai: villas, cafés and lanes.
+@day art|West Bund art and riverside|10:00 Power Station of Art > 12:30 Long Museum West Bund > 14:30 West Bund Museum > 17:00 West Bund riverside|Three big museums and a sunset walk by the river.
+@day nature|Water town and gardens|08:30 Zhujiajiao Water Town > 14:00 Chenshan Botanical Garden|Canals and stone bridges, then a garden in an old quarry.
+@day night|Night out|19:00 Xintiandi > 21:00 Speak Low > 23:00 Bar Rouge|Dinner in the stone-gate lanes, a hidden bar, the Bund terrace late.
+@day food|Eat Shanghai|08:30 A Niang scallion noodles > 11:00 Yang's Fried Dumplings > 13:00 Wujiang Road food street > 19:00 Fu 1088|Noodles, dumplings, street snacks, then a villa dinner.
+@day history|Hongkou, the old north|10:00 Duolun Road > 12:00 1933 Old Millfun > 14:00 Jewish Refugees Museum > 17:00 The Bund|Lu Xun's streets, a concrete maze and the wartime refugee quarter.
+@day rainy|Rainy day|10:00 Shanghai Museum East > 14:00 Jade Buddha Temple > 15:30 Jing'an Temple > 16:30 Starbucks Reserve Roastery > 19:00 ERA acrobatics show|All indoors, ending with the acrobats.
+
+= suzhou|Suzhou|China|31.2989,120.5853|Classical gardens and canals, 25 minutes from Shanghai by train.
+sight|Humble Administrator's Garden|Humble Administrator's Garden|Gusu|31.3240,120.6260|am|2|The largest classical garden; UNESCO. Go at opening.
+sight|Lingering Garden|Lingering Garden|Gusu|31.3170,120.5890|am|1.5|Corridors framing rock and water, room after room.
+gem|Master of the Nets Garden|Master of the Nets Garden|Gusu|31.2990,120.6290|eve|1|Small and perfect; evening music performances in summer.
+museum|Suzhou Museum|Suzhou Museum|Gusu|31.3230,120.6280|pm|1.5|I. M. Pei's white-and-grey museum next to the Humble Administrator's Garden.
+sight|Pingjiang Road|Pingjiang Road|Gusu|31.3150,120.6340|eve|1.5|Canal street with teahouses and pingtan ballad singing.
+sight|Tiger Hill|Tiger Hill, Suzhou|Gusu|31.3370,120.5770|am|2|The leaning pagoda of Suzhou.
+gem|Tongli|Tongli|Wujiang|31.1600,120.7230|am|4|Quieter water town south of the city.
+food|Song He Lou|-|Gusu|31.3110,120.6200|eve|1.5|Squirrel-shaped mandarin fish, the Suzhou classic. ¥¥
+@day classic|Suzhou in a day|08:30 Humble Administrator's Garden > 10:30 Suzhou Museum > 13:00 Lingering Garden > 16:00 Pingjiang Road > 18:30 Song He Lou > 20:00 Master of the Nets Garden|Gardens, Pei's museum, canals and a garden by night.
+
+= hangzhou|Hangzhou|China|30.2741,120.1551|West Lake, tea villages and temples carved into rock, 45 minutes from Shanghai.
+nature|West Lake|West Lake|Xihu|30.2460,120.1500|am|4|The lake of a thousand poems. Walk or cycle, or take a small boat.
+temple|Lingyin Temple|Lingyin Temple|Xihu|30.2410,120.0970|am|2.5|Buddhas carved into Feilai Feng cliff, and one of China's great temples.
+nature|Longjing tea village|Longjing tea|Xihu|30.2250,120.1250|pm|2|Terraced tea hills; tea with a farming family.
+view|Leifeng Pagoda|Leifeng Pagoda|Xihu|30.2310,120.1490|eve|1|Sunset over the lake from the pagoda.
+sight|Su Causeway|Su Causeway|Xihu|30.2470,120.1380|am|1.5|Willow causeway across the lake.
+food|Lou Wai Lou|-|Xihu|30.2540,120.1470|pm|1.5|Dongpo pork and West Lake vinegar fish since 1848. ¥¥
+hotel|Amanfayun|Amanfayun|Xihu|30.2390,120.0960|any|0|A village of tea-farmer houses beside Lingyin. ¥¥¥¥
+hotel|Four Seasons Hangzhou at West Lake|-|Xihu|30.2550,120.1400|any|0|Lakeside gardens. ¥¥¥¥
+@day nature|West Lake and tea|08:00 Su Causeway > 10:00 Lingyin Temple > 13:30 Longjing tea village > 16:00 Lou Wai Lou > 18:00 Leifeng Pagoda|Lake morning, temple cliffs, tea hills, sunset pagoda.
+
+= chongqing|Chongqing|China|29.5630,106.5516|A mountain megacity on two rivers: monorails through buildings, 8D streets, the fiercest hotpot in China.
+sight|Hongya Cave|Hongyadong|Yuzhong|29.5630,106.5790|night|1.5|Eleven floors of stilt houses glowing gold over the Jialing River. Come after dark.
+exp|Yangtze River Cableway|Yangtze River Cableway|Yuzhong|29.5560,106.5880|eve|1|The 1987 cable car across the Yangtze; queue early or late.
+gem|Liziba monorail station|Liziba station|Yuzhong|29.5530,106.5310|pm|1|The monorail runs through an apartment block. Explore the stair alleys around it too.
+view|Raffles City Crystal|Raffles City Chongqing|Yuzhong|29.5710,106.5870|eve|1.5|A horizontal skyscraper with a glass-floor deck where the two rivers meet.
+view|Nanshan One Tree viewpoint|-|Nan'an|29.5460,106.6060|night|1.5|The classic night panorama of the whole peninsula.
+sight|Jiefangbei|Jiefangbei|Yuzhong|29.5578,106.5770|eve|1|Liberation Monument in the neon heart of downtown.
+sight|Ciqikou old town|Ciqikou, Chongqing|Shapingba|29.5800,106.4500|am|2.5|Old river port with snacks, teahouses and Sichuan opera.
+museum|Three Gorges Museum|Three Gorges Museum|Yuzhong|29.5615,106.5500|pm|2|The story of the gorges, the river and the dam.
+sight|People's Assembly Hall|Chongqing People's Auditorium|Yuzhong|29.5630,106.5520|pm|0.5|Temple-of-Heaven-style hall facing the museum.
+gem|Shibati|-|Yuzhong|29.5540,106.5760|eve|1.5|The rebuilt Eighteen Steps quarter: layered lanes from the hilltop down to the river.
+gem|Kuixing Building|-|Yuzhong|29.5590,106.5730|pm|0.5|Its 22nd floor is a street: the 8D city in one building.
+gem|Huangjueping Graffiti Street|Huangjueping|Jiulongpo|29.4990,106.5240|pm|1.5|Whole buildings painted by the art academy's students.
+nature|Eling Park|Eling Park|Yuzhong|29.5530,106.5390|am|1.5|Hilltop park with a tower and a 360-degree view.
+nature|Wulong Karst|Wulong Karst|Wulong|29.4380,107.8000|am|8|Three Natural Bridges and Furong Cave; a long day trip, better as an overnight.
+nature|Dazu Rock Carvings|Dazu Rock Carvings|Dazu|29.7560,105.7030|am|6|UNESCO Buddhist carvings at Baodingshan, painted and huge.
+nature|Jinyun Mountain|Jinyun Mountain|Beibei|29.8350,106.3880|am|4|Forested peaks, old temples and hot springs in the north.
+exp|Two Rivers night cruise|-|Yuzhong|29.5620,106.5800|night|1.5|Boat from Chaotianmen under the lit skyline.
+night|Nanbin Road|-|Nan'an|29.5520,106.5880|night|1.5|Riverside promenade facing the peninsula lights.
+gem|Longmenhao Old Street|-|Nan'an|29.5560,106.5860|eve|1|Old river street with stair lanes, under the cableway.
+shop|Jiefangbei pedestrian streets|-|Yuzhong|29.5578,106.5775|eve|1.5|Malls and neon around the monument.
+shop|Guanyinqiao|-|Jiangbei|29.5750,106.5340|eve|1.5|Giant shopping plaza north of the river.
+food|Pipayuan Hotpot|-|Nan'an|29.5490,106.6010|night|2|A hillside hotpot hall with thousands of seats and the skyline below. ¥¥
+food|Qin Ma Hotpot|-|Yuzhong|29.5600,106.5740|eve|1.5|Classic beef-tallow Chongqing hotpot; ask for yuanyang if unsure. ¥¥
+food|Huashi xiaomian|-|Yuzhong|29.5580,106.5720|am|0.5|Chongqing small noodles with peas and minced pork for breakfast. ¥
+food|Bayi Road snack street|-|Yuzhong|29.5560,106.5770|eve|1|Suanla fen, skewers, grilled fish. ¥
+hotel|Niccolo Chongqing|-|Yuzhong|29.5590,106.5700|any|0|High above Jiefangbei with river views. ¥¥¥
+hotel|InterContinental Raffles City|-|Yuzhong|29.5710,106.5870|any|0|In the Crystal towers at the confluence. ¥¥¥
+hotel|Atour Hotel Jiefangbei|-|Yuzhong|29.5570,106.5760|any|0|Clean, central mid-range. ¥¥
+@day classic|First day: the 8D city|09:00 Huashi xiaomian > 10:00 Kuixing Building > 11:00 Liziba monorail station > 13:00 Three Gorges Museum > 15:00 Shibati > 17:00 Yangtze River Cableway > 19:00 Qin Ma Hotpot > 21:00 Hongya Cave|Noodles, the building with a street on floor 22, the monorail, the cableway, hotpot, the golden stilt houses.
+@day evening|Ideal evening: the skyline|17:30 Raffles City Crystal > 19:00 Hongya Cave > 20:30 Two Rivers night cruise > 22:00 Nanshan One Tree viewpoint|The confluence from above, then the city lit from the river and from the mountain.
+@day afternoon|Ideal afternoon: old port and art|13:00 Ciqikou old town > 16:00 Huangjueping Graffiti Street|Teahouses and snacks, then painted streets.
+@day nature|Nature day: Wulong|07:00 Wulong Karst|Three Natural Bridges and the cave. Leave early or stay the night.
+@day culture|Dazu carvings|08:00 Dazu Rock Carvings > 16:00 Eling Park|A day of painted Buddhist cliffs, back for the sunset view.
+@day night|Night out and hotpot|19:00 Pipayuan Hotpot > 21:30 Nanbin Road > 22:30 Longmenhao Old Street|Hillside hotpot, then the riverfront lights.
+
+= chengdu|Chengdu|China|30.5728,104.0668|Pandas, teahouses and Sichuan food, 1 hour from Chongqing by train.
+nature|Panda Base|Chengdu Research Base of Giant Panda Breeding|Chenghua|30.7330,104.1460|am|3|Pandas, best from 7:30 to 10 while they eat.
+sight|Kuanzhai Alley|Kuanzhai Alley|Qingyang|30.6700,104.0560|pm|1.5|Qing-era lanes restored with tea and snacks.
+temple|Wenshu Monastery|Wenshu Monastery|Qingyang|30.6750,104.0730|am|1.5|Working monastery with a teahouse and vegetarian kitchen.
+gem|Heming teahouse, People's Park|People's Park (Chengdu)|Qingyang|30.6590,104.0570|pm|1.5|Bamboo chairs, jasmine tea and ear cleaners.
+exp|Sichuan opera face changing|-|Qingyang|30.6700,104.0560|eve|1.5|Masks change in a blink at Shufeng Yayun.
+nature|Mount Qingcheng|Mount Qingcheng|Dujiangyan|30.9000,103.5700|am|6|Taoist mountain of forest paths and temples.
+food|Chen Mapo Tofu|-|Qingyang|30.6750,104.0600|eve|1|Where mapo tofu began. ¥
+@day classic|Chengdu in a day|07:30 Panda Base > 12:00 Wenshu Monastery > 14:30 Heming teahouse, People's Park > 17:00 Kuanzhai Alley > 19:00 Chen Mapo Tofu > 20:30 Sichuan opera face changing|Pandas at breakfast, tea, lanes, mapo tofu, the face-changers.
+
+= hongkong|Hong Kong|China|22.3193,114.1694|Harbour, peaks and islands: dim sum, trams and hikes that start at the end of a metro line.
+view|Victoria Peak|Victoria Peak|Central|22.2759,114.1455|eve|2|Peak Tram up, then the flat Lugard Road loop for the best view in the city.
+exp|Star Ferry|Star Ferry|Tsim Sha Tsui|22.2939,114.1680|eve|0.5|Ten-minute harbour crossing since 1888, for a few dollars.
+view|Tsim Sha Tsui Promenade|Avenue of Stars, Hong Kong|Tsim Sha Tsui|22.2930,114.1730|night|1|The skyline across the water; Symphony of Lights at 8pm.
+museum|M+|M+|West Kowloon|22.3015,114.1595|pm|3|Asia's museum of visual culture; the roof garden has the harbour view.
+museum|Hong Kong Palace Museum|Hong Kong Palace Museum|West Kowloon|22.3010,114.1560|pm|2.5|Treasures on loan from Beijing's Forbidden City.
+sight|Tai Kwun|Tai Kwun|Central|22.2810,114.1540|pm|1.5|Old police station and prison turned arts centre.
+temple|Man Mo Temple|Man Mo Temple|Sheung Wan|22.2840,114.1500|am|0.5|Giant incense coils hanging from the ceiling.
+gem|Sheung Wan dried seafood streets|-|Sheung Wan|22.2870,114.1480|am|1|Abalone, fish maw and herbs along Des Voeux Road West.
+sight|Mid-Levels escalator and SoHo|Central–Mid-Levels escalator|Central|22.2830,114.1530|eve|1.5|The longest outdoor escalator, with SoHo's bars at every level.
+nature|Dragon's Back|Dragon's Back|Shek O|22.2400,114.2420|am|4|Ridge hike over the sea ending at Big Wave Bay beach.
+sight|Big Buddha|Tian Tan Buddha|Lantau|22.2540,113.9050|am|5|Ngong Ping 360 cable car to the giant bronze Buddha and Po Lin Monastery.
+gem|Tai O|Tai O|Lantau|22.2530,113.8620|pm|2|Stilt-house fishing village; look out for pink dolphins.
+temple|Chi Lin Nunnery and Nan Lian Garden|Chi Lin Nunnery|Diamond Hill|22.3400,114.2050|am|1.5|Wooden Tang-style temple without a single nail, and a calm garden.
+temple|Wong Tai Sin Temple|Wong Tai Sin Temple (Hong Kong)|Wong Tai Sin|22.3420,114.1930|am|1|Shake fortune sticks with the crowds.
+temple|Ten Thousand Buddhas Monastery|Ten Thousand Buddhas Monastery|Sha Tin|22.3870,114.1850|am|2|431 steps lined with golden Buddhas, each one different.
+night|Temple Street Night Market|Temple Street, Hong Kong|Yau Ma Tei|22.3060,114.1700|night|1.5|Fortune tellers, Cantonese opera singers and claypot rice.
+shop|Mong Kok markets|Ladies' Market|Mong Kok|22.3190,114.1710|eve|1.5|Ladies' Market, Sneakers Street and the Goldfish Market.
+gem|Monster Building|-|Quarry Bay|22.2860,114.2190|pm|0.5|A courtyard walled by 1960s flats on every side.
+gem|Choi Hung Estate|Choi Hung Estate|Wong Tai Sin|22.3350,114.2070|pm|0.5|Rainbow-painted housing estate with a rooftop basketball court.
+nature|Sai Kung Geopark|Hong Kong Global Geopark|Sai Kung|22.3800,114.2700|am|6|Hexagonal volcanic columns and beaches by speedboat.
+nature|Lamma Island|Lamma Island|Lamma|22.2100,114.1250|pm|4|Car-free island walk ending with seafood at Sok Kwu Wan.
+gem|Cheung Chau|Cheung Chau|Cheung Chau|22.2100,114.0280|pm|4|Fishing island of beaches, fish balls and mango mochi.
+exp|Ding Ding tram|Hong Kong Tramways|Hong Kong Island|22.2830,114.1580|pm|1|Double-decker trams east to west; sit upstairs at the front.
+exp|Hong Kong Disneyland|Hong Kong Disneyland|Lantau|22.3130,114.0410|am|9|The World of Frozen land.
+exp|Ocean Park|Ocean Park Hong Kong|Aberdeen|22.2460,114.1760|am|7|Cliffside rides and a cable car over the sea.
+exp|Kai Tak Sports Park|Kai Tak Sports Park|Kai Tak|22.3240,114.2010|eve|2|The new stadium district (2025) with a mall and a climbing park.
+exp|Happy Valley races|Happy Valley Racecourse|Happy Valley|22.2720,114.1830|night|3|Wednesday night racing among the towers (season breaks in July and August).
+view|Sky100|International Commerce Centre|West Kowloon|22.3033,114.1600|eve|1|The 100th-floor deck.
+night|Lan Kwai Fong|Lan Kwai Fong|Central|22.2810,114.1560|night|2|The bar street.
+night|Bar Leone|-|Central|22.2820,114.1540|night|1.5|Named Asia's best bar; Italian aperitivo style.
+night|Ozone|-|West Kowloon|22.3033,114.1600|night|1.5|Bar on floor 118 of the ICC.
+food|Tim Ho Wan|Tim Ho Wan|Sham Shui Po|22.3300,114.1620|am|1|The cheap Michelin dim sum; baked char siu buns. ¥
+food|Maxim's Palace City Hall|-|Central|22.2820,114.1610|am|1.5|Trolley dim sum in a huge hall with a harbour view. ¥¥
+food|Kam's Roast Goose|-|Wan Chai|22.2770,114.1750|pm|1|Michelin-starred roast goose over rice. ¥
+food|Mak's Noodle|-|Central|22.2840,114.1530|pm|0.5|Tiny wonton noodle bowls. ¥
+food|Australia Dairy Company|-|Jordan|22.3050,114.1700|am|0.5|Brisk cha chaan teng: silky scrambled eggs and steamed milk pudding. ¥
+food|Sham Shui Po street food|Sham Shui Po|Sham Shui Po|22.3300,114.1600|pm|2|Kung Wo tofu, cheung fun, egg waffles. ¥
+food|The Chairman|-|Central|22.2830,114.1520|eve|2|Top Cantonese restaurant. ¥¥¥¥
+food|Mott 32|-|Central|22.2800,114.1580|eve|2|Glamorous Cantonese, applewood duck. ¥¥¥
+shop|PMQ|PMQ (Hong Kong)|Central|22.2830,114.1520|pm|1|Design studios in old police quarters.
+shop|K11 Musea|K11 Musea|Tsim Sha Tsui|22.2940,114.1740|pm|2|Art-filled mall on the harbour.
+shop|Harbour City|Harbour City (Hong Kong)|Tsim Sha Tsui|22.2970,114.1680|pm|2|Giant mall by the ferry pier.
+hotel|The Peninsula Hong Kong|The Peninsula Hong Kong|Tsim Sha Tsui|22.2950,114.1720|any|0|The grande dame since 1928; afternoon tea in the lobby. ¥¥¥¥
+hotel|Rosewood Hong Kong|-|Tsim Sha Tsui|22.2950,114.1750|any|0|Harbourfront tower at Victoria Dockside. ¥¥¥¥
+hotel|The Upper House|-|Admiralty|22.2770,114.1650|any|0|Calm, wood-lined rooms above Pacific Place. ¥¥¥¥
+hotel|Hotel ICON|-|Tsim Sha Tsui East|22.3010,114.1790|any|0|Great value with harbour views. ¥¥
+hotel|Tuve|-|Tin Hau|22.2830,114.1920|any|0|Concrete and brass design hotel. ¥¥
+@day classic|First day in Hong Kong|08:00 Australia Dairy Company > 09:30 Star Ferry > 10:00 Ding Ding tram > 11:00 Man Mo Temple > 12:00 Maxim's Palace City Hall > 14:00 Tai Kwun > 16:00 Mid-Levels escalator and SoHo > 18:00 Victoria Peak > 20:30 Temple Street Night Market|Ferry, tram, temple, dim sum, the Peak at sunset and the night market.
+@day evening|Ideal evening: harbour lights|17:30 M+ > 19:30 Tsim Sha Tsui Promenade > 20:30 Star Ferry > 21:30 Bar Leone|Sunset from the M+ roof, the lights show, the ferry across, a great bar.
+@day afternoon|Ideal afternoon in Kowloon|13:00 Sham Shui Po street food > 15:00 Mong Kok markets > 17:00 Chi Lin Nunnery and Nan Lian Garden|Street food, markets, then a temple garden.
+@day nature|Nature day: Dragon's Back|08:30 Dragon's Back > 14:00 Monster Building > 16:00 Kam's Roast Goose|Ridge hike, beach, then city on the way back.
+@day nature|Islands day|09:00 Big Buddha > 13:00 Tai O > 16:30 Lamma Island|Cable car to the Buddha, the stilt village, an island evening.
+@day nature|Geopark and seafood|09:00 Sai Kung Geopark|Volcanic columns and beaches by boat, seafood at the pier.
+@day night|Night out|19:00 Mott 32 > 21:00 Lan Kwai Fong > 23:00 Ozone|Cantonese dinner, the bar street, the highest bar.
+@day family|Theme park day|09:00 Hong Kong Disneyland|A full park day.
+
+= macau|Macau|China|22.1987,113.5439|Portuguese squares, egg tarts and casino towers, an hour from Hong Kong across the bridge.
+sight|Ruins of St Paul's|Ruins of Saint Paul's|Macau|22.1975,113.5409|am|1|The stone façade of a 17th-century church.
+sight|Senado Square|Senado Square|Macau|22.1935,113.5395|am|1|Wavy Portuguese tiles and pastel colonial houses.
+temple|A-Ma Temple|A-Ma Temple|Macau|22.1863,113.5310|am|1|The temple that gave Macau its name.
+gem|Taipa Village|Taipa|Taipa|22.1540,113.5560|pm|1.5|Portuguese houses, almond cookies and pork-chop buns.
+food|Lord Stow's Bakery|-|Coloane|22.1180,113.5600|pm|0.5|The original Macau egg tart. ¥
+exp|Cotai Strip|Cotai Strip|Cotai|22.1460,113.5650|night|3|The casino resorts, canals and shows.
+view|Macau Tower|Macau Tower|Macau|22.1800,113.5370|eve|1|233 m up; the world's highest bungee.
+@day classic|Macau day trip|10:00 Ruins of St Paul's > 11:00 Senado Square > 12:30 A-Ma Temple > 14:30 Taipa Village > 16:30 Lord Stow's Bakery > 19:00 Cotai Strip|Portuguese old town, temples, egg tarts and the Cotai lights.
+
+= shenzhen|Shenzhen|China|22.5431,114.0579|China's tech city, 15 minutes from Hong Kong by high-speed train.
+gem|Dafen Oil Painting Village|Dafen Village|Longgang|22.6110,114.1360|pm|2|A village of painters copying masterpieces by hand.
+shop|Huaqiangbei electronics market|Huaqiangbei|Futian|22.5460,114.0850|pm|2|Floors of every gadget and part imaginable.
+view|Ping An Finance Center|Ping An Finance Center|Futian|22.5330,114.0550|eve|1|The Free Sky deck on the 116th floor.
+nature|Shenzhen Bay Park|Shenzhen Bay Park|Nanshan|22.5040,113.9660|eve|1.5|Waterfront park facing Hong Kong.
+exp|OCT Loft|OCT Loft|Nanshan|22.5400,113.9870|pm|1.5|Factory buildings turned design quarter.
+
+@route beijing-chongqing|beijing|chongqing|Beijing to Chongqing|train|11 h direct, or 2–3 days with stops|The high-speed line runs south-west through Xi'an. Break the trip there for the Terracotta Army and the Muslim Quarter, and end through Chengdu for the pandas.
+>Xi'an: Terracotta Army|Terracotta Army|34.3841,109.2785|Eight thousand clay soldiers; 4.5 h from Beijing by train.|half a day
+>Xi'an City Wall by bike|Fortifications of Xi'an|34.2600,108.9420|Cycle the 14 km wall at sunset.|2 h
+>Muslim Quarter|Xi'an Muslim Quarter|34.2640,108.9400|Lamb skewers, biangbiang noodles and roujiamo at night.|2 h
+>Big Wild Goose Pagoda|Giant Wild Goose Pagoda|34.2190,108.9640|Tang pagoda with the evening fountain show.|1 h
+>Mount Hua|Mount Hua|34.4800,110.0800|The plank walk and five peaks; an hour from Xi'an.|a full day
+>Chengdu pandas|Chengdu Research Base of Giant Panda Breeding|30.7330,104.1460|Stop a day in Chengdu, then 1 h to Chongqing.|half a day
+@path 39.9042,116.4074;34.7466,113.6253;34.3416,108.9398;30.5728,104.0668;29.5630,106.5516
+
+@route shanghai-beijing|shanghai|beijing|Shanghai to Beijing|train|4.5 h, or 3–4 days with stops|The fastest line in China, with old capitals on the way: Suzhou's gardens, Nanjing, Confucius's home town and the sunrise on Mount Tai.
+>Suzhou gardens|Humble Administrator's Garden|31.3240,120.6260|25 minutes out of Shanghai.|a day
+>Nanjing: Sun Yat-sen Mausoleum|Sun Yat-sen Mausoleum|32.0640,118.8480|Forest stairs on Purple Mountain.|half a day
+>Nanjing: Confucius Temple and Qinhuai River|Fuzimiao|32.0200,118.7880|Lantern boats at night.|2 h
+>Qufu: Temple of Confucius|Temple of Confucius, Qufu|35.5970,116.9850|Confucius's home, temple and family forest.|a day
+>Mount Tai at sunrise|Mount Tai|36.2560,117.1000|Climb overnight, watch the sun rise over the clouds.|a night and a morning
+>Jinan's springs|Baotu Spring|36.6610,116.9910|The city of 72 springs.|2 h
+@path 31.2304,121.4737;31.2989,120.5853;32.0603,118.7969;35.5970,116.9850;36.2560,117.1000;36.6512,117.1201;39.9042,116.4074
+
+@route chongqing-hongkong|chongqing|hongkong|Chongqing to Hong Kong|train|7–8 h, or 3 days via Guilin|Head south-east by high-speed train through the karst country: a Li River cruise to Yangshuo, then Guangzhou and into Hong Kong West Kowloon.
+>Guilin: Li River cruise|Li River|25.0000,110.4400|Four hours of karst peaks to Yangshuo; the 20-yuan note view.|half a day
+>Yangshuo: Yulong River by bamboo raft|Yulong River|24.7600,110.4300|Bamboo rafts and bicycles among rice fields.|a day
+>Xianggong Hill sunrise|-|24.9600,110.4800|The Li River bend at sunrise.|2 h
+>Guangzhou: Canton Tower and dim sum|Canton Tower|23.1065,113.3245|The birthplace of dim sum; Shamian Island's colonial streets.|a day
+>Shenzhen|Ping An Finance Center|22.5330,114.0550|Fifteen minutes from Hong Kong.|optional
+@path 29.5630,106.5516;26.5783,106.7135;25.2736,110.2900;24.7781,110.4964;23.1291,113.2644;22.5431,114.0579;22.3045,114.1660
+
+@route shanghai-chongqing|shanghai|chongqing|Shanghai to Chongqing, up the Yangtze|boat|2 days, or 5 with the river cruise|Train to Wuhan and Yichang, see the Three Gorges Dam, then cruise upstream through the three gorges to Chongqing. A detour to Huangshan adds China's most painted mountain.
+>Huangshan (detour)|Huangshan|30.1300,118.1700|Granite peaks above the clouds; 2.5 h from Shanghai.|1–2 days
+>Wuhan: Yellow Crane Tower|Yellow Crane Tower|30.5450,114.3010|The tower of Tang poems over the Yangtze.|half a day
+>Three Gorges Dam|Three Gorges Dam|30.8230,111.0030|The largest dam on earth, near Yichang.|half a day
+>Wu Gorge and Shennong Stream|Wu Gorge|31.0400,110.0300|Small boats into the side canyons.|on the cruise
+>Qutang Gorge|Qutang Gorge|31.0400,109.5600|The shortest, steepest gorge; on the 10-yuan note.|on the cruise
+@path 31.2304,121.4737;30.5928,114.3055;30.6919,111.2865;30.8230,111.0030;31.0400,110.0300;31.0400,109.5600;30.8000,108.4000;29.5630,106.5516
+
+@route hongkong-shanghai|hongkong|shanghai|Hong Kong to Shanghai|train|8 h direct train, or 2.5 h flight|The coastal line passes Xiamen and the Fujian earth houses before Hangzhou.
+>Xiamen: Gulangyu|Gulangyu|24.4470,118.0640|Car-free island of colonial villas and pianos.|a day
+>Fujian Tulou|Fujian tulou|24.6100,117.0500|Round earth fortresses housing whole clans.|a day
+>Hangzhou: West Lake|West Lake|30.2460,120.1500|45 minutes before Shanghai.|a day
+@path 22.3045,114.1660;22.5431,114.0579;24.4798,118.0894;26.0745,119.2965;30.2741,120.1551;31.2304,121.4737

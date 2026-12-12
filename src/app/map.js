@@ -315,7 +315,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       html+=`<span class="wpin${NEAR.sel===p.id?' on':''}" style="left:${x}px;top:${y}px" data-wp="${p.id}" aria-label="${esc(p.t)}">${p.th?`<img src="${esc(p.th)}" alt="" loading="lazy">`:ic('sight',12,2.2)}</span>`;
       if(MAP.z>=14.2){const w=Math.min(150,p.t.length*6.2+8),R=[x+15,y-8,x+15+w,y+8];if(free(R)&&R[2]<W){placed.push(R);html+=`<span class="wlbl" style="left:${x+15}px;top:${y}px;max-width:${w}px" data-wp="${p.id}">${esc(p.t)}</span>`}}}}
   // Explore: the list's places as photo pins
-  html+=exPins(scr,on,free,placed);
+  if(exOn()&&UI.xg){const G=gMap(scr,on,free,placed);svg+=G.s;html+=G.h}else html+=exPins(scr,on,free,placed);
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28&&!r.keep).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));

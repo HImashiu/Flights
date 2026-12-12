@@ -239,4 +239,4 @@ def main():
     json.dump(res, open(os.path.join(here, 'src', 'explore.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('src/explore.json', os.path.getsize(os.path.join(here, 'src', 'explore.json')), 'bytes')
 
-main()
+if __name__ == "__main__": main()
