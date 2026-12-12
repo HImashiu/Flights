@@ -1786,8 +1786,21 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .lksec{border-top:6px solid #F4F5F7}
 .lkch{padding:10px 16px 9px 52px}
 .lkch .rtx b{font-size:15px}
-.lkch .rtl{height:5px}
+.lkch .rtl{height:6px;margin:4px 0 0;width:100%;border-radius:3px;background:#F1F2F4}
+.lkch .rtl .gbar{height:6px;border:0;border-radius:3px;box-shadow:none}
+.lkch .rtl .gbar::before{display:none}
 .lkopensec .lkrow{border-bottom:0}
+@media (max-width:820px){
+  #itin .wrow{display:flex;align-items:flex-start}
+  #itin .wrow>.wday{flex:none}
+  #itin .wrow>.wempty{position:sticky!important;left:64px!important;transform:none!important;margin:8px 0 0 8px;top:auto!important;flex:none;max-width:calc(100vw - 80px)}
+}
+@media (max-width:820px){
+  #itin .wb:not(.ic1){overflow:clip}
+  #itin .wb:not(.ic1)>svg{position:sticky;left:68px;flex:none}
+  #itin .wb:not(.ic1)>span{position:sticky;left:86px;overflow:hidden;text-overflow:ellipsis}
+}
+.lktm sup{font-size:9px;font-weight:800;margin-left:1px;color:#C2410C}
 
 </style>
 </head>
@@ -2958,7 +2971,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='ae49818ac827';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='905a84d61eb5';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3121,13 +3134,13 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 function lkHead(){const te=tripEach(),bud=T.budget,plan=T.items.filter(inPlan),unpriced=plan.filter(i=>i.price==null||i.price==='').length,tobook=plan.filter(i=>(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   const live=T.activity[0]?esc(pname(T.activity[0].by))+' · '+when(T.activity[0].at)+' ago':'Live';
   const segs=[['T','Day'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${UI.sv===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
-  const tot=te.total?`<b>${fmtN(te.total)}</b><small>each</small>`:`<b>Trip sheet</b>`;
+  const tot=te.total?`<b>${te.total>=1e7?fmtK(te.total):fmtN(te.total)}</b><small>each</small>`:`<b>Trip sheet</b>`;
   return {te,bud,unpriced,tobook,html:`<div class="lkbar"><div class="lktot2" title="${live}">${tot}</div>${lkPills(unpriced,tobook)}<button class="lkplus" data-act="menu" aria-label="Add">${ic('plus',18,2.4)}</button></div>
 <div class="lkseg"><div class="segs">${segs}</div></div>`}}
 function lkPills(unpriced,tobook){return `<span class="lkpills">${unpriced?`<button class="lkp${UI.sf==='un'?' on':''}" data-act="sf" data-f="un">${unpriced} to price${ic('chev',11,2.6)}</button>`:''}${tobook?`<button class="lkp${UI.sf==='bk'?' on':''}" data-act="sf" data-f="bk">${tobook} to book${ic('chev',11,2.6)}</button>`:''}</span>`}
 function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s=renderScrub(Math.max(300,innerWidth-32));UI.scope=sw;
   return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}
-function lkDayItems(d){return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'))}
+function lkDayItems(d){const k=i=>(i.dayShift||0)*1440+(toMin(i.t)??1439);return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>k(a)-k(b))}
 function lkAlts(d){const out=[];const gs=new Set(lkDayItems(d).filter(i=>i.grp).map(i=>i.grp));gs.forEach(g=>{const ch=T.items.find(i=>i.grp===g&&isChosen(i));T.items.filter(i=>i.grp===g&&!isChosen(i)&&dayOfItem(i)===d).forEach(i=>out.push([i,(eachCost(i)||0)-(eachCost(ch)||0)]))});return out}
 function lkPrice(i){const e=eachCost(i);return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
 function lkWday(d){const c=cityOnDay(d);return `<div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i></div>`}
@@ -3137,7 +3150,7 @@ function lkNoDate(){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp
 function lkOpenRun(d,n){const c=cityOnDay(d);let e=d;while(e<n&&!lkDayItems(e+1).length&&cityOnDay(e+1)===c)e++;return [e,c]}
 function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),tot=its.reduce((a,i)=>a+(eachCost(i)||0),0),c=cityOnDay(d);
   return `<div class="lkrow${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i>${tot?`<em>${fmtK(tot)}</em>`:''}</div><div class="lkrr">${its.map(i=>{const K=KIND[i.kind]||KIND.other;const solid=i.grp&&i.kind==='train';
-    return `<div class="lkpill${solid?' solid':''}" data-item="${i.id}" data-hov="${i.id}" style="--bg:${K.bg};--fg:${K.fg}"><span class="lktm">${i.t||'—'}</span>${ic(K.icon,15,2.2)}<b class="lkt">${esc(i.title)}</b>${lkPrice(i)}</div>`}).join('')}
+    return `<div class="lkpill${solid?' solid':''}" data-item="${i.id}" data-hov="${i.id}" style="--bg:${K.bg};--fg:${K.fg}"><span class="lktm">${i.t||'—'}${i.dayShift?`<sup>+${i.dayShift}</sup>`:''}</span>${ic(K.icon,15,2.2)}<b class="lkt">${esc(i.title)}</b>${lkPrice(i)}</div>`}).join('')}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div></div>`}
 function lkOpen(d,e,c){const cnt=e-d+1;const col=c&&!c.travel?c.color:'#9CA3AF';const nm='';
   return `<div class="lkrow lkempty${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}${cnt>1?'–'+fmtDay(e,{weekday:'short'}):''}</small><b>${fmtDay(d,{day:'numeric'})}${cnt>1?'<span>–'+fmtDay(e,{day:'numeric'})+'</span>':''}</b><i style="background:${col}"></i></div>
@@ -3168,7 +3181,7 @@ const H0=6*60,H1=24*60;
 // on a phone the day column narrows and the hours get room: the timeline scrolls sideways under the fixed day column
 const PH=()=>innerWidth<=820,LB=()=>PH()?56:156,PITCH=()=>PH()?40:30,BH=()=>PH()?34:24;
 const HRS=()=>PH()?Array.from({length:18},(_,k)=>k+6):[6,9,12,15,18,21,24];
-function ixW(){if(PH())return 18*88;const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)}
+function ixW(){if(PH())return 18*88*(UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)}
 const tX=m=>LB()+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
 const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
@@ -3310,6 +3323,18 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
 // ---------- dragging: items, chips, the day window, city nights ----------
 function initItinDrag(){let D=null;
   // two fingers on the day strip: spread or pinch to scale the window, the middle between the fingers sets where it sits
+  // two fingers on the phone timeline stretch the hours; the time under the fingers stays put
+  {let Z=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+   document.addEventListener('touchstart',e=>{if(!PH()||e.touches.length!==2)return;const body=$('#ibody');if(!body||!body.contains(e.touches[0].target)||!body.contains(e.touches[1].target))return;if(!body.querySelector('.axis'))return;
+     const r=body.getBoundingClientRect(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;
+     const els=[...body.querySelectorAll('.axis>span,.gl,.wb,#gline')].map(el=>({el,l:parseFloat(el.style.left)||0,w:el.classList.contains('wb')&&!el.classList.contains('opt')?parseFloat(el.style.width)||0:0}));
+     const rows=[...body.querySelectorAll('.wrow,.axis')].map(el=>({el,w:parseFloat(el.style.width)||el.offsetWidth}));
+     Z={body,els,rows,d0:dist(e.touches),k0:UI.hz||1,r:1,mx,cx:mx+body.scrollLeft,raf:0};e.preventDefault()},{passive:false,capture:true});
+   const frame=()=>{if(!Z)return;Z.raf=0;const L=LB(),r=Z.r;for(const o of Z.els){o.el.style.left=(L+(o.l-L)*r)+'px';if(o.w)o.el.style.width=Math.max(26,o.w*r)+'px'}for(const o of Z.rows)o.el.style.width=(L+(o.w-L)*r)+'px';Z.body.scrollLeft=L+(Z.cx-L)*r-Z.mx};
+   document.addEventListener('touchmove',e=>{if(!Z)return;e.preventDefault();if(e.touches.length<2)return;const k=clamp(Z.k0*dist(e.touches)/Z.d0,.45,3.5);Z.r=k/Z.k0;if(!Z.raf)Z.raf=requestAnimationFrame(frame)},{passive:false,capture:true});
+   const end=e=>{if(!Z||(e.touches&&e.touches.length>=2))return;const z=Z;Z=null;if(z.raf)cancelAnimationFrame(z.raf);window.JUSTDRAG=Date.now();if(Math.abs(z.r-1)<.01)return;
+     UI.hz=z.k0*z.r;renderItin();const b=$('#ibody');if(b)b.scrollLeft=LB()+(z.cx-LB())*z.r-z.mx};
+   document.addEventListener('touchend',end,true);document.addEventListener('touchcancel',end,true)}
   let PZ=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
   document.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;let vp=null;for(const t of e.touches){const el=t.target.closest&&t.target.closest('.svp,.rstrip,#scrub');if(el){vp=el.classList.contains('svp')?el:el.querySelector('.svp');if(vp)break}}if(!vp)return;D=null;const n=tripDays(),fw=+vp.dataset.fw;
     const t=e.touches,b=vp.getBoundingClientRect(),mx=(t[0].clientX+t[1].clientX)/2-b.left,CW=vp.querySelector('.strk').offsetWidth/n;

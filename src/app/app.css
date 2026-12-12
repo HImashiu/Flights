@@ -1776,5 +1776,18 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .lksec{border-top:6px solid #F4F5F7}
 .lkch{padding:10px 16px 9px 52px}
 .lkch .rtx b{font-size:15px}
-.lkch .rtl{height:5px}
+.lkch .rtl{height:6px;margin:4px 0 0;width:100%;border-radius:3px;background:#F1F2F4}
+.lkch .rtl .gbar{height:6px;border:0;border-radius:3px;box-shadow:none}
+.lkch .rtl .gbar::before{display:none}
 .lkopensec .lkrow{border-bottom:0}
+@media (max-width:820px){
+  #itin .wrow{display:flex;align-items:flex-start}
+  #itin .wrow>.wday{flex:none}
+  #itin .wrow>.wempty{position:sticky!important;left:64px!important;transform:none!important;margin:8px 0 0 8px;top:auto!important;flex:none;max-width:calc(100vw - 80px)}
+}
+@media (max-width:820px){
+  #itin .wb:not(.ic1){overflow:clip}
+  #itin .wb:not(.ic1)>svg{position:sticky;left:68px;flex:none}
+  #itin .wb:not(.ic1)>span{position:sticky;left:86px;overflow:hidden;text-overflow:ellipsis}
+}
+.lktm sup{font-size:9px;font-weight:800;margin-left:1px;color:#C2410C}
