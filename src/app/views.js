@@ -240,7 +240,7 @@ const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add
 function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'Share';
   $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=`<span>${ic('layers',14,2.4)}</span>`;$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="panel" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
-  $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
+  $('#mtabs').innerHTML=[['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
 
 // ---------- a place opens as itself: photos, what it is, what to do, when; editing is one tap away ----------
 const PVIEW=['place','food','walk','stay','idea','shop','night'];

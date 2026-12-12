@@ -1759,3 +1759,22 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 @media(max-width:820px){.ecard{max-height:calc(100% - 70px - 112px - env(safe-area-inset-bottom))!important}}
 #side .stseg{margin:2px 0}
 @media(max-width:820px){body.panel-on #side{z-index:33}}
+.ccroute{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ccroute>i{color:#9CA3AF;display:flex}
+.ccroute .wchip{display:inline-flex;align-items:center;gap:6px}
+.ccroute .wchip button{border:0;background:#E5E7EB;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;padding:0;color:#374151;cursor:pointer}
+.dsub[data-act]{cursor:pointer}
+/* Trip sheet: one compact header row */
+.lkbar{display:flex;align-items:center;gap:8px;padding:12px 16px 6px}
+.lktot2{flex:1;min-width:0;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.lktot2 b{font-size:21px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.lktot2 small{font-size:13px;font-weight:600;color:#6B7280}
+.lkbar .lkp{height:30px;background:#F3F4F6;color:#111827;font-size:12.5px}
+.lkbar .lkp.on{background:#111827;color:#fff}
+.lkbar .lkplus{margin-left:2px;width:36px;height:36px}
+.lkseg{padding:4px 16px 8px}.lkseg .segs button{height:32px;font-size:13.5px}
+.lksec{border-top:6px solid #F4F5F7}
+.lkch{padding:10px 16px 9px 52px}
+.lkch .rtx b{font-size:15px}
+.lkch .rtl{height:5px}
+.lkopensec .lkrow{border-bottom:0}
