@@ -168,8 +168,10 @@ function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],
 // on a phone the Today, Plan, Sheet and Talk tabs cover the map: nothing is drawn under them until the map is back
 const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map'&&UI.tab!=='explore';
 // no city planned yet: the way in ends at the airport of its last flight, marked like a station
-function standIn(){if(T.cities.some(c=>!c.travel))return null;const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i)).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0)),ap=o.length?o[o.length-1].to:null;
-  if(!ap||!APLL[ap]||ap==='BOG')return null;return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1]}}
+function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i)).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0)),ap=o.length?o[o.length-1].to:null;
+  if(!ap||!APLL[ap]||ap==='BOG')return null;if(fc&&(CITY_AP[fc.name]||CITY_AP[fc.name.split(' · ')[0]])===ap)return null;
+  // the flight lands somewhere that is not the first city of the plan: it ends at its airport, and a dashed line waits for the way on
+  return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1],next:fc||null}}
 function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
@@ -202,9 +204,9 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
       if(sel)RBS.push({h:`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px;--pc:${col}" data-leg="${b.id}" title="${esc(tip)}"><i>${ic(mode==='train'?'train':'plane',12,2.4)}</i>${L.v!=null?fmtN(L.v)+'<small> each</small>':'no price'}</span>`,x:m[0],y:m[1]})}}
   // other flights in the plan that are not city-to-city (the way in and out)
-  const first=T.cities.find(c=>!c.travel)||STAND,lastC=[...T.cities].reverse().find(c=>!c.travel);let ENDB=null;
+  const first=STAND||T.cities.find(c=>!c.travel),lastC=[...T.cities].reverse().find(c=>!c.travel);let ENDB=null;
   if(first&&catOn('flight')&&!close){const ph=innerWidth<=820;
-    const ends=[[first,T.items.filter(i=>i.city==='out'&&inPlan(i)),'l'],[lastC,T.items.filter(i=>i.city==='home'),'r']];
+    const ends=[[first,T.items.filter(i=>i.city==='out'&&inPlan(i)),'l'],[lastC,T.items.filter(i=>i.city==='home'&&inPlan(i)),'r']].filter(e=>e[2]==='l'||e[1].length);
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);
       // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
       const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=c.ap||CITY_AP[c.name]||'';
@@ -216,6 +218,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const inn=q=>q[0]>-60&&q[0]<W+60&&q[1]>-60&&q[1]<H+60,bogOn=inn(P[P.length-1])&&on(P[P.length-1][0],P[P.length-1][1]);
       let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(inn(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;inn([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
+      if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat);svg+=tunnelLine(pathD(octi(pc,pn,true)),FLIGHTC,LW*.8)}
       if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MS,o16=16*MS,h26=26*MS;
         svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
