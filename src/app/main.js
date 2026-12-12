@@ -86,7 +86,7 @@ function onClick(e){if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.
   if(d.goto){const c=cityById(d.goto);if(!c)return;const [x,y]=wxy(c.lon,c.lat);camTo(Math.max(MAP.z,11),x,y);return}
   if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}
   if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);return}
-  if(d.cat){UI.cat=d.cat;if(innerWidth>820)UI.ex=0;render();return}
+  if(d.cat){UI.cat=d.cat;if(innerWidth>820){UI.ex=0;if(d.cat==='Flights'){openPanel('flights');return}if(UI.panel==='flights')UI.panel=null}render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}
   if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}

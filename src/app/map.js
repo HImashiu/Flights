@@ -199,12 +199,15 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const tip=`${L.label||''}${L.v!=null?' · '+fmtN(L.v)+' each':''}${est?' · estimate':''}`;
       if(sel)RBS.push({h:`<span class="ppill" style="left:${m[0]}px;top:${m[1]}px;--pc:${col}" data-leg="${b.id}" title="${esc(tip)}"><i>${ic(mode==='train'?'train':'plane',12,2.4)}</i>${L.v!=null?fmtN(L.v)+'<small> each</small>':'no price'}</span>`,x:m[0],y:m[1]})}}
   // other flights in the plan that are not city-to-city (the way in and out)
-  const first=T.cities.find(c=>!c.travel),lastC=[...T.cities].reverse().find(c=>!c.travel);
+  let first=T.cities.find(c=>!c.travel);const lastC=[...T.cities].reverse().find(c=>!c.travel);
+  // no city planned yet: the way in ends at the airport of its last flight, marked like a station
+  if(!first){const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i)).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0)),ap=o.length?o[o.length-1].to:null;
+    if(ap&&APLL[ap]&&ap!=='BOG'){const nm=Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap;first={name:nm,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1]}}}
   if(first&&catOn('flight')&&!close){const ph=innerWidth<=820;
     const ends=[[first,T.items.filter(i=>i.city==='out'&&inPlan(i)),'l'],[lastC,T.items.filter(i=>i.city==='home'),'r']];
     for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);
       // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
-      const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=CITY_AP[c.name]||'';
+      const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=c.ap||CITY_AP[c.name]||'';
       let aps=its.length?[its[0].from,...its.map(i=>i.to)]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
       aps=aps.filter((a,i)=>APLL[a]&&a!==cap&&aps.indexOf(a)===i);
       let lon=c.lon;const chain=[pc];for(const a of aps.reverse()){let l=APLL[a][0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,APLL[a][1]))}
@@ -213,6 +216,10 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const inn=q=>q[0]>-60&&q[0]<W+60&&q[1]>-60&&q[1]<H+60,bogOn=inn(P[P.length-1])&&on(P[P.length-1][0],P[P.length-1][1]);
       let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(inn(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;inn([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
+      if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MS,o16=16*MS,h26=26*MS;
+        svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
+        LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
+        html+=`<span class="btag l" style="top:${pc[1]}px;left:${pc[0]}px;opacity:${legF.toFixed(2)}" data-t="${pc[0].toFixed(1)},${pc[1].toFixed(1)},${(9*MS).toFixed(1)}" data-open="flights"><i>${day}</i><b>${esc(c.name)}</b></span>`}
       const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0),Pd=side==='l'?[...Q].reverse():Q,d=pathD(Pd);
       svg+=vehicleLine(d,'flight',FLIGHTC,plen(Pd),LW,false,'B'+side);
       for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18||!on(x,y))continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
@@ -224,7 +231,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
       const bw=(day.length*6.6+64)*MS,o16=16*MS,h26=26*MS,ts=e[0]>Math.max(W*.7,W-bw/2-12)?'r':e[0]<Math.min(W*.3,bw/2+120)?'q':'l',br=ts==='l'?[e[0]-bw/2,e[1]-o16-h26,e[0]+bw/2,e[1]-o16]:ts==='r'?[e[0]-bw+6,e[1]-o16-h26,e[0]+6,e[1]-o16]:[e[0]-6,e[1]-o16-h26,e[0]-6+bw,e[1]-o16];
       LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
-      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flight" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b></span>`}}
+      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b></span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
   if(legF<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${legF.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.

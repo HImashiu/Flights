@@ -76,6 +76,24 @@ PANELS.flight=()=>{const f=UI.form;f.stops=f.stops||[];const codes=[f.from,...f.
   ${f.pay==='miles'?'':'<!--'}<div class="res" style="cursor:default"><div style="display:flex;align-items:center;gap:8px"><b>Pay with LifeMiles</b><span class="k" style="margin-left:auto">1,000 miles ≈ ${fmtN(k)} COP</span></div><div class="frow">${fd('Miles',`<input data-f="miles" value="${esc(miles)}" placeholder="32,920">`)}${fd('Taxes (COP)',`<input data-f="mtax" value="${esc(F('mtax',''))}" placeholder="250k">`)}</div></div>${f.pay==='miles'?'':'-->'}
   <div class="hint">${ic('info',13)}<span>Fares come from Google Flights through the repository’s price action (${esc(typeof PRICES!=='undefined'?PRICES.fetched:'')}). To fetch new routes or dates, edit <a href="https://github.com/HImashiu/Flights/edit/main/src/price-request.json" target="_blank" rel="noopener">price-request.json</a>; the page updates itself.</span></div></div>
   <div class="pfoot"><div><div class="k">${esc(codes[0]+' → '+codes[codes.length-1])} · ${legs.length} flight${legs.length===1?'':'s'} · Day ${day}</div><b>${fmtN(ftot)}</b> <span class="k">each</span></div><span style="margin-left:auto"></span><button class="sec" data-act="fsave" data-mode="opt">Add as an option</button><button class="pri" data-act="fsave">Add to Day ${day}</button></div>`};
+// ---------- FLIGHTS: every flight in the trip as a ticket, journey by journey ----------
+function journeyCard(its,on,attrs,status){const first=its[0],last=its[its.length-1],A0=AP.get(first.from)||{city:first.from||''},B0=AP.get(last.to)||{city:last.to||''};
+  const tot=its.reduce((s,i)=>s+(eachCost(i)||0),0),mins=its.reduce((s,i)=>s+(i.dur||0),0),nums=its.map(i=>((i.sub||'').match(/\b[A-Z0-9]{2}\s?\d{2,4}\b/)||[''])[0]).filter(Boolean);
+  const day=dayOfItem(first),when=day?fmtDay(day,{weekday:'short',day:'numeric',month:'short'}):'No date yet';
+  const legs=its.length>1?`<div class="klegs">${its.map(i=>{const e=eachCost(i);return `<div class="kleg">${airLogo(codeOf(i))}<div><b>${esc(i.from)} → ${esc(i.to)}</b><small>${esc(i.sub||'')}${i.dur?' · '+durTxt(i.dur):''}</small></div><span>${e!=null?fmtN(e):'<span class="np">add price</span>'}</span></div>`}).join('')}</div>`:'';
+  return tkCard({on,attrs,fromName:A0.city,fromCode:first.from||'',fromTime:first.t,toName:B0.city,toCode:last.to||'',toTime:last.t&&last.dur?toHHMM((toMin(last.t)+last.dur)%1440):'',
+    midTop:esc(when+(nums.length?' · '+nums.join(' '):'')),icon:'plane',dur:mins?durTxt(mins):(its.length>1?'via '+its.slice(0,-1).map(i=>i.to).join(', '):''),extra:legs,status,price:tot?fmtN(tot):'add price'})}
+PANELS.flights=()=>{const fl=T.items.filter(i=>i.kind==='flight');const grps=[...new Set(fl.map(i=>i.grp).filter(Boolean))];let html='';
+  const byDay=(a,b)=>(dayOfItem(a[0])||99)-(dayOfItem(b[0])||99);const J=[];
+  for(const g of grps){const alts=altsOf(g);J.push({its:groupItems(g),g,alts})}
+  for(const i of fl.filter(i=>!i.grp))J.push({its:[i]});
+  J.sort((x,y)=>byDay(x.its,y.its));
+  for(const j of J){if(j.g){const cards=j.alts.map(a=>{const its=groupItems(j.g).filter(i=>i.alt===a).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0));const on=(T.choice[j.g]||'A')===a;
+        return journeyCard(its,on,`data-act="choose" data-g="${j.g}" data-a="${a}"`,`${on?ic('check',13,3)+' In the plan':'Option '+a+' · tap to choose'}`)}).join('');
+      html+=`<div class="tklist" style="--tk:#1D4ED8">${cards}</div>`}
+    else{const i=j.its[0],on=inPlan(i);html+=`<div class="tklist" style="--tk:#1D4ED8">${journeyCard(j.its,on,`data-item="${i.id}"`,on?ic('check',13,3)+' In the plan':'Option')}</div>`}}
+  return phd('plane','#EFF6FF','#1D4ED8','Flights','')+`<div class="pbody fls">${html||'<div class="k">No flights yet.</div>'}</div>
+  <div class="pfoot"><div><div class="k">${fl.length} flight${fl.length===1?'':'s'} · ${nPeople()} travellers</div><b>${fmtN(fl.filter(inPlan).reduce((s,i)=>s+(eachCost(i)||0),0))}</b> <span class="k">each in the plan</span></div><span style="margin-left:auto"></span><button class="pri" data-act="panel" data-p="flight">${ic('plus',14,2.4)} Add a flight</button></div>`};
 Object.assign(ACT,{
   stopadd:()=>{UI.form.stops.push('');render()},stopx:t=>{UI.form.stops.splice(+t.dataset.k,1);render()},
   stopup:t=>{const k=+t.dataset.k,s=UI.form.stops;if(k>0){[s[k-1],s[k]]=[s[k],s[k-1]]}else{const f=UI.form.from;UI.form.from=s[0];s[0]=f}render()},
