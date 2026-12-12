@@ -145,7 +145,7 @@ function tagTail(r,sx,sy,rad){const h=r[3]-r[1],my=(r[1]+r[3])/2,lo=r[0]+h/2,hi=
   // where the line to the place leaves the pill: through a round end, or through the flat top or bottom
   const round=sx<lo||sx>hi,t=round?h/2:Math.min(h/2/Math.max(Math.abs(uy),.01),h/2+40),ex=qx+ux*t,ey=qy+uy*t;
   const ax=sx-ux*(rad+3),ay=sy-uy*(rad+3),len=Math.hypot(ax-ex,ay-ey);if(len<4)return '';
-  const bw=Math.min(7+len*.06,11,h*.42,len*.45),fr=Math.min(7,len*.35);
+  const S=MAP.ms||1,bw=Math.min((7+len*.06)*S,11*S,h*.42,len*.45),fr=Math.min(7*S,h*.36,len*.35);
   // the fillet starts a little way along the tag's own outline (a stadium: flat top and bottom, round ends)
   const R=h/2,O=[];for(let i=0;i<=16;i++){const a=-Math.PI/2+Math.PI*i/16;O.push([hi+R*Math.cos(a),my+R*Math.sin(a)])}
   for(let i=0;i<=16;i++){const a=Math.PI/2+Math.PI*i/16;O.push([lo+R*Math.cos(a),my+R*Math.sin(a)])}

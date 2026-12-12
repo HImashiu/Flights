@@ -1278,3 +1278,8 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .ctag:not(.sr):not(.sl):not(.bl){transform:translate(-50%,calc(-100% - 14px*var(--ms,1)))}
 .ctag.bl{transform:translate(-50%,calc(14px*var(--ms,1)))}
 .btag.l{transform:translate(-50%,calc(-100% - 16px*var(--ms,1)))}.btag.q{transform:translate(-6px,calc(-100% - 16px*var(--ms,1)))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px*var(--ms,1)))}
+/* phone day strip: zoomable, scrolls sideways */
+.svp{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:-6px -16px;padding:6px 16px 10px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+.svp::-webkit-scrollbar{display:none}
+.svp .strk{flex:none}
+.rscrub .strk{touch-action:pan-x}.rscrub .swin{touch-action:none}

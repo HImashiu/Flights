@@ -1289,6 +1289,11 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .ctag:not(.sr):not(.sl):not(.bl){transform:translate(-50%,calc(-100% - 14px*var(--ms,1)))}
 .ctag.bl{transform:translate(-50%,calc(14px*var(--ms,1)))}
 .btag.l{transform:translate(-50%,calc(-100% - 16px*var(--ms,1)))}.btag.q{transform:translate(-6px,calc(-100% - 16px*var(--ms,1)))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px*var(--ms,1)))}
+/* phone day strip: zoomable, scrolls sideways */
+.svp{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:-6px -16px;padding:6px 16px 10px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+.svp::-webkit-scrollbar{display:none}
+.svp .strk{flex:none}
+.rscrub .strk{touch-action:pan-x}.rscrub .swin{touch-action:none}
 
 </style>
 </head>
@@ -1848,7 +1853,7 @@ function tagTail(r,sx,sy,rad){const h=r[3]-r[1],my=(r[1]+r[3])/2,lo=r[0]+h/2,hi=
   // where the line to the place leaves the pill: through a round end, or through the flat top or bottom
   const round=sx<lo||sx>hi,t=round?h/2:Math.min(h/2/Math.max(Math.abs(uy),.01),h/2+40),ex=qx+ux*t,ey=qy+uy*t;
   const ax=sx-ux*(rad+3),ay=sy-uy*(rad+3),len=Math.hypot(ax-ex,ay-ey);if(len<4)return '';
-  const bw=Math.min(7+len*.06,11,h*.42,len*.45),fr=Math.min(7,len*.35);
+  const S=MAP.ms||1,bw=Math.min((7+len*.06)*S,11*S,h*.42,len*.45),fr=Math.min(7*S,h*.36,len*.35);
   // the fillet starts a little way along the tag's own outline (a stadium: flat top and bottom, round ends)
   const R=h/2,O=[];for(let i=0;i<=16;i++){const a=-Math.PI/2+Math.PI*i/16;O.push([hi+R*Math.cos(a),my+R*Math.sin(a)])}
   for(let i=0;i<=16;i++){const a=Math.PI/2+Math.PI*i/16;O.push([lo+R*Math.cos(a),my+R*Math.sin(a)])}
@@ -2361,7 +2366,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='eef3518cb363';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='76df4ae5d943';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -2565,8 +2570,10 @@ function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')retur
 function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
-function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
-  let h='<div class="strk">';for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
+// phone: the strip can be wider than the screen (two fingers zoom it, one finger scrolls it); by default each day gets at least 34 px
+const scrubZ=(fw,n)=>UI.sz==null?Math.max(1,34*n/fw):UI.sz;
+function renderScrub(W){const n=tripDays();const w=W?W*scrubZ(W,n):($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
+  let h=`<div class="strk"${W?` style="width:${w.toFixed(1)}px"`:''}>`;for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
     const cls=['scd',d>=s&&d<s+len?'in':'',d===s?'wl':'',d===s+len-1?'wr':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
   {const px=W?10:11,e2=s+len-1;let L='',Lh='';const lb=(c,w)=>{const nm=c?(c.travel?'':c.name):'';w-=4;return !nm?'':scrubW(nm,px)<=w-8?nm:scrubW(cityCode(c),px)<=w-4?cityCode(c):''};
@@ -2578,8 +2585,11 @@ function renderScrub(W){const n=tripDays();const w=W||($('#ibody')?$('#ibody').c
     Lh+=`<i class="sln" style="${st}"><span${cut?` style="left:${(a-d)*CW}px;right:${(e-z)*CW}px"`:''}>${esc(lb(c,cut?(z-a+1)*CW:(e-d+1)*CW))}</span></i>`;d=e+1}
    h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(5px ${(n-e2)*CW+5}px 5px ${(s-1)*CW+5}px round 10px)">${Lh}</div>`}
   h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div>`;
-  return h}
-function renderItin(){const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
+  return W?`<div class="svp" data-fw="${W}">${h}</div>`:h}
+function svpFix(){$$('.svp').forEach(vp=>{const k=vp.querySelector('.strk');if(!k)return;const n=tripDays(),CW=k.offsetWidth/n,[s,len]=scrubWin();
+  let x=UI.sxl==null?0:UI.sxl;const o=k.offsetLeft-16,a=o+(s-1)*CW,b=o+(s-1+len)*CW+32,vw=vp.clientWidth;if(a<x||b>x+vw)x=len*CW>vw?a:(a+b)/2-vw/2;vp.scrollLeft=x;UI.sxl=vp.scrollLeft})}
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('svp'))UI.sxl=t.scrollLeft},true);
+function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${k+1}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
     setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
@@ -2638,14 +2648,13 @@ function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=
 function initItinDrag(){let D=null;
   // two fingers on the day strip: spread or pinch to scale the window, the middle between the fingers sets where it sits
   let PZ=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-  document.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;let k=null;for(const t of e.touches){const el=t.target.closest&&t.target.closest('.strk,.rstrip,#scrub');if(el){k=el.classList.contains('strk')?el:el.querySelector('.strk');if(k)break}}if(!k)return;D=null;const n=tripDays();
-    const w=UI.scope==='trip'?[1,n]:UI.scope==='day'?[UI.day,1]:UI.scope==='city'?(()=>{const c=cityOnDay(UI.day);return [cityStarts()[c.id],c.nights+1]})():[...UI.win];
-    PZ={k,n,d0:tdist(e.touches),len0:w[1],CW:k.offsetWidth/n,s:w[0],len:w[1]};$$('.swin,.sthumb',k).forEach(x=>x.classList.add('drag'));e.preventDefault()},{passive:false,capture:true});
-  document.addEventListener('touchmove',e=>{if(!PZ||e.touches.length!==2)return;e.preventDefault();const t=e.touches,b=PZ.k.getBoundingClientRect();
-    const len=clamp(Math.round(PZ.len0*tdist(t)/PZ.d0),1,PZ.n);const mid=((t[0].clientX+t[1].clientX)/2-b.left)/PZ.CW;const s=clamp(Math.round(mid-len/2)+1,1,PZ.n-len+1);PZ.s=s;PZ.len=len;
-    $$('.swin,.sthumb',PZ.k).forEach(x=>{x.style.left=(s-1)*PZ.CW+'px';x.style.width=len*PZ.CW+'px'});scrubMark(PZ.k,s,len)},{passive:false,capture:true});
-  document.addEventListener('touchend',e=>{if(!PZ||e.touches.length>=2)return;const p=PZ;PZ=null;window.JUSTDRAG=Date.now();$$('.swin,.sthumb',p.k).forEach(x=>x.classList.remove('drag'));
-    if(p.len>=p.n)UI.scope='trip';else if(p.len===1){UI.scope='day';UI.day=p.s}else{UI.scope='week';UI.win=[p.s,p.len];UI.day=p.s}setTimeout(render,200)},true);
+  document.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;let vp=null;for(const t of e.touches){const el=t.target.closest&&t.target.closest('.svp,.rstrip,#scrub');if(el){vp=el.classList.contains('svp')?el:el.querySelector('.svp');if(vp)break}}if(!vp)return;D=null;const n=tripDays(),fw=+vp.dataset.fw;
+    const t=e.touches,b=vp.getBoundingClientRect(),mx=(t[0].clientX+t[1].clientX)/2-b.left,CW=vp.querySelector('.strk').offsetWidth/n;
+    PZ={vp,n,fw,d0:tdist(t),z0:scrubZ(fw,n),at:(mx+vp.scrollLeft-vp.querySelector('.strk').offsetLeft)/CW};e.preventDefault()},{passive:false,capture:true});
+  document.addEventListener('touchmove',e=>{if(!PZ||e.touches.length!==2)return;e.preventDefault();const t=e.touches,vp=PZ.vp,b=vp.getBoundingClientRect(),mx=(t[0].clientX+t[1].clientX)/2-b.left;
+    UI.sz=clamp(PZ.z0*tdist(t)/PZ.d0,1,4);const tmp=document.createElement('div');tmp.innerHTML=renderScrub(PZ.fw);vp.innerHTML=tmp.firstChild.innerHTML;
+    const CW=PZ.fw*UI.sz/PZ.n;vp.scrollLeft=PZ.at*CW+vp.querySelector('.strk').offsetLeft-mx;UI.sxl=vp.scrollLeft},{passive:false,capture:true});
+  document.addEventListener('touchend',e=>{if(!PZ||e.touches.length>=2)return;PZ=null;window.JUSTDRAG=Date.now()},true);
   // phone route: drag a divider in the strip, swipe a stop left to remove, hold a stop to move it in the order
   let R=null;
   document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&!e.target.closest('.gbar')&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
