@@ -213,7 +213,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.targe
 document.addEventListener('keydown',e=>{if(e.target.id==='tdadd'&&e.key==='Enter'){UI.qaDay=todayDay().d;quickAdd(e.target.value);e.target.value=''}});
 ACT.tdone2=t=>{const i=T.items.find(x=>x.id===t.dataset.id);change(()=>i.done=true,{text:'did '+i.title})};
 ACT.today=()=>{UI.todayDesk=!UI.todayDesk;render()};
-function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}render();if(t==='map')setTimeout(fitTrip,30)}
+function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}if(t==='explore'){UI.view='explore';UI.xo=null}else if(UI.view==='explore')UI.view='map';render();if(t==='map')setTimeout(fitTrip,30)}
 
 // ---------- static parts of the page: buttons, the add menu, phone tabs ----------
 const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add stops'],['train','train','#FFEDD5','#C2410C','Train','China, Japan and Europe fares'],
@@ -222,4 +222,4 @@ const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add
 function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'Share';
   $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=`<span>${ic('layers',14,2.4)}</span>`;$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="panel" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
-  $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
+  $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}

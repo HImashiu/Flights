@@ -38,7 +38,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'city', 'share', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'explore', 'city', 'share', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
 # China, Taiwan and Japan as plain GeoJSON, so the base map can tint every other country at low zoom
@@ -68,7 +68,9 @@ page = app('shell.html')
 os.makedirs(os.path.join(here, 'data'), exist_ok=True)
 open(os.path.join(here, 'data', 'ap.json'), 'w', encoding='utf-8').write(open(src('ap.json'), encoding='utf-8').read())
 open(os.path.join(here, 'data', 'rail.json'), 'w', encoding='utf-8').write(rail)
-datav = hashlib.sha1((airports + rail).encode('utf-8')).hexdigest()[:8]
+explore = open(src('explore.json'), encoding='utf-8').read() if os.path.exists(src('explore.json')) else '{"countries":{}}'
+open(os.path.join(here, 'data', 'explore.json'), 'w', encoding='utf-8').write(explore)
+datav = hashlib.sha1((airports + rail + explore).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
 # a build id: an open page asks for version.json when it comes back to the front and reloads if the site has moved on
