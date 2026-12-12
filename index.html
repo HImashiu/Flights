@@ -1279,6 +1279,16 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .strk .scd{transition:transform .18s}
 .strk .scd.wl{transform:translateX(2.5px)}.strk .scd.wr{transform:translateX(-2.5px)}
 .strk .scd.wl.wr{transform:none}
+/* ---- map: tags and stations drawn smaller far out (--ms set by drawMap, 0.6 to 1) ---- */
+.stn{width:calc(30px*var(--ms,1));height:calc(30px*var(--ms,1));margin:calc(-15px*var(--ms,1)) 0 0 calc(-15px*var(--ms,1))}
+.ctag,.btag{height:calc(26px*var(--ms,1));padding:0 calc(10px*var(--ms,1)) 0 calc(3px*var(--ms,1));gap:calc(7px*var(--ms,1))}
+.ctag.mini{padding:0 calc(3px*var(--ms,1))}
+.ctag i,.btag i{height:calc(20px*var(--ms,1));min-width:calc(20px*var(--ms,1));border-radius:999px;padding:0 calc(7px*var(--ms,1));font-size:calc(11px*var(--ms,1))}
+.ctag b,.btag b{font-size:calc(12.5px*var(--ms,1))}
+.ctag.sr{transform:translate(calc(14px*var(--ms,1)),-50%)}.ctag.sl{transform:translate(calc(-100% - 14px*var(--ms,1)),-50%)}
+.ctag:not(.sr):not(.sl):not(.bl){transform:translate(-50%,calc(-100% - 14px*var(--ms,1)))}
+.ctag.bl{transform:translate(-50%,calc(14px*var(--ms,1)))}
+.btag.l{transform:translate(-50%,calc(-100% - 16px*var(--ms,1)))}.btag.q{transform:translate(-6px,calc(-100% - 16px*var(--ms,1)))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px*var(--ms,1)))}
 
 </style>
 </head>
@@ -1792,7 +1802,7 @@ function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4
   return {g:`<rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${(.4*w).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="${PB*2}" paint-order="stroke"/>`,back:L/2,front:L/2}}
 // one leg: the line with a moving gap, and its vehicle on the shared clock (reduced motion parks it halfway)
 const VPH=new Map();
-function vehicleLine(d,mode,col,len,w,sel,key){const vs=clamp(.55+.09*(MAP.z-3),.62,1),V=vehShape(mode,col,w*vs),gap=V.back+V.front+2*(PB+PG)*vs+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
+function vehicleLine(d,mode,col,len,w,sel,key){const vs=MAP.ms||1,V=vehShape(mode,col,w*vs),gap=V.back+V.front+2*(PB+PG)*vs+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
   const glow=sel?`<path d="${d}" stroke="#FFD43B" stroke-width="${w+16}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`:'';
   const solid=glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   // short legs keep a plain line: a vehicle there would sit on the stations
@@ -1857,7 +1867,9 @@ function plen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1]
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
-function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWidth<=820?6:8;if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]));const r=MAP.el.getBoundingClientRect();
+function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();
+  // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
+  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
@@ -1910,7 +1922,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
       if(bogOn){const g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
         svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`}
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
-      const bw=day.length*6.6+64,ts=e[0]>Math.max(W*.7,W-bw/2-12)?'r':e[0]<Math.min(W*.3,bw/2+120)?'q':'l',br=ts==='l'?[e[0]-bw/2,e[1]-16-26,e[0]+bw/2,e[1]-16]:ts==='r'?[e[0]-bw+6,e[1]-16-26,e[0]+6,e[1]-16]:[e[0]-6,e[1]-16-26,e[0]-6+bw,e[1]-16];
+      const bw=(day.length*6.6+64)*MS,o16=16*MS,h26=26*MS,ts=e[0]>Math.max(W*.7,W-bw/2-12)?'r':e[0]<Math.min(W*.3,bw/2+120)?'q':'l',br=ts==='l'?[e[0]-bw/2,e[1]-o16-h26,e[0]+bw/2,e[1]-o16]:ts==='r'?[e[0]-bw+6,e[1]-o16-h26,e[0]+6,e[1]-o16]:[e[0]-6,e[1]-o16-h26,e[0]-6+bw,e[1]-o16];
       LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
       html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flight" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b></span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
@@ -1920,26 +1932,26 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();LW=innerWid
   const M=MAP.el.getBoundingClientRect(),obs=[];
   for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
-  const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
+  const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
-  for(const g of groups)placed.push([g.x-9.5,g.y-9.5,g.x+9.5,g.y+9.5]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
+  for(const g of groups)placed.push([g.x-9.5*MS,g.y-9.5*MS,g.x+9.5*MS,g.y+9.5*MS]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
     const nums=`<i>${sub}</i>`;
-    const w=sub.length*6.6+name.length*7+30,h=26;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
+    const w=(sub.length*6.6+name.length*7+30)*MS,h=26*MS;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
     const today=UI.day&&cs.some(o=>UI.day>=st[o.id]&&UI.day<st[o.id]+Math.max(1,o.nights)),jp=c.country==='Japan';
-    pins+=`<span class="stn${today?' now':''}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="30" height="30" viewBox="-15 -15 30 30">${today?`<circle r="13.5" fill="none" stroke="${c.color}" stroke-width="3" opacity=".5"/>`:''}${cs.length>1?`<rect x="-11.5" y="-7.6" width="23" height="15.2" rx="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`:jp?'<path d="M0 -8.6L8.6 6.4H-8.6Z" fill="#fff" stroke="'+INK+'" stroke-width="3.6" stroke-linejoin="round"/>':`<circle r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`}</svg></span>`;
+    pins+=`<span class="stn${today?' now':''}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="${(30*MS).toFixed(1)}" height="${(30*MS).toFixed(1)}" viewBox="-15 -15 30 30">${today?`<circle r="13.5" fill="none" stroke="${c.color}" stroke-width="3" opacity=".5"/>`:''}${cs.length>1?`<rect x="-11.5" y="-7.6" width="23" height="15.2" rx="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`:jp?'<path d="M0 -8.6L8.6 6.4H-8.6Z" fill="#fff" stroke="'+INK+'" stroke-width="3.6" stroke-linejoin="round"/>':`<circle r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`}</svg></span>`;
     // beside the station first, then above or below, then off a corner; every spot keeps 4 px clear of the others
-    const m4=r=>[r[0]-3,r[1]-3,r[2]+3,r[3]+3],dg=h*.5+19,dg2=h+30;
-    let side=null;for(const [sd,r,dy] of [['sr',[x+14,y-h/2,x+14+w,y+h/2],0],['sl',[x-14-w,y-h/2,x-14,y+h/2],0],['up',[x-w/2,y-16-h,x+w/2,y-14],0],['bl',[x-w/2,y+14,x+w/2,y+16+h],0],['up',[x-14,y-16-h,x-14+w,y-14],0],['bl',[x-14,y+14,x-14+w,y+16+h],0],['up',[x+14-w,y-16-h,x+14,y-14],0],['bl',[x+14-w,y+14,x+14,y+16+h],0],
-      ['sr',[x+14,y-dg-h/2,x+14+w,y-dg+h/2],-dg],['sr',[x+14,y+dg-h/2,x+14+w,y+dg+h/2],dg],['sl',[x-14-w,y-dg-h/2,x-14,y-dg+h/2],-dg],['sl',[x-14-w,y+dg-h/2,x-14,y+dg+h/2],dg],
-      ['up',[x+6,y-14-h,x+6+w,y-14],0],['up',[x-6-w,y-14-h,x-6,y-14],0],['bl',[x+6,y+14,x+6+w,y+14+h],0],['bl',[x-6-w,y+14,x-6,y+14+h],0],
-      ['sr',[x+14,y-dg2-h/2,x+14+w,y-dg2+h/2],-dg2],['sr',[x+14,y+dg2-h/2,x+14+w,y+dg2+h/2],dg2],['sl',[x-14-w,y-dg2-h/2,x-14,y-dg2+h/2],-dg2],['sl',[x-14-w,y+dg2-h/2,x-14,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
-    const rad=today?13:9;
+    const A=14*MS,B=16*MS,C=6*MS,m4=r=>[r[0]-3,r[1]-3,r[2]+3,r[3]+3],dg=h*.5+19*MS,dg2=h+30*MS;
+    let side=null;for(const [sd,r,dy] of [['sr',[x+A,y-h/2,x+A+w,y+h/2],0],['sl',[x-A-w,y-h/2,x-A,y+h/2],0],['up',[x-w/2,y-B-h,x+w/2,y-A],0],['bl',[x-w/2,y+A,x+w/2,y+B+h],0],['up',[x-A,y-B-h,x-A+w,y-A],0],['bl',[x-A,y+A,x-A+w,y+B+h],0],['up',[x+A-w,y-B-h,x+A,y-A],0],['bl',[x+A-w,y+A,x+A,y+B+h],0],
+      ['sr',[x+A,y-dg-h/2,x+A+w,y-dg+h/2],-dg],['sr',[x+A,y+dg-h/2,x+A+w,y+dg+h/2],dg],['sl',[x-A-w,y-dg-h/2,x-A,y-dg+h/2],-dg],['sl',[x-A-w,y+dg-h/2,x-A,y+dg+h/2],dg],
+      ['up',[x+C,y-A-h,x+C+w,y-A],0],['up',[x-C-w,y-A-h,x-C,y-A],0],['bl',[x+C,y+A,x+C+w,y+A+h],0],['bl',[x-C-w,y+A,x-C,y+A+h],0],
+      ['sr',[x+A,y-dg2-h/2,x+A+w,y-dg2+h/2],-dg2],['sr',[x+A,y+dg2-h/2,x+A+w,y+dg2+h/2],dg2],['sl',[x-A-w,y-dg2-h/2,x-A,y-dg2+h/2],-dg2],['sl',[x-A-w,y+dg2-h/2,x-A,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
+    const rad=(today?13:9)*MS;
     if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}<b>${esc(name)}</b></span>`}
-    else{const mw=sub.length*6.6+16,cands=[['sr',[x+14,y-13,x+14+mw,y+13]],['sl',[x-14-mw,y-13,x-14,y+13]],['up',[x-mw/2,y-42,x+mw/2,y-14]],['bl',[x-mw/2,y+14,x+mw/2,y+42]]];
+    else{const mw=(sub.length*6.6+16)*MS,A=14*MS,H=13*MS,U=42*MS,cands=[['sr',[x+A,y-H,x+A+mw,y+H]],['sl',[x-A-mw,y-H,x-A,y+H]],['up',[x-mw/2,y-U,x+mw/2,y-A]],['bl',[x-mw/2,y+A,x+mw/2,y+U]]];
       const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
       labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}</span>`}
     if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
@@ -2349,7 +2361,7 @@ function boot(){shellInit();load();if(typeof readShareHash==='function')readShar
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='85058ae77906';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='eef3518cb363';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}

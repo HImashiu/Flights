@@ -1268,3 +1268,13 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .strk .scd{transition:transform .18s}
 .strk .scd.wl{transform:translateX(2.5px)}.strk .scd.wr{transform:translateX(-2.5px)}
 .strk .scd.wl.wr{transform:none}
+/* ---- map: tags and stations drawn smaller far out (--ms set by drawMap, 0.6 to 1) ---- */
+.stn{width:calc(30px*var(--ms,1));height:calc(30px*var(--ms,1));margin:calc(-15px*var(--ms,1)) 0 0 calc(-15px*var(--ms,1))}
+.ctag,.btag{height:calc(26px*var(--ms,1));padding:0 calc(10px*var(--ms,1)) 0 calc(3px*var(--ms,1));gap:calc(7px*var(--ms,1))}
+.ctag.mini{padding:0 calc(3px*var(--ms,1))}
+.ctag i,.btag i{height:calc(20px*var(--ms,1));min-width:calc(20px*var(--ms,1));border-radius:999px;padding:0 calc(7px*var(--ms,1));font-size:calc(11px*var(--ms,1))}
+.ctag b,.btag b{font-size:calc(12.5px*var(--ms,1))}
+.ctag.sr{transform:translate(calc(14px*var(--ms,1)),-50%)}.ctag.sl{transform:translate(calc(-100% - 14px*var(--ms,1)),-50%)}
+.ctag:not(.sr):not(.sl):not(.bl){transform:translate(-50%,calc(-100% - 14px*var(--ms,1)))}
+.ctag.bl{transform:translate(-50%,calc(14px*var(--ms,1)))}
+.btag.l{transform:translate(-50%,calc(-100% - 16px*var(--ms,1)))}.btag.q{transform:translate(-6px,calc(-100% - 16px*var(--ms,1)))}.btag.r{transform:translate(calc(-100% + 6px),calc(-100% - 16px*var(--ms,1)))}
