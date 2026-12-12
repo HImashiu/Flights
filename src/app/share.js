@@ -11,7 +11,7 @@ function lean(t){const c=JSON.parse(JSON.stringify(t));const keep=a=>(a||[]).fil
 function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is not a trip from this planner');return}
   const newer=(o.updated||0)>(T.updated||0);const byId=new Map(T.items.map(i=>[i.id,i]));let add=0,upd=0;
   change(()=>{for(const i of o.items){const m=byId.get(i.id);if(!m){T.items.push(i);add++}else if(newer&&JSON.stringify(m)!==JSON.stringify({...i,photos:m.photos})){const ph=[...new Set([...(m.photos||[]),...(i.photos||[])])];Object.assign(m,i,{photos:ph});upd++}}
-    if(newer){for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','people'])if(o[k]!==undefined)T[k]=o[k]}
+    if(newer){for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people'])if(o[k]!==undefined)T[k]=o[k]}
     const tid=new Set(T.todos.map(t=>t.id));for(const t of o.todos||[]){if(!tid.has(t.id))T.todos.push(t);else{const m=T.todos.find(x=>x.id===t.id);m.done={...m.done,...t.done}}}
     const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
     const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
@@ -51,7 +51,7 @@ function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
       else if(newer){if(k==='items'){const ph=[...new Set([...(m.photos||[]),...(x.photos||[])])];Object.assign(m,x,{photos:ph})}else if(k==='todos'){const d={...m.done,...x.done};Object.assign(m,x,{done:d})}else Object.assign(m,x)}
       else if(k==='todos')m.done={...x.done,...m.done}}
     T[k]=mine.filter(x=>!dead(x.id))}
-  if(newer)for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','people','maybe','dayBudget','kindBudget','payments','didi','milesK'])if(o[k]!==undefined)T[k]=o[k];
+  if(newer)for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK'])if(o[k]!==undefined)T[k]=o[k];
   const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
   const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
   if(!newer){const pid=new Set((T.payments||[]).map(m=>m.at));(o.payments||[]).forEach(m=>{if(!pid.has(m.at))(T.payments=T.payments||[]).push(m)})}

@@ -49,16 +49,17 @@ let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.
   if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()})}
 // the base map: OpenStreetMap vector tiles drawn in the game style; it never takes input, it follows our camera
 // (our zoom counts 256 px tiles, MapLibre's 512 px tiles, hence the -1)
-function initBase(){const go=()=>{if(MAP.ml||!window.maplibregl)return;try{
+function initBase(){if(mapHidden()){MAP.mlWait=1;return}MAP.mlWait=0;if(!window.maplibregl&&!document.getElementById('mlsrc')){const sc=document.createElement('script');sc.src='vendor/maplibre-gl.js';sc.async=true;sc.id='mlsrc';document.head.appendChild(sc)}const go=()=>{if(MAP.ml||!window.maplibregl)return;try{
     MAP.ml=new maplibregl.Map({container:'base',style:gameStyle(),interactive:false,attributionControl:false,fadeDuration:0,maxZoom:19,renderWorldCopies:true,trackResize:false});
     gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOID.k='';drawMap()});placeTerrain()}catch(e){MAP.ml=null}};
   if(window.maplibregl)go();else{const s=document.getElementById('mlsrc');s&&s.addEventListener('load',go)}}
 let BSZ='';function placeTerrain(){const m=MAP.ml;if(!m)return;const r=MAP.el.getBoundingClientRect(),k=r.width+'x'+r.height;if(k!==BSZ){BSZ=k;m.resize()}
-  const [lon,lat]=unscr(r.width/2,r.height/2);m.jumpTo({center:[((lon+540)%360)-180,clamp(lat,-85,85)],zoom:Math.max(0,MAP.z-1)})}
+  // only move the base map when the camera moved: every jumpTo repaints the whole WebGL map
+  const [lon,lat]=unscr(r.width/2,r.height/2),c=[((lon+540)%360)-180,clamp(lat,-85,85)],z=Math.max(0,MAP.z-1),ck=c[0].toFixed(6)+','+c[1].toFixed(6)+','+z.toFixed(4);if(ck===placeTerrain.k)return;placeTerrain.k=ck;m.jumpTo({center:c,zoom:z})}
 
 // ---------- rail paths (OSM high-speed lines, from the first version) ----------
-const RAILL=(typeof RAILD!=='undefined'?RAILD.lines||[]:[]).map(f=>{const c=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];c.push([x/1000,y/1000])}return c});
-let RG=null;const RCACHE=new Map();
+const railDecode=L=>L.map(f=>{const c=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];c.push([x/1000,y/1000])}return c});
+const RAILL=railDecode(RAILD.lines||[]);let RG=null;const RCACHE=new Map();
 function railGraph(){if(RG)return RG;const key=new Map(),X=[],Y=[],LN=[],adj=[];const cs=Math.cos(32*Math.PI/180);
   const d=(i,j)=>Math.hypot((X[i]-X[j])*cs,Y[i]-Y[j]);
   const id=(x,y,l)=>{const k=Math.round(x*300)+','+Math.round(y*300);let i=key.get(k);if(i==null){i=X.length;key.set(k,i);X.push(x);Y.push(y);LN.push(l);adj.push([])}return i};
@@ -164,7 +165,9 @@ function plen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1]
 function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
-function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();
+// on a phone the Today, Plan, Sheet and Talk tabs cover the map: nothing is drawn under them until the map is back
+const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map';
+function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
@@ -226,8 +229,8 @@ function drawMap(){if(!MAP.el||UI.view!=='map')return;placeTerrain();
   if(legF<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${legF.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
-  const M=MAP.el.getBoundingClientRect(),obs=[];
-  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}
+  const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
+  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));

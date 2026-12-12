@@ -7,7 +7,6 @@
 <title>China + Japan · trip planner</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<script src="vendor/maplibre-gl.js" async id="mlsrc"></script>
 <style>
 __CSS__
 </style>
@@ -68,8 +67,9 @@ __CSS__
   <nav class="mtabs" id="mtabs"></nav>
 </div>
 <script>
-const AIRPORTS=__AIRPORTS__;
-const RAILD=__RAIL__;
+const AIRPORTS=[];
+const RAILD={lines:[]};
+const DATAV='__DATAV__';
 const HOME_LAND=__HOME__;
 const PRICES=__PRICES__;
 __JS__

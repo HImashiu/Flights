@@ -1,7 +1,7 @@
 // Keeps the planner working offline (on the trip, in the metro, abroad without data).
 // The page comes from the network when online; the map engine and every map tile already seen come from the cache.
-const CACHE = 'trip-v6';
-const CORE = ['./', 'index.html', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css', 'manifest.json'];
+const CACHE = 'trip-v7';
+const CORE = ['./', 'index.html', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css', 'manifest.json', 'data/ap.json', 'data/rail.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'tiles').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

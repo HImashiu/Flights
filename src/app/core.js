@@ -109,7 +109,7 @@ function seedTrip(){
     {id:uid(),g:'Tickets · sale dates',title:'China → Japan flight',sub:'Book once the China days are set',who:['C'],done:{},due:''},
     {id:uid(),g:'Tickets · sale dates',title:'Shinkansen Kyoto → Tokyo',sub:'Seats open 1 month before',who:['B'],done:{},due:''}];
   return {v:2,seed:true,name:'China + Japan',start:'2027-07-04',budget:10000000,currency:'COP',
-    rates:{COP:1,CNY:Math.round(4500/7.9*100)/100,JPY:30,USD:4500,EUR:4900},
+    rates:{COP:1,CNY:560,JPY:27,USD:4000,EUR:4650},fxManual:{},
     people:[{id:'A',name:'A'},{id:'B',name:'B'},{id:'C',name:'C'}],maybe:2,
     cities,items,todos,choice:{out:'A',bjsh:'A','stay-sh':'A'},
     food:{mode:'day',perDay:120000,perDayJp:180000,meals:{b:15000,l:35000,d:70000}},
@@ -146,7 +146,10 @@ function undo(){if(!UNDO.length)return;T=JSON.parse(UNDO.pop());save();render();
 // ---------- derived: days, dates, money ----------
 const D0=()=>new Date(T.start+'T00:00:00Z');
 const dateOf=n=>new Date(D0().getTime()+(n-1)*864e5);
-const fmtDay=(n,o={weekday:'short',day:'numeric',month:'short'})=>dateOf(n).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+// dates are formatted a lot (every strip cell, row and card): one formatter per style, and each answer kept
+const FDF=new Map(),FDC=new Map();
+const fmtDay=(n,o={weekday:'short',day:'numeric',month:'short'})=>{const ok=JSON.stringify(o),k=T.start+'|'+n+'|'+ok;let v=FDC.get(k);if(v!=null)return v;
+  let f=FDF.get(ok);if(!f){f=new Intl.DateTimeFormat('en-GB',{...o,timeZone:'UTC'});FDF.set(ok,f)}v=f.format(dateOf(n));if(FDC.size>4000)FDC.clear();FDC.set(k,v);return v};
 function cityStarts(){let d=1;const out={};for(const c of T.cities){out[c.id]=d;d+=c.nights}return out}
 function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // last day = the day you fly home
 const cityById=id=>T.cities.find(c=>c.id===id);
@@ -155,7 +158,16 @@ function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
   if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];if(prev&&prev.nights>0||prev)return (prev?prev.name.replace(/ → .*/,''):'')+' → '+arr[arr.length-1].name}
   return here?here.name:''}
-const rate=c=>T.rates[c]||1;
+// exchange rates: live ones (fetched at most every 12 h, kept on this phone, never synced as a trip change),
+// unless someone typed their own for that currency; the trip's saved rates are the fallback
+let FXL={rates:{},at:0};try{FXL=JSON.parse(localStorage.getItem('trip-fx'))||FXL}catch(e){}
+const rate=c=>c==='COP'?1:(T.fxManual&&T.fxManual[c]?T.rates[c]:FXL.rates[c]||T.rates[c])||1;
+const fmtRate=v=>v==null||isNaN(v)?'':v>=100?Math.round(v).toLocaleString('en-US'):(+v).toFixed(2);
+function liveRates(){if(Date.now()-FXL.at<12*36e5||!navigator.onLine)return;
+  const use=r=>{const out={};for(const c of Object.keys(T.rates))if(c!=='COP'&&r[c])out[c]=r[c];if(!Object.keys(out).length)throw 0;
+    const moved=Object.keys(out).some(c=>Math.abs(out[c]/(FXL.rates[c]||1)-1)>.005);FXL={rates:out,at:Date.now()};try{localStorage.setItem('trip-fx',JSON.stringify(FXL))}catch(e){}if(moved&&typeof render==='function')render()};
+  fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{const R=j.rates,o={};for(const c in R)o[c]=R.COP/R[c];use(o)})
+   .catch(()=>fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cop.json').then(r=>r.json()).then(j=>{const o={};for(const c in j.cop)o[c.toUpperCase()]=1/j.cop[c];use(o)})).catch(()=>{})}
 const toCOP=(v,c)=>v==null?null:v*rate(c||'COP');
 const nPeople=()=>T.people.length;
 function sharers(i){return i.who&&i.who.length?i.who:T.people.map(p=>p.id)}

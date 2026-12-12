@@ -9,7 +9,7 @@ const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc
 const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
 const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)return Math.round(d/60)+' min';if(d<86400)return Math.round(d/3600)+' h';return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 
-function render(){
+function render(){if(typeof MAP!=='undefined')MAP.obsT=0;
   document.title=T.name+' · trip planner';
   renderHeader();renderNav();renderTools();
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
@@ -138,7 +138,11 @@ function guessKind(s){s=s.toLowerCase();if(/lunch|dinner|breakfast|food|hotpot|d
   if(/hotel|hostel|stay|room|airbnb|hostal/.test(s))return 'stay';if(/didi|taxi|uber|metro|bus/.test(s))return 'ride';if(/flight|vuelo/.test(s))return 'flight';if(/train|tren/.test(s))return 'train';
   if(/mall|shop|market|compras|tienda/.test(s))return 'shop';if(/walk|caminar|bund|street|calle/.test(s))return 'walk';if(/temple|museum|garden|tower|park|palace|wall|templo|museo|jard[ií]n|parque/.test(s))return 'place';return 'idea'}
 
-function boot(){shellInit();load();if(typeof readShareHash==='function')readShareHash();
+// airports and rail lines arrive after the page is up; whatever needs them is drawn again once they are here
+function loadData(){const v='?v='+DATAV;
+  fetch('data/ap.json'+v).then(r=>r.json()).then(a=>{for(const x of a)AP.set(x[0],{code:x[0],name:x[1],city:x[2],country:x[3],lat:x[4],lon:x[5]});if(UI.panel||UI.cityView)render()}).catch(()=>{});
+  fetch('data/rail.json'+v).then(r=>r.json()).then(d=>{RAILL.push(...railDecode(d.lines||[]));RG=null;RCACHE.clear();drawMap()}).catch(()=>{})}
+function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
   initMap();initItinDrag();
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});

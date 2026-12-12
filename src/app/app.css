@@ -1283,3 +1283,12 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .svp::-webkit-scrollbar{display:none}
 .svp .strk{flex:none}
 .rscrub .strk{touch-action:pan-x}.rscrub .swin{touch-action:none}
+/* exchange rates: a live button on a rate someone typed */
+.fxin{position:relative;display:block}
+.fxin input{width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.fxlive{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border:0;border-radius:999px;background:#F1F2F4;color:#374151;font:600 11px/1 inherit;cursor:pointer}
+.fxin{display:flex;align-items:center;gap:6px}
+.fxin input{flex:1}
+.fxlive{position:static;transform:none;flex:none;height:22px;padding:0 7px}
+.fd>span:has(.fxlive){display:flex;align-items:center;justify-content:space-between}
+.fd>span .fxlive{height:18px;padding:0 6px;font-size:10.5px;margin:-2px -4px -2px 0;background:#F1F2F4;color:#374151}

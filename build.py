@@ -2,7 +2,7 @@
 #   index.html   - the trip planner (src/app/*: shell, styles and scripts, all inlined)
 #   classic.html - the first planner (src/template.html), kept as it was
 # Usage: python3 build.py
-import json, os
+import json, os, hashlib
 here = os.path.dirname(os.path.abspath(__file__))
 src = lambda name: os.path.join(here, 'src', name)
 s = open(src('template.html'), encoding='utf-8').read()
@@ -64,10 +64,14 @@ def home_land():
     return json.dumps({'type': 'FeatureCollection', 'features': feats}, separators=(',', ':'))
 prices = open(src('prices.json'), encoding='utf-8').read() if os.path.exists(src('prices.json')) else '{"legs":[]}'
 page = app('shell.html')
-for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__AIRPORTS__', airports), ('__RAIL__', rail), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
+# airports and rail lines are separate files, fetched after the page is up (they are most of the weight)
+os.makedirs(os.path.join(here, 'data'), exist_ok=True)
+open(os.path.join(here, 'data', 'ap.json'), 'w', encoding='utf-8').write(open(src('ap.json'), encoding='utf-8').read())
+open(os.path.join(here, 'data', 'rail.json'), 'w', encoding='utf-8').write(rail)
+datav = hashlib.sha1((airports + rail).encode('utf-8')).hexdigest()[:8]
+for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
 # a build id: an open page asks for version.json when it comes back to the front and reloads if the site has moved on
-import hashlib
 bid = hashlib.sha1(page.encode('utf-8')).hexdigest()[:12]
 page = page.replace('__BUILD__', bid, 1)
 open(os.path.join(here, 'version.json'), 'w', encoding='utf-8').write(json.dumps({'build': bid}))
