@@ -15,7 +15,7 @@ function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.l
   let tx=r.width/2;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;tx=cl-L>R-cr?(L+cl)/2:(cr+R)/2}
   const ty=(40+r.height-sh)/2;const z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
 function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
-  if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!i._gl&&(i.wiki||i.gp||i.xp))pvGal(i);return}c.classList.remove('placecard');
+  if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!PVC[i.id])pvGal(i);return}c.classList.remove('placecard');
   const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
   c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${i.local?`<div class="k" style="margin-top:-6px">${esc(i.local)}</div>`:''}
@@ -243,19 +243,26 @@ function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$(
 const PVIEW=['place','food','walk','stay','idea','shop','night'];
 const pvBig=u=>u?u.replace(/\/\d+px-/,'/500px-'):u;
 function placeView(i){const K=KIND[i.kind]||KIND.other,d=dayOfItem(i),c=cityById(i.city),g=i.gp&&typeof GD!=='undefined'&&GD&&GD.P[i.gp],e=eachCost(i);
-  const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...((i._g||[]).map(x=>x.u))])].filter(Boolean);
-  const why=g?g.y:(i.note||i.sub||'');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
+  const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...(PVC[i.id]&&PVC[i.id].lead?[PVC[i.id].lead]:[]),...((PVC[i.id]&&PVC[i.id].g||[]).map(x=>x.u))])].filter(Boolean);
+  const why=g?g.y:((PVC[i.id]&&PVC[i.id].ext)||i.sub||'');const tip=[i.note,i.sub].filter(x=>x&&x!==why).join(' · ');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
   const facts=[[K.icon,K.n],g&&g.a?['pin',g.a]:c&&!c.travel?['pin',c.name.split(' · ')[0]]:null,g&&g.w&&W[g.w]?['sun','Best in the '+W[g.w]]:null,['clock',i.dur?(i.dur>=60?(i.dur/60).toFixed(i.dur%60?1:0)+' h':i.dur+' min'):''],i.hours?['clock',i.hours]:null,e!=null?['yen',e===0?'Free':fmtN(e)+' each']:g&&g.p?['yen','¥'.repeat(g.p)]:null].filter(f=>f&&f[1]);
   const days=c&&!c.travel?Array.from({length:Math.max(1,c.nights)},(_,j)=>cityStarts()[c.id]+j):[];
   const used=g&&GD.days.filter(x=>x.s.some(s=>s[1]===g.id));
   return `<div class="pvh"><b>${esc(i.title)}</b>${i.local?`<small>${esc(i.local)}</small>`:''}<button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${ph.length?`<div class="pvgal">${ph.map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">`).join('')}</div>`:`<div class="pvnone" style="background:${K.bg};color:${K.fg}">${ic(K.icon,30,1.6)}</div>`}
-  ${why?`<p class="pvwhy">${esc(why)}</p>`:''}
+  ${why?`<p class="pvwhy">${esc(why)}</p>`:''}${tip?`<p class="pvtip">${ic('info',13,2.2)}${esc(tip)}</p>`:''}
   <div class="pvfacts">${facts.map(([n,t])=>`<span>${ic(n,13,2.2)}${esc(t)}</span>`).join('')}</div>
   ${used&&used.length?`<div class="gused"><span>Part of</span>${used.map(x=>`<button data-act="pvday" data-g="${x.id}"><i style="background:${GTC[x.t]}"></i>${esc(x.n)}</button>`).join('')}</div>`:''}
   <div class="pvwhen">${d?`<b>${esc(fmtDay(d,{weekday:'long',day:'numeric',month:'short'}))}${i.t?' · '+i.t:''}</b><button class="lnk" data-act="pvundate" data-id="${i.id}">Take off the day</button>`:days.length?`<span>Put on</span>${days.map(n=>`<button data-act="iput" data-id="${i.id}" data-d="${n}">${esc(fmtDay(n,{weekday:'short',day:'numeric'}))}</button>`).join('')}`:'<span class="k">Choose a city to put it on a day</span>'}</div>
-  <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
-async function pvGal(i){i._gl=1;const t=i.wiki||(i.gp&&GD&&GD.P[i.gp]&&GD.P[i.gp].wt)||i.xp;if(!t)return;const q={t,img:(i.photos||[])[0]||''};await exGal(q);i._g=(q.g||[]).slice(0,6);if(UI.edit===i.id&&!UI.emode)renderEditor()}
+  <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url||(PVC[i.id]&&PVC[i.id].t)?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki||PVC[i.id].t).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
+// photos and a line about the place, from Wikipedia; a place typed in by hand is found by its name and city
+const PVC={};
+async function pvGal(i){const C=PVC[i.id]={};let t=i.wiki||(i.gp&&GD&&GD.P[i.gp]&&GD.P[i.gp].wt)||i.xp;
+  try{const c=cityById(i.city),cn=c&&!c.travel?' '+c.name.split(' · ')[0]:'';const P={prop:'pageimages|extracts',piprop:'thumbnail',pithumbsize:800,exintro:1,explaintext:1,exsentences:2};
+    const j=t?await wiki({action:'query',redirects:1,titles:t,...P}):await wiki({action:'query',generator:'search',gsrsearch:i.title+cn,gsrlimit:1,...P});
+    const p=Object.values((j.query||{}).pages||{}).find(p=>!p.missing);if(p){t=p.title;C.lead=p.thumbnail?p.thumbnail.source:'';C.ext=(p.extract||'').replace(/\s*\([^)]*\)/g,'').trim()}}catch(e){}
+  C.t=t;if(t){const q={t,img:C.lead||(i.photos||[])[0]||''};await exGal(q);C.g=(q.g||[]).slice(0,6)}
+  if(UI.edit===i.id&&!UI.emode)renderEditor()}
 Object.assign(ACT,{
   pvedit:()=>{UI.emode='edit';renderEditor()},
   pvundate:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(i)change(()=>{i.dOff=null},{text:'took '+i.title+' off its day',ref:i.id})},

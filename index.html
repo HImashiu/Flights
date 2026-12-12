@@ -434,8 +434,13 @@ a.chip{text-decoration:none;color:#111827}
   #hToday,#hSet{display:none}
   .side,.bsheet{z-index:31}
   .wleg,.rng,.ihd>.ib{display:none}
-  .ihd{flex-wrap:wrap;gap:8px}
-  .scope{flex-wrap:wrap;gap:6px}
+  .ihd{flex-wrap:nowrap;gap:8px}
+  /* one fixed row: the switch never moves when the scope changes */
+  .ihd>div:first-of-type{display:none}
+  .ihd .scope{flex:1;min-width:0;flex-wrap:nowrap}
+  .ihd .scope>.segs:first-child{flex:1;display:flex}
+  .ihd .scope>.segs:first-child>button{flex:1 1 0;padding-left:4px;padding-right:4px;white-space:nowrap}
+  .tdrow{display:flex;flex-wrap:wrap;gap:8px 14px;padding:4px 16px 10px}
   .scrub .lb,.scrub small{display:none}
 }
 @media (max-width:820px){
@@ -1514,7 +1519,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 #itin.closing{opacity:.55;transition:opacity .12s}
 @media (max-width:820px){.ihd .iclose{display:none}}
 .tdate{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
-.tdate input{height:32px;border:1px solid #E5E7EB;border-radius:9px;padding:0 8px;font:600 13px/1 inherit;color:#111827;background:#fff}
+.tdate input{height:32px;border:1px solid #E5E7EB;border-radius:9px;padding:0 8px;font-family:inherit;font-size:13px;font-weight:600;color:#111827;background:#fff}
 /* ---------- Ideas board ---------- */
 .iboard{padding:4px 20px 24px;display:flex;flex-direction:column;gap:18px}
 .igrp h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:-.01em}
@@ -1580,6 +1585,15 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .pvbtns{display:flex;gap:6px;padding:0 14px;align-items:center}
 .pvbtns a.sec{text-decoration:none;color:#111827;display:inline-flex;align-items:center}
 .wpbig{display:block;width:calc(100% + 28px);margin:-14px -14px 4px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#ECEEF1}
+/* a tapped place on a phone: a card along the bottom, above the day bar */
+@media (max-width:820px){
+  .ccard.ccb{left:10px!important;right:10px;width:auto;top:auto!important;bottom:150px;max-height:calc(100% - 230px);overflow:auto;scrollbar-width:none}
+  .ccard.ccb::-webkit-scrollbar{display:none}
+  .ccard.ccb .wpbig{height:130px}
+}
+.wpx{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#1F2937;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pvtip{margin:-4px 0 0;padding:0 14px;display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#92400E}
+.pvtip svg{flex:none;margin-top:2px}
 
 </style>
 </head>
@@ -2642,17 +2656,33 @@ function openCard(kind,id,x,y){const c=$('#ccard');let h='';
     h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#FFF7ED;color:#C2410C">${ic(L.mode==='flight'?'plane':'train',16)}</span><div style="flex:1;min-width:0"><b style="font-size:14px">${esc(f&&f.from&&f.to?(STA.get(f.from)||AP.get(f.from)||{name:a.name}).name+' → '+(STA.get(f.to)||AP.get(f.to)||{name:b.name}).name:a.name+' → '+b.name)}</b><div class="k">Day ${d}${t0?' · '+t0+(t1?'–'+t1:''):''} · ${fmtN(dist)} km${L.est?' · estimate':''}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
       ${chips?`<div class="lopts">${chips}</div>`:`<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:20px">${L.v!=null?fmtN(L.v):'—'}</b><span class="k">each${L.est?' · from the fare tables':''}</span></div>`}
       <div style="display:flex;align-items:center;gap:6px">${voters.map(v=>av(v,20)).join('')}<span class="k">${grp?voters.length+' of '+nPeople()+' picked '+pick:esc(L.label||'')}</span><button class="lnk" data-act="panel" data-p="${L.mode==='flight'?'flight':'train'}" data-arg="${a.id}>${b.id}" style="margin-left:auto">Open</button></div>`}
-  else if(kind==='wp'){const p=nearById(id);const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];const st=cityStarts()[near.id];const d=UI.day>=st&&UI.day<=st+near.nights?UI.day:st;
-    h=`${p.th?`<img class="wpbig" src="${esc(p.th.replace(/\/\d+px-/,'/500px-'))}" alt="" onerror="this.src='${esc(p.th)}'">`:''}<div style="display:flex;gap:10px;align-items:flex-start">${p.th?'':`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:15px">${esc(p.t)}</b><div class="k" style="font-size:12.5px;color:#374151">${esc(p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):near.name)}</div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="wpadd" data-wp="${p.id}" data-d="${d}">Add to Day ${d}</button><button class="sec sm" data-act="wpadd" data-wp="${p.id}" data-d="">Save as idea</button></div>`}
-  c.innerHTML=h;c.classList.remove('hide');const r=$('#map').getBoundingClientRect();c.style.left=clamp(x+18,10,r.width-360)+'px';c.style.top=clamp(y-60,10,r.height-300)+'px'}
+  else if(kind==='wp'){try{const p=nearById(id);const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];const st=cityStarts()[near.id];const d=UI.day>=st&&UI.day<=st+near.nights?UI.day:st;
+    const big=p.th?p.th.replace(/\/\d+px-/,'/500px-'):p.big||'';h=`${big?`<img class="wpbig" src="${esc(big)}" alt="" onerror="${p.th?`this.src='${esc(p.th)}'`:'this.remove()'}">`:''}<div style="display:flex;gap:10px;align-items:flex-start">${big?'':`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:15px">${esc(p.t)}</b><div class="k" style="font-size:12.5px;color:#374151">${esc(p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):near.name)}</div>${p.x?`<p class="wpx">${esc(p.x)}</p>`:''}<a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="wpadd" data-wp="${p.id}" data-d="${d}">Add to Day ${d}</button><button class="sec sm" data-act="wpadd" data-wp="${p.id}" data-d="">Save as idea</button></div>`}catch(err){const p=nearById(id)||{t:'This place',id};h=`<div style="display:flex;gap:10px;align-items:center"><b style="flex:1;font-size:15px">${esc(p.t)}</b><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a>`}}
+  c.innerHTML=h;c.classList.remove('hide');const r=$('#map').getBoundingClientRect();
+  if(kind==='wp')wpMore(id,x,y);
+  // a phone gets a card along the bottom, and the map slides the place up above it
+  if(innerWidth<=820){c.classList.add('ccb');c.style.left='';c.style.top='';requestAnimationFrame(()=>{const p=kind==='wp'&&nearById(id),yy=p?scr(p.lon,p.lat)[1]:y,cr=c.getBoundingClientRect(),limit=cr.top-r.top-40;if(yy>limit&&MAP.el){camTo(MAP.z,MAP.cx,MAP.cy+(yy-limit*0.55)/mW(),380)}});return}
+  c.classList.remove('ccb');c.style.left=clamp(x+18,10,r.width-360)+'px';c.style.top=clamp(y-60,10,r.height-300)+'px'}
+// the nearby card fills in a line about the place, and a photo when the pin had none
+async function wpMore(id,x,y){const p=nearById(id);if(!p||p.x!=null)return;p.x='';
+  try{const j=await wiki({action:'query',pageids:p.id,prop:'pageimages|extracts',piprop:'thumbnail',pithumbsize:600,exintro:1,explaintext:1,exsentences:2});const q=((j.query||{}).pages||{})[p.id]||{};
+    p.x=(q.extract||'').replace(/\s*\([^)]*\)/g,'').trim();if(q.thumbnail)p.big=q.thumbnail.source}catch(e){return}
+  if(NEAR.sel===p.id&&!$('#ccard').classList.contains('hide')&&(p.x||p.big)){openCard('wp',id,x,y)}}
 function closeCard(){$('#ccard').classList.add('hide');if(typeof NEAR!=='undefined'&&NEAR.sel){NEAR.sel=null;drawMap()}}
 function wpAdd(t){const p=nearById(t.dataset.wp);if(!p)return;const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];
   const it=newItem({kind:'place',title:p.t,city:near.id,sub:p.d,dur:90,lat:p.lat,lon:p.lon,wiki:p.t,photos:p.th?[p.th]:[]});placeOnDay(it,t.dataset.d?+t.dataset.d:null);if(!t.dataset.d)it.city=near.id;
   change(()=>T.items.push(it),{text:'added '+p.t,ref:it.id});closeCard();toast('Added '+p.t+(t.dataset.d?' to Day '+t.dataset.d:' to No date yet'),true)}
 
 // ---------- events (one delegated handler) ----------
-function onClick(e){if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.target.closest('.troute'))return;const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp],[data-goto]');if(!t)return;
+// a tap on a map pin counts even when the map redraws the pin between finger down and finger up
+(()=>{const SEL='#ov .wpin,#ov .wlbl,#ov .ipin,#ov .ilbl,#ov .xpin,#ov .xpbig';let P=null;
+  const key=el=>el.dataset.wp?'wp:'+el.dataset.wp:el.dataset.item?'item:'+el.dataset.item:el.dataset.xt?'xt:'+el.dataset.xt:'';
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest(SEL);P=el&&key(el)?{k:key(el),el,x:e.clientX,y:e.clientY}:null},true);
+  document.addEventListener('pointerup',e=>{const p=P;P=null;if(!p||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10)return;
+    const [k,v]=[p.k.slice(0,p.k.indexOf(':')),p.k.slice(p.k.indexOf(':')+1)];const live=document.querySelector(`#ov [data-${k}="${CSS.escape(v)}"]`)||p.el;
+    window.PINTAP=Date.now();onClick({target:live,clientX:e.clientX,clientY:e.clientY,synthetic:true,preventDefault(){},stopPropagation(){}})},true)})();
+function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target.closest&&e.target.closest('#ov .wpin,#ov .wlbl,#ov .ipin,#ov .ilbl,#ov .xpin,#ov .xpbig'))return;if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.target.closest('.troute'))return;const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp],[data-goto]');if(!t)return;
   const d=t.dataset;
   if(d.goto){const c=cityById(d.goto);if(!c)return;const [x,y]=wxy(c.lon,c.lat);camTo(Math.max(MAP.z,11),x,y);return}
   if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}
@@ -2723,7 +2753,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='4f403cfc83ae';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='97d0c0b6e385';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -2977,12 +3007,12 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
-<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?tripDates():UI.scope==='ideas'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(sc.clientWidth-32)):renderScrub();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
   if(UI.scope==='ideas'){sc.classList.add('hide');body.innerHTML=ideasBoard();return}
-  if(UI.scope==='trip'){body.innerHTML=phone?tripRoute():tripShape();return}
+  if(UI.scope==='trip'){body.innerHTML=phone?`<div class="tdrow">${tripDates()}</div>`+tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
   let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
@@ -3552,7 +3582,7 @@ function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.l
   let tx=r.width/2;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;tx=cl-L>R-cr?(L+cl)/2:(cr+R)/2}
   const ty=(40+r.height-sh)/2;const z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
 function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
-  if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!i._gl&&(i.wiki||i.gp||i.xp))pvGal(i);return}c.classList.remove('placecard');
+  if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!PVC[i.id])pvGal(i);return}c.classList.remove('placecard');
   const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
   c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${i.local?`<div class="k" style="margin-top:-6px">${esc(i.local)}</div>`:''}
@@ -3780,19 +3810,26 @@ function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$(
 const PVIEW=['place','food','walk','stay','idea','shop','night'];
 const pvBig=u=>u?u.replace(/\/\d+px-/,'/500px-'):u;
 function placeView(i){const K=KIND[i.kind]||KIND.other,d=dayOfItem(i),c=cityById(i.city),g=i.gp&&typeof GD!=='undefined'&&GD&&GD.P[i.gp],e=eachCost(i);
-  const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...((i._g||[]).map(x=>x.u))])].filter(Boolean);
-  const why=g?g.y:(i.note||i.sub||'');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
+  const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...(PVC[i.id]&&PVC[i.id].lead?[PVC[i.id].lead]:[]),...((PVC[i.id]&&PVC[i.id].g||[]).map(x=>x.u))])].filter(Boolean);
+  const why=g?g.y:((PVC[i.id]&&PVC[i.id].ext)||i.sub||'');const tip=[i.note,i.sub].filter(x=>x&&x!==why).join(' · ');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
   const facts=[[K.icon,K.n],g&&g.a?['pin',g.a]:c&&!c.travel?['pin',c.name.split(' · ')[0]]:null,g&&g.w&&W[g.w]?['sun','Best in the '+W[g.w]]:null,['clock',i.dur?(i.dur>=60?(i.dur/60).toFixed(i.dur%60?1:0)+' h':i.dur+' min'):''],i.hours?['clock',i.hours]:null,e!=null?['yen',e===0?'Free':fmtN(e)+' each']:g&&g.p?['yen','¥'.repeat(g.p)]:null].filter(f=>f&&f[1]);
   const days=c&&!c.travel?Array.from({length:Math.max(1,c.nights)},(_,j)=>cityStarts()[c.id]+j):[];
   const used=g&&GD.days.filter(x=>x.s.some(s=>s[1]===g.id));
   return `<div class="pvh"><b>${esc(i.title)}</b>${i.local?`<small>${esc(i.local)}</small>`:''}<button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${ph.length?`<div class="pvgal">${ph.map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">`).join('')}</div>`:`<div class="pvnone" style="background:${K.bg};color:${K.fg}">${ic(K.icon,30,1.6)}</div>`}
-  ${why?`<p class="pvwhy">${esc(why)}</p>`:''}
+  ${why?`<p class="pvwhy">${esc(why)}</p>`:''}${tip?`<p class="pvtip">${ic('info',13,2.2)}${esc(tip)}</p>`:''}
   <div class="pvfacts">${facts.map(([n,t])=>`<span>${ic(n,13,2.2)}${esc(t)}</span>`).join('')}</div>
   ${used&&used.length?`<div class="gused"><span>Part of</span>${used.map(x=>`<button data-act="pvday" data-g="${x.id}"><i style="background:${GTC[x.t]}"></i>${esc(x.n)}</button>`).join('')}</div>`:''}
   <div class="pvwhen">${d?`<b>${esc(fmtDay(d,{weekday:'long',day:'numeric',month:'short'}))}${i.t?' · '+i.t:''}</b><button class="lnk" data-act="pvundate" data-id="${i.id}">Take off the day</button>`:days.length?`<span>Put on</span>${days.map(n=>`<button data-act="iput" data-id="${i.id}" data-d="${n}">${esc(fmtDay(n,{weekday:'short',day:'numeric'}))}</button>`).join('')}`:'<span class="k">Choose a city to put it on a day</span>'}</div>
-  <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
-async function pvGal(i){i._gl=1;const t=i.wiki||(i.gp&&GD&&GD.P[i.gp]&&GD.P[i.gp].wt)||i.xp;if(!t)return;const q={t,img:(i.photos||[])[0]||''};await exGal(q);i._g=(q.g||[]).slice(0,6);if(UI.edit===i.id&&!UI.emode)renderEditor()}
+  <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url||(PVC[i.id]&&PVC[i.id].t)?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki||PVC[i.id].t).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
+// photos and a line about the place, from Wikipedia; a place typed in by hand is found by its name and city
+const PVC={};
+async function pvGal(i){const C=PVC[i.id]={};let t=i.wiki||(i.gp&&GD&&GD.P[i.gp]&&GD.P[i.gp].wt)||i.xp;
+  try{const c=cityById(i.city),cn=c&&!c.travel?' '+c.name.split(' · ')[0]:'';const P={prop:'pageimages|extracts',piprop:'thumbnail',pithumbsize:800,exintro:1,explaintext:1,exsentences:2};
+    const j=t?await wiki({action:'query',redirects:1,titles:t,...P}):await wiki({action:'query',generator:'search',gsrsearch:i.title+cn,gsrlimit:1,...P});
+    const p=Object.values((j.query||{}).pages||{}).find(p=>!p.missing);if(p){t=p.title;C.lead=p.thumbnail?p.thumbnail.source:'';C.ext=(p.extract||'').replace(/\s*\([^)]*\)/g,'').trim()}}catch(e){}
+  C.t=t;if(t){const q={t,img:C.lead||(i.photos||[])[0]||''};await exGal(q);C.g=(q.g||[]).slice(0,6)}
+  if(UI.edit===i.id&&!UI.emode)renderEditor()}
 Object.assign(ACT,{
   pvedit:()=>{UI.emode='edit';renderEditor()},
   pvundate:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(i)change(()=>{i.dOff=null},{text:'took '+i.title+' off its day',ref:i.id})},
