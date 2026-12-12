@@ -67,6 +67,7 @@ function renderModal(){const k=UI.modal;let h='';
     h=`<label class="srch" style="height:44px;font-size:14px">${ic('search',16)}<input id="gq" placeholder="Search everything in the trip" value="${esc(UI.gq||'')}" autofocus></label>
     ${res.map(i=>`<div class="pres" data-item="${i.id}">${kc(i)}<small style="margin-left:auto">${dayOfItem(i)?'Day '+dayOfItem(i):'No date'} · ${esc((cityById(i.city)||{name:''}).name)}</small></div>`).join('')||(q?'<div class="empty"><b>Nothing found</b></div>':'<div class="k">Type a place, a person’s idea or a price.</div>')}
     <div class="sl">Cities</div><div style="display:flex;gap:6px;flex-wrap:wrap">${T.cities.filter(c=>!c.travel).map(c=>`<button class="chip" data-act="mcity" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`}
+  if(k==='cityday')h=cityDayModal();
   $('#modal').innerHTML=`<div class="scrim" data-act="mclose"></div><div class="modal" role="dialog">${h}</div>`;if(k==='search')setTimeout(()=>{const g=$('#gq');g.focus();g.setSelectionRange(g.value.length,g.value.length)})}
 document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.value;renderModal()}});
 document.addEventListener('change',e=>{const d=e.target.dataset||{};

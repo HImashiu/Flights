@@ -83,7 +83,7 @@ const LAYERS={photos:true,options:true,drawings:true,places:true};
 function catOn(kind){return UI.cat==='All'||KIND[kind]&&KIND[kind].cat===UI.cat}
 function routeLegs(){ // consecutive cities, with the move that joins them
   const out=[];const cs=T.cities.filter(c=>!c.travel||c.id==='home');
-  for(let k=1;k<T.cities.length;k++){const a=T.cities[k-1],b=T.cities[k];if(a.travel&&a.id==='out')continue;if(b.id==='home')continue;
+  const CS=T.cities.filter(c=>!c.open);for(let k=1;k<CS.length;k++){const a=CS[k-1],b=CS[k];if(a.travel&&a.id==='out')continue;if(b.id==='home')continue;
     const L=legInto(b);out.push({a,b,L})}
   return out}
 // the trip layer, as on the game boards: Mini Metro lines (straight, then 45 degrees with a rounded corner),

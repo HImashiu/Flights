@@ -202,7 +202,7 @@ const isMove=i=>i.kind==='train'||i.kind==='flight';
 function legInto(c){const its=T.items.filter(i=>isMove(i)&&i.city===c.id&&inPlan(i));
   if(its.length){const pr=its.filter(i=>i.price!=null&&i.price!=='');const v=pr.reduce((s,i)=>s+(eachCost(i)||0),0);
     if(pr.length)return {v,items:its,label:its.map(i=>i.title).join(' + '),min:its.reduce((s,i)=>s+(i.dur||0),0),est:false,mode:its[0].kind};
-    const prev=T.cities[T.cities.indexOf(c)-1];const f=prev&&!prev.travel&&!c.travel&&refFare(prev,c);
+    const CS=T.cities.filter(x=>!x.open),prev=CS[CS.indexOf(c)-1];const f=prev&&!prev.travel&&!c.travel&&refFare(prev,c);
     return f?{v:f.cop,items:its,label:f.label,est:true,min:f.min,mode:f.mode}:{v:null,items:its,label:'not priced yet',est:false,mode:its[0].kind}}
   const idx=T.cities.indexOf(c),prev=T.cities[idx-1];if(!prev||prev.travel||c.travel)return {v:null,items:[],label:c.travel?'not priced yet':'',est:true};
   const f=refFare(prev,c);return f?{v:f.cop,items:[],label:f.label,est:true,min:f.min,mode:f.mode}:{v:null,items:[],label:'no fare yet',est:true}}
@@ -220,3 +220,30 @@ function tripEach(who=ME){const r={moves:0,stays:0,food:foodEach(),other:0,est:0
   for(const i of T.items){if(!inPlan(i)||isMove(i)||i.kind==='stay')continue;if(!sharers(i).includes(who))continue;const e=eachCost(i);if(e==null){r.unpriced++;continue}r.other+=e}
   r.total=r.moves+r.stays+r.food+r.other+r.est;return r}
 function confirmedEach(who=ME){return T.items.filter(i=>confirmed(i)&&sharers(i).includes(who)).reduce((s,i)=>s+(eachCost(i)||0),0)}
+// ---------- days without a city yet: "open" blocks, and putting a city on any day ----------
+const isOpen=c=>!!(c&&c.open);
+function openBlock(n){return {id:'open-'+uid(),name:'Open days',country:'',lat:null,lon:null,nights:n,color:'#D1D5DB',open:true,travel:true,budget:null}}
+// city k ([name,country,lat,lon] or a trip city to repeat) from day `day` for `m` nights; null clears those days back to open
+function setCityAt(day,k,m){const C0=T.cities,st=cityStarts();const first=C0.findIndex(c=>!c.fixed),last=C0.length-1-[...C0].reverse().findIndex(c=>!c.fixed);
+  let head=C0.slice(0,first),tail=C0.slice(last+1);if(first<0){const hi=C0.findIndex(c=>c.fixed&&c.nights===0&&C0.indexOf(c)>0);head=hi<0?C0:C0.slice(0,hi);tail=hi<0?[]:C0.slice(hi)}
+  const d0=head.reduce((a,c)=>a+c.nights,1);if(day<d0){toast('Day '+day+' is the flight there');return false}
+  // one slot per night from d0
+  let slots=[];for(const c of C0.slice(head.length,C0.length-tail.length))for(let j=0;j<c.nights;j++)slots.push(c.open?null:c);
+  const at=day-d0;while(slots.length<at+m)slots.push(null);
+  const before=at>0?slots[at-1]:null,after=slots[at+m]||null;
+  let ref=null;if(k){const nm=Array.isArray(k)?k[0]:k.name;ref=[before,after].find(c=>c&&!c.open&&c.name===nm)||(Array.isArray(k)?null:(C0.includes(k)&&!slots.slice(0,at).concat(slots.slice(at+m)).includes(k)?k:null));
+    if(!ref){const kk=Array.isArray(k)?k:[k.name,k.country,k.lat,k.lon];const used=new Set(C0.map(c=>c.color));ref={id:uid(),name:kk[0],country:kk[1],lat:kk[2],lon:kk[3],nights:0,color:CCOL.find(c=>!used.has(c))||CCOL[C0.length%CCOL.length],budget:null}}}
+  const OPEN={};for(let j=at;j<at+m;j++)slots[j]=ref||OPEN;
+  slots=slots.map(s=>s||OPEN);
+  // where each item was, by day
+  const dayOf=new Map(T.items.map(i=>[i,dayOfItem(i)]));
+  // compress the slots back into cities
+  const mid=[],seen=new Set();for(let j=0;j<slots.length;){const s=slots[j];let e=j;while(e+1<slots.length&&slots[e+1]===s)e++;const n=e-j+1;
+    if(s===OPEN||s.open)mid.push(openBlock(n));else if(seen.has(s))mid.push({...s,id:uid(),nights:n});else{seen.add(s);s.nights=n;mid.push(s)}j=e+1}
+  // open blocks side by side become one
+  const out=[];for(const c of mid){const p=out[out.length-1];if(p&&p.open&&c.open)p.nights+=c.nights;else out.push(c)}
+  T.cities=[...head,...out,...tail];const ns=cityStarts();
+  for(const [i,d] of dayOf){if(d==null||i.city==null)continue;const own=T.cities.find(c=>c.id===i.city);
+    if(own&&d>=ns[own.id]&&d<ns[own.id]+Math.max(1,own.nights)){i.dOff=d-ns[own.id];continue}
+    const here=cityOnDay(d);if(here&&!here.open&&!here.travel&&(!own||here.name===own.name)){i.city=here.id;i.dOff=d-ns[here.id]}else{i.dOff=null;if(!own)i.city=null}}
+  return ref}

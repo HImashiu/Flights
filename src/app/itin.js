@@ -31,6 +31,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
     h+=`<div class="wb opt" style="left:${PH()?tX(7*60)+4:LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
     for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
+  if(!its.length&&c&&c.open)h+=`<div class="wempty" style="left:${LB()}px;top:8px"><button class="wcity" data-act="cityday" data-d="${d}">${ic('pin',13,2.4)} Choose a city</button></div>`;
   if(!its.length&&c&&!c.travel){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
     h+=`<div class="wempty" style="left:${LB()}px;top:8px"><button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
@@ -73,7 +74,7 @@ function renderScrub(W){const n=tripDays();const w=W?W*scrubZ(W,n):($('#ibody')?
   let h=`<div class="strk"${W?` style="width:${w.toFixed(1)}px"`:''}>`;for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
     const cls=['scd',d>=s&&d<s+len?'in':'',d===s?'wl':'',d===s+len-1?'wr':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${d}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
-  {const px=W?10:11,e2=s+len-1;let L='',Lh='';const lb=(c,w)=>{const nm=c?(c.travel?'':c.name):'';w-=4;return !nm?'':scrubW(nm,px)<=w-8?nm:scrubW(cityCode(c),px)<=w-4?cityCode(c):''};
+  {const px=W?10:11,e2=s+len-1;let L='',Lh='';const lb=(c,w)=>{const nm=c?(c.open?'+ City':c.travel?'':c.name):'';w-=4;return !nm?'':scrubW(nm,px)<=w-8?nm:scrubW(cityCode(c),px)<=w-4?cityCode(c):''};
    for(let d=1;d<=n;){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;const st=`left:${(d-1)*CW}px;width:${(e-d+1)*CW}px;--c:${c?c.color:'#e5e7eb'}`;
     // a city cut by the selector: its name sits centred on the part outside (grey) and on the part inside (bright)
     const a=Math.max(d,s),z=Math.min(e,e2);const cut=a<=z&&(a>d||z<e);
@@ -232,7 +233,7 @@ function initItinDrag(){let D=null;
 }
 Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
-  goday:t=>{UI.day=+t.dataset.d;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
+  goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk')&&!(gc&&gc.fixed))){UI.day=gd;openCityDay(gd);render();return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
   scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},
@@ -262,3 +263,25 @@ document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)
   document.addEventListener('pointerdown',e=>{if(innerWidth>820)return;const g=e.target.closest('#itin .igrab,#itin .ihd>div:first-of-type');if(!g)return;D={y:e.clientY,t:Date.now(),dy:0,grab:g.classList.contains('igrab')}},true);
   document.addEventListener('pointermove',e=>{if(!D)return;D.dy=Math.max(0,e.clientY-D.y);sheet().style.transform=`translateY(${D.dy}px)`},true);
   document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=sheet();if(d.dy>90||d.grab&&d.dy<6&&Date.now()-d.t<300)close();else{el.style.transition='transform .25s cubic-bezier(.2,.9,.25,1)';el.style.transform='';setTimeout(()=>el.style.transition='',260)}},true)})();
+// ---------- choosing the city of a day: tap an open day, or the day already selected ----------
+function cityDayModal(){const d=UI.cdDay||UI.day,c=cityOnDay(d),m=UI.cdN||2,q=(UI.cdQ||'').toLowerCase();const real=c&&!c.travel;
+  const trip=[...new Map(T.cities.filter(x=>!x.travel).map(x=>[x.name,x])).values()];
+  const pick=(name,country,attr,dot)=>`<button class="cdc" ${attr}>${dot?`<i style="background:${dot}"></i>`:''}<b>${esc(name)}</b>${country?`<small>${esc(country)}</small>`:''}</button>`;
+  const known=KNOWN_CITIES.filter(k=>!trip.some(t=>t.name===k[0])&&(!q||k[0].toLowerCase().includes(q)));
+  const by=co=>known.filter(k=>k[1]===co);
+  return `<div class="cdh"><div><b>Day ${d}</b><small>${fmtDay(d,{weekday:'long',day:'numeric',month:'long'})}</small></div><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
+  <div class="cdn"><span>From day ${d}, for</span><button class="ib" data-act="cdn" data-k="-1" aria-label="One night less">${ic('minus',14,2.6)}</button><b>${m} night${m===1?'':'s'}</b><button class="ib" data-act="cdn" data-k="1" aria-label="One night more">${ic('plus',14,2.6)}</button><em>until ${fmtDay(d+m,{weekday:'short',day:'numeric',month:'short'})}</em></div>
+  <label class="cdq">${ic('search',15)}<input id="cdq" value="${esc(UI.cdQ||'')}" placeholder="Search a city" autocomplete="off"></label>
+  ${trip.length&&!q?`<div class="cdg"><div class="cdl">In the trip</div><div class="cdw">${trip.map(t=>pick(t.name,'',`data-act="cdset" data-id="${t.id}"`,t.color)).join('')}</div></div>`:''}
+  ${['China','Japan'].map(co=>by(co).length?`<div class="cdg"><div class="cdl">${co}</div><div class="cdw">${by(co).map(k=>pick(k[0],'',`data-act="cdset" data-k="${esc(k[0])}"`,'')).join('')}</div></div>`:'').join('')}
+  ${q&&!known.length&&!trip.some(t=>t.name.toLowerCase().includes(q))?`<div class="cdw">${pick(UI.cdQ,'Other city',`data-act="cdset" data-new="1"`,'')}</div>`:''}
+  ${real?`<button class="ghostb cdclr" data-act="cdset" data-clear="1">${ic('x',13,2.4)}Leave these days open</button>`:''}`}
+function openCityDay(d){UI.cdDay=d;const c=cityOnDay(d);UI.cdN=c&&c.open?Math.min(2,Math.max(1,cityStarts()[c.id]+c.nights-d)):c&&!c.travel?Math.max(1,cityStarts()[c.id]+c.nights-d):2;UI.cdQ='';openModal('cityday');setTimeout(()=>{const i=$('#cdq');if(i&&innerWidth>820)i.focus()},30)}
+Object.assign(ACT,{
+  cityday:t=>openCityDay(+t.dataset.d),
+  cdn:t=>{UI.cdN=clamp((UI.cdN||2)+ +t.dataset.k,1,30);renderModal()},
+  cdset:t=>{const d=UI.cdDay,m=UI.cdN||2;let k;
+    if(t.dataset.clear)k=null;else if(t.dataset.id)k=cityById(t.dataset.id);else if(t.dataset.new)k=[UI.cdQ.trim().replace(/^./,x=>x.toUpperCase()),'',null,null];else k=KNOWN_CITIES.find(x=>x[0]===t.dataset.k);
+    let r;change(()=>{r=setCityAt(d,k,m)},{text:k?'put '+(k.name||k[0])+' on day '+d+(m>1?' for '+m+' nights':''):'left day '+d+' open'});
+    if(r===false)return;closeModal();UI.day=d;render();toast(k?(k.name||k[0])+' · '+fmtDay(d,{day:'numeric',month:'short'})+' – '+fmtDay(d+m,{day:'numeric',month:'short'}):'Day '+d+' is open again',true)}});
+document.addEventListener('input',e=>{if(e.target.id==='cdq'){UI.cdQ=e.target.value;const p=e.target.selectionStart;renderModal();const i=$('#cdq');i.focus();i.setSelectionRange(p,p)}});
