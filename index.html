@@ -1510,6 +1510,11 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
   .gmv{margin-left:58px}
   .gput{margin-left:0}
 }
+.ihd .iclose{flex:none;margin-left:4px;border:1px solid #E5E7EB;border-radius:50%}
+#itin.closing{opacity:.55;transition:opacity .12s}
+@media (max-width:820px){.ihd .iclose{display:none}}
+.tdate{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.tdate input{height:32px;border:1px solid #E5E7EB;border-radius:9px;padding:0 8px;font:600 13px/1 inherit;color:#111827;background:#fff}
 
 </style>
 </head>
@@ -2653,7 +2658,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='e50fd8922e70';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='925c5f35ff79';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -2885,9 +2890,8 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
-<div class="ihd"><button class="ib" style="border:1px solid #e5e7eb;border-radius:50%" data-act="itin" aria-label="Close the itinerary">${ic('down',18,2.5)}</button>
-<div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
-<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}<span class="rng">${rng}</span></div></div>
+<div class="ihd"><div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
+<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?tripDates():`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(sc.clientWidth-32)):renderScrub();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
@@ -3026,7 +3030,9 @@ Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render();if(UI.open)setTimeout(ihFit,80)},
   goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk')&&!(gc&&gc.fixed))){UI.day=gd;openCityDay(gd);render();return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
-  scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render()},
+  scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week')UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-4)),5];render();
+    // the day you were on stays in view
+    requestAnimationFrame(()=>{const b=$('#ibody'),r=b&&b.querySelector('.wrow.cur');if(r&&(r.offsetTop<b.scrollTop||r.offsetTop+r.offsetHeight>b.scrollTop+b.clientHeight))b.scrollTop=Math.max(0,r.offsetTop-40)})},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},
   choose:t=>{const g=t.dataset.g,a=t.dataset.a;change(()=>T.choice[g]=a,{text:'made option '+a+' the plan'});toast('Option '+a+' is now the plan',true)},
   nightsm:t=>{const c=cityById(t.dataset.id);if(c.nights>0)change(()=>c.nights--,{text:'one night less in '+c.name})},
@@ -3066,9 +3072,9 @@ function ihFit(){if(innerWidth<=820||!MAP.el)return;const el=$('#itin');if(!el||
   fitMap(pts);const W=256*Math.pow(2,MAP.z);MAP.cy+=(sh/2)/W;drawMap()}
 (function(){let D=null;
   document.addEventListener('pointerdown',e=>{if(innerWidth<=820)return;const g=e.target.closest('#itin .igrab');if(!g)return;e.preventDefault();const el=$('#itin');D={y:e.clientY,h:el.offsetHeight,t:Date.now(),dy:0}},true);
-  document.addEventListener('pointermove',e=>{if(!D)return;D.dy=e.clientY-D.y;$('#itin').style.setProperty('--ih',ihClamp(D.h-D.dy)+'px')},true);
+  document.addEventListener('pointermove',e=>{if(!D)return;D.dy=e.clientY-D.y;const h=D.h-D.dy;$('#itin').style.setProperty('--ih',(h<200?Math.max(60,h):ihClamp(h))+'px');$('#itin').classList.toggle('closing',h<150)},true);
   document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=$('#itin');let h;
-    if(Math.abs(d.dy)<6&&Date.now()-d.t<300)h=d.h>260?240:ihClamp(Math.min(480,(ihMax()+126)*.5));else h=ihClamp(d.h-d.dy);
+    if(Math.abs(d.dy)<6&&Date.now()-d.t<300)h=d.h>260?240:ihClamp(Math.min(480,(ihMax()+126)*.5));else{if(d.h-d.dy<150){el.style.removeProperty('--ih');UI.open=true;ACT.itin();return}h=ihClamp(d.h-d.dy)}
     UI.ih=h;localStorage.ih=h;el.style.setProperty('--ih',h+'px');setTimeout(ihFit,60)},true)})();
 // ---------- choosing the city of a day: tap an open day, or the day already selected ----------
 function cityDayModal(){const d=UI.cdDay||UI.day,c=cityOnDay(d),m=UI.cdN||2,q=(UI.cdQ||'').toLowerCase();const real=c&&!c.travel;
@@ -3092,6 +3098,18 @@ Object.assign(ACT,{
     let r;change(()=>{r=setCityAt(d,k,m)},{text:k?'put '+(k.name||k[0])+' on day '+d+(m>1?' for '+m+' nights':''):'left day '+d+' open'});
     if(r===false)return;closeModal();UI.day=d;render();toast(k?(k.name||k[0])+' · '+fmtDay(d,{day:'numeric',month:'short'})+' – '+fmtDay(d+m,{day:'numeric',month:'short'}):'Day '+d+' is open again',true)}});
 document.addEventListener('input',e=>{if(e.target.id==='cdq'){UI.cdQ=e.target.value;const p=e.target.selectionStart;renderModal();const i=$('#cdq');i.focus();i.setSelectionRange(p,p)}});
+
+// ---------- the trip's two dates, in the Trip view: leaving, and flying home ----------
+const isoAdd=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+function tripDates(){const end=isoAdd(T.start,tripDays()-1);
+  return `<label class="tdate">Leave<input type="date" data-trip="start" value="${T.start}"></label><label class="tdate">Fly home<input type="date" data-trip="end" value="${end}" min="${isoAdd(T.start,1)}"></label>`}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.trip||!t.value)return;
+  if(t.dataset.trip==='start'){change(()=>{T.start=t.value},{text:'moved the trip to leave on '+t.value});return}
+  const want=Math.round((new Date(t.value+'T12:00:00')-new Date(T.start+'T12:00:00'))/864e5)+1,diff=want-tripDays();if(!diff)return;
+  // the days come off, or go on, the last stay before the flight home: an open block first, else the last city
+  const L=[...T.cities].reverse().find(c=>c.id!=='home'&&!c.fixed&&(c.open||!c.travel));if(!L){toast('Add a city first');render();return}
+  if(L.nights+diff<1){toast('That would leave '+L.name.split(' · ')[0]+' with no nights');render();return}
+  change(()=>{L.nights+=diff},{text:'the trip now ends on '+t.value})});
 
 // ===== panels.js =====
 // ---------- side panels ----------
