@@ -213,7 +213,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.targe
 document.addEventListener('keydown',e=>{if(e.target.id==='tdadd'&&e.key==='Enter'){UI.qaDay=todayDay().d;quickAdd(e.target.value);e.target.value=''}});
 ACT.tdone2=t=>{const i=T.items.find(x=>x.id===t.dataset.id);change(()=>i.done=true,{text:'did '+i.title})};
 ACT.today=()=>{UI.todayDesk=!UI.todayDesk;render()};
-function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}if(t==='explore'){UI.view='explore';UI.xo=null}else if(UI.view==='explore')UI.view='map';render();if(t==='map')setTimeout(fitTrip,30)}
+function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}if(t==='explore'){UI.view='map';UI.ex=1;UI.xo=null;UI.cityView=null}else UI.ex=0;render();if(t==='map')setTimeout(fitTrip,30);if(t==='explore')setTimeout(exFit,60)}
 
 // ---------- static parts of the page: buttons, the add menu, phone tabs ----------
 const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add stops'],['train','train','#FFEDD5','#C2410C','Train','China, Japan and Europe fares'],

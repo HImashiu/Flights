@@ -18,7 +18,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.ov=$('#ov');MAP.edges=$('#edges');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.pbox2,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.pbox2,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -166,7 +166,7 @@ function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].t
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
 // on a phone the Today, Plan, Sheet and Talk tabs cover the map: nothing is drawn under them until the map is back
-const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map';
+const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map'&&UI.tab!=='explore';
 function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]));const r=MAP.el.getBoundingClientRect();
@@ -230,7 +230,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
-  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
+  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu','#xview']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
@@ -288,14 +288,16 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}
   // sights around, from Wikipedia, when zoomed into a city: a small photo pin each, a name when there is room
-  if(LAYERS.places&&MAP.z>=13){const [clon,clat]=unscr(W/2,H/2);loadNear(clat,clon);const have=new Set(T.items.map(i=>(i.wiki||i.title).toLowerCase()));const seen=new Set();
+  if(LAYERS.places&&MAP.z>=13&&!exOn()){const [clon,clat]=unscr(W/2,H/2);loadNear(clat,clon);const have=new Set(T.items.map(i=>(i.wiki||i.title).toLowerCase()));const seen=new Set();
     for(const k in NEAR.cache)for(const p of NEAR.cache[k]){if(seen.has(p.id)||have.has(p.t.toLowerCase()))continue;seen.add(p.id);const [x,y]=scr(p.lon,p.lat);if(!on(x,y))continue;
       const r=[x-13,y-13,x+13,y+13];if(!free(r))continue;placed.push(r);
       html+=`<span class="wpin${NEAR.sel===p.id?' on':''}" style="left:${x}px;top:${y}px" data-wp="${p.id}" aria-label="${esc(p.t)}">${p.th?`<img src="${esc(p.th)}" alt="" loading="lazy">`:ic('sight',12,2.2)}</span>`;
       if(MAP.z>=14.2){const w=Math.min(150,p.t.length*6.2+8),R=[x+15,y-8,x+15+w,y+8];if(free(R)&&R[2]<W){placed.push(R);html+=`<span class="wlbl" style="left:${x+15}px;top:${y}px;max-width:${w}px" data-wp="${p.id}">${esc(p.t)}</span>`}}}}
+  // Explore: the list's places as photo pins
+  html+=exPins(scr,on,free,placed);
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
-  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
+  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28&&!r.keep).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g id="tails" filter="url(#tsh)"></g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
   bubbles();
 }

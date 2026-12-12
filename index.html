@@ -1302,95 +1302,88 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .fxlive{position:static;transform:none;flex:none;height:22px;padding:0 7px}
 .fd>span:has(.fxlive){display:flex;align-items:center;justify-content:space-between}
 .fd>span .fxlive{height:18px;padding:0 6px;font-size:10.5px;margin:-2px -4px -2px 0;background:#F1F2F4;color:#374151}
-/* ---- Explore: a wall of photos of the best-known places ---- */
-.xview{position:absolute;left:0;right:0;top:130px;bottom:0;background:#fff;overflow:auto;z-index:25;padding:22px 32px 40px;box-sizing:border-box;overscroll-behavior:contain}
+/* ---- Explore: a sheet over the map with a wall of photos; the map shows each place as a photo pin ---- */
+.xview{position:absolute;left:0;right:0;margin:0 auto;width:min(1120px,calc(100% - 48px));bottom:0;top:144px;background:#fff;z-index:26;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(16,24,40,.16),0 0 0 1px rgba(16,24,40,.04);display:flex;flex-direction:column;transition:transform .34s cubic-bezier(.2,.85,.25,1);will-change:transform}
 .xview.hide{display:none}
-.xhd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
-.xhd h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.xgrab{flex:none;height:22px;cursor:grab;display:flex;justify-content:center;align-items:center;touch-action:none}
+.xgrab::before{content:"";width:40px;height:5px;border-radius:3px;background:#D1D5DB}
+.xdrag .xgrab{cursor:grabbing}
+.xsc{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 24px 28px}
+.xhd{display:flex;align-items:center;gap:14px;margin:0 0 12px;cursor:grab;user-select:none}
+.xhd h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .xseg{margin-left:auto}
 .xseg button small{margin-left:5px;font-size:11px;font-weight:600;color:#9CA3AF}
-.xchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -32px 16px;padding:0 32px}
+.xshut{width:36px;height:36px;border-radius:50%;background:#F1F2F4}
+.xchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 14px;padding:0 24px}
 .xchips::-webkit-scrollbar{display:none}
 .xchips button{flex:none;height:34px;padding:0 14px;border-radius:999px;border:0;background:#F1F2F4;color:#374151;font:600 13px/1 inherit;cursor:pointer}
 .xchips button.on{background:#111827;color:#fff}
-.xwall{column-count:5;column-gap:14px}
-.xcard{display:block;width:100%;break-inside:avoid;margin:0 0 16px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;}
-.xph{position:relative;display:block;aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;background:#ECEEF1}
+.xwall{display:flex;gap:14px;align-items:flex-start}
+.xcol{flex:1;min-width:0;display:flex;flex-direction:column}
+.xcard{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.xph{position:relative;display:block;aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;background:#ECEEF1;transition:transform .14s ease}
 .xph img{width:100%;height:100%;object-fit:cover;display:block}
-.xph{transition:transform .14s ease}.xcard:active .xph{transform:scale(.97)}
+.xcard:active .xph{transform:scale(.97)}
+.xcard:has(.xq:active) .xph{transform:none}
 .xrk{position:absolute;left:8px;top:8px;height:22px;padding:0 8px;border-radius:999px;background:rgba(17,24,39,.72);color:#fff;font:700 11.5px/22px inherit;font-style:normal}
-.xin{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;color:#16A34A;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.xq{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.94);color:#111827;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:background .15s,color .15s,transform .12s}
+.xq svg{grid-area:1/1}.xq svg+svg{display:none}
+.xq.on{background:#16A34A;color:#fff}.xq.on svg{display:none}.xq.on svg+svg{display:block}
+.xq:active{transform:scale(.88)}
 .xcap{display:flex;flex-direction:column;gap:2px;padding:7px 4px 0}
 .xcap b{font-size:13.5px;font-weight:700;line-height:1.25;color:#111827}
 .xcap small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#6b7280;font-weight:500}
 .xcap small i,.xtags i{width:7px;height:7px;border-radius:50%;flex:none}
 .xsrc{font-size:11px;color:#9CA3AF;text-align:center;padding:10px 0 0}
-.xwait{display:flex;flex-direction:column;align-items:center;gap:8px;color:#6b7280;padding:80px 0}
-/* detail */
-.xscrim{position:fixed;inset:0;background:rgba(17,24,39,.5);z-index:90}
-.xdet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:22px;z-index:91;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.xdet .xx{position:absolute;right:12px;top:12px;z-index:2;background:rgba(255,255,255,.92);border-radius:50%;width:36px;height:36px}
-.xgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#111827}
-.xgal::-webkit-scrollbar{display:none}
-.xgal figure{flex:none;width:100%;height:min(440px,52vh);margin:0;scroll-snap-align:start;position:relative}
-.xgal img{width:100%;height:100%;object-fit:cover;display:block}
-.xgal figcaption{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.xdots{display:flex;justify-content:center;gap:5px;padding:10px 0 0}
-.xdots i{width:6px;height:6px;border-radius:3px;background:#D1D5DB;transition:width .2s,background .2s}
-.xdots i.on{width:16px;background:#111827}
-.xbody{padding:12px 22px 22px;display:flex;flex-direction:column;gap:10px}
-.xtt{display:flex;align-items:baseline;gap:10px}
-.xtt h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.xwait{display:flex;flex-direction:column;align-items:center;gap:8px;color:#6b7280;padding:60px 0}
+/* one place, in the sheet */
+.xlay{display:none}
+.xplace .xpage{display:none}.xplace .xlay{display:block}
+.xplh{display:flex;align-items:center;gap:10px;margin:0 0 12px;cursor:grab;user-select:none}
+.xplh h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xback{width:36px;height:36px;border-radius:50%;background:#F1F2F4;flex:none}
 .xrank{margin-left:auto;font-size:12px;font-weight:700;color:#6b7280;flex:none}
-.xbody p{margin:0;font-size:14px;color:#374151;line-height:1.45}
+.xgal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px}
+.xgal::-webkit-scrollbar{display:none}
+.xgal figure{flex:none;height:210px;aspect-ratio:var(--ar);max-width:86%;margin:0;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;background:#ECEEF1}
+.xgal img{width:100%;height:100%;object-fit:cover;display:block}
+.xgal figcaption{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xgal .xgw{background:linear-gradient(100deg,#ECEEF1 30%,#F5F6F8 50%,#ECEEF1 70%) 0 0/300% 100%;animation:xshim 1.2s linear infinite}
+@keyframes xshim{to{background-position:-150% 0}}
+.xpl p{margin:12px 2px 10px;font-size:14px;color:#374151;line-height:1.45}
 .xtags{display:flex;gap:6px;flex-wrap:wrap}
 .xtags span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:#F1F2F4;font-size:12.5px;font-weight:600;color:#374151}
-.xbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.xbtns .pri,.xbtns .sec{height:42px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:12px;font-size:14px;text-decoration:none}
-.xdone{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:12px;background:#DCFCE7;color:#15803D;font-weight:700;font-size:14px}
+.xtags .gem{background:#FEF3C7;color:#92400E}
+.xbtns{display:flex;gap:8px;margin-top:14px}
+.xbtns .pri,.xbtns .sec,.xdone{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 18px;border-radius:12px;font-size:14px;text-decoration:none}
+.xbtns .pri,.xdone{flex:1;max-width:340px}
+.xdone{border:0;background:#DCFCE7;color:#15803D;font:700 14px/1 inherit;cursor:pointer}
+.xbtns a.sec{color:#111827}
+/* photo pins on the map */
+.xpin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2.5px solid #fff;background:#ECEEF1;box-shadow:0 2px 6px rgba(16,24,40,.3);overflow:hidden;box-sizing:border-box;cursor:pointer;z-index:2;transition:transform .12s}
+.xpin img,.xpbp img{width:100%;height:100%;object-fit:cover;display:block}
+.xpin:hover{transform:scale(1.15)}
+.xpin.gem{border-color:#FCD34D}.xpin.in{border-color:#16A34A}
+.xpbig{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,calc(-100% + 30px));z-index:4;cursor:pointer}
+.xpbp{position:relative;width:60px;height:60px;border-radius:17px;border:3px solid #fff;box-shadow:0 6px 16px rgba(16,24,40,.32);overflow:hidden;box-sizing:border-box;background:#ECEEF1}
+.xpbig::before{content:"";position:absolute;left:50%;top:51px;width:13px;height:13px;margin-left:-6.5px;background:#fff;transform:rotate(45deg);border-radius:2px;box-shadow:2px 2px 4px rgba(16,24,40,.18)}
+.xpbig b{margin-top:10px;background:#111827;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+/* while exploring, the itinerary bar and city chips step back */
+body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xmode #ccard,body.xmode .rail{display:none!important}
 @media (max-width:820px){
-  .xview{top:0;bottom:0;padding:16px 12px 100px;z-index:65}
-  .xhd{flex-wrap:wrap;gap:10px;padding:0 4px}
-  .xhd h2{font-size:24px}
+  .xview{top:54px;width:auto;left:0;right:0;z-index:65;border-radius:22px 22px 0 0}
+  .xsc{padding:0 12px 96px}
+  .xhd{gap:10px;padding:0 4px}
+  .xhd h2{font-size:22px}
+  .xshut{display:none}
   .xchips{margin:0 -12px 12px;padding:0 12px}
-  .xwall{column-count:2;column-gap:10px}
+  .xwall{gap:10px}
   .xcard{margin-bottom:12px}
   .xcap b{font-size:13px}
-  .xdet{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:92vh;border-radius:22px 22px 0 0}
-  .xgal figure{height:min(52vh,380px)}
-  .xbody{padding:10px 16px calc(18px + env(safe-area-inset-bottom))}
-  .xbtns .pri{flex:1;justify-content:center}
+  .xplh{padding:0 2px}.xplh h3{font-size:20px}
+  .xgal{margin:0 -12px;padding:0 12px;scroll-padding:0 12px}
+  .xgal figure{height:170px}
 }
-@media (min-width:821px) and (max-width:1280px){.xwall{column-count:4}}
-.xwall{column-count:auto;display:flex;gap:14px;align-items:flex-start}
-.xcol{flex:1;min-width:0;display:flex;flex-direction:column}
-@media (max-width:820px){.xwall{gap:10px}}
-@media (min-width:821px) and (max-width:1280px){.xwall{column-count:auto}}
-/* the detail sits above the tab bar */
-body.xopen .xview{z-index:95}
-@media (max-width:820px){
-  .xgal figure{height:min(44vh,340px)}
-  .xdet{max-height:88vh}
-  .xbody{gap:9px}
-  .xtt h3{font-size:20px}
-}
-.xbtns a.sec{color:#111827}
-/* the place sheet moves in and out; the wall under it stays as it is */
-.xlay .xscrim{opacity:0;transition:opacity .24s ease}
-.xlay.on .xscrim{opacity:1}
-.xlay .xdet{opacity:0;transform:translate(-50%,-48%) scale(.97);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
-.xlay.on .xdet{opacity:1;transform:translate(-50%,-50%)}
-.xlay:not(.on) *{pointer-events:none}
-@media (max-width:820px){
-  .xlay .xdet{opacity:1;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.85,.25,1)}
-  .xlay.on .xdet{transform:none}
-}
-/* quick add on every photo: + to add, a green tick once it is in the trip */
-.xq{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.94);color:#111827;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:background .15s,color .15s,transform .12s}
-.xq svg{grid-area:1/1}.xq svg+svg{display:none}
-.xq.on{background:#16A34A;color:#fff}.xq.on svg{display:none}.xq.on svg+svg{display:block}
-.xq:active{transform:scale(.88)}
-.xcard:has(.xq:active) .xph{transform:none}
 
 </style>
 </head>
@@ -1837,7 +1830,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.ov=$('#ov');MAP.edges=$('#edges');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.pbox2,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.pbox2,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -1985,7 +1978,7 @@ function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].t
 function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];const cx=mx-dy*bend,cy=my+dx*bend;
   const pts=[];for(let t=0;t<=1.0001;t+=.05){pts.push([(1-t)*(1-t)*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)*(1-t)*p[1]+2*(1-t)*t*cy+t*t*q[1]])}return pts}
 // on a phone the Today, Plan, Sheet and Talk tabs cover the map: nothing is drawn under them until the map is back
-const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map';
+const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map'&&UI.tab!=='explore';
 function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]));const r=MAP.el.getBoundingClientRect();
@@ -2049,7 +2042,7 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
-  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
+  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu','#xview']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
@@ -2107,14 +2100,16 @@ function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}
   // sights around, from Wikipedia, when zoomed into a city: a small photo pin each, a name when there is room
-  if(LAYERS.places&&MAP.z>=13){const [clon,clat]=unscr(W/2,H/2);loadNear(clat,clon);const have=new Set(T.items.map(i=>(i.wiki||i.title).toLowerCase()));const seen=new Set();
+  if(LAYERS.places&&MAP.z>=13&&!exOn()){const [clon,clat]=unscr(W/2,H/2);loadNear(clat,clon);const have=new Set(T.items.map(i=>(i.wiki||i.title).toLowerCase()));const seen=new Set();
     for(const k in NEAR.cache)for(const p of NEAR.cache[k]){if(seen.has(p.id)||have.has(p.t.toLowerCase()))continue;seen.add(p.id);const [x,y]=scr(p.lon,p.lat);if(!on(x,y))continue;
       const r=[x-13,y-13,x+13,y+13];if(!free(r))continue;placed.push(r);
       html+=`<span class="wpin${NEAR.sel===p.id?' on':''}" style="left:${x}px;top:${y}px" data-wp="${p.id}" aria-label="${esc(p.t)}">${p.th?`<img src="${esc(p.th)}" alt="" loading="lazy">`:ic('sight',12,2.2)}</span>`;
       if(MAP.z>=14.2){const w=Math.min(150,p.t.length*6.2+8),R=[x+15,y-8,x+15+w,y+8];if(free(R)&&R[2]<W){placed.push(R);html+=`<span class="wlbl" style="left:${x+15}px;top:${y}px;max-width:${w}px" data-wp="${p.id}">${esc(p.t)}</span>`}}}}
+  // Explore: the list's places as photo pins
+  html+=exPins(scr,on,free,placed);
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
-  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
+  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28&&!r.keep).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g id="tails" filter="url(#tsh)"></g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
   bubbles();
 }
@@ -2370,8 +2365,8 @@ function renderHeader(){const n=tripDays();
 }
 const CATS=[['All','grid'],['Flights','plane'],['Trains','train'],['Rides','taxi'],['Stays','bed'],['Food','food'],['Sights','sight'],['Photos','cam'],['Ideas','idea']];
 function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
-  $('#cats').innerHTML=CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&UI.view!=='explore'?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
-   `<button class="cat ${UI.view==='explore'?'on':''}" data-act="explore"><span class="ci">${ic('globe',22,1.6)}</span>Explore</button>`;
+  $('#cats').innerHTML=CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
+   `<button class="cat ${UI.ex&&UI.view==='map'?'on':''}" data-act="explore"><span class="ci">${ic('globe',22,1.6)}</span>Explore</button>`;
 }
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
 function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
@@ -2418,7 +2413,7 @@ function onClick(e){if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.
   if(d.goto){const c=cityById(d.goto);if(!c)return;const [x,y]=wxy(c.lon,c.lat);camTo(Math.max(MAP.z,11),x,y);return}
   if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}
   if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);return}
-  if(d.cat){UI.cat=d.cat;if(UI.view==='explore')UI.view='map';render();return}
+  if(d.cat){UI.cat=d.cat;if(innerWidth>820)UI.ex=0;render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}
   if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
@@ -2484,7 +2479,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='today';UI.sheet=false}
   render();fitTrip();mobileTab();
-  {const BUILD='7baaaf1796de';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='840e67a8fbd5';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3399,7 +3394,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tdsel'){UI.day=+e.targe
 document.addEventListener('keydown',e=>{if(e.target.id==='tdadd'&&e.key==='Enter'){UI.qaDay=todayDay().d;quickAdd(e.target.value);e.target.value=''}});
 ACT.tdone2=t=>{const i=T.items.find(x=>x.id===t.dataset.id);change(()=>i.done=true,{text:'did '+i.title})};
 ACT.today=()=>{UI.todayDesk=!UI.todayDesk;render()};
-function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}if(t==='explore'){UI.view='explore';UI.xo=null}else if(UI.view==='explore')UI.view='map';render();if(t==='map')setTimeout(fitTrip,30)}
+function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}if(t==='explore'){UI.view='map';UI.ex=1;UI.xo=null;UI.cityView=null}else UI.ex=0;render();if(t==='map')setTimeout(fitTrip,30);if(t==='explore')setTimeout(exFit,60)}
 
 // ---------- static parts of the page: buttons, the add menu, phone tabs ----------
 const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add stops'],['train','train','#FFEDD5','#C2410C','Train','China, Japan and Europe fares'],
@@ -3411,90 +3406,138 @@ function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$(
   $('#mtabs').innerHTML=[['today','sun','Today'],['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
 
 // ===== explore.js =====
-// ---------- Explore: the best-known places of each trip country as a wall of photos, most read about first ----------
+// ---------- Explore: the best-known places, hidden gems, food and shopping of each trip country, on a sheet over the map ----------
 // data/explore.json comes from tools/explore.py (Wikipedia: lead photo, more photos, coordinates, page views of the last 60 days)
-let EXD=null;
+let EXD=null,EXL=null;
 // fetched the first time Explore opens (it is the biggest data file)
-function exLoad(){fetch('data/explore.json?v='+DATAV).then(r=>r.json()).then(d=>{EXD=d;if(UI.view==='explore')renderExplore()}).catch(()=>{exLoad.on=0})}
-const XK={temple:'Temples',nature:'Nature',city:'City',museum:'Museums',food:'Food',modern:'Modern'};
+function exLoad(){fetch('data/explore.json?v='+DATAV).then(r=>r.json()).then(d=>{EXD=d;if(UI.ex){renderExplore();exFit();drawMap()}}).catch(()=>{exLoad.on=0})}
+const XK={gem:'Hidden gems',nature:'Nature',food:'Food',shop:'Shopping',temple:'Temples',city:'City',museum:'Museums',modern:'Modern'};
+const exOn=()=>!!UI.ex&&UI.view==='map'&&!UI.cityView;
 function exCountries(){if(!EXD)return [];const inTrip=[...new Set(T.cities.filter(c=>!c.travel).map(c=>c.country))];return ['China','Japan'].filter(c=>EXD.countries[c]&&(inTrip.includes(c)||!inTrip.length))}
 // the trip city this place is close to (within 60 km), and the closest one at all
 function exNear(p,max=60){let best=null,bd=1e9;for(const c of T.cities){if(c.travel||c.lat==null)continue;const d=km(c,p);if(d<bd){bd=d;best=c}}return bd<=max?best:null}
 const exIn=p=>T.items.some(i=>i.xp===p.t||(i.title||'').toLowerCase()===p.t.toLowerCase());
 const exName=t=>t.replace(/ \(.*\)$/,'');
-function exList(){const C=UI.xc,F=UI.xf||'all';return (EXD.countries[C]||[]).map((p,i)=>({...p,rank:i+1,near:exNear(p)})).filter(p=>F==='all'||(F==='near'?p.near:p.k===F))}
+const exSmall=u=>u.replace('/500px-','/120px-');
+// the wall is built once per country, filter and trip shape; opening, closing or adding a place only touches that place
+function exKey(C,F){return C+'|'+F+'|'+T.cities.map(c=>c.id+':'+c.nights+':'+c.lat).join(',')}
+function exList(){const C=UI.xc,F=UI.xf||'all',k=exKey(C,F);if(EXL&&EXL.k===k)return EXL.list;
+  const list=(EXD.countries[C]||[]).map((p,i)=>({...p,rank:i+1,near:exNear(p)})).filter(p=>F==='all'||(F==='near'?p.near:F==='gem'?p.x:p.k===F));EXL={k,list};return list}
 // Pinterest order: each card goes to the column that is shortest so far, so the ranking reads left to right, top to bottom
-function exCols(cards,list){const w=($('#xview')||{}).clientWidth||innerWidth,n=w<=820?2:w<1280?4:5,H=Array(n).fill(0),C=Array.from({length:n},()=>[]);
+function exCols(cards,list){const w=($('#xview')||{}).clientWidth||innerWidth,n=w<=620?2:w<1000?3:4,H=Array(n).fill(0),C=Array.from({length:n},()=>[]);
   cards.forEach((h,i)=>{const p=list[i];let k=0;for(let j=1;j<n;j++)if(H[j]<H[k]-1)k=j;C[k].push(h);H[k]+=p.h/p.w+.28});
   return C.map(c=>`<div class="xcol">${c.join('')}</div>`).join('')}
-// the wall is built once per country, filter and trip shape; opening, closing or adding a place only touches the sheet and that one card
-function exKey(C,F){return C+'|'+F+'|'+T.cities.map(c=>c.id+':'+c.nights+':'+c.lat).join(',')}
-function renderExplore(){const el=$('#xview');if(!el)return;if(UI.view!=='explore'){document.body.classList.remove('xopen');if(el.innerHTML){el.innerHTML='';el.classList.add('hide');el.dataset.k=''}return}el.classList.remove('hide');
-  if(!EXD){if(!exLoad.on){exLoad.on=1;exLoad()}el.innerHTML=`<div class="xhd"><h2>Explore</h2></div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
-  const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+(innerWidth<=820?2:innerWidth<1280?4:5);
-  if(el.dataset.k!==key||!el.querySelector('.xpage')){
+
+// ---- the sheet: low (the map), half, high; dragged by its top, or by the wall when the wall is at its top ----
+const XS={snap:'mid',off:0};
+function exFrame(){const ph=innerWidth<=820,top=ph?0:130,H=innerHeight-top;return {ph,top,H,high:ph?54:14,mid:Math.round(H*(ph?.44:.42)),low:H-(ph?212:150)}}
+function exPlace(anim){const el=$('#xview');if(!el)return;const f=exFrame(),y=f[XS.snap]??f.mid;XS.off=y-f.high;
+  el.style.top=(f.top+f.high)+'px';el.style.transition=anim?'':'none';el.style.transform=`translateY(${XS.off}px)`;
+  const sc=el.querySelector('.xsc');if(sc)sc.style.paddingBottom=(XS.off+(f.ph?96:28))+'px';if(!anim)void el.offsetWidth;el.style.transition='';
+  MAP.obsT=0;clearTimeout(exPlace.t);exPlace.t=setTimeout(drawMap,anim?330:0)}
+function exSnapTo(s){XS.snap=s;exPlace(true)}
+
+function renderExplore(){const el=$('#xview');if(!el)return;document.body.classList.toggle('xmode',exOn());
+  if(!exOn()){if(!el.classList.contains('hide')){el.classList.add('hide');el.innerHTML='';el.dataset.k=''}return}
+  const fresh=el.classList.contains('hide');el.classList.remove('hide');
+  if(!el.querySelector('.xsc')){el.innerHTML=`<span class="xgrab" aria-hidden="true"></span><div class="xsc"></div>`;el.dataset.k=''}
+  const sc=el.querySelector('.xsc');if(fresh){XS.snap=UI.xo?'mid':(XS.snap||'mid');exPlace(false)}
+  if(!EXD){if(!exLoad.on){exLoad.on=1;exLoad()}sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
+  const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
+  if(el.dataset.k!==key||!sc.querySelector('.xpage')){
     const all=EXD.countries[C]||[],list=exList();
-    const kinds=Object.keys(XK).filter(k=>all.some(p=>p.k===k));const nNear=all.filter(p=>exNear(p)).length;
-    const sk=el.querySelector('.xpage')&&window.__xsk===C+F?el.scrollTop:0;const st0=cityStarts();
-    el.innerHTML=`<div class="xpage"><div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${EXD.countries[c].length}</small></button>`).join('')}</div></div>
+    const kinds=Object.keys(XK).filter(k=>all.some(p=>k==='gem'?p.x:p.k===k));const nNear=all.filter(p=>exNear(p)).length;const st0=cityStarts();
+    sc.innerHTML=`<div class="xpage"><div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${EXD.countries[c].length}</small></button>`).join('')}</div>${exShut()}</div>
     <div class="xchips">${[['all','All'],...(nNear?[['near','Near your stops']]:[]),...kinds.map(k=>[k,XK[k]])].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="xf" data-k="${k}">${n}</button>`).join('')}</div>
     <div class="xwall">${exCols(list.map(p=>{const n=p.near,st=n?st0[n.id]:0,inT=exIn(p);
-      return `<button class="xcard" data-act="xopen" data-t="${esc(p.t)}" style="--ar:${p.w}/${p.h}"><span class="xph"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">${p.rank<=10&&F==='all'?`<em class="xrk">#${p.rank}</em>`:''}<em class="xq${inT?' on':''}" role="button" data-act="xquick" data-t="${esc(p.t)}" aria-label="${inT?'Take out of the trip':'Add to the trip'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span>
+      return `<button class="xcard" data-act="xopen" data-xt="${esc(p.t)}" style="--ar:${p.w}/${p.h}"><span class="xph"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">${p.rank<=10&&F==='all'?`<em class="xrk">#${p.rank}</em>`:''}<em class="xq${inT?' on':''}" role="button" data-act="xquick" data-xt="${esc(p.t)}" aria-label="${inT?'Take out of the trip':'Add to the trip'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span>
         <span class="xcap"><b>${esc(exName(p.t))}</b><small>${n?`<i style="background:${n.color}"></i>Near ${esc(n.name.split(' · ')[0])} · Day ${st}`:esc(p.r)}</small></span></button>`}),list)}</div>
+    ${list.length?'':`<div class="xwait"><b>Nothing here yet</b></div>`}
     <div class="xsrc">Photos and text from Wikipedia and Wikimedia Commons · ranked by how many people read about each place</div></div><div class="xlay"></div>`;
-    el.dataset.k=key;if(sk)el.scrollTop=sk;window.__xsk=C+F;exSheet(true)}
-  else{exMarks();exSheet()}}
+    el.dataset.k=key;exShow(true)}
+  else{exMarks();exShow()}}
+const exShut=()=>`<button class="ib xshut" data-act="explore" aria-label="Close Explore" title="Close">${ic('x',16)}</button>`;
 // check marks follow the trip without rebuilding the wall
-function exMarks(){const L=EXD.countries[UI.xc]||[];$$('#xview .xcard').forEach(k=>{const p=L.find(x=>x.t===k.dataset.t);const m=k.querySelector('.xq');if(p&&m){const on=exIn(p);m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Take out of the trip':'Add to the trip')}})}
-// the place sheet: slides up on phone, grows in on desktop; the wall under it is left alone
-function exSheet(force){const lay=$('#xview .xlay');if(!lay)return;const o=UI.xo||'',p=o&&exFind(o),sig=$('#xview').dataset.k+'|'+(p&&exIn(p)?1:0);
-  if(!force&&lay.dataset.o===o&&lay.dataset.s===sig)return;
-  const was=lay.dataset.o;lay.dataset.o=o;lay.dataset.s=sig;clearTimeout(exSheet.t);
-  if(!o){document.body.classList.remove('xopen');if(lay.classList.contains('on')){lay.classList.remove('on');exSheet.t=setTimeout(()=>{if(!UI.xo)lay.innerHTML=''},260)}else lay.innerHTML='';return}
+function exMarks(){const L=EXD.countries[UI.xc]||[];$$('#xview .xcard').forEach(k=>{const p=L.find(x=>x.t===k.dataset.xt);const m=k.querySelector('.xq');if(p&&m){const on=exIn(p);m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Take out of the trip':'Add to the trip')}})}
+// one place: the sheet shows it in place of the wall; the wall keeps its scroll for when you come back
+function exShow(force){const el=$('#xview'),lay=el&&el.querySelector('.xlay');if(!lay)return;const sc=el.querySelector('.xsc');const o=UI.xo||'',p=o&&exFind(o),sig=el.dataset.k+'|'+(p&&exIn(p)?1:0)+'|'+(p&&p.g?p.g.length:'-');
+  if(!force&&lay.dataset.o===o&&lay.dataset.s===sig)return;const was=lay.dataset.o||'';lay.dataset.o=o;lay.dataset.s=sig;
+  if(!o||!p){if(was){el.classList.remove('xplace');lay.innerHTML='';sc.scrollTop=UI.xst||0}return}
   const g=lay.querySelector('.xgal'),gl=g&&was===o?g.scrollLeft:0;
-  lay.innerHTML=exDetail();document.body.classList.add('xopen');
-  if(gl){const g2=lay.querySelector('.xgal');g2.scrollLeft=gl;exDots(g2)}
-  if(!lay.classList.contains('on')){void lay.offsetWidth;requestAnimationFrame(()=>lay.classList.add('on'))}}
-function exDots(g){const i=Math.round(g.scrollLeft/g.clientWidth);$$('.xdots i').forEach((d,k)=>d.classList.toggle('on',k===i))}
-function exDetail(){const p=(EXD.countries[UI.xc]||[]).find(x=>x.t===UI.xo);if(!p)return '';const n=exNear(p),far=exNear(p,400),inT=exIn(p),rank=(EXD.countries[UI.xc]||[]).indexOf(p)+1;
+  if(!was)UI.xst=sc.scrollTop;lay.innerHTML=exDetail(p);el.classList.add('xplace');if(was!==o)sc.scrollTop=0;
+  if(gl)lay.querySelector('.xgal').scrollLeft=gl;if(!p.g)exGal(p)}
+const exBy=b=>/^(this image|this file|unknown|see below|own work|no machine)/i.test(b||'')?'':(b||'');
+function exDetail(p){const L=EXD.countries[UI.xc]||[],n=exNear(p),far=exNear(p,400),inT=exIn(p),rank=L.indexOf(p)+1;
   const ph=[{u:p.img,w:p.w,h:p.h,by:''},...(p.g||[])];
-  return `<div class="xscrim" data-act="xclose"></div><div class="xdet" role="dialog" aria-label="${esc(exName(p.t))}">
-    <button class="ib xx" data-act="xclose" aria-label="Close">${ic('x',16)}</button>
-    <div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async">${g.by?`<figcaption>${esc(g.by)}</figcaption>`:''}</figure>`).join('')}</div>
-    ${ph.length>1?`<div class="xdots">${ph.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
-    <div class="xbody"><div class="xtt"><h3>${esc(exName(p.t))}</h3><span class="xrank">#${rank} in ${esc(UI.xc)}</span></div>
-      ${p.d?`<p>${esc(p.d.charAt(0).toUpperCase()+p.d.slice(1))}</p>`:''}
-      <div class="xtags"><span>${esc(XK[p.k]||'Place')}</span><span>${n?`<i style="background:${n.color}"></i>Near ${esc(n.name.split(' · ')[0])} · Day ${cityStarts()[n.id]}`:esc(p.r)}</span></div>
-      <div class="xbtns">${inT?`<span class="xdone">${ic('check',14,2.6)} In the trip</span>`:`<button class="pri" data-act="xadd" data-t="${esc(p.t)}">${ic('plus',14,2.6)} ${n?'Add to '+esc(n.name.split(' · ')[0]):far?'Add near '+esc(far.name.split(' · ')[0]):'Add as an idea'}</button>`}
-        <button class="sec" data-act="xmap" data-t="${esc(p.t)}">${ic('pin',14)} Map</button><a class="sec" href="${esc(p.url)}" target="_blank" rel="noopener">Wikipedia</a></div></div></div>`}
+  return `<div class="xpl"><div class="xplh"><button class="ib xback" data-act="xclose" aria-label="Back to all places">${ic('chevl',18,2.4)}</button><h3>${esc(exName(p.t))}</h3><span class="xrank">#${rank} in ${esc(UI.xc)}</span></div>
+    <div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">${exBy(g.by)?`<figcaption>${esc(exBy(g.by))}</figcaption>`:''}</figure>`).join('')}${p.g?'':'<figure class="xgw" style="--ar:3/4"></figure>'}</div>
+    ${p.d?`<p>${esc(p.d.charAt(0).toUpperCase()+p.d.slice(1))}</p>`:''}
+    <div class="xtags">${p.x?`<span class="gem">${ic('star',12,2.4)} Hidden gem</span>`:''}<span>${esc(XK[p.k]||'Place')}</span><span>${n?`<i style="background:${n.color}"></i>Near ${esc(n.name.split(' · ')[0])} · Day ${cityStarts()[n.id]}`:esc(p.r)}</span></div>
+    <div class="xbtns">${inT?`<button class="xdone" data-act="xquick" data-xt="${esc(p.t)}" aria-label="In the trip · tap to take it out">${ic('check',14,2.6)} In the trip</button>`:`<button class="pri" data-act="xadd" data-xt="${esc(p.t)}">${ic('plus',14,2.6)} ${n?'Add to '+esc(n.name.split(' · ')[0]):far?'Add near '+esc(far.name.split(' · ')[0]):'Add as an idea'}</button>`}
+      <a class="sec" href="${esc(p.url)}" target="_blank" rel="noopener">Wikipedia</a></div></div>`}
+// more photos of a place that came without them: asked of Wikipedia when it opens
+async function exGal(p){if(p.g||p._gl)return;p._gl=1;
+  const u='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=images&gimlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800&titles='+encodeURIComponent(p.t);
+  try{const d=await (await fetch(u)).json();const BAD=/(map|logo|flag|icon|symbol|location|plan|diagram|seal|coat[_ ]of|locator|emblem|commons-|wiki|stub|svg|edit-clear|question_book|ambox|padlock|portal)/i;const lead=p.img.split('/').pop().split('px-').pop();
+    p.g=((d.query||{}).pages||[]).map(x=>({t:x.title||'',ii:(x.imageinfo||[])[0]||{}})).filter(({t,ii})=>ii.thumburl&&!BAD.test(t)&&/\.jpe?g$/i.test(t)&&ii.width>=700&&ii.height>=450&&!ii.thumburl.includes(lead)).slice(0,8)
+      .map(({ii})=>({u:ii.thumburl.replace('https://thumb.wikimedia.org/','https://upload.wikimedia.org/').split('?')[0],w:ii.thumbwidth,h:ii.thumbheight,by:String((((ii.extmetadata||{}).Artist||{}).value)||'').replace(/<[^>]+>/g,'').trim().replace(/^(this image|unknown|see below|own work).*$/i,'').slice(0,60)}))}
+  catch(e){p.g=[]}if(UI.xo===p.t)exShow()}
 // a photo that failed (busy image server) is asked for once more a moment later
 function exRetry(im){if(im.dataset.r)return;im.dataset.r=1;setTimeout(()=>{im.src=im.src+(im.src.includes('?')?'&':'?')+'r=1'},1200+Math.random()*1500)}
 function exAdd(p){const c=exNear(p)||exNear(p,400);
   const it=newItem({kind:'place',title:exName(p.t),sub:p.d||'',city:c?c.id:null,lat:p.lat,lon:p.lon,photos:[p.img],xp:p.t,url:p.url});
   change(()=>T.items.push(it),{text:'added '+it.title+' from Explore',ref:it.id});toast(c?'Added to No date yet in '+c.name.split(' · ')[0]:'Added to ideas',true)}
 function exFind(t){return (EXD.countries[UI.xc]||[]).find(x=>x.t===t)}
+
+// ---- the map: a photo pin for each place in the list, a big one with its name for the open place ----
+function exPins(scr,on,free,placed){if(!exOn()||!EXD)return '';const L=exList();let h='',n=0;const sel=UI.xo&&exFind(UI.xo);
+  if(sel){const [x,y]=scr(sel.lon,sel.lat);const R=[x-34,y-76,x+34,y+30];R.keep=1;placed.push(R);
+    h+=`<span class="xpbig" style="left:${x}px;top:${y}px" data-act="xopen" data-xt="${esc(sel.t)}"><span class="xpbp"><img src="${esc(sel.img)}" alt=""></span><b>${esc(exName(sel.t))}</b></span>`}
+  for(const p of L){if(sel&&p.t===sel.t)continue;const [x,y]=scr(p.lon,p.lat);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;r.keep=1;placed.push(r);
+    h+=`<span class="xpin${exIn(p)?' in':''}${p.x?' gem':''}" style="left:${x}px;top:${y}px" data-act="xopen" data-xt="${esc(p.t)}" aria-label="${esc(exName(p.t))}"><img src="${esc(exSmall(p.img))}" alt="" loading="lazy" decoding="async"></span>`;if(++n>=80)break}
+  return h}
+// the open place goes to the middle of the map that the sheet leaves free
+function exFly(p){if(!MAP.el)return;const r=MAP.el.getBoundingClientRect(),f=exFrame(),sheetTop=f.top+f[XS.snap==='high'?'mid':XS.snap]-r.top,padT=f.ph?64:20;
+  const z=clamp(Math.max(MAP.z,13.2),3,16.5),W=256*Math.pow(2,z),[x,y]=wxy(p.lon,p.lat),want=(padT+Math.min(sheetTop,r.height))/2-24;camTo(z,x,y+(r.height/2-want)/W)}
+// the list's first places fill the free part of the map
+function exFit(){if(!EXD||!MAP.el||!exOn())return;const L=exList().slice(0,30);if(!L.length)return;const r=MAP.el.getBoundingClientRect(),f=exFrame(),sheetTop=Math.min(r.height,f.top+f[XS.snap]-r.top),padT=f.ph?70:30;
+  const pts=L.map(p=>wxy(p.lon,p.lat)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const w=r.width-60,h=Math.max(120,sheetTop-padT-40),z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1e-9),h/((y1-y0)*256||1e-9))),3,14);const W=256*Math.pow(2,z);
+  const want=(padT+sheetTop)/2;camTo(z,(x0+x1)/2,(y0+y1)/2+(r.height/2-want)/W)}
+
 Object.assign(ACT,{
-  explore:()=>{UI.view='explore';UI.xo=null;render()},
-  xc:t=>{UI.xc=t.dataset.k;UI.xo=null;renderExplore();$('#xview').scrollTop=0;if(typeof slideInds==='function')requestAnimationFrame(slideInds)},
-  xf:t=>{UI.xf=t.dataset.k;renderExplore();$('#xview').scrollTop=0},
-  xopen:t=>{UI.xo=t.dataset.t;exSheet()},
-  xclose:()=>{UI.xo=null;exSheet()},
-  xadd:t=>{const p=exFind(t.dataset.t);if(p)exAdd(p)},
-  xquick:t=>{const p=exFind(t.dataset.t);if(!p)return;if(!exIn(p))return exAdd(p);
+  explore:()=>{UI.ex=!exOn();UI.view='map';UI.xo=null;if(UI.ex&&innerWidth>820){UI.cityView=null;UI.sheet=false;UI.panel=null}render();if(UI.ex)setTimeout(exFit,40)},
+  xc:t=>{UI.xc=t.dataset.k;UI.xo=null;renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit();if(typeof slideInds==='function')requestAnimationFrame(slideInds)},
+  xf:t=>{UI.xf=t.dataset.k;UI.xo=null;renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit()},
+  xopen:t=>{const p=exFind(t.dataset.xt);if(!p)return;UI.xo=p.t;if(XS.snap!=='mid')exSnapTo('mid');exShow();exFly(p);drawMap()},
+  xclose:()=>{UI.xo=null;exShow();drawMap()},
+  xadd:t=>{const p=exFind(t.dataset.xt);if(p)exAdd(p)},
+  xquick:t=>{const p=exFind(t.dataset.xt);if(!p)return;if(!exIn(p))return exAdd(p);
     const gone=T.items.filter(i=>i.xp===p.t||(i.title||'').toLowerCase()===p.t.toLowerCase());
-    change(()=>{T.items=T.items.filter(i=>!gone.includes(i))},{text:'took '+exName(p.t)+' out of the trip'});toast('Taken out',true)},
-  xmap:t=>{const p=exFind(t.dataset.t);if(!p)return;UI.xo=null;UI.view='map';if(innerWidth<=820){UI.tab='map'}render();const [x,y]=wxy(p.lon,p.lat);setTimeout(()=>camTo(12,x,y),60)}});
-// the gallery's dots follow the swipe
-document.addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('xgal'))return;exDots(g)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.xo){UI.xo=null;exSheet()}});
-// on phone the sheet follows a finger pulling it down from its top, and lets go past 90px to close
-(()=>{let y0=null,x0=0,dy=0,on=0,det=null;
-  document.addEventListener('touchstart',e=>{det=e.target.closest&&e.target.closest('.xlay .xdet');if(!det||innerWidth>820||det.scrollTop>0){det=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;on=0},{passive:true});
-  document.addEventListener('touchmove',e=>{if(!det)return;const t=e.touches[0],d=t.clientY-y0,dx=t.clientX-x0;
-    if(!on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(d)){det=null;return}if(d>8&&det.scrollTop<=0){on=1;det.style.transition='none'}else if(d<-4){det=null;return}else return}
-    dy=Math.max(0,d-8);det.style.transform=`translateY(${dy}px)`;const sc=det.parentNode.querySelector('.xscrim');if(sc)sc.style.opacity=Math.max(0,1-dy/400);e.preventDefault()},{passive:false});
-  document.addEventListener('touchend',()=>{if(!det)return;const d=det,sc=d.parentNode.querySelector('.xscrim');d.style.transition='';d.style.transform='';if(sc)sc.style.opacity='';
-    if(on&&dy>90){d.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>{d.style.transform='';UI.xo=null;exSheet()})}det=null;on=0},{passive:true})})();
+    change(()=>{T.items=T.items.filter(i=>!gone.includes(i))},{text:'took '+exName(p.t)+' out of the trip'});toast('Taken out',true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.xo&&exOn()){UI.xo=null;exShow();drawMap()}});
+addEventListener('resize',()=>{if(exOn())exPlace(false)});
+
+// dragging the sheet: by its top bar and header with a finger or the mouse, and by the wall itself when it is scrolled to the top
+(()=>{let d=null;const el=()=>$('#xview');
+  const begin=(y,x,src)=>{const f=exFrame();d={y0:y,x0:x,off0:XS.off,f,on:0,src,last:[[performance.now(),y]]}};
+  const move=(y,x,e)=>{if(!d)return false;const dy=y-d.y0,dx=x-d.x0;
+    if(!d.on){if(Math.abs(dy)<6||Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>10)d=null;return false}
+      if(d.src==='wall'){const sc=el().querySelector('.xsc');const top=XS.off<=0;if(dy<0&&top){d=null;return false}if(dy>0&&sc.scrollTop>0){d=null;return false}}
+      d.on=1;el().style.transition='none';el().classList.add('xdrag')}
+    const lo=d.f.low-d.f.high;let off=d.off0+dy;if(off<0)off=off/3;if(off>lo)off=lo+(off-lo)/3;XS.off=off;el().style.transform=`translateY(${off}px)`;
+    d.last.push([performance.now(),y]);if(d.last.length>5)d.last.shift();if(e&&e.cancelable)e.preventDefault();return true};
+  const end=()=>{if(!d)return;const was=d.on,f=d.f;const L=d.last,v=L.length>1?(L[L.length-1][1]-L[0][1])/Math.max(16,L[L.length-1][0]-L[0][0]):0;d=null;if(!was)return;
+    const e=el();e.style.transition='';e.classList.remove('xdrag');window.JUSTDRAG=Date.now();
+    const goal=XS.off+f.high+v*180;const s=['high','mid','low'].reduce((a,b)=>Math.abs(f[b]-goal)<Math.abs(f[a]-goal)?b:a);exSnapTo(s)};
+  document.addEventListener('touchstart',e=>{const t=e.target;if(!t.closest||!t.closest('#xview')||e.touches.length>1)return;if(t.closest('.xgal,.xchips'))return;
+    const src=t.closest('.xgrab,.xhd,.xplh')?'top':'wall';begin(e.touches[0].clientY,e.touches[0].clientX,src)},{passive:true});
+  document.addEventListener('touchmove',e=>{if(d)move(e.touches[0].clientY,e.touches[0].clientX,e)},{passive:false});
+  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+  document.addEventListener('mousedown',e=>{const t=e.target;if(!t.closest||!t.closest('#xview .xgrab,#xview .xhd,#xview .xplh')||t.closest('button,a'))return;begin(e.clientY,e.clientX,'top');e.preventDefault()});
+  document.addEventListener('mousemove',e=>{if(d)move(e.clientY,e.clientX,null)});document.addEventListener('mouseup',end);
+  // a tap on the bar steps the sheet: low → half → high → half
+  document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#xview .xgrab'))return;exSnapTo(XS.snap==='low'?'mid':XS.snap==='mid'?'high':'mid')})})();
 
 // ===== city.js =====
 // ---------- city view: a real street map (OpenStreetMap) with the day's stops and how to get between them ----------
