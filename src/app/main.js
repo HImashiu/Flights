@@ -26,7 +26,7 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
   $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
 }
 function renderHeader(){const n=tripDays();
-  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span data-act="when" title="Change the dates">${tripSpan(n)} · ${n} days</span>`;
+  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span data-act="when" title="Change when you leave and fly home">${tripSpan(n)} · ${n} days</span>`;
   $('#pMin').textContent='Search '+T.items.length+' things in the trip';
   const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
   $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
@@ -145,7 +145,7 @@ const ACT={
   people:()=>openModal('people'),settings:()=>openModal('settings'),share:()=>openModal('people'),
   todo:()=>openPanel('todo'),talk:()=>{T.seen[ME]=Date.now();if(innerWidth<=820){UI.tab='talk';mobileTab();return}openPanel('talk')},
   voice:()=>openPanel('voice'),
-  where:()=>{UI.open=true;UI.scope='trip';render()},when:()=>openModal('settings'),who:()=>openModal('people'),
+  where:()=>{UI.open=true;UI.scope='trip';render()},when:()=>{UI.open=true;UI.scope='trip';render()},who:()=>openModal('people'),
   search:()=>openModal('search'),
 };
 function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();UI.form={};if(innerWidth<=820)UI.tab='map';render();if(PANEL_INIT[p])PANEL_INIT[p]()}

@@ -5,7 +5,8 @@ let EXD=null,EXL=null;
 function exLoad(){fetch('data/explore.json?v='+DATAV).then(r=>r.json()).then(d=>{EXD=d;if(UI.ex){renderExplore();exFit();drawMap()}}).catch(()=>{exLoad.on=0})}
 const XK={gem:'Hidden gems',nature:'Nature',food:'Food',shop:'Shopping',temple:'Temples',city:'City',museum:'Museums',modern:'Modern'};
 const exOn=()=>!!UI.ex&&UI.view==='map'&&!UI.cityView;
-function exCountries(){const inTrip=[...new Set(T.cities.filter(c=>!c.travel).map(c=>c.country))];return ['China','Japan'].filter(c=>inTrip.includes(c)||!inTrip.some(x=>x==='China'||x==='Japan'))}
+// both countries of the trip always, even before a city of one is on the route (that is when you look for one)
+function exCountries(){return ['China','Japan']}
 // the trip city this place is close to (within 60 km), and the closest one at all
 function exNear(p,max=60){let best=null,bd=1e9;for(const c of T.cities){if(c.travel||c.lat==null)continue;const d=km(c,p);if(d<bd){bd=d;best=c}}return bd<=max?best:null}
 const exIn=p=>T.items.some(i=>i.xp===p.t||(i.title||'').toLowerCase()===p.t.toLowerCase());
