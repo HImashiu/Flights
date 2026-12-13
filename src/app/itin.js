@@ -111,7 +111,7 @@ function renderItin(){requestAnimationFrame(svpFix);dayFrame();if(!UI.open)UI._f
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Route</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${fmtDay(k+1,{day:'numeric'})}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
     setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
-  pill.classList.add('hide');it.classList.remove('hide');it.classList.toggle('rped',!!(UI.rp&&rpCur()));
+  pill.classList.add('hide');it.classList.remove('hide','closing');it.classList.toggle('rped',!!(UI.rp&&rpCur()));
   // a route plan open: the sheet is its editor
   if(UI.rp&&rpCur()){it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.remove('dayv');it.innerHTML=rpEditor();return}if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.toggle('dayv',UI.scope==='day'&&!UI.mins&&innerWidth>820);it.classList.toggle('wkv',(UI.scope==='week'||UI.scope==='city')&&innerWidth>820);
   // the switch is for how far you look (Day, Week, Trip); City is a filter inside Week; Ideas, with the Inbox folded in, is a button of its own
@@ -447,7 +447,7 @@ function ihFit(){if(innerWidth<=820||!MAP.el)return;const el=$('#itin');if(!el||
   document.addEventListener('pointerdown',e=>{if(innerWidth<=820)return;const g=e.target.closest('#itin .igrab');if(!g)return;e.preventDefault();const el=$('#itin');D={y:e.clientY,h:el.offsetHeight,t:Date.now(),dy:0}},true);
   document.addEventListener('pointermove',e=>{if(!D)return;D.dy=e.clientY-D.y;const h=D.h-D.dy;$('#itin').style.setProperty('--ih',(h<200?Math.max(60,h):ihClamp(h))+'px');$('#itin').classList.toggle('closing',h<150)},true);
   document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=$('#itin');let h;
-    if(Math.abs(d.dy)<6&&Date.now()-d.t<300)h=d.h>260?240:ihClamp(Math.min(480,(ihMax()+126)*.5));else{if(d.h-d.dy<150){el.style.removeProperty('--ih');UI.open=true;ACT.itin();return}h=ihClamp(d.h-d.dy)}
+    if(Math.abs(d.dy)<6&&Date.now()-d.t<300)h=d.h>260?240:ihClamp(Math.min(480,(ihMax()+126)*.5));else{if(d.h-d.dy<150){el.style.removeProperty('--ih');el.classList.remove('closing');UI.open=true;ACT.itin();return}h=ihClamp(d.h-d.dy)}
     UI.ih=h;localStorage.ih=h;el.style.setProperty('--ih',h+'px');setTimeout(ihFit,60)},true)})();
 // ---------- choosing the city of a day: tap an open day, or the day already selected ----------
 function cityDayModal(){const d=UI.cdDay||UI.day,c=cityOnDay(d),m=UI.cdN||2,q=(UI.cdQ||'').toLowerCase();const real=c&&!c.travel;
