@@ -1,0 +1,178 @@
+# Work log
+
+What the owner asked for and what was built, in order. Built with Claude Code between 11 and 13 Dec 2026, in one long session.
+Quotes are the owner's words, shortened. Hashes are commits on `main`: run `git show <hash>` for the diff.
+Times are UTC.
+
+## 1. A flight map (11 Dec, 00:13–03:00)
+
+**Asked.**
+- "Too many flights to keep count of… other apps are way too cluttered. Just set destination, date, flight, price."
+  Reference: myflightroutes.com.
+- Then: put it on GitHub, plan the UI on a canvas, use solid lines instead of dotted.
+- "Remove the upper text header", "can't add trains", "look for live flights, the best free option".
+- "Use real track routes", "load the prices yourself", "the flight will be in July", "check LifeMiles".
+- "Show if an option is a round trip", "only the price tag over the flight trail".
+- "Top 5 cities in China for stations and their price permutations".
+- "Stops added in a tidy way", "time zones aren't considered".
+- "Convert yuan to COP", "add commas automatically".
+- "Cheap train options", "approximate ETAs", "hover to see the route".
+- Price-tag styling: white, rounded gap in the line, soft grey.
+- A new map look like a reference image.
+
+**Built.**
+- 2183d6b: first page.
+- fc94444, 1fbbaa9, e3c1199, 982aa0f: map with Chinese cities and stations, zoom levels, canvas drawing for speed.
+- 662b91d, de64199, a86774b: real high-speed rail tracks from OpenStreetMap (`tools/rail.py`, GitHub Action).
+- 7f8821f, 2feb399: Google Flights prices via SerpApi (`tools/prices.py`, Action, key in the `SERPAPI_KEY` secret).
+- d91ae5e: Via Madrid + LifeMiles option.
+- 939ae9d: return flights and round-trip badge.
+- 02f6a06: five China cities with fares for every pair.
+- bbf22fd, 6af7f01: flight creator with stops, layovers, time zones, automatic +1/+2 days, drag to reorder stops.
+- ed5d7e2: stays; Japan fare matrix.
+- c174734, 25bec7e: commas while typing.
+- e63e8a9: cheapest trains (overnight in China, buses and local trains in Japan) with ETAs.
+- 215039c: hover a fare to see its route.
+- e6c6473, e0e4dec, 1415cfd: price tags sit in a rounded gap on the line.
+- ace8eb5, 60703ca: terrain map restyle.
+
+## 2. Version 2: a full planner (11 Dec, 05:30–07:34)
+
+**Asked.** "I'm planning it with 2 other people… we can't plan what we'll be doing over there, no info or photos, the map isn't detailed or
+satellite." Then: revise the canvas, polish the details and sub-elements, find better UI references on Google, and "everything".
+Overnight: "give me a final product, I approve everything", "check every canvas page against the project and fix differences".
+
+**Built.**
+- The philosophy doc (`docs/PHILOSOPHY.md`).
+- The big design canvas (`docs/design/canvas/`).
+- 5661e83: new planner with map, itinerary editing, trip sheet, city maps and sharing.
+- 7394202, d350952, 04d3c23: small fixes.
+
+## 3. Matching the canvas, live sync (11 Dec, 12:41–15:44)
+
+**Asked.**
+- "New Supabase project" ("use trip project").
+- "Unusable, look at how badly it's organised, look at inspo."
+- "Do the street detail on zoom."
+- "It's impossible for you to make something that doesn't look like AI… look for references."
+- The top date selection "feels boring".
+- "Apply the references to the map pins and sheet, on canvas first."
+- "I still want the row version of the itinerary."
+- "The map quality is pretty bad."
+- Off-screen pins at the screen edge, like Life360.
+
+**Built.**
+- c68e648, 0fe493d, 273130f, 12a4718, 304ea83, a5dece1: every panel matched to its canvas board (map tools, flight, DiDi, ticket cards,
+  photos, stay, people, talk, to-dos, budgets, places).
+- 1cf0cca: live sync on Supabase.
+- 153dc3a, 4a51c03, aab7f4a, c417a7f, 499c526, 2fd319d, 4ad1e38: phone layout and Today (after Wanderlog and TripIt), motion.
+- 1ad97c2, f9f388c, 0270df6: street tiles from OpenStreetMap when zoomed in; pins keep their place.
+- 3e1a021: date picker as day tiles in the city's colour.
+- 192274a: teardrop pins with numbered stops.
+- 8d0c777: phone sheet matches desktop.
+
+## 4. Phone, and the Mini Metro / Mini Motorways map (11 Dec, 16:11–22:56)
+
+**Asked.**
+- "Build the canvas on phone", "still not looking like the canvas".
+- "You are not using the UI elements we have for flights and trains."
+- "The colours are not it", "no animation when the itinerary goes up".
+- "Simple lines, as if it were a motion graphic, a plane following the line."
+- "A mix of the two" map styles: China and Japan drawn procedurally and joined metro-style. "The best one by far."
+- "Keep the metro carriages minimalistic."
+- "White border on the planes", "better cut-outs".
+- "The plan must work at any zoom with real streets and blocks."
+- "Put it in the app."
+- "Tags avoid everything", "tags connect to their origin", "seamless bubble-tail joint".
+- "Streets that float", "walk paths over buildings", "where's the path finding".
+
+**Built.**
+- d96ddfd, 770c015, 0373d7f, 6ccce2f, 2a51b13, 6af92c1: phone itinerary as rows, tickets for every item, Flighty-style trip map,
+  sliding sheets.
+- 750677e, cbcd905, 5b9eb88: flat vector vehicles, real OSM streets in a Mini Motorways style, Mini Metro lines and carriages
+  (style studies: `docs/design/canvas/GameOpt_*.dc.html`).
+- 632495d, 0088717, 1c0a3b7, b95866e, 1a6036f: tags avoid everything, speech-bubble tails drawn as one shape.
+- 499059b, 3d8e04a: walks routed on streets, edge tabs, cleaner bridges, road tiles at any zoom.
+
+## 5. Trip sheet, day strip, performance (11 Dec, 22:49 – 12 Dec, 01:41)
+
+**Asked.**
+- "Look for references for the layout and UI sub-elements."
+- "Phone should only differ in size from PC; the PC selector lacks contrast."
+- "Two fingers to scale it", "polish it, really do it".
+- "Polish the timeline bars under each city", "lines way too thick", "needs lots of polishing".
+- "Make things smaller when afar."
+- "Fix performance on everything."
+
+**Built.**
+- 7160d39: trip sheet in the canvas look.
+- 0b9ce33 → 4abdcc0: phone trip chart with drag and day strip.
+- 58ebcfb, 0d7620a: pinch the day strip.
+- 06e8fae → b33edc5: about ten polish rounds on the day strip and its selector.
+- 2c816a3: map drawn smaller when far out.
+- caf7247: live exchange rates; much faster loading and drawing.
+
+## 6. Explore, plan from zero (12 Dec, 01:49–06:36)
+
+**Asked.**
+- "An attraction looker with photos, like Pinterest… top attractions in each country."
+- "When adding it's very hard to choose because it's not smooth."
+- "You didn't remove the cities. Remove everything. Let us plan the trip from zero, and make it easy to set a city on a day."
+- "Not seeing the path of the flight, nor the plane-ticket UI."
+- "Can't see the map."
+
+**Built.**
+- 63414b9, cad50f1, 539f769, 900672e: Explore photo wall (458 places) as a sheet over the map with photo pins.
+- 992bac7, c87604c, 8c94749: open days; tap a day to choose its city and nights.
+- d4619d0, b3c5d1f, 08a75ee, e09cd13: way-in flight drawn, Flights panel as tickets, map visible behind the itinerary on PC.
+- c55ca08: Explore becomes a city guide with ideal days, places, food, stays and routes (`tools/guide.py`).
+
+## 7. Long fix list (12 Dec, 05:38–17:47)
+
+**Asked.**
+- Map lines drift when panning far out; the plane fades oddly on arrival.
+- Item details open below the screen.
+- "Where do the ideas I saved go."
+- "When clicking nothing opens."
+- "Can't add, too cluttered, no photos."
+- Phone trip-sheet layout options: "Neither of the 3. We have lots of UI elements you can reuse… there's a defined graphic language."
+- "Make it easier to remove a city and add stops to a flight."
+
+**Built.**
+- 0de9435: one bar to resize and close; trip dates.
+- 85660ad: clicking an item shows it on the map.
+- 140b814: ideas board.
+- 47c4703: Table view.
+- 868bbc7, 44a4d84: a place opens as photos and what to do.
+- 5d1bf49, dc1c85a: add a place with a one-tap + on photo results.
+- 3eaa7e6: trip sheet by city and day (the layout picked from `SheetLayouts`/`SheetReuse` boards), classic flight form with stops,
+  city card.
+
+## 8. Flights and timeline polish (12 Dec, 17:57–20:00)
+
+**Asked, then built:**
+- "Can't delete a flight. The editor doesn't look like when you create it. Dates on the timeline and the side don't match. Dragging is
+  buggy." → 2239a65: edit flights in the same form with Delete; strip dates match; smooth drag that snaps to rows and 15 minutes.
+- "Timeline lanes are buggy… the header takes too much space." "Still can't remove a city." "Today is the same as the plan on days."
+  → 6598b09: travel-day card to remove stops, one lane for back-to-back items, compact sheet header, no Today tab on phone.
+- "Scale it with two fingers. The empty-day buttons jitter when moving the timeline." "Polish" the city bars.
+  → 0c143e4: pinch zoom, sticky empty-day buttons, slimmer bars.
+- "It's dividing the flight-with-stops price." "I can't zoom out to see the whole day."
+  → 8a69a53: one ticket price, zoom out to the whole day, focus kept.
+- "Stop treating flights with stops as different bookings." "It's not 1M. It's still divided."
+  → 391fa80: a flight with stops is ONE item (`stops`, `fnos`, one price). `mergeTickets()` joins old split legs. Sheet pill
+  "via Paris"; Day card "1 stop · Paris" with layover pills; stop ticks in the week timeline; map route through the stops.
+
+## 9. Handover (13 Dec)
+
+**Asked.** "Put the canvas and the work done on the repo, so it's searchable for another AI."
+**Built.** `AGENTS.md`, `CLAUDE.md`, this log, `docs/PHILOSOPHY.md`, `docs/design/` (both canvases), `tests/e2e/`.
+
+## Decisions to keep
+
+- One item per flight booking, stops inside it.
+- Phone default tab is Plan; there is no Today tab on phone (Day view covers it).
+- Timeline lanes follow the drawn width (88 px per hour × zoom); back-to-back items share a lane.
+- Open days (`open:true` city) instead of an empty trip; travel days (`travel:true`) carry the flight's route name.
+- Map style: procedural land + real OSM streets (Mini Motorways), trip lines like Mini Metro, tags with tails that avoid everything.
+- Costs in COP with live rates and a manual override; `per:'each'` prices are per person.

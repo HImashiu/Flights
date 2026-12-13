@@ -24,3 +24,8 @@ add raw colours, font sizes, radii or shadows, and don't append override section
 
 `python -m http.server 8765` (or the `flights` entry in `.claude/launch.json`), open http://localhost:8765,
 check desktop (1280 × 800) and phone (375 × 812) and the console.
+
+## More
+
+See [AGENTS.md](AGENTS.md): project overview, build and deploy steps, data model, the owner's style rules, and open work.
+History: [docs/WORKLOG.md](docs/WORKLOG.md). Design boards: [docs/design/canvas/README.md](docs/design/canvas/README.md).

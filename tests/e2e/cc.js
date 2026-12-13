@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const c=await b.newContext({viewport:{width:1280,height:860}});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
+await m.route(/wikipedia|wikimedia/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
+await m.evaluate(()=>{const out=T.cities.find(c=>c.id==='out'),home=T.cities.find(c=>c.id==='home');out.name='Bogotá → Paris';
+ T.cities=[out,{id:'par',name:'Paris',country:'France',lat:48.85,lon:2.35,nights:2,color:'#0891B2',budget:null},{id:'open-start',name:'Open days',country:'',lat:null,lon:null,nights:12,color:'#D1D5DB',open:true,travel:true,budget:null},home];
+ T.items=[{id:'f1',kind:'flight',title:'Bogotá → Paris',from:'BOG',to:'CDG',city:'out',dOff:0,t:'17:00',per:'each',cur:'COP',price:2300000,status:'chosen',votes:[],photos:[],comments:[]},{id:'e1',kind:'place',title:'Louvre',city:'par',dOff:1,t:'10:00',per:'each',cur:'COP',price:90000,status:'idea',votes:[],photos:[],comments:[]}];UI.day=3;UI.scope='week';UI.open=true;render()});
+await m.waitForTimeout(700);
+const st=()=>m.evaluate(()=>JSON.stringify({cities:T.cities.map(c=>c.name+':'+c.nights),items:T.items.map(i=>i.title+'@'+dayOfItem(i)),days:tripDays()}));
+console.log('before',await st());
+await m.click('.wrow[data-day="3"] .wcity');await m.waitForTimeout(400);await m.screenshot({path:'out/cc1.png'});
+console.log('card',await m.evaluate(()=>$('#modal').innerText.replace(/\n+/g,' | ')));
+await m.click('[data-act="ccfree"]');await m.waitForTimeout(500);console.log('freed',await st());
+await m.evaluate(()=>openCityCard('par',2));await m.waitForTimeout(300);await m.click('[data-act="ccrm"]');await m.waitForTimeout(500);console.log('removed',await st());
+await m.screenshot({path:'out/cc2.png'});
+console.log(errs.length?errs:'no errors');await b.close()})();
