@@ -182,6 +182,28 @@ then "check every single one… professional and launchable… I want to wake up
 - Planning helpers (`extras.js`): day check, On your way, July weather, jet lag, decide-by dates, booking calendar,
   private spending limit, driver card, who is here now. Compact flight comparison in the Flights panel.
 
+## Design audit of 13 Dec, points 0–12 (13 Dec, branch `audit/sync-tokens-anytime`)
+
+**Asked.** Fix the audit in `docs/design/audit-2026-12-13.md` one point at a time, one commit each; points 6 (Trip sheet
+by place) and 12 (desktop header, with the compact Where / When / Who bar) had to land.
+**Built.** 03ce712 (0), ce5b44c (1), c9e64df (2), 360512e (3), 611611e (4), 5f5ffac (5), 2ce70b4 (6), 78b75d1 (7),
+70b8cb6 (8), 3772bca (9), a7157ce (10), 93eb079 (11), d240d59 (12).
+
+**Held back, and why.**
+- Point 0, the type scale and radii: the audit's six text styles and four radii were not forced through. Moving every
+  `--fs-*` and `--r-*` use onto six and four values touches hundreds of rules on every screen at once, so it needs its
+  own pass with before / after boards. Done instead: contrast (faint to muted for words, darker orange), 44 px touch
+  areas, the day strip at 10 px. The dead strip layers v3–v5 in `app.css` are still there for the same reason.
+- Point 3: the desktop Trip shape keeps its night stepper on open days; only the Plan row changed.
+- Point 4: an Inbox link card keeps its delete button, since it has no inside view to delete from.
+- Point 5: a flight's stop can read "via CDG" when the airport is not in the city list (`apCity` falls back to the code).
+- Point 12, eight tools to four: with route, area, text and note in one menu, five buttons would remain, so the Draw
+  menu also holds drawing by hand. The four are select, drop a place, Draw and photos.
+- Point 12, Today: the desktop Today panel (`UI.todayDesk`) has no button now. The code stays; the phone has the Day view.
+- Under 1000 px wide, the desktop bar drops its subtitle and the Share button (the avatars still open Share).
+- Already true before this pass: 1e (The best of Beijing), "fixed" muted (by point 0), Explore stays reading
+  "5–7 Jul · 2 nights" (by point 1).
+
 ## Decisions to keep
 
 - One item per flight booking, stops inside it.
