@@ -388,8 +388,12 @@ function ideasBoard(){const L=ideasAll(),top=inboxHead()+inboxSection();if(!L.le
     return `<section class="igrp"><h4>${c?`<i style="background:${c.color}"></i>${esc(c.name)}<small>${esc(cityWhen(c))}</small>`:'No city yet'}<em>${groups.get(k).length}</em></h4>
     <div class="icards">${groups.get(k).map(i=>{const K=KIND[i.kind]||KIND.other,ph=i.photos&&i.photos[0];
       return `<div class="icard" data-hov="${i.id}"><button class="icph${ph?'':' none'}" data-item="${i.id}" aria-label="Open ${esc(i.title)}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span style="background:${K.bg};color:${K.fg}">${ic(K.icon,26,1.8)}</span>`}</button>
-        <div class="ictx"><b data-item="${i.id}">${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}</div>
-        <div class="icput">${c?Array.from({length:n},(_,j)=>`<button data-act="iput" data-id="${i.id}" data-d="${s+j}" title="${esc(fmtDay(s+j,{weekday:'long',day:'numeric',month:'short'}))}">${esc(fmtDay(s+j,{weekday:'short',day:'numeric'}))}</button>`).join(''):''}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove ${esc(i.title)}">${ic('trash',13,2.2)}</button></div></div>`}).join('')}</div></section>`}).join('')}</div>`}
+        <div class="ictx"><b data-item="${i.id}">${esc(i.title)}</b>${ideaWhere(i)?`<small>${esc(ideaWhere(i))}</small>`:''}</div>
+        <div class="icput">${c?Array.from({length:n},(_,j)=>`<button data-act="iput" data-id="${i.id}" data-d="${s+j}" title="${esc(fmtDay(s+j,{weekday:'long',day:'numeric',month:'short'}))}">${esc(fmtDay(s+j,{weekday:'short',day:'numeric'}))}</button>`).join(''):''}</div></div>`}).join('')}</div></section>`}).join('')}</div>`}
+// where an idea is and who saved it ("Yunnan, China · Juan"): its city, else the place named at the end of its Wikipedia line
+function ideaWhere(i){const c=cityById(i.city);let w=c&&realCity(c)?[c.name.split(' · ')[0],c.country].filter(Boolean).join(', '):'';
+  if(!w&&i.sub){const m=String(i.sub).match(/\bin ([^()]+)$/);if(m)w=m[1].replace(/People's Republic of China/,'China').trim().split(/,\s*/).slice(-2).join(', ')}
+  return [w,i.by&&i.by!=='guide'?pname(i.by):''].filter(Boolean).join(' · ')}
 Object.assign(ACT,{
   iput:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const d=+t.dataset.d;change(()=>placeOnDay(i,d),{text:'put '+i.title+' on day '+d,ref:i.id});toast(i.title+' · '+fmtDay(d)+' · '+i.t,true)},
   idel:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{T.items=T.items.filter(x=>x!==i)},{text:'removed '+i.title});toast('Removed',true)}});
