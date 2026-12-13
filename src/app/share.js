@@ -10,8 +10,8 @@ function lean(t){const c=JSON.parse(JSON.stringify(t));const keep=a=>(a||[]).fil
 // merge another copy of the trip into this one: nothing is lost, the newer copy wins where both changed
 function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is not a trip from this planner');return}
   const newer=(o.updated||0)>(T.updated||0);const byId=new Map(T.items.map(i=>[i.id,i]));let add=0,upd=0;
-  change(()=>{for(const i of o.items){const m=byId.get(i.id);if(!m){T.items.push(i);add++}else if(newer&&JSON.stringify(m)!==JSON.stringify({...i,photos:m.photos})){const ph=[...new Set([...(m.photos||[]),...(i.photos||[])])];Object.assign(m,i,{photos:ph});upd++}}
-    if(newer){for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people'])if(o[k]!==undefined)T[k]=o[k]}
+  change(()=>{for(const i of o.items){const m=byId.get(i.id);if(!m){T.items.push(i);add++}else if(winsU(i,m,newer)&&JSON.stringify(m)!==JSON.stringify({...i,photos:m.photos})){const ph=[...new Set([...(m.photos||[]),...(i.photos||[])])];Object.assign(m,i,{photos:ph});upd++}}
+    for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people'])if(o[k]!==undefined&&winsK(o,k,newer))T[k]=o[k]
     const tid=new Set(T.todos.map(t=>t.id));for(const t of o.todos||[]){if(!tid.has(t.id))T.todos.push(t);else{const m=T.todos.find(x=>x.id===t.id);m.done={...m.done,...t.done}}}
     const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
     const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
@@ -21,7 +21,7 @@ function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is no
   toast(`Merged: ${add} new, ${upd} updated`+(newer?'':' · your copy was newer, so your edits were kept'),true)}
 async function readShareHash(){const m=location.hash.match(/#trip=([^&]+)/);if(!m)return;
   try{const o=await unpack(m[1]);history.replaceState(null,'',location.pathname+location.search);
-    const fresh=!localStorage.getItem(LS);if(fresh){T=o;save();render();setTimeout(mergeTickets,0);fitTrip();toast('Opened the shared trip')}
+    const fresh=!localStorage.getItem(LS);if(fresh){T=o;stampReset();save();render();setTimeout(mergeTickets,0);fitTrip();toast('Opened the shared trip')}
     else if(confirm('Someone shared their copy of the trip. Merge it into yours? (Cancel keeps yours unchanged.)'))mergeTrip(o)}
   catch(e){toast('That trip link is broken or cut short')}}
 Object.assign(ACT,{
@@ -38,24 +38,32 @@ function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x
 function trackGone(){if(!SYNC.prev){SYNC.prev=syncIds(T);return}const now=syncIds(T);T.gone=T.gone||{};const t=Date.now();
   SYNC.prev.forEach(id=>{if(!now.has(id))T.gone[id]=t});now.forEach(id=>{if(T.gone[id]>0)T.gone[id]=-t});SYNC.prev=now}
 function syncSig(k,x){return k==='items'?[x.kind,x.title,x.city,x.dOff,x.t].join('|'):k==='todos'?[x.g,x.title].join('|'):null}
+// which copy of one thing wins: its own edit time when both have one, else the copy of the trip saved last
+const winsU=(x,m,newer)=>(x.u||m.u)?(x.u||0)>(m.u||0):newer;
+const winsK=(o,k,newer)=>{const a=(o.fu||{})[k],b=(T.fu||{})[k];return (a||b)?(a||0)>(b||0):newer};
 function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
   // a phone that has only the sample trip takes the shared copy as it is
   if(T.seed){const ph=new Map(T.items.filter(i=>i.photos&&i.photos.length).map(i=>[syncSig('items',i),i.photos]));T=JSON.parse(JSON.stringify(o));delete T.seed;
-    T.items.forEach(i=>{const p=ph.get(syncSig('items',i));if(p)i.photos=[...new Set([...(i.photos||[]),...p])]});SYNC.prev=syncIds(T);try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}return false}
+    T.items.forEach(i=>{const p=ph.get(syncSig('items',i));if(p)i.photos=[...new Set([...(i.photos||[]),...p])]});SYNC.prev=syncIds(T);stampReset();try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}return false}
   const newer=(o.updated||0)>(T.updated||0);
   const gone={...(o.gone||{})};for(const [id,v] of Object.entries(T.gone||{}))if(!(id in gone)||Math.abs(v)>Math.abs(gone[id]))gone[id]=v;T.gone=gone;
   const dead=id=>gone[id]>0;
   for(const k of SYNC_LISTS){const mine=T[k]||[],by=new Map(mine.map(x=>[x.id,x]));
-    const rid=new Set((o[k]||[]).map(x=>x&&x.id));const sigs=new Map(mine.filter(x=>!rid.has(x.id)&&syncSig(k,x)).map(x=>[syncSig(k,x),x]));
-    for(const x of o[k]||[]){if(!x||!x.id)continue;const m=by.get(x.id);if(!m){const twin=syncSig(k,x)&&sigs.get(syncSig(k,x));if(twin){if(newer){const ph=twin.photos;Object.assign(twin,x);if(ph)twin.photos=[...new Set([...ph,...(x.photos||[])])]}else twin.id=x.id;sigs.delete(syncSig(k,x));continue}mine.push(x)}
-      else if(newer){if(k==='items'){const ph=[...new Set([...(m.photos||[]),...(x.photos||[])])];Object.assign(m,x,{photos:ph})}else if(k==='todos'){const d={...m.done,...x.done};Object.assign(m,x,{done:d})}else Object.assign(m,x)}
-      else if(k==='todos')m.done={...x.done,...m.done}}
+    // twins: the same thing typed on two phones before either had synced (only older, unstamped copies)
+    const rid=new Set((o[k]||[]).map(x=>x&&x.id));const sigs=new Map(mine.filter(x=>!x.u&&!rid.has(x.id)&&syncSig(k,x)).map(x=>[syncSig(k,x),x]));
+    for(const x of o[k]||[]){if(!x||!x.id)continue;const m=by.get(x.id);
+      if(!m){const twin=!x.u&&syncSig(k,x)&&sigs.get(syncSig(k,x));if(twin){if(newer){const ph=twin.photos;Object.assign(twin,x);if(ph)twin.photos=[...new Set([...ph,...(x.photos||[])])]}else twin.id=x.id;sigs.delete(syncSig(k,x));continue}mine.push(x);continue}
+      const win=winsU(x,m,newer);
+      if(k==='items'){if(win){const ph=[...new Set([...(m.photos||[]),...(x.photos||[])])];Object.assign(m,x,{photos:ph})}}
+      else if(k==='todos'){const d=win?{...m.done,...x.done}:{...x.done,...m.done};if(win)Object.assign(m,x);m.done=d}
+      else if(win)Object.assign(m,x)}
     T[k]=mine.filter(x=>!dead(x.id))}
-  if(newer)for(const k of ['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK'])if(o[k]!==undefined)T[k]=o[k];
+  T.fu=T.fu||{};
+  for(const k of STAMP_KEYS)if(o[k]!==undefined&&winsK(o,k,newer)){T[k]=o[k];if(o.fu&&o.fu[k])T.fu[k]=o.fu[k]}
   const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
   const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
-  if(!newer){const pid=new Set((T.payments||[]).map(m=>m.at));(o.payments||[]).forEach(m=>{if(!pid.has(m.at))(T.payments=T.payments||[]).push(m)})}
-  T.updated=Math.max(T.updated||0,o.updated||0);SYNC.prev=syncIds(T);
+  if(!winsK(o,'payments',newer)){const pid=new Set((T.payments||[]).map(m=>m.at));(o.payments||[]).forEach(m=>{if(!pid.has(m.at))(T.payments=T.payments||[]).push(m)})}
+  T.updated=Math.max(T.updated||0,o.updated||0);SYNC.prev=syncIds(T);stampReset();
   try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}
   const strip=t=>{const c=lean(t);delete c.updated;return JSON.stringify(c)};return strip(T)!==strip(o)}
 const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,

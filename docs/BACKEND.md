@@ -9,8 +9,10 @@ Supabase project (`cuiutfjnqqoczwhvteyk`, region us-west-2), created for this tr
   (see `supabase/schema.sql`).
 - A phone checks for changes every 15 seconds, when it comes back to the screen, and before
   it sends its own change. After an edit it sends within about a second.
-- Copies are merged item by item, so two people editing at once both keep their work. Where
-  both changed the same thing, the newer edit wins.
+- Copies are merged item by item, so two people editing at once both keep their work. Every item,
+  to-do and setting (the city list, budget, choices…) carries its own edit time (`u` on items, `fu`
+  for settings), and where both changed the same thing, the later edit of that thing wins. Run
+  `node tests/sync.test.js` to check this after changing `share.js`.
 - Deletions are remembered (`gone` in the trip), so a deleted item does not come back from
   another phone. Undo brings it back everywhere.
 - A phone that only has the sample trip takes the shared copy as it is. A phone that already

@@ -127,10 +127,24 @@ function load(){
   try{const h=location.hash.match(/#trip=([^&]+)/);if(h){/* handled by share.js after load */}}catch(e){}
   try{const s=localStorage.getItem(LS);if(s)T=JSON.parse(s)}catch(e){}
   if(!T||T.v!==2)T=seedTrip();
+  stampReset();
 }
 let saveTimer=null;
+// Each synced thing carries its own edit time, so a merge keeps the newer copy of every item, city list or
+// setting instead of trusting whichever whole trip was saved last. stampTrip() finds what changed since the
+// last save by comparing each part to what it was then.
+const STAMP_LISTS=['items','todos','drawings','notes'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK'];
+let STAMPS=null;
+function stampSnap(t){const m=new Map();for(const k of STAMP_LISTS)for(const x of t[k]||[])if(x&&x.id){const{u,...r}=x;m.set(k+':'+x.id,JSON.stringify(r))}
+  for(const k of STAMP_KEYS)if(t[k]!==undefined)m.set('$'+k,JSON.stringify(t[k]));return m}
+function stampTrip(){const now=Date.now(),snap=stampSnap(T);T.fu=T.fu||{};
+  if(STAMPS){for(const k of STAMP_LISTS)for(const x of T[k]||[]){if(!x||!x.id)continue;const key=k+':'+x.id;if(STAMPS.get(key)!==snap.get(key))x.u=now}
+    for(const k of STAMP_KEYS){const key='$'+k;if(snap.has(key)&&STAMPS.get(key)!==snap.get(key))T.fu[k]=now}}
+  STAMPS=snap}
+// after taking someone else's copy, what we hold now is the baseline (nothing here was edited on this phone)
+function stampReset(){STAMPS=stampSnap(T)}
 function save(why){
-  T.updated=Date.now();
+  stampTrip();T.updated=Date.now();
   try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){toast('This browser is out of space for photos: remove some, or keep them as links.')}
   if(typeof SYNC!=='undefined'&&SYNC.push)SYNC.push(T);
 }
