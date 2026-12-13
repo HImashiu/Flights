@@ -204,6 +204,29 @@ by place) and 12 (desktop header, with the compact Where / When / Who bar) had t
 - Already true before this pass: 1e (The best of Beijing), "fixed" muted (by point 0), Explore stays reading
   "5–7 Jul · 2 nights" (by point 1).
 
+## Route bar and day planner on desktop (13 Dec, branch `audit/sync-tokens-anytime`)
+
+Built from the canvas boards City-4-Day-planner-desktop and its move board.
+- The sheet is called Route (title, the closed pill, the close button). Under the title: cities, nights and dates;
+  the Week view keeps its colour key.
+- Desktop: the day strip becomes the route bar (`nightsBar` in `itin.js`). There is a column for each day; each
+  city spans its nights with its photo, a flight is a plane block and open days are a dashed "N days free". The dates
+  sit under their own columns: the open city's in ink, the open day circled.
+  - The gap between two cities is the handle. It draws nothing at rest and shows a thin line when pointed at.
+    It reuses the phone strip's knob drag (`data-drag="rknob"`), which can now also move a night to or from the open days.
+  - Clicking a city shows its first day; clicking it again opens the city.
+- Desktop Day, Timeline: the stops sit on one hour line (`dayTrack`, 72 px an hour). The icon and time are on top,
+  the cards are as wide as the stop lasts, and the hours run along the bottom.
+  - Between two stops: the walk or ride, then a dashed slot for the free time. The slot opens the + menu on that day
+    with the time typed in. Stops that overlap share the card band in lanes.
+  - Moving and stretching: drag the icon along the line to change the time (5-minute steps). Drop it on a date in the
+    route bar to change the day. Drag a card's edge to change the start or how long it takes. Arrow keys move a
+    focused icon by 15 minutes.
+  - Pointing at a stop, or selecting it, shows small arrows beside the icon; a card's edge shows a thin line when
+    pointed at. Each drag is one `change()`, so it can be undone.
+  - Stops with no time show as chips under the line; drag one onto the line to give it a time.
+- Phone: unchanged apart from the name. The phone city planner from the canvas is not built yet.
+
 ## Decisions to keep
 
 - One item per flight booking, stops inside it.
