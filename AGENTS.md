@@ -64,6 +64,9 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
     by `mergeTickets()` in `core.js` on load and after sync.
 - `T.routes` `{id:{n,cs:[{n,co,lat,lon,k}]}}`: route plans, cities in order with `k` nights and no days; a synced setting like `T.plans`
   (day plans). Putting one on the trip turns its cities into `T.cities` entries in the open days and deletes the plan.
+- `T.rpits[]`: the stops planned inside a route plan's cities, `{id,rp,cn,dOff,po,…item fields}` (`rp` = plan id, `cn` = city name,
+  `dOff` = day in that city or null). A synced list of its own (merged stop by stop) so nothing else counts them; putting the plan on
+  the trip turns them into `T.items` on the real days with times, under new ids.
 - `T.todos`, `T.drawings`, `T.notes`, `T.food`, `T.stayRate`, `T.activity`.
 
 Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeOnDay`, `dayOfItem`, `cityStarts`, `cityOnDay`, `eachCost`,
