@@ -1553,7 +1553,6 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .cdclr{margin-top:2px}
 .wempty .wcity,.wempty .wpday{background:var(--bg);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;gap:6px}
 @media (max-width:820px){.cdc{height:42px;font-size:var(--fs-15)}}
-.rtx b.ropen{display:flex;align-items:center;gap:6px}
 @media (min-width:821px){#itin .ibody{scrollbar-width:none}#itin .ibody::-webkit-scrollbar{display:none}#itin .igrab{cursor:ns-resize}}
 /* ---------- Explore guide ---------- */
 .xview.xdock{left:auto;right:0;margin:0;width:min(560px,46vw);top:130px!important;border-radius:0;transform:none!important;box-shadow:-10px 0 34px rgba(16,24,40,.14)}
@@ -1694,8 +1693,10 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .ihd .iclose{flex:none;margin-left:4px;border:1px solid var(--line);border-radius:50%}
 #itin.closing{opacity:.55;transition:opacity .12s}
 @media (max-width:820px){.ihd .iclose{display:none}}
-.tdate{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-13);font-weight:var(--fw-bold)}
-.tdate input{height:32px;border:1px solid var(--line);border-radius:var(--r-sm);padding:0 8px;font-family:inherit;font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink);background:var(--bg)}
+.tdate{position:relative;display:inline-flex;flex-direction:column;justify-content:center;min-width:112px;height:44px;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);cursor:pointer;line-height:1.2}
+.tdate span{font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}.tdate b{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink);white-space:nowrap}
+.tdate:hover,.tdate:focus-within{border-color:var(--line-strong)}
+.tdate input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
 /* ---------- Ideas board ---------- */
 .iboard{padding:4px 20px 24px;display:flex;flex-direction:column;gap:18px}
 .igrp h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:var(--fs-15);font-weight:var(--fw-heavy);letter-spacing:-.01em}
