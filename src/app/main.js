@@ -1,6 +1,6 @@
 // ---------- UI state (per device, not shared) ----------
 const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
-  hover:null,menu:false,layers:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
+  hover:null,menu:false,layers:false,draw:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
 function toast(msg,undoable){const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
   // it leaves the way it came: up and out, then hidden
   t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
@@ -26,10 +26,11 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
   $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
 }
 function renderHeader(){const n=tripDays();
-  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span>Leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${n} days so far</span>`;
+  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span>${tripSpan(n)} · ${n} days</span>`;
   const cs=T.cities.filter(c=>!c.travel);const countries=[...new Set(cs.map(c=>c.country))].join(' + ');
   $('#pWhere').textContent=countries||'Add a city';$('#pWhen').textContent=fmtDay(1,{day:'numeric',month:'short'})+' – '+fmtDay(n,{day:'numeric',month:'short'});
   $('#pWho').textContent=T.people.length+' travellers'+(T.maybe&&T.people.length<4?' · maybe a 4th':'');
+  $('#pMin').textContent=[countries||'Add a city',fmtSpan(1,n),T.people.length+' travellers'].join(' · ');
   const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
   $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
   const unseen=T.activity.filter(a=>a.by!==ME&&a.at>(T.seen[ME]||0)).length;
@@ -39,17 +40,27 @@ function renderHeader(){const n=tripDays();
   $('#bSheet').classList.toggle('on',!!UI.sheet&&!UI.panel);
 }
 const CATS=[['All','grid'],['Flights','plane'],['Trains','train'],['Rides','taxi'],['Stays','bed'],['Food','food'],['Sights','sight'],['Photos','cam'],['Ideas','idea']];
-function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
-  $('#cats').innerHTML=CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
+// "Sun 4 – Mon 19 Jul 2027": the month and year once when both days share them
+function tripSpan(n){const w={weekday:'short',day:'numeric'},m={month:'short'},y={year:'numeric'},f=(d,o)=>fmtDay(d,o).replace(',','');
+  const sm=f(1,m)===f(n,m),sy=f(1,y)===f(n,y);return f(1,sm&&sy?w:sy?{...w,...m}:{...w,...m,...y})+' – '+f(n,{...w,...m,...y})}
+// the category row lives in the map style menu, so the map keeps the height it used to take
+function renderNav(){const e=$('#cats');if(e)e.innerHTML=navHTML()}
+function navHTML(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
+  return CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
    `<button class="cat ${UI.ex&&UI.view==='map'?'on':''}" data-act="explore"><span class="ci">${ic('globe',22,1.6)}</span>Explore</button>`;
 }
+const DRAW=['pen','route','area','text','note'];
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
-function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
+// four tools: select, drop a place, one Draw menu (by hand, route, area, text, note) and photos
+function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`,T8=k=>TOOLS.find(x=>x[0]===k),dk=DRAW.includes(MAP.tool)?MAP.tool:'pen';
+  $('#tcol').innerHTML=tb(T8('sel'))+tb(T8('pin'))+`<button class="tb ${DRAW.includes(MAP.tool)||UI.draw?'on':''}" data-act="drawmenu" id="bDraw" aria-label="Draw" title="Draw: by hand, a route, an area, text or a note" aria-expanded="${!!UI.draw}">${ic(T8(dk)[1],18)}</button>`+tb(T8('cam'));
+  $('#dpop').classList.toggle('hide',!UI.draw);
+  if(UI.draw)$('#dpop').innerHTML='<div class="mlbl">Draw</div>'+DRAW.map(k=>{const t=T8(k);return `<div class="swr${MAP.tool===k?' on':''}" data-tool="${k}">${ic(t[1],16)} ${t[2].replace(/:.*/,'')}</div>`}).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
   $('#menu').classList.toggle('hide',!UI.menu);$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
-  if(UI.layers)$('#lpop').innerHTML=`<div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
+  if(UI.layers)$('#lpop').innerHTML=`<div class="mlbl">Show</div><div class="lcats" id="cats">${navHTML()}</div><div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
     `<div class="swr" data-act="fit">${ic('globe',14)} Show the whole trip</div><div class="swr" data-act="cleardraw">${ic('trash',14)} Clear my drawings</div>`;
 }
 
@@ -107,7 +118,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
   if(d.cat){UI.cat=d.cat;if(innerWidth>820){UI.ex=0;if(d.cat==='Flights'){openPanel('flights');return}if(UI.panel==='flights')UI.panel=null}render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}
-  if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
+  if(d.tool){UI.draw=false;if(d.tool==='cam'){openPanel('photo');renderTools();return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
   if(d.layer){LAYERS[d.layer]=!LAYERS[d.layer];renderTools();drawMap();return}
   if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();if(innerWidth<=820)$('#qain').focus();return}
   if(d.leg&&!d.act){const r=$('#map').getBoundingClientRect();MAP.sel='leg:'+d.leg;drawMap();openCard('leg',d.leg,e.clientX-r.left,e.clientY-r.top);return}
@@ -121,8 +132,10 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
 }
 const ACT={
   undo:()=>undo(),
-  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
-  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right-o.left+10)+'px'}},
+  menu:()=>{UI.menu=!UI.menu;UI.layers=false;UI.draw=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
+  drawmenu:()=>{UI.draw=!UI.draw;UI.layers=false;UI.menu=false;renderTools();const b=$('#bDraw'),p=$('#dpop');if(b&&p){const r=b.getBoundingClientRect(),o=(p.offsetParent||document.body).getBoundingClientRect();p.style.top=(r.top-o.top-8)+'px';p.style.left=(r.right-o.left+14)+'px'}},
+  pillopen:()=>{const p=$('.pill');p.classList.add('open');const s=p.querySelector('.sbtn');if(s)s.focus()},
+  layers:()=>{UI.layers=!UI.layers;UI.menu=false;UI.draw=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right+10+lp.offsetWidth>innerWidth?r.left-o.left-10-lp.offsetWidth:r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
   cleardraw:()=>{change(()=>{T.drawings=T.drawings.filter(d=>d.by!==ME);T.notes=T.notes.filter(n=>n.by!==ME)},{text:'cleared their drawings'})},
@@ -162,6 +175,8 @@ function loadData(){const v='?v='+DATAV;
   fetch('data/rail.json'+v).then(r=>r.json()).then(d=>{RAILL.push(...railDecode(d.lines||[]));RG=null;RCACHE.clear();drawMap()}).catch(()=>{})}
 function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
+  // the Where / When / Who bar opens on hover or a click and folds back to one line when you leave it
+  {const p=$('.pill');p.addEventListener('mouseleave',()=>p.classList.remove('open'));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pill'))p.classList.remove('open')})}
   initMap();initItinDrag();
   // on a phone, typing shows only the line and its days, right on the keyboard; the tiles come back a moment after, so a tap on a day still lands
   {const q=$('#qain');let tb=0;if(innerWidth<=820)q.placeholder='Type it: Hotpot 120 CNY D5 19:00';
@@ -172,7 +187,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
    document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('#side [data-f="q"]')))$('#side').classList.remove('ptyping')},380)}})}
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target;if(!q.value.trim()){shake(q.closest('.qin'));return}quickAdd(q.value);dissolve(q)}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
-    if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
+    if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.draw=false;$('.pill').classList.remove('open');UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
   document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}

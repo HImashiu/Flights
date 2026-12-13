@@ -42,16 +42,20 @@ svg{display:block}
 #app{position:fixed;inset:0;overflow:hidden;overflow:clip}
 
 /* ---------- header ---------- */
-.top{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;padding:0 20px;gap:14px;background:var(--bg);z-index:30}
-.ttl{display:flex;flex-direction:column;line-height:1.25;width:280px;min-width:0}
+.top{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;padding:0 20px;gap:14px;background:var(--bg);border-bottom:1px solid var(--line-soft);z-index:30}
+.tleft{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--sp-5)}
+.ttl{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .ttl b{font-size:var(--fs-17);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text}
 .ttl span{font-size:var(--fs-12);color:var(--muted);white-space:nowrap}
-.pill{margin:0 auto;display:flex;align-items:center;height:56px;border:1px solid var(--line);border-radius:var(--r-pill);box-shadow:var(--sh-2);padding:0 6px 0 0;background:var(--bg)}
+.pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:flex;align-items:center;height:48px;border:1px solid var(--line);border-radius:var(--r-pill);box-shadow:var(--sh-2);padding:0 6px 0 0;background:var(--bg)}
 .sbtn{border:0;background:none;padding:0 22px;text-align:left;cursor:pointer;height:100%;border-radius:var(--r-pill);display:flex;flex-direction:column;justify-content:center}
 .sbtn:hover{background:#F7F7F7}.sbtn div:first-child{font-size:var(--fs-12);font-weight:var(--fw-semibold)}.sbtn div:last-child{font-size:var(--fs-13);color:var(--muted);white-space:nowrap}
 .pdiv{width:1px;height:26px;background:var(--line)}
+.pmin{border:0;background:none;height:100%;padding:0 var(--sp-3) 0 var(--sp-5);font:var(--fw-semibold) var(--fs-14) Inter,system-ui,sans-serif;color:var(--ink);white-space:nowrap;cursor:pointer;border-radius:var(--r-pill)}
+.pill .sbtn,.pill .pdiv{display:none}.pill:is(:hover,:focus-within,.open){height:56px}.pill:is(:hover,:focus-within,.open) .pmin{display:none}
+.pill:is(:hover,:focus-within,.open) .sbtn{display:flex;animation:morphIn var(--dur-3) var(--ease)}.pill:is(:hover,:focus-within,.open) .pdiv{display:block}
 .go{width:42px;height:42px;border:0;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.tright{width:280px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.tright{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .segs{display:flex;gap:2px;background:var(--bg-muted);border-radius:var(--r-md);padding:3px;font-size:var(--fs-12);font-weight:var(--fw-medium)}
 .segs>*{flex:1;text-align:center;padding:0 12px;border-radius:var(--r-sm);color:var(--ink-3);white-space:nowrap;border:0;background:none;cursor:pointer;font:var(--fw-medium) var(--fs-13) Inter,system-ui,sans-serif}.segs>button{height:34px}
 .segs>.on{background:var(--bg);color:var(--ink);box-shadow:var(--sh-1)}
@@ -62,21 +66,18 @@ svg{display:block}
 .av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:var(--fw-bold);flex:none;box-shadow:0 0 0 2px var(--bg);user-select:none}
 
 /* ---------- category nav ---------- */
-.nav{position:absolute;left:0;right:0;top:72px;height:58px;display:flex;align-items:flex-end;gap:28px;padding:0 28px;border-bottom:1px solid #ebebeb;background:var(--bg);z-index:29}
 .cat{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:44px;padding:6px 0 9px;font-size:var(--fs-12);font-weight:var(--fw-medium);color:#717171;border:0;background:none;cursor:pointer}
 .cat .ci{position:relative;opacity:.72}.cat:hover{color:var(--ink)}.cat:hover .ci{opacity:1}
 .cat em{position:absolute;top:-5px;right:-11px;min-width:15px;height:15px;padding:0 4px;border-radius:var(--r-sm);background:var(--bg-muted);color:var(--muted);font:var(--fw-semibold) var(--fs-10)/15px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .cat::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:transparent}
 .cat.on{color:var(--ink)}.cat.on .ci{opacity:1}.cat.on::after{background:var(--ink)}
-.navr{margin:0 0 10px auto;display:flex;gap:8px;align-items:center}
-.showing{align-self:center;font-size:var(--fs-12);color:var(--muted);margin-left:4px}
 .ghostb{display:inline-flex;align-items:center;gap:6px;height:36px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);padding:0 12px;font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;cursor:pointer}
 .ghostb:hover{border-color:#cfd3d8}
 /* Ideas in the Plan header: a button of its own beside the switch, orange while open */
 .ideasb{height:40px;flex:none}.ideasb em{font-style:normal;font-weight:var(--fw-medium);color:var(--muted)}.ideasb.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}.ideasb.on em{color:var(--accent-ink)}
 
 /* ---------- map ---------- */
-.map{position:absolute;left:0;right:0;top:130px;bottom:0;overflow:hidden;background:#F6F3EA;cursor:grab;touch-action:none}
+.map{position:absolute;left:0;right:0;top:72px;bottom:0;overflow:hidden;background:#F6F3EA;cursor:grab;touch-action:none}
 .map.drag{cursor:grabbing}.map.pen{cursor:crosshair}
 .base{position:absolute;inset:0;pointer-events:none;user-select:none;transition:opacity .2s}.base .maplibregl-canvas{outline:none}
 .ov{position:absolute;inset:0;pointer-events:none}
@@ -121,14 +122,14 @@ svg{display:block}
 .attr a{color:inherit}
 
 /* tool column */
-.tools{position:absolute;left:16px;top:146px;display:flex;flex-direction:column;gap:10px;z-index:15}
+.tools{position:absolute;left:16px;top:88px;display:flex;flex-direction:column;gap:10px;z-index:15}
 .addb{width:48px;height:48px;border:0;border-radius:var(--r-lg);background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(232,89,12,.45);cursor:pointer}
 .fl{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--sh-2)}
 .tcol{padding:4px;display:flex;flex-direction:column;gap:2px}
 .tb{width:40px;height:40px;border:0;border-radius:var(--r-md);background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2)}
 .tb:hover{background:var(--bg-muted)}.tb.on{background:#FFF1E7;color:var(--accent-ink)}
 .lbtn{width:48px;height:48px;border:0;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2)}
-.menu{position:absolute;left:76px;top:146px;width:310px;padding:8px;z-index:16}
+.menu{position:absolute;left:76px;top:88px;width:310px;padding:8px;z-index:16}
 .qa{background:var(--bg-subtle);border-radius:var(--r-md);padding:8px;margin-bottom:6px}
 .qin{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:var(--r-md);padding:0 6px 0 10px;height:38px;box-shadow:var(--sh-1)}
 .qin input{flex:1;border:0;outline:none;font-size:var(--fs-13);min-width:0;background:none}
@@ -139,7 +140,9 @@ svg{display:block}
 .mrow:hover{background:var(--bg-subtle)}
 .phpick img{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r-md)}.phpick .xbtns{display:flex;gap:var(--sp-2)}.mrow b{display:block;font-size:var(--fs-13)}.mrow small{font-size:var(--fs-12);color:var(--muted)}
 .mi{width:30px;height:30px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
-.lpop{position:absolute;left:76px;width:250px;padding:10px;z-index:16;display:flex;flex-direction:column;gap:4px}
+.lpop{position:absolute;left:76px;width:270px;padding:10px;z-index:16;display:flex;flex-direction:column;gap:4px}
+.lcats{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp-1) 0;margin:0 0 var(--sp-2)}.lcats .cat{min-width:0}
+.swr.on{background:var(--accent-soft);color:var(--accent-ink)}
 .swr{display:flex;align-items:center;gap:10px;font-size:var(--fs-13);padding:5px 4px;cursor:pointer;border-radius:var(--r-sm)}.swr:hover{background:var(--bg-subtle)}
 .swt{margin-left:auto;width:34px;height:20px;border-radius:var(--r-md);background:var(--line);position:relative;flex:none;transition:background .15s}
 .swt i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:var(--sh-1);transition:left .15s}
@@ -149,7 +152,7 @@ svg{display:block}
 .zoom button:first-child{border-radius:10px 10px 0 0;border-bottom:1px solid #eee}.zoom button:last-child{border-radius:0 0 10px 10px}
 
 /* ---------- side panel ---------- */
-.side{position:absolute;right:16px;top:146px;bottom:16px;width:440px;background:var(--bg);border-radius:var(--r-xl);box-shadow:var(--sh-3);display:flex;flex-direction:column;overflow:hidden;z-index:20}
+.side{position:absolute;right:16px;top:88px;bottom:16px;width:440px;background:var(--bg);border-radius:var(--r-xl);box-shadow:var(--sh-3);display:flex;flex-direction:column;overflow:hidden;z-index:20}
 .phd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
 .phd b{font-size:var(--fs-15)}.phd .sub{font-size:var(--fs-12);color:var(--muted)}
 .ib{width:32px;height:32px;border:0;border-radius:var(--r-md);background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2);flex:none}
@@ -210,7 +213,7 @@ svg{display:block}
 .sfoot b{font-size:var(--fs-15);font-variant-numeric:tabular-nums}
 .addrow{display:flex;align-items:center;gap:6px;width:calc(100% - 36px);margin:10px 18px 14px;height:38px;border:0;border-radius:var(--r-md);background:var(--bg-subtle);color:var(--muted);padding:0 12px}
 .addrow input{flex:1;border:0;background:none;outline:none;font-size:var(--fs-13);color:var(--ink)}
-.rail{position:absolute;right:0;top:146px;bottom:16px;width:44px;border:0;border-radius:14px 0 0 14px;background:var(--bg);box-shadow:var(--sh-3);cursor:pointer;z-index:20;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:10px;color:var(--ink-2)}
+.rail{position:absolute;right:0;top:88px;bottom:16px;width:44px;border:0;border-radius:14px 0 0 14px;background:var(--bg);box-shadow:var(--sh-3);cursor:pointer;z-index:20;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:10px;color:var(--ink-2)}
 .rail .rl{writing-mode:vertical-rl;display:flex;align-items:center;gap:8px;font-size:var(--fs-13)}
 .foodbox{margin:6px 18px 10px;padding:10px;border-radius:var(--r-lg);background:#FDF2F8;display:flex;flex-direction:column;gap:6px}
 .foodbox .segs{background:var(--bg)}.foodbox .segs .on{background:#BE185D;color:var(--bg)}
@@ -252,7 +255,7 @@ svg{display:block}
 .dchipb i{position:absolute;left:6px;right:6px;top:3px;height:2px;border-radius:1px;background:var(--c)}
 .dchipb.on{background:var(--ink);color:var(--bg)}.dchipb:hover:not(.on){background:var(--bg-muted)}
 .dtt{display:flex;flex-direction:column;line-height:1.2;margin-left:4px;min-width:0}.dtt b{font-size:var(--fs-13);white-space:nowrap}.dtt small{font-size:var(--fs-11);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bsheet{position:absolute;left:16px;right:472px;bottom:16px;height:var(--ih,clamp(240px,calc((100vh - 130px)*.5),480px));background:var(--bg);border-radius:var(--r-xl);box-shadow:0 -4px 30px rgba(0,0,0,.2);z-index:22;display:flex;flex-direction:column}
+.bsheet{position:absolute;left:16px;right:472px;bottom:16px;height:var(--ih,clamp(240px,calc((100vh - 72px)*.5),480px));background:var(--bg);border-radius:var(--r-xl);box-shadow:0 -4px 30px rgba(0,0,0,.2);z-index:22;display:flex;flex-direction:column}
 .bsheet.full{right:16px}
 .ihd{display:flex;align-items:center;gap:14px;padding:8px 20px 8px}
 .wleg{display:flex;gap:10px;font-size:var(--fs-11);color:var(--muted);flex-wrap:wrap}.wleg span{display:flex;align-items:center;gap:4px}
@@ -460,7 +463,7 @@ svg{display:block}
 .ilink{display:flex;align-items:center;gap:8px;min-height:42px;border-radius:var(--r-md);background:var(--bg-subtle);padding:0 6px 0 12px;font-size:var(--fs-13);color:var(--ink-3)}.ilink .sec{margin-left:auto}
 .split{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.split>div{background:var(--bg-subtle);border-radius:var(--r-md);padding:8px 10px;display:flex;flex-direction:column}.split small{font-size:var(--fs-11);color:var(--muted)}.split b{font-size:var(--fs-13)}
 /* photos view */
-.pview{position:absolute;left:0;right:0;top:130px;bottom:0;background:var(--bg);overflow:auto;z-index:25;padding:24px 32px 120px}
+.pview{position:absolute;left:0;right:0;top:72px;bottom:0;background:var(--bg);overflow:auto;z-index:25;padding:24px 32px 120px}
 .pvh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .pvh h2{margin:0;font-size:var(--fs-22)}
 .mason{columns:4 260px;column-gap:14px}
@@ -493,8 +496,7 @@ svg{display:block}
 .mtabs{display:none}
 .today{display:none}
 @media (max-width:820px){
-  .top{height:56px;padding:0 12px}.pill,.tright .segs,.ttl span{display:none}.ttl{width:auto;flex:1}.tright{width:auto}
-  .nav{top:56px;height:48px;gap:18px;padding:0 12px;overflow-x:auto}.nav .cat{min-width:36px;font-size:var(--fs-11)}.navr,.showing{display:none}
+  .top{height:56px;padding:0 12px}.pill,#vseg,.ttl span{display:none}.ttl{width:auto;flex:1}.tright{width:auto}
   .map{top:104px;bottom:64px}.tools{top:116px;left:10px}.menu{left:10px;top:180px;width:calc(100% - 20px)}.lpop{left:66px}
   .side{left:0;right:0;top:56px;bottom:64px;width:auto;border-radius:18px 18px 0 0}.grab,.rail{display:none}
   .pillbar{display:none}
@@ -525,9 +527,9 @@ svg{display:block}
 
 /* ---------- shell extras ---------- */
 .card{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--sh-2)}
-#city{top:130px;z-index:12}
+#city{top:72px;z-index:12}
 .mlbl{font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);padding:6px 8px 2px;text-transform:uppercase;letter-spacing:.04em}
-@media (min-width:821px){.today.on{position:absolute;right:16px;top:146px;bottom:16px;width:400px;overflow:auto;background:var(--bg-subtle);z-index:24;padding:16px;border-radius:var(--r-xl);box-shadow:var(--sh-3)}}
+@media (min-width:821px){.today.on{position:absolute;right:16px;top:88px;bottom:16px;width:400px;overflow:auto;background:var(--bg-subtle);z-index:24;padding:16px;border-radius:var(--r-xl);box-shadow:var(--sh-3)}}
 @media (max-width:820px){#city{top:104px;bottom:64px}}
 .ccard{position:absolute;width:340px;background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--sh-3);padding:14px;display:flex;flex-direction:column;gap:8px;z-index:18}
 .hbtn em{font-style:normal}
@@ -537,7 +539,7 @@ svg{display:block}
 .pri,.sec{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 a.chip{text-decoration:none;color:var(--ink)}
 @media (max-width:820px){
-  #hToday,#hSet,#hTalk{display:none}
+  #hSet,#hTalk,#bShare,#bSheet{display:none}
   .side,.bsheet{z-index:31}
   .wleg,.rng,.ihd>.ib{display:none}
   .ihd{flex-wrap:nowrap;gap:8px}
@@ -564,7 +566,10 @@ a.chip{text-decoration:none;color:var(--ink)}
 .lbtn.add{background:var(--accent);color:var(--bg);box-shadow:0 4px 12px rgba(232,89,12,.35)}
 .lbtn.style{color:var(--ink-2)}
 .map.plain{background:#F1EFE8}.map.plain .base{opacity:.25}
-#bSheet.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#bSheet.on{display:none}
+/* a narrower desktop: Share and Trip sheet keep their icon, the bar keeps clear of the search pill */
+@media (min-width:821px) and (max-width:1240px){#bShare span,#bSheet span{display:none}#bShare,#bSheet{padding:0 var(--sp-3)}}
+@media (min-width:821px) and (max-width:1000px){.ttl span,#bShare{display:none}}
 .lopts{display:flex;gap:6px}.lopt{flex:1;height:30px;border:0;border-radius:var(--r-sm);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-12) Inter,system-ui,sans-serif;color:var(--ink-2);cursor:pointer;white-space:nowrap}
 .lopt.on{background:var(--accent);color:var(--bg)}
 .lnk{border:0;background:none;color:var(--accent-ink);font:var(--fw-bold) var(--fs-13) Inter,system-ui,sans-serif;cursor:pointer}
@@ -673,10 +678,9 @@ a.chip{text-decoration:none;color:var(--ink)}
 .hint{display:none!important}.hint.keep{display:flex!important}
 /* ---------- phone, as drawn on the Phone board ---------- */
 @media (max-width:820px){
-  .top{height:58px;padding:0 12px;background:none;box-shadow:none;pointer-events:none}.top>*{pointer-events:auto}.ttl{display:none}
+  .top{height:58px;padding:0 12px;background:none;box-shadow:none;border:0;pointer-events:none}.top>*{pointer-events:auto}.tleft{display:none}
   .tright>*:not(.avs){background:var(--bg)!important;box-shadow:var(--sh-2)}.tright .avs .av{box-shadow:0 0 0 2.5px var(--bg),0 3px 10px rgba(16,24,40,.12)}
   .tright{flex:1;display:flex;align-items:center;gap:7px}.tright .avs{order:-1;margin-right:auto}
-  .nav{display:none}
   .map,#city{top:0;bottom:0}
   /* the map's controls make one column on the right, under the to-dos: +, then the map style */
   .tools{top:64px;right:12px;left:auto}.tcol{display:none}.lpop{left:auto;right:66px}
@@ -954,7 +958,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .agh2.dhero h3{color:var(--bg);font-size:var(--fs-28)}.dhero .dhl{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--bg)}
 .agd2:last-child{border-bottom:0}
 /* desktop day: the photo and tiles on the left, the day across on the right */
-.bsheet.dayv{height:var(--ih,clamp(300px,calc((100vh - 130px)*.66),560px))}
+.bsheet.dayv{height:var(--ih,clamp(300px,calc((100vh - 72px)*.66),560px))}
 .dday{display:grid;grid-template-columns:clamp(240px,30%,320px) minmax(0,1fr);gap:var(--sp-5);height:100%;min-height:0;padding:var(--sp-2) var(--sp-4) var(--sp-4);box-sizing:border-box}
 .ddside{display:flex;flex-direction:column;gap:var(--sp-2);min-height:0}
 .dday .ddhero{flex:1;height:auto;min-height:128px;margin:0;cursor:default}
@@ -1593,7 +1597,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 @media (max-width:820px){.cdc{height:42px;font-size:var(--fs-15)}}
 @media (min-width:821px){#itin .ibody{scrollbar-width:none}#itin .ibody::-webkit-scrollbar{display:none}#itin .igrab{cursor:ns-resize}}
 /* ---------- Explore guide ---------- */
-.xview.xdock{left:auto;right:0;margin:0;width:min(560px,46vw);top:130px!important;border-radius:0;transform:none!important;box-shadow:-10px 0 34px rgba(16,24,40,.14)}
+.xview.xdock{left:auto;right:0;margin:0;width:min(560px,46vw);top:72px!important;border-radius:0;transform:none!important;box-shadow:-10px 0 34px rgba(16,24,40,.14)}
 .xview.xdock .xgrab{height:14px;cursor:default}.xview.xdock .xgrab::before{display:none}
 .xview.xdock .xhd,.xview.xdock .xplh{cursor:default}
 .xdk{display:flex;background:var(--bg-muted);border-radius:var(--r-md);padding:3px;gap:2px}
@@ -2072,24 +2076,22 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 <body>
 <div id="app">
   <header class="top">
-    <div class="ttl" id="ttl"></div>
+    <div class="tleft"><div class="ttl" id="ttl"></div><div class="segs" id="vseg"><button data-view="map">Map</button><button data-view="photos">Photos</button></div></div>
     <div class="pill" role="group" aria-label="Trip">
+      <button class="pmin" data-act="pillopen" id="pMin" aria-label="Where, when and who"></button>
       <button class="sbtn" data-act="where"><div>Where</div><div id="pWhere"></div></button><span class="pdiv"></span>
       <button class="sbtn" data-act="when"><div>When</div><div id="pWhen"></div></button><span class="pdiv"></span>
       <button class="sbtn" data-act="who"><div>Who</div><div id="pWho"></div></button>
       <button class="go" data-act="search" aria-label="Search the trip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
     </div>
     <div class="tright">
-      <div class="segs" id="vseg"><button data-view="map">Map</button><button data-view="photos">Photos</button></div>
-      <button class="hbtn" data-act="today" title="Today: the day itself, for the phone" id="hToday"></button>
       <button class="hbtn" data-act="todo" title="To-dos" id="hTodo"></button>
       <button class="hbtn" data-act="talk" title="Votes and chat" id="hTalk"></button>
       <button class="hbtn" data-act="settings" title="Trip settings" id="hSet"></button>
+      <button class="ghostb" data-act="share" id="bShare"></button><button class="ghostb" data-act="sheet" id="bSheet"></button>
       <div class="avs" id="avs" data-act="people" title="Who’s going · share"></div>
     </div>
   </header>
-  <nav class="nav"><div style="display:flex;gap:28px;align-items:flex-end" id="cats"></div>
-    <div class="navr"><button class="ghostb" data-act="share" id="bShare"></button><button class="ghostb" data-act="sheet" id="bSheet"></button></div></nav>
 
   <main class="map" id="map">
     <div class="base" id="base"></div><div class="attrib">© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
@@ -2111,6 +2113,7 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
     <div id="mrows"></div>
   </div>
   <div class="card lpop hide" id="lpop"></div>
+  <div class="card lpop hide" id="dpop"></div>
   <div class="zoom"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button></div>
 
   <aside class="side hide" id="side"></aside>
@@ -3135,7 +3138,7 @@ function gameImages(map){
 // ===== main.js =====
 // ---------- UI state (per device, not shared) ----------
 const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
-  hover:null,menu:false,layers:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
+  hover:null,menu:false,layers:false,draw:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
 function toast(msg,undoable){const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
   // it leaves the way it came: up and out, then hidden
   t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
@@ -3161,10 +3164,11 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
   $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
 }
 function renderHeader(){const n=tripDays();
-  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span>Leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${n} days so far</span>`;
+  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span>${tripSpan(n)} · ${n} days</span>`;
   const cs=T.cities.filter(c=>!c.travel);const countries=[...new Set(cs.map(c=>c.country))].join(' + ');
   $('#pWhere').textContent=countries||'Add a city';$('#pWhen').textContent=fmtDay(1,{day:'numeric',month:'short'})+' – '+fmtDay(n,{day:'numeric',month:'short'});
   $('#pWho').textContent=T.people.length+' travellers'+(T.maybe&&T.people.length<4?' · maybe a 4th':'');
+  $('#pMin').textContent=[countries||'Add a city',fmtSpan(1,n),T.people.length+' travellers'].join(' · ');
   const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
   $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
   const unseen=T.activity.filter(a=>a.by!==ME&&a.at>(T.seen[ME]||0)).length;
@@ -3174,17 +3178,27 @@ function renderHeader(){const n=tripDays();
   $('#bSheet').classList.toggle('on',!!UI.sheet&&!UI.panel);
 }
 const CATS=[['All','grid'],['Flights','plane'],['Trains','train'],['Rides','taxi'],['Stays','bed'],['Food','food'],['Sights','sight'],['Photos','cam'],['Ideas','idea']];
-function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
-  $('#cats').innerHTML=CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
+// "Sun 4 – Mon 19 Jul 2027": the month and year once when both days share them
+function tripSpan(n){const w={weekday:'short',day:'numeric'},m={month:'short'},y={year:'numeric'},f=(d,o)=>fmtDay(d,o).replace(',','');
+  const sm=f(1,m)===f(n,m),sy=f(1,y)===f(n,y);return f(1,sm&&sy?w:sy?{...w,...m}:{...w,...m,...y})+' – '+f(n,{...w,...m,...y})}
+// the category row lives in the map style menu, so the map keeps the height it used to take
+function renderNav(){const e=$('#cats');if(e)e.innerHTML=navHTML()}
+function navHTML(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
+  return CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
    `<button class="cat ${UI.ex&&UI.view==='map'?'on':''}" data-act="explore"><span class="ci">${ic('globe',22,1.6)}</span>Explore</button>`;
 }
+const DRAW=['pen','route','area','text','note'];
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
-function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
+// four tools: select, drop a place, one Draw menu (by hand, route, area, text, note) and photos
+function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`,T8=k=>TOOLS.find(x=>x[0]===k),dk=DRAW.includes(MAP.tool)?MAP.tool:'pen';
+  $('#tcol').innerHTML=tb(T8('sel'))+tb(T8('pin'))+`<button class="tb ${DRAW.includes(MAP.tool)||UI.draw?'on':''}" data-act="drawmenu" id="bDraw" aria-label="Draw" title="Draw: by hand, a route, an area, text or a note" aria-expanded="${!!UI.draw}">${ic(T8(dk)[1],18)}</button>`+tb(T8('cam'));
+  $('#dpop').classList.toggle('hide',!UI.draw);
+  if(UI.draw)$('#dpop').innerHTML='<div class="mlbl">Draw</div>'+DRAW.map(k=>{const t=T8(k);return `<div class="swr${MAP.tool===k?' on':''}" data-tool="${k}">${ic(t[1],16)} ${t[2].replace(/:.*/,'')}</div>`}).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
   $('#menu').classList.toggle('hide',!UI.menu);$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
-  if(UI.layers)$('#lpop').innerHTML=`<div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
+  if(UI.layers)$('#lpop').innerHTML=`<div class="mlbl">Show</div><div class="lcats" id="cats">${navHTML()}</div><div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
     `<div class="swr" data-act="fit">${ic('globe',14)} Show the whole trip</div><div class="swr" data-act="cleardraw">${ic('trash',14)} Clear my drawings</div>`;
 }
 
@@ -3242,7 +3256,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
   if(d.cat){UI.cat=d.cat;if(innerWidth>820){UI.ex=0;if(d.cat==='Flights'){openPanel('flights');return}if(UI.panel==='flights')UI.panel=null}render();return}
   if(d.view){UI.view=d.view;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}
-  if(d.tool){if(d.tool==='cam'){openPanel('photo');return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
+  if(d.tool){UI.draw=false;if(d.tool==='cam'){openPanel('photo');renderTools();return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
   if(d.layer){LAYERS[d.layer]=!LAYERS[d.layer];renderTools();drawMap();return}
   if(d.qad!==undefined){UI.qaDay=d.qad===''?null:+d.qad;renderTools();if(innerWidth<=820)$('#qain').focus();return}
   if(d.leg&&!d.act){const r=$('#map').getBoundingClientRect();MAP.sel='leg:'+d.leg;drawMap();openCard('leg',d.leg,e.clientX-r.left,e.clientY-r.top);return}
@@ -3256,8 +3270,10 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
 }
 const ACT={
   undo:()=>undo(),
-  menu:()=>{UI.menu=!UI.menu;UI.layers=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
-  layers:()=>{UI.layers=!UI.layers;UI.menu=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right-o.left+10)+'px'}},
+  menu:()=>{UI.menu=!UI.menu;UI.layers=false;UI.draw=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
+  drawmenu:()=>{UI.draw=!UI.draw;UI.layers=false;UI.menu=false;renderTools();const b=$('#bDraw'),p=$('#dpop');if(b&&p){const r=b.getBoundingClientRect(),o=(p.offsetParent||document.body).getBoundingClientRect();p.style.top=(r.top-o.top-8)+'px';p.style.left=(r.right-o.left+14)+'px'}},
+  pillopen:()=>{const p=$('.pill');p.classList.add('open');const s=p.querySelector('.sbtn');if(s)s.focus()},
+  layers:()=>{UI.layers=!UI.layers;UI.menu=false;UI.draw=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right+10+lp.offsetWidth>innerWidth?r.left-o.left-10-lp.offsetWidth:r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
   cleardraw:()=>{change(()=>{T.drawings=T.drawings.filter(d=>d.by!==ME);T.notes=T.notes.filter(n=>n.by!==ME)},{text:'cleared their drawings'})},
@@ -3297,6 +3313,8 @@ function loadData(){const v='?v='+DATAV;
   fetch('data/rail.json'+v).then(r=>r.json()).then(d=>{RAILL.push(...railDecode(d.lines||[]));RG=null;RCACHE.clear();drawMap()}).catch(()=>{})}
 function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadData,200);if(typeof readShareHash==='function')readShareHash();
   document.addEventListener('click',onClick);
+  // the Where / When / Who bar opens on hover or a click and folds back to one line when you leave it
+  {const p=$('.pill');p.addEventListener('mouseleave',()=>p.classList.remove('open'));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pill'))p.classList.remove('open')})}
   initMap();initItinDrag();
   // on a phone, typing shows only the line and its days, right on the keyboard; the tiles come back a moment after, so a tap on a day still lands
   {const q=$('#qain');let tb=0;if(innerWidth<=820)q.placeholder='Type it: Hotpot 120 CNY D5 19:00';
@@ -3307,12 +3325,12 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
    document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('#side [data-f="q"]')))$('#side').classList.remove('ptyping')},380)}})}
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target;if(!q.value.trim()){shake(q.closest('.qin'));return}quickAdd(q.value);dissolve(q)}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
-    if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
+    if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.draw=false;$('.pill').classList.remove('open');UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
   document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='8134d393646e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='3b0849f0877b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4711,8 +4729,8 @@ const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add
   // two even rows of four; "Say it" is the mic in the text field, and "What's this?" is a choice after picking one photo
   ['photo','cam','#FDF2F8','#BE185D','Photos','Pin them, or ask what is in one'],['dayplan','cal','#FEF3C7','#92400E','Day plan','Plan a day now, pick the date later'],['todo','check','#CCFBF1','#0F766E','To-do','Things to book or prepare'],
   ['inbox','link','#EFF6FF','#1D4ED8','Link or video','From TikTok, Instagram, YouTube, Xiaohongshu']];
-function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'Share';
-  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=ic('layers',20,2);$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
+function shellInit(){$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'<span>Share</span>';
+  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=ic('layers',20,2);$('#bSheet').innerHTML=ic('sheet',14)+'<span>Trip sheet</span>';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="${p==='inbox'?'openinbox':p==='dayplan'?'menuplan':'panel'}" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
   $('#mtabs').innerHTML=[['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
 
