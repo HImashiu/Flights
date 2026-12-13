@@ -151,10 +151,15 @@ function save(why){
 // Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
 function change(fn,log){if(T.seed)delete T.seed;
   UNDO.push(JSON.stringify(T));if(UNDO.length>60)UNDO.shift();
-  fn();if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
+  fn();const moved=fitItems();if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
   if(T.activity.length>200)T.activity.length=200;
   save();render();
+  if(moved.length)toast(moved.length===1?moved[0]+' moved to No date yet':moved.length+' things moved to No date yet',true);
 }
+// a city made shorter: what was on a day it no longer has keeps its city and loses only its day
+// (the day after the last night stays: that is the day you leave)
+function fitItems(){const out=[];for(const i of T.items){if(i.dOff==null||i.city==null)continue;const c=cityById(i.city);
+  if(realCity(c)&&i.dOff>c.nights){i.dOff=null;out.push(i.title||'1 thing')}}return out}
 function undo(){if(!UNDO.length)return;T=JSON.parse(UNDO.pop());save();render();toast('Undone')}
 
 // ---------- derived: days, dates, money ----------
@@ -193,8 +198,12 @@ function eachCost(i){if(i.price==null||i.price==='')return null;let v=toCOP(+i.p
 function totalCost(i){const e=eachCost(i);return e==null?null:e*sharers(i).length}
 // is this item in the plan? (options: only the chosen letter of its group)
 function isChosen(i){return !!i.grp&&(T.choice[i.grp]||'A')===i.alt}
-// in the plan: chosen option of a group, or anything with a day (ideas without a day are not counted)
-function inPlan(i){if(i.grp)return isChosen(i);return dayOfItem(i)!=null}
+// a real city (not the flight there, not open days)
+const realCity=c=>!!c&&!c.open&&!c.travel;
+// "anytime": decided for a city (chosen, booked or paid) but not put on a day yet: it counts, and gets a day when you know
+function anytime(i){return i.dOff==null&&!i.grp&&i.status!=='idea'&&realCity(cityById(i.city))}
+// in the plan: chosen option of a group, anything with a day, or anything decided for a city without a day
+function inPlan(i){if(i.grp)return isChosen(i);return dayOfItem(i)!=null||anytime(i)}
 // confirmed: in the plan and decided (chosen, booked or paid)
 function confirmed(i){return inPlan(i)&&(i.grp?true:i.status!=='idea')}
 function counts(i){return inPlan(i)}

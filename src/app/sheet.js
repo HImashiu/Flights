@@ -52,14 +52,17 @@ function sheetPlace(){let h=wholeTripRow();const st=cityStarts();
         const dt=di.filter(i=>inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0);const db=c.budget&&c.nights?c.budget/Math.max(c.nights,1):null;
         h+=srow(2,{name:'Day '+(s+d)+' · '+fmtDay(s+d),sub:di.length?di.length+' item'+(di.length>1?'s':'')+' · '+di.filter(i=>i.price!=null).length+' priced':'nothing yet',fold:di.length?dk:null,bar:db?tbar(dt/db*100,fmtK(db),dt>db):'<span></span>',each:dt?fmtN(dt):null});
         if(UI.fold[dk])di.sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999)).forEach(i=>h+=itemRow(i))}
-      const nd=its.filter(i=>i.dOff==null);if(nd.length){const nk='n:'+c.id;h+=srow(2,{name:'No date yet',sub:nd.map(i=>esc(i.title)).join(' · '),fold:nk,each:'<span class="np">not counted</span>'});if(UI.fold[nk])nd.forEach(i=>h+=itemRow(i))}}}
+      const nd=its.filter(i=>i.dOff==null);if(nd.length){const nk='n:'+c.id;h+=srow(2,{name:'No date yet',sub:ndSub(nd),fold:nk,each:ndEach(nd)});if(UI.fold[nk])nd.forEach(i=>h+=itemRow(i))}}}
   const loose=T.items.filter(i=>!i.city||!cityById(i.city));if(loose.length){h+=srow(1,{name:'No place · trip-wide',sub:loose.length+' items',dot:'#9ca3af',fold:'loose',each:null});if(UI.fold.loose)loose.forEach(i=>h+=itemRow(i,2))}
   return h}
+// things without a day: the decided ones count (anytime in their city), ideas don't
+function ndSub(nd){const k=nd.filter(anytime).length,n=nd.length-k;return [k?k+' decided, no day':'',n?n+' idea'+(n===1?'':'s'):''].filter(Boolean).join(' · ')}
+function ndEach(nd){const v=nd.filter(anytime).reduce((a,i)=>a+(eachCost(i)||0),0);return v?fmtN(v):'<span class="np">not counted</span>'}
 function sheetDay(){let h=wholeTripRow();const n=tripDays();
   for(let d=1;d<=n;d++){const c=cityOnDay(d);const di=T.items.filter(i=>dayOfItem(i)===d);const dt=di.filter(i=>inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0);const dk='dd:'+d;const dl=di.filter(i=>inPlan(i)&&!isMove(i)).reduce((a,i)=>a+(eachCost(i)||0),0);
     h+=srow(1,{name:'Day '+d+' · '+fmtDay(d),sub:esc(dayLabel(d))+' · '+(di.length?di.length+' items':'nothing planned'),dot:c?c.color:'#9ca3af',fold:di.length?dk:null,each:dt?fmtN(dt):null,bar:`<span data-act="setdb" style="cursor:pointer" title="Daily budget: everything except travel between cities">${tbar(dl/(T.dayBudget||450000)*100,fmtK(dl),dl>(T.dayBudget||450000),c&&c.color)}</span>`});
     if(UI.fold[dk])di.sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999)).forEach(i=>h+=itemRow(i,2))}
-  const nd=T.items.filter(i=>i.dOff==null);h+=srow(1,{name:'No date yet',sub:nd.length+' ideas',dot:'#e5e7eb',fold:'ndall',each:'<span class="np">not counted</span>'});if(UI.fold.ndall)nd.forEach(i=>h+=itemRow(i,2));
+  const nd=T.items.filter(i=>i.dOff==null);h+=srow(1,{name:'No date yet',sub:ndSub(nd),dot:'#e5e7eb',fold:'ndall',each:ndEach(nd)});if(UI.fold.ndall)nd.forEach(i=>h+=itemRow(i,2));
   return h}
 function sheetKind(){let h=wholeTripRow();const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
@@ -134,7 +137,7 @@ function sheetTable(){const n=tripDays();let h='';const st=cityStarts();
     h+=`<div class="tgd${UI.day===d?' cur':''}" data-act="goday" data-d="${d}"><b>Day ${d}</b><span>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</span>${c?`<em style="--c:${c.color}">${esc(c.name.split(' · ')[0])}</em>`:''}<strong>${tot?fmtN(tot):''}</strong></div>`;
     h+=its.length?its.map(row).join(''):`<div class="tgnone">Nothing yet</div>`}
   const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp&&!isChosen(i)));
-  if(nd.length)h+=`<div class="tgd"><b>No date yet</b><span>${nd.length} idea${nd.length===1?'':'s'}</span></div>`+nd.map(row).join('');
+  if(nd.length)h+=`<div class="tgd"><b>No date yet</b><span>${ndSub(nd)}</span></div>`+nd.map(row).join('');
   return h}
 // a cell becomes an input; Enter or leaving it saves, Escape puts it back
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#side [data-ed]');if(!c||c.querySelector('input'))return;e.stopPropagation();e.preventDefault();
