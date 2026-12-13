@@ -280,12 +280,13 @@ svg{display:block}
 .nbs.n1 small{display:none}
 .nbs.np{background-color:var(--ink-2)}.nbs.np::before{display:none}
 .nbs.tr{align-items:center;justify-content:center;padding:0;background:var(--bg-muted);color:var(--muted);box-shadow:none}.nbs.tr::before{display:none}
-.nbs.free{flex-direction:row;align-items:center;justify-content:center;gap:var(--sp-1);background:none;border:1.5px dashed var(--line);color:var(--muted);box-shadow:none}.nbs.free::before{display:none}.nbs.free b{font-size:var(--fs-12);color:var(--ink-2)}
+.nbs.free{flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:2px dashed var(--line);color:var(--muted);box-shadow:none;transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}.nbs.free:hover{border-color:var(--line-strong);color:var(--ink-2)}.nbs.free::before{display:none}.nbs.free b{font-size:var(--fs-12);color:var(--ink-2)}
 .nbs.sel{outline:2.5px solid var(--ink);outline-offset:2px}.nbs:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 /* the gap between two cities is the handle: nothing drawn at rest, a thin line in the gap when pointed at or dragged */
-.nbh{position:absolute;top:0;bottom:0;width:12px;margin-left:-6px;display:grid;place-items:center;z-index:2;cursor:ew-resize;touch-action:none}
-.nbh i{width:3px;height:100%;border-radius:var(--r-pill);background:var(--ink);opacity:0;transition:opacity var(--dur-1) var(--ease)}
-.nbh:hover i,.nbh.on i{opacity:1}
+.nbh{position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;display:grid;place-items:center;z-index:2;cursor:ew-resize;touch-action:none}
+.nbh i{display:grid;place-items:center;width:10px;height:28px;border-radius:var(--r-pill);background:var(--bg);box-shadow:var(--sh-2);transition:background var(--dur-1) var(--ease)}
+.nbh i::after{content:"";width:2px;height:12px;border-radius:var(--r-pill);background:var(--line-strong)}
+.nbh:hover i::after{background:var(--muted)}.nbh.on i{background:var(--ink)}.nbh.on i::after{background:var(--bg)}
 .nbar .rtip{top:-38px}
 .nbt{margin-top:var(--sp-1);height:22px}
 .nbt button{display:grid;place-items:center;min-width:0;padding:0;border:0;border-radius:var(--r-pill);background:none;font:inherit;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);font-variant-numeric:tabular-nums;cursor:pointer}
@@ -307,7 +308,7 @@ svg{display:block}
 .rpnb .nbsegs{height:112px}.rpnb .nbs{grid-column:span var(--k);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-lg)}
 .rpnb .nbs b{font-size:var(--fs-15)}.rpnb .nbs small{font-size:var(--fs-12)}.rpnb .nbs.n1 small{display:block}
 .rpnb .nbs.free{flex-direction:column;gap:2px}.rpnb .nbs.free.z{display:none}span.nbs.free{cursor:default}
-.rpnb .nbh{left:calc((100% + 3px) * var(--a) / var(--n) - 1.5px)}
+.rpnb .nbh{left:calc((100% + 3px) * var(--a) / var(--n) - 1.5px)}.rpnb .nbh i{width:14px;height:40px}.rpnb .nbh i::after{height:16px}
 .rpnb .nbt span{display:grid;place-items:center;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);font-variant-numeric:tabular-nums}.rpnb .nbt span.in{color:var(--ink)}.rpnb .nbt span.over{color:var(--bad-ink)}
 .relegs{position:relative;height:30px;margin-top:var(--sp-1)}
 .relg{position:absolute;top:2px;left:calc((100% + 3px) * var(--a) / var(--n) - 1.5px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:var(--sp-1);height:24px;padding:0 var(--sp-2);border-radius:var(--r-pill);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--ink-2);white-space:nowrap;pointer-events:none}
@@ -361,7 +362,7 @@ svg{display:block}
   /* the line between two rows is a grip: a small pill on the seam, dark while dragged */
   .rpnb .nbh{left:0;right:0;width:auto;height:20px;margin:0;top:calc((var(--rh) + 3px) * var(--a) - 11.5px);cursor:ns-resize}
   .rpnb .nbh i{width:36px;height:5px;opacity:1;background:var(--bg);box-shadow:var(--sh-1),0 0 0 1px var(--line);transition:background var(--dur-1) var(--ease),width var(--dur-1) var(--ease)}
-  .rpnb .nbh.on i{width:48px;background:var(--ink);box-shadow:none}
+  .rpnb .nbh i::after{content:none}.rpnb .nbh.on i{width:48px;background:var(--ink);box-shadow:none}
   .rpnb .relg{left:auto;right:var(--sp-2);top:calc((var(--rh) + 3px) * var(--a) - 1.5px);transform:translateY(-50%);z-index:3}
   .resg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--sp-4));padding:0 var(--sp-4)}.resg button{flex:none;width:140px}
   .resel{flex-wrap:wrap}.resel>div{flex-basis:calc(100% - 52px)}
@@ -3536,7 +3537,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='1d8beecbfd6f';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='8fa8c6a79a49';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
