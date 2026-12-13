@@ -1,0 +1,18 @@
+name: Read shared videos
+# Finds the places in the videos and posts shared into the Inbox (tools/gems.py). Needs the ANTHROPIC_API_KEY secret.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+permissions:
+  contents: read
+jobs:
+  gems:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet yt-dlp
+      - run: python3 tools/gems.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

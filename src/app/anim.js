@@ -41,7 +41,7 @@ const WATCH=[
   // save on a photo: the plus turns into a check that draws itself (6, 7)
   ['.xq',el=>el.classList.contains('on'),el=>mark(el,'just')],
   // numbers that changed pop in (2)
-  ['.lktot2 b,.pfoot b,.gtabs small,.cat em',el=>el.textContent,el=>popText(el,'np')],
+  ['.lktot2 b,.pfoot b,.gtabs small,.cat em',el=>el.textContent,el=>popText(el,'npop')],
   // a label that says something else now swaps (3)
   ['.pfoot .k,.pfoot button',el=>el.textContent,el=>mark(el,'ts')],
   // a new day or city heading is revealed (13)

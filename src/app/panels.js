@@ -154,14 +154,36 @@ function journeyCard(its,on,attrs,status){const first=its[0],last=its[its.length
   const legs=its.length>1?`<div class="klegs">${its.map(i=>{const e=eachCost(i);return `<div class="kleg">${airLogo(codeOf(i))}<div><b>${esc(i.from)} → ${esc(i.to)}</b><small>${esc(i.sub||'')}${i.dur?' · '+durTxt(i.dur):''}</small></div><span>${e!=null?fmtN(e):'<span class="np">add price</span>'}</span></div>`}).join('')}</div>`:'';
   return tkCard({on,attrs,fromName:A0.city,fromCode:first.from||'',fromTime:first.t,toName:B0.city,toCode:last.to||'',toTime:last.t&&last.dur?toHHMM((toMin(last.t)+last.dur)%1440):'',
     midTop:esc(when+(nums.length?' · '+nums.join(' '):'')),icon:'plane',dur:mins?durTxt(mins):(its.length>1?'via '+its.slice(0,-1).map(i=>i.to).join(', '):''),extra:legs,status,price:tot?fmtN(tot):'add price'})}
+// options for one flight, compared on one line each: what it costs next to the chosen one, door to door, when it lands, who likes it
+function flightRows(g,alts){return alts.map(a=>{const its=groupItems(g).filter(i=>i.alt===a).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0));
+  const first=its[0],last=its[its.length-1],tot=its.reduce((s,i)=>s+(eachCost(i)||0),0)||null,mins=its.reduce((s,i)=>s+(i.dur||0),0)||null;
+  const stops=its.length>1?its.length-1:(first.stops||[]).length,arrM=last.t&&last.dur?toMin(last.t)+last.dur:null;
+  return {a,its,tot,mins,stops,dep:first.t||'',arr:arrM==null?'':toHHMM(arrM%1440),plus:arrM==null?0:Math.floor(arrM/1440),vs:[...new Set(its.flatMap(i=>i.votes||[]))],air:((first.sub||'').match(/^[^·,]+/)||[''])[0].trim()}})}
+function flightCompare(g,alts){const R=flightRows(g,alts),ch=T.choice[g]||'A',S=UI.form.fs||'best';
+  const cheap=Math.min(...R.map(r=>r.tot||Infinity)),fast=Math.min(...R.map(r=>r.mins||Infinity)),N=Math.max(1,nPeople());
+  const score=r=>(r.tot?r.tot/cheap:1.6)+(r.mins?r.mins/fast:1.6)*.6-r.vs.length/N*.5;
+  const by={best:(x,y)=>score(x)-score(y),cheap:(x,y)=>(x.tot||1e15)-(y.tot||1e15),fast:(x,y)=>(x.mins||1e9)-(y.mins||1e9)}[S]||(()=>0);
+  const on=R.find(r=>r.a===ch)||R[0],rest=R.filter(r=>r!==on).sort(by);
+  const tag=r=>[r.tot&&r.tot===cheap&&R.length>1?'Cheapest':'',r.mins&&r.mins===fast&&R.length>1?'Fastest':''].filter(Boolean).join(' · ');
+  const row=r=>{const d=r.tot!=null&&on.tot!=null?r.tot-on.tot:null,me=r.vs.includes(ME);
+    return `<div class="tkrow" role="button" tabindex="0" data-act="choose" data-g="${g}" data-a="${r.a}" aria-label="Make option ${r.a} the plan"><span class="alt" style="background:#1D4ED8">${r.a}</span>
+      <span class="tkrw"><b>${esc(r.dep)} – ${esc(r.arr)}${r.plus?`<sup>+${r.plus}</sup>`:''}</b><small>${r.stops?r.stops+(r.stops>1?' stops':' stop'):'Direct'}${r.mins?' · '+durTxt(r.mins):''}${r.air?' · '+esc(r.air):''}</small></span>
+      <span class="tkrv">${r.vs.map(v=>av(v,18)).join('')}<em class="vb${me?' on':''}" role="button" data-act="fvote" data-g="${g}" data-a="${r.a}" aria-label="${me?'Take back my vote':'I like this one'}">${ic('heart',12,2.2)}</em></span>
+      <span class="tkrp"><b>${d==null?(r.tot?fmtK(r.tot):'no price'):d===0?'Same':(d>0?'+':'−')+fmtK(Math.abs(d))}</b><small>${esc(tag)||'each'}</small></span></div>`};
+  const head=on.its[0],day=dayOfItem(head);
+  return `<div class="tkcmp"><div class="tkch"><b>${esc(head.from||'')} → ${esc(on.its[on.its.length-1].to||'')}</b><small>${day?esc(fmtDay(day,{weekday:'short',day:'numeric',month:'short'})):'No date yet'} · ${R.length} options</small>
+    ${R.length>2?`<div class="segs">${[['best','Best'],['cheap','Cheapest'],['fast','Fastest']].map(([k,n])=>`<button class="${S===k?'on':''}" data-act="fsort" data-k="${k}">${n}</button>`).join('')}</div>`:''}</div>
+    <div class="tklist" style="--tk:#1D4ED8">${journeyCard(on.its,true,`data-item="${head.id}"`,ic('check',13,3)+' In the plan · option '+on.a)}${rest.map(row).join('')}</div></div>`}
+Object.assign(ACT,{
+  fsort:t=>{UI.form.fs=t.dataset.k;render()},
+  fvote:(t,e)=>{e.stopPropagation();const its=groupItems(t.dataset.g).filter(i=>i.alt===t.dataset.a);if(!its.length)return;const on=its.some(i=>(i.votes||[]).includes(ME));
+    change(()=>its.forEach(i=>{i.votes=(i.votes||[]).filter(v=>v!==ME);if(!on)i.votes.push(ME)}),{text:(on?'took back a vote for ':'voted for ')+'option '+t.dataset.a,ref:its[0].id})}});
 PANELS.flights=()=>{const fl=T.items.filter(i=>i.kind==='flight');const grps=[...new Set(fl.map(i=>i.grp).filter(Boolean))];let html='';
   const byDay=(a,b)=>(dayOfItem(a[0])||99)-(dayOfItem(b[0])||99);const J=[];
   for(const g of grps){const alts=altsOf(g);J.push({its:groupItems(g),g,alts})}
   for(const i of fl.filter(i=>!i.grp))J.push({its:[i]});
   J.sort((x,y)=>byDay(x.its,y.its));
-  for(const j of J){if(j.g){const cards=j.alts.map(a=>{const its=groupItems(j.g).filter(i=>i.alt===a).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0));const on=(T.choice[j.g]||'A')===a;
-        return journeyCard(its,on,`data-act="choose" data-g="${j.g}" data-a="${a}"`,`${on?ic('check',13,3)+' In the plan':'Option '+a+' · tap to choose'}`)}).join('');
-      html+=`<div class="tklist" style="--tk:#1D4ED8">${cards}</div>`}
+  for(const j of J){if(j.g){html+=flightCompare(j.g,j.alts);continue}
     else{const i=j.its[0],on=inPlan(i);html+=`<div class="tklist" style="--tk:#1D4ED8">${journeyCard(j.its,on,`data-item="${i.id}"`,on?ic('check',13,3)+' In the plan':'Option')}</div>`}}
   return phd('plane','#EFF6FF','#1D4ED8','Flights','')+`<div class="pbody fls">${html||'<div class="k">No flights yet.</div>'}</div>
   <div class="pfoot"><div><div class="k">${fl.length} flight${fl.length===1?'':'s'} · ${nPeople()} travellers</div><b>${fmtN(fl.filter(inPlan).reduce((s,i)=>s+(eachCost(i)||0),0))}</b> <span class="k">each in the plan</span></div><span style="margin-left:auto"></span><button class="pri" data-act="panel" data-p="flight">${ic('plus',14,2.4)} Add a flight</button></div>`};

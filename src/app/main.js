@@ -144,7 +144,7 @@ function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();
 function fitTrip(){const pts=T.cities.filter(c=>!c.travel).map(c=>[c.lon,c.lat]);fitMap(pts)}
 
 // quick add: "Lunch 120 CNY D3", a link, or plain text -> an idea on the chosen day
-function quickAdd(text){text=text.trim();if(!text)return;const it={id:uid(),kind:'idea',title:text,city:null,dOff:null,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
+function quickAdd(text){text=text.trim();if(!text)return;{const m=text.match(URLRX);if(m&&text.replace(m[0],'').trim().length<40){addLink(m[0],{text:text.replace(m[0],'').trim()});return}}const it={id:uid(),kind:'idea',title:text,city:null,dOff:null,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
   const url=text.match(/https?:\/\/\S+/);if(url){it.link=url[0];it.title=text.replace(url[0],'').trim()||new URL(url[0]).hostname.replace(/^www\./,'');if(/booking|airbnb|trip\.com|agoda|hotel/i.test(url[0]))it.kind='stay'}
   const dm=text.match(/\b(?:d|day|d[ií]a)\s?(\d{1,2})\b/i);let day=UI.qaDay;if(dm){day=+dm[1];it.title=it.title.replace(dm[0],'').trim()}
   const tm=text.match(/\b(\d{1,2}):(\d{2})\b/);if(tm){it.t=tm[0];it.title=it.title.replace(tm[0],'').trim()}
