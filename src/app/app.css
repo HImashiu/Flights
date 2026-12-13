@@ -126,7 +126,8 @@ svg{display:block}
 .qto{display:flex;align-items:center;gap:4px;margin-top:7px;flex-wrap:wrap}.qto small{font-size:var(--fs-11);color:var(--muted);margin-right:2px}
 .qto button{border:0;background:var(--bg);border-radius:var(--r-sm);padding:3px 8px;font-size:var(--fs-12);font-weight:var(--fw-medium);cursor:pointer;color:var(--ink-2)}.qto button.on{background:var(--ink);color:var(--bg)}
 .mrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:var(--r-md);padding:7px 8px;text-align:left;cursor:pointer}
-.mrow:hover{background:var(--bg-subtle)}.mrow b{display:block;font-size:var(--fs-13)}.mrow small{font-size:var(--fs-12);color:var(--muted)}
+.mrow:hover{background:var(--bg-subtle)}
+.phpick img{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r-md)}.phpick .xbtns{display:flex;gap:var(--sp-2)}.mrow b{display:block;font-size:var(--fs-13)}.mrow small{font-size:var(--fs-12);color:var(--muted)}
 .mi{width:30px;height:30px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
 .lpop{position:absolute;left:76px;width:250px;padding:10px;z-index:16;display:flex;flex-direction:column;gap:4px}
 .swr{display:flex;align-items:center;gap:10px;font-size:var(--fs-13);padding:5px 4px;cursor:pointer;border-radius:var(--r-sm)}.swr:hover{background:var(--bg-subtle)}
