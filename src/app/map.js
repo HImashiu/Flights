@@ -3,6 +3,12 @@ const MAP={z:4.6,cx:0,cy:0,el:null,img:null,ov:null,drag:null,tool:'sel',pen:nul
 const merc=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
 const wxy=(lon,lat)=>[(lon+180)/360,merc(lat)];
 const unmerc=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
+// a photo on the map: framed, with a pointer; several close together become a stack with a count; hovering shows it big
+function photoBy(i,u){const p=T.people.find(p=>p.id===i.by),n=p?p.name:i.by||'';return n?(/wikimedia|wikipedia/.test(u)?'saved by ':'photo by ')+n:''}
+function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.photos.length,0),big=String(u).replace(/\/\d+px-/,'/500px-'),sm=typeof exSmall==='function'?exSmall(u):u;
+  const d=dayOfItem(i),sub=its.length>1?esc(its.slice(1,3).map(i=>i.title).join(', '))+(its.length>3?` and ${its.length-3} more`:''):[esc(photoBy(i,u)),d?'Day '+d:''].filter(Boolean).join(' · ');
+  const at=its.length>1?`data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"`:`data-item="${i.id}"`;
+  return `<span class="phm${its.length>1?' stk':''}${d?' in':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}"><span class="phb"><img src="${esc(sm)}" alt="" loading="lazy" decoding="async"></span>${n>1?`<span class="phn">${n}</span>`:''}<span class="phpop"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.src='${esc(sm)}'"><span><b>${esc(its.length>1?i.title:i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span></span>`}
 function mW(){return 256*Math.pow(2,MAP.z)}
 function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClientRect();return [x*W-MAP.cx*W+r.width/2,y*W-MAP.cy*W+r.height/2]}
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
@@ -18,7 +24,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.ov=$('#ov');MAP.edges=$('#edges');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.pbox2,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -277,8 +283,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     else{const mw=(sub.length*6.6+16)*MS,A=14*MS,H=13*MS,U=42*MS,cands=[['sr',[x+A,y-H,x+A+mw,y+H]],['sl',[x-A-mw,y-H,x-A,y+H]],['up',[x-mw/2,y-U,x+mw/2,y-A]],['bl',[x-mw/2,y+A,x+mw/2,y+U]]];
       const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
       labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}</span>`}
-    if(cs.length===1){const ph=T.items.filter(i=>i.city===c.id&&i.photos&&i.photos.length).flatMap(i=>i.photos);
-      if(ph.length&&LAYERS.photos&&catOn('photo')){const bw=50,bh=46,r=[x-bw/2-3,y-52-bh-3,x+bw/2+3,y-49];if(free(r)){placed.push(r);boxes+=`<span class="pbox2" style="left:${x-bw/2}px;top:${y-52-bh}px" data-photos="${c.id}">${ph.length>1?'<span class="pstk"></span>':''}<img src="${esc(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="pcnt">${ph.length}</span>`:''}</span>`}}}}
+}
   html+=boxes+pins+labels;
   MAP.pinF=pinF;drawEdges(W,H,placed);
   // the chosen leg's fare
@@ -305,9 +310,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
-  if(LAYERS.photos&&!exOn()&&!close)for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
-    const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;placed.push(r);dayIds.add(i.id);
-    html+=`<span class="xpin${dayOfItem(i)?' in':''}" style="left:${x}px;top:${y}px" data-item="${i.id}" title="${esc(i.title)}"><img src="${esc(typeof exSmall==='function'?exSmall(i.photos[0]):i.photos[0])}" alt="" loading="lazy" decoding="async"></span>`}
+  if(LAYERS.photos&&!exOn()){const grp=[];
+    for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
+      const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
+    for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}else if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
     html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:#fff;color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;

@@ -115,12 +115,16 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>{body.style.setProperty('--sx',body.scrollLeft+'px');laterPills(body)};if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
 
 // ---------- phone: the days as an agenda, one card a day ----------
+// The day's header: the city's photo with the date on it; a plain heading when the day has no city photo
+function dayHead(d,c){const ph=c&&!c.travel&&!c.open?cityPhoto(c):'',lbl=esc(dayLabel(d)),dt=esc(fmtDay(d));
+  if(ph)return `<div class="agh2 dhero" data-act="goday" data-d="${d}" style="background-image:url('${esc(ph)}')"><small class="dhl" data-act="citycard" data-d="${d}">Day ${d} · ${lbl}</small><h3>${dt}</h3></div>`;
+  return `<div class="agh2" data-act="goday" data-d="${d}"><h3>${dt}</h3><span>Day ${d}</span></div><div class="dsub" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${lbl}</div>`}
 function agendaView(days){let h='<div class="agenda2">';
   for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const opts=its.filter(i=>i.grp&&!isChosen(i));
     const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const dt=new Date(D0().getTime()+(d-1)*864e5);
     const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
       return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
-    h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}"><div class="agh2" data-act="goday" data-d="${d}"><h3>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h3><span>Day ${d}</span></div><div class="dsub" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${esc(dayLabel(d))}</div>
+    h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}">${dayHead(d,c)}
       ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
   return h+'</div>'}
 

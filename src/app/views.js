@@ -240,7 +240,7 @@ const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add
   ['photo','cam','#FDF2F8','#BE185D','Photos','Pin them to a place or a city'],['voice','mic','#FDF2F8','#BE185D','Say it','Talk, and it becomes items'],['todo','check','#F3F4F6','#374151','To-do','Things to book or prepare'],
   ['inbox','link','#EFF6FF','#1D4ED8','Link or video','From TikTok, Instagram, YouTube, Xiaohongshu'],['whatsthis','camera','#F3F4F6','#374151',"What's this?",'Photo of a building or a dish, named']];
 function shellInit(){$('#hToday').innerHTML=ic('sun',16,2.2)+'<em>Today</em>';$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'Share';
-  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=`<span>${ic('layers',14,2.4)}</span>`;$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
+  $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=ic('layers',20,2);$('#bSheet').innerHTML=ic('sheet',14)+'Trip sheet';$('#bMic').innerHTML=ic('mic',14,2.2);
   $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="${p==='inbox'?'openinbox':'panel'}" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
   $('#mtabs').innerHTML=[['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
 

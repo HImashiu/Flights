@@ -93,13 +93,13 @@ function wpAdd(t){const p=nearById(t.dataset.wp);if(!p)return;const near=T.citie
 
 // ---------- events (one delegated handler) ----------
 // a tap on a map pin counts even when the map redraws the pin between finger down and finger up
-(()=>{const SEL='#ov .wpin,#ov .wlbl,#ov .ipin,#ov .ilbl,#ov .xpin,#ov .xpbig';let P=null;
+(()=>{const SEL='#ov .wpin,#ov .wlbl,#ov .ipin,#ov .ilbl,#ov .xpin,#ov .xpbig,#ov .phm';let P=null;
   const key=el=>el.dataset.wp?'wp:'+el.dataset.wp:el.dataset.item?'item:'+el.dataset.item:el.dataset.xt?'xt:'+el.dataset.xt:'';
   document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest(SEL);P=el&&key(el)?{k:key(el),el,x:e.clientX,y:e.clientY}:null},true);
   document.addEventListener('pointerup',e=>{const p=P;P=null;if(!p||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10)return;
     const [k,v]=[p.k.slice(0,p.k.indexOf(':')),p.k.slice(p.k.indexOf(':')+1)];const live=document.querySelector(`#ov [data-${k}="${CSS.escape(v)}"]`)||p.el;
     window.PINTAP=Date.now();onClick({target:live,clientX:e.clientX,clientY:e.clientY,synthetic:true,preventDefault(){},stopPropagation(){}})},true)})();
-function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target.closest&&e.target.closest('#ov .wpin,#ov .wlbl,#ov .ipin,#ov .ilbl,#ov .xpin,#ov .xpbig'))return;if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.target.closest('.troute'))return;const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp],[data-goto]');if(!t)return;
+function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target.closest&&e.target.closest('#ov .wpin,#ov .wlbl,#ov .ipin,#ov .ilbl,#ov .xpin,#ov .xpbig,#ov .phm'))return;if(Date.now()-(window.JUSTDRAG||0)<350&&e.target.closest&&e.target.closest('.troute'))return;const t=e.target.closest('[data-act],[data-cat],[data-tool],[data-layer],[data-city],[data-leg],[data-item],[data-open],[data-photos],[data-note],[data-draw],[data-tab],[data-view],[data-qad],[data-zoomto],[data-wp],[data-goto]');if(!t)return;
   const d=t.dataset;
   if(d.goto){const c=cityById(d.goto);if(!c)return;const [x,y]=wxy(c.lon,c.lat);camTo(Math.max(MAP.z,11),x,y);return}
   if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}
@@ -188,3 +188,9 @@ ACT.wpadd=wpAdd;
 // phone keyboard: keep sheets above it
 if(window.visualViewport){const vv=visualViewport;const kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);kb()}
 document.addEventListener('pointerdown',e=>{if(UI.menu&&innerWidth<=820&&!e.target.closest('#menu,.tools'))ACT.menu()},true);
+// a stack of photos: zoom in until its photos stand apart
+Object.assign(ACT,{phzoom:t=>{const its=t.dataset.ids.split(',').map(id=>T.items.find(i=>i.id===id)).filter(Boolean);if(!its.length)return;
+  const w=its.map(i=>wxy(i.lon,i.lat)),cx=w.reduce((s,p)=>s+p[0],0)/w.length,cy=w.reduce((s,p)=>s+p[1],0)/w.length;
+  // zoom until the closest two are about 70 px apart, as far as the map goes
+  let dmin=1;for(let a=0;a<w.length;a++)for(let b=a+1;b<w.length;b++)dmin=Math.min(dmin,Math.hypot(w[a][0]-w[b][0],w[a][1]-w[b][1])||1);
+  camTo(clamp(Math.log2(70/(256*dmin)),MAP.z+1,16),cx,cy,520)}});
