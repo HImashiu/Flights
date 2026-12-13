@@ -1121,7 +1121,11 @@ button.dpgap{cursor:pointer}button.dpgap:hover{color:var(--accent-ink)}button.dp
 .dpc.txt .tlpl p{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .dpc.nar.txt .tlpl>div{display:flex;padding:var(--sp-2);mask-image:linear-gradient(90deg,#000 calc(100% - var(--sp-2)),transparent)}.dpc.nar.txt .tln{font-size:var(--fs-12);-webkit-line-clamp:5}
 /* a short stop: its time may run past the card, over the free line beside it */
-.dpc.nar .dph{overflow:visible}.dpc.nar.txt .tlpl p{display:none}
+.dpc.nar .dph{overflow:visible}
+/* the next stop starts too close for this one's time on the line: the time sits in the card, and on the line when pointed at */
+.dpc.tt .dph b{display:none}.dpc.tt:hover .dph b,.dpc.tt.sel .dph b,.dpc.tt.lift .dph b{display:inline}
+.dpc.tt .tlpl::after{content:attr(data-t);position:absolute;left:var(--sp-1);bottom:var(--sp-1);z-index:1;padding:2px 6px;border-radius:var(--r-pill);background:var(--bg);font-size:var(--fs-11);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;color:var(--ink)}
+.dclr{align-self:flex-start;margin-top:var(--sp-3)}.agd2 .dclr{margin:var(--sp-3) var(--sp-4) 0;min-height:40px}.dpc.nar.txt .tlpl p{display:none}
 .dpmark{position:absolute;top:0;bottom:22px;width:2px;margin-left:-1px;background:var(--accent);z-index:4;pointer-events:none}
 .dpmark b{position:absolute;top:0;left:6px;padding:2px 6px;border-radius:var(--r-pill);background:var(--accent);color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-bold);white-space:nowrap}
 .dpru{position:absolute;left:0;right:0;top:206px;height:22px;border-top:1px solid var(--line-soft)}

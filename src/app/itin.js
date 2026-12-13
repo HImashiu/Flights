@@ -143,7 +143,7 @@ function dayDesk(d){const c=cityOnDay(d);
   const more=(ck.length?`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`:'')
     +(ow.length?`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>wayChip(p,d,k<.15?'next door':Math.max(2,Math.round(k*14))+' min')).join('')}</div>`:'')
     +(og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:'');
-  return `<div class="dday${main.length?' trk':''}"><aside class="ddside">${hero}${tiles}</aside><div class="ddmain">${main.length?dayTrack(d,its):dayStart(d)}${more}</div></div>`}
+  return `<div class="dday${main.length?' trk':''}"><aside class="ddside">${hero}${tiles}</aside><div class="ddmain">${main.length?dayTrack(d,its):dayStart(d)}${more}${clearB(d)}</div></div>`}
 
 // the route in a line under the title: how many cities and nights, from when to when
 function routeSum(){const n=tripDays(),cs=T.cities.filter(c=>c.nights&&!c.travel&&!c.open),k=cs.reduce((a,c)=>a+c.nights,0);
@@ -184,15 +184,15 @@ function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
   const lane=new Map();for(let a=0;a<tm.length;){let b=a,e=en(tm[a]);while(b+1<tm.length&&st(tm[b+1])<e){b++;e=Math.max(e,en(tm[b]))}
     const L=[];for(let k=a;k<=b;k++){let j=0;while(L[j]!=null&&L[j]>st(tm[k]))j++;L[j]=en(tm[k]);lane.set(tm[k].id,j)}for(let k=a;k<=b;k++)lane.set(tm[k].id+'n',L.length);a=b+1}
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
-  tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),w=Math.max(30,(i.dur||60)/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id;
+  tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,(i.dur||60)/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id;
     const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
     const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
     // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
     const face=th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:mv(i)?`<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`:'';
     const kick=txt?`<small class="dpkk" style="color:${K.fg}">${i.kind==='stay'?'Check in':K.n}</small>`:'';
-    h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${nl>1?' cmp':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
+    h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${nl>1?' cmp':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
       <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" data-drag="dmove" tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
-      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
+      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
       <i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i></div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
     const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=free>=30&&b-a>=72;if(!go&&!fr)return;
@@ -213,13 +213,21 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
 function dayHead(d,c){const ph=c&&!c.travel&&!c.open?cityPhoto(c):'',lbl=esc(dayLabel(d)),dt=esc(fmtDay(d));
   if(ph)return `<div class="agh2 dhero" data-act="goday" data-d="${d}" style="background-image:url('${esc(ph)}')"><small class="dhl" data-act="citycard" data-d="${d}">Day ${d} · ${lbl}</small><h3>${dt}</h3></div>`;
   return `<div class="agh2" data-act="goday" data-d="${d}"><h3>${dt}</h3><span>Day ${d}</span></div><div class="dsub" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${lbl}</div>`}
+// ---------- clearing a day ----------
+// Plan this day fills a day with stops to start from; Clear this day takes them off again.
+// A stop nobody touched (a template title, no place, price, link, note, photo or comment) goes; anything with
+// something of ours in it moves to No date yet, so nothing real is lost. Flights, trains, stays and rides stay. One undo.
+const TPLT=new Set(['Breakfast','One big sight','Coffee and a walk','Dinner','Morning sight','Lunch','Afternoon sight','Market or street','Night view']);
+const dayClearable=d=>T.items.filter(i=>dayOfItem(i)===d&&!isMove(i)&&i.kind!=='stay'&&i.kind!=='ride'&&!i.fixed);
+const tplBlank=i=>TPLT.has(i.title)&&i.lat==null&&!i.link&&i.price==null&&!i.note&&!(i.photos||[]).length&&!(i.comments||[]).length&&!i.grp;
+function clearB(d){return dayClearable(d).length?`<button class="ghostb dclr" data-act="clearday" data-d="${d}">${ic('x',13,2.4)}Clear this day</button>`:''}
 function agendaView(days){let h='<div class="agenda2">';
   for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const opts=its.filter(i=>i.grp&&!isChosen(i));
     const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const dt=new Date(D0().getTime()+(d-1)*864e5);
     const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
       return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
     h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}">${dayHead(d,c)}
-      ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
+      ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d)+clearB(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
   return h+'</div>'}
 
 
@@ -406,6 +414,9 @@ Object.assign(ACT,{
   rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
   putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id]},{text:'put '+i.title+' on Day '+d})},
+  clearday:t=>{const d=+t.dataset.d,its=dayClearable(d);if(!its.length)return;const gone=new Set(its.filter(tplBlank)),kept=its.filter(i=>!gone.has(i));
+    change(()=>{T.items=T.items.filter(i=>!gone.has(i));for(const i of kept){i.dOff=null;i.t=null}},{text:'cleared Day '+d});
+    toast(kept.length?`Day ${d} cleared · ${kept.length} moved to No date yet`:`Day ${d} cleared`,true)},
   tpl:t=>{const d=+t.dataset.d,c=cityOnDay(d),off=d-cityStarts()[c.id];const mk=(title,kind,tm,dur)=>({id:uid(),kind,title,city:c.id,dOff:off,t:tm,dur,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',price:null});
     const L=t.dataset.k==='slow'?[mk('Breakfast','food','09:00',60),mk('One big sight','place','11:00',180),mk('Coffee and a walk','walk','15:00',120),mk('Dinner','food','19:30',90)]:[mk('Breakfast','food','07:30',45),mk('Morning sight','place','08:30',150),mk('Lunch','food','12:00',60),mk('Afternoon sight','place','13:30',150),mk('Market or street','walk','16:30',120),mk('Dinner','food','19:00',90),mk('Night view','walk','21:00',90)];
     change(()=>T.items.push(...L),{text:'filled Day '+d+' with a '+t.dataset.k+' day'})},
