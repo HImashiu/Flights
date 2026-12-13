@@ -32,7 +32,7 @@ the interface, by a person or an AI tool.
 | Lines | `--line-soft` `--line` `--line-strong` | dividers inside cards / card and input borders / focused or pressed borders |
 | Accent | `--accent` `--accent-ink` `--accent-soft` `--accent-tint` | Add button and selection / accent text on white / selected row / selected chip |
 | States | `--ok*` `--warn*` `--bad*` `--link` | confirmed and under budget / attention / over budget and errors / links |
-| Type | `--fs-10` … `--fs-28` | eight sizes: 11, 12, 13 body and controls; 15 card titles and reading text; 17 the trip's and a sheet's title; 20, 28 totals and headings; 10 only for map labels and day-strip letters |
+| Type | `--fs-11` … `--fs-28` | six sizes: 11 labels, map tags and day-strip letters; 12, 13 body and controls; 15 titles of cards and of the trip, and reading text; 20 a sheet's title and totals; 28 headings |
 | Weight | `--fw-regular` … `--fw-heavy` | semibold for labels and titles, bold for numbers, heavy only for the one big total on a screen |
 | Space | `--sp-1` … `--sp-10` | 4 px grid: 8 inside controls, 12–16 inside cards, 20–24 between sections |
 | Corners | `--r-xs` `--r-sm` `--r-md` `--r-lg` `--r-xl` `--r-pill` | tags / chips and inputs / cards and buttons / panels and sheets / big sheets / pills and avatars |

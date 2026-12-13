@@ -16,7 +16,7 @@ ROOT = """/* ---------- design tokens: the only values new styles may use (DESIG
   --accent:#E8590C;--accent-ink:#C2410C;--accent-soft:#FFF7ED;--accent-tint:#FFEDD5;
   --link:#1D4ED8;--ok:#16A34A;--ok-ink:#15803D;--ok-soft:#DCFCE7;--warn-ink:#92400E;--warn-soft:#FEF3C7;--bad:#DC2626;--bad-ink:#B91C1C;--bad-soft:#FEE2E2;
   /* type: one scale, four weights */
-  --fs-10:10px;--fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-15:15px;--fs-17:17px;--fs-20:20px;--fs-28:28px;
+  --fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-15:15px;--fs-20:20px;--fs-28:28px;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;--fw-heavy:800;
   /* space: a 4 px grid */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;
@@ -42,7 +42,7 @@ COLORS = {
     '#1d4ed8': 'link', '#16a34a': 'ok', '#15803d': 'ok-ink', '#dcfce7': 'ok-soft', '#92400e': 'warn-ink', '#fef3c7': 'warn-soft',
     '#dc2626': 'bad', '#b91c1c': 'bad-ink', '#fee2e2': 'bad-soft',
 }
-FS = [10, 11, 12, 13, 15, 17, 20, 28]
+FS = [11, 12, 13, 15, 20, 28]
 RADII = [(3.01, None), (5.01, 'xs'), (9.01, 'sm'), (13.01, 'md'), (18.01, 'lg'), (24.01, 'xl')]  # up to the bound -> token; <=3 px stays (hairline geometry)
 
 

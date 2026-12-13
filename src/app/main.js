@@ -1,5 +1,5 @@
 // ---------- UI state (per device, not shared) ----------
-const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
+const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,innerWidth>820?7:5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
   hover:null,menu:false,layers:false,draw:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
 function toast(msg,undoable){const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
   // it leaves the way it came: up and out, then hidden

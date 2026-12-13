@@ -249,7 +249,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MT,o16=16*MS,h26=26*MT;
         svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
-        html+=`<span class="btag l" style="top:${pc[1]}px;left:${pc[0]}px;opacity:${legF.toFixed(2)}" data-t="${pc[0].toFixed(1)},${pc[1].toFixed(1)},${(9*MS).toFixed(1)}" data-open="flights"><i>${day}</i><b>${esc(c.name)}</b></span>`}
+        html+=`<span class="btag l" style="top:${pc[1]}px;left:${pc[0]}px;opacity:${legF.toFixed(2)}" data-t="${pc[0].toFixed(1)},${pc[1].toFixed(1)},${(9*MS).toFixed(1)}" data-open="flights"><b>${esc(c.name)}</b><i>${day}</i></span>`}
       const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0),Pd=side==='l'?[...Q].reverse():Q,d=pathD(Pd);
       svg+=vehicleLine(d,'flight',FLIGHTC,plen(Pd),LW,false,'B'+side);
       for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18||!on(x,y))continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
@@ -268,7 +268,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         for(const p of pts){if(!io(p))continue;const r2=[p[0]-bw/2,p[1]-o16-h26,p[0]+bw/2,p[1]-o16];if(!hitE(r2)&&!hitE([p[0]-8,p[1]-8,p[0]+8,p[1]+8])){e=p;br.splice(0,4,...r2);ok=true}}
         if(!ok)continue;ts='l'}
       LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
-      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b>${bogOn?'':`<span class="bdir" style="rotate:${(Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI).toFixed(0)}deg">${ic('chev',12,2.8)}</span>`}</span>`}}
+      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><b>Bogotá</b><i>${day}</i>${bogOn?'':`<span class="bdir" style="rotate:${(Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI).toFixed(0)}deg">${ic('chev',12,2.8)}</span>`}</span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
   if(legF<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${legF.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
@@ -294,7 +294,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       ['up',[x+C,y-A-h,x+C+w,y-A],0],['up',[x-C-w,y-A-h,x-C,y-A],0],['bl',[x+C,y+A,x+C+w,y+A+h],0],['bl',[x-C-w,y+A,x-C,y+A+h],0],
       ['sr',[x+A,y-dg2-h/2,x+A+w,y-dg2+h/2],-dg2],['sr',[x+A,y+dg2-h/2,x+A+w,y+dg2+h/2],dg2],['sl',[x-A-w,y-dg2-h/2,x-A,y-dg2+h/2],-dg2],['sl',[x-A-w,y+dg2-h/2,x-A,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
     const rad=(today?13:9)*MS;
-    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}<b>${esc(name)}</b></span>`}
+    if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}><b>${esc(name)}</b>${nums}</span>`}
     else{const mw=(sub.length*6.6+16)*MT,A=14*MS,H=13*MT,U=42*MS,cands=[['sr',[x+A,y-H,x+A+mw,y+H]],['sl',[x-A-mw,y-H,x-A,y+H]],['up',[x-mw/2,y-U,x+mw/2,y-A]],['bl',[x-mw/2,y+A,x+mw/2,y+U]]];
       const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
       labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}</span>`}

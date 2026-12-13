@@ -251,6 +251,28 @@ Built from the canvas boards Route plan (round 2, option A) and Route editor (op
   and suggestions that scroll sideways.
 - Not built from the boards: dragging the card onto the days (option A's other gesture). The start-day pills do the same job.
 
+## Day planner gaps, the second design audit, and the server functions (13 Dec, branch `audit/sync-tokens-anytime`)
+
+**Asked.** "Don't like the look of this. Plus the photo less boxes" (the dashed "+ 45 min free" box); "do the audit
+again, from layout, ui and ux perspective"; "Yeah implement everything"; "You have access to supabase. And do
+everything pending".
+
+**Built.**
+- d87e7af: the gap between two stops is quiet words ("1 h 25 m free +"), a train or flight with no photo shows its
+  ticket, anything else a card of words.
+- 9f78aeb: Audit 2. One search field and Map · Explore · Photos in the top bar; the map frames the open day and its
+  tags stay readable zoomed out; the date said once, the weather on arrival, the jet lag on its first day; one switch
+  in the Route header, a list button for Minutes; the route bar filters Week by city; Ideas keep the route bar, the
+  paste bar on top and the place's photo; Photos with none is one line; Explore's cities are a menu on the city
+  name, its line folds, its filters are one button; + has Route plan and reads "Tue 6"; a stay is one line; the
+  phone shows the trip name, 44 px days and a 120 px photo.
+- After 9f78aeb: Week on desktop is seven day columns, each day's stops from the top in time order; Trip is a table
+  under the route bar (the route bar is the trip's shape, so the second set of bars went); map tags read
+  "Beijing 5–7 Jul"; six text sizes (11, 12, 13, 15, 20, 28); the Explore filter stays in reach on the phone.
+- The `unfurl` and `whatsthis` Edge Functions are deployed to the trip's Supabase project (no JWT check; the origin
+  list and the rate limit guard them). Link cards work. "What's this?" answers "needs the AI key" until
+  `ANTHROPIC_API_KEY` is added under Edge Functions → Secrets.
+
 ## Decisions to keep
 
 - One item per flight booking, stops inside it.

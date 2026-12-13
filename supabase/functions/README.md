@@ -47,6 +47,8 @@ Both functions:
 
 ## Deploy (you run these)
 
+Both are deployed (13 Dec 2026, version 1, JWT check off). Run these again only after changing a function.
+
 You need the Supabase CLI: `npm i -g supabase`, or put `npx supabase` in front of each command. Open a terminal in the
 repository folder:
 
