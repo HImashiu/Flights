@@ -169,6 +169,8 @@ const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const walk=k<2,min=walk?Math.round(k/4.5*60):Math.round(k/25*60+5);
   return {walk,min,txt:walk?`${min} min walk · ${k.toFixed(1)} km`:`${min} min by car · ${Math.round(k)} km`}}
+// when a train or flight gets in, in the local time where it lands
+function dtArr(i){const s=toMin(i.t);if(s==null)return '';let e=s+(i.dur||60);if(i.kind==='flight'&&typeof fTz==='function'){const a=fTz(i.from,1),b=fTz(i.to,1);if(a!=null&&b!=null)e=e-a+b}return toHHMM((e%1440+1440)%1440)}
 function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride'),tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
@@ -179,17 +181,21 @@ function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
   tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),w=Math.max(30,(i.dur||60)/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id;
     const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
-    const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G);
-    h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${nl>1?' cmp':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
+    const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
+    // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
+    const face=th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:mv(i)?`<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`:'';
+    const kick=txt?`<small class="dpkk" style="color:${K.fg}">${i.kind==='stay'?'Check in':K.n}</small>`:'';
+    h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${nl>1?' cmp':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
       <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" data-drag="dmove" tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
-      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}">${th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:`<span class="tlph k" style="--kb:${K.bg};--kf:${K.fg}">${ic(K.icon,24,2)}</span>`}<div><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
+      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
       <i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i></div>`;
-    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),tight=b-a<104;
-    if(hp&&b-a>=40)h+=`<span class="tlxp dphop${tight?' st':''}" data-a="${i.id}" data-b="${n.id}" style="left:${(a+b)/2}px" title="${esc(hp.txt)}">${ic(hp.walk?'walk':'taxi',13,2.3)}<span>${hp.min} min</span></span>`;
-    const free=r5(st(n)-en(i)-(hp?hp.min:0));
-    if(free>=30&&b-a>=72){const y=hp&&b-a>=40?(tight?90:74):40;h+=`<button class="dpfree" data-act="dpadd" data-d="${d}" data-t="${toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5)}" style="left:${a+G}px;width:${b-a-2*G}px;top:${y}px;height:${196-y}px">${ic('plus',14,2.4)}<span>${durTxt(free)}<br>free</span></button>`}});
+    // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
+    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=free>=30&&b-a>=72;if(!go&&!fr)return;
+    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?`<span class="dpgo">${ic(hp.walk?'walk':'taxi',13,2.3)}<span>${hp.min} min</span></span>`:'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
+      at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}`;
+    h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=last?en(last):9*60;
-  if(le<22*60){const a=dtX(le);h+=`<button class="dpfree" data-act="dpadd" data-d="${d}" data-t="${toHHMM(le)}" style="left:${last?a:dtX(9*60)}px;width:${dtX(B1)-(last?a:dtX(9*60))-G}px">${ic('plus',14,2.4)}<span>${last?'Free after '+toHHMM(le):'Nothing with a time yet'}</span></button>`}
+  if(le<22*60){const a=last?dtX(le):dtX(9*60);h+=`<button class="dpgap end" data-act="dpadd" data-d="${d}" data-t="${toHHMM(le)}" style="left:${a}px;width:${dtX(B1)-a}px"><span class="dpfr">${last?'Free after '+toHHMM(le):'Nothing with a time yet'}${ic('plus',11,2.6)}</span></button>`}
   let ru='';for(let m=Math.ceil(B0/60)*60;m<=B1;m+=60)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
@@ -339,7 +345,7 @@ function initItinDrag(){let D=null;
    document.addEventListener('pointerdown',e=>{if(e.button)return;const h=e.target.closest('[data-drag="dmove"],[data-drag="dz"]');if(!h||!h.closest('#itin'))return;const box=h.closest('[data-id]'),pin=$('.dpin');const i=box&&T.items.find(x=>x.id===box.dataset.id);if(!i||!pin)return;
      e.preventDefault();e.stopPropagation();try{h.setPointerCapture(e.pointerId)}catch(_){}h.classList.add('on');
      M={kind:h.dataset.drag,edge:h.dataset.e,i,box,pin,h,x0:e.clientX,y0:e.clientY,s0:toMin(i.t),d0:i.dur||60,chip:box.classList.contains('wchip'),moved:false}},true);
-   const pills=()=>[...M.pin.querySelectorAll('.dphop,.dpfree')];
+   const pills=()=>[...M.pin.querySelectorAll('.dpgap[data-a]')];
    document.addEventListener('pointermove',e=>{if(!M)return;const dx=e.clientX-M.x0,dy=e.clientY-M.y0;if(!M.moved){if(Math.abs(dx)+Math.abs(dy)<4)return;M.moved=true;M.box.classList.add('lift');M.pin.classList.add('moving');document.body.classList.add('dpdrag')}
      const P=DT.PXH,tb=M.box.querySelector('.dph b');
      // over a date in the route bar: that day, same time
@@ -351,7 +357,7 @@ function initItinDrag(){let D=null;
      const s=clamp(r5(M.s0+dx/P*60),0,24*60-M.d0);M.s=s;const x=dtX(s);M.box.style.left=x+'px';M.box.style.transform=M.day?`translateY(${dy}px)`:'';
      if(tb)tb.textContent=toHHMM(s)+' – '+toHHMM((s+M.d0)%1440);
      // the walk or ride either side stays in its gap
-     for(const p of pills()){if(!p.dataset.a)continue;const a=M.pin.querySelector(`.dpc[data-id="${p.dataset.a}"]`),b=M.pin.querySelector(`.dpc[data-id="${p.dataset.b}"]`);if(a&&b&&(a===M.box||b===M.box))p.style.left=(a.offsetLeft+a.offsetWidth+b.offsetLeft)/2+'px'}});
+     for(const p of pills()){if(!p.dataset.a)continue;const a=M.pin.querySelector(`.dpc[data-id="${p.dataset.a}"]`),b=M.pin.querySelector(`.dpc[data-id="${p.dataset.b}"]`);if(a&&b&&(a===M.box||b===M.box)){const l=a.offsetLeft+a.offsetWidth;p.style.left=l+'px';p.style.width=Math.max(0,b.offsetLeft-l)+'px'}}});
    const end=e=>{if(!M)return;const m=M;M=null;document.body.classList.remove('dpdrag');$$('.nbt .drop').forEach(x=>x.classList.remove('drop'));const mk=m.pin.querySelector('.dpmark');mk&&mk.remove();
      if(!m.moved){m.box.classList.remove('lift');return}window.JUSTDRAG=Date.now();const i=m.i,cancel=e.type==='pointercancel';
      if(!cancel&&m.day&&m.day!==dayOfItem(i)){const c=cityOnDay(m.day);if(c){change(()=>{i.city=c.id;i.dOff=m.day-cityStarts()[c.id]},{text:'moved '+i.title+' to Day '+m.day,ref:i.id});toast('Moved to '+fmtDay(m.day)+(i.t?' · '+i.t:''),true);return}}
