@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#ffffff">
 <title>China + Japan · trip planner</title>
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Trip">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <style>
 /* ---------- design tokens: the only values new styles may use (DESIGN.md) ---------- */
@@ -135,6 +137,8 @@ svg{display:block}
 .mrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:var(--r-md);padding:7px 8px;text-align:left;cursor:pointer}
 .mrow:hover{background:var(--bg-subtle)}
 .phpick img{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r-md)}.phpick .xbtns{display:flex;gap:var(--sp-2)}.mrow b{display:block;font-size:var(--fs-13)}.mrow small{font-size:var(--fs-12);color:var(--muted)}
+.isteps{margin:var(--sp-4) 0 var(--sp-3);padding-left:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);font-size:var(--fs-15);line-height:1.45;color:var(--ink)}
+.iglyph{display:inline-grid;place-items:center;vertical-align:-3px;color:var(--accent-ink)}
 .mi{width:30px;height:30px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
 .lpop{position:absolute;left:76px;width:270px;padding:10px;z-index:16;display:flex;flex-direction:column;gap:4px}
 .lcats{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp-1) 0;margin:0 0 var(--sp-2)}.lcats .cat{min-width:0}
@@ -2229,6 +2233,7 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
     <div class="tleft"><div class="ttl" id="ttl"></div><div class="segs" id="vseg"><button data-view="map">Map</button><button data-view="explore">Explore</button><button data-view="photos">Photos</button></div></div>
     <button class="pill" data-act="search" aria-label="Search the trip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span id="pMin">Search the trip</span></button>
     <div class="tright">
+      <button class="hbtn hide" data-act="install" id="hInstall" aria-label="Install the app on this phone"></button>
       <button class="hbtn" data-act="todo" title="To-dos" id="hTodo"></button>
       <button class="hbtn" data-act="talk" title="Votes and chat" id="hTalk"></button>
       <button class="hbtn" data-act="settings" title="Trip settings" id="hSet"></button>
@@ -3470,13 +3475,23 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='9cab9b749b52';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='3118a0c8d5b1';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
   if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
 }
 ACT.wpadd=wpAdd;
+
+// Install on phones: Android hands over its own install prompt; iPhone has none, so the button shows Safari's two steps
+const INST={ev:null,ios:/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)};
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function instBtn(){const b=$('#hInstall');if(!b)return;if(!b.firstChild)b.innerHTML=ic('download',15,2.4)+'<span>Install</span>';
+  b.classList.toggle('hide',installed()||!(INST.ev||INST.ios)||!matchMedia('(pointer:coarse)').matches)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;instBtn()});
+addEventListener('appinstalled',()=>{INST.ev=null;instBtn()});
+ACT.install=()=>{if(INST.ev){const e=INST.ev;INST.ev=null;e.prompt();e.userChoice.finally(instBtn);return}openModal('install')};
+instBtn();
 
 // phone keyboard: keep sheets above it
 if(window.visualViewport){const vv=visualViewport;const kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);kb()}
@@ -4813,6 +4828,8 @@ function renderModal(){const k=UI.modal;let h='';
     <div class="ilink">${ic('link',14)}<span>A link with the whole plan inside it</span><button class="sec sm" data-act="sharelink">Copy link</button></div>
     <div class="ilink">${ic('download',14)}<span>A file with everything, photos too</span><button class="sec sm" data-act="export">Save file</button><label class="sec sm" style="display:inline-flex;align-items:center;cursor:pointer">Open file<input type="file" accept=".json,application/json" class="hide" id="impf"></label></div>
     <div class="hint">${ic('info',13)}<span>${typeof SYNC!=='undefined'&&SYNC.on?(SYNC.ok===false?'Live sync is on, but the server can’t be reached right now: your changes are kept on this phone and sent when it’s back.':'Live sync is on: everyone’s changes reach the others within about 15 seconds. The link and the file still work as a backup.'):'Live sync between phones is ready but switched off until the backend is set up (see BACKEND.md in the repository). Until then, share with the link or the file: opening it merges the changes, newest edit wins.'}</span></div>`}
+  else if(k==='install'){h=`<div style="display:flex;align-items:center;gap:var(--sp-3)"><span class="mi" style="background:var(--accent-soft);color:var(--accent-ink)">${ic('download',16)}</span><b style="font-size:var(--fs-15)">Install on this iPhone</b><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
+    <ol class="isteps"><li>Tap Share <span class="iglyph">${ic('share',15,2.2)}</span> in Safari’s bar at the bottom, or beside the address in Chrome.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Trip from its icon: full screen, and it works offline.</li></ol>`}
   else if(k==='settings'){h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#F3F4F6">${ic('gear',16)}</span><b style="font-size:16px">Trip settings</b><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
     <div class="frow">${fd('Leave on (the one fixed date)',`<input type="date" data-s="start" value="${T.start}">`)}${fd('Budget each (COP)',`<input data-s="budget" value="${fmtN(T.budget)}">`)}${fd('A day, each',`<input data-s="dayBudget" value="${fmtN(T.dayBudget||450000)}">`)}</div>
     <div class="sl">Exchange rates · COP for 1 · ${FXL.at?'live '+new Date(FXL.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'saved'}</div><div class="frow">${Object.keys(T.rates).filter(c=>c!=='COP').map(c=>fd(`${c}${T.fxManual&&T.fxManual[c]&&FXL.rates[c]?`<button class="fxlive" data-act="fxlive" data-c="${c}" aria-label="Use the live ${c} rate">${ic('undo',11,2.4)} live</button>`:''}`,`<input data-rate="${c}" inputmode="decimal" value="${fmtRate(rate(c))}">`)).join('')}</div>

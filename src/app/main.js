@@ -196,6 +196,16 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
 }
 ACT.wpadd=wpAdd;
 
+// Install on phones: Android hands over its own install prompt; iPhone has none, so the button shows Safari's two steps
+const INST={ev:null,ios:/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)};
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function instBtn(){const b=$('#hInstall');if(!b)return;if(!b.firstChild)b.innerHTML=ic('download',15,2.4)+'<span>Install</span>';
+  b.classList.toggle('hide',installed()||!(INST.ev||INST.ios)||!matchMedia('(pointer:coarse)').matches)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;instBtn()});
+addEventListener('appinstalled',()=>{INST.ev=null;instBtn()});
+ACT.install=()=>{if(INST.ev){const e=INST.ev;INST.ev=null;e.prompt();e.userChoice.finally(instBtn);return}openModal('install')};
+instBtn();
+
 // phone keyboard: keep sheets above it
 if(window.visualViewport){const vv=visualViewport;const kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);kb()}
 document.addEventListener('pointerdown',e=>{if(UI.menu&&innerWidth<=820&&!e.target.closest('#menu,.tools'))ACT.menu()},true);
