@@ -211,7 +211,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     const ride=k?(k<2?{kind:'walk',b:'Walk from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`}:{kind:'ride',b:'DiDi from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)} · split by ${T.people.length}`}):null;
     hero=`<div class="tdhero" data-item="${next.id}"><div class="hph" ${th?`style="background-image:url('${esc(th)}')"`:''}><span class="hk">${tdKb(next.kind,30)}</span>${eachCost(next)?`<span class="hpr">${fmtN(eachCost(next))} <small>each</small></span>`:''}</div>
     <div class="hb"><div class="hrow"><b>${esc(next.title)}</b>${next.sub?`<small>${esc(next.sub)}</small>`:''}</div>
-    ${next.local?`<div class="zh"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></div>`:''}
+    ${next.local?`<button class="zh" data-act="driver" data-id="${next.id}"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></button>`:''}
     ${ride?`<div class="ride">${tdKb(ride.kind,28)}<div><b>${ride.b}</b><small>${ride.s}</small></div></div>`:''}
     <div class="tdacts">${next.lat?`<a class="btn s" href="${gm(next,ride&&ride.kind==='walk')}" target="_blank" rel="noopener">${ic('nav',14)} Directions</a>${c&&c.country!=='Japan'?`<a class="btn s" href="${am(next)}" target="_blank" rel="noopener">${ic('pin',14)} Amap</a>`:''}`:''}<button class="btn g" data-act="tdone2" data-id="${next.id}">${ic('check',15,2.6)} Done</button></div></div></div>`}
   const cal=dayCal(its,null,live?nm:null);
@@ -221,7 +221,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const nx=next&&next.lat?next:null;
   el.innerHTML=`${pills}<div class="dhd"><h2>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h2><div class="dsub">${esc(dayLabel(d))}</div>
     <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
-  ${its.length?stopList(its):`<div class="dempty">Nothing planned yet.</div>`}
+  ${its.length?stopList(its):`<div class="dempty">Nothing planned yet.</div>`}${dayExtras(d)}
   <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
   <label class="dadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}: “Lunch 80 CNY 13:00”"></label>`;
   centerPill(el)}

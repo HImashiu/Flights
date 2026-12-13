@@ -75,8 +75,9 @@ const RT={ws:null,ref:0,hb:null,joined:false,back:1000,topic:'realtime:trip-'+SY
     ws.onopen=()=>{RT.back=1000;RT.send(RT.topic,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}});
       clearInterval(RT.hb);RT.hb=setInterval(()=>RT.send('phoenix','heartbeat',{}),25000)};
     ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.topic!==RT.topic)return;
-      if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok')RT.joined=true;
-      else if(m.event==='broadcast'&&m.payload&&m.payload.event==='changed'){clearTimeout(RT.pt);RT.pt=setTimeout(()=>SYNC.pull(),150)}};
+      if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'){RT.joined=true;if(typeof hereSend==='function')setTimeout(hereSend,500)}
+      else if(m.event==='broadcast'&&m.payload&&m.payload.event==='changed'){clearTimeout(RT.pt);RT.pt=setTimeout(()=>SYNC.pull(),150)}
+      else if(m.event==='broadcast'&&m.payload&&m.payload.event==='here'&&typeof hereGot==='function')hereGot(m.payload.payload)};
     ws.onclose=()=>{clearInterval(RT.hb);RT.ws=null;RT.joined=false;setTimeout(()=>RT.start(),RT.back);RT.back=Math.min(RT.back*2,30000)}},
   send(topic,event,payload){const ws=RT.ws;if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++RT.ref)}))},
   nudge(){RT.send(RT.topic,'broadcast',{type:'broadcast',event:'changed',payload:{at:Date.now()}})}};

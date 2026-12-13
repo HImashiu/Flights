@@ -14,11 +14,18 @@ function addLink(link,o={}){link=link.trim().replace(/[).,]+$/,'');if(T.items.so
   change(()=>T.items.push(it),{text:'shared a '+siteOf(link)+' link',ref:it.id});toast('Saved to the Inbox',true);unfurl(it.id);return it}
 // the link's own title, picture and caption, read by the unfurl function; a link alone still works when that fails
 async function unfurl(id){const i=T.items.find(x=>x.id===id);if(!i||!i.link)return;
-  try{const r=await fetch(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link),{headers:FN_H});if(!r.ok)return;const j=await r.json();const x=T.items.find(y=>y.id===id);if(!x)return;
+  // the site's own oEmbed first where it allows the page to ask (YouTube, TikTok), then the unfurl function for the rest
+  const OE={YouTube:'https://www.youtube.com/oembed?format=json&url=',TikTok:'https://www.tiktok.com/oembed?url='};
+  const get=async()=>{const oe=OE[siteOf(i.link)];if(oe)try{const r=await fetch(oe+encodeURIComponent(i.link));if(r.ok){const o=await r.json();return {title:o.title,image:o.thumbnail_url,author:o.author_name,provider:o.provider_name}}}catch(e){}
+    const r=await fetch(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link),{headers:FN_H});return r.ok?r.json():null};
+  try{const j=await get();if(!j)return;const x=T.items.find(y=>y.id===id);if(!x)return;if(siteOf(x.link)==='TikTok'&&j.title&&!x.sub){j.caption=j.title;j.title=(j.author?j.author+' on TikTok':'TikTok video')}
     change(()=>{if(j.title)x.title=String(j.title).slice(0,120);if(j.caption&&!x.sub)x.sub=String(j.caption).slice(0,240);if(j.image&&!(x.photos||[]).length)x.photos=[j.image];if(j.author)x.author=String(j.author).slice(0,60);if(j.provider)x.site=String(j.provider).slice(0,30)},{text:'read the link '+(j.title||'')})}catch(e){}}
 function openInbox(){UI.scope='inbox';if(innerWidth<=820){UI.tab='plan';mobileTab()}else UI.open=true;UI.menu=false;render()}
 
 // ---- the board ----
+// the city a post is about: the one it was given, else the first trip city its words or its places name
+function ibCity(i,cs){if(i.city)return cityById(i.city);const txt=[i.title,i.sub,i.author,...(i.found||[]).filter(f=>!f.skip).map(f=>f.c)].join(' ').toLowerCase();
+  let best=null,at=1e9;for(const c of cs)for(const w of c.name.toLowerCase().split(/ · | and /)){const k=txt.indexOf(w.trim());if(k>=0&&k<at){at=k;best=c}}return best}
 function inboxBoard(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const cs=T.cities.filter(c=>!c.travel&&!c.open);
   const head=`<div class="ibhead"><div class="qin"><input id="ibin" placeholder="Paste a link from TikTok, Instagram, YouTube, Xiaohongshu…" aria-label="Paste a link"><button class="qmic" data-act="ibadd" aria-label="Save the link">${ic('plus',14,2.6)}</button></div>
     <button class="ghostb" data-act="askloc">${ic('users',14,2.2)} Ask a local</button></div>`;
@@ -28,8 +35,8 @@ function inboxBoard(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const 
       <div class="ictx"><b>${esc(i.title)}</b><small>${guest?'Tip from '+esc(i.by.slice(6)):esc(i.site||siteOf(i.link||''))+(i.author?' · '+esc(i.author):'')+' · shared by '+(i.by===ME?'you':esc(pname(i.by)))}</small>${i.sub?`<small class="ibsub">${esc(i.sub)}</small>`:''}</div>
       ${F.length?`<div class="ibfound"><div class="sl">Places in this ${ytId(i.link)||/tiktok|douyin|bilibili/.test(i.link||'')?'video':'post'}</div>${F.map((f,k)=>`<div class="ibf"><span class="ibat">${f.at?esc(f.at):''}</span><span class="ibfn"><b>${esc(f.n)}</b>${f.c?`<small>${esc(f.c)}</small>`:''}</span><button class="chip" data-act="ibfadd" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">${ic('plus',12,2.6)} Add</button><button class="chip" data-act="ibfskip" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">Skip</button></div>`).join('')}</div>`:
         (i.link&&!guest&&!i.read?`<div class="ibfound"><small class="ibwait">Places in it are read on the next run of the video reader</small></div>`:'')}
-      <div class="icput">${cs.slice(0,6).map(c=>`<button data-act="ibkeep" data-id="${i.id}" data-c="${c.id}" title="Keep as an idea for ${esc(c.name)}"><i style="background:${c.color}"></i>${esc(c.name.split(' · ')[0])}</button>`).join('')}<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button><button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
-  return `<div class="iboard">${head}<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards">${L.map(card).join('')}</div></section></div>`}
+      <div class="icput">${(()=>{const g=ibCity(i,cs);return g?`<button data-act="ibkeep" data-id="${i.id}" data-c="${g.id}"><i style="background:${g.color}"></i>Keep for ${esc(g.name.split(' · ')[0])}</button><button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button>`:`<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep in Ideas</button>`})()}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
+  return `<div class="iboard">${head}<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards ibcards">${L.map(card).join('')}</div></section></div>`}
 
 // ---- tips from someone who knows the place: ?guest opens a small form instead of the planner ----
 function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('guest'))return false;document.body.classList.add('guestm');
@@ -46,6 +53,11 @@ function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('gues
     const it=newItem({kind:'place',title:n,sub:el.querySelector('#gq_y').value.trim(),city:el.querySelector('#gq_c').value||null,link:l||undefined,inbox:1,src:'guest',by:'guest:'+by});
     change(()=>T.items.push(it),{text:by+' sent a tip: '+n});if(typeof SYNC!=='undefined'&&SYNC.flush)SYNC.flush();
     el.querySelector('#gq_ok').textContent='Sent. Thank you, '+by+'. Add another?';['#gq_n','#gq_y','#gq_l'].forEach(s=>dissolve(el.querySelector(s)))};
+  // the trip arrives from the server a moment later on a guest's phone: refresh the cities when it does
+  let sig='';const fill=()=>{const cs=T.cities.filter(c=>!c.travel&&!c.open),k=cs.map(c=>c.id).join();if(k===sig)return;sig=k;const sel=el.querySelector('#gq_c'),v=sel.value;
+    sel.innerHTML=cs.map(c=>`<option value="${c.id}">${esc(c.name.split(' · ')[0])}</option>`).join('')+'<option value="">Somewhere else</option>';if([...sel.options].some(o=>o.value===v))sel.value=v;
+    el.querySelector('.gfs').textContent=`${T.people.map(p=>p.name).join(', ')} are going to ${[...new Set(cs.map(c=>c.name.split(' · ')[0]))].join(', ')} in July. Your tip goes straight to their trip.`};
+  fill();const tm=setInterval(fill,1000);setTimeout(()=>clearInterval(tm),30000);
   return true}
 
 // ---- what's this: a photo of a building or a dish, named and explained ----
@@ -60,7 +72,7 @@ async function whatsThis(file){UI.form.wtBusy=1;UI.form.wt=null;render();
     const body={image:d.split(',')[1]};const pos=await new Promise(ok=>{if(!navigator.geolocation)return ok(null);navigator.geolocation.getCurrentPosition(p=>ok(p.coords),()=>ok(null),{timeout:4000,maximumAge:6e5})});
     if(pos)Object.assign(body,{lat:pos.latitude,lon:pos.longitude});UI.form.wtLL=pos?[pos.latitude,pos.longitude]:null;
     const r=await fetch(FN_BASE+'/whatsthis',{method:'POST',headers:{...FN_H,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({error:r.status===404?'needs the AI key':'The server did not answer'}));
-    UI.form.wt=r.ok?j:{error:j.error||'The server did not answer'}}catch(e){UI.form.wt={error:navigator.onLine?'The server did not answer':'No connection right now'}}
+    UI.form.wt=r.ok?j:{error:j.error||'The server did not answer'}}catch(e){UI.form.wt={error:navigator.onLine?'needs the AI key':'No connection right now. Try again when you have signal.'}}
   UI.form.wtBusy=0;render()}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.actChange==='wtfile'&&t.files&&t.files[0])whatsThis(t.files[0])});
 

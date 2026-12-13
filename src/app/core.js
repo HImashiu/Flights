@@ -133,7 +133,7 @@ let saveTimer=null;
 // Each synced thing carries its own edit time, so a merge keeps the newer copy of every item, city list or
 // setting instead of trusting whichever whole trip was saved last. stampTrip() finds what changed since the
 // last save by comparing each part to what it was then.
-const STAMP_LISTS=['items','todos','drawings','notes'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK','covers'];
+const STAMP_LISTS=['items','todos','drawings','notes'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK','covers','decided'];
 let STAMPS=null;
 function stampSnap(t){const m=new Map();for(const k of STAMP_LISTS)for(const x of t[k]||[])if(x&&x.id){const{u,...r}=x;m.set(k+':'+x.id,JSON.stringify(r))}
   for(const k of STAMP_KEYS)if(t[k]!==undefined)m.set('$'+k,JSON.stringify(t[k]));return m}

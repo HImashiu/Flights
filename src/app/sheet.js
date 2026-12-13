@@ -88,7 +88,7 @@ function balances(){const bal={};T.people.forEach(p=>bal[p.id]={paid:0,share:0})
   return {net,moves}}
 function sheetPerson(){const {net,moves}=balances();let h=`<div class="pv"><div class="segs"><button class="${UI.pmode!=='mine'?'on':''}" data-act="pmode" data-m="pot">Shared pot</button><button class="${UI.pmode==='mine'?'on':''}" data-act="pmode" data-m="mine">Mine</button></div>`;
   if(UI.pmode==='mine'){const mine=T.items.filter(i=>inPlan(i)&&sharers(i).includes(ME));const own=mine.filter(i=>i.who&&i.who.length===1);const te=tripEach();
-    h+=`<div class="sl">${esc(pname(ME))} · budget ${fmtN(T.budget)}</div><div class="pbud">${av(ME,22)}<span class="tbar"><i style="width:${clamp(te.total/T.budget*100,0,100)}%"></i></span><b>${fmtN(te.total)}</b></div>
+    h+=`<div class="sl">${esc(pname(ME))} · budget ${fmtN(T.budget)}</div><div class="pbud">${av(ME,22)}<span class="tbar"><i style="width:${clamp(te.total/T.budget*100,0,100)}%"></i></span><b>${fmtN(te.total)}</b></div>${myLimitRows()}
     <div class="sl">Only mine</div>${own.length?own.map(i=>itemRow(i,1)).join(''):'<div class="k">Nothing only for you yet. Open an item and untick the others under “Who”.</div>'}
     <div class="hint">${ic('info',13)}<span>“Mine” is your share of everything in the plan plus things only you pay for. Switch who you are in Who’s going.</span></div></div>`;return h}
   h+=`<div class="sl">Paid so far</div>`+net.map(x=>`<div class="prow">${av(x.id,28)}<div><b>${esc(pname(x.id))}</b><small>paid ${fmtN(x.paid)} · share ${fmtN(x.share)}</small></div><span style="color:${x.v>1?'#15803D':x.v<-1?'#B91C1C':'#6b7280'}">${x.v>1?'gets back '+fmtN(x.v):x.v<-1?'owes '+fmtN(-x.v):'even'}</span></div>`).join('');
