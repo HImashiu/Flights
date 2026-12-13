@@ -1,0 +1,90 @@
+# AGENTS.md: start here
+
+Notes for any AI agent (Claude, Codex, Cursor…) or developer picking up this repo. Read this first, then
+`docs/WORKLOG.md` (what was asked and done, in order) and `docs/design/canvas/README.md` (the design boards).
+
+## What this is
+
+A shared trip planner for three people, Angy (A), Juan (B) and Dani (C), going Bogotá → China → Japan → Bogotá,
+**Sun 4 Jul – Mon 19 Jul 2027**.
+
+- Live: https://himashiu.github.io/Flights/ (GitHub Pages, branch `main`, served from the repo root).
+- Old first version: https://himashiu.github.io/Flights/classic.html (built from `src/template.html`).
+- Shared data: Supabase project `cuiutfjnqqoczwhvteyk`, table `trips`, row id `china-japan-2027` (see `docs/BACKEND.md`,
+  `supabase/schema.sql`). Every phone keeps a copy in localStorage (`trip-planner-v2`) and syncs live.
+- Why it exists and the product ideas: `docs/PHILOSOPHY.md`.
+
+## Build, run, ship
+
+```bash
+python3 build.py                                  # inlines src/app/* into index.html (and src/template.html into classic.html)
+python3 -m http.server 8765                       # then open http://localhost:8765/
+for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file per call: several at once only checks the first
+```
+
+- **Always edit `src/app/*`, never `index.html` directly**: it is generated.
+- **Bump `CACHE` in `sw.js`** (`trip-vNN`) on every deploy, or phones keep the old build.
+- Commit as `HImashiu <HImashiu@users.noreply.github.com>`. Push to `main` = deploy.
+- Tests: `tests/e2e/` (Playwright). See `tests/e2e/README.md`. Run the set after any change; each prints `no errors`.
+
+## Files
+
+| File | What lives there |
+|---|---|
+| `src/app/shell.html` | Page skeleton |
+| `src/app/app.css` | All styles (PC + phone; phone rules under `@media (max-width:760px)`) |
+| `src/app/core.js` | Data model, seed trip, `load`/`save`, `change()` (undoable edit + sync), costs (`eachCost`, `inPlan`, `isChosen`), days (`cityStarts`, `cityOnDay`, `dayOfItem`, `placeOnDay`), `mergeTickets()` |
+| `src/app/main.js` | Startup, `render()`, tabs, phone layout, loads `data/*.json` |
+| `src/app/map.js`, `mapstyle.js`, `anim.js` | Trip map: land, rail lines, flight/train routes, tags with tails, moving vehicles |
+| `src/app/city.js` | Street map of a city (OpenStreetMap), walks, rides between stops |
+| `src/app/itin.js` | Itinerary: Day / Week / City / Trip views, day strip, timeline (`tX`/`xT`, `ixW`, lanes, drag, pinch zoom), travel-day card |
+| `src/app/sheet.js` | Trip sheet: costs by day / place / kind / person, budgets, settle up, Table view |
+| `src/app/panels.js` | Add panels: flight form (`fPts`, `fPlan`, `fsave`, `fEditOpen`), train, stay, place, photos, to-do; `tkCard` ticket card; airport data `AP`, time zones `fTz` |
+| `src/app/views.js` | Item editor, Day view stop list, popups, photos |
+| `src/app/explore.js`, `guide.js` | Explore photo wall and the city guide (data: `data/explore.json`, `data/guide.json`) |
+| `src/app/share.js` | Share link / file, Supabase live sync (`syncMerge`) |
+| `src/app/ref.js` | Train fare tables (China, Japan) |
+| `src/app/icons.js` | Line icons (`ic(name,size,stroke)`) |
+| `data/` | `ap.json` airports, `rail.json` rail tracks (OSM), `explore.json`, `guide.json` |
+| `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py` |
+| `docs/design/` | The design canvases (HTML boards). See its README |
+
+## Data model (`T`, the trip)
+
+- `T.start` `'2027-07-04'`, `T.people` A/B/C, `T.rates` currency → COP, `T.currency` `'COP'`.
+- `T.cities[]`: `{id,name,country,lat,lon,nights,color}`. Special ones: `travel:true` (a travel day, e.g. "Bogotá → Paris → Beijing"),
+  `open:true` (open days with no city yet), `fixed:true` (first/last). The day of a city comes from the nights of the ones before it
+  (`cityStarts()`).
+- `T.items[]`: `{id,kind,title,city,day,dOff,t:'HH:MM',dur:min,price,cur,per:'each'|'total',status,who,by,at,votes,comments,photos,grp,alt}`.
+  Kinds: `flight`, `train`, `stay`, `place`, `food`, `walk`, `ride`, `idea`, `shop`, `photo`.
+  - `grp`/`alt`: options for the same slot (A/B/C rows); `T.choice[grp]` is the picked one.
+  - **A flight with stops is ONE item** (since commit `391fa80`): `from`/`to` = first/last airport, `t` = first departure, `dur` = door to
+    door, `stops:[{ap,arr,dep,dArr,dDep}]` (local times, day offsets from departure), `fnos:[…]`, one `price`. Older split legs are joined
+    by `mergeTickets()` in `core.js` on load and after sync.
+- `T.todos`, `T.drawings`, `T.notes`, `T.food`, `T.stayRate`, `T.activity`.
+
+Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeOnDay`, `dayOfItem`, `cityStarts`, `cityOnDay`, `eachCost`,
+`groupItems`, `altsOf`, `fmtN`/`fmtK`, `fmtDay`, `toMin`/`toHHMM`, `durTxt`, `fTz(code,day)`, `apCity`, `fPlan`, `tkCard`, `toast`, `ic`.
+
+## The owner's rules (they have said these many times)
+
+- **Reuse the existing UI elements and graphic language.** Ticket cards for flights and trains, pills, the day strip, the city colours.
+  Don't start new looks from zero.
+- **No AI look:** no grey explanatory subtitles, no emojis, no dashed boxes, no floating elements, no filler text.
+- **Phone must match PC**, only smaller. No visible scrollbars.
+- Smooth: drags and pinch zoom must not jitter. Polish small details (alignment, contrast, spacing).
+- The Explore guide never adds things to the trip by itself.
+- They want it finished and live: implement, test, push. Don't ask for permission on routine choices.
+
+## Secrets and privacy
+
+- The SerpApi key lives only in the GitHub repo secret `SERPAPI_KEY`. Never write a key into the repo, a commit or a log.
+- Don't put anyone's email or personal details in the repo or in requests to outside services.
+- Do not touch other Supabase projects in the same account (e.g. the unrelated "ddes-panel").
+
+## Open work
+
+1. Map: lines drift from the map while panning zoomed out; the plane should land exactly at the station/airport.
+2. Ferry route path on hover; rides panel improvements.
+3. Guide places: real photos and prices.
+4. Audit and polish the whole site.

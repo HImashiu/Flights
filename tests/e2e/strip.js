@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const m=await b.newPage({...devices['Pixel 7']});m.on('pageerror',e=>errs.push(e.message));await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
+await m.evaluate(()=>{document.querySelector('[data-tab=plan]').click()});await m.waitForTimeout(600);
+await m.evaluate(()=>{UI.scope='week';UI.win=[6,10];UI.day=8;render()});await m.waitForTimeout(600);
+let k=await m.locator('#scrub').boundingBox();await m.screenshot({path:'shots/s_ph.png',clip:{x:0,y:k.y-6,width:412,height:k.height+12}});
+await m.evaluate(()=>{UI.scope='trip';render()});await m.waitForTimeout(600);k=await m.locator('.rstrip').boundingBox();await m.screenshot({path:'shots/s_ph2.png',clip:{x:0,y:k.y,width:412,height:k.height}});
+const d=await b.newPage({viewport:{width:1440,height:900}});d.on('pageerror',e=>errs.push(e.message));await d.goto('http://localhost:8765/');await d.waitForTimeout(2500);
+await d.evaluate(()=>{UI.open=true;UI.scope='week';UI.win=[3,4];UI.day=4;render()});await d.waitForTimeout(600);k=await d.locator('#scrub').boundingBox();
+await d.screenshot({path:'shots/s_pc.png',clip:{x:k.x-10,y:k.y-6,width:k.width+20,height:k.height+12}});
+console.log(errs.length?errs:'no errors');await b.close()})();

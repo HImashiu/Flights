@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="./support.js"></script></head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div style="width:1440px;height:1000px;background:#F4F1EC;font-family:Inter,system-ui,sans-serif;color:#111827;position:relative">
+
+<div style="position:absolute;left:60px;top:40px;width:390px;font-size:22px;font-weight:700">A · Ledger</div>
+<div style="position:absolute;left:525px;top:40px;width:390px;font-size:22px;font-weight:700">B · Day cards</div>
+<div style="position:absolute;left:990px;top:40px;width:390px;font-size:22px;font-weight:700">C · Split grid</div>
+
+<!-- ============ A LEDGER ============ -->
+<div style="position:absolute;left:60px;top:100px;width:390px;height:844px;background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 1px 0 #E5E0D8">
+  <div style="height:44px"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:0 18px">
+    <div style="font-size:24px;font-weight:800;letter-spacing:-0.5px">Trip sheet</div>
+    <button style="width:40px;height:40px;border:0;border-radius:20px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+  <div style="margin:14px 18px 0;padding:16px;border-radius:18px;background:#111827;color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:30px;font-weight:800;letter-spacing:-0.8px">2,300,000</div>
+      <div style="font-size:13px;font-weight:600;color:#D1D5DB">COP</div>
+    </div>
+    <div style="display:flex;gap:18px;margin-top:10px;font-size:13px;font-weight:600">
+      <div><span style="color:#9CA3AF">Each </span>766,667</div>
+      <div><span style="color:#9CA3AF">Booked </span>0 of 2</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button style="height:30px;padding:0 12px;border:0;border-radius:15px;background:#F97316;color:#fff;font:600 13px Inter,sans-serif">1 to price</button>
+      <button style="height:30px;padding:0 12px;border:0;border-radius:15px;background:#374151;color:#fff;font:600 13px Inter,sans-serif">2 to book</button>
+    </div>
+  </div>
+  <div style="display:flex;margin:14px 18px 0;background:#F3F4F6;border-radius:12px;padding:3px">
+    <button style="flex:1;height:32px;border:0;border-radius:10px;background:#fff;font:700 13px Inter,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.08)">Day</button>
+    <button style="flex:1;height:32px;border:0;border-radius:10px;background:none;font:600 13px Inter,sans-serif;color:#4B5563">Place</button>
+    <button style="flex:1;height:32px;border:0;border-radius:10px;background:none;font:600 13px Inter,sans-serif;color:#4B5563">Kind</button>
+    <button style="flex:1;height:32px;border:0;border-radius:10px;background:none;font:600 13px Inter,sans-serif;color:#4B5563">Person</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin:20px 18px 8px">
+    <div style="font-size:15px;font-weight:800">Sun 4 Jul <span style="color:#9CA3AF;font-weight:600">· Day 1</span></div>
+    <div style="font-size:15px;font-weight:700">2,300,000</div>
+  </div>
+  <div style="margin:0 18px;border-top:1px solid #F0EDE8">
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0EDE8">
+      <div style="width:38px;height:38px;border-radius:12px;background:#DBEAFE;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:700">Bogotá → Paris</div>
+        <div style="font-size:13px;color:#6B7280;margin-top:2px">07:10 · Air France</div>
+      </div>
+      <div style="font-size:15px;font-weight:700">2,300,000</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0EDE8">
+      <div style="width:38px;height:38px;border-radius:12px;background:#DBEAFE;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:700">Paris → Beijing</div>
+        <div style="font-size:13px;color:#6B7280;margin-top:2px">21:40</div>
+      </div>
+      <button style="height:30px;padding:0 12px;border:0;border-radius:15px;background:#FFEDD5;color:#C2410C;font:700 13px Inter,sans-serif">Add price</button>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 18px 0;padding:14px 16px;border-radius:14px;background:#F7F5F1">
+    <div>
+      <div style="font-size:15px;font-weight:700">Mon 5 – Fri 9 Jul</div>
+      <div style="font-size:13px;color:#6B7280;margin-top:2px">5 open days · Beijing</div>
+    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+  </div>
+</div>
+
+<!-- ============ B DAY CARDS ============ -->
+<div style="position:absolute;left:525px;top:100px;width:390px;height:844px;background:#F4F1EC;border-radius:36px;overflow:hidden;box-shadow:0 1px 0 #E5E0D8">
+  <div style="height:44px"></div>
+  <div style="padding:0 18px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:13px;font-weight:600;color:#6B7280">Plan · COP</div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-0.8px">2,300,000</div>
+    </div>
+    <button style="width:40px;height:40px;border:0;border-radius:20px;background:#111827;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+  <div style="margin:12px 18px 0;display:flex;height:10px;border-radius:5px;overflow:hidden;background:#E5E0D8">
+    <div style="width:62%;background:#3B82F6"></div>
+    <div style="width:4%;background:#F97316"></div>
+  </div>
+  <div style="display:flex;gap:14px;margin:8px 18px 0;font-size:12px;font-weight:600;color:#374151">
+    <div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:4px;background:#3B82F6"></span>Flights</div>
+    <div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:4px;background:#F97316"></span>Not priced</div>
+    <div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:4px;background:#E5E0D8"></span>Still open</div>
+  </div>
+  <div style="display:flex;gap:6px;margin:16px 0 0;padding:0 18px;overflow:hidden">
+    <button style="flex:none;width:48px;height:62px;border:0;border-radius:14px;background:#111827;color:#fff;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-weight:600;color:#9CA3AF">Sun</span><span style="font-size:18px">4</span><span style="width:16px;height:3px;border-radius:2px;background:#3B82F6"></span></button>
+    <button style="flex:none;width:48px;height:62px;border:0;border-radius:14px;background:#fff;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-weight:600;color:#6B7280">Mon</span><span style="font-size:18px">5</span><span style="width:16px;height:3px"></span></button>
+    <button style="flex:none;width:48px;height:62px;border:0;border-radius:14px;background:#fff;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-weight:600;color:#6B7280">Tue</span><span style="font-size:18px">6</span><span style="width:16px;height:3px"></span></button>
+    <button style="flex:none;width:48px;height:62px;border:0;border-radius:14px;background:#fff;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-weight:600;color:#6B7280">Wed</span><span style="font-size:18px">7</span><span style="width:16px;height:3px"></span></button>
+    <button style="flex:none;width:48px;height:62px;border:0;border-radius:14px;background:#fff;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-weight:600;color:#6B7280">Thu</span><span style="font-size:18px">8</span><span style="width:16px;height:3px"></span></button>
+    <button style="flex:none;width:48px;height:62px;border:0;border-radius:14px;background:#fff;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-weight:600;color:#6B7280">Fri</span><span style="font-size:18px">9</span><span style="width:16px;height:3px"></span></button>
+  </div>
+  <div style="margin:16px 14px 0;background:#fff;border-radius:20px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:17px;font-weight:800">Day 1 · Sun 4 Jul</div>
+      <div style="font-size:15px;font-weight:700">2,300,000</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:14px;align-items:stretch">
+      <div style="width:44px;font-size:13px;font-weight:700;color:#374151;padding-top:2px">07:10</div>
+      <div style="flex:1;border-radius:14px;background:#EFF6FF;padding:12px">
+        <div style="display:flex;justify-content:space-between"><div style="font-size:15px;font-weight:700">Bogotá → Paris</div><div style="font-size:14px;font-weight:700">2.3M</div></div>
+        <div style="font-size:13px;color:#1D4ED8;margin-top:3px;font-weight:600">Flight · 10h 30m</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:10px">
+      <div style="width:44px;font-size:13px;font-weight:700;color:#374151;padding-top:2px">21:40</div>
+      <div style="flex:1;border-radius:14px;background:#EFF6FF;padding:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:15px;font-weight:700">Paris → Beijing</div><button style="height:26px;padding:0 10px;border:0;border-radius:13px;background:#F97316;color:#fff;font:700 12px Inter,sans-serif">Price</button></div>
+        <div style="font-size:13px;color:#1D4ED8;margin-top:3px;font-weight:600">Flight · lands Mon 14:55</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin:10px 14px 0;background:#fff;border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:17px;font-weight:800">Day 2 · Mon 5 Jul</div>
+      <div style="font-size:13px;color:#6B7280;margin-top:3px">Beijing</div>
+    </div>
+    <button style="height:34px;padding:0 14px;border:0;border-radius:17px;background:#F3F4F6;font:700 13px Inter,sans-serif">Plan it</button>
+  </div>
+  <div style="margin:10px 14px 0;background:#fff;border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:17px;font-weight:800">Day 3 · Tue 6 Jul</div>
+      <div style="font-size:13px;color:#6B7280;margin-top:3px">Beijing</div>
+    </div>
+    <button style="height:34px;padding:0 14px;border:0;border-radius:17px;background:#F3F4F6;font:700 13px Inter,sans-serif">Plan it</button>
+  </div>
+</div>
+
+<!-- ============ C SPLIT GRID ============ -->
+<div style="position:absolute;left:990px;top:100px;width:390px;height:844px;background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 1px 0 #E5E0D8">
+  <div style="height:44px"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px">
+    <div style="display:flex;background:#F3F4F6;border-radius:12px;padding:3px">
+      <button style="height:32px;padding:0 12px;border:0;border-radius:10px;background:#fff;font:700 13px Inter,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.08)">Day</button>
+      <button style="height:32px;padding:0 12px;border:0;border-radius:10px;background:none;font:600 13px Inter,sans-serif;color:#4B5563">Place</button>
+      <button style="height:32px;padding:0 12px;border:0;border-radius:10px;background:none;font:600 13px Inter,sans-serif;color:#4B5563">Kind</button>
+    </div>
+    <button style="width:40px;height:40px;border:0;border-radius:20px;background:#111827;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+  <div style="display:flex;margin:16px 16px 0;font-size:12px;font-weight:700;color:#6B7280;padding:0 0 8px;border-bottom:1px solid #E5E7EB">
+    <div style="flex:1">Item</div>
+    <div style="width:52px;text-align:right">Angy</div>
+    <div style="width:52px;text-align:right">Juan</div>
+    <div style="width:52px;text-align:right">Dani</div>
+  </div>
+  <div style="margin:0 16px">
+    <div style="display:flex;align-items:center;padding:10px 0 6px;font-size:13px;font-weight:800">
+      <div style="flex:1">Sun 4 Jul</div>
+      <div style="font-weight:700">2.3M</div>
+    </div>
+    <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:14px">
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:4px;background:#3B82F6;flex:none"></span><span style="font-weight:600">Bogotá → Paris</span></div>
+      <div style="width:52px;text-align:right;font-weight:600">767k</div>
+      <div style="width:52px;text-align:right;font-weight:600">767k</div>
+      <div style="width:52px;text-align:right;font-weight:600">767k</div>
+    </div>
+    <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:14px">
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:4px;background:#3B82F6;flex:none"></span><span style="font-weight:600">Paris → Beijing</span></div>
+      <button style="width:156px;height:28px;border:0;border-radius:8px;background:#FFEDD5;color:#C2410C;font:700 12px Inter,sans-serif">Add price</button>
+    </div>
+    <div style="display:flex;align-items:center;padding:14px 0 6px;font-size:13px;font-weight:800;color:#9CA3AF">
+      <div style="flex:1">Mon 5 – Fri 9 Jul · open</div>
+      <div>0</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#111827;color:#fff;padding:14px 16px 30px">
+    <div style="display:flex;font-size:12px;font-weight:600;color:#9CA3AF">
+      <div style="flex:1">Total COP</div>
+      <div style="width:52px;text-align:right">Angy</div>
+      <div style="width:52px;text-align:right">Juan</div>
+      <div style="width:52px;text-align:right">Dani</div>
+    </div>
+    <div style="display:flex;font-size:15px;font-weight:800;margin-top:4px">
+      <div style="flex:1">2,300,000</div>
+      <div style="width:52px;text-align:right">767k</div>
+      <div style="width:52px;text-align:right">767k</div>
+      <div style="width:52px;text-align:right">767k</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button style="height:28px;padding:0 12px;border:0;border-radius:14px;background:#F97316;color:#fff;font:600 12px Inter,sans-serif">1 to price</button>
+      <button style="height:28px;padding:0 12px;border:0;border-radius:14px;background:#374151;color:#fff;font:600 12px Inter,sans-serif">2 to book</button>
+    </div>
+  </div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>class Component extends DCLogic { renderVals(){return {}} }</script>
+</body></html>

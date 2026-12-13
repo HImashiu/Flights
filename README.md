@@ -4,6 +4,9 @@ A shared planner for the China + Japan trip (leaving Bogotá Sun 4 Jul 2027): a 
 an itinerary you edit by dragging, and a trip sheet that adds up what each person pays.
 Live at https://himashiu.github.io/Flights/ · the first planner is still at `classic.html`.
 
+**For AI agents and developers:** start with [AGENTS.md](AGENTS.md) (build, data model, rules, open work), then
+[docs/WORKLOG.md](docs/WORKLOG.md) (everything asked and built) and [docs/design/canvas/](docs/design/canvas/README.md) (the design boards).
+
 ## How it works
 
 - **Map**: cities in order, trains along the real rail tracks (orange), flights (dashed blue). Click a
@@ -11,7 +14,7 @@ Live at https://himashiu.github.io/Flights/ · the first planner is still at `cl
   leave notes and add photos with the tools on the left. Click a city's *Open the city* for a street map
   (OpenStreetMap) of the day, with walk / DiDi / metro between stops and their cost.
 - **Add** (the + button): type anything ("Hotpot 150 CNY D6 19:30", a link), say it with the mic, or open
-  Flight (stops, fetched Google Flights fares, LifeMiles), Train (China/Japan/Spain fares, same ticket
+  Flight (stops saved as one booking with one price, fetched Google Flights fares, LifeMiles), Train (China/Japan/Spain fares, same ticket
   cards), Stay (propose, vote, choose), Place (Wikipedia places nearby, with photos), Photos, To-do.
 - **Itinerary** (bottom): Day / Week / City / Trip. Drag items between days and times, drag the end to
   make them longer, click to edit everything. Rows marked B / C are options: click one to make it the plan.
@@ -21,8 +24,6 @@ Live at https://himashiu.github.io/Flights/ · the first planner is still at `cl
 - **Trip sheet** (right): by place, day, kind or person, with budgets, a shared pot or "Mine", food as a
   daily allowance or meal by meal, and who owes whom. Hover anything in the itinerary or on the map to see
   its details here.
-- **Today** (and the phone's Today tab): the next stop, directions (Google Maps, Amap), the name in
-  Chinese for drivers, the day's list. Works offline once opened.
 - **Sharing**: the people button → copy a link with the whole plan, or save/open a file. Opening a shared
   copy merges it. Live sync between phones is on (Supabase): see `docs/BACKEND.md`.
 

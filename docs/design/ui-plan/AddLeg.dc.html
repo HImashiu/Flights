@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a leg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#13836d}a:hover{color:#0f705d}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:440px;height:860px;box-sizing:border-box;background:#f3f4f4;font-family:Inter,system-ui,sans-serif;color:#16191a;font-size:14px;line-height:1.4;padding:20px">
+  <form style="background:#fff;border-radius:20px;box-shadow:0 12px 40px rgba(20,30,35,.16);padding:20px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center">
+      <b style="font-size:18px;font-weight:600">Add a leg</b>
+      <a href="Main.dc.html" aria-label="Close" style="margin-left:auto;width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#5f676b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+
+    <div style="display:flex;gap:6px" role="group" aria-label="Type">
+      <button type="button" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid #dcf2ec;background:#dcf2ec;color:#0b5a4b;font-weight:500">Flight</button>
+      <button type="button" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid #cfd4d6;background:#fff;color:#3d4447;font-weight:500">High-speed train</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">From<input value="BOG" style="height:44px;border-radius:12px;border:1px solid transparent;background:#f0f2f2;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"><span style="font-weight:400">Bogotá, Colombia</span></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">To<input value="MAD" style="height:44px;border-radius:12px;border:1px solid #13836d;box-shadow:0 0 0 3px rgba(19,131,109,.15);background:#fff;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"><span style="font-weight:400">Madrid, Spain</span></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">Date<input placeholder="dd/mm/yyyy" style="height:44px;border-radius:12px;border:1px solid transparent;background:#f0f2f2;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">Flight #<input placeholder="AV26" style="height:44px;border-radius:12px;border:1px solid transparent;background:#f0f2f2;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"></label>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12.5px;color:#5f676b;font-weight:500">Pay with</span>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <button type="button" style="text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #cfd4d6;background:#fff;color:#16191a"><b style="font-weight:600;display:block">Cash</b><span style="font-size:12px;color:#5f676b">Type the fare</span></button>
+        <button type="button" style="text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid #13836d;background:#dcf2ec;color:#0b5a4b"><b style="font-weight:600;display:block">LifeMiles</b><span style="font-size:12px">Buy miles, redeem</span></button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">Miles needed<input placeholder="[miles]" style="height:44px;border-radius:12px;border:1px solid transparent;background:#f0f2f2;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">Taxes &amp; fees (COP)<input placeholder="[taxes]" style="height:44px;border-radius:12px;border:1px solid transparent;background:#f0f2f2;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"></label>
+    </div>
+
+    <div style="background:#f7f8f8;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px">
+      <div style="display:flex"><span style="color:#5f676b">Buying the miles</span><span style="margin-left:auto">[miles] × COP 53,548 / 1,000</span></div>
+      <div style="display:flex"><span style="color:#5f676b">Taxes &amp; fees</span><span style="margin-left:auto">COP [taxes]</span></div>
+      <div style="display:flex;border-top:1px solid #e4e7e8;padding-top:8px;font-weight:600"><span>Counts as</span><span style="margin-left:auto;color:#13836d">≈ COP [total]</span></div>
+      <span style="font-size:12px;color:#5f676b">Rate from your quote: 21,000 mi for COP 1,124,515. <a href="#">Change</a></span>
+    </div>
+
+    <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5f676b;font-weight:500">Option
+      <select style="height:44px;border-radius:12px;border:1px solid transparent;background:#f0f2f2;padding:0 12px;font:14px Inter,sans-serif;color:#16191a"><option>Via Madrid</option><option>Via Japan</option><option>New option…</option></select>
+    </label>
+
+    <div style="display:flex;gap:8px;align-items:center;padding-top:4px">
+      <a href="#" style="font-size:13px">Check price</a>
+      <a href="Main.dc.html" style="margin-left:auto;height:40px;padding:0 16px;border-radius:20px;background:#e9eced;color:#16191a;font-weight:500;display:inline-flex;align-items:center;text-decoration:none">Cancel</a>
+      <a href="Main.dc.html" style="height:40px;padding:0 20px;border-radius:20px;background:#13836d;color:#fff;font-weight:600;display:inline-flex;align-items:center;text-decoration:none">Add leg</a>
+    </div>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
