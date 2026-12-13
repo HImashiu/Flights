@@ -3512,7 +3512,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='93ef32fb2330';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='8cab16422b28';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5207,7 +5207,7 @@ addEventListener('resize',()=>{if(exOn())exPlace(false)});
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
   for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;
-  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph'))render()}).catch(()=>{gdLoad.on=0})}
+  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np'))render()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],food:['Food','food'],hotel:['Stay','bed']};
 const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',food:'#DC2626',hotel:'#334155'};
@@ -5930,7 +5930,7 @@ function wayChip(p,d,note){return `<button data-act="oyw" data-g="${p.id}" data-
 function cityTop(c,n){if(!GD){gdLoad();return []}const gid=String(c.name||'').toLowerCase(),seen=new Set();
   return GD.places.filter(p=>p.c===gid&&p.k!=='hotel'&&!gIn(p)).filter(p=>{const w=String(p.n).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>=4&&!/^(park|night|street|the)$/.test(x));if(w.some(x=>seen.has(x)))return false;w.forEach(x=>seen.add(x));return true}).slice(0,n)}
 // A city's photo: its entry in the top cities, else its best guide sight with a photo
-function cityPhoto(c){if(!GD)return '';const k=String(c.name||'').split(' · ').pop().toLowerCase(),t=(GD.top||[]).find(x=>x.img&&String(x.n).toLowerCase()===k);
+function cityPhoto(c){if(!GD){gdLoad();return ''}const k=String(c.name||'').split(' · ').pop().toLowerCase(),t=(GD.top||[]).find(x=>x.img&&String(x.n).toLowerCase()===k);
   if(t)return gImg(t.img,960);const p=GD.places.find(p=>p.c===k&&p.img&&/sight|temple|view/.test(p.k));return p?gImg(p.img,960):''}
 function dayStart(d){const c=cityOnDay(d);
   if(!c||c.open)return `<div class="dempty dstart"><p>No city on this day yet.</p><div class="dacts"><button data-act="cityday" data-d="${d}">${ic('pin',13,2.2)} Choose a city</button></div></div>`;

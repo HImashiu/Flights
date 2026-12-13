@@ -56,7 +56,7 @@ function wayChip(p,d,note){return `<button data-act="oyw" data-g="${p.id}" data-
 function cityTop(c,n){if(!GD){gdLoad();return []}const gid=String(c.name||'').toLowerCase(),seen=new Set();
   return GD.places.filter(p=>p.c===gid&&p.k!=='hotel'&&!gIn(p)).filter(p=>{const w=String(p.n).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>=4&&!/^(park|night|street|the)$/.test(x));if(w.some(x=>seen.has(x)))return false;w.forEach(x=>seen.add(x));return true}).slice(0,n)}
 // A city's photo: its entry in the top cities, else its best guide sight with a photo
-function cityPhoto(c){if(!GD)return '';const k=String(c.name||'').split(' · ').pop().toLowerCase(),t=(GD.top||[]).find(x=>x.img&&String(x.n).toLowerCase()===k);
+function cityPhoto(c){if(!GD){gdLoad();return ''}const k=String(c.name||'').split(' · ').pop().toLowerCase(),t=(GD.top||[]).find(x=>x.img&&String(x.n).toLowerCase()===k);
   if(t)return gImg(t.img,960);const p=GD.places.find(p=>p.c===k&&p.img&&/sight|temple|view/.test(p.k));return p?gImg(p.img,960):''}
 function dayStart(d){const c=cityOnDay(d);
   if(!c||c.open)return `<div class="dempty dstart"><p>No city on this day yet.</p><div class="dacts"><button data-act="cityday" data-d="${d}">${ic('pin',13,2.2)} Choose a city</button></div></div>`;
