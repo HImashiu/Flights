@@ -87,7 +87,8 @@ svg{display:block}
 .phpop img{width:168px;height:120px;border-radius:var(--r-md);object-fit:cover;background:var(--line-soft);flex:none}
 .phpop span{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:120px}.phpop b{font-size:var(--fs-15);font-weight:var(--fw-bold);color:var(--ink);line-height:1.2}
 .phpop small{font-size:var(--fs-13);color:var(--muted);line-height:1.3}
-.phpop.txt{padding:var(--sp-2) var(--sp-4);bottom:calc(100% + 44px)}.phpop.txt span{max-width:240px}
+.phpop.txt{padding:var(--sp-2) var(--sp-4);bottom:calc(100% + 44px)}
+.phm.dn .phpop{bottom:auto;top:calc(100% + 16px)}.phm.dn .phpop::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--bg)}.phpop.txt span{max-width:240px}
 @media (hover:hover){.phm:hover{z-index:8}.phm:hover .phpop{display:flex}
   .phm:not(.stk):hover .phb{transform:scale(1.15) rotate(-3deg)}
   .phm.stk:hover .phc{animation:phshuf calc(var(--dur-loop)*2) var(--ease) infinite both;animation-delay:calc(var(--k)*var(--dur-loop)*-2/3 - var(--dur-loop)*4/3)}
