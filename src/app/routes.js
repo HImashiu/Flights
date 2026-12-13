@@ -42,10 +42,10 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
   let segs='',acc=off,hd='',lg='';
   if(off)segs+=`<span class="nbs free" style="--k:${off}"><b>${rpNights(off)} before</b></span>`;
   r.cs.forEach((c,i)=>{const ph=rpImg(c.n,500);
-    segs+=`<button class="nbs${c.k===1?' n1':''}${ph?'':' np'}${i===sel?' sel':''}" style="--k:${c.k};--c:${cols[i]}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="rpsel" data-i="${i}" data-rpseg="${i}"><b>${esc(c.n)}</b><small>${rpNights(c.k)}${phone&&a0!=null?' · '+esc(fmtSpan(a0+acc,a0+acc+c.k)):''}</small></button>`;
+    segs+=`<button class="nbs${c.k===1?' n1':''}${ph?'':' np'}${i===sel?' sel':''}" style="--k:${c.k};--c:${cols[i]}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="rpsel" data-i="${i}" data-rpseg="${i}"><b>${esc(c.n)}</b><small>${rpNights(c.k)}${phone&&a0!=null?' · '+esc(fmtSpan(a0+acc-off,a0+acc-off+c.k)):''}</small></button>`;
     acc+=c.k;hd+=`<span class="nbh" data-drag="rpnight" data-i="${i}" style="--a:${acc}" title="Drag to change the nights"><i></i></span>`;
     const nx=r.cs[i+1],l=nx&&rpLeg(c.n,nx.n);if(l)lg+=`<span class="relg" style="--a:${acc}">${ic('train',12,2.3)}${durTxt(l.min)}</span>`});
-  segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)};--kf:${clamp(free,1,2)}" data-act="rpfree" data-rpfree><b>${rpNights(free)} free</b>${ic('plus',13,2.4)}</button>`;
+  segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)};--kf:${clamp(free,1,2)}" data-act="rpfree" data-rpfree><b>${phone?'Add a city · '+rpNights(free)+' free':rpNights(free)+' free'}</b>${ic('plus',phone?15:13,2.4)}</button>`;
   let tk='';if(a0!=null)for(let j=0;j<n;j++){const d=(blk?blk.a:a0)+j;tk+=`<span class="${j>=off&&j<off+N?'in':''}${j>=open?' over':''}">${fmtDay(d,{day:'numeric'})}</span>`}
   const bar=`<div class="nbar rpnb" style="--n:${n}"><div class="nbsegs">${segs}${hd}${phone?lg:''}</div>${tk?`<div class="nbt">${tk}</div>`:''}${!phone&&lg?`<div class="relegs">${lg}</div>`:''}</div>`;
   // the city picked: where it comes from, its nights, its place in the order
@@ -61,14 +61,23 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
   // when: the start days where it fits, and one button
   const st=rpStarts(r);let when='';
   if(N){when=`<div class="sl">Put it on the trip</div>`;
-    if(st.length)when+=`<div class="pldays">${st.map(d=>`<button class="${d===d0?'on':''}" data-act="rpat" data-d="${d}">${esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`).join('')}</div>
-      <div class="rpput"><button class="pri" data-act="rpput">Put on ${esc(fmtDay(d0,{weekday:'short',day:'numeric'}))} – ${esc(fmtDay(d0+N,{weekday:'short',day:'numeric',month:'short'}))}</button></div>`;
+    if(st.length)when+=rpCal(r,st,d0,N,cols)+`<div class="rpput"><button class="pri" data-act="rpput">${ic('cal',16,2.2)} Put on ${esc(fmtDay(d0,{weekday:'short',day:'numeric'}))} – ${esc(fmtDay(d0+N,{weekday:'short',day:'numeric',month:'short'}))}</button></div>`;
     else when+=`<p class="rpnote">${open?`This needs ${rpNights(N)} and the longest stretch of open days has ${open}. Take nights off, or add open days in Trip.`:'The trip has no open days. Add days in Trip, or take a city off, to make room.'}</p>`}
   const sub=r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${phone?'drag a line':'drag an edge'} to change the nights`:'Cities and nights now, the dates later';
   const fit=open?`<span class="refit"><span><b>${N}</b> of ${open} open days</span><span class="rebar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}${free||off?`<span class="free" style="flex:${free+off}"></span>`:''}</span></span>`:'';
   return `<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="rehd"><button class="ib" data-act="rpback" aria-label="Back to the route">${ic('chevl',16,2.4)}</button><div class="retl"><input data-rpn="${r.id}" value="${esc(r.n)}" aria-label="Name of the route plan"><small>${sub}</small></div>${fit}<button class="pri sm" data-act="rpback">Done</button></div>
 <div class="ibody rebody"><div class="re3">${bar}${pick}${sugg}${find}${when}<div class="plfoot"><button class="ghostb dang" data-act="rpdel">Delete the route plan</button></div></div></div>`}
+// the open days as a little calendar, a week to a row: tap the first day; the stretch the plan fills shows at once,
+// each night in its city's colour; days it cannot start on are faded
+function rpCal(r,st,d0,N,cols){const O=rpOpen(),a=Math.min(...O.map(o=>o.a)),z=Math.max(...O.map(o=>o.a+o.n)),ok=new Set(st);
+  const city=[];r.cs.forEach((c,i)=>{for(let k=0;k<c.k;k++)city.push(i)});
+  const wd=d=>(dateOf(d).getUTCDay()+6)%7;let h='<div class="rpcal"><div class="rpwk">'+['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')+'</div><div class="rpdays">';
+  for(let d=a;d<=z;d++){const k=d-d0,inn=k>=0&&k<N,end=k===N,i=inn?city[k]:null;
+    const cls=['rpd',inn?'in':'',k===0?'a':'',end?'z':'',(inn||end)&&wd(d)===0?'rs':'',(inn||end)&&wd(d)===6?'re':'',!ok.has(d)?'no':''].filter(Boolean).join(' ');
+    const sty=[d===a?`grid-column-start:${wd(d)+1}`:'',inn?`--c:${cols[i]}`:''].filter(Boolean).join(';');
+    h+=`<button class="${cls}"${sty?` style="${sty}"`:''}${ok.has(d)?` data-act="rpat" data-d="${d}"`:' disabled'} aria-label="${esc(fmtDay(d))}"><b>${fmtDay(d,{day:'numeric'})}</b>${d===a||fmtDay(d,{day:'numeric'})==='1'?`<small>${fmtDay(d,{month:'short'})}</small>`:''}</button>`}
+  return h+'</div></div>'}
 function rpResults(r){const q=(UI.rpQ||'').trim().toLowerCase();if(!q)return '';const have=new Set(r.cs.map(c=>c.n));
   const m=KNOWN_CITIES.filter(k=>!have.has(k[0])&&k[0].toLowerCase().includes(q)).slice(0,8);
   return m.length?m.map(k=>`<button class="cdc" data-act="rpadd" data-n="${esc(k[0])}"><b>${esc(k[0])}</b><small>${esc(k[1])}</small></button>`).join(''):`<span class="rpnote">No city by that name in the list yet</span>`}
@@ -123,7 +132,7 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
   const segs=[...bar.querySelectorAll('[data-rpseg]')],fr=bar.querySelector('[data-rpfree]'),k0=r.cs[i].k,k1=last?room:r.cs[i+1].k,a0=+h.style.getPropertyValue('--a');
   const p0=phone?e.clientY:e.clientX;let dk=0;h.classList.add('on');h.setPointerCapture&&h.setPointerCapture(e.pointerId);document.body.classList.add('dpdrag');
   const set=v=>{dk=v;segs[i].style.setProperty('--k',k0+v);const sm=segs[i].querySelector('small');if(sm)sm.textContent=rpNights(k0+v);h.style.setProperty('--a',a0+v);
-    if(last){fr.style.setProperty('--k',Math.max(1,k1-v));fr.style.setProperty('--kf',clamp(k1-v,1,2));fr.classList.toggle('z',k1-v<=0);fr.querySelector('b').textContent=rpNights(Math.max(0,k1-v))+' free'}
+    if(last){fr.style.setProperty('--k',Math.max(1,k1-v));fr.style.setProperty('--kf',clamp(k1-v,1,2));fr.classList.toggle('z',k1-v<=0);fr.querySelector('b').textContent=(phone?'Add a city · ':'')+rpNights(Math.max(0,k1-v))+' free'}
     else{segs[i+1].style.setProperty('--k',k1-v);const s2=segs[i+1].querySelector('small');if(s2)s2.textContent=rpNights(k1-v)}};
   const mv=ev=>{const v=clamp(Math.round(((phone?ev.clientY:ev.clientX)-p0)/step),1-k0,last?Math.max(0,k1):k1-1);if(v!==dk)set(v)};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);h.classList.remove('on');document.body.classList.remove('dpdrag');window.JUSTDRAG=Date.now();

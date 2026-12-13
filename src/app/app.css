@@ -305,7 +305,22 @@ svg{display:block}
 .resel .rstp{background:var(--bg)}.resel .ib:disabled{opacity:.35}
 .resg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.resg em{aspect-ratio:auto;height:72px}
 .rpq{margin:var(--sp-4) 0 var(--sp-2)}#rpres:empty{display:none}
-.rpput{margin-top:var(--sp-3)}.rpnote{margin:0;font-size:var(--fs-13);color:var(--muted)}
+/* the start day: a calendar of the open days, a week to a row; the plan's nights fill in their city colours */
+.rpcal{display:flex;flex-direction:column;gap:var(--sp-1);max-width:420px}
+.rpwk,.rpdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:0;row-gap:var(--sp-1)}
+.rpwk span{text-align:center;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}
+.rpd{position:relative;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;border-radius:var(--r-md)}
+.rpd b{font-size:var(--fs-15);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.rpd small{font-size:var(--fs-11);color:var(--muted);line-height:1}
+.rpd:not(.in):not(.no):hover{background:var(--bg-muted)}.rpd.no{color:var(--muted);opacity:.45;cursor:default}
+.rpd.in{border-radius:0;background:color-mix(in srgb,var(--c) 16%,var(--bg))}.rpd.in b{color:var(--ink)}
+.rpd.a{border-radius:var(--r-md) 0 0 var(--r-md);background:var(--ink);opacity:1}.rpd.a b,.rpd.a small{color:var(--bg)}
+.rpd.z{border-radius:0 var(--r-md) var(--r-md) 0;background:var(--bg-muted);opacity:1}
+.rpd.in::after{content:"";position:absolute;left:6px;right:6px;bottom:5px;height:3px;border-radius:var(--r-pill);background:var(--c)}
+/* the stretch wraps from one week to the next: its ends at the row edges are rounded too */
+.rpd.rs{border-top-left-radius:var(--r-md);border-bottom-left-radius:var(--r-md)}.rpd.re{border-top-right-radius:var(--r-md);border-bottom-right-radius:var(--r-md)}
+.rpput{margin-top:var(--sp-4)}.rpput .pri{width:100%;max-width:420px;justify-content:center;gap:var(--sp-2)}
+/* deleting is rare: a quiet text button, not a box */
+.re3 .plfoot .ghostb.dang{border-color:transparent;padding:0 var(--sp-2);margin-left:calc(var(--sp-2) * -1)}.rpnote{margin:0;font-size:var(--fs-13);color:var(--muted)}
 .re3 .plfoot{margin-top:var(--sp-6)}
 #ov.rpon .phm:not(.rpp){display:none}
 .rpov{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:3}
@@ -314,11 +329,18 @@ svg{display:block}
 @media (max-width:820px){
   .rehd{flex-wrap:wrap;gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-3)}.rehd .refit{order:3;flex-direction:row;align-items:center;width:100%}.rehd .rebar{margin-left:auto;width:150px}
   .re3{padding:var(--sp-3) var(--sp-4) var(--sp-6)}.rpnb{--rh:32px}.rpnb .nbsegs{height:auto;grid-template-columns:1fr;grid-auto-rows:var(--rh);row-gap:3px}
-  .rpnb .nbs{grid-column:auto;grid-row:span var(--k);flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2);box-shadow:inset 4px 0 0 var(--c)}
-  .rpnb .nbs::before{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 62%,transparent),transparent 75%)}
+  /* a city is its photo, nothing else: no colour stripe; the open one gets a thin ring */
+  .rpnb{--rh:34px}.rpnb .nbs{grid-column:auto;grid-row:span var(--k);flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2);padding:0 var(--sp-4);box-shadow:none}
+  .rpnb .nbs.sel{outline:2px solid var(--ink);outline-offset:2px}.rpnb .nbs b{font-size:var(--fs-15)}.rpnb .nbs small{font-size:var(--fs-12);opacity:.85}
+  .rpnb .nbs::before{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 66%,transparent),color-mix(in srgb,var(--ink) 12%,transparent) 80%)}
   /* the free nights after the last city take at most two rows: twelve empty rows filled the whole phone */
-  .rpnb .nbs.free{flex-direction:row;grid-row:span var(--kf,1)}.rpnb .nbt{display:none}
-  .rpnb .nbh{left:0;right:0;width:auto;height:14px;margin:0;top:calc((var(--rh) + 3px) * var(--a) - 8.5px);cursor:ns-resize}.rpnb .nbh i{width:100%;height:3px}
+  /* what is left: a quiet dashed row that says it adds a city */
+  .rpnb .nbs.free{flex-direction:row;justify-content:center;grid-row:span var(--kf,1);gap:var(--sp-2);background:var(--bg);border:1.5px dashed var(--line);color:var(--muted)}
+  .rpnb .nbs.free b{order:2;font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--muted)}.rpnb .nbs.free svg{order:1;color:var(--accent)}.rpnb .nbt{display:none}
+  /* the line between two rows is a grip: a small pill on the seam, dark while dragged */
+  .rpnb .nbh{left:0;right:0;width:auto;height:20px;margin:0;top:calc((var(--rh) + 3px) * var(--a) - 11.5px);cursor:ns-resize}
+  .rpnb .nbh i{width:36px;height:5px;opacity:1;background:var(--bg);box-shadow:var(--sh-1),0 0 0 1px var(--line);transition:background var(--dur-1) var(--ease),width var(--dur-1) var(--ease)}
+  .rpnb .nbh.on i{width:48px;background:var(--ink);box-shadow:none}
   .rpnb .relg{left:auto;right:var(--sp-2);top:calc((var(--rh) + 3px) * var(--a) - 1.5px);transform:translateY(-50%);z-index:3}
   .resg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--sp-4));padding:0 var(--sp-4)}.resg button{flex:none;width:140px}
   .resel{flex-wrap:wrap}.resel>div{flex-basis:calc(100% - 52px)}
