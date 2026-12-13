@@ -1222,7 +1222,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .strk .scd{z-index:1}
 .sthumb{position:absolute;top:0;height:40px;z-index:0;background:var(--bg);border-radius:var(--r-md);box-shadow:0 1px 2px rgba(16,24,40,.08),0 3px 10px rgba(16,24,40,.10);transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1)}
 .swin{z-index:2;border:0;background:none;transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1)}
-.swin.drag,.sthumb.drag{transition:none}.swin.drag{cursor:grabbing}.sthumb.drag{box-shadow:0 2px 4px rgba(16,24,40,.1),0 8px 20px rgba(16,24,40,.14)}
+.swin.drag{cursor:grabbing}.sthumb.drag{box-shadow:0 2px 4px rgba(16,24,40,.1),0 8px 20px rgba(16,24,40,.14)}
 .swin .sh{z-index:2;top:12px;bottom:12px;width:4px;background:#C4C9D0}.swin .sh.l{left:3px}.swin .sh.r{right:3px}
 .swin .sh::after{content:"";position:absolute;inset:-12px -8px}
 /* phone trip strip: the same days, a white handle on each line between two cities */
@@ -1318,7 +1318,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .strk .sln{display:none}
 .slns{position:absolute;left:0;right:0;bottom:6px;height:16px;z-index:1;pointer-events:none;opacity:.38;transition:clip-path .22s cubic-bezier(.3,.7,.2,1)}
 .slns.hi{opacity:1}
-.sthumb.drag~.slns.hi,.strk:has(.swin.drag) .slns.hi{transition:none}
+.slns.hi{transition:clip-path .22s cubic-bezier(.3,.7,.2,1)}
 .slns .sln{display:flex;position:absolute;bottom:0;height:16px;border-radius:var(--r-xs);box-sizing:border-box;border:0 solid transparent;border-left-width:2px;border-right-width:2px;background:var(--c);background-clip:padding-box;align-items:center;justify-content:center;overflow:hidden}
 .slns .sln span{color:var(--bg);font-size:var(--fs-11);font-weight:var(--fw-bold);letter-spacing:.01em;white-space:nowrap;line-height:1}
 .sthumb::before{inset:3px 1px}
