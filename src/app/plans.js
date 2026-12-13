@@ -13,11 +13,13 @@ const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')
 function planTimes(st){let m=toMin(st[0]&&st[0].t)??9*60;return st.map((s,k)=>{const at=k?Math.ceil(m/5)*5:m,h=k<st.length-1?planHop(s,st[k+1]):null;m=at+(s.dur||60)+(h?h.m:15);return at})}
 function planCityFor(){const c=UI.scope==='city'?cityOnDay(UI.day):cityOnDay(UI.day);if(c&&realCity(c))return c;return T.cities.find(x=>realCity(x))}
 
+// a thing with no day as a photo card: the Plan tray and the Trip sheet use the same one
+function wcardHTML(i,drag){const K=KIND[i.kind]||KIND.other,ph=thumb(i),c=cityById(i.city);
+  return `<span class="wcard" data-item="${i.id}" data-hov="${i.id}"${drag?' data-drag="chip"':''}><em style="${ph?`background-image:url('${esc(ph)}')`:`color:${K.fg};background:${K.bg}`}">${ph?'':ic(K.icon,22,1.8)}</em><b>${esc(i.title)}</b><small>${esc([c&&realCity(c)?c.name.split(' · ')[0]:'',pname(i.by)].filter(Boolean).join(' · '))}</small></span>`}
 // The No date yet tray: day plans first, then loose ideas as photo cards
 function trayHTML(nd){const cid=UI.scope==='city'?(cityOnDay(UI.day)||{}).id:null;
   const pls=planList().filter(p=>!cid||p.c===cid),loose=nd.filter(i=>!inDayPlan(i));
-  const card=i=>{const K=KIND[i.kind]||KIND.other,ph=thumb(i),c=cityById(i.city);
-    return `<span class="wcard" data-item="${i.id}" data-hov="${i.id}" data-drag="chip"><em style="${ph?`background-image:url('${esc(ph)}')`:`color:${K.fg};background:${K.bg}`}">${ph?'':ic(K.icon,22,1.8)}</em><b>${esc(i.title)}</b><small>${esc([c&&realCity(c)?c.name.split(' · ')[0]:'',pname(i.by)].filter(Boolean).join(' · '))}</small></span>`};
+  const card=i=>wcardHTML(i,true);
   const plan=p=>{const st=planStops(p.id),d=planDay(p.id),c=cityById(p.c),ph=st.map(i=>thumb(i,120)).filter(Boolean).slice(0,3);
     return `<button class="wplan${d?' on':''}" data-act="plopen" data-id="${p.id}" style="--c:${c.color}"><span class="wpmos">${ph.map(u=>`<em style="background-image:url('${esc(u)}')"></em>`).join('')||`<em class="none">${ic('cal',20,1.8)}</em>`}</span><b>${esc(p.n)}</b><small>${st.length} stop${st.length===1?'':'s'} · ${esc(c.name.split(' · ')[0])}</small><i>${d?esc(fmtDay(d,{weekday:'short',day:'numeric'})):'No day yet'}</i></button>`};
   return `<div class="wcards">${pls.map(plan).join('')}<button class="wplan add" data-act="plnew">${ic('plus',18,2.2)}<b>New day plan</b><small>Plan a day now, pick the date later</small></button>${loose.map(card).join('')}</div>`}
