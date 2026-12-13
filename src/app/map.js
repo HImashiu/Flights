@@ -282,7 +282,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   for(const g of groups)placed.push([g.x-9.5*MS,g.y-9.5*MS,g.x+9.5*MS,g.y+9.5*MS]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
   for(const g of groups){const {x,y,cs}=g;const c=cs[0];
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
-    const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub='D'+s0+(e0>s0?'–'+e0:'');
+    const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub=fmtSpan(s0,e0);
     const nums=`<i>${sub}</i>`;
     const w=(sub.length*6.6+name.length*7+30)*MS,h=26*MS;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
     const today=UI.day&&cs.some(o=>UI.day>=st[o.id]&&UI.day<st[o.id]+Math.max(1,o.nights)),jp=c.country==='Japan';
