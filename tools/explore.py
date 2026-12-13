@@ -1,6 +1,6 @@
 # Builds data/explore.json: the best-known attractions of each trip country, with photos, ranked by how much people read about them.
 # Source: English Wikipedia (lead photo, coordinates, one-line description, page views of the last 60 days, more photos from the article).
-# Usage: python3 tools/explore.py
+# Usage: python3 tools/explore.py, then python3 tools/discover.py (adds cover photos, local interest, lenses, trend, prices, videos)
 import json, os, re, time, urllib.parse, urllib.request, urllib.error
 
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

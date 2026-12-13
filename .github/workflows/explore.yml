@@ -1,0 +1,36 @@
+name: Refresh Explore places
+on:
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Rebuild the place list from Wikipedia first (tools/explore.py, slow)
+        type: boolean
+        default: false
+      yt_max:
+        description: Most new places to ask YouTube videos for (SerpApi searches)
+        default: '60'
+permissions:
+  contents: write
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the current file (its videos are reused)
+        run: mkdir -p tools/.cache && cp src/explore.json tools/.cache/explore.prev.json
+      - if: ${{ inputs.rebuild }}
+        run: python3 tools/explore.py
+      - run: python3 tools/discover.py
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          EXPLORE_YT_MAX: ${{ inputs.yt_max }}
+          EXPLORE_PREV: tools/.cache/explore.prev.json
+      - run: python3 build.py
+      - run: node tests/explore_data.test.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add src/explore.json data/explore.json index.html classic.html version.json
+          git diff --cached --quiet || (git commit -m "Refresh Explore places" && git pull --rebase && git push)
