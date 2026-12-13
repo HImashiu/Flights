@@ -226,9 +226,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       aps=aps.filter((a,i)=>APLL[a]&&a!==cap&&aps.indexOf(a)===i);
       let lon=c.lon;const chain=[pc];for(const a of aps.reverse()){let l=APLL[a][0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,APLL[a][1]))}
       let P=[];for(let k=1;k<chain.length;k++){const seg=octi(chain[k-1],chain[k],false,40);P=P.concat(k>1?seg.slice(1):seg)}
-      // keep what is on screen: from the city out to just past the edge
+      // keep what is on screen and a screen beyond each edge, so dragging the map never shows where the line was cut
       const inn=q=>q[0]>-60&&q[0]<W+60&&q[1]>-60&&q[1]<H+60,bogOn=inn(P[P.length-1])&&on(P[P.length-1][0],P[P.length-1][1]);
-      let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(inn(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;inn([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
+      const M=Math.max(W,H),far=q=>q[0]>-M&&q[0]<W+M&&q[1]>-M&&q[1]<H+M;
+      let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(far(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;far([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
       if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat);svg+=tunnelLine(pathD(octi(pc,pn,true)),FLIGHTC,LW*.8)}
       if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MS,o16=16*MS,h26=26*MS;
