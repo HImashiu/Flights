@@ -231,7 +231,7 @@ function legInto(c){const its=T.items.filter(i=>isMove(i)&&i.city===c.id&&inPlan
   const f=refFare(prev,c);return f?{v:f.cop,items:[],label:f.label,est:true,min:f.min,mode:f.mode}:{v:null,items:[],label:'no fare yet',est:true}}
 function refFare(a,b){const sa=CITY_STA[a.name],sb=CITY_STA[b.name];const pr=x=>(x[0]===sa&&x[1]===sb)||(x[0]===sb&&x[1]===sa);
   const r=sa&&sb&&FARES.find(pr);const t=sa&&sb&&(ETA[sa+'-'+sb]||ETA[sb+'-'+sa]);
-  if(r)return {cop:toCOP(r[2],r[3]),cur:r[3],amt:r[2],label:'Train '+(r[3]==='JPY'?'Shinkansen':'G')+' · '+(t?durTxt(t):'')+' · '+r[2].toLocaleString()+' '+r[3],min:t,mode:'train'};
+  if(r)return {cop:toCOP(r[2],r[3]),cur:r[3],amt:r[2],label:'Train '+(r[5]||(r[3]==='JPY'?'Shinkansen':'G'))+' · '+(t?durTxt(t):'')+' · '+r[2].toLocaleString()+' '+r[3],min:t,mode:'train'};
   if(a.country===b.country&&a.lat){const d=km(a,b);if(a.country==='China'&&d<1500){const amt=Math.round(d*.5/5)*5;return {cop:toCOP(amt,'CNY'),label:'Train · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/250*60),mode:'train'}}
     if(a.country==='Japan'&&d<1000){const amt=Math.round(d*33/10)*10;return {cop:toCOP(amt,'JPY'),label:'Shinkansen · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/220*60),mode:'train'}}}
   if(a.lat){const d=km(a,b);return {cop:Math.round((250000+d*180)/1000)*1000,label:'Flight · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/700*60+90),mode:'flight'}}

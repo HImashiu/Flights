@@ -218,10 +218,10 @@ Object.assign(ACT,{
 
 // ---------- TRAIN (same ticket design as flights) ----------
 PANEL_INIT.train=()=>{const a=UI.arg;UI.form={};let x,y;if(a&&a.includes('>')){[x,y]=a.split('>').map(cityById)}else{const c=cityOnDay(UI.day),k=T.cities.indexOf(c);x=T.cities[k];y=T.cities[k+1]}
-  UI.form.from=x&&CITY_STA[x.name]||'BJS';UI.form.to=y&&CITY_STA[y.name]||'SHH';UI.form.day=String(y?cityStarts()[y.id]:UI.day);UI.form.dep='08:00';UI.form.tab=STA.get(UI.form.from)&&STA.get(UI.form.from).country==='Japan'?'jp':'cn';render()};
+  UI.form.from=x&&CITY_STA[x.name]||'BJS';UI.form.to=y&&CITY_STA[y.name]||'SHH';UI.form.day=String(y?cityStarts()[y.id]:UI.day);UI.form.dep='08:00';UI.form.tab=STA.get(UI.form.from)&&STA.get(UI.form.from).country==='Japan'?'jp':'cn';render();setTimeout(()=>trainFit(UI.form.tab==='jp'?'Japan':'China',true),60)};
 function trainOpts(a,b){const pr=x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);const out=[];const t=ETA[a+'-'+b]||ETA[b+'-'+a];const r=FARES.find(pr);const c=CHEAP.find(pr);
   const A=STA.get(a),B=STA.get(b);
-  if(r)out.push({k:'fast',name:r[3]==='JPY'?'Shinkansen · reserved':r[3]==='EUR'?'High-speed':'G train · 2nd class',logo:r[3]==='JPY'?'新':'G',col:r[3]==='JPY'?'#1E40AF':'#E8590C',amt:r[2],cur:r[3],min:t,note:'reference fare · changes by date'});
+  if(r)out.push({k:'fast',name:r[5]?r[5]+' · reserved':r[3]==='JPY'?'Shinkansen · reserved':r[3]==='EUR'?'High-speed':'G train · 2nd class',logo:r[5]?'N':r[3]==='JPY'?'新':'G',col:r[3]==='JPY'?'#1E40AF':'#E8590C',amt:r[2],cur:r[3],min:t,note:'reference fare · changes by date'});
   if(c)out.push({k:'cheap',name:c[4],logo:/sleeper|night/i.test(c[4])?'Z':'K',col:'#7C3AED',amt:c[2],cur:c[3],min:c[5],note:/sleeper/.test(c[4])?'saves a hotel night':'slower, cheaper',night:/sleeper|overnight/i.test(c[4])});
   if(!r&&A&&B){const d=km(A,B);if(A.country==='China'&&B.country==='China')out.push({k:'fast',name:'G train · 2nd class',logo:'G',col:'#E8590C',amt:Math.max(20,Math.round(d*.5/5)*5),cur:'CNY',min:Math.round(d/250*60),note:'rough estimate from distance'});
     if(A.country==='Japan'&&B.country==='Japan')out.push({k:'fast',name:'Shinkansen · reserved',logo:'新',col:'#1E40AF',amt:Math.max(1000,Math.round(d*33/10)*10),cur:'JPY',min:Math.round(d/220*60),note:'rough estimate from distance'})}
@@ -250,7 +250,7 @@ PANELS.train=()=>{const f=UI.form;if(f._dayFrom!==f.from){if(f._dayFrom!==undefi
   <div class="hint">${f.tab==='jp'?ic('yen',13):ic('info',13)}<span>${f.tab==='jp'?'Japan prices are kept in yen, shown in COP at ¥1 ≈ '+fmtRate(rate('JPY'))+' COP (change it in Settings). A 7-day JR Pass is ¥50,000 ≈ '+fmtN(toCOP(50000,'JPY'))+': only worth it with two long rides.':'Click a cell to fill From and To. China tickets go on sale 15 days before the train, on 12306 or Trip.com.'}</span></div></div>
   <div class="pfoot"><div><div class="k">Day ${day} · ${nPeople()} tickets</div><b>${po?fmtN(toCOP(po.amt,po.cur)*nPeople()):'—'}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span><button class="sec" data-act="tsave" data-mode="opt">Add as an option</button><button class="pri" data-act="tsave" ${po?'':'disabled'}>Add to Day ${day}</button></div>`};
 Object.assign(ACT,{tswap:()=>{const f=UI.form;[f.from,f.to]=[f.to,f.from];render()},tsort:t=>{UI.form.sort=t.dataset.s;UI.form.pick=null;render()},tpick:t=>{UI.form.pick=t.dataset.k;render()},
-  ttab:t=>{UI.form.tab=t.dataset.t;render()},tcell:t=>{UI.form.from=t.dataset.a;UI.form.to=t.dataset.b;UI.form.pick=null;render()},
+  ttab:t=>{UI.form.tab=t.dataset.t;render();trainFit({cn:'China',jp:'Japan',es:'Spain'}[t.dataset.t])},tcell:t=>{UI.form.from=t.dataset.a;UI.form.to=t.dataset.b;UI.form.pick=null;render()},
   tsave:t=>{const f=UI.form,a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const o=opts.find(x=>x.k===(f.pick||opts[0]&&opts[0].k))||opts[0];const day=+(f.day||UI.day);
     let grp=null,alt=null;const ex=T.items.find(i=>i.kind==='train'&&((i.from===a&&i.to===b)||(i.from===b&&i.to===a)));
     if(t.dataset.mode==='opt'||ex){grp=ex&&ex.grp||('t-'+uid());if(ex&&!ex.grp){ex.grp=grp;ex.alt='A';T.choice[grp]='A'}alt=nextAlt(grp)}
@@ -457,8 +457,11 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.c
 
 document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('ftm')&&UI.panel==='flight'){setTimeout(()=>{const a=document.activeElement;if(!a||!a.closest('.frt')){const k=a&&a.dataset&&a.dataset.f,cs=a&&a.selectionStart;render();if(k){const n=document.querySelector(`#side [data-f="${k}"]`);if(n){n.focus();try{if(cs!=null)n.setSelectionRange(cs,cs)}catch(_){}}}}else{const v=normT(e.target.value);e.target.value=v;}},0)}});
 
-// hovering a fare draws its route on the map, and brings both ends into view
+// the train panel keeps one view per country: every station in that country's fares, so hovering a fare only draws its route
+function trainFit(co,force){if(!MAP.el||typeof fitFree!=='function'||(!force&&trainFit.co===co))return;
+  const st=[...new Set(FARES.flatMap(r=>[r[0],r[1]]))].map(c=>STA.get(c)).filter(S=>S&&S.country===co);if(st.length<2)return;trainFit.co=co;fitFree(st.map(S=>[S.lat,S.lon]),9)}
+// hovering a fare draws its route on the map
 {let tk=0;const show=(a,b)=>{const k=a&&b?a+'>'+b:null;if((UI.thov?UI.thov.join('>'):null)===k)return;UI.thov=k?[a,b]:null;drawMap();clearTimeout(tk);
-  if(k)tk=setTimeout(()=>{const A=STA.get(a),B=STA.get(b);if(!A||!B||!MAP.el)return;const pts=[[A.lon,A.lat],[B.lon,B.lat]];if(typeof fitFree==='function')fitFree(pts.map(q=>[q[1],q[0]]),9)},350)};
+  if(k)tk=setTimeout(()=>{const A=STA.get(a);if(A)trainFit(A.country)},350)};
  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||UI.panel!=='train')return;const c=e.target.closest&&e.target.closest('#side [data-act="tcell"]');show(c&&c.dataset.a,c&&c.dataset.b)});
  document.addEventListener('pointerleave',e=>{if(UI.thov&&e.target&&e.target.id==='side')show(null,null)},true);}

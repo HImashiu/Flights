@@ -9,12 +9,12 @@ function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.
   const d=dayOfItem(i),sub=its.length>1?esc(its.slice(1,3).map(i=>i.title).join(', '))+(its.length>3?` and ${its.length-3} more`:''):[esc(photoBy(i,u)),d?'Day '+d:''].filter(Boolean).join(' · ');
   const at=its.length>1?`data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"`:`data-item="${i.id}"`;
   const urls=its.flatMap(i=>i.photos.slice(0,1)).slice(0,3),img=v=>`<img src="${esc(typeof exSmall==='function'?exSmall(v):v)}" alt="" loading="lazy" decoding="async">`;
-  const face=its.length>1?`<span class="phs">${urls.map((v,k)=>`<span class="phb phc" style="--k:${k}">${img(v)}</span>`).join('')}</span>`:`<span class="phb">${img(u)}</span>`;
-  const pop=its.length>1?`<span class="phpop txt"><span><b>${its.length} places</b><small>${esc(its.slice(0,3).map(i=>i.title).join(', '))}${its.length>3?` and ${its.length-3} more`:''} · tap to spread them out</small></span></span>`
-    :`<span class="phpop"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.src='${esc(sm)}'"><span><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
+  const face=its.length>1?`<span class="phs">${urls.map((v,k)=>`<span class="phb phc c${k}" style="--k:${k}">${img(v)}</span>`).join('')}</span>`
+    :`<span class="phb"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(sm)}'"><span class="pht"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
+  const pop=its.length>1?`<span class="phpop"><b>${its.length} places</b><small>${esc(its.slice(0,3).map(i=>i.title).join(', '))}${its.length>3?` and ${its.length-3} more`:''} · tap to spread them out</small></span>`:'';
   // the pop-up opens upward, or downward when the bars at the top of the map would cover it
-  const dn=y-66-(its.length>1?110:150)<(photoPin.top||0)+8;
-  return `<span class="phm${its.length>1?' stk':''}${d?' in':''}${dn?' dn':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}${pop}</span>`}
+  const dn=y-66-(its.length>1?150:90)<(photoPin.top||0)+8;
+  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}${pop}</span>`}
 function mW(){return 256*Math.pow(2,MAP.z)}
 function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClientRect();return [x*W-MAP.cx*W+r.width/2,y*W-MAP.cy*W+r.height/2]}
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
@@ -317,7 +317,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
-  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav')].map(e=>{const b=e.getBoundingClientRect();return b.height?b.bottom-mt:0}));
+  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}else if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}
@@ -339,8 +339,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
   if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28&&!r.keep).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
   // a fare hovered in the train panel: its route on the map
-  if(UI.thov&&UI.panel==='train'){const A=STA.get(UI.thov[0]),B=STA.get(UI.thov[1]);if(A&&B){const ll=railRoute(A,B)||[[A.lon,A.lat],[B.lon,B.lat]];const p=ll.map(q=>scr(q[0],q[1]));const d=pathD(p);
-    svg+=`<path d="${d}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#111827" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(UI.thov&&UI.panel==='train'){const A=STA.get(UI.thov[0]),B=STA.get(UI.thov[1]);if(A&&B){const tr=trackOf(UI.thov[0],UI.thov[1])||railRoute(A,B),ll=tr||[[A.lon,A.lat],[B.lon,B.lat]];const p=ll.map(q=>scr(q[0],q[1]));const d=pathD(p);
+    // the real track when it is known; otherwise a dashed straight line, labelled as such
+    svg+=`<path d="${d}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#111827" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"${tr?'':' stroke-dasharray="2 10"'}/>`;
+    if(!tr){const mq=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];html+=`<span class="thlbl thest" style="left:${mq[0].toFixed(1)}px;top:${mq[1].toFixed(1)}px">Straight line · track not on the map</span>`}
     for(const [q,S] of [[p[0],A],[p[p.length-1],B]]){svg+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="6.5" fill="#fff" stroke="#111827" stroke-width="3"/>`;html+=`<span class="thlbl" style="left:${q[0].toFixed(1)}px;top:${q[1].toFixed(1)}px">${esc(S.city)}</span>`}}}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g id="tails" filter="url(#tsh)"></g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
   bubbles();

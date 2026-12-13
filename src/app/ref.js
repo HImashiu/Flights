@@ -21,6 +21,9 @@ const STATIONS=[
 ['VLC','Valencia Joaquín Sorolla','Valencia','Spain',39.459,-0.383],
 ['AGM','Málaga María Zambrano','Málaga','Spain',36.712,-4.432]];
 
+// lines the rail map does not have, drawn by hand along the track, station by station (lon, lat)
+const TRACKS={'TYO-NRS':[[139.767,35.681],[139.774,35.689],[139.782,35.693],[139.814,35.697],[139.858,35.717],[139.909,35.729],[139.985,35.701],[140.024,35.691],[140.066,35.661],[140.094,35.638],[140.124,35.613],[140.168,35.670],[140.223,35.723],[140.315,35.776],[140.386,35.773],[140.386,35.765]]};
+const trackOf=(a,b)=>TRACKS[a+'-'+b]||(TRACKS[b+'-'+a]&&[...TRACKS[b+'-'+a]].reverse())||null;
 const FARES=[
 // China: second-class fares between the five cities (typical off-peak; fares are dynamic).
 ['BJS','SHH',626,'CNY','2nd class'],['BJS','GZS',862,'CNY','2nd class'],['BJS','SZN',941,'CNY','2nd class'],['BJS','CDE',784,'CNY','2nd class'],
@@ -28,7 +31,7 @@ const FARES=[
 ['BJS','CQN',1056,'CNY','2nd class'],['SHH','CQN',906,'CNY','2nd class'],['GZS','CQN',583,'CNY','2nd class'],['SZN','CQN',638,'CNY','2nd class'],['CDE','CQN',154,'CNY','2nd class'],
 ['GZS','SZN',75,'CNY','2nd class'],['GZS','CDE',520,'CNY','2nd class'],['SZN','CDE',721,'CNY','2nd class'],
 ['TYO','NGY',11300,'JPY','reserved seat'],['TYO','KYO',14370,'JPY','reserved seat'],['TYO','OSA',14920,'JPY','reserved seat'],['TYO','HIJ',19760,'JPY','reserved seat'],
-['TYO','KNZ',14380,'JPY','reserved seat'],['TYO','SDJ',11410,'JPY','reserved seat'],['NRS','TYO',3070,'JPY','reserved seat'],['NGY','KYO',5910,'JPY','reserved seat'],
+['TYO','KNZ',14380,'JPY','reserved seat'],['TYO','SDJ',11410,'JPY','reserved seat'],['NRS','TYO',3070,'JPY','reserved seat','Narita Express'],['NGY','KYO',5910,'JPY','reserved seat'],
 ['NGY','OSA',6680,'JPY','reserved seat'],['KYO','OSA',1450,'JPY','non-reserved'],['OSA','HIJ',10620,'JPY','reserved seat'],['TYO','FUK',23390,'JPY','reserved seat'],['NGY','HIJ',14380,'JPY','reserved seat'],['NGY','FUK',19390,'JPY','reserved seat'],['KYO','HIJ',11620,'JPY','reserved seat'],['KYO','FUK',16360,'JPY','reserved seat'],['HIJ','FUK',9350,'JPY','reserved seat'],['OSA','FUK',15600,'JPY','reserved seat'],
 ['MDA','BCS',30,'EUR','typical low fare'],['MDA','SVQ',30,'EUR','typical low fare'],['MDA','VLC',20,'EUR','typical low fare'],['MDA','AGM',35,'EUR','typical low fare']];
 const ETA={'BJS-SHH':258,'BJS-GZS':470,'BJS-SZN':510,'BJS-CDE':458,'BJS-CQN':470,'SHH-GZS':400,'SHH-SZN':420,'SHH-CDE':660,'SHH-CQN':540,'GZS-SZN':30,'GZS-CDE':420,'GZS-CQN':360,'SZN-CDE':470,'SZN-CQN':420,'CDE-CQN':65,
