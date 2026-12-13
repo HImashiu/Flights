@@ -461,7 +461,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='phin')return;const fs=[
 Object.assign(ACT,{phkeep:()=>{const p=UI.form.phPick;if(!p)return;UI.form.phPick=null;addPhotoFiles([p.file],UI.form.pfor||null);render()},
   phwhat:()=>{const p=UI.form.phPick;if(!p)return;openPanel('whatsthis');whatsThis(p.file)},
   menuplan:()=>{UI.menu=false;render();ACT.plnew()},
-  menurp:()=>{UI.menu=false;render();ACT.rpnew()}});
+  menurp:()=>{UI.menu=false;render();ACT.rpnew()},
+  menurpopen:t=>{UI.menu=false;ACT.rpopen(t)}});
 ACT.purl=()=>{const u=UI.form.purl;if(!u)return;attachPhotos([u],UI.form.pfor||null)};
 function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(img.src)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
 async function addPhotoFiles(files,forId){const out=[];for(const f of files.slice(0,12)){const d=await shrink(f);if(d)out.push(d)}if(out.length)attachPhotos(out,forId)}

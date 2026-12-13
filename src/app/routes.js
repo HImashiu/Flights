@@ -26,6 +26,10 @@ const rpFromName=c=>c?c.name.split(' · ')[0]:'';
 // ---------- the card in No date yet ----------
 function rpCard(r){const cols=rpCols(r),ph=r.cs.map(c=>rpImg(c.n,250)).filter(Boolean).slice(0,3),N=rpN(r);
   return `<button class="wplan rplan" data-act="rpopen" data-id="${r.id}"><span class="wpmos">${ph.map(u=>`<em style="background-image:url('${esc(u)}')"></em>`).join('')||`<em class="none">${ic('route',20,1.8)}</em>`}</span><b>${esc(r.n)}</b><small>${r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${rpNights(N)}${(T.rpits||[]).some(s=>s.rp===r.id)?' · '+rpStopsTxt((T.rpits||[]).filter(s=>s.rp===r.id).length):''}`:'No cities yet'}</small>${r.cs.length?`<span class="rpbar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}</span>`:''}<i>No dates yet</i></button>`}
+// the + menu lists the saved route plans right under "Route plan": a photo, the cities in order, the nights, who has it open
+function menuRps(){const L=rpList();if(!L.length)return '';
+  return `<div class="mlbl">Your route plans</div>`+L.map(r=>{const ph=r.cs.length?rpImg(r.cs[0].n,120):'',who=typeof rpHere==='function'?rpHere(r.id):[];
+    return `<button class="mrp" data-act="menurpopen" data-id="${r.id}"><span class="mrpi"${ph?` style="background-image:url('${esc(ph)}')"`:''}>${ph?'':ic('route',16,2)}</span><span class="mrpt"><b>${esc(r.n)}</b><small>${r.cs.length?esc(r.cs.map(c=>c.n).join(' → '))+' · '+rpNights(rpN(r)):'No cities yet'}</small></span>${who.length?`<span class="avs">${who.map(p=>av(p.id,18)).join('')}</span>`:''}</button>`}).join('')}
 const rpTray=()=>UI.scope==='city'?'':rpList().map(rpCard).join('');
 const rpNewBtn=()=>UI.scope==='city'?'':`<button class="wplan add" data-act="rpnew">${ic('route',18,2.2)}<b>New route plan</b><small>Cities and nights now, the dates later</small></button>`;
 

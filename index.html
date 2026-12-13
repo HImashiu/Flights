@@ -130,7 +130,7 @@ svg{display:block}
 .tb{width:40px;height:40px;border:0;border-radius:var(--r-md);background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2)}
 .tb:hover{background:var(--bg-muted)}.tb.on{background:#FFF1E7;color:var(--accent-ink)}
 .lbtn{width:48px;height:48px;border:0;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2)}
-.menu{position:absolute;left:76px;top:88px;width:310px;padding:8px;z-index:16}
+.menu{position:absolute;left:76px;top:88px;width:310px;padding:8px;z-index:16;max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
 .qa{background:var(--bg-subtle);border-radius:var(--r-md);padding:8px;margin-bottom:6px}
 .qin{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:var(--r-md);padding:0 6px 0 10px;height:38px;box-shadow:var(--sh-1)}
 .qin input{flex:1;border:0;outline:none;font-size:var(--fs-13);min-width:0;background:none}
@@ -640,6 +640,11 @@ svg{display:block}
 /* ---------- shell extras ---------- */
 .card{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--sh-2)}
 #city{top:72px;z-index:12}
+/* the saved route plans, under "Route plan" in the + menu */
+#mrps{display:flex;flex-direction:column}#mrps:empty{display:none}
+.mrp{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;border-radius:var(--r-md);padding:5px 8px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.mrp:hover{background:var(--bg-muted)}
+.mrpi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-sm);background:var(--accent-tint) center/cover;color:var(--accent-ink)}
+.mrpt{flex:1;min-width:0}.mrpt b{display:block;font-size:var(--fs-13)}.mrpt small{display:block;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mlbl{font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);padding:6px 8px 2px;text-transform:uppercase;letter-spacing:.04em}
 @media (min-width:821px){.today.on{position:absolute;right:16px;top:88px;bottom:16px;width:400px;overflow:auto;background:var(--bg-subtle);z-index:24;padding:16px;border-radius:var(--r-xl);box-shadow:var(--sh-3)}}
 @media (max-width:820px){#city{top:104px;bottom:64px}}
@@ -2075,6 +2080,8 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 /* the phone add menu: big tiles, the typing line under them, the keyboard only when it is tapped */
 @media (max-width:820px){
   .menu .mlbl{display:none}
+  .menu #mrps{order:1}.menu #mrows{order:2}
+  .menu #mrps .mlbl{display:block;padding:var(--sp-2) var(--sp-2) 2px}.menu #mrps .mrp small{display:block}
   .menu #mrows{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;padding:10px 2px 6px}
   .menu .mrow{flex-direction:column;align-items:center;gap:6px;padding:8px 2px;text-align:center;border-radius:var(--r-lg)}
   .menu .mrow .mi{width:52px;height:52px;border-radius:var(--r-lg)}
@@ -2297,6 +2304,7 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
       <div class="qto" id="qto"></div>
     </div>
     <div id="mrows"></div>
+    <div id="mrps"></div>
   </div>
   <div class="card lpop hide" id="lpop"></div>
   <div class="card lpop hide" id="dpop"></div>
@@ -3397,7 +3405,7 @@ function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'
   $('#dpop').classList.toggle('hide',!UI.draw);
   if(UI.draw)$('#dpop').innerHTML='<div class="mlbl">Draw</div>'+DRAW.map(k=>{const t=T8(k);return `<div class="swr${MAP.tool===k?' on':''}" data-tool="${k}">${ic(t[1],16)} ${t[2].replace(/:.*/,'')}</div>`}).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
-  $('#menu').classList.toggle('hide',!UI.menu);$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
+  $('#menu').classList.toggle('hide',!UI.menu);if(UI.menu){const m=$('#mrps');if(m)m.innerHTML=menuRps()}$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`).join('')}
   if(UI.layers)$('#lpop').innerHTML=`<div class="mlbl">Show</div><div class="lcats" id="cats">${navHTML()}</div><div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
@@ -3532,7 +3540,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='b9e7d0efe1c9';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='5336209d0453';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4809,7 +4817,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='phin')return;const fs=[
 Object.assign(ACT,{phkeep:()=>{const p=UI.form.phPick;if(!p)return;UI.form.phPick=null;addPhotoFiles([p.file],UI.form.pfor||null);render()},
   phwhat:()=>{const p=UI.form.phPick;if(!p)return;openPanel('whatsthis');whatsThis(p.file)},
   menuplan:()=>{UI.menu=false;render();ACT.plnew()},
-  menurp:()=>{UI.menu=false;render();ACT.rpnew()}});
+  menurp:()=>{UI.menu=false;render();ACT.rpnew()},
+  menurpopen:t=>{UI.menu=false;ACT.rpopen(t)}});
 ACT.purl=()=>{const u=UI.form.purl;if(!u)return;attachPhotos([u],UI.form.pfor||null)};
 function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(img.src)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
 async function addPhotoFiles(files,forId){const out=[];for(const f of files.slice(0,12)){const d=await shrink(f);if(d)out.push(d)}if(out.length)attachPhotos(out,forId)}
@@ -6155,6 +6164,10 @@ const rpFromName=c=>c?c.name.split(' · ')[0]:'';
 // ---------- the card in No date yet ----------
 function rpCard(r){const cols=rpCols(r),ph=r.cs.map(c=>rpImg(c.n,250)).filter(Boolean).slice(0,3),N=rpN(r);
   return `<button class="wplan rplan" data-act="rpopen" data-id="${r.id}"><span class="wpmos">${ph.map(u=>`<em style="background-image:url('${esc(u)}')"></em>`).join('')||`<em class="none">${ic('route',20,1.8)}</em>`}</span><b>${esc(r.n)}</b><small>${r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${rpNights(N)}${(T.rpits||[]).some(s=>s.rp===r.id)?' · '+rpStopsTxt((T.rpits||[]).filter(s=>s.rp===r.id).length):''}`:'No cities yet'}</small>${r.cs.length?`<span class="rpbar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}</span>`:''}<i>No dates yet</i></button>`}
+// the + menu lists the saved route plans right under "Route plan": a photo, the cities in order, the nights, who has it open
+function menuRps(){const L=rpList();if(!L.length)return '';
+  return `<div class="mlbl">Your route plans</div>`+L.map(r=>{const ph=r.cs.length?rpImg(r.cs[0].n,120):'',who=typeof rpHere==='function'?rpHere(r.id):[];
+    return `<button class="mrp" data-act="menurpopen" data-id="${r.id}"><span class="mrpi"${ph?` style="background-image:url('${esc(ph)}')"`:''}>${ph?'':ic('route',16,2)}</span><span class="mrpt"><b>${esc(r.n)}</b><small>${r.cs.length?esc(r.cs.map(c=>c.n).join(' → '))+' · '+rpNights(rpN(r)):'No cities yet'}</small></span>${who.length?`<span class="avs">${who.map(p=>av(p.id,18)).join('')}</span>`:''}</button>`}).join('')}
 const rpTray=()=>UI.scope==='city'?'':rpList().map(rpCard).join('');
 const rpNewBtn=()=>UI.scope==='city'?'':`<button class="wplan add" data-act="rpnew">${ic('route',18,2.2)}<b>New route plan</b><small>Cities and nights now, the dates later</small></button>`;
 
