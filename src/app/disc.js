@@ -81,9 +81,10 @@ function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   if(!pSeen().has(p.id)&&!t.length)t.push('<span class="new">New</span>');
   return t.length?`<span class="xtags">${t.slice(0,3).join('')}</span>`:''}
 
+// the entry price as one chip beside the place's other details, with what it is in our money
+function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic('ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
 // ---- a place opened: price with what it is in our money, the signals spelled out, crowds, videos, the group's answer ----
 function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
-  if(q)tags.push(`<span class="gpr">${q.v===0?'Free entry':dPriceTxt(q)+' '+esc(q.cur)+' · '+fmtN(toCOP(q.v,q.cur))+' '+esc(T.currency||'COP')}</span>`);
   if(dLoc(x))tags.push(`<span class="gem">Locals love it · read ${x.loc>=10?Math.round(x.loc):x.loc.toFixed(1)}× more in ${(GD.C[p.c]||{}).co==='Japan'?'Japanese':'Chinese'} than English</span>`);
   if(dRise(x))tags.push(`<span>Rising · ${Math.round((x.tr-1)*100)}% more readers than a year ago</span>`);
   if(x&&x.arch_by)tags.push(`<span>${ic('home',12,2.2)} By ${esc(x.arch_by)}</span>`);

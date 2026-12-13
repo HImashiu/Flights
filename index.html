@@ -1531,7 +1531,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}
 /* discovery on a place card: a small row of the same tags as the place view */
 .gcb .xtags{margin-top:var(--sp-1);gap:4px}.gcb .xtags span{height:22px;padding:0 8px;font-size:var(--fs-11);gap:4px}
-.xtags .who{background:var(--accent-soft);color:var(--accent-ink)}.xtags .who .av{box-shadow:none}.xtags .fit{background:var(--ok-soft);color:var(--ok-ink)}.xtags .new{background:var(--ink);color:var(--bg)}.xtags .gpr{background:var(--ink);color:var(--bg)}
+.xtags .who{background:var(--accent-soft);color:var(--accent-ink)}.xtags .who .av{box-shadow:none}.xtags .fit{background:var(--ok-soft);color:var(--ok-ink)}.xtags .new{background:var(--ink);color:var(--bg)}.xtags .gpr{background:var(--ink);color:var(--bg)}.xtags .xpr{color:var(--ink)}
 /* what we are missing in this city: saved of each kind */
 .gmiss{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 var(--sp-3);padding:2px 0;align-items:center}.gmiss::-webkit-scrollbar{display:none}
 .gmh{flex:none;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted);margin-right:2px}
@@ -3149,7 +3149,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='2df5d7c0eebc';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='63525ca01b2d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4722,7 +4722,7 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
     return `<div class="xpl">${back}<h3>${esc(p.n)}</h3>
       ${ph.length?`<div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">${exBy(g.by)||g.jul?`<figcaption>${esc([exBy(g.by),g.jul?'summer photo':''].filter(Boolean).join(' · '))}</figcaption>`:''}${g.cv?'':`<button class="gcov" data-act="dcover" data-g="${p.id}" data-u="${esc(g.u.replace(/\/\d+px-/,'/500px-'))}">Use as cover</button>`}</figure>`).join('')}${p.g||!p.wt?'':'<figure class="xgw" style="--ar:3/4"></figure>'}</div>`:`<div class="gbig">${gPh(p)}</div>`}
       <p>${esc(p.y)}</p>
-      <div class="xtags"><span style="color:${GKC[p.k]}">${ic(GK[p.k][1],12,2.4)} ${esc(GK[p.k][0])}</span>${p.a?`<span>${ic('pin',12,2.2)} ${esc(p.a)}</span>`:''}${p.w&&p.w!=='any'?`<span>Best: ${GW[p.w].toLowerCase()}</span>`:''}${p.h?`<span>${ic('clock',12,2.2)} ${gHours(p.h)}</span>`:''}${p.p?`<span>${gYen(p.p)}</span>`:''}</div>
+      <div class="xtags"><span style="color:${GKC[p.k]}">${ic(GK[p.k][1],12,2.4)} ${esc(GK[p.k][0])}</span>${p.a?`<span>${ic('pin',12,2.2)} ${esc(p.a)}</span>`:''}${p.w&&p.w!=='any'?`<span>Best: ${GW[p.w].toLowerCase()}</span>`:''}${p.h?`<span>${ic('clock',12,2.2)} ${gHours(p.h)}</span>`:''}${dPriceChip(p)}</div>
       ${dDetail(p)}${gUsed(p)}
       <div class="xbtns">${on?`<button class="xdone" data-act="gsave" data-g="${p.id}">${ic('check',14,2.6)} Saved</button>`:`<button class="pri" data-act="gsave" data-g="${p.id}">${ic('plus',14,2.6)} ${t?'Save to '+esc(t.name.split(' · ')[0]):'Save as an idea'}</button>`}
         ${p.wt?`<a class="sec" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(p.wt.replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Maps</a></div></div>`}
@@ -4905,9 +4905,10 @@ function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   if(!pSeen().has(p.id)&&!t.length)t.push('<span class="new">New</span>');
   return t.length?`<span class="xtags">${t.slice(0,3).join('')}</span>`:''}
 
+// the entry price as one chip beside the place's other details, with what it is in our money
+function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic('ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
 // ---- a place opened: price with what it is in our money, the signals spelled out, crowds, videos, the group's answer ----
 function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
-  if(q)tags.push(`<span class="gpr">${q.v===0?'Free entry':dPriceTxt(q)+' '+esc(q.cur)+' · '+fmtN(toCOP(q.v,q.cur))+' '+esc(T.currency||'COP')}</span>`);
   if(dLoc(x))tags.push(`<span class="gem">Locals love it · read ${x.loc>=10?Math.round(x.loc):x.loc.toFixed(1)}× more in ${(GD.C[p.c]||{}).co==='Japan'?'Japanese':'Chinese'} than English</span>`);
   if(dRise(x))tags.push(`<span>Rising · ${Math.round((x.tr-1)*100)}% more readers than a year ago</span>`);
   if(x&&x.arch_by)tags.push(`<span>${ic('home',12,2.2)} By ${esc(x.arch_by)}</span>`);

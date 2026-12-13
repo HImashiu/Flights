@@ -1521,7 +1521,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}
 /* discovery on a place card: a small row of the same tags as the place view */
 .gcb .xtags{margin-top:var(--sp-1);gap:4px}.gcb .xtags span{height:22px;padding:0 8px;font-size:var(--fs-11);gap:4px}
-.xtags .who{background:var(--accent-soft);color:var(--accent-ink)}.xtags .who .av{box-shadow:none}.xtags .fit{background:var(--ok-soft);color:var(--ok-ink)}.xtags .new{background:var(--ink);color:var(--bg)}.xtags .gpr{background:var(--ink);color:var(--bg)}
+.xtags .who{background:var(--accent-soft);color:var(--accent-ink)}.xtags .who .av{box-shadow:none}.xtags .fit{background:var(--ok-soft);color:var(--ok-ink)}.xtags .new{background:var(--ink);color:var(--bg)}.xtags .gpr{background:var(--ink);color:var(--bg)}.xtags .xpr{color:var(--ink)}
 /* what we are missing in this city: saved of each kind */
 .gmiss{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 var(--sp-3);padding:2px 0;align-items:center}.gmiss::-webkit-scrollbar{display:none}
 .gmh{flex:none;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted);margin-right:2px}
