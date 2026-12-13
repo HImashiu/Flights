@@ -220,7 +220,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const dt=new Date(D0().getTime()+(d-1)*864e5);
   const pills=datePills(d,'tdday');
   const nx=next&&next.lat?next:null;
-  el.innerHTML=`${pills}<div class="dhd"><h2>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h2><div class="dsub">${esc(dayLabel(d))}</div>
+  el.innerHTML=`${pills}<div class="dhd"><h2>${fmtDay(d)}</h2><div class="dsub">${esc(dayLabel(d))}</div>
     <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
   ${its.length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}
   <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>

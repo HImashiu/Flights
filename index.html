@@ -53,7 +53,7 @@ svg{display:block}
 .go{width:42px;height:42px;border:0;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .tright{width:280px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .segs{display:flex;gap:2px;background:var(--bg-muted);border-radius:var(--r-md);padding:3px;font-size:var(--fs-12);font-weight:var(--fw-medium)}
-.segs>*{flex:1;text-align:center;padding:5px 9px;border-radius:var(--r-sm);color:var(--ink-3);white-space:nowrap;border:0;background:none;cursor:pointer;font:var(--fw-medium) var(--fs-12) Inter,system-ui,sans-serif}
+.segs>*{flex:1;text-align:center;padding:0 12px;border-radius:var(--r-sm);color:var(--ink-3);white-space:nowrap;border:0;background:none;cursor:pointer;font:var(--fw-medium) var(--fs-13) Inter,system-ui,sans-serif}.segs>button{height:34px}
 .segs>.on{background:var(--bg);color:var(--ink);box-shadow:var(--sh-1)}
 .hbtn{position:relative;height:36px;min-width:36px;border:0;border-radius:var(--r-md);background:var(--bg-muted);color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 9px;font:var(--fw-semibold) var(--fs-12) Inter,system-ui,sans-serif;cursor:pointer;flex:none}
 .hbtn:hover{background:#E9EAEC}
@@ -72,6 +72,8 @@ svg{display:block}
 .showing{align-self:center;font-size:var(--fs-12);color:var(--muted);margin-left:4px}
 .ghostb{display:inline-flex;align-items:center;gap:6px;height:36px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);padding:0 12px;font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;cursor:pointer}
 .ghostb:hover{border-color:#cfd3d8}
+/* Ideas in the Plan header: a button of its own beside the switch, orange while open */
+.ideasb{height:40px;flex:none}.ideasb em{font-style:normal;font-weight:var(--fw-medium);color:var(--muted)}.ideasb.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}.ideasb.on em{color:var(--accent-ink)}
 
 /* ---------- map ---------- */
 .map{position:absolute;left:0;right:0;top:130px;bottom:0;overflow:hidden;background:#F6F3EA;cursor:grab;touch-action:none}
@@ -2413,6 +2415,9 @@ const dateOf=n=>new Date(D0().getTime()+(n-1)*864e5);
 const FDF=new Map(),FDC=new Map();
 const fmtDay=(n,o={weekday:'short',day:'numeric',month:'short'})=>{const ok=JSON.stringify(o),k=T.start+'|'+n+'|'+ok;let v=FDC.get(k);if(v!=null)return v;
   let f=FDF.get(ok);if(!f){f=new Intl.DateTimeFormat('en-GB',{...o,timeZone:'UTC'});FDF.set(ok,f)}v=f.format(dateOf(n));if(FDC.size>4000)FDC.clear();FDC.set(k,v);return v};
+// one date form everywhere: "Tue 6 Jul" for a day (fmtDay), "5–7 Jul" for a span, "5–7 Jul · 2 nights" for a stay
+const fmtSpan=(a,b)=>{const dm={day:'numeric',month:'short'};if(b==null||b===a)return fmtDay(a,dm);return fmtDay(a,{month:'short'})===fmtDay(b,{month:'short'})?fmtDay(a,{day:'numeric'})+'–'+fmtDay(b,dm):fmtDay(a,dm)+' – '+fmtDay(b,dm)};
+const cityWhen=c=>{const s=cityStarts()[c.id];return c.nights>0?fmtSpan(s,s+c.nights)+' · '+c.nights+' night'+(c.nights===1?'':'s'):fmtDay(s,{day:'numeric',month:'short'})};
 function cityStarts(){let d=1;const out={};for(const c of T.cities){out[c.id]=d;d+=c.nights}return out}
 function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // last day = the day you fly home
 const cityById=id=>T.cities.find(c=>c.id===id);
@@ -3280,7 +3285,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='66d8b0a5ed93';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='1106f364ab2e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3345,7 +3350,7 @@ function sheetPlace(){let h=wholeTripRow();const st=cityStarts();
     const spend=its.filter(i=>inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
     const tot=(L.v||0)+S.v+spend;const fk='c:'+c.id;
     const bud=c.budget;const bar=bud?tbar(tot/bud*100,fmtK(bud),tot>bud,c.color):c.travel?'<span></span>':`<span class="tbcol nobud" data-act="setbud" data-id="${c.id}" title="Set a budget for ${esc(c.name)}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`;
-    h+=srow(1,{name:c.name,sub:c.travel?(c.id==='out'?'Days 1–2 · fixed':'Day '+s):`Days ${s}–${s+c.nights} · ${its.length} items`,dot:c.color,fold:fk,bar,each:tot?fmtN(tot):null});
+    h+=srow(1,{name:c.name,sub:c.travel?(c.id==='out'?fmtSpan(1,2)+' · fixed':fmtDay(s)):`${cityWhen(c)} · ${its.length} items`,dot:c.color,fold:fk,bar,each:tot?fmtN(tot):null});
     if(UI.fold[fk]){
       if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
         h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip" style="height:22px;font-size:11px" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'})}
@@ -3590,16 +3595,20 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${fmtDay(k+1,{day:'numeric'})}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
     setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
   pill.classList.add('hide');it.classList.remove('hide');if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.toggle('dayv',UI.scope==='day'&&!UI.mins&&innerWidth>820);
-  const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip'],['ideas','Ideas'+(ideasAll().length?' '+ideasAll().length:'')],['inbox','Inbox'+(inboxAll().length?' '+inboxAll().length:'')]].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
-  const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
+  // the switch is for how far you look (Day, Week, Trip); City is a filter inside Week; Ideas, with the Inbox folded in, is a button of its own
+  if(UI.scope==='inbox')UI.scope='ideas';
+  const wk=UI.scope==='week'||UI.scope==='city',nIdeas=ideasAll().length+inboxAll().length;
+  const scopes=[['day','Day'],['week','Week'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k||k==='week'&&wk?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
+  const ideasB=`<button class="ghostb ideasb${UI.scope==='ideas'?' on':''}" data-act="scope" data-s="ideas" aria-pressed="${UI.scope==='ideas'}">Ideas${nIdeas?`<em>${nIdeas}</em>`:''}</button>`;
+  const cc=cityOnDay(UI.day),cityF=wk&&cc&&realCity(cc)?`<button class="chip${UI.scope==='city'?' on':''}" data-act="scope" data-s="${UI.scope==='city'?'week':'city'}" aria-pressed="${UI.scope==='city'}"><i class="tdot" style="background:${cc.color}"></i>Only ${esc(cc.name.split(' · ')[0])}</button>`:'';
+  const days=winDays();const rng=UI.scope==='trip'?`${fmtSpan(1,n)} · ${n} days`:fmtSpan(days[0],days[days.length-1])+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:17px">Itinerary</b><div class="wleg"><span><i style="background:#E8590C"></i>The plan</span><span><i style="background:#F3F4F6"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span></div></div>
-<div class="scope"><div class="segs">${scopes}</div>${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope"><div class="segs">${scopes}</div>${ideasB}${cityF}${UI.scope==='day'&&innerWidth>820?`<div class="segs"><button class="${UI.mins?'':'on'}" data-act="mins" data-v="0">Timeline</button><button class="${UI.mins?'on':''}" data-act="mins" data-v="1">Minutes</button></div>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(Math.max(260,(sc.clientWidth>100?sc.clientWidth:innerWidth)-32))):renderScrub();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
   if(UI.scope==='ideas'){sc.classList.add('hide');body.innerHTML=ideasBoard();return}
-  if(UI.scope==='inbox'){sc.classList.add('hide');body.innerHTML=inboxBoard();return}
   if(UI.scope==='trip'){body.innerHTML=phone?`<div class="tdrow">${tripDates()}</div>`+tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
@@ -3867,11 +3876,11 @@ function freeSlot(day,dur=60,skip){const busy=T.items.filter(i=>i.id!==skip&&day
   t=Math.ceil(t/15)*15;return toHHMM(t)}
 // ---------- Ideas: everything saved without a day, as a board of cards by city ----------
 const ideasAll=()=>T.items.filter(i=>!i.inbox&&i.dOff==null&&!isMove(i)&&i.kind!=='ride'&&!(i.grp&&!isChosen(i))&&i.city!=='out'&&i.city!=='home');
-function ideasBoard(){const L=ideasAll();if(!L.length)return `<div class="iempty">${ic('idea',22)}<b>No ideas yet</b><span>Save places from Explore, or add one with +</span><button class="pri sm" data-act="explore">Open Explore</button></div>`;
+function ideasBoard(){const L=ideasAll(),top=inboxHead()+inboxSection();if(!L.length)return `<div class="iboard">${top}<div class="iempty">${ic('idea',22)}<b>No ideas yet</b><span>Save places from Explore, or add one with +</span><button class="pri sm" data-act="explore">Open Explore</button></div></div>`;
   const st=cityStarts(),groups=new Map();for(const i of L){const k=i.city||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)}
   const order=[...groups.keys()].sort((a,b)=>(st[a]??999)-(st[b]??999));
-  return `<div class="iboard">${order.map(k=>{const c=cityById(k),s=c?st[c.id]:null,n=c?Math.max(1,c.nights):0;
-    return `<section class="igrp"><h4>${c?`<i style="background:${c.color}"></i>${esc(c.name)}<small>${n>1?`Days ${s}–${s+n-1}`:'Day '+s}</small>`:'No city yet'}<em>${groups.get(k).length}</em></h4>
+  return `<div class="iboard">${top}${order.map(k=>{const c=cityById(k),s=c?st[c.id]:null,n=c?Math.max(1,c.nights):0;
+    return `<section class="igrp"><h4>${c?`<i style="background:${c.color}"></i>${esc(c.name)}<small>${esc(cityWhen(c))}</small>`:'No city yet'}<em>${groups.get(k).length}</em></h4>
     <div class="icards">${groups.get(k).map(i=>{const K=KIND[i.kind]||KIND.other,ph=i.photos&&i.photos[0];
       return `<div class="icard" data-hov="${i.id}"><button class="icph${ph?'':' none'}" data-item="${i.id}" aria-label="Open ${esc(i.title)}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span style="background:${K.bg};color:${K.fg}">${ic(K.icon,26,1.8)}</span>`}</button>
         <div class="ictx"><b data-item="${i.id}">${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}</div>
@@ -4606,7 +4615,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const dt=new Date(D0().getTime()+(d-1)*864e5);
   const pills=datePills(d,'tdday');
   const nx=next&&next.lat?next:null;
-  el.innerHTML=`${pills}<div class="dhd"><h2>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h2><div class="dsub">${esc(dayLabel(d))}</div>
+  el.innerHTML=`${pills}<div class="dhd"><h2>${fmtDay(d)}</h2><div class="dsub">${esc(dayLabel(d))}</div>
     <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
   ${its.length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}
   <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
@@ -4840,7 +4849,7 @@ function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-l
 function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNearTrip(c);
   const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['stay','Stay'],['routes','Getting here']].filter(([k])=>L[k].length);
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0];
-  let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${n>1?`Days ${st}–${st+n-1}`:'Day '+st} · ${esc(fmtDay(st,{day:'numeric',month:'short'}))}</span>`}
+  let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
   const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:[];
   if(UI.xk!=='all'&&!kinds.some(([k])=>k===UI.xk))UI.xk='all';const F=UI.xk||'all';
   const shown=F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k)===F);
@@ -5007,7 +5016,7 @@ function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=
 function gTopPage(C){const ts=gTops(C),st=cityStarts();
   return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
   <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];
-    const when=in_?(in_.nights>1?`Days ${st[in_.id]}–${st[in_.id]+in_.nights-1}`:'Day '+st[in_.id]):'';
+    const when=in_?cityWhen(in_):'';
     return `<article class="gtc${in_?' in':''}" style="${in_?'--c:'+in_.color:''}" data-act="${g?'gc':'gtfit'}" data-k="${g?t.id:i}">
       <span class="gtph">${t.img?`<img src="${esc(gImg(t.img,250))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:#475569">${ic('pin',24,1.8)}</span>`}<b>${i+1}</b></span>
       <span class="gtb"><b>${esc(t.n)}</b><span>${esc(t.y)}</span>
@@ -5362,23 +5371,24 @@ async function unfurl(id){const i=T.items.find(x=>x.id===id);if(!i||!i.link)retu
     const r=await fetch(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link),{headers:FN_H});return r.ok?r.json():null};
   try{const j=await get();if(!j)return;const x=T.items.find(y=>y.id===id);if(!x)return;if(siteOf(x.link)==='TikTok'&&j.title&&!x.sub){j.caption=j.title;j.title=(j.author?j.author+' on TikTok':'TikTok video')}
     change(()=>{if(j.title)x.title=String(j.title).slice(0,120);if(j.caption&&!x.sub)x.sub=String(j.caption).slice(0,240);if(j.image&&!(x.photos||[]).length)x.photos=[j.image];if(j.author)x.author=String(j.author).slice(0,60);if(j.provider)x.site=String(j.provider).slice(0,30)},{text:'read the link '+(j.title||'')})}catch(e){}}
-function openInbox(){UI.scope='inbox';if(innerWidth<=820){UI.tab='plan';mobileTab()}else UI.open=true;UI.menu=false;render()}
+function openInbox(){UI.scope='ideas';if(innerWidth<=820){UI.tab='plan';mobileTab()}else UI.open=true;UI.menu=false;render()}
 
 // ---- the board ----
 // the city a post is about: the one it was given, else the first trip city its words or its places name
 function ibCity(i,cs){if(i.city)return cityById(i.city);const txt=[i.title,i.sub,i.author,...(i.found||[]).filter(f=>!f.skip).map(f=>f.c)].join(' ').toLowerCase();
   let best=null,at=1e9;for(const c of cs)for(const w of c.name.toLowerCase().split(/ · | and /)){const k=txt.indexOf(w.trim());if(k>=0&&k<at){at=k;best=c}}return best}
-function inboxBoard(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const cs=T.cities.filter(c=>!c.travel&&!c.open);
-  const head=`<div class="ibhead"><div class="qin"><input id="ibin" placeholder="Paste a link from TikTok, Instagram, YouTube, Xiaohongshu…" aria-label="Paste a link"><button class="qmic" data-act="ibadd" aria-label="Save the link">${ic('plus',14,2.6)}</button></div>
+// the Inbox lives at the top of Ideas: the paste box, then what was shared and not yet kept
+const inboxHead=()=>`<div class="ibhead"><div class="qin"><input id="ibin" placeholder="Paste a link from TikTok, Instagram, YouTube, Xiaohongshu…" aria-label="Paste a link"><button class="qmic" data-act="ibadd" aria-label="Save the link">${ic('plus',14,2.6)}</button></div>
     <button class="ghostb" data-act="askloc">${ic('users',14,2.2)} Ask a local</button></div>`;
-  if(!L.length)return `<div class="iboard">${head}<div class="iempty">${ic('inbox',22)}<b>Nothing shared yet</b><span>Share a video or post to the app from your phone, or paste its link above. Tips from locals land here too.</span></div></div>`;
+function inboxSection(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const cs=T.cities.filter(c=>!c.travel&&!c.open);
+  if(!L.length)return '';
   const card=i=>{const ph=i.photos&&i.photos[0],F=(i.found||[]).filter(f=>!f.skip),guest=String(i.by||'').startsWith('guest:');
     return `<div class="icard ibx" data-hov="${i.id}"><${i.link?'a':'div'} class="icph${ph?'':' none'}"${i.link?` href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="Open the link"`:''}>${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:`<span style="background:var(--bg-muted);color:var(--ink-3)">${ic(guest?'users':'link',26,1.8)}</span>`}${ytId(i.link)?`<em class="ibplay">${ic('play',14,2.4)}</em>`:''}</${i.link?'a':'div'}>
       <div class="ictx"><b>${esc(i.title)}</b><small>${guest?'Tip from '+esc(i.by.slice(6)):esc(i.site||siteOf(i.link||''))+(i.author?' · '+esc(i.author):'')+' · shared by '+(i.by===ME?'you':esc(pname(i.by)))}</small>${i.sub?`<small class="ibsub">${esc(i.sub)}</small>`:''}</div>
       ${F.length?`<div class="ibfound"><div class="sl">Places in this ${ytId(i.link)||/tiktok|douyin|bilibili/.test(i.link||'')?'video':'post'}</div>${F.map((f,k)=>`<div class="ibf"><span class="ibat">${f.at?esc(f.at):''}</span><span class="ibfn"><b>${esc(f.n)}</b>${f.c?`<small>${esc(f.c)}</small>`:''}</span><button class="chip" data-act="ibfadd" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">${ic('plus',12,2.6)} Add</button><button class="chip" data-act="ibfskip" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">Skip</button></div>`).join('')}</div>`:
         (i.link&&!guest&&!i.read?`<div class="ibfound"><small class="ibwait">Places in it are read on the next run of the video reader</small></div>`:'')}
       <div class="icput">${(()=>{const g=ibCity(i,cs);return g?`<button data-act="ibkeep" data-id="${i.id}" data-c="${g.id}"><i style="background:${g.color}"></i>Keep for ${esc(g.name.split(' · ')[0])}</button><button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button>`:`<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep in Ideas</button>`})()}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
-  return `<div class="iboard">${head}<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards ibcards">${L.map(card).join('')}</div></section></div>`}
+  return `<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards ibcards">${L.map(card).join('')}</div></section>`}
 
 // ---- tips from someone who knows the place: ?guest opens a small form instead of the planner ----
 function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('guest'))return false;document.body.classList.add('guestm');

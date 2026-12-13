@@ -169,6 +169,9 @@ const dateOf=n=>new Date(D0().getTime()+(n-1)*864e5);
 const FDF=new Map(),FDC=new Map();
 const fmtDay=(n,o={weekday:'short',day:'numeric',month:'short'})=>{const ok=JSON.stringify(o),k=T.start+'|'+n+'|'+ok;let v=FDC.get(k);if(v!=null)return v;
   let f=FDF.get(ok);if(!f){f=new Intl.DateTimeFormat('en-GB',{...o,timeZone:'UTC'});FDF.set(ok,f)}v=f.format(dateOf(n));if(FDC.size>4000)FDC.clear();FDC.set(k,v);return v};
+// one date form everywhere: "Tue 6 Jul" for a day (fmtDay), "5–7 Jul" for a span, "5–7 Jul · 2 nights" for a stay
+const fmtSpan=(a,b)=>{const dm={day:'numeric',month:'short'};if(b==null||b===a)return fmtDay(a,dm);return fmtDay(a,{month:'short'})===fmtDay(b,{month:'short'})?fmtDay(a,{day:'numeric'})+'–'+fmtDay(b,dm):fmtDay(a,dm)+' – '+fmtDay(b,dm)};
+const cityWhen=c=>{const s=cityStarts()[c.id];return c.nights>0?fmtSpan(s,s+c.nights)+' · '+c.nights+' night'+(c.nights===1?'':'s'):fmtDay(s,{day:'numeric',month:'short'})};
 function cityStarts(){let d=1;const out={};for(const c of T.cities){out[c.id]=d;d+=c.nights}return out}
 function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // last day = the day you fly home
 const cityById=id=>T.cities.find(c=>c.id===id);

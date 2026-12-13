@@ -44,7 +44,7 @@ function sheetPlace(){let h=wholeTripRow();const st=cityStarts();
     const spend=its.filter(i=>inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
     const tot=(L.v||0)+S.v+spend;const fk='c:'+c.id;
     const bud=c.budget;const bar=bud?tbar(tot/bud*100,fmtK(bud),tot>bud,c.color):c.travel?'<span></span>':`<span class="tbcol nobud" data-act="setbud" data-id="${c.id}" title="Set a budget for ${esc(c.name)}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`;
-    h+=srow(1,{name:c.name,sub:c.travel?(c.id==='out'?'Days 1–2 · fixed':'Day '+s):`Days ${s}–${s+c.nights} · ${its.length} items`,dot:c.color,fold:fk,bar,each:tot?fmtN(tot):null});
+    h+=srow(1,{name:c.name,sub:c.travel?(c.id==='out'?fmtSpan(1,2)+' · fixed':fmtDay(s)):`${cityWhen(c)} · ${its.length} items`,dot:c.color,fold:fk,bar,each:tot?fmtN(tot):null});
     if(UI.fold[fk]){
       if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
         h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip" style="height:22px;font-size:11px" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'})}

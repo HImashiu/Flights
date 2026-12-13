@@ -20,23 +20,24 @@ async function unfurl(id){const i=T.items.find(x=>x.id===id);if(!i||!i.link)retu
     const r=await fetch(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link),{headers:FN_H});return r.ok?r.json():null};
   try{const j=await get();if(!j)return;const x=T.items.find(y=>y.id===id);if(!x)return;if(siteOf(x.link)==='TikTok'&&j.title&&!x.sub){j.caption=j.title;j.title=(j.author?j.author+' on TikTok':'TikTok video')}
     change(()=>{if(j.title)x.title=String(j.title).slice(0,120);if(j.caption&&!x.sub)x.sub=String(j.caption).slice(0,240);if(j.image&&!(x.photos||[]).length)x.photos=[j.image];if(j.author)x.author=String(j.author).slice(0,60);if(j.provider)x.site=String(j.provider).slice(0,30)},{text:'read the link '+(j.title||'')})}catch(e){}}
-function openInbox(){UI.scope='inbox';if(innerWidth<=820){UI.tab='plan';mobileTab()}else UI.open=true;UI.menu=false;render()}
+function openInbox(){UI.scope='ideas';if(innerWidth<=820){UI.tab='plan';mobileTab()}else UI.open=true;UI.menu=false;render()}
 
 // ---- the board ----
 // the city a post is about: the one it was given, else the first trip city its words or its places name
 function ibCity(i,cs){if(i.city)return cityById(i.city);const txt=[i.title,i.sub,i.author,...(i.found||[]).filter(f=>!f.skip).map(f=>f.c)].join(' ').toLowerCase();
   let best=null,at=1e9;for(const c of cs)for(const w of c.name.toLowerCase().split(/ · | and /)){const k=txt.indexOf(w.trim());if(k>=0&&k<at){at=k;best=c}}return best}
-function inboxBoard(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const cs=T.cities.filter(c=>!c.travel&&!c.open);
-  const head=`<div class="ibhead"><div class="qin"><input id="ibin" placeholder="Paste a link from TikTok, Instagram, YouTube, Xiaohongshu…" aria-label="Paste a link"><button class="qmic" data-act="ibadd" aria-label="Save the link">${ic('plus',14,2.6)}</button></div>
+// the Inbox lives at the top of Ideas: the paste box, then what was shared and not yet kept
+const inboxHead=()=>`<div class="ibhead"><div class="qin"><input id="ibin" placeholder="Paste a link from TikTok, Instagram, YouTube, Xiaohongshu…" aria-label="Paste a link"><button class="qmic" data-act="ibadd" aria-label="Save the link">${ic('plus',14,2.6)}</button></div>
     <button class="ghostb" data-act="askloc">${ic('users',14,2.2)} Ask a local</button></div>`;
-  if(!L.length)return `<div class="iboard">${head}<div class="iempty">${ic('inbox',22)}<b>Nothing shared yet</b><span>Share a video or post to the app from your phone, or paste its link above. Tips from locals land here too.</span></div></div>`;
+function inboxSection(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const cs=T.cities.filter(c=>!c.travel&&!c.open);
+  if(!L.length)return '';
   const card=i=>{const ph=i.photos&&i.photos[0],F=(i.found||[]).filter(f=>!f.skip),guest=String(i.by||'').startsWith('guest:');
     return `<div class="icard ibx" data-hov="${i.id}"><${i.link?'a':'div'} class="icph${ph?'':' none'}"${i.link?` href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="Open the link"`:''}>${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:`<span style="background:var(--bg-muted);color:var(--ink-3)">${ic(guest?'users':'link',26,1.8)}</span>`}${ytId(i.link)?`<em class="ibplay">${ic('play',14,2.4)}</em>`:''}</${i.link?'a':'div'}>
       <div class="ictx"><b>${esc(i.title)}</b><small>${guest?'Tip from '+esc(i.by.slice(6)):esc(i.site||siteOf(i.link||''))+(i.author?' · '+esc(i.author):'')+' · shared by '+(i.by===ME?'you':esc(pname(i.by)))}</small>${i.sub?`<small class="ibsub">${esc(i.sub)}</small>`:''}</div>
       ${F.length?`<div class="ibfound"><div class="sl">Places in this ${ytId(i.link)||/tiktok|douyin|bilibili/.test(i.link||'')?'video':'post'}</div>${F.map((f,k)=>`<div class="ibf"><span class="ibat">${f.at?esc(f.at):''}</span><span class="ibfn"><b>${esc(f.n)}</b>${f.c?`<small>${esc(f.c)}</small>`:''}</span><button class="chip" data-act="ibfadd" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">${ic('plus',12,2.6)} Add</button><button class="chip" data-act="ibfskip" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">Skip</button></div>`).join('')}</div>`:
         (i.link&&!guest&&!i.read?`<div class="ibfound"><small class="ibwait">Places in it are read on the next run of the video reader</small></div>`:'')}
       <div class="icput">${(()=>{const g=ibCity(i,cs);return g?`<button data-act="ibkeep" data-id="${i.id}" data-c="${g.id}"><i style="background:${g.color}"></i>Keep for ${esc(g.name.split(' · ')[0])}</button><button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button>`:`<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep in Ideas</button>`})()}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
-  return `<div class="iboard">${head}<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards ibcards">${L.map(card).join('')}</div></section></div>`}
+  return `<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards ibcards">${L.map(card).join('')}</div></section>`}
 
 // ---- tips from someone who knows the place: ?guest opens a small form instead of the planner ----
 function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('guest'))return false;document.body.classList.add('guestm');

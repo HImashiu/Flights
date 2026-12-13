@@ -42,7 +42,7 @@ function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-l
 function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNearTrip(c);
   const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['stay','Stay'],['routes','Getting here']].filter(([k])=>L[k].length);
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0];
-  let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${n>1?`Days ${st}–${st+n-1}`:'Day '+st} · ${esc(fmtDay(st,{day:'numeric',month:'short'}))}</span>`}
+  let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
   const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:[];
   if(UI.xk!=='all'&&!kinds.some(([k])=>k===UI.xk))UI.xk='all';const F=UI.xk||'all';
   const shown=F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k)===F);
@@ -209,7 +209,7 @@ function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=
 function gTopPage(C){const ts=gTops(C),st=cityStarts();
   return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
   <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];
-    const when=in_?(in_.nights>1?`Days ${st[in_.id]}–${st[in_.id]+in_.nights-1}`:'Day '+st[in_.id]):'';
+    const when=in_?cityWhen(in_):'';
     return `<article class="gtc${in_?' in':''}" style="${in_?'--c:'+in_.color:''}" data-act="${g?'gc':'gtfit'}" data-k="${g?t.id:i}">
       <span class="gtph">${t.img?`<img src="${esc(gImg(t.img,250))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:#475569">${ic('pin',24,1.8)}</span>`}<b>${i+1}</b></span>
       <span class="gtb"><b>${esc(t.n)}</b><span>${esc(t.y)}</span>
