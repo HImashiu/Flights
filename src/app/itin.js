@@ -9,12 +9,12 @@ const tX=m=>LB()+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
 const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
   const [s,len]=UI.win;return Array.from({length:len},(_,k)=>s+k).filter(d=>d>=1&&d<=n)}
-function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);const x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26);const chosen=!i.grp||isChosen(i);
-  const short=w<56;const cls=['wb',m+(i.dur||60)>H1?'cont':'',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
-  const end=m+(i.dur||60);const za0=fTz(i.from,1),tk=(i.stops||[]).map(x=>{const zs=fTz(x.ap,1),a=toMin(x.arr);return a==null||za0==null||zs==null||m==null?null:((x.dArr||0)*1440+a-zs-(m-za0))/(H1-H0)*ixW()}).filter(px=>px!=null&&px>w-80&&px<w-4);
-  const cont=end>H1?`<i class="wcont"${tk.length?` style="margin-right:${Math.round(w-Math.min(...tk)+2)}px"`:''}>next day</i>`:'';
+function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);const x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26);const chosen=!i.grp||isChosen(i),pre=m!=null&&m<H0,ar=isMove(i)?mvArr(i):null;
+  const short=w<56;const cls=['wb',pre?'pre':'',m+(i.dur||60)>H1?'cont':'',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
+  const end=m+(i.dur||60);const za0=fTz(i.from,1),tk=(i.stops||[]).map(x=>{const zs=fTz(x.ap,1),a=toMin(x.arr);return a==null||za0==null||zs==null||m==null?null:tX(m+(x.dArr||0)*1440+a-zs-(m-za0))-tX(m)}).filter(px=>px!=null&&px>w-80&&px<w-4);
+  const cont=end>H1?`<i class="wcont"${tk.length?` style="margin-right:${Math.round(w-Math.min(...tk)+2)}px"`:''}>${ar?`${i.kind==='flight'?'lands':'arrives'} ${fmtDay(dayOfItem(i)+ar.dp,{weekday:'short'})} ${ar.t}`:'next day'}</i>`:'';
   const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':K.fg;
-  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za);const px=off/(H1-H0)*ixW();return px>4&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px" title="${esc(apCity(x.ap))}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>`}
+  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${isMove(i)&&i.dur?` <small style="opacity:.8;font-weight:500">${pre?i.t+' · ':''}${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr),dd=toMin(x.dep);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za),lay=dd!=null?((dd-a)%1440+1440)%1440:0;const px=tX(m+off)-tX(m),pw=Math.max(5,tX(m+off+lay)-tX(m+off));return px>4&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px;width:${Math.min(pw,w-4-px).toFixed(1)}px" title="${esc(apCity(x.ap))}${lay?' · '+durTxt(lay)+' between flights':''}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list){const L=[];const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),w0=(i.dur||60)/(H1-H0)*ixW(),wd=w0<56?26:w0,e=s+Math.floor((wd-2)/ixW()*(H1-H0));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
 // a soft grey path along the day: thin between things, swelling smoothly around each one
 function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
@@ -25,7 +25,7 @@ function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)
   return `<svg class="lriver" width="${x1+8}" height="${Math.max(...dn)+8}" aria-hidden="true"><path d="M${x0},${cy} L${P(up)} L${x1},${cy} L${P(dn,1)} Z" /></svg>`}
 // A flight or train that runs past midnight is also on the day (or days) after: until it lands, in the local time where it lands.
 function landOn(d){const out=[];for(const i of T.items){if(!isMove(i)||(i.grp&&!isChosen(i))||!i.t||!i.dur)continue;const d0=dayOfItem(i);if(d0==null||d0>=d)continue;
-  const za=fTz(i.from,1),zb=fTz(i.to,1),A=toMin(i.t)+i.dur+(za!=null&&zb!=null?zb-za:0),k=d-d0;if(A>k*1440)out.push({i,end:Math.min(A-k*1440,1440),last:A<=(k+1)*1440})}return out}
+  const A=mvArr(i).e,k=d-d0;if(A>k*1440)out.push({i,end:Math.min(A-k*1440,1440),last:A<=(k+1)*1440})}return out}
 // an empty day's button starts after an overnight flight lands
 const wx0=d=>landOn(d).reduce((m,x)=>Math.max(m,tX(x.end)+8),LB());
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
@@ -55,7 +55,7 @@ function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||i
   let h='<div class="mins">',prev=null;
   for(const i of its){const s=toMin(i.t);if(prev&&s!=null){const pe=toMin(prev.t)+(prev.dur||60);const gap=s-pe;let mv='';if(prev.lat&&i.lat){const k=km(prev,i)*1.3;mv=k<2?` · walk ${k.toFixed(1)} km ≈ ${Math.round(k/4.5*60)} min`:` · DiDi ${k.toFixed(1)} km ≈ ${Math.round(k/25*60+5)} min`}
       h+=`<div class="mgap">${gap>0?durTxt(gap)+' free':gap<0?'<span class="dang">overlaps by '+durTxt(-gap)+'</span>':'back to back'}${mv}</div>`}
-    const K=KIND[i.kind]||KIND.other;h+=`<div class="mrow2" data-hov="${i.id}"><span class="tm"><input type="time" value="${i.t||''}" data-mt="${i.id}" aria-label="Start time of ${esc(i.title)}"></span><span style="display:flex;align-items:center;gap:8px">${kc(i)}<small class="k">${durTxt(i.dur||60)}${i.t?' · until '+toHHMM(toMin(i.t)+(i.dur||60)):''}</small></span><span style="text-align:right;font-weight:600">${eachCost(i)==null?'<span class="np">add price</span>':fmtN(eachCost(i))}</span></div>`;prev=i}
+    const K=KIND[i.kind]||KIND.other;h+=`<div class="mrow2" data-hov="${i.id}"><span class="tm"><input type="time" value="${i.t||''}" data-mt="${i.id}" aria-label="Start time of ${esc(i.title)}"></span><span style="display:flex;align-items:center;gap:8px">${kc(i)}<small class="k">${durTxt(i.dur||60)}${i.t?(isMove(i)?(a=>` · ${i.kind==='flight'?'lands':'arrives'} ${a.dp?fmtDay(dayOfItem(i)+a.dp,{weekday:'short'})+' ':''}${a.t}`)(mvArr(i)):' · until '+toHHMM(toMin(i.t)+(i.dur||60))):''}</small></span><span style="text-align:right;font-weight:600">${eachCost(i)==null?'<span class="np">add price</span>':fmtN(eachCost(i))}</span></div>`;prev=i}
   return h+'</div>'}
 function tripShape(){const st=cityStarts(),n=tripDays();const te=tripEach();
   // the route bar above is the trip's shape (drag there to move a city); this is its table: nights and what each stop costs
@@ -186,7 +186,12 @@ function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const walk=k<2,min=walk?Math.round(k/4.5*60):Math.round(k/25*60+5);
   return {walk,min,txt:walk?`${min} min walk · ${k.toFixed(1)} km`:`${min} min by car · ${Math.round(k)} km`}}
 // when a train or flight gets in, in the local time where it lands
-function dtArr(i){const s=toMin(i.t);if(s==null)return '';let e=s+(i.dur||60);if(i.kind==='flight'&&typeof fTz==='function'){const a=fTz(i.from,1),b=fTz(i.to,1);if(a!=null&&b!=null)e=e-a+b}return toHHMM((e%1440+1440)%1440)}
+// When a flight or train arrives, in the local time where it arrives: e counts minutes from midnight of the day it left,
+// dp is how many days later that is. Time zones come from each airport on the trip's dates (Toronto is on summer time in July).
+function mvArr(i){const s=toMin(i.t);if(s==null)return null;let e=s+(i.dur||60);
+  if(i.kind==='flight'&&typeof fTz==='function'){const d=dayOfItem(i)||1,a=fTz(i.from,d),b=fTz(i.to,d);if(a!=null&&b!=null)e=e-a+b}
+  const dp=Math.floor(e/1440);return {e,dp,t:toHHMM(((e%1440)+1440)%1440)}}
+function dtArr(i){const a=mvArr(i);return a?a.t+(a.dp>0?`<sup>+${a.dp}</sup>`:''):''}
 function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride'),tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
@@ -195,7 +200,7 @@ function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
   const lane=new Map();for(let a=0;a<tm.length;){let b=a,e=en(tm[a]);while(b+1<tm.length&&st(tm[b+1])<e){b++;e=Math.max(e,en(tm[b]))}
     const L=[];for(let k=a;k<=b;k++){let j=0;while(L[j]!=null&&L[j]>st(tm[k]))j++;L[j]=en(tm[k]);lane.set(tm[k].id,j)}for(let k=a;k<=b;k++)lane.set(tm[k].id+'n',L.length);a=b+1}
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
-  tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,(i.dur||60)/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id;
+  tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,(Math.min(en(i),24*60)-st(i))/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id;
     const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
     const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
     // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
