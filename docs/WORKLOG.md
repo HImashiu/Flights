@@ -296,3 +296,14 @@ everything pending".
   places now have one. 130 prices read on their source page (`tools/guide/prices.txt`), shown with their note
   and source; Hong Kong and Macau dollars convert to pesos. Three places closed in July 2027 say so
   (`tools/guide/closed.txt`). `tools/guide_extras.py` adds all of it to `src/guide.json`.
+
+## Route plans: dates last, and what to do in each city (13 Dec)
+
+- A route plan no longer asks for dates: it says "No dates yet" with a Pick dates button; the calendar and the
+  dates on its cities show only once you choose to pick them (or you drag its card onto a day).
+- Each city of a route plan has its own days (Day 1, Day 2 … Any day) with stops, times and the time between
+  them, from the guide's best, the ideas already saved in that city, or typed in. The stops live in `T.rpits`
+  (synced item by item, like items; `rp` = plan, `cn` = city name, `dOff` = day in that city) so the trip's days,
+  map and money ignore them until the plan is placed. Putting the plan on the trip turns them into items on the
+  real days, with times; deleting the plan or taking a city out asks first, then removes its stops.
+- Tests: three more in `tests/sync.test.js` (two phones planning the same city, moving a stop, placing the plan).

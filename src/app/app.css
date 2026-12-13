@@ -318,7 +318,16 @@ svg{display:block}
 .rpd.in::after{content:"";position:absolute;left:6px;right:6px;bottom:5px;height:3px;border-radius:var(--r-pill);background:var(--c)}
 /* the stretch wraps from one week to the next: its ends at the row edges are rounded too */
 .rpd.rs{border-top-left-radius:var(--r-md);border-bottom-left-radius:var(--r-md)}.rpd.re{border-top-right-radius:var(--r-md);border-bottom-right-radius:var(--r-md)}
-.rpput{margin-top:var(--sp-4)}.rpput .pri{width:100%;max-width:420px;justify-content:center;gap:var(--sp-2)}
+.rpput{margin-top:var(--sp-4);display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2);max-width:420px}.rpput .pri{width:100%;justify-content:center;gap:var(--sp-2)}.rpput .ghostb{align-self:center;border-color:transparent;color:var(--muted)}
+/* no dates: said calmly, with the way to add them when the time comes */
+.rpwhen{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-5);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--bg-muted);color:var(--muted)}
+.rpwhen>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rpwhen b{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink)}.rpwhen small{font-size:var(--fs-12);line-height:1.35}.rpwhen .sec{flex:none;background:var(--bg)}
+/* a plan city's own days: tabs Day 1, Day 2, Any day; the stops as in a day plan */
+.rpcity{margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line-soft)}
+.rpch{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-3)}.rpch b{font-size:var(--fs-15);font-weight:var(--fw-bold)}.rpch small{font-size:var(--fs-12);color:var(--muted)}
+.rptabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-bottom:var(--sp-3)}.rptabs button{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1)}
+.rptabs i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-pill);background:var(--line-soft);font-size:var(--fs-11);font-weight:var(--fw-bold);display:inline-grid;place-items:center}.rptabs .on i{background:var(--accent-soft);color:var(--accent-ink)}
+.rpown{margin-top:var(--sp-3)}
 /* deleting is rare: a quiet text button, not a box */
 .re3 .plfoot .ghostb.dang{border-color:transparent;padding:0 var(--sp-2);margin-left:calc(var(--sp-2) * -1)}.rpnote{margin:0;font-size:var(--fs-13);color:var(--muted)}
 .re3 .plfoot{margin-top:var(--sp-6)}
@@ -391,6 +400,8 @@ svg{display:block}
 .pst time{width:40px;flex:none;font-size:var(--fs-12);font-weight:var(--fw-bold);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .pst em{width:44px;height:44px;flex:none;border-radius:var(--r-md);display:grid;place-items:center;background:var(--line-soft) center/cover}
 .pst>span[data-item]{flex:1;min-width:0;display:flex;flex-direction:column;cursor:pointer}.pst b{font-size:var(--fs-15);font-weight:var(--fw-semibold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pst small{font-size:var(--fs-11);color:var(--muted)}
+.pst>span.pstt{flex:1;min-width:0;display:flex;flex-direction:column}
+.rpcity .sl{margin-top:var(--sp-5)}.rpcity .pctl{flex:none}.rpcity .pctl .ib{width:28px;height:28px}
 .pctl{display:flex;gap:2px}.pctl .ib{width:30px;height:30px}.pctl .ib:disabled{opacity:.3}
 .phop{margin-left:66px;padding:0 0 0 var(--sp-3);border-left:2px dotted var(--line);font-size:var(--fs-11);color:var(--muted);line-height:22px}
 .plwarn{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2);border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn-ink);font-size:var(--fs-12);line-height:1.4}.plwarn svg{flex:none;margin-top:1px}

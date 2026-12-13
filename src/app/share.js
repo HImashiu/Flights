@@ -33,7 +33,8 @@ Object.assign(ACT,{
 // The URL and the publishable key are meant to be public; the table only accepts this one trip's row.
 const SYNC_CFG={url:'https://cuiutfjnqqoczwhvteyk.supabase.co',key:'sb_publishable_sXtM74efTN8sngd4yobzew_BKWldTt1',trip:'china-japan-2027'};
 // Deletions are remembered in T.gone: id -> time (positive = deleted, negative = brought back), so they reach every phone.
-const SYNC_LISTS=['items','todos','drawings','notes'];
+// rpits: the stops planned in a route plan's cities, kept apart from items until the plan is on the trip
+const SYNC_LISTS=['items','todos','drawings','notes','rpits'];
 function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x=>x&&x.id&&s.add(x.id)));return s}
 function trackGone(){if(!SYNC.prev){SYNC.prev=syncIds(T);return}const now=syncIds(T);T.gone=T.gone||{};const t=Date.now();
   SYNC.prev.forEach(id=>{if(!now.has(id))T.gone[id]=t});now.forEach(id=>{if(T.gone[id]>0)T.gone[id]=-t});SYNC.prev=now}

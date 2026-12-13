@@ -33,4 +33,13 @@ const before=JSON.stringify(A.T.items.map(i=>i.u));A.change(()=>{});ok(JSON.stri
 // deletion still wins
 A.change(()=>{A.T.items=A.T.items.filter(i=>i.id!==Y)});push(A);push(B);
 ok(!B.T.items.some(i=>i.id===Y),'a deleted item stays deleted on the other phone');
+// stops planned in a route plan's city: their own list, merged one by one like items
+A.change(()=>{A.T.rpits=[...(A.T.rpits||[]),{id:'rs1',rp:'R',cn:'Shanghai',title:'The Bund',dOff:0,po:0}]});push(A);
+wait(5);B.change(()=>{B.T.rpits=[...(B.T.rpits||[]),{id:'rs2',rp:'R',cn:'Shanghai',title:'Yu Garden',dOff:1,po:0}]});push(B);A.syncMerge(server);
+ok(A.T.rpits.length===2&&B.T.rpits.length===2,'two phones planning stops in the same plan city keep both');
+A.change(()=>{A.T.rpits.find(s=>s.id==='rs2').dOff=0});wait(5);push(A);push(B);
+ok(B.T.rpits.find(s=>s.id==='rs2').dOff===0,'moving a planned stop to another day reaches the other phone');
+// putting the plan on the trip: the stops leave rpits and come back as items, on every phone
+A.change(()=>{const st=A.T.rpits.filter(s=>s.rp==='R');A.T.rpits=A.T.rpits.filter(s=>s.rp!=='R');st.forEach(s=>A.T.items.push({id:'it_'+s.id,title:s.title,city:A.T.cities[2].id,dOff:0}))});push(A);push(B);
+ok(!B.T.rpits.length&&B.T.items.some(i=>i.id==='it_rs1')&&B.T.items.some(i=>i.id==='it_rs2'),'a plan put on the trip: its stops become items on the other phone too');
 process.exit(fails?1:0);

@@ -25,7 +25,7 @@ const rpFromName=c=>c?c.name.split(' · ')[0]:'';
 
 // ---------- the card in No date yet ----------
 function rpCard(r){const cols=rpCols(r),ph=r.cs.map(c=>rpImg(c.n,250)).filter(Boolean).slice(0,3),N=rpN(r);
-  return `<button class="wplan rplan" data-act="rpopen" data-id="${r.id}"><span class="wpmos">${ph.map(u=>`<em style="background-image:url('${esc(u)}')"></em>`).join('')||`<em class="none">${ic('route',20,1.8)}</em>`}</span><b>${esc(r.n)}</b><small>${r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${rpNights(N)}`:'No cities yet'}</small>${r.cs.length?`<span class="rpbar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}</span>`:''}<i>No dates yet</i></button>`}
+  return `<button class="wplan rplan" data-act="rpopen" data-id="${r.id}"><span class="wpmos">${ph.map(u=>`<em style="background-image:url('${esc(u)}')"></em>`).join('')||`<em class="none">${ic('route',20,1.8)}</em>`}</span><b>${esc(r.n)}</b><small>${r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${rpNights(N)}${(T.rpits||[]).some(s=>s.rp===r.id)?' · '+rpStopsTxt((T.rpits||[]).filter(s=>s.rp===r.id).length):''}`:'No cities yet'}</small>${r.cs.length?`<span class="rpbar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}</span>`:''}<i>No dates yet</i></button>`}
 const rpTray=()=>UI.scope==='city'?'':rpList().map(rpCard).join('');
 const rpNewBtn=()=>UI.scope==='city'?'':`<button class="wplan add" data-act="rpnew">${ic('route',18,2.2)}<b>New route plan</b><small>Cities and nights now, the dates later</small></button>`;
 
@@ -42,16 +42,16 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
   let segs='',acc=off,hd='',lg='';
   if(off)segs+=`<span class="nbs free" style="--k:${off}"><b>${rpNights(off)} before</b></span>`;
   r.cs.forEach((c,i)=>{const ph=rpImg(c.n,500);
-    segs+=`<button class="nbs${c.k===1?' n1':''}${ph?'':' np'}${i===sel?' sel':''}" style="--k:${c.k};--c:${cols[i]}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="rpsel" data-i="${i}" data-rpseg="${i}"><b>${esc(c.n)}</b><small>${rpNights(c.k)}${phone&&a0!=null?' · '+esc(fmtSpan(a0+acc-off,a0+acc-off+c.k)):''}</small></button>`;
+    segs+=`<button class="nbs${c.k===1?' n1':''}${ph?'':' np'}${i===sel?' sel':''}" style="--k:${c.k};--c:${cols[i]}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="rpsel" data-i="${i}" data-rpseg="${i}"><b>${esc(c.n)}</b><small>${rpNights(c.k)}${phone&&a0!=null&&UI.rpCal?' · '+esc(fmtSpan(a0+acc-off,a0+acc-off+c.k)):''}${rpStops(r.id,c.n).length?' · '+rpStopsTxt(rpStops(r.id,c.n).length):''}</small></button>`;
     acc+=c.k;hd+=`<span class="nbh" data-drag="rpnight" data-i="${i}" style="--a:${acc}" title="Drag to change the nights"><i></i></span>`;
     const nx=r.cs[i+1],l=nx&&rpLeg(c.n,nx.n);if(l)lg+=`<span class="relg" style="--a:${acc}">${ic('train',12,2.3)}${durTxt(l.min)}</span>`});
   segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)};--kf:${clamp(free,1,2)}" data-act="rpfree" data-rpfree><b>${phone?'Add a city · '+rpNights(free)+' free':rpNights(free)+' free'}</b>${ic('plus',phone?15:13,2.4)}</button>`;
-  let tk='';if(a0!=null)for(let j=0;j<n;j++){const d=(blk?blk.a:a0)+j;tk+=`<span class="${j>=off&&j<off+N?'in':''}${j>=open?' over':''}">${fmtDay(d,{day:'numeric'})}</span>`}
+  let tk='';if(a0!=null&&UI.rpCal)for(let j=0;j<n;j++){const d=(blk?blk.a:a0)+j;tk+=`<span class="${j>=off&&j<off+N?'in':''}${j>=open?' over':''}">${fmtDay(d,{day:'numeric'})}</span>`}
   const bar=`<div class="nbar rpnb" style="--n:${n}"><div class="nbsegs">${segs}${hd}${phone?lg:''}</div>${tk?`<div class="nbt">${tk}</div>`:''}${!phone&&lg?`<div class="relegs">${lg}</div>`:''}</div>`;
   // the city picked: where it comes from, its nights, its place in the order
   let pick='';if(sel!=null){const c=r.cs[sel],pv=sel?r.cs[sel-1].n:rpFromName(from),l=pv&&rpLeg(pv,c.n),ph=rpImg(c.n,120),s=a0!=null?a0+r.cs.slice(0,sel).reduce((x,y)=>x+y.k,0):null;
     const how=pv?l?`Train from ${pv} · ${durTxt(l.min)} · ${fmtN(l.cop)}`:`From ${pv}`:'';
-    pick=`<div class="resel"><em style="${ph?`background-image:url('${esc(ph)}')`:`background:${cols[sel]}`}"></em><div><b>${esc(c.n)}</b><small>${esc([s!=null?fmtSpan(s,s+c.k):'',how].filter(Boolean).join(' · '))}</small></div>
+    const sd=UI.rpCal?s:null;pick=`<div class="resel"><em style="${ph?`background-image:url('${esc(ph)}')`:`background:${cols[sel]}`}"></em><div><b>${esc(c.n)}</b><small>${esc([sd!=null?fmtSpan(sd,sd+c.k):'',how].filter(Boolean).join(' · '))}</small></div>
       <button class="ib" data-act="rpmv" data-d="-1" aria-label="Earlier in the route" ${sel?'':'disabled'}>${ic('chevl',14,2.4)}</button><button class="ib" data-act="rpmv" data-d="1" aria-label="Later in the route" ${sel<r.cs.length-1?'':'disabled'}>${ic('chevr',14,2.4)}</button>
       <span class="rstp"><button data-act="rpk" data-k="-1" aria-label="One night less" ${c.k>1?'':'disabled'}>${ic('minus',12,2.6)}</button><em>${c.k} <small>night${c.k===1?'':'s'}</small></em><button data-act="rpk" data-k="1" aria-label="One more night">${ic('plus',12,2.6)}</button></span>
       <button class="ib" data-act="rpx" aria-label="Take ${esc(c.n)} out">${ic('x',14,2.4)}</button></div>`}
@@ -60,14 +60,15 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
   const find=`<label class="cdq rpq">${ic('search',15)}<input id="rpq" value="${esc(UI.rpQ||'')}" placeholder="Add a city" autocomplete="off"></label><div class="cdw" id="rpres">${rpResults(r)}</div>`;
   // when: the start days where it fits, and one button
   const st=rpStarts(r);let when='';
-  if(N){when=`<div class="sl">Put it on the trip</div>`;
-    if(st.length)when+=rpCal(r,st,d0,N,cols)+`<div class="rpput"><button class="pri" data-act="rpput">${ic('cal',16,2.2)} Put on ${esc(fmtDay(d0,{weekday:'short',day:'numeric'}))} – ${esc(fmtDay(d0+N,{weekday:'short',day:'numeric',month:'short'}))}</button></div>`;
+  if(N){when=UI.rpCal?`<div class="sl">Put it on the trip · pick the first day</div>`:'';
+    if(st.length&&!UI.rpCal)when=`<div class="rpwhen">${ic('cal',18,2)}<div><b>No dates yet</b><small>It waits in No date yet. When you know, pick its first day here or drag its card onto a day.</small></div><button class="sec sm" data-act="rpcal">Pick dates</button></div>`;
+    else if(st.length)when+=rpCal(r,st,d0,N,cols)+`<div class="rpput"><button class="pri" data-act="rpput">${ic('cal',16,2.2)} Put on ${esc(fmtDay(d0,{weekday:'short',day:'numeric'}))} – ${esc(fmtDay(d0+N,{weekday:'short',day:'numeric',month:'short'}))}</button><button class="ghostb" data-act="rpcal">Not yet</button></div>`;
     else when+=`<p class="rpnote">${open?`This needs ${rpNights(N)} and the longest stretch of open days has ${open}. Take nights off, or add open days in Trip.`:'The trip has no open days. Add days in Trip, or take a city off, to make room.'}</p>`}
   const sub=r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${phone?'drag a line':'drag an edge'} to change the nights`:'Cities and nights now, the dates later';
   const fit=open?`<span class="refit"><span><b>${N}</b> of ${open} open days</span><span class="rebar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}${free||off?`<span class="free" style="flex:${free+off}"></span>`:''}</span></span>`:'';
   return `<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="rehd"><button class="ib" data-act="rpback" aria-label="Back to the route">${ic('chevl',16,2.4)}</button><div class="retl"><input data-rpn="${r.id}" value="${esc(r.n)}" aria-label="Name of the route plan"><small>${sub}</small></div>${fit}<button class="pri sm" data-act="rpback">Done</button></div>
-<div class="ibody rebody"><div class="re3">${bar}${pick}${sugg}${find}${when}<div class="plfoot"><button class="ghostb dang" data-act="rpdel">Delete the route plan</button></div></div></div>`}
+<div class="ibody rebody"><div class="re3">${bar}${pick}${sel!=null?rpCityPlan(r,sel):''}${sugg}${find}${when}<div class="plfoot"><button class="ghostb dang" data-act="rpdel">Delete the route plan</button></div></div></div>`}
 // the open days as a little calendar, a week to a row: tap the first day; the stretch the plan fills shows at once,
 // each night in its city's colour; days it cannot start on are faded
 function rpCal(r,st,d0,N,cols){const O=rpOpen(),a=Math.min(...O.map(o=>o.a)),z=Math.max(...O.map(o=>o.a+o.n)),ok=new Set(st);
@@ -107,20 +108,27 @@ const rpCity=n=>{const k=KNOWN_CITIES.find(x=>x[0]===n);return k?{n:k[0],co:k[1]
 Object.assign(ACT,{
   rpnew:()=>{const id=uid(),k=rpList().length,n='Route plan'+(k?' '+(k+1):'');UI.rp=id;UI.rpSel=0;UI.rpAt=null;UI.rpQ='';UI.open=true;
     change(()=>{T.routes=Object.assign({},T.routes||{});T.routes[id]={n,cs:[]}},{text:'made the route plan '+n});setTimeout(()=>{const i=$('#rpq');if(i&&innerWidth>820)i.focus()},30)},
-  rpopen:t=>{UI.rp=t.dataset.id;UI.rpSel=0;UI.rpAt=null;UI.rpQ='';UI.open=true;render();setTimeout(rpFrame,350)},
+  rpopen:t=>{UI.rp=t.dataset.id;UI.rpSel=0;UI.rpDay=0;UI.rpCal=false;UI.rpAt=null;UI.rpQ='';UI.open=true;render();setTimeout(rpFrame,350)},
   rpback:()=>{UI.rp=null;render()},
-  rpsel:t=>{UI.rpSel=+t.dataset.i;render()},
+  rpsel:t=>{UI.rpSel=+t.dataset.i;UI.rpDay=0;render()},
   rpfree:()=>{const i=$('#rpq');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}},
   rpat:t=>{UI.rpAt=+t.dataset.d;render()},
   rpk:t=>{const i=UI.rpSel,dk=+t.dataset.k;rpEdit(r=>{const c=r.cs[i];if(c)c.k=Math.max(1,c.k+dk)},'changed the nights in a route plan')},
   rpmv:t=>{const i=UI.rpSel,j=i+(+t.dataset.d);rpEdit(r=>{if(j<0||j>=r.cs.length)return;[r.cs[i],r.cs[j]]=[r.cs[j],r.cs[i]]},'reordered a route plan');UI.rpSel=j;render()},
-  rpx:()=>{const i=UI.rpSel,r=rpCur(),c=r&&r.cs[i];if(!c)return;rpEdit(r=>r.cs.splice(i,1),'took '+c.n+' out of a route plan');UI.rpSel=Math.max(0,i-1);render();toast(c.n+' taken out',true)},
+  rpx:()=>{const i=UI.rpSel,r=rpCur(),c=r&&r.cs[i];if(!c)return;const n=rpStops(r.id,c.n).length;if(n&&!confirm(`Take ${c.n} out, with the ${rpStopsTxt(n)} planned there?`))return;
+    rpEdit(x=>{x.cs.splice(i,1);if(n)T.rpits=T.rpits.filter(s=>!(s.rp===r.id&&s.cn===c.n))},'took '+c.n+' out of a route plan');UI.rpSel=Math.max(0,i-1);render();toast(c.n+' taken out',true)},
   rpadd:t=>{const c=rpCity(t.dataset.n),r=rpCur();if(!c||!r)return;const {blk,off}=rpWhere(r),left=blk?blk.n-off-rpN(r):2;c.k=clamp(left,1,2);
     UI.rpQ='';rpEdit(x=>x.cs.push(c),'added '+c.n+' to a route plan');UI.rpSel=r.cs.length;render();setTimeout(rpFrame,50)},
   rpput:()=>{const r=rpCur();if(!r||!r.cs.length)return;const {d0}=rpWhere(r);if(d0==null)return;const N=rpN(r);let ok=true;
-    change(()=>{let d=d0;for(const c of r.cs){if(setCityAt(d,[c.n,c.co,c.lat,c.lon],c.k)===false){ok=false;return}d+=c.k}T.routes=Object.assign({},T.routes);delete T.routes[r.id]},{text:'put the route plan '+r.n+' on the trip from '+fmtDay(d0,{day:'numeric',month:'short'})});
-    if(!ok)return;UI.rp=null;UI.day=d0;render();toast(r.n+' · '+fmtSpan(d0,d0+N),true)},
-  rpdel:()=>{const r=rpCur();if(!r)return;change(()=>{T.routes=Object.assign({},T.routes);delete T.routes[r.id]},{text:'deleted the route plan '+r.n});UI.rp=null;render();toast('Route plan deleted',true)}});
+    change(()=>{let d=d0;const at=[];for(const c of r.cs){if(setCityAt(d,[c.n,c.co,c.lat,c.lon],c.k)===false){ok=false;return}at.push(d);d+=c.k}
+      // each city's stops go on its real days (day 1 = the day the city starts), with times; "any day" ones stay ideas there
+      r.cs.forEach((c,k)=>{const city=cityOnDay(at[k]);if(!city)return;const st=rpStops(r.id,c.n),days=new Map();
+        st.forEach(s=>{const k2=s.dOff!=null&&s.dOff<c.k?s.dOff:null;if(!days.has(k2))days.set(k2,[]);days.get(k2).push(s)});
+        days.forEach((L,dd)=>{const tm=dd==null?[]:planTimes(L);L.forEach((s,j)=>{const {id,rp,cn,po,u,...keep}=s;T.items.push(Object.assign({},keep,{id:uid(),city:city.id,dOff:dd,t:dd==null?null:toHHMM(tm[j]),status:dd==null?(keep.status||'idea'):(keep.status==='idea'?'plan':keep.status||'plan')}))})})});
+      T.rpits=(T.rpits||[]).filter(s=>s.rp!==r.id);T.routes=Object.assign({},T.routes);delete T.routes[r.id]},{text:'put the route plan '+r.n+' on the trip from '+fmtDay(d0,{day:'numeric',month:'short'})});
+    if(!ok)return;UI.rp=null;UI.rpCal=false;UI.day=d0;render();toast(r.n+' · '+fmtSpan(d0,d0+N),true)},
+  rpdel:()=>{const r=rpCur();if(!r)return;const n=(T.rpits||[]).filter(s=>s.rp===r.id).length;if(n&&!confirm(`Delete ${r.n} and the ${rpStopsTxt(n)} planned in it?`))return;
+    change(()=>{T.rpits=(T.rpits||[]).filter(s=>s.rp!==r.id);T.routes=Object.assign({},T.routes);delete T.routes[r.id]},{text:'deleted the route plan '+r.n});UI.rp=null;render();toast('Route plan deleted',true)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rpn){const id=t.dataset.rpn,v=t.value.trim();if(v&&T.routes&&T.routes[id]&&v!==T.routes[id].n)rpEdit(r=>r.n=v,'renamed a route plan to '+v)}});
 document.addEventListener('input',e=>{if(e.target.id==='rpq'){UI.rpQ=e.target.value;const r=rpCur(),o=$('#rpres');if(r&&o)o.innerHTML=rpResults(r)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='rpq'&&e.key==='Enter'){const b=$('#rpres [data-act=rpadd]');if(b){e.preventDefault();b.click()}}});
@@ -157,3 +165,54 @@ document.addEventListener('pointerdown',e=>{const card=e.target.closest&&e.targe
     if(!starts.includes(d)){toast(starts.length?`${r.n} needs ${rpNights(N)} in the open days: it fits from ${fmtDay(starts[0],{weekday:'short',day:'numeric'})}${starts.length>1?' to '+fmtDay(starts[starts.length-1],{weekday:'short',day:'numeric'}):''}`:`${r.n} needs ${rpNights(N)} in a row and the open days have fewer`,true);return}
     const was=[UI.rp,UI.rpAt];UI.rp=r.id;UI.rpAt=d;ACT.rpput();if(UI.rp===r.id){UI.rp=was[0];UI.rpAt=was[1];render()}};
   addEventListener('pointermove',mv,{capture:true,passive:false});addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true)});
+
+// ---------- what to do in each city of a route plan ----------
+// The stops live in T.rpits (a synced list of their own, so the trip's days, map and money do not see them yet):
+// rp = the route plan, cn = its city's name (a plan has each city once), dOff = its day in that city (0 = the first,
+// null = any day), po = the order within the day. Putting the plan on the trip turns them into ordinary items.
+const rpStops=(rid,cn)=>(T.rpits||[]).filter(s=>s.rp===rid&&s.cn===cn).sort((a,b)=>(a.po??0)-(b.po??0));
+const rpStopsTxt=n=>n+' stop'+(n===1?'':'s');
+const rpNorm=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+// the guide's best for a city that is not on the trip yet, without what the plan already has
+function rpTop(cn,have,n){if(!GD)return [];const k=rpNorm(cn),seen=new Set();
+  return GD.places.filter(p=>rpNorm(p.c)===k&&p.k!=='hotel'&&!have.has(p.id)).filter(p=>{const w=String(p.n).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>=4&&!/^(park|night|street|the)$/.test(x));if(w.some(x=>seen.has(x)))return false;w.forEach(x=>seen.add(x));return true}).slice(0,n)}
+// ideas already saved that sit in this city (within 40 km) and have no day: they can join the plan
+function rpIdeas(c){if(c.lat==null)return [];return T.items.filter(i=>i.dOff==null&&i.lat!=null&&!i.grp&&!i.pl&&i.kind!=='stay'&&i.kind!=='ride'&&!isMove(i)&&!realCity(cityById(i.city))&&km(i,c)<40).slice(0,8)}
+function rpCityPlan(r,sel){const c=r.cs[sel],all=rpStops(r.id,c.n),day=UI.rpDay==null||UI.rpDay>=c.k?(c.k>0?0:-1):UI.rpDay;
+  const of=d=>all.filter(s=>d<0?s.dOff==null:s.dOff===d),st=of(day),tm=st.length?planTimes(st):[],nm=esc(c.n);
+  const tabs=[...Array.from({length:c.k},(_,j)=>j),-1].map(d=>{const n=of(d).length;return `<button class="${d===day?'on':''}" data-act="rpday" data-d="${d}">${d<0?'Any day':'Day '+(d+1)}${n?`<i>${n}</i>`:''}</button>`}).join('');
+  const rows=st.map((s,k)=>{const K=KIND[s.kind]||KIND.other,ph=thumb(s,120),h=k<st.length-1?planHop(s,st[k+1]):null;
+    return `<li class="pst">${day<0?'':`<time>${toHHMM(tm[k])}</time>`}<em style="${ph?`background-image:url('${esc(ph)}')`:`color:${K.fg};background:${K.bg}`}">${ph?'':ic(K.icon,16,2)}</em><span class="pstt"><b>${esc(s.title)}</b><small>${esc(K.n)} · ${Math.round((s.dur||60)/6)/10} h</small></span>
+      <span class="pctl">${day<0?'':`<button class="ib" data-act="rpsmv" data-id="${s.id}" data-d="-1" aria-label="Earlier" ${k?'':'disabled'}>${ic('up',14,2.4)}</button><button class="ib" data-act="rpsmv" data-id="${s.id}" data-d="1" aria-label="Later" ${k<st.length-1?'':'disabled'}>${ic('down',14,2.4)}</button>`}<button class="ib" data-act="rpsday" data-id="${s.id}" aria-label="Move to another day">${ic('cal',14,2.2)}</button><button class="ib" data-act="rpsx" data-id="${s.id}" aria-label="Take it out">${ic('x',14,2.4)}</button></span></li>
+      ${h&&day>=0?`<li class="phop">${dur(h.m)} ${h.how==='walk'?'walk':'by '+h.how}</li>`:''}`}).join('');
+  const ideas=rpIdeas(c),names=new Set([...all,...ideas].map(s=>rpNorm(s.title))),have=new Set([...all,...ideas].map(s=>s.gp).filter(Boolean)),top=rpTop(c.n,have,12).filter(g=>!names.has(rpNorm(g.n))).slice(0,8);
+  const tile=(act,attr,img,icn,t)=>`<button data-act="${act}" ${attr}><em style="${img?`background-image:url('${esc(img)}')`:''}">${img?'':ic(icn,14,2)}</em><span>${esc(t)}</span>${ic('plus',13,2.4)}</button>`;
+  const where=day<0?'any day':'day '+(day+1);
+  return `<section class="rpcity"><div class="rpch"><b>In ${nm}</b><small>${all.length?rpStopsTxt(all.length)+' · ':''}${rpNights(c.k)}, no dates needed</small></div>
+    <div class="segs rptabs">${tabs}</div>
+    ${st.length?`<ol class="plist">${rows}</ol>`:`<div class="plempty">${day<0?`Things to do in ${nm} on whichever day suits.`:`Nothing on day ${day+1} yet. Add from below: the times and the time between stops fill in by themselves.`}</div>`}
+    ${ideas.length?`<div class="sl">Your ideas for ${nm} · adds to ${where}</div><div class="pladd">${ideas.map(i=>tile('rpsidea',`data-id="${i.id}"`,thumb(i,120),(KIND[i.kind]||KIND.other).icon,i.title)).join('')}</div>`:''}
+    ${top.length?`<div class="sl">The best of ${nm} · adds to ${where}</div><div class="pladd">${top.map(g=>tile('rpsadd',`data-g="${g.id}" title="${esc(g.y||'')}"`,dImg(g)?gImg(dImg(g),120):'',(GK[g.k]||[])[1]||'sight',g.n)).join('')}</div>`:''}
+    <label class="cdq rpown">${ic('plus',15)}<input id="rpown" placeholder="Add your own · a place or a plan" autocomplete="off"></label></section>`}
+function rpAddStop(o){const r=rpCur(),c=r&&r.cs[clamp(UI.rpSel??0,0,r.cs.length-1)];if(!c)return;const d=UI.rpDay==null||UI.rpDay>=c.k?0:UI.rpDay,all=rpStops(r.id,c.n);
+  const s=newItem(Object.assign({kind:'place',city:null},o,{rp:r.id,cn:c.n,dOff:d<0?null:d,po:all.length?Math.max(...all.map(x=>x.po??0))+1:0}));
+  return {r,c,s}}
+Object.assign(ACT,{
+  rpcal:()=>{UI.rpCal=!UI.rpCal;render();if(UI.rpCal)setTimeout(()=>{const e=$('.rpcal');e&&e.scrollIntoView({block:'center',behavior:'smooth'})},60)},
+  rpday:t=>{UI.rpDay=+t.dataset.d;render()},
+  rpsadd:t=>{const g=GD&&GD.P[t.dataset.g];if(!g)return;const x=rpAddStop({});if(!x)return;const it=gItem(g,{city:null});
+    Object.assign(it,{id:x.s.id,rp:x.s.rp,cn:x.s.cn,dOff:x.s.dOff,po:x.s.po,city:null});
+    change(()=>{T.rpits=[...(T.rpits||[]),it]},{text:'planned '+g.n+' in '+x.c.n+' ('+x.r.n+')'})},
+  rpsidea:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const x=rpAddStop({});if(!x)return;
+    // the idea moves into the plan (a new id there; the old one is gone from the ideas), and comes back on the trip with it
+    const {id,city,dOff,t:tt,u,...keep}=i,it=Object.assign({},keep,{id:x.s.id,rp:x.s.rp,cn:x.s.cn,dOff:x.s.dOff,po:x.s.po,city:null});
+    change(()=>{T.items=T.items.filter(y=>y!==i);T.rpits=[...(T.rpits||[]),it]},{text:'planned '+i.title+' in '+x.c.n+' ('+x.r.n+')'})},
+  rpsx:t=>{const s=(T.rpits||[]).find(x=>x.id===t.dataset.id);if(!s)return;change(()=>{T.rpits=T.rpits.filter(x=>x!==s)},{text:'took '+s.title+' out of a route plan'});toast(s.title+' taken out',true)},
+  rpsmv:t=>{const s=(T.rpits||[]).find(x=>x.id===t.dataset.id);if(!s)return;const st=rpStops(s.rp,s.cn).filter(x=>x.dOff===s.dOff),k=st.indexOf(s),j=k+(+t.dataset.d);if(j<0||j>=st.length)return;
+    change(()=>{st.forEach((x,n)=>x.po=n);[st[k].po,st[j].po]=[st[j].po,st[k].po]},{text:'reordered a day in a route plan'})},
+  // move a stop to the next day of the city (the last day goes to any day, any day back to day 1)
+  rpsday:t=>{const s=(T.rpits||[]).find(x=>x.id===t.dataset.id),r=s&&T.routes&&T.routes[s.rp],c=r&&(r.cs||[]).find(x=>x.n===s.cn);if(!c)return;
+    const nx=s.dOff==null?0:s.dOff+1<c.k?s.dOff+1:null,all=rpStops(s.rp,s.cn).filter(x=>x.dOff===nx);
+    change(()=>{s.dOff=nx;s.po=all.length?Math.max(...all.map(x=>x.po??0))+1:0},{text:'moved '+s.title+' in a route plan'});toast(s.title+' · '+(nx==null?'any day':'day '+(nx+1)),true)}});
+document.addEventListener('keydown',e=>{if(e.target.id!=='rpown'||e.key!=='Enter')return;const v=e.target.value.trim();if(!v)return;e.preventDefault();
+  const x=rpAddStop({title:v});if(!x)return;change(()=>{T.rpits=[...(T.rpits||[]),x.s]},{text:'planned '+v+' in '+x.c.n+' ('+x.r.n+')'});setTimeout(()=>{const i=$('#rpown');if(i)i.focus()},30)});
