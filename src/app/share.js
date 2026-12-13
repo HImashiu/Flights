@@ -78,6 +78,8 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
       SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
-  async flush(skipPull){if(!navigator.onLine||SYNC.busy)return;SYNC.busy=true;
+  // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
+  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
+  async flush(skipPull){if(!navigator.onLine||SYNC.busy||SYNC.readOnly())return;SYNC.busy=true;
     try{if(!skipPull)await SYNC.pull();const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
       if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true}catch(e){SYNC.ok=false}finally{SYNC.busy=false}}};

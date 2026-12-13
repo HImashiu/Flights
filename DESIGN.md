@@ -1,0 +1,62 @@
+# Design system
+
+The planner should look like one calm product: white surfaces, grey type, one orange accent, colour only
+where it carries meaning (a city, a kind of item, a status). This file is the contract for every change to
+the interface, by a person or an AI tool.
+
+## Rules
+
+1. **Use tokens, never raw values.** Every colour, font size, weight, radius, shadow and duration in
+   `src/app/app.css` comes from the `:root` block at its top. If no token fits, the design is wrong, not the
+   token list. Adding a token is a deliberate decision: add it to `:root`, to the table below and to
+   `tools/tokens.py`.
+2. **Reuse a component before writing one.** Check the list below first. A new button style, chip or card is
+   almost always an existing one with different content.
+3. **Edit styles in place.** Don't add a later "v2" section that overrides an earlier one (`strip v3` to
+   `strip v6` in `app.css` are what this rule stops). Change the original rule and delete what it replaces.
+4. **Colour is information.** Greys for structure, `--ink` fill for a panel's main button, `--accent` only for
+   *Add* and the current selection, category colours (`KIND` in `core.js`) for item kinds, city colours (`CCOL`) for
+   cities, status colours (`STATUS`) for idea / option / chosen / booked / paid. No decorative gradients,
+   tinted cards or coloured section headers.
+5. **Restraint.** One primary action per view. Text says what a thing is, not how good it is. No emoji in UI
+   text, no exclamation marks, no "Welcome!" / "Let's…" copy. Sentence case everywhere.
+6. **Phone first.** Everything must work at 375 px wide with a thumb: touch targets at least 40 px, sheets
+   instead of modals, nothing that only works on hover.
+
+## Tokens
+
+| Group | Tokens | Use |
+|---|---|---|
+| Text | `--ink` `--ink-2` `--ink-3` `--muted` `--faint` | titles and numbers / body / secondary / captions / disabled and hints |
+| Surface | `--bg` `--bg-subtle` `--bg-muted` | page and cards / quiet panels and hover / wells, segmented controls, chips |
+| Lines | `--line-soft` `--line` `--line-strong` | dividers inside cards / card and input borders / focused or pressed borders |
+| Accent | `--accent` `--accent-ink` `--accent-soft` `--accent-tint` | Add button and selection / accent text on white / selected row / selected chip |
+| States | `--ok*` `--warn*` `--bad*` `--link` | confirmed and under budget / attention / over budget and errors / links |
+| Type | `--fs-9` … `--fs-28` | 11–13 body and controls, 15–17 card titles, 20–28 totals and headings; 9–10 only for map labels and day-strip letters |
+| Weight | `--fw-regular` … `--fw-heavy` | semibold for labels and titles, bold for numbers, heavy only for the one big total on a screen |
+| Space | `--sp-1` … `--sp-10` | 4 px grid: 8 inside controls, 12–16 inside cards, 20–24 between sections |
+| Corners | `--r-xs` `--r-sm` `--r-md` `--r-lg` `--r-xl` `--r-pill` | tags / chips and inputs / cards and buttons / panels and sheets / big sheets / pills and avatars |
+| Elevation | `--sh-1` `--sh-2` `--sh-3` | resting card / floating control (map buttons, pill) / popover, sheet, editor |
+| Motion | `--ease` `--dur-1` `--dur-2` `--dur-3` | press feedback / panels and tabs / sheets; always respect `prefers-reduced-motion` |
+
+## Components
+
+| Need | Use | Where |
+|---|---|---|
+| Choose one of 2–5 views | `.segs` segmented control | trip sheet Day / Place / Kind / Person |
+| Main action in a panel | `.pri` button (ink fill) | panel footers (`.pfoot`) |
+| Secondary action | `.ghostb` (white, `--line` border) | "Share", "1 to book" |
+| Icon-only action | `.ib` round icon button | editor and panel headers |
+| A thing in the plan (draggable) | `.wchip` | day lanes, "No date yet" tray |
+| Filter or tag | `.chip` | Explore filters, item tags |
+| Form row | `.frow` with `.k` label | every panel form |
+| Section in a panel | `.sec` with a `.sl` label | panels, editor |
+| Nothing here yet | `.empty` with one sentence and one action | empty lists |
+| Airline / option letter | `.alt` badge | flight and option rows |
+| Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |
+
+## Before you ship a UI change
+
+- `python3 tools/tokens.py` changes nothing (no raw values slipped in).
+- Checked at 1280 × 800 and 375 × 812, in the real data, with no console errors.
+- No new `!important`, no new `z-index` value outside the existing layers, no new font size.
