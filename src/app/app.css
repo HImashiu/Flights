@@ -1490,7 +1490,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .xseg{margin-left:auto}
 .xseg button small{margin-left:5px;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}
 .xshut{width:36px;height:36px;border-radius:50%;background:var(--bg-muted)}
-.xchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 14px;padding:0 24px}
+.xchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 14px;padding:0 24px;mask-image:linear-gradient(90deg,#000 calc(100% - var(--sp-6)),transparent)}
 .xchips::-webkit-scrollbar{display:none}
 .xchips button{flex:none;height:34px;padding:0 14px;border-radius:var(--r-pill);border:0;background:var(--bg-muted);color:var(--ink-2);font:var(--fw-semibold) var(--fs-13)/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
 .xchips button.on{background:var(--ink);color:var(--bg)}
@@ -1590,7 +1590,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .xdk button{width:32px;height:30px;border:0;border-radius:var(--r-sm);background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
 .xdk button.on{background:var(--bg);color:var(--ink);box-shadow:var(--sh-1)}
 .xview.xdock .xseg{margin-left:auto}
-.gchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 4px;padding:2px 24px 6px;align-items:center}
+.gchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 4px;padding:2px 24px 6px;align-items:center;mask-image:linear-gradient(90deg,#000 calc(100% - var(--sp-6)),transparent)}
 .gchips::-webkit-scrollbar{display:none}
 .gchips button{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 4px;border-radius:var(--r-pill);border:0;background:var(--bg-muted);color:var(--ink);font:var(--fw-semibold) var(--fs-14)/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;position:relative}
 .gchips button em{width:32px;height:32px;border-radius:50%;background:#D9DDE3 center/cover}
@@ -1604,7 +1604,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gcity p{margin:6px 0 0;font-size:var(--fs-14);line-height:1.45;color:var(--ink);max-width:640px}
 .gtrip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:var(--r-pill);background:var(--bg-muted);font-size:var(--fs-13);font-weight:var(--fw-bold)}
 .gtrip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.gtabs{display:flex;gap:22px;border-bottom:1.5px solid var(--line-soft);margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+.gtabs{display:flex;gap:22px;border-bottom:1.5px solid var(--line-soft);margin:0 0 12px;overflow-x:auto;scrollbar-width:none;padding-right:var(--sp-8);mask-image:linear-gradient(90deg,#000 calc(100% - var(--sp-8)),transparent)}
 .gtabs::-webkit-scrollbar{display:none}
 .gtabs button{flex:none;position:relative;border:0;background:none;padding:10px 0 11px;font:var(--fw-semibold) var(--fs-15)/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);cursor:pointer}
 .gtabs button small{margin-left:5px;font-size:var(--fs-12);color:var(--muted);font-weight:var(--fw-semibold)}
