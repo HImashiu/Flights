@@ -2,9 +2,14 @@
 function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
   if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
-  // the whole card stays on screen, whatever its height
-  const tb=Math.max(70,...['#top','#cats'].map(q=>{const el=$(q);return el&&el.offsetParent?el.getBoundingClientRect().bottom+8:0}));const h=Math.min(c.offsetHeight,innerHeight-tb-10);c.style.top=clamp(y,tb,innerHeight-h-10)+'px';
+  ecFit(y);
   const i=T.items.find(v=>v.id===id);if(i)showOnMap(i)}
+// the whole card stays on screen, whatever its height: never taller than the room under the top bar (it scrolls inside),
+// and moved up when it grows (Edit, an option added), so nothing is cut off at the bottom of the window
+function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||innerWidth<=820)return;
+  const tb=Math.max(70,...['#top','#cats'].map(q=>{const el=$(q);return el&&el.offsetParent?el.getBoundingClientRect().bottom+8:0})),room=innerHeight-tb-10;
+  if(c.style.maxHeight!==room+'px')c.style.maxHeight=room+'px';const h=Math.min(c.scrollHeight,room),t=clamp(y!=null?y:parseFloat(c.style.top)||tb,tb,innerHeight-h-10)+'px';if(c.style.top!==t)c.style.top=t}
+if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
 function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
