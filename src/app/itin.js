@@ -33,9 +33,12 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
     h+=`<div class="wb opt" style="left:${PH()?tX(7*60)+4:LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
     for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
-  if(!its.length&&c&&c.open)h+=`<div class="wempty" style="left:${LB()}px;top:8px"><button class="wcity" data-act="cityday" data-d="${d}">${ic('pin',13,2.4)} Choose a city</button></div>`;
-  if(!its.length&&c&&!c.travel){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
-    h+=`<div class="wempty" style="left:${LB()}px;top:8px"><button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button></div>`;y=40}
+  // days with no city: one button names the whole gap, on its first day in view; the other days just say so
+  if(!its.length&&c&&c.open){const g0=st[c.id],g1=g0+Math.max(c.nights,1)-1,first=Math.max(g0,winDays()[0]||g0);
+    h+=`<div class="wempty" style="left:${LB()}px;top:8px">${d===first?`<button class="wcity" data-act="cityday" data-d="${d}">${ic('pin',13,2.4)} Choose a city for ${esc(fmtSpan(g0,g1))}</button>`:'<span>No city yet</span>'}</div>`}
+  // an empty day in a city: one quiet "Plan this day"; the choices come after the tap
+  if(!its.length&&c&&!c.travel&&!c.open){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
+    h+=`<div class="wempty" style="left:${LB()}px;top:8px">${UI.planDay===d?`<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button>`:`<button class="wpday" data-act="planday" data-d="${d}">${ic('plus',12,2.4)} Plan this day</button>`}</div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
   if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${h}</div>`;
   return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
@@ -350,6 +353,7 @@ function cityDayModal(){const d=UI.cdDay||UI.day,c=cityOnDay(d),m=UI.cdN||2,q=(U
 function openCityDay(d){UI.cdDay=d;const c=cityOnDay(d);UI.cdN=c&&c.open?Math.min(2,Math.max(1,cityStarts()[c.id]+c.nights-d)):c&&!c.travel?Math.max(1,cityStarts()[c.id]+c.nights-d):2;UI.cdQ='';openModal('cityday');setTimeout(()=>{const i=$('#cdq');if(i&&innerWidth>820)i.focus()},30)}
 Object.assign(ACT,{
   cityday:t=>openCityDay(+t.dataset.d),
+  planday:t=>{UI.planDay=+t.dataset.d;render()},
   cdn:t=>{UI.cdN=clamp((UI.cdN||2)+ +t.dataset.k,1,30);renderModal()},
   cdset:t=>{const d=UI.cdDay,m=UI.cdN||2;let k;
     if(t.dataset.clear)k=null;else if(t.dataset.id)k=cityById(t.dataset.id);else if(t.dataset.new)k=[UI.cdQ.trim().replace(/^./,x=>x.toUpperCase()),'',null,null];else k=KNOWN_CITIES.find(x=>x[0]===t.dataset.k);
