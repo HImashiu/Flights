@@ -172,7 +172,13 @@ function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.i
   if(!ap||!APLL[ap]||ap==='BOG')return null;if(fc&&(CITY_AP[fc.name]||CITY_AP[fc.name.split(' · ')[0]])===ap)return null;
   // the flight lands somewhere that is not the first city of the plan: it ends at its airport, and a dashed line waits for the way on
   return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1],next:fc||null}}
-function drawMap(){if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
+// render() redraws the map only when something it shows changed: the trip's places and lines, what is selected or
+// hovered, the camera and the window. Any other call (panning, zooming, data arriving) draws and forgets the key.
+// (the trip sheet's tab and folds never show on the map; no layout reads here, they would force one on every render)
+function mapKey(){const{sv,fold,...ui}=UI;return JSON.stringify([ui,T.cities,T.items,T.drawings,T.notes,T.choice,typeof LAYERS!=='undefined'?LAYERS:0,
+  MAP.z,MAP.cx,MAP.cy,MAP.tool,MAP.sel,MAP.hoverCity,MAP.pen,innerWidth,innerHeight,document.body.className])}
+function drawMapLazy(){const k=mapKey();if(k===MAP.lastKey)return;drawMap();MAP.lastKey=k}
+function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;

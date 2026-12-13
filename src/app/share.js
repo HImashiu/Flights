@@ -66,14 +66,29 @@ function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
   T.updated=Math.max(T.updated||0,o.updated||0);SYNC.prev=syncIds(T);stampReset();
   try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}
   const strip=t=>{const c=lean(t);delete c.updated;return JSON.stringify(c)};return strip(T)!==strip(o)}
+// ---------- "the trip changed": a nudge over Supabase Realtime (broadcast), so other phones pull at once ----------
+// Nothing about the trip travels this way, only the nudge; the trip itself still comes from the table.
+const RT={ws:null,ref:0,hb:null,joined:false,back:1000,topic:'realtime:trip-'+SYNC_CFG.trip,
+  start(){if(!('WebSocket' in window)||RT.ws)return;let ws;
+    try{ws=new WebSocket(SYNC_CFG.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SYNC_CFG.key)+'&vsn=1.0.0')}catch(e){return}
+    RT.ws=ws;
+    ws.onopen=()=>{RT.back=1000;RT.send(RT.topic,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}});
+      clearInterval(RT.hb);RT.hb=setInterval(()=>RT.send('phoenix','heartbeat',{}),25000)};
+    ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.topic!==RT.topic)return;
+      if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok')RT.joined=true;
+      else if(m.event==='broadcast'&&m.payload&&m.payload.event==='changed'){clearTimeout(RT.pt);RT.pt=setTimeout(()=>SYNC.pull(),150)}};
+    ws.onclose=()=>{clearInterval(RT.hb);RT.ws=null;RT.joined=false;setTimeout(()=>RT.start(),RT.back);RT.back=Math.min(RT.back*2,30000)}},
+  send(topic,event,payload){const ws=RT.ws;if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++RT.ref)}))},
+  nudge(){RT.send(RT.topic,'broadcast',{type:'broadcast',event:'changed',payload:{at:Date.now()}})}};
 const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   async start(){if(!SYNC_CFG.url||!SYNC_CFG.key)return;SYNC.on=true;SYNC.prev=syncIds(T);
     const ahead=await SYNC.pull();if(ahead)SYNC.flush(true);
-    setInterval(()=>{if(!document.hidden)SYNC.pull()},15000);addEventListener('online',()=>SYNC.flush());
+    RT.start();
+    setInterval(()=>{if(!document.hidden&&(!RT.joined||Date.now()-(SYNC.at||0)>60000))SYNC.pull()},15000);addEventListener('online',()=>SYNC.flush());
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)SYNC.pull()})},
   h(){return {apikey:SYNC_CFG.key,'Content-Type':'application/json'}},
   // returns true when this phone has something the server lacks
-  async pull(){if(!navigator.onLine)return false;try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
+  async pull(){if(!navigator.onLine)return false;SYNC.at=Date.now();try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
       SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
     catch(e){SYNC.ok=false;return false}},
@@ -82,4 +97,4 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
   async flush(skipPull){if(!navigator.onLine||SYNC.busy||SYNC.readOnly())return;SYNC.busy=true;
     try{if(!skipPull)await SYNC.pull();const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
-      if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true}catch(e){SYNC.ok=false}finally{SYNC.busy=false}}};
+      if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true;RT.nudge()}catch(e){SYNC.ok=false}finally{SYNC.busy=false}}};

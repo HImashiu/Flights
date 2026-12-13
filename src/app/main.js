@@ -20,7 +20,7 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
   renderItin();renderPhotos();renderToday();renderExplore();
   $('#pview').classList.toggle('hide',UI.view!=='photos');
   if(UI.cityView)renderCity();else{$('#city').classList.add('hide')}
-  drawMap();if(UI.edit)renderEditor();
+  drawMapLazy();if(UI.edit)renderEditor();
   $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
 }
 function renderHeader(){const n=tripDays();

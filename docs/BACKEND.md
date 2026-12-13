@@ -7,8 +7,11 @@ Supabase project (`cuiutfjnqqoczwhvteyk`, region us-west-2), created for this tr
 
 - The whole trip is stored as JSON in the table `public.trips`, in the row `china-japan-2027`
   (see `supabase/schema.sql`).
-- A phone checks for changes every 15 seconds, when it comes back to the screen, and before
-  it sends its own change. After an edit it sends within about a second.
+- After an edit a phone sends within about a second, then nudges the others over Supabase Realtime
+  (a broadcast on the channel `trip-china-japan-2027`; only the nudge travels there, never the trip),
+  and they pull at once. Without that connection a phone checks every 15 seconds (every 60 while it is
+  connected), when it comes back to the screen, and before it sends its own change.
+- A copy opened from localhost only reads the shared trip; add `?sync=1` to the address to write.
 - Copies are merged item by item, so two people editing at once both keep their work. Every item,
   to-do and setting (the city list, budget, choices…) carries its own edit time (`u` on items, `fu`
   for settings), and where both changed the same thing, the later edit of that thing wins. Run
