@@ -205,7 +205,7 @@ const gTops=C=>(GD&&GD.top||[]).filter(t=>t.co===C);
 const gTripOf=t=>T.cities.find(c=>!c.travel&&c.lat!=null&&km(c,gLL(t))<40);
 function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=null&&c.country===t.co&&km(c,me)>=40).sort((a,b)=>km(a,me)-km(b,me))[0];if(!from)return null;
   const straight=km(from,me),q=typeof railRoute==='function'?railRoute(from,me):null;let k=0;if(q)for(let i=1;i<q.length;i++)k+=km({lat:q[i-1][1],lon:q[i-1][0]},{lat:q[i][1],lon:q[i][0]});
-  return q&&k<straight*1.8?{from,h:k/230+.4,train:1}:{from,h:straight/700+2.5,train:0}}
+  return q&&k<straight*1.8?{from,h:k/290+.4,train:1}:{from,h:straight/700+2.5,train:0}}
 function gTopPage(C){const ts=gTops(C),st=cityStarts();
   return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
   <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];

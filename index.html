@@ -3165,7 +3165,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='a2049fea1c64';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='df3dbdab31f9';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4856,7 +4856,7 @@ const gTops=C=>(GD&&GD.top||[]).filter(t=>t.co===C);
 const gTripOf=t=>T.cities.find(c=>!c.travel&&c.lat!=null&&km(c,gLL(t))<40);
 function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=null&&c.country===t.co&&km(c,me)>=40).sort((a,b)=>km(a,me)-km(b,me))[0];if(!from)return null;
   const straight=km(from,me),q=typeof railRoute==='function'?railRoute(from,me):null;let k=0;if(q)for(let i=1;i<q.length;i++)k+=km({lat:q[i-1][1],lon:q[i-1][0]},{lat:q[i][1],lon:q[i][0]});
-  return q&&k<straight*1.8?{from,h:k/230+.4,train:1}:{from,h:straight/700+2.5,train:0}}
+  return q&&k<straight*1.8?{from,h:k/290+.4,train:1}:{from,h:straight/700+2.5,train:0}}
 function gTopPage(C){const ts=gTops(C),st=cityStarts();
   return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
   <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];
