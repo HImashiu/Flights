@@ -15,7 +15,7 @@ function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
   {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
    return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner lk">${H.html}<div id="sfocus">${focusCard()}</div>
-<div class="thd"><span>${v==='P'?'PLACE · DAY · ITEM':v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':v==='D'?'OF '+fmtK(T.dayBudget||450000):'BUDGET'}</span><span>EACH</span></div><div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}</div></div>`}
+${v==='P'?'':`<div class="thd"><span>${v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':v==='D'?'OF '+fmtK(T.dayBudget||450000):'BUDGET'}</span><span>EACH</span></div>`}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}</div></div>`}
   const segs=[['T','Table'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
   const unpriced=T.items.filter(i=>inPlan(i)&&(i.price==null||i.price==='')).length,tobook=T.items.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   let body='';
@@ -36,23 +36,40 @@ function sheetFiltered(){const q=(UI.sq||'').toLowerCase();let its=T.items.filte
   if(UI.sf==='un')its=its.filter(i=>inPlan(i)&&(i.price==null||i.price===''));if(UI.sf==='bk')its=its.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status));
   return its.length?its.map(i=>itemRow(i,1)).join(''):`<div class="empty">${ic('search',22)}<b>Nothing found</b>Try another word, or clear the filter.</div>`}
 function wholeTripRow(){const te=tripEach();return srow(0,{name:'Whole trip',sub:(te.total>T.budget?fmtN(te.total-T.budget)+' over':fmtN(T.budget-te.total)+' left'),bar:tbar(te.total/T.budget*100,fmtK(T.budget),te.total>T.budget),each:fmtN(te.total),cls:'trip'})}
-function sheetPlace(){let h=wholeTripRow();const st=cityStarts();
-  {const mv=T.items.filter(i=>isMove(i));const te=tripEach();const ch=mv.filter(i=>inPlan(i)).length;
-   h+=srow(1,{name:'Between cities',sub:mv.length+' flights and trains · '+ch+' in the plan'+(te.est?' · some estimated':''),icn:'plane',fold:'between',bar:'<span></span>',each:fmtN(te.moves+te.est)});
-   if(UI.fold.between)T.cities.forEach(c=>{const L=legInto(c);if(L.v==null&&!L.items.length)return;h+=srow(2,{name:esc(L.label||c.name),sub:'into '+esc(c.name)+' · Day '+st[c.id]+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',bar:'<span></span>',each:L.v!=null?fmtN(L.v):null})})}
-  for(const c of T.cities){const s=st[c.id];const L=legInto(c),S=stayEach(c);const its=T.items.filter(i=>i.city===c.id);
-    const spend=its.filter(i=>inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
-    const tot=(L.v||0)+S.v+spend;const fk='c:'+c.id;
-    const bud=c.budget;const bar=bud?tbar(tot/bud*100,fmtK(bud),tot>bud,c.color):c.travel?'<span></span>':`<span class="tbcol nobud" data-act="setbud" data-id="${c.id}" title="Set a budget for ${esc(c.name)}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`;
-    h+=srow(1,{name:c.name,sub:c.travel?(c.id==='out'?fmtSpan(1,2)+' · fixed':fmtDay(s)):`${cityWhen(c)} · ${its.length} items`,dot:c.color,fold:fk,bar,each:tot?fmtN(tot):null});
-    if(UI.fold[fk]){
+// Place: the budget on top, then the route. A dot per city on one line, the flight or train between two cities as a chip with
+// its price, and each stop as a photo card with its total, its cost a night and a bar of stays, food and things to do.
+// Tapping a card opens its days, as before.
+const SPL=[['moves','Flights and trains',KIND.flight.fg],['stays','Stays',KIND.stay.fg],['food','Food',KIND.food.fg],['todo','Things to do',KIND.place.fg]];
+function cityFood(c){if(c.travel||!c.nights)return 0;const f=T.food,jp=c.country==='Japan';const base=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d);
+  return base+T.items.filter(i=>i.city===c.id&&i.kind==='food'&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0)}
+function cityParts(c){const S=stayEach(c),todo=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0);
+  return {stays:S.v,stayEst:S.est,food:cityFood(c),todo}}
+function splBar(parts,whole){return `<span class="splbar">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<i style="width:${clamp(parts[k]/whole*100,0,100)}%;background:${col}" title="${n} · ${fmtN(parts[k])}"></i>`).join('')}</span>`}
+function splLeg(c,L){const its=L.items||[],pl=L.mode==='flight'||c.travel&&!L.mode;const nm=c.travel?c.name:(L.label||'');if(L.v==null&&!its.length&&!c.travel)return '';
+  return `<div class="splleg"><button class="chip"${its[0]?` data-item="${its[0].id}"`:''}>${ic(pl?'plane':'train',13,2.2)}<span>${esc(nm)}</span>${L.v!=null?`<b>${(L.est?'≈ ':'')+fmtN(L.v)}</b>`:'<b class="np">no price yet</b>'}</button></div>`}
+function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gdLoad();
+  const parts={moves:te.moves+te.est,stays:te.stays,food:te.food,todo:te.other},whole=Math.max(te.total,bud);
+  let h=`<div class="splbud"><div class="splh"><b>${fmtN(te.total)}</b><small>of ${fmtN(bud)} · ${te.total>bud?fmtN(te.total-bud)+' over':fmtN(bud-te.total)+' left'}</small></div>${splBar(parts,whole)}
+    <div class="splkey">${SPL.map(([k,n,col])=>`<span><i style="background:${col}"></i>${n}</span>`).join('')}</div></div><div class="splroute">`;
+  for(const c of T.cities){const s=st[c.id],L=legInto(c),fk='c:'+c.id;
+    if(c.travel&&!c.open){h+=splLeg(c,L);continue}
+    if(c.open){h+=`<div class="splstop splopen" style="--c:${c.color}"><i class="spldot"></i><button class="splfree" data-act="cityday" data-d="${s}"><b>${c.nights} day${c.nights===1?'':'s'} without a city</b><small>${esc(fmtSpan(s,s+c.nights-1))}</small><span class="ghostb">Choose a city</span></button></div>`;continue}
+    h+=splLeg(c,L);
+    const P=cityParts(c),tot=P.stays+P.food+P.todo,ph=cityPhoto(c),its=T.items.filter(i=>i.city===c.id);
+    h+=`<div class="splstop" style="--c:${c.color}"><i class="spldot"></i><div class="splcard${UI.fold[fk]?' on':''}" data-act="fold" data-k="${fk}" role="button" aria-expanded="${!!UI.fold[fk]}">
+      <em class="splph" style="${ph?`background-image:url('${esc(ph)}')`:''}"></em>
+      <div class="splrow"><span><b>${esc(c.name)}</b><small>${esc(cityWhen(c))}</small></span><span class="splsum"><b>${fmtN(tot)}</b><small>${c.nights?fmtN(tot/c.nights)+' a night':''}</small></span></div>
+      ${tot?splBar(P,tot):''}</div></div>`;
+    if(UI.fold[fk]){const S=stayEach(c);h+='<div class="spldays">';
       if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
         h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip" style="height:22px;font-size:11px" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'})}
       for(let d=0;d<=c.nights;d++){if(c.travel&&d>1)break;const di=its.filter(i=>i.dOff===d);if(!di.length&&d===c.nights&&!c.travel)continue;const dk='d:'+(s+d);
         const dt=di.filter(i=>inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0);const db=c.budget&&c.nights?c.budget/Math.max(c.nights,1):null;
-        h+=srow(2,{name:'Day '+(s+d)+' · '+fmtDay(s+d),sub:di.length?di.length+' item'+(di.length>1?'s':'')+' · '+di.filter(i=>i.price!=null).length+' priced':'nothing yet',fold:di.length?dk:null,bar:db?tbar(dt/db*100,fmtK(db),dt>db):'<span></span>',each:dt?fmtN(dt):null});
+        h+=srow(2,{name:fmtDay(s+d),sub:di.length?di.length+' item'+(di.length>1?'s':'')+' · '+di.filter(i=>i.price!=null).length+' priced':'nothing yet',fold:di.length?dk:null,bar:db?tbar(dt/db*100,fmtK(db),dt>db):'<span></span>',each:dt?fmtN(dt):null});
         if(UI.fold[dk])di.sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999)).forEach(i=>h+=itemRow(i))}
-      const nd=its.filter(i=>i.dOff==null);if(nd.length){const nk='n:'+c.id;h+=srow(2,{name:'No date yet',sub:ndSub(nd),fold:nk,each:ndEach(nd)});if(UI.fold[nk])nd.forEach(i=>h+=itemRow(i))}}}
+      const nd=its.filter(i=>i.dOff==null);if(nd.length){const nk='n:'+c.id;h+=srow(2,{name:'No date yet',sub:ndSub(nd),fold:nk,each:ndEach(nd)});if(UI.fold[nk])nd.forEach(i=>h+=itemRow(i))}
+      h+='</div>'}}
+  h+='</div>';
   const loose=T.items.filter(i=>!i.city||!cityById(i.city));if(loose.length){h+=srow(1,{name:'No place · trip-wide',sub:loose.length+' items',dot:'#9ca3af',fold:'loose',each:null});if(UI.fold.loose)loose.forEach(i=>h+=itemRow(i,2))}
   return h}
 // things without a day: the decided ones count (anytime in their city), ideas don't

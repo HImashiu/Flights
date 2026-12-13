@@ -208,6 +208,29 @@ svg{display:block}
 .prow{display:flex;align-items:center;gap:10px}.prow b{display:block;font-size:var(--fs-13)}.prow small{font-size:var(--fs-11);color:var(--muted)}.prow>span:last-child{margin-left:auto;font-size:var(--fs-13);font-weight:var(--fw-semibold)}
 .settle{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:var(--r-lg);background:#F0FDF4}.settle>b{font-size:var(--fs-13)}
 .sline{display:flex;align-items:center;gap:8px;font-size:var(--fs-13)}.sline b{margin-left:auto}
+/* sheet · place: the budget bar and its key on top, then the route: a dot per city, the leg between two cities as a chip, each stop a photo card */
+.splbud{padding:var(--sp-2) var(--sp-4) var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
+.splh{display:flex;align-items:baseline;gap:var(--sp-2)}.splh b{font-size:var(--fs-17);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}.splh small{font-size:var(--fs-13);color:var(--muted)}
+.splbar{display:flex;gap:2px;height:8px;border-radius:var(--r-pill);background:var(--line-soft);overflow:hidden}.splbar i{display:block;height:100%;flex:none}
+.splkey{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);font-size:var(--fs-11);color:var(--muted)}.splkey span{display:inline-flex;align-items:center;gap:var(--sp-1)}.splkey i{width:8px;height:8px;border-radius:50%}
+.splroute{position:relative;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4) var(--sp-4) 40px}
+.splroute::before{content:"";position:absolute;left:23px;top:var(--sp-5);bottom:var(--sp-6);width:2px;border-radius:1px;background:var(--line)}
+.splstop{position:relative}
+.spldot{position:absolute;left:-22px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3.5px var(--c)}
+.splleg .chip{max-width:100%;height:32px;gap:6px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}.splleg .chip span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.splleg .chip b{margin-left:var(--sp-1);font-weight:var(--fw-semibold);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.splcard{display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-1);overflow:hidden;cursor:pointer}
+.splcard.on{box-shadow:0 0 0 2px var(--c)}
+.splph{display:block;height:88px;background:color-mix(in srgb,var(--c) 18%,var(--bg)) center/cover}
+.splrow{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3) 0}.splrow>span{display:flex;flex-direction:column;min-width:0}
+.splrow b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.splrow small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap}
+.splsum{align-items:flex-end;text-align:right}.splsum b{font-variant-numeric:tabular-nums}
+.splcard .splbar{height:6px;margin:var(--sp-2) var(--sp-3) var(--sp-3)}
+.splcard>.splrow:last-child{padding-bottom:var(--sp-3)}
+.splfree{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);border:0;border-radius:var(--r-lg);background:var(--bg-subtle);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.splfree b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.splfree small{grid-row:2;font-size:var(--fs-12);color:var(--muted)}.splfree .ghostb{grid-row:1/3;grid-column:2}
+.splopen .spldot{top:24px}
+.spldays{margin:0 -16px var(--sp-2) -40px}
 .pbud{display:flex;align-items:center;gap:10px}.pbud .tbar{flex:1}.pbud b{font-size:var(--fs-13);font-variant-numeric:tabular-nums;width:86px;text-align:right}
 
 /* ---------- itinerary ---------- */
