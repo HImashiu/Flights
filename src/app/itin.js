@@ -107,7 +107,7 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   if(UI.scope==='trip'){body.innerHTML=phone?`<div class="tdrow">${tripDates()}</div>`+tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
-  let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div style="position:relative">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
+  let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div class="wrows">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
   for(const d of days)h+=dayRow(d);h+='</div>';
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>plan days now, pick dates later</small></span></div>${trayHTML(nd)}</div>`;
