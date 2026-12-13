@@ -8,13 +8,21 @@ function photoBy(i,u){const p=T.people.find(p=>p.id===i.by),n=p?p.name:i.by||'';
 function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.photos.length,0),big=String(u).replace(/\/\d+px-/,'/500px-'),sm=typeof exSmall==='function'?exSmall(u):u;
   const d=dayOfItem(i),sub=its.length>1?esc(its.slice(1,3).map(i=>i.title).join(', '))+(its.length>3?` and ${its.length-3} more`:''):[esc(photoBy(i,u)),d?'Day '+d:''].filter(Boolean).join(' · ');
   const at=its.length>1?`data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"`:`data-item="${i.id}"`;
-  const urls=its.flatMap(i=>i.photos.slice(0,1)).slice(0,3),img=v=>`<img src="${esc(typeof exSmall==='function'?exSmall(v):v)}" alt="" loading="lazy" decoding="async">`;
-  const face=its.length>1?`<span class="phs">${urls.map((v,k)=>`<span class="phb phc c${k}" style="--k:${k}">${img(v)}</span>`).join('')}</span>`
+  const img=v=>`<img src="${esc(typeof exSmall==='function'?exSmall(v):v)}" alt="" loading="lazy" decoding="async">`;
+  // in a stack each photo is a card of its own: while the stack shuffles on hover, the photo in front grows into it with its name, as if it were alone
+  const cards=its.filter(i=>i.photos&&i.photos.length).slice(0,3),cs=i=>{const v=i.photos[0],dd=dayOfItem(i);return [esc(photoBy(i,v)),dd?'Day '+dd:''].filter(Boolean).join(' · ')};
+  const face=its.length>1?`<span class="phs">${cards.map((c,k)=>`<span class="phb phc" data-p="${k}" style="--k:${k}">${img(c.photos[0])}<span class="pht"><b>${esc(c.title)}</b>${cs(c)?`<small>${cs(c)}</small>`:''}</span></span>`).join('')}</span>`
     :`<span class="phb"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(sm)}'"><span class="pht"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
-  const pop=its.length>1?`<span class="phpop"><b>${its.length} places</b><small>${esc(its.slice(0,3).map(i=>i.title).join(', '))}${its.length>3?` and ${its.length-3} more`:''} · tap to spread them out</small></span>`:'';
   // the pop-up opens upward, or downward when the bars at the top of the map would cover it
-  const dn=y-66-(its.length>1?150:90)<(photoPin.top||0)+8;
-  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}${pop}</span>`}
+  const dn=y-66-(its.length>1?130:90)<(photoPin.top||0)+8;
+  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
+// a stack under the mouse deals its front photo to the back every 2.4 s; the CSS grows whichever is in front
+let phDeal=null;
+function phShuffle(el){clearInterval(phDeal);phDeal=null;document.querySelectorAll('.phm.stk.fan').forEach(e=>e!==el&&e.classList.remove('fan'));if(!el)return;el.classList.add('fan');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  phDeal=setInterval(()=>{if(!el.isConnected||!el.matches(':hover')){el.classList.remove('fan');clearInterval(phDeal);phDeal=null;return}const cs=[...el.querySelectorAll('.phc')],n=cs.length;cs.forEach(c=>c.dataset.p=(+c.dataset.p+n-1)%n)},2400)}
+if(matchMedia('(hover:hover)').matches){document.addEventListener('mouseover',e=>{const s=e.target.closest&&e.target.closest('.phm.stk');if(s&&!s.classList.contains('fan'))phShuffle(s)});
+  document.addEventListener('mouseout',e=>{const s=e.target.closest&&e.target.closest('.phm.stk.fan');if(s&&!s.contains(e.relatedTarget))phShuffle(null)})}
 function mW(){return 256*Math.pow(2,MAP.z)}
 function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClientRect();return [x*W-MAP.cx*W+r.width/2,y*W-MAP.cy*W+r.height/2]}
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
