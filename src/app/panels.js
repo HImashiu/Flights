@@ -383,6 +383,16 @@ Object.assign(ACT,{tmode:t=>{UI.form.tm=t.dataset.m;render()},
   tadd:t=>{const f=UI.form;if(!f.tt){const i=document.querySelector('#side [data-f="tt"]');shake(i);if(i)i.focus();return}change(()=>T.todos.push({id:uid(),g:'Added by you',title:f.tt,sub:'',who:f.tw||[ME],done:{},due:f.td||''}),{text:'added a to-do: '+f.tt});UI.form={tm:f.tm};render()}});
 
 // ---------- TALK: votes, comments, changes ----------
+// Talk feed: one person's edits in a row become one entry ("Juan · 11 changes · 2 h – 24 h", the first lines and "8 more"),
+// the same line twice reads "×2"; messages are bubbles, yours on the right
+function talkFeed(show){const out=[];for(const x of show){const g=out[out.length-1];if(x.type==='change'&&g&&g.grp&&g.by===x.by)g.its.push(x);else out.push(x.type==='change'?{grp:1,by:x.by,its:[x]}:x)}
+  const line=x=>{const it=x.ref&&T.items.find(i=>i.id===x.ref);return `${x.h} ${it?kc(it):''}`};
+  return out.map((x,k)=>{if(x.grp){const L=[];for(const e of x.its){const h=line(e),p=L.find(l=>l.h===h);if(p)p.n++;else L.push({h,n:1})}
+      const t0=x.its[x.its.length-1].at,t1=x.its[0].at,open=UI.form.ag&&UI.form.ag[k],shown=open?L:L.slice(0,3);
+      const span=when(t1)===when(t0)?when(t1):when(t1)+' – '+when(t0);
+      return `<div class="aev">${av(x.by,26)}<div class="abody"><div class="aline"><b>${esc(pname(x.by))}</b>${x.its.length>1?` · ${x.its.length} changes`:''}<small>${span}</small></div>${shown.map(l=>`<div class="achg">${l.h}${l.n>1?`<em>×${l.n}</em>`:''}</div>`).join('')}${L.length>3?`<button class="lnk amore" data-act="agopen" data-k="${k}">${open?'Show less':(L.length-3)+' more'}</button>`:''}</div></div>`}
+    const mine=x.by===ME&&x.msg;
+    return `<div class="aev${mine?' me':''}">${mine?'':av(x.by,26)}<div class="abody">${mine?'':`<div class="aline"><b>${esc(pname(x.by))}</b> ${x.h}<small>${when(x.at)}</small></div>`}${x.q?`<div class="aq">${esc(x.q)}</div>`:''}${mine?`<small class="atime">${when(x.at)}</small>`:''}</div></div>`}).join('')}
 PANELS.talk=()=>{const mode=UI.form.am||'all';const groups=[...new Set(T.items.filter(i=>i.grp).map(i=>i.grp))];
   let nOpen=0,nDone=0;const votes0=groups.map(g=>{const alts=altsOf(g);if(alts.length<2)return '';const its=groupItems(g);const t=its[0];const max=Math.max(1,...alts.map(a=>new Set(its.filter(i=>i.alt===a).flatMap(i=>i.votes||[])).size));const voted=new Set(its.flatMap(i=>i.votes||[]));const left=T.people.filter(p=>!voted.has(p.id));
     if(!left.length&&!UI.form.vall){nDone++;return ''}if(left.length)nOpen++;
@@ -390,14 +400,14 @@ PANELS.talk=()=>{const mode=UI.form.am||'all';const groups=[...new Set(T.items.f
       alts.map(a=>{const ai=its.filter(i=>i.alt===a);const vs=[...new Set(ai.flatMap(i=>i.votes||[]))];return `<button class="vopt ${T.choice[g]===a?'on':''} ${vs.includes(ME)?'mine':''}" data-act="avote" data-g="${g}" data-a="${a}"><span class="wol">${a}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ai.map(i=>i.title).join(' + '))} · ${fmtN(altCost(g,a))}</span><span class="vbar"><i style="width:${vs.length/max*100}%"></i></span>${vs.map(v=>av(v,18)).join('')}</button>`}).join('')+'</div>'}).join('');
   const votes=votes0+(nDone?`<button class="vfold" data-act="vall">${ic('check',13,2.6)} ${nDone} decided · everyone voted<span style="margin-left:auto">Show</span></button>`:UI.form.vall?`<button class="vfold" data-act="vall">Hide the decided votes</button>`:'');
   const feed=[];T.activity.forEach(a=>feed.push({at:a.at,by:a.by,h:`${esc(a.text)}`,ref:a.ref,type:'change'}));
-  T.items.forEach(i=>(i.comments||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'commented on '+kc(i),q:c.text,type:'comment'})));(T.chat||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'wrote',q:c.text,type:'comment'}));
+  T.items.forEach(i=>(i.comments||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'commented on '+kc(i),q:c.text,type:'comment'})));(T.chat||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'',q:c.text,type:'comment',msg:1}));
   feed.sort((a,b)=>b.at-a.at);const show=feed.filter(x=>mode==='all'||(mode==='comments'&&x.type==='comment')||(mode==='changes'&&x.type==='change')).slice(0,80);
   return phd('chat','#EFF6FF','#1D4ED8','Talk and changes','')+`<div class="pbody">
   <div class="segs">${[['all','All'],['votes','Votes'],['comments','Comments'],['changes','Changes']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="amode" data-m="${k}">${n}${k==='votes'&&nOpen?`<span class="sbadge">${nOpen}</span>`:''}</button>`).join('')}</div>
   ${mode==='all'||mode==='votes'?votes:''}
-  ${mode!=='votes'?show.map(x=>{const it=x.ref&&T.items.find(i=>i.id===x.ref);return `<div class="aev">${av(x.by,26)}<div class="abody"><div class="aline"><b>${esc(pname(x.by))}</b> ${x.h} ${it&&x.type==='change'?kc(it):''}<small>${when(x.at)}</small></div>${x.q?`<div class="aq">${esc(x.q)}</div>`:''}</div></div>`}).join(''):''}</div>
+  ${mode!=='votes'?talkFeed(show):''}</div>
   <div class="pfoot"><label class="compose">${ic('chat',14)}<input id="chatin" placeholder="Write to ${esc(T.people.filter(p=>p.id!==ME).map(p=>p.name).join(' and '))}…"></label><button class="ib" style="width:40px;height:40px;border-radius:12px;background:#FDF2F8;color:#BE185D" data-act="voice" aria-label="Record a voice note">${ic('mic',16)}</button><button class="pri" style="width:40px;padding:0" data-act="chatsend" aria-label="Send">${ic('send',15)}</button></div>`};
-Object.assign(ACT,{amode:t=>{UI.form.am=t.dataset.m;render()},vall:()=>{UI.form.vall=!UI.form.vall;render()},
+Object.assign(ACT,{amode:t=>{UI.form.am=t.dataset.m;render()},agopen:t=>{UI.form.ag=UI.form.ag||{};UI.form.ag[t.dataset.k]=!UI.form.ag[t.dataset.k];render()},vall:()=>{UI.form.vall=!UI.form.vall;render()},
   avote:t=>{const g=t.dataset.g,a=t.dataset.a;change(()=>{for(const i of groupItems(g)){i.votes=(i.votes||[]).filter(v=>v!==ME);if(i.alt===a)i.votes.push(ME)}},{text:'voted for option '+a})},
   chatsend:()=>{const v=$('#chatin').value.trim();if(!v)return;change(()=>{T.chat=T.chat||[];T.chat.push({by:ME,at:Date.now(),text:v})})}});
 document.addEventListener('keydown',e=>{if(e.target.id==='chatin'&&e.key==='Enter')ACT.chatsend()});

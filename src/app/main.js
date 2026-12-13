@@ -135,7 +135,7 @@ const ACT={
   nights:t=>{closeCard();UI.open=true;UI.scope='trip';render()},
   rename:()=>{const v=prompt('Trip name',T.name);if(v)change(()=>T.name=v)},
   people:()=>openModal('people'),settings:()=>openModal('settings'),share:()=>openModal('people'),
-  todo:()=>openPanel('todo'),talk:()=>{T.seen[ME]=Date.now();openPanel('talk')},
+  todo:()=>openPanel('todo'),talk:()=>{T.seen[ME]=Date.now();if(innerWidth<=820){UI.tab='talk';mobileTab();return}openPanel('talk')},
   voice:()=>openPanel('voice'),
   where:()=>{UI.open=true;UI.scope='trip';render()},when:()=>openModal('settings'),who:()=>openModal('people'),
   search:()=>openModal('search'),
