@@ -1801,6 +1801,9 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gnone{position:absolute;inset:0;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--bg-muted))}
 .gnone svg{opacity:.7}
 .gpl .gph{aspect-ratio:3/2}
+/* a guide price's note and source, under the place's photos */
+.gsrc{display:flex;flex-direction:column;gap:2px;margin:var(--sp-2) 0;font-size:var(--fs-12);color:var(--muted)}.gsrc span{color:var(--ink-2)}.gsrc.shut b{display:flex;align-items:center;gap:var(--sp-1);color:var(--bad-ink)}.gmeta .shut{color:var(--bad-ink)}
+.gsrc a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}
 /* discovery on a place card: a small row of the same tags as the place view */
 .gcb .xtags{margin-top:var(--sp-1);gap:4px}.gcb .xtags span{height:22px;padding:0 8px;font-size:var(--fs-11);gap:4px}
@@ -2619,10 +2622,12 @@ function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]
 // exchange rates: live ones (fetched at most every 12 h, kept on this phone, never synced as a trip change),
 // unless someone typed their own for that currency; the trip's saved rates are the fallback
 let FXL={rates:{},at:0};try{FXL=JSON.parse(localStorage.getItem('trip-fx'))||FXL}catch(e){}
-const rate=c=>c==='COP'?1:(T.fxManual&&T.fxManual[c]?T.rates[c]:FXL.rates[c]||T.rates[c])||1;
+// Hong Kong and Macau dollars are not trip currencies, only guide prices: the live rate when there is one, else a rough one
+const FXD={HKD:520,MOP:505};
+const rate=c=>c==='COP'?1:(T.fxManual&&T.fxManual[c]?T.rates[c]:FXL.rates[c]||T.rates[c]||FXD[c])||1;
 const fmtRate=v=>v==null||isNaN(v)?'':v>=100?Math.round(v).toLocaleString('en-US'):(+v).toFixed(2);
 function liveRates(){if(Date.now()-FXL.at<12*36e5||!navigator.onLine)return;
-  const use=r=>{const out={};for(const c of Object.keys(T.rates))if(c!=='COP'&&r[c])out[c]=r[c];if(!Object.keys(out).length)throw 0;
+  const use=r=>{const out={};for(const c of [...Object.keys(T.rates),...Object.keys(FXD)])if(c!=='COP'&&r[c])out[c]=r[c];if(!Object.keys(out).length)throw 0;
     const moved=Object.keys(out).some(c=>Math.abs(out[c]/(FXL.rates[c]||1)-1)>.005);FXL={rates:out,at:Date.now()};try{localStorage.setItem('trip-fx',JSON.stringify(FXL))}catch(e){}if(moved&&typeof render==='function')render()};
   fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{const R=j.rates,o={};for(const c in R)o[c]=R.COP/R[c];use(o)})
    .catch(()=>fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cop.json').then(r=>r.json()).then(j=>{const o={};for(const c in j.cop)o[c.toUpperCase()]=1/j.cop[c];use(o)})).catch(()=>{})}
@@ -3497,7 +3502,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='ea41fd0a6bd0';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='62ef8bc73aaa';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5448,8 +5453,10 @@ let LOCQ=null;function locQ(){if(LOCQ||!EXD)return LOCQ||{};LOCQ={};for(const [c
 const dLoc=x=>!!x&&x.loc!=null&&x.loc>=(locQ()[x._c]||1e9)&&x.loc>=1.2;
 const dRise=x=>!!x&&x.tr!=null&&x.tr>=1.1;
 // a price that was checked on a page, in the place's own money; the guide's ¥ levels stay when there is none
-function dPrice(p){const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
-const dPriceTxt=q=>q.v===0?'Free':'¥'+fmtN(q.v);
+// (the guide's own checked price comes first: it is for this very place, with its source and a note; then Explore's)
+function dPrice(p){if(p&&p.pr!=null)return {v:p.pr,cur:p.pc||'CNY',src:p.ps,note:p.pn,meal:p.k==='food'};const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
+const CURS={CNY:'¥',JPY:'¥',HKD:'HK$',MOP:'MOP '};
+const dPriceTxt=q=>q.v===0?'Free':(CURS[q.cur]||q.cur+' ')+fmtN(q.v)+(q.meal?' a person':'');
 // the photo the group picked, else the guide's own; places without one borrow Explore's best cover
 const dImg=p=>(T.covers&&T.covers[p.id])||p.img||((gX(p)||{}).cov)||'';
 
@@ -5508,7 +5515,7 @@ function dFilter(F,list){if(F==='new'){const s=pSeen();return list.filter(p=>!s.
   if(F.startsWith('L:'))return list.filter(p=>((gX(p)||{}).lens||[]).includes(F.slice(2)));return null}
 
 // ---- a place card: price, who loves it, what kind, who saved it ----
-function dCardMeta(p){const q=dPrice(p);return q?`<span class="gpr">${dPriceTxt(q)}</span>`:(p.p?`<span>${gYen(p.p)}</span>`:'')}
+function dCardMeta(p){if(p&&p.cl)return `<span class="shut">Closed in July</span>`;const q=dPrice(p);return q?`<span class="gpr">${dPriceTxt(q)}</span>`:(p.p?`<span>${gYen(p.p)}</span>`:'')}
 function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   if(a&&!a.said)t.push(`<span class="who">${av(a.by,16)}Saved by ${esc(pname(a.by))}</span>`);
   if(dLoc(x))t.push('<span class="gem">Locals love it</span>');if(dRise(x))t.push('<span>Rising</span>');
@@ -5518,7 +5525,7 @@ function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   return t.length?`<span class="xtags">${t.slice(0,3).join('')}</span>`:''}
 
 // the entry price as one chip beside the place's other details, with what it is in our money
-function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic('ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
+function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic(q.meal?'food':'ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
 // ---- a place opened: price with what it is in our money, the signals spelled out, crowds, videos, the group's answer ----
 function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
   if(dLoc(x))tags.push(`<span class="gem">Locals love it · read ${x.loc>=10?Math.round(x.loc):x.loc.toFixed(1)}× more in ${(GD.C[p.c]||{}).co==='Japan'?'Japanese':'Chinese'} than English</span>`);
@@ -5529,7 +5536,11 @@ function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
   const ask=a?`<div class="gask">${av(a.by,24)}<span><b>${esc(pname(a.by))} saved this</b><small>${a.said==='yes'?'You said yes':a.said==='no'?'You passed':'Are you in?'}</small></span>
     <button class="${a.said==='yes'?'pri':'sec'}" data-act="dyes" data-id="${a.i.id}">${ic('check',13,2.6)} I'm in</button><button class="${a.said==='no'?'pri':'sec'}" data-act="dno" data-id="${a.i.id}">Not for me</button></div>`:'';
   const vids=x&&x.yt&&x.yt.length?`<div class="sl">Videos</div><div class="gvid">${x.yt.slice(0,3).map(id=>`<button data-act="dvid" data-v="${esc(id)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy">${ic('play',18,2.4)}</button>`).join('')}</div>`:'';
-  return `${tags.length?`<div class="xtags">${tags.join('')}</div>`:''}${crowd}${ask}${vids}`}
+  // where the price comes from: its note (season, which ticket) and the page it was read on
+  const src=q&&q.src?`<div class="gsrc">${q.note?`<span>${esc(q.note)}</span>`:''}<a href="${esc(q.src)}" target="_blank" rel="noopener">Price from ${esc(q.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} · checked Dec 2026</a></div>`:'';
+  // a place closed while we are there says so first, with the page that says so
+  const shut=p&&p.cl?`<div class="gsrc shut"><b>${ic('info',13,2.4)} ${esc(p.cl)}</b>${p.cs?`<a href="${esc(p.cs)}" target="_blank" rel="noopener">${esc(p.cs.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:''}</div>`:'';
+  return `${shut}${src}${tags.length?`<div class="xtags">${tags.join('')}</div>`:''}${crowd}${ask}${vids}`}
 // gallery order: summer photos first, so a July visit is judged by a July photo; the group's cover first of all
 function dGal(ph){return ph.map((g,i)=>[g,i]).sort((a,b)=>(b[0].jul?1:0)-(a[0].jul?1:0)||a[1]-b[1]).map(([g])=>g)}
 

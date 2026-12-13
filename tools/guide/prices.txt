@@ -1,0 +1,133 @@
+# Prices for guide places, read on the source page in Dec 2026 (adult, July; food = a typical meal per person).
+# place id | amount | currency | source URL | note
+# Only prices seen on the source are here; a place left out shows no price. tools/guide.py adds them to src/guide.json.
+beijing-jinshanling-great-wall | 65 | CNY | https://www.travelchinaguide.com/china_great_wall/scene/beijing/jinshanling.htm | entrance fee, Apr 1-Oct 31 (CNY 55 Nov-Mar)
+beijing-simatai-at-night | 280 | CNY | https://www.travelchinaguide.com/simatai-great-wall-at-night.htm | night tickets sold only as package: Gubei Water Town + Simatai + round-trip cable car
+beijing-confucius-temple | 30 | CNY | https://www.travelchinaguide.com/attraction/beijing/confucius.htm | combo ticket Confucius Temple + Guozijian (Imperial College)
+beijing-drum-and-bell-towers | 30 | CNY | https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html | joint ticket both towers; Drum Tower alone 20, Bell Tower alone 10
+beijing-capital-museum | 0 | CNY | https://english.beijing.gov.cn/specials/ticketing/museums/202407/t20240719_3753308.html | free admission; free ticket can be booked in advance
+beijing-fragrant-hills | 10 | CNY | https://english.beijing.gov.cn/specials/parktours/guidevisitors/fragranthillspark/ | full ticket, peak season Apr 1-Nov 15
+beijing-tanzhe-temple | 55 | CNY | https://www.travelchinaguide.com/attraction/beijing/tanzhe-temple.htm | admission; combo with Jietai Temple 80
+beijing-temple-of-heaven-at-6am | 15 | CNY | https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/ | park admission, peak Apr-Oct; combined ticket with the halls 34 (halls open 8:00, closed Mon)
+shanghai-shanghai-world-financial-center | 180 | CNY | https://travelchinaguide.com/attraction/shanghai/financial-center.htm | combo 94F + 97F + 100F; 94F only CNY 120
+suzhou-humble-administrator-s-garden | 80 | CNY | https://www.travelchinaguide.com/attraction/jiangsu/suzhou/humble_garden.htm | Apr, May, Jul-Oct rate (CNY 70 other months)
+suzhou-lingering-garden | 55 | CNY | https://www.travelchinaguide.com/attraction/jiangsu/suzhou/lingering.htm | Apr, May, Jul-Oct rate (CNY 45 other months)
+suzhou-master-of-the-nets-garden | 40 | CNY | https://www.travelchinaguide.com/attraction/jiangsu/suzhou/wangshi_garden.htm | daytime, Apr, May, Jul-Oct rate; night visit CNY 120
+suzhou-tiger-hill | 70 | CNY | https://www.travelchinaguide.com/attraction/jiangsu/suzhou/tiger_hill.htm | Apr, May, Jul-Oct rate (CNY 60 other months)
+suzhou-suzhou-museum | 0 | CNY | https://www.travelchinaguide.com/attraction/jiangsu/suzhou/museum.htm | free, including Prince Zhong's Mansion; closed Mon
+hangzhou-leifeng-pagoda | 40 | CNY | https://www.travelchinaguide.com/attraction/zhejiang/hangzhou/leifeng-pagoda.htm | adult entrance
+chengdu-wenshu-monastery | 0 | CNY | https://www.travelchinaguide.com/attraction/sichuan/chengdu/wenshu_monastery.htm | free entrance
+chengdu-mount-qingcheng | 50 | CNY | https://www.travelchinaguide.com/attraction/sichuan/chengdu/mt_qingcheng.htm | Front Mountain, rate for foreigners (passport); Rear Mountain CNY 20; cable car extra
+chongqing-yangtze-river-cableway | 10 | CNY | https://www.travelchinaguide.com/cityguides/chongqing/transportation/taxi/ | single trip; round trip CNY 20
+chongqing-dazu-rock-carvings | 115 | CNY | https://www.travelchinaguide.com/attraction/chongqing/dazu.htm | Baodingshan incl. Shengshou Temple; combo with Beishan 140
+chongqing-wulong-karst | 70 | CNY | https://www.travelchinaguide.com/attraction/chongqing/wulong-karst/ | Three Natural Bridges, Mar-Oct; tourist bus CNY 9 extra
+chongqing-three-gorges-museum | 0 | CNY | https://www.travelchinaguide.com/attraction/chongqing/museum.htm | free, 5,000 visitors a day; closed Mon
+chongqing-people-s-assembly-hall | 10 | CNY | https://www.travelchinaguide.com/attraction/chongqing/people.htm | admission
+hongkong-hong-kong-palace-museum | 70 | HKD | https://www.hkpm.org.hk/en/visit/ticket | general admission (Galleries 1-7), regular timed ticket; special exhibition HK$150
+hongkong-m | 190 | HKD | https://www.mplus.org.hk/en/press/mplus-introduces-single-price-admission/ | single-price admission incl. special exhibitions, from 15 Jul 2025
+hongkong-star-ferry | 5 | HKD | https://starferry.com.hk/en/service | Central-TST upper deck Mon-Fri; HK$6.5 weekends/holidays; fare rise announced for Jan 2027
+hongkong-ding-ding-tram | 3.3 | HKD | https://news.gov.hk/eng/2025/04/20250408/20250408_163016_707.html | flat fare per ride, age 12+, from 12 May 2025
+macau-macau-tower | 208 | MOP | https://www.macautower.com.mo/observation-deck/ | observation deck, on-site adult price
+shanghai-jewish-refugees-museum | 20 | CNY | https://www.travelchinaguide.com/attraction/shanghai/jewish-refugees-museum.htm | admission
+shanghai-chenshan-botanical-garden | 60 | CNY | https://www.travelchinaguide.com/attraction/shanghai/chenshan-botanical-garden.htm | adult ticket, no season given
+shanghai-zhujiajiao-water-town | 0 | CNY | https://www.travelchinaguide.com/attraction/shanghai/zhujiajiao.htm | no town entrance fee; gardens/temples inside sold as combo tickets
+suzhou-pingjiang-road | 0 | CNY | https://www.travelchinaguide.com/attraction/jiangsu/suzhou/pingjiang-road.htm | free, open all day
+chongqing-hongya-cave | 0 | CNY | https://www.travelchinaguide.com/attraction/chongqing/hongya-cave.htm | free
+chongqing-ciqikou-old-town | 0 | CNY | https://www.travelchinaguide.com/attraction/chongqing/ciqikou.htm | town free; Baolun Temple and Zhong's Compound CNY 5 each
+hongkong-wong-tai-sin-temple | 0 | HKD | https://www.travelchinaguide.com/attraction/hongkong/kowloon/wongtaisin_temple.htm | free of charge
+hongkong-big-buddha | 0 | HKD | https://www.travelchinaguide.com/attraction/hongkong/outlying/polin.htm | Po Lin Monastery / Big Buddha free; Ngong Ping 360 cable car extra
+hongkong-man-mo-temple | 0 | HKD | https://www.visitourchina.com/hong-kong/attraction/man-mo-temple.html | free; open 08:00-18:00
+hongkong-chi-lin-nunnery-and-nan-lian-garden | 0 | HKD | https://www.lcsd.gov.hk/en/parks/nlg/faqs.html | Nan Lian Garden free, 7am-9pm (nunnery's own fee not stated on this page)
+hongkong-ten-thousand-buddhas-monastery | 0 | HKD | https://en.wikipedia.org/wiki/Ten_Thousand_Buddhas_Monastery | no admission fee
+macau-ruins-of-st-paul-s | 0 | MOP | https://www.travelchinaguide.com/attraction/macau/ruins.htm | free
+macau-a-ma-temple | 0 | MOP | https://www.travelchinaguide.com/attraction/macau/a_ma.htm | free
+beijing-da-dong | 370 | CNY | https://www.travelchinaguide.com/cityguides/beijing/dinning/michelin-restaurants.htm | per person, typical; China Highlights says about 450
+beijing-siji-minfu-by-the-palace | 200 | CNY | https://www.chinahighlights.com/beijing/best-roast-duck.htm | per person, typical (approx.)
+beijing-jubaoyuan-copper-pot-hotpot | 120 | CNY | https://www.travelchinaguide.com/cityguides/beijing/dinning/muslim.htm | per person, typical (Niujie branch)
+beijing-king-s-joy | 630 | CNY | https://www.travelchinaguide.com/cityguides/beijing/dinning/vegetarian.htm | per person, typical; same site's Michelin list says 570
+suzhou-song-he-lou | 150 | CNY | https://www.travelchinaguide.com/cityguides/jiangsu/suzhou-restaurants.htm | per person, typical (Guanqian branch; Pingjiang Road branch 140)
+hangzhou-lou-wai-lou | 150 | CNY | https://travelchinaguide.com/cityguides/zhejiang/hangzhou/restaurants.htm | per person, typical (source range 100-200)
+chengdu-chen-mapo-tofu | 68 | CNY | https://www.travelchinaguide.com/cityguides/sichuan/chengdu-restaurants.htm | per person, typical
+hongkong-mak-s-noodle | 75 | HKD | https://www.openrice.com/en/hongkong/r-maks-noodle-central-guangdong-noodles-rice-noodles-r1998 | per person, typical (OpenRice band HK$51-100)
+tokyo-senso-ji | 0 | JPY | https://www.japan-guide.com/e/e3001.html | Free entry
+tokyo-shibuya-sky | 2700 | JPY | https://www.gotokyo.org/en/spot/1749/index.html | Online ticket, entry before 15:00; 3400 from 15:00; counter +300
+tokyo-takeshita-street | 0 | JPY | https://www.japan-guide.com/e/e3006.html | Public street, free to walk
+tokyo-omotesando | 0 | JPY | https://www.japan-guide.com/e/e3006.html | Public avenue, free to walk
+tokyo-nezu-museum | 1400 | JPY | https://www.japan-guide.com/e/e3006.html | 1600 during special exhibitions
+tokyo-ueno-park | 0 | JPY | https://www.japan-guide.com/e/e3034.html | Free entry
+tokyo-teamlab-planets | 4000 | JPY | https://www.japan-guide.com/e/e3013_planets.html | From 4000, varies by date and timeslot; buy ahead
+tokyo-teamlab-borderless | 3600 | JPY | https://www.japan-guide.com/e/e3058_borderless.html | 3600-5600 by date and timeslot; +200 at the door
+tokyo-zojo-ji | 0 | JPY | https://www.japan-guide.com/e/e3010.html | Grounds free; mausoleum 500, museum 700, both 1000
+tokyo-imperial-palace-east-gardens | 0 | JPY | https://www.japan-guide.com/e/e3018.html | Free entry
+tokyo-tokyo-metropolitan-government-building | 0 | JPY | https://www.japan-guide.com/e/e3011_tocho.html | Observation decks free
+tokyo-todoroki-valley | 0 | JPY | https://www.japan-guide.com/e/e3034.html | Free entry
+tokyo-edo-tokyo-museum | 800 | JPY | https://www.japan-guide.com/e/e3070.html | Permanent exhibition; special exhibitions extra
+tokyo-kiyosumi-gardens | 150 | JPY | https://www.japan-guide.com/e/e3034.html | Garden entry
+tokyo-mount-takao | 0 | JPY | https://www.japan-guide.com/e/e3034.html | Free (cable car extra)
+tokyo-ichiran-shibuya | 1500 | JPY | https://tabelog.com/en/tokyo/A1303/A130301/13001762/ | Per person, typical (Tabelog 1000-1999)
+tokyo-afuri-ebisu | 1500 | JPY | https://tabelog.com/en/tokyo/A1303/A130302/13005500/ | Per person, typical (Tabelog 1000-1999)
+tokyo-fuunji | 1500 | JPY | https://tabelog.com/en/tokyo/A1304/A130401/13044091/ | Per person, typical (Tabelog reviews 1000-1999)
+tokyo-sushi-dai-at-toyosu | 5500 | JPY | https://tabelog.com/en/tokyo/A1313/A131307/13227096/ | Per person, typical (Tabelog 5000-5999)
+tokyo-tonkatsu-maisen | 2500 | JPY | https://tabelog.com/en/tokyo/A1306/A130602/13001850/ | Per person, typical (Tabelog lunch 1000-1999, dinner 3000-3999)
+tokyo-gonpachi-nishi-azabu | 3000 | JPY | https://tabelog.com/en/tokyo/A1307/A130701/13005298/ | Per person, typical (Tabelog lunch 1000-1999, dinner 4000-4999)
+tokyo-den | 35000 | JPY | https://tabelog.com/en/tokyo/A1306/A130603/13046855/ | Per person, typical (Tabelog 30000-39999); tasting menu, book ahead
+kamakura-great-buddha-of-kamakura | 300 | JPY | https://www.kotoku-in.jp/en | Grounds; +50 to enter the statue
+kamakura-hase-dera | 400 | JPY | https://www.japan-guide.com/e/e3101.html | Temple; Kannon Museum +300
+kamakura-tsurugaoka-hachiman-gu | 0 | JPY | https://www.japan-guide.com/e/e3102.html | Shrine free; treasure hall 200
+kamakura-hokoku-ji-bamboo-grove | 400 | JPY | https://www.japan-guide.com/e/e3120.html | Bamboo garden; matcha +600
+hakone-owakudani | 800 | JPY | https://www.japan-guide.com/e/e5203.html | Nature trail to the steam vents, advance reservation
+hakone-hakone-open-air-museum | 2000 | JPY | https://www.japan-guide.com/e/e5208.html | 1800 online, 1900 with Hakone Free Pass
+hakone-hakone-shrine | 0 | JPY | https://www.japan-guide.com/e/e5204.html | Free entry
+fuji-chureito-pagoda | 0 | JPY | https://www.japan-guide.com/e/e6917.html | Free entry
+fuji-climbing-mount-fuji | 4000 | JPY | https://www.japan-guide.com/e/e6901.html | Trail fee, all four trails, 2026 season; 2027 fee not yet published
+nikko-kegon-falls | 600 | JPY | https://www.japan-guide.com/e/e3812.html | Elevator to the lower observation deck
+yokohama-cup-noodles-museum | 500 | JPY | https://www.japan-guide.com/e/e3212.html | Entry; workshops extra (My Cup Noodle 500)
+yokohama-sankeien | 900 | JPY | https://www.japan-guide.com/e/e3205.html | Garden entry
+kanazawa-kanazawa-castle | 0 | JPY | https://www.japan-guide.com/e/e4202.html | Castle grounds free; Gojukken Nagaya storehouse 320
+kyoto-fushimi-inari-taisha | 0 | JPY | https://www.japan-guide.com/e/e3915.html | Free entry
+kyoto-kiyomizu-dera | 500 | JPY | https://www.japan-guide.com/e/e3901.html | Temple entry
+kyoto-okochi-sanso | 1000 | JPY | https://www.japan-guide.com/e/e3912.html | Villa and garden
+kyoto-hozu-river-boat | 6000 | JPY | https://www.japan-guide.com/e/e3966.html | Boat ride Kameoka to Arashiyama
+kyoto-sagano-romantic-train | 1500 | JPY | https://www.japan-guide.com/e/e3965.html | One way, 2027 fare (880 until end of 2026)
+kyoto-iwatayama-monkey-park | 800 | JPY | https://www.japan-guide.com/e/e3912.html | Park entry
+kyoto-nanzen-ji | 600 | JPY | https://www.japan-guide.com/e/e3905.html | Hojo (main hall and garden); Sanmon gate also 600; grounds free
+kyoto-eikan-do | 1000 | JPY | https://www.japan-guide.com/e/e3956.html | Outside autumn season
+kyoto-kennin-ji | 800 | JPY | https://www.japan-guide.com/e/e3973.html | Temple entry
+kyoto-daitoku-ji | 500 | JPY | https://www.japan-guide.com/e/e3910.html | Daisenin subtemple; each subtemple charges (Ryogenin 350, Zuihoin 400)
+kyoto-tofuku-ji | 1000 | JPY | https://www.japan-guide.com/e/e3930.html | Combination ticket (bridge, Kaisando, Hojo gardens)
+kyoto-kurama-to-kibune-hike | 500 | JPY | https://www.japan-guide.com/e/e3933.html | Kuramadera admission, paid at the trailhead
+kyoto-kibune-kawadoko | 11500 | JPY | https://www.japan-guide.com/e/e3967.html | Kaiseki meal per person, typical (range 3000-20000); Kifune Shrine free
+kyoto-ohara | 700 | JPY | https://www.japan-guide.com/e/e3955.html | Sanzenin temple
+kyoto-kyoto-railway-museum | 1900 | JPY | https://www.japan-guide.com/e/e3972.html | From March 2027 (1500 before)
+kyoto-kyoto-tower | 900 | JPY | https://www.japan-guide.com/e/e3945.html | Viewing platform
+kyoto-kichi-kichi-omurice | 4000 | JPY | https://tabelog.com/en/kyoto/A2601/A260301/26000226/ | Per person, typical (Tabelog 2000-5999); reservation only
+kyoto-kikunoi | 30000 | JPY | https://tabelog.com/en/kyoto/A2601/A260301/26001346/ | Per person, typical (Tabelog 20000-39999); kaiseki
+osaka-osaka-castle | 1200 | JPY | https://www.japan-guide.com/e/e4000.html | Main keep and stone wall museum; Nishinomaru Garden 300
+osaka-abeno-harukas | 2200 | JPY | https://www.japan-guide.com/e/e4026.html | Harukas 300 deck; 1980 online by previous day
+osaka-universal-studios-japan | 8400 | JPY | https://www.japan-guide.com/e/e4021.html | From 8400 (ages 12-64), varies by date; buy before arrival
+osaka-kaiyukan-aquarium | 2700 | JPY | https://www.japan-guide.com/e/e4004.html | 2700-3500 depending on date
+osaka-shitenno-ji | 500 | JPY | https://www.japan-guide.com/e/e4011.html | Inner precinct; garden 300, treasure house 500
+osaka-sumiyoshi-taisha | 0 | JPY | https://www.japan-guide.com/e/e4007.html | Free entry
+osaka-national-museum-of-art-osaka | 1000 | JPY | https://www.japan-guide.com/e/e4016.html | Collection exhibition; special exhibitions vary
+osaka-expo-70-park | 450 | JPY | https://www.japan-guide.com/e/e4029.html | Park entry; some attractions extra
+osaka-mizuno | 2500 | JPY | https://tabelog.com/en/osaka/A2701/A270202/27001278/ | Per person, typical (Tabelog 2000-2999)
+osaka-kushikatsu-daruma-shinsekai | 2500 | JPY | https://tabelog.com/en/osaka/A2701/A270206/27004260/ | Per person, typical (Tabelog 2000-2999)
+osaka-harukoma-sushi | 2000 | JPY | https://tabelog.com/en/osaka/A2701/A270103/27002205/ | Per person, typical (Tabelog 1000-2999; reviews say 3000-4999)
+osaka-endo-sushi | 6000 | JPY | https://tabelog.com/en/osaka/A2701/A270108/27002698/ | Per person, typical (Tabelog 4000-7999)
+osaka-hajime | 90000 | JPY | https://tabelog.com/en/osaka/A2701/A270102/27015488/ | Per person, typical (Tabelog 80000-99999); tasting menu
+nara-kasuga-taisha | 700 | JPY | https://www.japan-guide.com/e/e4102.html | Inner area; outer area free
+nara-isuien-garden | 1200 | JPY | https://www.japan-guide.com/e/e4114.html | Garden entry
+nara-kofuku-ji | 900 | JPY | https://www.japan-guide.com/e/e4101.html | National Treasure Museum; with both golden halls 1600
+nara-mount-wakakusa | 150 | JPY | https://www.japan-guide.com/e/e4113.html | Entry; open mid-March to mid-December
+kobe-kobe-beef-at-steakland | 5500 | JPY | https://tabelog.com/en/hyogo/A2801/A280101/28000604/ | Per person, typical (Tabelog reviews 3000-7999)
+kobe-nunobiki-herb-garden | 2000 | JPY | https://www.japan-guide.com/e/e3563.html | Ropeway round trip incl. herb garden; 200 garden only on foot
+kobe-harborland-and-port-tower | 1000 | JPY | https://www.japan-guide.com/e/e3552.html | Port Tower; 1200 incl. rooftop deck
+kobe-arima-onsen | 800 | JPY | https://www.japan-guide.com/e/e3558.html | Kin no Yu bath; 600 on regular weekdays
+himeji-koko-en | 400 | JPY | https://www.japan-guide.com/e/e3502.html | Garden only; 2600 with Himeji Castle
+nagoya-nagoya-castle | 1000 | JPY | https://www.japan-guide.com/e/e3300.html | Castle grounds entry
+nagoya-scmaglev-and-railway-park | 1200 | JPY | https://www.japan-guide.com/e/e3314.html | Entry; simulators 100 or 500 extra
+nagoya-toyota-commemorative-museum | 1000 | JPY | https://www.japan-guide.com/e/e3308.html | Museum entry
+nagoya-atsuta-shrine | 0 | JPY | https://www.japan-guide.com/e/e3301.html | Shrine grounds free; Kusanagi-kan 500
+nagoya-ghibli-park | 3300 | JPY | https://www.japan-guide.com/e/e3318.html | O-Sanpo Pass Standard, weekdays; 3800 weekends; buy ahead
+nagoya-atsuta-horaiken | 5000 | JPY | https://tabelog.com/en/aichi/A2301/A230112/23000063/ | Per person, typical (Tabelog 4000-5999)
+nagoya-yabaton | 1500 | JPY | https://tabelog.com/en/aichi/A2301/A230103/23000134/ | Per person, typical (Tabelog 1000-1999)

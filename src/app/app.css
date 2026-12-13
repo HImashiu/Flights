@@ -1789,6 +1789,9 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gnone{position:absolute;inset:0;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--bg-muted))}
 .gnone svg{opacity:.7}
 .gpl .gph{aspect-ratio:3/2}
+/* a guide price's note and source, under the place's photos */
+.gsrc{display:flex;flex-direction:column;gap:2px;margin:var(--sp-2) 0;font-size:var(--fs-12);color:var(--muted)}.gsrc span{color:var(--ink-2)}.gsrc.shut b{display:flex;align-items:center;gap:var(--sp-1);color:var(--bad-ink)}.gmeta .shut{color:var(--bad-ink)}
+.gsrc a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}
 /* discovery on a place card: a small row of the same tags as the place view */
 .gcb .xtags{margin-top:var(--sp-1);gap:4px}.gcb .xtags span{height:22px;padding:0 8px;font-size:var(--fs-11);gap:4px}

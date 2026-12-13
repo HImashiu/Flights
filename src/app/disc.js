@@ -12,8 +12,10 @@ let LOCQ=null;function locQ(){if(LOCQ||!EXD)return LOCQ||{};LOCQ={};for(const [c
 const dLoc=x=>!!x&&x.loc!=null&&x.loc>=(locQ()[x._c]||1e9)&&x.loc>=1.2;
 const dRise=x=>!!x&&x.tr!=null&&x.tr>=1.1;
 // a price that was checked on a page, in the place's own money; the guide's ¥ levels stay when there is none
-function dPrice(p){const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
-const dPriceTxt=q=>q.v===0?'Free':'¥'+fmtN(q.v);
+// (the guide's own checked price comes first: it is for this very place, with its source and a note; then Explore's)
+function dPrice(p){if(p&&p.pr!=null)return {v:p.pr,cur:p.pc||'CNY',src:p.ps,note:p.pn,meal:p.k==='food'};const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
+const CURS={CNY:'¥',JPY:'¥',HKD:'HK$',MOP:'MOP '};
+const dPriceTxt=q=>q.v===0?'Free':(CURS[q.cur]||q.cur+' ')+fmtN(q.v)+(q.meal?' a person':'');
 // the photo the group picked, else the guide's own; places without one borrow Explore's best cover
 const dImg=p=>(T.covers&&T.covers[p.id])||p.img||((gX(p)||{}).cov)||'';
 
@@ -72,7 +74,7 @@ function dFilter(F,list){if(F==='new'){const s=pSeen();return list.filter(p=>!s.
   if(F.startsWith('L:'))return list.filter(p=>((gX(p)||{}).lens||[]).includes(F.slice(2)));return null}
 
 // ---- a place card: price, who loves it, what kind, who saved it ----
-function dCardMeta(p){const q=dPrice(p);return q?`<span class="gpr">${dPriceTxt(q)}</span>`:(p.p?`<span>${gYen(p.p)}</span>`:'')}
+function dCardMeta(p){if(p&&p.cl)return `<span class="shut">Closed in July</span>`;const q=dPrice(p);return q?`<span class="gpr">${dPriceTxt(q)}</span>`:(p.p?`<span>${gYen(p.p)}</span>`:'')}
 function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   if(a&&!a.said)t.push(`<span class="who">${av(a.by,16)}Saved by ${esc(pname(a.by))}</span>`);
   if(dLoc(x))t.push('<span class="gem">Locals love it</span>');if(dRise(x))t.push('<span>Rising</span>');
@@ -82,7 +84,7 @@ function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   return t.length?`<span class="xtags">${t.slice(0,3).join('')}</span>`:''}
 
 // the entry price as one chip beside the place's other details, with what it is in our money
-function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic('ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
+function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic(q.meal?'food':'ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
 // ---- a place opened: price with what it is in our money, the signals spelled out, crowds, videos, the group's answer ----
 function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
   if(dLoc(x))tags.push(`<span class="gem">Locals love it · read ${x.loc>=10?Math.round(x.loc):x.loc.toFixed(1)}× more in ${(GD.C[p.c]||{}).co==='Japan'?'Japanese':'Chinese'} than English</span>`);
@@ -93,7 +95,11 @@ function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
   const ask=a?`<div class="gask">${av(a.by,24)}<span><b>${esc(pname(a.by))} saved this</b><small>${a.said==='yes'?'You said yes':a.said==='no'?'You passed':'Are you in?'}</small></span>
     <button class="${a.said==='yes'?'pri':'sec'}" data-act="dyes" data-id="${a.i.id}">${ic('check',13,2.6)} I'm in</button><button class="${a.said==='no'?'pri':'sec'}" data-act="dno" data-id="${a.i.id}">Not for me</button></div>`:'';
   const vids=x&&x.yt&&x.yt.length?`<div class="sl">Videos</div><div class="gvid">${x.yt.slice(0,3).map(id=>`<button data-act="dvid" data-v="${esc(id)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy">${ic('play',18,2.4)}</button>`).join('')}</div>`:'';
-  return `${tags.length?`<div class="xtags">${tags.join('')}</div>`:''}${crowd}${ask}${vids}`}
+  // where the price comes from: its note (season, which ticket) and the page it was read on
+  const src=q&&q.src?`<div class="gsrc">${q.note?`<span>${esc(q.note)}</span>`:''}<a href="${esc(q.src)}" target="_blank" rel="noopener">Price from ${esc(q.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} · checked Dec 2026</a></div>`:'';
+  // a place closed while we are there says so first, with the page that says so
+  const shut=p&&p.cl?`<div class="gsrc shut"><b>${ic('info',13,2.4)} ${esc(p.cl)}</b>${p.cs?`<a href="${esc(p.cs)}" target="_blank" rel="noopener">${esc(p.cs.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:''}</div>`:'';
+  return `${shut}${src}${tags.length?`<div class="xtags">${tags.join('')}</div>`:''}${crowd}${ask}${vids}`}
 // gallery order: summer photos first, so a July visit is judged by a July photo; the group's cover first of all
 function dGal(ph){return ph.map((g,i)=>[g,i]).sort((a,b)=>(b[0].jul?1:0)-(a[0].jul?1:0)||a[1]-b[1]).map(([g])=>g)}
 

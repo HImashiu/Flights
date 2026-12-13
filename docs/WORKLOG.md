@@ -281,3 +281,18 @@ everything pending".
 - Open days (`open:true` city) instead of an empty trip; travel days (`travel:true`) carry the flight's route name.
 - Map style: procedural land + real OSM streets (Mini Motorways), trip lines like Mini Metro, tags with tails that avoid everything.
 - Costs in COP with live rates and a manual override; `per:'each'` prices are per person.
+
+## Map drift, ferries, rides, guide photos and prices (13 Dec)
+
+- The map camera stops at the world's edge as MapLibre does, so the trip lines no longer slide off the base map
+  while panning zoomed out; lines drawn side by side meet again over their last 24 px, so every line and the
+  plane end on their station. A camera at NaN keeps its last good spot.
+- Ferries and river boats: pointing at the route draws its way over the water in sea blue with a boat and
+  "About 46 h by ferry"; route lines on the map answer the pointer and open their card.
+- Rides panel: Walk, Metro and DiDi (Taxi in Japan) side by side, each with its time and price; Japan in yen.
+- The phone Week is the hour timeline again (the day list from audit 2 was taken back).
+- A route plan's card can be dragged from No date yet onto a day; a day without room says where it fits.
+- Guide: 57 more photos from Openverse (openly licensed, credited; 4 wrong ones dropped by eye), 349 of 412
+  places now have one. 130 prices read on their source page (`tools/guide/prices.txt`), shown with their note
+  and source; Hong Kong and Macau dollars convert to pesos. Three places closed in July 2027 say so
+  (`tools/guide/closed.txt`). `tools/guide_extras.py` adds all of it to `src/guide.json`.

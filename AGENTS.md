@@ -87,7 +87,9 @@ Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeO
 
 ## Open work
 
-1. Map: lines drift from the map while panning zoomed out; the plane should land exactly at the station/airport.
-2. Ferry route path on hover; rides panel improvements.
-3. Guide places: real photos and prices.
-4. Audit and polish the whole site.
+1. Phone city planner (canvas board City-1-Hours-phone): not built. The phone keeps the hour timeline for a city,
+   as asked on 13 Dec; build the board only if the group still wants it.
+2. Guide: 63 places still have no photo and 282 no checked price (most food, bars and shops; several China prices
+   depend on the date). Add lines to `tools/guide/prices.txt` and `tools/guide/closed.txt`, then
+   `python3 tools/guide_extras.py` and `python3 build.py`. The Mount Fuji trail fee is the 2026 figure.
+3. Audit and polish the whole site.

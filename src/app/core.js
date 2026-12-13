@@ -183,10 +183,12 @@ function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]
 // exchange rates: live ones (fetched at most every 12 h, kept on this phone, never synced as a trip change),
 // unless someone typed their own for that currency; the trip's saved rates are the fallback
 let FXL={rates:{},at:0};try{FXL=JSON.parse(localStorage.getItem('trip-fx'))||FXL}catch(e){}
-const rate=c=>c==='COP'?1:(T.fxManual&&T.fxManual[c]?T.rates[c]:FXL.rates[c]||T.rates[c])||1;
+// Hong Kong and Macau dollars are not trip currencies, only guide prices: the live rate when there is one, else a rough one
+const FXD={HKD:520,MOP:505};
+const rate=c=>c==='COP'?1:(T.fxManual&&T.fxManual[c]?T.rates[c]:FXL.rates[c]||T.rates[c]||FXD[c])||1;
 const fmtRate=v=>v==null||isNaN(v)?'':v>=100?Math.round(v).toLocaleString('en-US'):(+v).toFixed(2);
 function liveRates(){if(Date.now()-FXL.at<12*36e5||!navigator.onLine)return;
-  const use=r=>{const out={};for(const c of Object.keys(T.rates))if(c!=='COP'&&r[c])out[c]=r[c];if(!Object.keys(out).length)throw 0;
+  const use=r=>{const out={};for(const c of [...Object.keys(T.rates),...Object.keys(FXD)])if(c!=='COP'&&r[c])out[c]=r[c];if(!Object.keys(out).length)throw 0;
     const moved=Object.keys(out).some(c=>Math.abs(out[c]/(FXL.rates[c]||1)-1)>.005);FXL={rates:out,at:Date.now()};try{localStorage.setItem('trip-fx',JSON.stringify(FXL))}catch(e){}if(moved&&typeof render==='function')render()};
   fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{const R=j.rates,o={};for(const c in R)o[c]=R.COP/R[c];use(o)})
    .catch(()=>fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cop.json').then(r=>r.json()).then(j=>{const o={};for(const c in j.cop)o[c.toUpperCase()]=1/j.cop[c];use(o)})).catch(()=>{})}

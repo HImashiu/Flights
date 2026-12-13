@@ -96,11 +96,8 @@ def main():
             o['img'] = host(info['img'], 500); o['iw'], o['ih'] = 500, round(500 * info['ih'] / max(1, info['iw']))
         if info.get('ll') and km(info['ll'], o['ll']) < 30 and 'nt' not in o: o['ll'] = info['ll']
     # places Wikipedia has no photo for: the ones tools/guide_photos.py found (credited; 'near' = taken at the spot)
-    PH = os.path.join(SRC, 'photos.json')
-    extra = json.load(open(PH, encoding='utf-8')) if os.path.exists(PH) else {}
-    for o in places:
-        e = extra.get(o['id'])
-        if not o.get('img') and e and e.get('img'): o.update(img=e['img'], iw=e['iw'], ih=e['ih'], ib=e.get('by', ''))
+    # and prices checked by hand (tools/guide/prices.txt): both added by tools/guide_extras.py
+    import guide_extras; guide_extras.apply(places)
     out = {'cities': cities, 'places': places, 'days': days, 'routes': routes, 'top': tops}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     n = sum(1 for p in places if p.get('img'))

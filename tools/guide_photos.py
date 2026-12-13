@@ -8,7 +8,10 @@ Where a photo comes from, in order (each must be a real JPEG of at least 800 px,
            and it lies within 3 km of the place
   commons  a Commons file whose name shares a word with the place's name, taken within 3 km
   near     for sights, views, nature, gems and nights only: the Commons photo taken closest to the pin (within 150 m)
-Run:  EXPLORE_CACHE=<folder> python3 tools/guide_photos.py
+  openverse  an openly licensed photo (mostly Flickr) found by Openverse's open API, whose title or tags carry the
+           place's own name and its city; credited as "creator · licence"
+Run:  EXPLORE_CACHE=<folder> python3 tools/guide_photos.py   (add --again to look again, in Openverse only, for the
+places that found nothing last time)
 """
 import json, math, os, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
@@ -92,15 +95,44 @@ def by_near(p):
     c.sort(key=lambda x: (0 if words(p['n']) & words(x['t'].replace('_', ' ')) else 1, km(x['ll'], p['ll'])))
     return pack(c[0], 'near') if c else None
 
+LIC = {'by': 'CC BY', 'by-sa': 'CC BY-SA', 'by-nc': 'CC BY-NC', 'by-nc-sa': 'CC BY-NC-SA', 'by-nd': 'CC BY-ND', 'by-nc-nd': 'CC BY-NC-ND', 'cc0': 'CC0', 'pdm': 'public domain'}
+def flat(s): return re.sub(r'[^a-z]', '', s.lower())
+def by_openverse(p, city):
+    W = words(p['n'])
+    if not W: return None
+    q = urllib.parse.urlencode({'q': f'{re.sub(r"[(].*?[)]", "", p["n"]).strip()} {city}', 'page_size': 20, 'mature': 'false'})
+    for i in range(4):
+        try:
+            time.sleep(2.5)
+            with urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/images/?' + q, headers=UA), timeout=40) as r: d = json.load(r)
+            break
+        except Exception as e:
+            print('  retry', e, flush=True); time.sleep(20 * (i + 1)); d = {}
+    cw = flat(city)
+    for c in d.get('results', []):
+        text = (c.get('title') or '') + ' ' + ' '.join(t.get('name', '') for t in c.get('tags') or [])
+        ft = flat(text)
+        # every distinctive word of the name, and the city, must be there (tags run words together: "dadong")
+        if not all(w in ft for w in W) or cw not in ft: continue
+        if BAD.search(c.get('title') or '') or (c.get('width') or 0) and c['width'] < 800: continue
+        u = c.get('url') or ''
+        if not re.search(r'\.jpe?g$', u, re.I): continue
+        u = re.sub(r'_[a-z]\.jpg$', '_z.jpg', u) if 'staticflickr' in u else u
+        w, h = c.get('width') or 4, c.get('height') or 3
+        by = ' · '.join(x for x in [(c.get('creator') or '')[:50], LIC.get(c.get('license'), '')] if x)
+        return {'img': u, 'iw': 500, 'ih': round(500 * h / max(1, w)), 'by': by, 'how': 'openverse', 'src': c.get('foreign_landing_url', '')}
+    return None
+
 def main():
     g = json.load(open(GUIDE, encoding='utf-8'))
     have = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     cities = {c['id']: c['n'] for c in g['cities']}
-    todo = [p for p in g['places'] if not p.get('img') and p['id'] not in have]
+    again = '--again' in sys.argv
+    todo = [p for p in g['places'] if not p.get('img') and (p['id'] not in have or again and not have[p['id']])]
     print(len(todo), 'places to look for', flush=True)
     for i, p in enumerate(todo, 1):
         city = cities.get(p['c'], '')
-        r = by_wiki(p, city) or by_commons(p, city) or by_near(p)
+        r = by_openverse(p, city) if again else (by_wiki(p, city) or by_commons(p, city) or by_near(p) or by_openverse(p, city))
         have[p['id']] = r or {}
         print(f'  {i}/{len(todo)} {p["n"]}: {r["how"] if r else "none"}', flush=True)
         if i % 10 == 0: json.dump(have, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
