@@ -30,6 +30,7 @@ function wxLine(c){const w=wxOf(c.n||c.name);return w?`<div class="gwx">${ic('su
 function gapMin(a,b){const k=km(a,b);return k<1.4?Math.round(k*14):k<12?Math.round(k*3+6):Math.round(k/50*60+20)}
 function dayCheck(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.t).sort((a,b)=>toMin(a.t)-toMin(b.t)),out=[];
   const dt=dateOf(d),wd=dt.getUTCDay();
+  const ld=landOn(d).find(x=>x.last);if(ld){const air=its.filter(i=>!isMove(i)&&i.kind!=='stay'&&toMin(i.t)<ld.end);if(air.length)out.push(`${air.length===1?esc(air[0].title)+' is':esc(air[0].title)+' and '+(air.length-1)+' more are'} before you land at ${toHHMM(ld.end)}`)}
   for(let k=1;k<its.length;k++){const a=its[k-1],b=its[k];if(a.lat==null||b.lat==null||isMove(a)||isMove(b)||a.kind==='ride'||b.kind==='ride')continue;
     const gap=toMin(b.t)-(toMin(a.t)+(a.dur||60)),need=gapMin(a,b);if(need>15&&gap<need)out.push(`${esc(a.title)} to ${esc(b.title)} takes about ${durTxt(need)}, and there ${gap<=0?'is no time':'are '+durTxt(gap)} between them`)}
   for(const i of its){const p=i.gp&&GD&&GD.P[i.gp];if(wd===1&&p&&dCrowd(p).includes('Closed Mondays'))out.push(`${esc(i.title)} is closed on Mondays`);
@@ -63,7 +64,7 @@ function dayStart(d){const c=cityOnDay(d);
   if(c.travel)return `<div class="dempty dstart"><p>A travel day.</p><div class="dacts"><button data-act="citycard" data-d="${d}">${ic('plane',13,2.2)} Flights and stops</button></div></div>`;
   const top=cityTop(c,6);
   const ideas=ideasAll().filter(i=>i.city===c.id).length;
-  return `<div class="dempty dstart">${top.length?`<div class="dsh"><b>The best of ${esc(c.name)}</b><small>Nothing planned yet · tap + to put one on this day</small></div><div class="dpick">${top.map(p=>`<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),250))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',20)}</em>`}<b>${esc(p.n)}</b><small>${esc((GK[p.k]||[])[0]||'')}</small><i>${ic('plus',13,2.6)}</i></button>`).join('')}</div>`:''}
+  return `<div class="dempty dstart">${top.length?`<div class="dsh"><b>The best of ${esc(c.name)}</b><small>${(x=>x?`You land at ${toHHMM(x.end)} · `:'')(landOn(d).find(x=>x.last))}Nothing planned yet · tap + to put one on this day</small></div><div class="dpick">${top.map(p=>`<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),250))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',20)}</em>`}<b>${esc(p.n)}</b><small>${esc((GK[p.k]||[])[0]||'')}</small><i>${ic('plus',13,2.6)}</i></button>`).join('')}</div>`:''}
     <div class="dacts"><button data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',13,2.2)} Find places in ${esc(c.name)}</button>${ideas?`<button data-act="scope" data-s="ideas">${ic('idea',13,2.2)} ${ideas} idea${ideas>1?'s':''} for ${esc(c.name)}</button>`:''}</div></div>`}
 
 // ---- decide-by dates: an open choice closes when its tickets go on sale; the option with most votes then becomes the plan ----

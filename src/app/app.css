@@ -374,6 +374,7 @@ svg{display:block}
 .wb.opt{background:var(--bg-muted);color:var(--ink-3);font-weight:var(--fw-medium);padding-left:3px;cursor:pointer}
 .wol{width:16px;height:16px;border-radius:var(--r-xs);background:var(--bg);color:var(--accent-ink);font-size:var(--fs-11);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;flex:none}
 .wb.ghost{opacity:.75;font-weight:var(--fw-medium)}.wb.hatch{background:repeating-linear-gradient(135deg,#EFF6FF 0 6px,#DBEAFE 6px 12px)!important;color:#1E3A8A!important}
+.wb.air,#itin .wb.air{border-top-left-radius:0;border-bottom-left-radius:0}
 .wcont{font-style:normal;font-weight:var(--fw-medium);opacity:.7;margin-left:auto;padding-left:6px;font-size:var(--fs-11)}.wb.cont,#itin .wb.cont{border-top-right-radius:0;border-bottom-right-radius:0}
 .widea{display:flex;align-items:center;gap:8px;padding:10px 0 4px;border-top:1px solid var(--bg-muted);margin-top:6px}
 .widea .wday{position:static;width:150px;flex:none}
@@ -1129,6 +1130,9 @@ button.dpgap{cursor:pointer}button.dpgap:hover{color:var(--accent-ink)}button.dp
 .dpmark{position:absolute;top:0;bottom:22px;width:2px;margin-left:-1px;background:var(--accent);z-index:4;pointer-events:none}
 .dpmark b{position:absolute;top:0;left:6px;padding:2px 6px;border-radius:var(--r-pill);background:var(--accent);color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-bold);white-space:nowrap}
 .dpru{position:absolute;left:0;right:0;top:206px;height:22px;border-top:1px solid var(--line-soft)}
+/* still in the air: the hours before an overnight flight lands, shaded, the landing marked on the hour scale */
+.dpair{position:absolute;left:0;top:0;height:228px;border-right:2px solid var(--k);background:repeating-linear-gradient(135deg,var(--bg-muted) 0 6px,var(--bg) 6px 12px);cursor:pointer}
+.dpair span{position:absolute;right:var(--sp-1);bottom:1px;z-index:1;display:flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg);color:var(--k);font-size:var(--fs-11);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dpru span{position:absolute;top:0;transform:translateX(-50%);padding-top:5px;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);font-variant-numeric:tabular-nums}
 .dpru span::before{content:"";position:absolute;left:50%;top:0;width:1px;height:4px;background:var(--line-strong)}
 .dpnt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}.dpnt .sl{margin:0}
