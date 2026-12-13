@@ -38,6 +38,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/map.js`, `mapstyle.js`, `anim.js` | Trip map: land, rail lines, flight/train routes, tags with tails, moving vehicles |
 | `src/app/city.js` | Street map of a city (OpenStreetMap), walks, rides between stops |
 | `src/app/itin.js` | Itinerary: Day / Week / City / Trip views, day strip, timeline (`tX`/`xT`, `ixW`, lanes, drag, pinch zoom), travel-day card |
+| `src/app/routes.js` | Route plans: cities and nights with no dates (`T.routes`), their card in No date yet, the editor in the Route sheet, the dashed route on the map, Put on (`setCityAt`) |
 | `src/app/sheet.js` | Trip sheet: costs by day / place / kind / person, budgets, settle up, Table view |
 | `src/app/panels.js` | Add panels: flight form (`fPts`, `fPlan`, `fsave`, `fEditOpen`), train, stay, place, photos, to-do; `tkCard` ticket card; airport data `AP`, time zones `fTz` |
 | `src/app/views.js` | Item editor, Day view stop list, popups, photos |
@@ -61,6 +62,8 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
   - **A flight with stops is ONE item** (since commit `391fa80`): `from`/`to` = first/last airport, `t` = first departure, `dur` = door to
     door, `stops:[{ap,arr,dep,dArr,dDep}]` (local times, day offsets from departure), `fnos:[…]`, one `price`. Older split legs are joined
     by `mergeTickets()` in `core.js` on load and after sync.
+- `T.routes` `{id:{n,cs:[{n,co,lat,lon,k}]}}`: route plans, cities in order with `k` nights and no days; a synced setting like `T.plans`
+  (day plans). Putting one on the trip turns its cities into `T.cities` entries in the open days and deletes the plan.
 - `T.todos`, `T.drawings`, `T.notes`, `T.food`, `T.stayRate`, `T.activity`.
 
 Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeOnDay`, `dayOfItem`, `cityStarts`, `cityOnDay`, `eachCost`,

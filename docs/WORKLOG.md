@@ -227,6 +227,30 @@ Built from the canvas boards City-4-Day-planner-desktop and its move board.
   - Stops with no time show as chips under the line; drag one onto the line to give it a time.
 - Phone: unchanged apart from the name. The phone city planner from the canvas is not built yet.
 
+## Route plans: cities and nights now, the dates later (13 Dec, branch `audit/sync-tokens-anytime`)
+
+Built from the canvas boards Route plan (round 2, option A) and Route editor (option 3, the nights bar), in `routes.js`.
+- No date yet shows each route plan as a card beside the day plans: city photos, name, "3 cities · 6 nights", the
+  nights as coloured bars and "No dates yet". "New route plan" sits next to "New day plan".
+- Opening a plan turns the Route sheet into its editor. The header holds the name (editable), "6 of 12 open days" with
+  a bar, and Done.
+  - The nights bar is the route bar's own segments laid over the open days, a column a night, with the dates under it.
+  - The plan sits where it would land, with the open days before and after shown dashed.
+  - Drag the edge after a city to give a night to the next city, or to the free days after the last.
+  - The train time between two cities sits under their edge.
+  - The city you tap opens below: its dates, the train from the city before (time and fare), earlier and later,
+    a nights stepper, and take out.
+  - Add next suggests the four nearest cities with a photo, with the train time, "Next to …" or the distance.
+    Under that, a search adds any city in the list.
+- Put it on the trip: day pills for every start day where the whole plan fits in the open days, and one button,
+  "Put on Fri 9 – Sat 17 Jul". It fills the open days city by city with `setCityAt`, deletes the plan, and Undo brings
+  both back. When it doesn't fit, a line says by how much.
+- The map draws the plan while it is open: a dashed line from the city it leaves (Beijing) through a photo pin per city
+  with its nights. The other photo pins hide, and the map frames the plan in the band above the sheet.
+- Phone: the same editor in the sheet, with the bar standing up (a night is a row, drag the line between two cities)
+  and suggestions that scroll sideways.
+- Not built from the boards: dragging the card onto the days (option A's other gesture). The start-day pills do the same job.
+
 ## Decisions to keep
 
 - One item per flight booking, stops inside it.

@@ -195,7 +195,7 @@ function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.i
 // render() redraws the map only when something it shows changed: the trip's places and lines, what is selected or
 // hovered, the camera and the window. Any other call (panning, zooming, data arriving) draws and forgets the key.
 // (the trip sheet's tab and folds never show on the map; no layout reads here, they would force one on every render)
-function mapKey(){const{sv,fold,...ui}=UI;return JSON.stringify([ui,T.cities,T.items,T.drawings,T.notes,T.choice,typeof LAYERS!=='undefined'?LAYERS:0,
+function mapKey(){const{sv,fold,...ui}=UI;return JSON.stringify([ui,T.cities,T.items,T.routes,T.drawings,T.notes,T.choice,typeof LAYERS!=='undefined'?LAYERS:0,
   MAP.z,MAP.cx,MAP.cy,MAP.tool,MAP.sel,MAP.hoverCity,MAP.pen,innerWidth,innerHeight,document.body.className])}
 function drawMapLazy(){const k=mapKey();if(k===MAP.lastKey)return;drawMap();MAP.lastKey=k}
 function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
@@ -353,7 +353,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     if(!tr){const mq=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];html+=`<span class="thlbl thest" style="left:${mq[0].toFixed(1)}px;top:${mq[1].toFixed(1)}px">Straight line · track not on the map</span>`}
     for(const [q,S] of [[p[0],A],[p[p.length-1],B]]){svg+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="6.5" fill="#fff" stroke="#111827" stroke-width="3"/>`;html+=`<span class="thlbl" style="left:${q[0].toFixed(1)}px;top:${q[1].toFixed(1)}px">${esc(S.city)}</span>`}}}
   MAP.ov.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="false"><defs><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/></filter></defs>${svg}<g id="tails" filter="url(#tsh)"></g><path id="penp" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${html}`;
-  bubbles();
+  bubbles();if(typeof rpMap==='function')rpMap();
 }
 // each tag's white pill and its tail are one shape with one shadow, so the joint has no seam
 function bubbles(){const g=MAP.ov.querySelector('#tails');if(!g)return;const o=MAP.ov.getBoundingClientRect();let out='';

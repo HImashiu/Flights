@@ -282,6 +282,48 @@ svg{display:block}
 .nbt button.in{color:var(--ink)}.nbt button:hover{background:var(--bg-muted)}
 .nbt button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--fw-bold)}
 .nbt button.drop{background:var(--accent-tint);color:var(--accent-ink)}
+/* Route plan: cities and nights without dates. Its card sits in No date yet; its editor is the Route sheet,
+   with the route bar's segments laid over the open days (a column a night) */
+.rplan{--c:var(--ink)}
+.rpbar{display:flex;gap:2px;height:6px;margin:var(--sp-1) var(--sp-3) 0}.rpbar span{border-radius:var(--r-pill)}
+#itin.rped{display:flex;flex-direction:column}
+.rehd{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-5) var(--sp-3);border-bottom:1px solid var(--line-soft);flex:none}
+.retl{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px}
+.retl input{border:0;padding:0;margin:0;font:inherit;font-size:var(--fs-17);font-weight:var(--fw-bold);color:var(--ink);background:none;outline:0;width:100%}
+.retl small{font-size:var(--fs-12);color:var(--muted)}
+.refit{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-1);font-size:var(--fs-12);color:var(--muted);font-weight:var(--fw-medium);flex:none}.refit b{color:var(--ink);font-weight:var(--fw-bold)}
+.rebar{display:flex;gap:2px;width:132px;height:6px}.rebar span{border-radius:var(--r-pill)}.rebar .free{background:var(--line)}
+.re3{padding:var(--sp-4) 0 var(--sp-6)}.re3 .nbar{margin:0}.re3>.sl{margin:var(--sp-5) 0 var(--sp-2)}
+.rpnb .nbsegs{height:112px}.rpnb .nbs{grid-column:span var(--k);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-lg)}
+.rpnb .nbs b{font-size:var(--fs-15)}.rpnb .nbs small{font-size:var(--fs-12)}.rpnb .nbs.n1 small{display:block}
+.rpnb .nbs.free{flex-direction:column;gap:2px}.rpnb .nbs.free.z{display:none}span.nbs.free{cursor:default}
+.rpnb .nbh{left:calc((100% + 3px) * var(--a) / var(--n) - 1.5px)}
+.rpnb .nbt span{display:grid;place-items:center;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);font-variant-numeric:tabular-nums}.rpnb .nbt span.in{color:var(--ink)}.rpnb .nbt span.over{color:var(--bad-ink)}
+.relegs{position:relative;height:30px;margin-top:var(--sp-1)}
+.relg{position:absolute;top:2px;left:calc((100% + 3px) * var(--a) / var(--n) - 1.5px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:var(--sp-1);height:24px;padding:0 var(--sp-2);border-radius:var(--r-pill);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--ink-2);white-space:nowrap;pointer-events:none}
+.resel{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-lg);background:var(--bg-muted)}
+.resel>em{flex:none;width:40px;height:40px;border-radius:var(--r-md);background:var(--line-soft) center/cover}
+.resel>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.resel b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.resel small{font-size:var(--fs-12);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resel .rstp{background:var(--bg)}.resel .ib:disabled{opacity:.35}
+.resg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.resg em{aspect-ratio:auto;height:72px}
+.rpq{margin:var(--sp-4) 0 var(--sp-2)}#rpres:empty{display:none}
+.rpput{margin-top:var(--sp-3)}.rpnote{margin:0;font-size:var(--fs-13);color:var(--muted)}
+.re3 .plfoot{margin-top:var(--sp-6)}
+#ov.rpon .phm:not(.rpp){display:none}
+.rpov{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:3}
+.rpov path{fill:none;stroke-linecap:round;stroke-linejoin:round}.rpov .w{stroke:var(--bg);stroke-width:7}.rpov .d{stroke:var(--muted);stroke-width:3;stroke-dasharray:1 8}
+.phm.rpp{z-index:4}
+@media (max-width:820px){
+  .rehd{flex-wrap:wrap;gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-3)}.rehd .refit{order:3;flex-direction:row;align-items:center;width:100%}.rehd .rebar{margin-left:auto;width:150px}
+  .re3{padding:var(--sp-3) var(--sp-4) var(--sp-6)}.rpnb{--rh:32px}.rpnb .nbsegs{height:auto;grid-template-columns:1fr;grid-auto-rows:var(--rh);row-gap:3px}
+  .rpnb .nbs{grid-column:auto;grid-row:span var(--k);flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2);box-shadow:inset 4px 0 0 var(--c)}
+  .rpnb .nbs::before{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 62%,transparent),transparent 75%)}
+  .rpnb .nbs.free{flex-direction:row}.rpnb .nbt{display:none}
+  .rpnb .nbh{left:0;right:0;width:auto;height:14px;margin:0;top:calc((var(--rh) + 3px) * var(--a) - 8.5px);cursor:ns-resize}.rpnb .nbh i{width:100%;height:3px}
+  .rpnb .relg{left:auto;right:var(--sp-2);top:calc((var(--rh) + 3px) * var(--a) - 1.5px);transform:translateY(-50%);z-index:3}
+  .resg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--sp-4));padding:0 var(--sp-4)}.resg button{flex:none;width:140px}
+  .resel{flex-wrap:wrap}.resel>div{flex-basis:calc(100% - 52px)}
+}
 .ibody{position:relative;flex:1;margin:6px 20px 14px;overflow:auto}
 .axis{position:sticky;top:0;height:18px;z-index:3;background:var(--bg)}
 .axis span{position:absolute;font-size:var(--fs-11);color:var(--muted);transform:translateX(-50%)}

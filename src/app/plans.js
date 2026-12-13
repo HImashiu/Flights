@@ -22,7 +22,7 @@ function trayHTML(nd){const cid=UI.scope==='city'?(cityOnDay(UI.day)||{}).id:nul
   const card=i=>wcardHTML(i,true);
   const plan=p=>{const st=planStops(p.id),d=planDay(p.id),c=cityById(p.c),ph=st.map(i=>thumb(i,120)).filter(Boolean).slice(0,3);
     return `<button class="wplan${d?' on':''}" data-act="plopen" data-id="${p.id}" style="--c:${c.color}"><span class="wpmos">${ph.map(u=>`<em style="background-image:url('${esc(u)}')"></em>`).join('')||`<em class="none">${ic('cal',20,1.8)}</em>`}</span><b>${esc(p.n)}</b><small>${st.length} stop${st.length===1?'':'s'} · ${esc(c.name.split(' · ')[0])}</small><i>${d?esc(fmtDay(d,{weekday:'short',day:'numeric'})):'No day yet'}</i></button>`};
-  return `<div class="wcards">${pls.map(plan).join('')}<button class="wplan add" data-act="plnew">${ic('plus',18,2.2)}<b>New day plan</b><small>Plan a day now, pick the date later</small></button>${loose.map(card).join('')}</div>`}
+  return `<div class="wcards">${rpTray()}${pls.map(plan).join('')}<button class="wplan add" data-act="plnew">${ic('plus',18,2.2)}<b>New day plan</b><small>Plan a day now, pick the date later</small></button>${rpNewBtn()}${loose.map(card).join('')}</div>`}
 
 function planModal(){const p=T.plans&&T.plans[UI.plId];if(!p){UI.modal=null;return ''}const id=UI.plId,c=cityById(p.c),st=planStops(id),tm=planTimes(st),d=planDay(id);
   const s0=cityStarts()[c.id],n=Math.max(1,c.nights),end=st.length?tm[tm.length-1]+(st[st.length-1].dur||60):0;
