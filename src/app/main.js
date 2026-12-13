@@ -1,7 +1,9 @@
 // ---------- UI state (per device, not shared) ----------
 const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
   hover:null,menu:false,layers:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
-function toast(msg,undoable){const t=$('#toast');t.innerHTML=esc(msg)+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hide'),4200)}
+function toast(msg,undoable){const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
+  // it leaves the way it came: up and out, then hidden
+  t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
 const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];
   return `<span class="av" title="${esc(p.name)}" style="width:${s}px;height:${s}px;background:${bg};color:${fg};font-size:${Math.round(s*.42)}px;${extra}">${esc((p.name||id).slice(0,1).toUpperCase())}</span>`};
 const pname=id=>(T.people.find(p=>p.id===id)||{name:id}).name;
@@ -44,7 +46,7 @@ function renderNav(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
 function renderTools(){$('#tcol').innerHTML=TOOLS.map(([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
-  $('#menu').classList.toggle('hide',!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
+  $('#menu').classList.toggle('hide',!UI.menu);$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
   if(UI.layers)$('#lpop').innerHTML=`<div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
@@ -168,7 +170,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   // the place search, too, leaves the list in view above the keyboard
   {let tp=0;document.addEventListener('focusin',e=>{if(innerWidth<=820&&e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);$('#side').classList.add('ptyping')}});
    document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('#side [data-f="q"]')))$('#side').classList.remove('ptyping')},380)}})}
-  $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){quickAdd(e.target.value);e.target.value=''}});
+  $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target;if(!q.value.trim()){shake(q.closest('.qin'));return}quickAdd(q.value);dissolve(q)}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
     if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
   document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));

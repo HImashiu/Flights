@@ -37,7 +37,7 @@ the interface, by a person or an AI tool.
 | Space | `--sp-1` … `--sp-10` | 4 px grid: 8 inside controls, 12–16 inside cards, 20–24 between sections |
 | Corners | `--r-xs` `--r-sm` `--r-md` `--r-lg` `--r-xl` `--r-pill` | tags / chips and inputs / cards and buttons / panels and sheets / big sheets / pills and avatars |
 | Elevation | `--sh-1` `--sh-2` `--sh-3` | resting card / floating control (map buttons, pill) / popover, sheet, editor |
-| Motion | `--ease` `--dur-1` `--dur-2` `--dur-3` | press feedback / panels and tabs / sheets; always respect `prefers-reduced-motion` |
+| Motion | `--ease` `--ease-spring` `--dur-1` `--dur-2` `--dur-3` `--dur-4` `--dur-loop` | press feedback / panels and tabs / sheets / a state that changed (check, like, burst) / one loop of a loading shimmer; `--ease-spring` only for things that land (a check, a heart, a number). Always respect `prefers-reduced-motion` |
 
 ## Components
 

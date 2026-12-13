@@ -25,7 +25,7 @@ ROOT = """/* ---------- design tokens: the only values new styles may use (DESIG
   /* elevation: resting card, floating control, popover / sheet */
   --sh-1:0 1px 3px rgba(16,24,40,.1);--sh-2:0 2px 10px rgba(16,24,40,.14);--sh-3:0 8px 28px rgba(16,24,40,.18);
   /* motion */
-  --ease:cubic-bezier(.2,.8,.2,1);--dur-1:120ms;--dur-2:200ms;--dur-3:320ms;
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.3,1.4,.5,1);--dur-1:120ms;--dur-2:200ms;--dur-3:320ms;--dur-4:560ms;--dur-loop:1.4s;
 }
 """
 
