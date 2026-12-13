@@ -168,6 +168,20 @@ Overnight: "give me a final product, I approve everything", "check every canvas 
 **Asked.** "Put the canvas and the work done on the repo, so it's searchable for another AI."
 **Built.** `AGENTS.md`, `CLAUDE.md`, this log, `docs/PHILOSOPHY.md`, `docs/design/` (both canvases), `tests/e2e/`.
 
+## Audit, discovery and planning helpers (13 Dec, branch `audit/sync-tokens-anytime`)
+
+**Asked.** An audit; 10 two-hour ideas; 20 discovery ideas, "everything" built to a quality bar; 20 small animations;
+then "check every single one… professional and launchable… I want to wake up with the whole app."
+**Built.**
+- Sync stamps per item and setting, design tokens, Anytime budget rule, Realtime nudge (audit).
+- 20 animations on existing parts (`anim.js`, motion tokens, reduced motion).
+- Explore discovery (`disc.js`): summer cover photos and "Use as cover", Locals love it, Rising, lenses and architect,
+  New for you, Second look, What we're missing, For you, crowd estimate, prices, videos.
+- Capture (`inbox.js`): Inbox scope, pasted or shared links (Android share target), guest tips (`?guest=Name`),
+  What's this (photo to name, needs the AI key), video reader (`tools/gems.py`, `gems.yml`).
+- Planning helpers (`extras.js`): day check, On your way, July weather, jet lag, decide-by dates, booking calendar,
+  private spending limit, driver card, who is here now. Compact flight comparison in the Flights panel.
+
 ## Decisions to keep
 
 - One item per flight booking, stops inside it.

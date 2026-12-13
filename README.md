@@ -29,6 +29,19 @@ Live at https://himashiu.github.io/Flights/ · the first planner is still at `cl
 
 Everything is saved in the browser (localStorage). Prices: COP, CNY, JPY, USD, EUR (rates in Settings).
 
+## Sharing a video or link into the trip
+
+- **Android:** install the app (browser menu, Add to Home screen). It then shows in the share sheet of TikTok,
+  Instagram, YouTube and the rest; whatever you share lands in Plan > Inbox.
+- **iPhone:** make a Shortcut once. Shortcuts app > + > Add action "Receive **URLs** from **Share Sheet**" >
+  "URL Encode" the Shortcut Input > "Open URLs" with `https://himashiu.github.io/Flights/?share=` followed by the
+  URL Encoded Text. Name it "Share to trip" and turn on "Show in Share Sheet".
+- **Anywhere:** paste the link in the quick-add box or the Inbox.
+- **Friends who know the cities:** Inbox > Ask a local sends them a link to a small tip form.
+
+The places named in shared videos are read every 3 hours by `.github/workflows/gems.yml` once the
+`ANTHROPIC_API_KEY` secret is set.
+
 ## Files
 
 - `src/app/`: the planner: `shell.html` (page), `app.css`, and scripts (`core.js` data and costs,
