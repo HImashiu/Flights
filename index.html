@@ -328,7 +328,8 @@ svg{display:block}
   .re3{padding:var(--sp-3) var(--sp-4) var(--sp-6)}.rpnb{--rh:32px}.rpnb .nbsegs{height:auto;grid-template-columns:1fr;grid-auto-rows:var(--rh);row-gap:3px}
   .rpnb .nbs{grid-column:auto;grid-row:span var(--k);flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2);box-shadow:inset 4px 0 0 var(--c)}
   .rpnb .nbs::before{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 62%,transparent),transparent 75%)}
-  .rpnb .nbs.free{flex-direction:row}.rpnb .nbt{display:none}
+  /* the free nights after the last city take at most two rows: twelve empty rows filled the whole phone */
+  .rpnb .nbs.free{flex-direction:row;grid-row:span var(--kf,1)}.rpnb .nbt{display:none}
   .rpnb .nbh{left:0;right:0;width:auto;height:14px;margin:0;top:calc((var(--rh) + 3px) * var(--a) - 8.5px);cursor:ns-resize}.rpnb .nbh i{width:100%;height:3px}
   .rpnb .relg{left:auto;right:var(--sp-2);top:calc((var(--rh) + 3px) * var(--a) - 1.5px);transform:translateY(-50%);z-index:3}
   .resg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--sp-4));padding:0 var(--sp-4)}.resg button{flex:none;width:140px}
@@ -3502,7 +3503,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='62ef8bc73aaa';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='be9b7bdea57e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3830,8 +3831,11 @@ function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).f
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 // phone: the strip can be wider than the screen (two fingers zoom it, one finger scrolls it); by default each day gets at least 34 px
+// the panel's width; while it is hidden (the sheet closed, another tab open) it reads 0, so use the screen's
+// (a 0 here once drew every day of the route bar on top of each other at its left edge)
+const bodyW=()=>{const b=$('#ibody');return b&&b.clientWidth||Math.min(innerWidth,900)};
 const scrubZ=(fw,n)=>UI.sz==null?Math.max(1,44*n/fw):UI.sz;
-function renderScrub(W){const n=tripDays();const w=W?W*scrubZ(W,n):($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
+function renderScrub(W){const n=tripDays();if(W!=null&&!(W>0))W=bodyW()-32;const w=W?W*scrubZ(W,n):bodyW();const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
   let h=`<div class="strk"${W?` style="width:${w.toFixed(1)}px"`:''}>`;for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
     const cls=['scd',d>=s&&d<s+len?'in':'',d===s?'wl':'',d===s+len-1?'wr':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${fmtDay(d,{day:'numeric'})}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
@@ -3981,7 +3985,7 @@ function agendaView(days){let h='<div class="agenda2">';
 function cityEach(c){const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
   return c.travel?T.items.filter(i=>i.city===c.id&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):(L.v||0)+S.v+sp}
 function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=>fmtDay(o,{weekday:'short',day:'numeric'});
-  const bw=($('#ibody')?$('#ibody').clientWidth:390)-32;
+  const bw=bodyW()-32;
   let h=`<div class="rstrip"><div class="rsh"><b>${n} days · ${n-1} nights</b></div><div class="rscrub">${renderScrub(bw)}</div></div>`;
   h+='<div class="rroute"><i class="rrail"></i>';
   T.cities.forEach((c,k)=>{const s=st[c.id];
@@ -6089,7 +6093,7 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
     segs+=`<button class="nbs${c.k===1?' n1':''}${ph?'':' np'}${i===sel?' sel':''}" style="--k:${c.k};--c:${cols[i]}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="rpsel" data-i="${i}" data-rpseg="${i}"><b>${esc(c.n)}</b><small>${rpNights(c.k)}${phone&&a0!=null?' · '+esc(fmtSpan(a0+acc,a0+acc+c.k)):''}</small></button>`;
     acc+=c.k;hd+=`<span class="nbh" data-drag="rpnight" data-i="${i}" style="--a:${acc}" title="Drag to change the nights"><i></i></span>`;
     const nx=r.cs[i+1],l=nx&&rpLeg(c.n,nx.n);if(l)lg+=`<span class="relg" style="--a:${acc}">${ic('train',12,2.3)}${durTxt(l.min)}</span>`});
-  segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)}" data-act="rpfree" data-rpfree><b>${rpNights(free)} free</b>${ic('plus',13,2.4)}</button>`;
+  segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)};--kf:${clamp(free,1,2)}" data-act="rpfree" data-rpfree><b>${rpNights(free)} free</b>${ic('plus',13,2.4)}</button>`;
   let tk='';if(a0!=null)for(let j=0;j<n;j++){const d=(blk?blk.a:a0)+j;tk+=`<span class="${j>=off&&j<off+N?'in':''}${j>=open?' over':''}">${fmtDay(d,{day:'numeric'})}</span>`}
   const bar=`<div class="nbar rpnb" style="--n:${n}"><div class="nbsegs">${segs}${hd}${phone?lg:''}</div>${tk?`<div class="nbt">${tk}</div>`:''}${!phone&&lg?`<div class="relegs">${lg}</div>`:''}</div>`;
   // the city picked: where it comes from, its nights, its place in the order
@@ -6167,7 +6171,7 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
   const segs=[...bar.querySelectorAll('[data-rpseg]')],fr=bar.querySelector('[data-rpfree]'),k0=r.cs[i].k,k1=last?room:r.cs[i+1].k,a0=+h.style.getPropertyValue('--a');
   const p0=phone?e.clientY:e.clientX;let dk=0;h.classList.add('on');h.setPointerCapture&&h.setPointerCapture(e.pointerId);document.body.classList.add('dpdrag');
   const set=v=>{dk=v;segs[i].style.setProperty('--k',k0+v);const sm=segs[i].querySelector('small');if(sm)sm.textContent=rpNights(k0+v);h.style.setProperty('--a',a0+v);
-    if(last){fr.style.setProperty('--k',Math.max(1,k1-v));fr.classList.toggle('z',k1-v<=0);fr.querySelector('b').textContent=rpNights(Math.max(0,k1-v))+' free'}
+    if(last){fr.style.setProperty('--k',Math.max(1,k1-v));fr.style.setProperty('--kf',clamp(k1-v,1,2));fr.classList.toggle('z',k1-v<=0);fr.querySelector('b').textContent=rpNights(Math.max(0,k1-v))+' free'}
     else{segs[i+1].style.setProperty('--k',k1-v);const s2=segs[i+1].querySelector('small');if(s2)s2.textContent=rpNights(k1-v)}};
   const mv=ev=>{const v=clamp(Math.round(((phone?ev.clientY:ev.clientX)-p0)/step),1-k0,last?Math.max(0,k1):k1-1);if(v!==dk)set(v)};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);h.classList.remove('on');document.body.classList.remove('dpdrag');window.JUSTDRAG=Date.now();

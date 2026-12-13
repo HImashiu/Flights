@@ -316,7 +316,8 @@ svg{display:block}
   .re3{padding:var(--sp-3) var(--sp-4) var(--sp-6)}.rpnb{--rh:32px}.rpnb .nbsegs{height:auto;grid-template-columns:1fr;grid-auto-rows:var(--rh);row-gap:3px}
   .rpnb .nbs{grid-column:auto;grid-row:span var(--k);flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2);box-shadow:inset 4px 0 0 var(--c)}
   .rpnb .nbs::before{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 62%,transparent),transparent 75%)}
-  .rpnb .nbs.free{flex-direction:row}.rpnb .nbt{display:none}
+  /* the free nights after the last city take at most two rows: twelve empty rows filled the whole phone */
+  .rpnb .nbs.free{flex-direction:row;grid-row:span var(--kf,1)}.rpnb .nbt{display:none}
   .rpnb .nbh{left:0;right:0;width:auto;height:14px;margin:0;top:calc((var(--rh) + 3px) * var(--a) - 8.5px);cursor:ns-resize}.rpnb .nbh i{width:100%;height:3px}
   .rpnb .relg{left:auto;right:var(--sp-2);top:calc((var(--rh) + 3px) * var(--a) - 1.5px);transform:translateY(-50%);z-index:3}
   .resg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--sp-4));padding:0 var(--sp-4)}.resg button{flex:none;width:140px}

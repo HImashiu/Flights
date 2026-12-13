@@ -82,8 +82,11 @@ function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).f
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 // phone: the strip can be wider than the screen (two fingers zoom it, one finger scrolls it); by default each day gets at least 34 px
+// the panel's width; while it is hidden (the sheet closed, another tab open) it reads 0, so use the screen's
+// (a 0 here once drew every day of the route bar on top of each other at its left edge)
+const bodyW=()=>{const b=$('#ibody');return b&&b.clientWidth||Math.min(innerWidth,900)};
 const scrubZ=(fw,n)=>UI.sz==null?Math.max(1,44*n/fw):UI.sz;
-function renderScrub(W){const n=tripDays();const w=W?W*scrubZ(W,n):($('#ibody')?$('#ibody').clientWidth:900);const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
+function renderScrub(W){const n=tripDays();if(W!=null&&!(W>0))W=bodyW()-32;const w=W?W*scrubZ(W,n):bodyW();const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
   let h=`<div class="strk"${W?` style="width:${w.toFixed(1)}px"`:''}>`;for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
     const cls=['scd',d>=s&&d<s+len?'in':'',d===s?'wl':'',d===s+len-1?'wr':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
     h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${fmtDay(d,{day:'numeric'})}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
@@ -233,7 +236,7 @@ function agendaView(days){let h='<div class="agenda2">';
 function cityEach(c){const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
   return c.travel?T.items.filter(i=>i.city===c.id&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):(L.v||0)+S.v+sp}
 function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=>fmtDay(o,{weekday:'short',day:'numeric'});
-  const bw=($('#ibody')?$('#ibody').clientWidth:390)-32;
+  const bw=bodyW()-32;
   let h=`<div class="rstrip"><div class="rsh"><b>${n} days · ${n-1} nights</b></div><div class="rscrub">${renderScrub(bw)}</div></div>`;
   h+='<div class="rroute"><i class="rrail"></i>';
   T.cities.forEach((c,k)=>{const s=st[c.id];

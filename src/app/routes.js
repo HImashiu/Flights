@@ -45,7 +45,7 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
     segs+=`<button class="nbs${c.k===1?' n1':''}${ph?'':' np'}${i===sel?' sel':''}" style="--k:${c.k};--c:${cols[i]}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="rpsel" data-i="${i}" data-rpseg="${i}"><b>${esc(c.n)}</b><small>${rpNights(c.k)}${phone&&a0!=null?' · '+esc(fmtSpan(a0+acc,a0+acc+c.k)):''}</small></button>`;
     acc+=c.k;hd+=`<span class="nbh" data-drag="rpnight" data-i="${i}" style="--a:${acc}" title="Drag to change the nights"><i></i></span>`;
     const nx=r.cs[i+1],l=nx&&rpLeg(c.n,nx.n);if(l)lg+=`<span class="relg" style="--a:${acc}">${ic('train',12,2.3)}${durTxt(l.min)}</span>`});
-  segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)}" data-act="rpfree" data-rpfree><b>${rpNights(free)} free</b>${ic('plus',13,2.4)}</button>`;
+  segs+=`<button class="nbs free${free?'':' z'}" style="--k:${Math.max(free,1)};--kf:${clamp(free,1,2)}" data-act="rpfree" data-rpfree><b>${rpNights(free)} free</b>${ic('plus',13,2.4)}</button>`;
   let tk='';if(a0!=null)for(let j=0;j<n;j++){const d=(blk?blk.a:a0)+j;tk+=`<span class="${j>=off&&j<off+N?'in':''}${j>=open?' over':''}">${fmtDay(d,{day:'numeric'})}</span>`}
   const bar=`<div class="nbar rpnb" style="--n:${n}"><div class="nbsegs">${segs}${hd}${phone?lg:''}</div>${tk?`<div class="nbt">${tk}</div>`:''}${!phone&&lg?`<div class="relegs">${lg}</div>`:''}</div>`;
   // the city picked: where it comes from, its nights, its place in the order
@@ -123,7 +123,7 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
   const segs=[...bar.querySelectorAll('[data-rpseg]')],fr=bar.querySelector('[data-rpfree]'),k0=r.cs[i].k,k1=last?room:r.cs[i+1].k,a0=+h.style.getPropertyValue('--a');
   const p0=phone?e.clientY:e.clientX;let dk=0;h.classList.add('on');h.setPointerCapture&&h.setPointerCapture(e.pointerId);document.body.classList.add('dpdrag');
   const set=v=>{dk=v;segs[i].style.setProperty('--k',k0+v);const sm=segs[i].querySelector('small');if(sm)sm.textContent=rpNights(k0+v);h.style.setProperty('--a',a0+v);
-    if(last){fr.style.setProperty('--k',Math.max(1,k1-v));fr.classList.toggle('z',k1-v<=0);fr.querySelector('b').textContent=rpNights(Math.max(0,k1-v))+' free'}
+    if(last){fr.style.setProperty('--k',Math.max(1,k1-v));fr.style.setProperty('--kf',clamp(k1-v,1,2));fr.classList.toggle('z',k1-v<=0);fr.querySelector('b').textContent=rpNights(Math.max(0,k1-v))+' free'}
     else{segs[i+1].style.setProperty('--k',k1-v);const s2=segs[i+1].querySelector('small');if(s2)s2.textContent=rpNights(k1-v)}};
   const mv=ev=>{const v=clamp(Math.round(((phone?ev.clientY:ev.clientX)-p0)/step),1-k0,last?Math.max(0,k1):k1-1);if(v!==dk)set(v)};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);h.classList.remove('on');document.body.classList.remove('dpdrag');window.JUSTDRAG=Date.now();
