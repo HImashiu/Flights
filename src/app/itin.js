@@ -251,13 +251,14 @@ function initItinDrag(){let D=null;
   document.addEventListener('change',e=>{if(e.target.id==='addcity'){const v=e.target.value;if(!v)return;let k=KNOWN_CITIES.find(x=>x[0]===v);
       if(v==='?'){const name=prompt('City name');if(!name)return render();k=[name,'China',null,null];toast('Search the city in Add a place to put it on the map.')}
       const ob=T.cities.find(c=>c.open&&c.nights>0);if(ob&&k[2]!=null){const d=cityStarts()[ob.id];change(()=>setCityAt(d,k,Math.min(2,ob.nights)),{text:'put '+k[0]+' on day '+d});UI.day=d;render();toast(k[0]+' · from '+fmtDay(d,{day:'numeric',month:'short'}),true);return}
-      const used=new Set(T.cities.map(c=>c.color));const col=CCOL.find(c=>!used.has(c))||CCOL[T.cities.length%CCOL.length];
-      // a new city goes after the last city of the same country (China before Japan), else just before flying home
-      let at=-1;T.cities.forEach((c,j)=>{if(c.country===k[1]&&!c.travel)at=j});at=at<0?T.cities.length-1:at+1;
-      change(()=>T.cities.splice(at,0,{id:uid(),name:k[0],country:k[1],lat:k[2],lon:k[3],nights:2,color:col,budget:null}),{text:'added '+k[0]+' to the trip'});
-      const L=legInto(T.cities[at]);toast(k[0]+' added: getting there '+(L.v!=null?(L.est?'≈ ':'')+fmtN(L.v)+' each':'not priced yet')+(L.label?' · '+L.label:''),true)}
+      addTripCity(k,2)}
     if(e.target.dataset.mt){const i=T.items.find(x=>x.id===e.target.dataset.mt);change(()=>i.t=e.target.value||null,{text:'changed the time of '+i.title})}});
 }
+// a new city goes after the last city of the same country (China before Japan), else just before flying home
+function addTripCity(k,nights=2){const used=new Set(T.cities.map(c=>c.color));const col=CCOL.find(c=>!used.has(c))||CCOL[T.cities.length%CCOL.length];
+  let at=-1;T.cities.forEach((c,j)=>{if(c.country===k[1]&&!c.travel)at=j});at=at<0?T.cities.length-1:at+1;
+  change(()=>T.cities.splice(at,0,{id:uid(),name:k[0],country:k[1],lat:k[2],lon:k[3],nights,color:col,budget:null}),{text:'added '+k[0]+' to the trip'});
+  const L=legInto(T.cities[at]);toast(k[0]+' added: getting there '+(L.v!=null?(L.est?'≈ ':'')+fmtN(L.v)+' each':'not priced yet')+(L.label?' · '+L.label:''),true);return T.cities[at]}
 Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render();if(UI.open)setTimeout(ihFit,80)},
   goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk'))){UI.day=gd;render();if(gc&&!gc.open&&(!gc.travel||gc.fixed))openCityCard(gc.id,gd);else openCityDay(gd);return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},

@@ -33,7 +33,7 @@ const DOCKI={b:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 function exHead(cs,C){const n=c=>GD?GD.places.filter(p=>(GD.C[p.c]||{}).co===c).length:(EXD&&EXD.countries[c]||[]).length;
   const g=UI.xg||'',dock=gDockBtns();
   return `<div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${n(c)}</small></button>`).join('')}</div>${dock}${exShut()}</div>
-  <div class="gchips">${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
+  <div class="gchips">${gTops(C).length?`<button class="${g==='@top'?'on':''} all" data-act="gc" data-k="@top">${ic('star',15,2.2)}Top ${gTops(C).length} cities</button>`:''}${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
     <button class="${g?'':'on'} all" data-act="gc" data-k="">${ic('grid',15,2.2)}All of ${esc(C)}</button></div>`}
 function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-label="Where Explore sits"><button class="${gDock()?'':'on'}" data-act="xdock" data-k="" aria-label="Below the map" title="Below the map">${DOCKI.b}</button><button class="${gDock()?'on':''}" data-act="xdock" data-k="side" aria-label="At the side" title="At the side">${DOCKI.s}</button></div>`:'';}
 
@@ -124,25 +124,27 @@ function fitFree(lls,maxZ=15){if(!MAP.el||!lls.length)return;const F=exFree(),pt
   camTo(z,(x0+x1)/2-((F.x0+F.x1)/2-F.r.width/2)/W,(y0+y1)/2-((F.y0+F.y1)/2+10-F.r.height/2)/W)}
 // what is on the map: the open day, place or route; else what the tab lists
 function gFocus(o){if(!o)return null;const [k,id]=o.split(':');return k==='d'?GD.D[id]&&{k,d:GD.D[id]}:k==='p'?GD.P[id]&&{k,p:GD.P[id]}:k==='r'?GD.R[id]&&{k,r:GD.R[id]}:null}
-function gFit(o){if(!GD||!exOn()||!UI.xg)return;const f=gFocus(o===undefined?UI.xd:o);
+function gFit(o){if(!GD||!exOn()||!UI.xg)return;if(UI.xg==='@top'){const ts=gTops(UI.xc);return fitFree(ts.map(t=>t.ll),6)}const f=gFocus(o===undefined?UI.xd:o);
   if(f&&f.k==='p'){const p=f.p,z=clamp(Math.max(MAP.z,14),3,16);const F=exFree(),W=256*Math.pow(2,z),[x,y]=wxy(p.ll[1],p.ll[0]);camTo(z,x-((F.x0+F.x1)/2-F.r.width/2)/W,y-((F.y0+F.y1)/2+30-F.r.height/2)/W);return}
   if(f&&f.k==='d')return fitFree(f.d.s.map(s=>GD.P[s[1]].ll),15.5);
-  if(f&&f.k==='r')return fitFree(f.r.p.length?f.r.p:[GD.C[f.r.f].ll,...f.r.s.map(s=>s.ll),GD.C[f.r.to].ll],9);
+  if(f&&f.k==='r')return fitFree(gRoutePath(f.r),9);
   const L=gLists(UI.xg),c=GD.C[UI.xg];
-  if(UI.xt==='routes'){const pts=L.routes.flatMap(r=>r.p.length?r.p:[GD.C[r.f].ll,...r.s.map(s=>s.ll),GD.C[r.to].ll]);return fitFree(pts,9)}
+  if(UI.xt==='routes'){const pts=L.routes.flatMap(gRoutePath);return fitFree(pts,9)}
   const ps=(UI.xt==='days'?L.places.concat(L.eat):L[UI.xt]||[]).filter(p=>km(gLL(p),gLL(c))<40);fitFree(ps.length?ps.map(p=>p.ll):[c.ll],14)}
 const gLine=(pts,col,w,dash)=>{const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
   return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`};
 function gPinH(p,x,y,cls='',n){return `<span class="xpin gp${p.img?'':' dot'}${gIn(p)?' in':''}${cls}" style="left:${x}px;top:${y}px;${p.img?'':'--k:'+(GKC[p.k]||'#475569')}" data-act="gopen" data-g="p:${p.id}" data-gp="${p.id}" aria-label="${esc(p.n)}">${p.img?`<img src="${esc(gImg(p.img,120))}" alt="" loading="lazy" decoding="async">`:ic((GK[p.k]||[])[1]||'pin',14,2.2)}${n?`<b>${n}</b>`:''}</span>`}
 function gBig(p,x,y,placed){const R=[x-34,y-76,x+34,y+30];R.keep=1;placed.push(R);
   return `<span class="xpbig" style="left:${x}px;top:${y}px" data-act="gopen" data-g="p:${p.id}"><span class="xpbp">${p.img?`<img src="${esc(gImg(p.img,250))}" alt="">`:`<span class="gnone" style="--k:${GKC[p.k]}">${ic(GK[p.k][1],22,1.8)}</span>`}</span><b>${esc(p.n)}</b></span>`}
-function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
+function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;if(UI.xg==='@top')return gTopMap(scr,on,free,placed);let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
   const S=p=>scr(p.ll[1],p.ll[0]);
   if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=gLine(xy,GTC[f.d.t]||'#111827',4,'1 9');
     ps.forEach((p,i)=>{const [x,y]=xy[i];const R=[x-22,y-22,x+22,y+22];R.keep=1;placed.push(R);out.h+=gPinH(p,x,y,' num',i+1)});
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
   if(f&&f.k==='r'||UI.xt==='routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
-    rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=(r.p.length?r.p:[GD.C[r.f].ll,...r.s.map(s=>s.ll),GD.C[r.to].ll]).map(([a,b])=>scr(b,a));out.s+=gLine(pts,hot||!f?'#2F64E0':'#A9BEF0',hot?6:4,r.m==='boat'||r.m==='ferry'?'2 10':'')});
+    out.s+=railNet(scr);
+    rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=gRoutePath(r).map(([a,b])=>scr(b,a));out.s+=gLine(pts,hot?'#111827':f?'#CBD5E1':'#64748B',hot?5:3,r.m==='train'?'':'2 9')});
+    for(const id of new Set(rs.flatMap(r=>[r.f,r.to]))){const c=GD.C[id];if(!c)continue;const [x,y]=scr(c.ll[1],c.ll[0]);if(!on(x,y,0))continue;out.h+=`<span class="gcdot" style="left:${x}px;top:${y}px"></span><span class="wlbl gclb" style="left:${x+10}px;top:${y}px">${esc(c.n)}</span>`;placed.push([x-6,y-9,x+12+c.n.length*7,y+9])}
     const show=f&&f.k==='r'?[f.r]:L.routes;for(const r of show)r.s.forEach((s,i)=>{const [x,y]=scr(s.ll[1],s.ll[0]);if(!on(x,y,0))return;const R=[x-18,y-18,x+18,y+18];if(!free(R))return;R.keep=1;placed.push(R);
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
     return out}
@@ -187,3 +189,39 @@ async function gGal(p){if(p.g||p._gl)return;p._gl=1;const x=gX(p);if(x&&x.g&&x.g
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.xd&&exOn()){UI.xd=null;gShow();gFit();drawMap()}});
 // saved marks follow the trip without rebuilding the page
 function gMarks(){if(!GD)return;$$('#xview .gpl .xq').forEach(m=>{const p=GD.P[m.dataset.g];if(!p)return;const on=gIn(p);m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Saved · take out':'Save as an idea')})}
+
+// ---- routes between cities: a train follows the real high-speed track through its stops; a flight or boat stays a dashed line ----
+function gRoutePath(r){if(r._rp)return r._rp;const way=[GD.C[r.f].ll,...r.s.map(s=>s.ll),GD.C[r.to].ll];let out=null;
+  if(r.m==='train'&&typeof railRoute==='function'&&RAILL.length){out=[];for(let i=1;i<way.length;i++){const a={lat:way[i-1][0],lon:way[i-1][1]},b={lat:way[i][0],lon:way[i][1]};const q=railRoute(a,b);
+    if(!q){out=null;break}out.push(...q.map(([lon,lat])=>[lat,lon]))}}
+  return r._rp=out&&out.length?out:(r.p.length?r.p:way)}
+// the high-speed lines, faint, so the cities they join can be seen
+function railNet(scr){if(typeof RAILL==='undefined'||!RAILL.length)return '';let d='';const W=MAP.el.clientWidth,H=MAP.el.clientHeight;
+  for(const l of RAILL){let seg='',inb=false;for(const [lon,lat] of l){const [x,y]=scr(lon,lat);if(x>-50&&y>-50&&x<W+50&&y<H+50)inb=true;seg+=(seg?'L':'M')+x.toFixed(0)+' '+y.toFixed(0)}if(inb)d+=seg}
+  return d?`<path d="${d}" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`:''}
+
+// ---- the 15 cities most worth a visit: on the map with the lines between them, one tap to put one in the trip ----
+const gTops=C=>(GD&&GD.top||[]).filter(t=>t.co===C);
+const gTripOf=t=>T.cities.find(c=>!c.travel&&c.lat!=null&&km(c,gLL(t))<40);
+function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=null&&c.country===t.co&&km(c,me)>=40).sort((a,b)=>km(a,me)-km(b,me))[0];if(!from)return null;
+  const straight=km(from,me),q=typeof railRoute==='function'?railRoute(from,me):null;let k=0;if(q)for(let i=1;i<q.length;i++)k+=km({lat:q[i-1][1],lon:q[i-1][0]},{lat:q[i][1],lon:q[i][0]});
+  return q&&k<straight*1.8?{from,h:k/230+.4,train:1}:{from,h:straight/700+2.5,train:0}}
+function gTopPage(C){const ts=gTops(C),st=cityStarts();
+  return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
+  <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];
+    const when=in_?(in_.nights>1?`Days ${st[in_.id]}–${st[in_.id]+in_.nights-1}`:'Day '+st[in_.id]):'';
+    return `<article class="gtc${in_?' in':''}" style="${in_?'--c:'+in_.color:''}" data-act="${g?'gc':'gtfit'}" data-k="${g?t.id:i}">
+      <span class="gtph">${t.img?`<img src="${esc(gImg(t.img,250))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:#475569">${ic('pin',24,1.8)}</span>`}<b>${i+1}</b></span>
+      <span class="gtb"><b>${esc(t.n)}</b><span>${esc(t.y)}</span>
+      <small>${t.nt} night${t.nt>1?'s':''}${r?` · ${durTxt(Math.round(r.h*60/10)*10)} ${r.train?'by train':'flying'} from ${esc(r.from.name)}`:''}</small></span>
+      ${in_?`<span class="gtin">${ic('check',13,2.6)} In the trip · ${when}</span>`:`<button class="gtadd" data-act="gtadd" data-k="${i}">${ic('plus',13,2.6)} Add ${t.nt} night${t.nt>1?'s':''}</button>`}
+    </article>`}).join('')}</div>
+  <div class="xsrc">Picked by hand · photos from Wikipedia · rail lines © OpenStreetMap contributors · train times are estimates</div>`}
+function gTopMap(scr,on,free,placed){const out={s:railNet(scr),h:''};gTops(UI.xc).forEach((t,i)=>{const [x,y]=scr(t.ll[1],t.ll[0]);if(!on(x,y,0))return;const in_=gTripOf(t);
+  const R=[x-17,y-17,x+17,y+17];R.keep=1;placed.push(R);
+  out.h+=`<span class="xpin gp num tp${t.img?'':' dot'}${in_?' in':''}" style="left:${x}px;top:${y}px" data-act="gtfit" data-k="${i}" aria-label="${esc(t.n)}">${t.img?`<img src="${esc(gImg(t.img,120))}" alt="">`:ic('pin',14,2.2)}<b>${i+1}</b></span>`;
+  const nm=t.n.replace(/ and .*/,''),w=nm.length*7+8,L=[x+20,y-9,x+20+w,y+9];if(free(L)){placed.push(L);out.h+=`<span class="wlbl gclb" style="left:${x+21}px;top:${y}px">${esc(nm)}</span>`}});return out}
+Object.assign(ACT,{
+  gtadd:(t,e)=>{e&&e.stopPropagation&&e.stopPropagation();const x=gTops(UI.xc)[+t.dataset.k];if(!x||gTripOf(x))return;addTripCity([x.n.replace(/ and .*/,''),x.co,x.ll[0],x.ll[1]],x.nt);el$k();renderExplore();drawMap()},
+  gtfit:t=>{const x=gTops(UI.xc)[+t.dataset.k];if(x)fitFree([x.ll],8)}});
+function el$k(){const el=$('#xview');if(el)el.dataset.k=''}

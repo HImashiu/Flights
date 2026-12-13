@@ -18,7 +18,7 @@ def km(a, b):
     return math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0])))
 
 def parse():
-    cities, places, days, routes = [], [], [], []
+    cities, places, days, routes, tops = [], [], [], [], []
     for fn in sorted(os.listdir(SRC)):
         if not fn.endswith('.txt'): continue
         city = None; route = None
@@ -26,6 +26,9 @@ def parse():
             line = line.rstrip('\n')
             if not line.strip() or line.startswith('#'): continue
             try:
+                if line.startswith('@top '):
+                    cid, name, wt, pos, nights, blurb = line[5:].split('|')
+                    tops.append({'id': cid, 'n': name, 'co': 'Japan' if 'japan' in fn else 'China', 'wt': wt, 'll': ll(pos), 'nt': int(nights), 'y': blurb}); continue
                 if line.startswith('= '):
                     cid, name, country, pos, blurb = line[2:].split('|'); route = None
                     city = {'id': cid, 'n': name, 'co': country, 'll': ll(pos), 'y': blurb}; cities.append(city)
@@ -58,7 +61,7 @@ def parse():
             pid = names.get((d['c'], st[1]))
             if not pid: sys.exit(f'day "{d["n"]}" names "{st[1]}", which is not a place of {d["c"]}')
             st[1] = pid
-    return cities, places, days, routes
+    return cities, places, days, routes, tops
 
 def wiki(titles):
     """title -> {img, iw, ih, ll} for each title Wikipedia knows"""
@@ -83,16 +86,22 @@ def wiki(titles):
     return out
 
 def main():
-    cities, places, days, routes = parse()
-    W = wiki([p['wt'] for p in places] + [s['wt'] for r in routes for s in r['s']])
+    cities, places, days, routes, tops = parse()
+    W = wiki([p['wt'] for p in places] + [s['wt'] for r in routes for s in r['s']] + [t['wt'] for t in tops])
     miss = []
-    for o in places + [s for r in routes for s in r['s']]:
+    for o in places + [s for r in routes for s in r['s']] + tops:
         info = W.get(o['wt'] or '', {})
         if o['wt'] and not info: miss.append(o['wt'])
         if info.get('img'):  # small enough for the wall; the open place asks for a bigger one
             o['img'] = host(info['img'], 500); o['iw'], o['ih'] = 500, round(500 * info['ih'] / max(1, info['iw']))
-        if info.get('ll') and km(info['ll'], o['ll']) < 30: o['ll'] = info['ll']
-    out = {'cities': cities, 'places': places, 'days': days, 'routes': routes}
+        if info.get('ll') and km(info['ll'], o['ll']) < 30 and 'nt' not in o: o['ll'] = info['ll']
+    # places Wikipedia has no photo for: the ones tools/guide_photos.py found (credited; 'near' = taken at the spot)
+    PH = os.path.join(SRC, 'photos.json')
+    extra = json.load(open(PH, encoding='utf-8')) if os.path.exists(PH) else {}
+    for o in places:
+        e = extra.get(o['id'])
+        if not o.get('img') and e and e.get('img'): o.update(img=e['img'], iw=e['iw'], ih=e['ih'], ib=e.get('by', ''))
+    out = {'cities': cities, 'places': places, 'days': days, 'routes': routes, 'top': tops}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     n = sum(1 for p in places if p.get('img'))
     print(f'{len(cities)} cities, {len(places)} places ({n} with photos), {len(days)} days, {len(routes)} routes')

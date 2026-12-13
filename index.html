@@ -234,7 +234,7 @@ svg{display:block}
 .wb.opt{background:var(--bg-muted);color:var(--ink-3);font-weight:var(--fw-medium);padding-left:3px;cursor:pointer}
 .wol{width:16px;height:16px;border-radius:var(--r-xs);background:var(--bg);color:var(--accent-ink);font-size:var(--fs-10);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;flex:none}
 .wb.ghost{opacity:.75;font-weight:var(--fw-medium)}.wb.hatch{background:repeating-linear-gradient(135deg,#EFF6FF 0 6px,#DBEAFE 6px 12px)!important;color:#1E3A8A!important}
-.wcont{font-style:normal;font-weight:var(--fw-medium);opacity:.7;margin-left:auto;padding-left:6px;font-size:var(--fs-11)}
+.wcont{font-style:normal;font-weight:var(--fw-medium);opacity:.7;margin-left:auto;padding-left:6px;font-size:var(--fs-11)}.wb.cont,#itin .wb.cont{border-top-right-radius:0;border-bottom-right-radius:0}
 .widea{display:flex;align-items:center;gap:8px;padding:10px 0 4px;border-top:1px solid var(--bg-muted);margin-top:6px}
 .widea .wday{position:static;width:150px;flex:none}
 .wchips{display:flex;gap:8px;flex-wrap:wrap}
@@ -369,8 +369,8 @@ svg{display:block}
 .vitem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--sh-1)}
 .vw{font-size:var(--fs-12);color:var(--muted);white-space:nowrap}.vp{margin-left:auto;font-size:var(--fs-13);white-space:nowrap}
 /* modal */
-.scrim{position:absolute;inset:0;background:rgba(17,24,39,.35);z-index:60}
-.modal{position:absolute;left:50%;top:110px;transform:translateX(-50%);width:480px;max-width:calc(100% - 24px);max-height:calc(100% - 140px);overflow:auto;background:var(--bg);border-radius:var(--r-xl);box-shadow:var(--sh-3);padding:18px;display:flex;flex-direction:column;gap:10px;z-index:61}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,.35);z-index:80}
+.modal{position:absolute;left:50%;top:110px;transform:translateX(-50%);width:480px;max-width:calc(100% - 24px);max-height:calc(100% - 140px);overflow:auto;background:var(--bg);border-radius:var(--r-xl);box-shadow:var(--sh-3);padding:18px;display:flex;flex-direction:column;gap:10px;z-index:81}
 .mem{display:flex;align-items:center;gap:10px}.mem input{border:0;font-size:var(--fs-13);font-weight:var(--fw-bold);outline:none;width:100%}.mem small{font-size:var(--fs-11);color:var(--muted)}
 .ilink{display:flex;align-items:center;gap:8px;min-height:42px;border-radius:var(--r-md);background:var(--bg-subtle);padding:0 6px 0 12px;font-size:var(--fs-13);color:var(--ink-3)}.ilink .sec{margin-left:auto}
 .split{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.split>div{background:var(--bg-subtle);border-radius:var(--r-md);padding:8px 10px;display:flex;flex-direction:column}.split small{font-size:var(--fs-11);color:var(--muted)}.split b{font-size:var(--fs-13)}
@@ -1525,8 +1525,8 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gst{font-size:var(--fs-13);color:var(--ink-2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gph{position:relative;display:block;aspect-ratio:4/3;background:var(--line-soft);overflow:hidden}
 .gph img{width:100%;height:100%;object-fit:cover;display:block}
-.gnone{position:absolute;inset:0;display:grid;place-items:center;color:var(--bg);background:var(--k)}
-.gnone svg{opacity:.9}
+.gnone{position:absolute;inset:0;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--bg-muted))}
+.gnone svg{opacity:.7}
 .gpl .gph{aspect-ratio:3/2}
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}
 /* discovery on a place card: a small row of the same tags as the place view */
@@ -1586,6 +1586,22 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .xpin.num img{border-radius:50%}
 .xpin.num b{position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:var(--fs-11);display:grid;place-items:center;border:2px solid var(--bg)}
 .xpin.num.dot{width:34px;height:34px;margin:-17px 0 0 -17px}
+/* Explore · top cities: a photo card each, two across, the trip's cities ringed in their colour */
+.gtop{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
+.gtc{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-soft);overflow:hidden;cursor:pointer}
+.gtc.in::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px var(--c);pointer-events:none}
+.gtph{position:relative;display:block;aspect-ratio:3/2;background:var(--line-soft);overflow:hidden}.gtph img{width:100%;height:100%;object-fit:cover;display:block}
+.gtph b{position:absolute;left:var(--sp-2);top:var(--sp-2);min-width:24px;height:24px;padding:0 6px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-12);display:grid;place-items:center}
+.gtb{display:flex;flex-direction:column;gap:3px;padding:var(--sp-3) var(--sp-3) var(--sp-2)}.gtb b{font-size:var(--fs-15);font-weight:var(--fw-bold);color:var(--ink)}
+.gtb span{font-size:var(--fs-13);color:var(--ink-2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gtb small{font-size:var(--fs-12);color:var(--muted);font-weight:var(--fw-medium)}
+.gtadd,.gtin{margin:auto var(--sp-3) var(--sp-3);height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--r-md);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.gtadd{border:0;background:var(--bg-muted);color:var(--ink);cursor:pointer}.gtadd:hover{background:var(--line-soft)}
+.gtin{background:color-mix(in srgb,var(--c) 12%,var(--bg));color:var(--ink)}
+@media (max-width:820px){.gtop{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}.gtb{padding:var(--sp-2) var(--sp-2) var(--sp-1)}.gtb b{font-size:var(--fs-14)}.gtb span{font-size:var(--fs-12)}.gtadd,.gtin{margin:auto var(--sp-2) var(--sp-2);font-size:var(--fs-12)}}
+/* the cities a route joins, on the map */
+.xpin.num.tp{width:34px;height:34px;margin:-17px 0 0 -17px;border-width:2.5px}.xpin.num.tp b{width:18px;height:18px;right:-6px;top:-6px;font-size:var(--fs-10)}
+.gcdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2.5px var(--ink);pointer-events:none}
+.wlbl.gclb{color:var(--ink);font-size:var(--fs-12);font-weight:var(--fw-bold);pointer-events:none}
 .xpbp .gnone{border-radius:0}
 .ghov{position:fixed;z-index:90;width:260px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .ghov.on{opacity:1;transform:none}
@@ -1931,7 +1947,7 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 .lkvia{display:inline;margin-left:6px;font-size:var(--fs-12);font-weight:var(--fw-semibold);opacity:.7}
 .tkstops{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
 .tkstops span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:var(--r-pill);background:#EFF6FF;color:#1E40AF;font-size:var(--fs-12);font-weight:var(--fw-semibold)}
-.wstop{position:absolute;top:6px;bottom:6px;width:2px;border-radius:1px;background:var(--bg);opacity:.9;pointer-events:none}
+.wstop{position:absolute;top:7px;bottom:7px;width:5px;margin-left:-2px;border-radius:var(--r-pill);background:var(--bg);opacity:.95;pointer-events:none}
 
 </style>
 </head>
@@ -3149,7 +3165,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='63525ca01b2d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='a2049fea1c64';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3369,8 +3385,9 @@ const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
   const [s,len]=UI.win;return Array.from({length:len},(_,k)=>s+k).filter(d=>d>=1&&d<=n)}
 function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);const x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26);const chosen=!i.grp||isChosen(i);
-  const short=w<56;const cls=['wb',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
-  const end=m+(i.dur||60);const cont=end>H1?'<i class="wcont">next day</i>':'';
+  const short=w<56;const cls=['wb',m+(i.dur||60)>H1?'cont':'',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
+  const end=m+(i.dur||60);const za0=fTz(i.from,1),tk=(i.stops||[]).map(x=>{const zs=fTz(x.ap,1),a=toMin(x.arr);return a==null||za0==null||zs==null||m==null?null:((x.dArr||0)*1440+a-zs-(m-za0))/(H1-H0)*ixW()}).filter(px=>px!=null&&px>w-80&&px<w-4);
+  const cont=end>H1?`<i class="wcont"${tk.length?` style="margin-right:${Math.round(w-Math.min(...tk)+2)}px"`:''}>next day</i>`:'';
   const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':K.fg;
   return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${i.kind==='train'&&i.dur?` <small style="opacity:.8;font-weight:500">${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za);const px=off/(H1-H0)*ixW();return px>4&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px" title="${esc(apCity(x.ap))}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list){const L=[];const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),w0=(i.dur||60)/(H1-H0)*ixW(),wd=w0<56?26:w0,e=s+Math.floor((wd-2)/ixW()*(H1-H0));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
@@ -3609,13 +3626,14 @@ function initItinDrag(){let D=null;
   document.addEventListener('change',e=>{if(e.target.id==='addcity'){const v=e.target.value;if(!v)return;let k=KNOWN_CITIES.find(x=>x[0]===v);
       if(v==='?'){const name=prompt('City name');if(!name)return render();k=[name,'China',null,null];toast('Search the city in Add a place to put it on the map.')}
       const ob=T.cities.find(c=>c.open&&c.nights>0);if(ob&&k[2]!=null){const d=cityStarts()[ob.id];change(()=>setCityAt(d,k,Math.min(2,ob.nights)),{text:'put '+k[0]+' on day '+d});UI.day=d;render();toast(k[0]+' · from '+fmtDay(d,{day:'numeric',month:'short'}),true);return}
-      const used=new Set(T.cities.map(c=>c.color));const col=CCOL.find(c=>!used.has(c))||CCOL[T.cities.length%CCOL.length];
-      // a new city goes after the last city of the same country (China before Japan), else just before flying home
-      let at=-1;T.cities.forEach((c,j)=>{if(c.country===k[1]&&!c.travel)at=j});at=at<0?T.cities.length-1:at+1;
-      change(()=>T.cities.splice(at,0,{id:uid(),name:k[0],country:k[1],lat:k[2],lon:k[3],nights:2,color:col,budget:null}),{text:'added '+k[0]+' to the trip'});
-      const L=legInto(T.cities[at]);toast(k[0]+' added: getting there '+(L.v!=null?(L.est?'≈ ':'')+fmtN(L.v)+' each':'not priced yet')+(L.label?' · '+L.label:''),true)}
+      addTripCity(k,2)}
     if(e.target.dataset.mt){const i=T.items.find(x=>x.id===e.target.dataset.mt);change(()=>i.t=e.target.value||null,{text:'changed the time of '+i.title})}});
 }
+// a new city goes after the last city of the same country (China before Japan), else just before flying home
+function addTripCity(k,nights=2){const used=new Set(T.cities.map(c=>c.color));const col=CCOL.find(c=>!used.has(c))||CCOL[T.cities.length%CCOL.length];
+  let at=-1;T.cities.forEach((c,j)=>{if(c.country===k[1]&&!c.travel)at=j});at=at<0?T.cities.length-1:at+1;
+  change(()=>T.cities.splice(at,0,{id:uid(),name:k[0],country:k[1],lat:k[2],lon:k[3],nights,color:col,budget:null}),{text:'added '+k[0]+' to the trip'});
+  const L=legInto(T.cities[at]);toast(k[0]+' added: getting there '+(L.v!=null?(L.est?'≈ ':'')+fmtN(L.v)+' each':'not priced yet')+(L.label?' · '+L.label:''),true);return T.cities[at]}
 Object.assign(ACT,{
   itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render();if(UI.open)setTimeout(ihFit,80)},
   goday:t=>{const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk'))){UI.day=gd;render();if(gc&&!gc.open&&(!gc.travel||gc.fixed))openCityCard(gc.id,gd);else openCityDay(gd);return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
@@ -4536,9 +4554,9 @@ function renderExplore(){const el=$('#xview');if(!el)return;document.body.classL
   gdLoad();if(!EXD&&!exLoad.on){exLoad.on=1;exLoad()}
   if(!GD||(!EXD&&UI.xg==='')){sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
   const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+UI.xdock+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
-  if(UI.xg===undefined||(UI.xg&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
+  if(UI.xg===undefined||(UI.xg&&UI.xg!=='@top'&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
   if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+key+'|'+dSig();
-    if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}watchSeen();return}
+    if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${UI.xg==='@top'?gTopPage(C):gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}watchSeen();return}
   if(el.dataset.k!==key||!sc.querySelector('.xpage')){
     const all=EXD.countries[C]||[],list=exList();
     const kinds=Object.keys(XK).filter(k=>all.some(p=>k==='gem'?p.x:p.k===k));const nNear=all.filter(p=>exNear(p)).length;const st0=cityStarts();
@@ -4666,7 +4684,7 @@ const DOCKI={b:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 function exHead(cs,C){const n=c=>GD?GD.places.filter(p=>(GD.C[p.c]||{}).co===c).length:(EXD&&EXD.countries[c]||[]).length;
   const g=UI.xg||'',dock=gDockBtns();
   return `<div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${n(c)}</small></button>`).join('')}</div>${dock}${exShut()}</div>
-  <div class="gchips">${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
+  <div class="gchips">${gTops(C).length?`<button class="${g==='@top'?'on':''} all" data-act="gc" data-k="@top">${ic('star',15,2.2)}Top ${gTops(C).length} cities</button>`:''}${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
     <button class="${g?'':'on'} all" data-act="gc" data-k="">${ic('grid',15,2.2)}All of ${esc(C)}</button></div>`}
 function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-label="Where Explore sits"><button class="${gDock()?'':'on'}" data-act="xdock" data-k="" aria-label="Below the map" title="Below the map">${DOCKI.b}</button><button class="${gDock()?'on':''}" data-act="xdock" data-k="side" aria-label="At the side" title="At the side">${DOCKI.s}</button></div>`:'';}
 
@@ -4757,25 +4775,27 @@ function fitFree(lls,maxZ=15){if(!MAP.el||!lls.length)return;const F=exFree(),pt
   camTo(z,(x0+x1)/2-((F.x0+F.x1)/2-F.r.width/2)/W,(y0+y1)/2-((F.y0+F.y1)/2+10-F.r.height/2)/W)}
 // what is on the map: the open day, place or route; else what the tab lists
 function gFocus(o){if(!o)return null;const [k,id]=o.split(':');return k==='d'?GD.D[id]&&{k,d:GD.D[id]}:k==='p'?GD.P[id]&&{k,p:GD.P[id]}:k==='r'?GD.R[id]&&{k,r:GD.R[id]}:null}
-function gFit(o){if(!GD||!exOn()||!UI.xg)return;const f=gFocus(o===undefined?UI.xd:o);
+function gFit(o){if(!GD||!exOn()||!UI.xg)return;if(UI.xg==='@top'){const ts=gTops(UI.xc);return fitFree(ts.map(t=>t.ll),6)}const f=gFocus(o===undefined?UI.xd:o);
   if(f&&f.k==='p'){const p=f.p,z=clamp(Math.max(MAP.z,14),3,16);const F=exFree(),W=256*Math.pow(2,z),[x,y]=wxy(p.ll[1],p.ll[0]);camTo(z,x-((F.x0+F.x1)/2-F.r.width/2)/W,y-((F.y0+F.y1)/2+30-F.r.height/2)/W);return}
   if(f&&f.k==='d')return fitFree(f.d.s.map(s=>GD.P[s[1]].ll),15.5);
-  if(f&&f.k==='r')return fitFree(f.r.p.length?f.r.p:[GD.C[f.r.f].ll,...f.r.s.map(s=>s.ll),GD.C[f.r.to].ll],9);
+  if(f&&f.k==='r')return fitFree(gRoutePath(f.r),9);
   const L=gLists(UI.xg),c=GD.C[UI.xg];
-  if(UI.xt==='routes'){const pts=L.routes.flatMap(r=>r.p.length?r.p:[GD.C[r.f].ll,...r.s.map(s=>s.ll),GD.C[r.to].ll]);return fitFree(pts,9)}
+  if(UI.xt==='routes'){const pts=L.routes.flatMap(gRoutePath);return fitFree(pts,9)}
   const ps=(UI.xt==='days'?L.places.concat(L.eat):L[UI.xt]||[]).filter(p=>km(gLL(p),gLL(c))<40);fitFree(ps.length?ps.map(p=>p.ll):[c.ll],14)}
 const gLine=(pts,col,w,dash)=>{const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
   return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`};
 function gPinH(p,x,y,cls='',n){return `<span class="xpin gp${p.img?'':' dot'}${gIn(p)?' in':''}${cls}" style="left:${x}px;top:${y}px;${p.img?'':'--k:'+(GKC[p.k]||'#475569')}" data-act="gopen" data-g="p:${p.id}" data-gp="${p.id}" aria-label="${esc(p.n)}">${p.img?`<img src="${esc(gImg(p.img,120))}" alt="" loading="lazy" decoding="async">`:ic((GK[p.k]||[])[1]||'pin',14,2.2)}${n?`<b>${n}</b>`:''}</span>`}
 function gBig(p,x,y,placed){const R=[x-34,y-76,x+34,y+30];R.keep=1;placed.push(R);
   return `<span class="xpbig" style="left:${x}px;top:${y}px" data-act="gopen" data-g="p:${p.id}"><span class="xpbp">${p.img?`<img src="${esc(gImg(p.img,250))}" alt="">`:`<span class="gnone" style="--k:${GKC[p.k]}">${ic(GK[p.k][1],22,1.8)}</span>`}</span><b>${esc(p.n)}</b></span>`}
-function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
+function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;if(UI.xg==='@top')return gTopMap(scr,on,free,placed);let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
   const S=p=>scr(p.ll[1],p.ll[0]);
   if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=gLine(xy,GTC[f.d.t]||'#111827',4,'1 9');
     ps.forEach((p,i)=>{const [x,y]=xy[i];const R=[x-22,y-22,x+22,y+22];R.keep=1;placed.push(R);out.h+=gPinH(p,x,y,' num',i+1)});
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
   if(f&&f.k==='r'||UI.xt==='routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
-    rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=(r.p.length?r.p:[GD.C[r.f].ll,...r.s.map(s=>s.ll),GD.C[r.to].ll]).map(([a,b])=>scr(b,a));out.s+=gLine(pts,hot||!f?'#2F64E0':'#A9BEF0',hot?6:4,r.m==='boat'||r.m==='ferry'?'2 10':'')});
+    out.s+=railNet(scr);
+    rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=gRoutePath(r).map(([a,b])=>scr(b,a));out.s+=gLine(pts,hot?'#111827':f?'#CBD5E1':'#64748B',hot?5:3,r.m==='train'?'':'2 9')});
+    for(const id of new Set(rs.flatMap(r=>[r.f,r.to]))){const c=GD.C[id];if(!c)continue;const [x,y]=scr(c.ll[1],c.ll[0]);if(!on(x,y,0))continue;out.h+=`<span class="gcdot" style="left:${x}px;top:${y}px"></span><span class="wlbl gclb" style="left:${x+10}px;top:${y}px">${esc(c.n)}</span>`;placed.push([x-6,y-9,x+12+c.n.length*7,y+9])}
     const show=f&&f.k==='r'?[f.r]:L.routes;for(const r of show)r.s.forEach((s,i)=>{const [x,y]=scr(s.ll[1],s.ll[0]);if(!on(x,y,0))return;const R=[x-18,y-18,x+18,y+18];if(!free(R))return;R.keep=1;placed.push(R);
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
     return out}
@@ -4820,6 +4840,42 @@ async function gGal(p){if(p.g||p._gl)return;p._gl=1;const x=gX(p);if(x&&x.g&&x.g
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.xd&&exOn()){UI.xd=null;gShow();gFit();drawMap()}});
 // saved marks follow the trip without rebuilding the page
 function gMarks(){if(!GD)return;$$('#xview .gpl .xq').forEach(m=>{const p=GD.P[m.dataset.g];if(!p)return;const on=gIn(p);m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Saved · take out':'Save as an idea')})}
+
+// ---- routes between cities: a train follows the real high-speed track through its stops; a flight or boat stays a dashed line ----
+function gRoutePath(r){if(r._rp)return r._rp;const way=[GD.C[r.f].ll,...r.s.map(s=>s.ll),GD.C[r.to].ll];let out=null;
+  if(r.m==='train'&&typeof railRoute==='function'&&RAILL.length){out=[];for(let i=1;i<way.length;i++){const a={lat:way[i-1][0],lon:way[i-1][1]},b={lat:way[i][0],lon:way[i][1]};const q=railRoute(a,b);
+    if(!q){out=null;break}out.push(...q.map(([lon,lat])=>[lat,lon]))}}
+  return r._rp=out&&out.length?out:(r.p.length?r.p:way)}
+// the high-speed lines, faint, so the cities they join can be seen
+function railNet(scr){if(typeof RAILL==='undefined'||!RAILL.length)return '';let d='';const W=MAP.el.clientWidth,H=MAP.el.clientHeight;
+  for(const l of RAILL){let seg='',inb=false;for(const [lon,lat] of l){const [x,y]=scr(lon,lat);if(x>-50&&y>-50&&x<W+50&&y<H+50)inb=true;seg+=(seg?'L':'M')+x.toFixed(0)+' '+y.toFixed(0)}if(inb)d+=seg}
+  return d?`<path d="${d}" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`:''}
+
+// ---- the 15 cities most worth a visit: on the map with the lines between them, one tap to put one in the trip ----
+const gTops=C=>(GD&&GD.top||[]).filter(t=>t.co===C);
+const gTripOf=t=>T.cities.find(c=>!c.travel&&c.lat!=null&&km(c,gLL(t))<40);
+function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=null&&c.country===t.co&&km(c,me)>=40).sort((a,b)=>km(a,me)-km(b,me))[0];if(!from)return null;
+  const straight=km(from,me),q=typeof railRoute==='function'?railRoute(from,me):null;let k=0;if(q)for(let i=1;i<q.length;i++)k+=km({lat:q[i-1][1],lon:q[i-1][0]},{lat:q[i][1],lon:q[i][0]});
+  return q&&k<straight*1.8?{from,h:k/230+.4,train:1}:{from,h:straight/700+2.5,train:0}}
+function gTopPage(C){const ts=gTops(C),st=cityStarts();
+  return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
+  <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];
+    const when=in_?(in_.nights>1?`Days ${st[in_.id]}–${st[in_.id]+in_.nights-1}`:'Day '+st[in_.id]):'';
+    return `<article class="gtc${in_?' in':''}" style="${in_?'--c:'+in_.color:''}" data-act="${g?'gc':'gtfit'}" data-k="${g?t.id:i}">
+      <span class="gtph">${t.img?`<img src="${esc(gImg(t.img,250))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:#475569">${ic('pin',24,1.8)}</span>`}<b>${i+1}</b></span>
+      <span class="gtb"><b>${esc(t.n)}</b><span>${esc(t.y)}</span>
+      <small>${t.nt} night${t.nt>1?'s':''}${r?` · ${durTxt(Math.round(r.h*60/10)*10)} ${r.train?'by train':'flying'} from ${esc(r.from.name)}`:''}</small></span>
+      ${in_?`<span class="gtin">${ic('check',13,2.6)} In the trip · ${when}</span>`:`<button class="gtadd" data-act="gtadd" data-k="${i}">${ic('plus',13,2.6)} Add ${t.nt} night${t.nt>1?'s':''}</button>`}
+    </article>`}).join('')}</div>
+  <div class="xsrc">Picked by hand · photos from Wikipedia · rail lines © OpenStreetMap contributors · train times are estimates</div>`}
+function gTopMap(scr,on,free,placed){const out={s:railNet(scr),h:''};gTops(UI.xc).forEach((t,i)=>{const [x,y]=scr(t.ll[1],t.ll[0]);if(!on(x,y,0))return;const in_=gTripOf(t);
+  const R=[x-17,y-17,x+17,y+17];R.keep=1;placed.push(R);
+  out.h+=`<span class="xpin gp num tp${t.img?'':' dot'}${in_?' in':''}" style="left:${x}px;top:${y}px" data-act="gtfit" data-k="${i}" aria-label="${esc(t.n)}">${t.img?`<img src="${esc(gImg(t.img,120))}" alt="">`:ic('pin',14,2.2)}<b>${i+1}</b></span>`;
+  const nm=t.n.replace(/ and .*/,''),w=nm.length*7+8,L=[x+20,y-9,x+20+w,y+9];if(free(L)){placed.push(L);out.h+=`<span class="wlbl gclb" style="left:${x+21}px;top:${y}px">${esc(nm)}</span>`}});return out}
+Object.assign(ACT,{
+  gtadd:(t,e)=>{e&&e.stopPropagation&&e.stopPropagation();const x=gTops(UI.xc)[+t.dataset.k];if(!x||gTripOf(x))return;addTripCity([x.n.replace(/ and .*/,''),x.co,x.ll[0],x.ll[1]],x.nt);el$k();renderExplore();drawMap()},
+  gtfit:t=>{const x=gTops(UI.xc)[+t.dataset.k];if(x)fitFree([x.ll],8)}});
+function el$k(){const el=$('#xview');if(el)el.dataset.k=''}
 
 // ===== disc.js =====
 // ---------- Discovery: every place reaches each of us, looks its best, says what it costs and who loves it ----------

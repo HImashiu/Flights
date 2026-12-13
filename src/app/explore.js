@@ -39,9 +39,9 @@ function renderExplore(){const el=$('#xview');if(!el)return;document.body.classL
   gdLoad();if(!EXD&&!exLoad.on){exLoad.on=1;exLoad()}
   if(!GD||(!EXD&&UI.xg==='')){sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
   const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+UI.xdock+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
-  if(UI.xg===undefined||(UI.xg&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
+  if(UI.xg===undefined||(UI.xg&&UI.xg!=='@top'&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
   if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+key+'|'+dSig();
-    if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}watchSeen();return}
+    if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${UI.xg==='@top'?gTopPage(C):gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}watchSeen();return}
   if(el.dataset.k!==key||!sc.querySelector('.xpage')){
     const all=EXD.countries[C]||[],list=exList();
     const kinds=Object.keys(XK).filter(k=>all.some(p=>k==='gem'?p.x:p.k===k));const nNear=all.filter(p=>exNear(p)).length;const st0=cityStarts();

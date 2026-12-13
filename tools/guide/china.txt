@@ -4,6 +4,23 @@
 # @day type|Title|HH:MM Place > HH:MM Place ...|What the day is about
 # @route id|From|To|Title|mode|duration|blurb, then >Stop|Wiki|lat,lon|why|how long, optional @path lat,lon;...
 
+# @top id|Name|Wikipedia title for the photo|lat,lon|nights|why go. The 15 cities most worth a visit, best first.
+@top beijing|Beijing|Temple of Heaven|39.9042,116.4074|4|The Forbidden City, hutongs, Peking duck and the Great Wall an hour away.
+@top shanghai|Shanghai|The Bund|31.2304,121.4737|3|The Bund against the Pudong skyline, plane-tree streets and the best food scene.
+@top xian|Xi'an|Terracotta Army|34.3416,108.9398|2|The Terracotta Army, a city wall to cycle and the Muslim Quarter's night food.
+@top chengdu|Chengdu|Chengdu Research Base of Giant Panda Breeding|30.5728,104.0668|2|Giant pandas at breakfast time, teahouses and Sichuan pepper.
+@top chongqing|Chongqing|Hongyadong|29.5630,106.5516|2|A mountain city of bridges and neon over two rivers, and the real hotpot.
+@top yangshuo|Guilin and Yangshuo|Li River|24.7781,110.4966|3|Karst peaks along the Li River; bamboo rafts and bikes through rice fields.
+@top hangzhou|Hangzhou|West Lake|30.2741,120.1551|2|West Lake's causeways and pagodas, and Longjing tea villages in the hills.
+@top suzhou|Suzhou|Humble Administrator's Garden|31.2989,120.5853|1|Classical gardens and canal lanes, 25 minutes from Shanghai.
+@top zhangjiajie|Zhangjiajie|Zhangjiajie National Forest Park|29.1171,110.4792|2|Sandstone pillars in the clouds, glass walkways and the longest cable car.
+@top hongkong|Hong Kong|Victoria Harbour|22.3193,114.1694|3|The harbour by Star Ferry, the Peak, dim sum and island hikes.
+@top huangshan|Huangshan|Huangshan|29.7147,118.3375|2|Granite peaks, crooked pines and a sea of clouds at sunrise.
+@top lijiang|Lijiang|Old Town of Lijiang|26.8721,100.2299|2|A Naxi old town of canals under Jade Dragon Snow Mountain.
+@top pingyao|Pingyao|Pingyao|37.2027,112.1767|1|The best-kept walled Ming town in China, courtyard hotels inside.
+@top luoyang|Luoyang|Longmen Grottoes|34.6197,112.4540|1|100,000 Buddhas carved into the cliffs of the Longmen Grottoes.
+@top dunhuang|Dunhuang|Mogao Caves|40.1421,94.6620|2|Silk Road cave paintings and sunset on the singing sand dunes.
+
 = beijing|Beijing|China|39.9042,116.4074|Capital of six centuries: the Forbidden City, hutong lanes, Peking duck and the Great Wall an hour away.
 sight|Forbidden City|Forbidden City|Dongcheng|39.9163,116.3972|am|4|The largest palace complex on earth, 980 buildings. Enter at the Meridian Gate, leave by the north gate. Tickets open 7 days ahead, passport needed.
 sight|Tiananmen Square|Tiananmen Square|Dongcheng|39.9055,116.3976|am|1|The vast square at the centre of Beijing. Flag raising at sunrise; passport check at the entrance.

@@ -1,5 +1,22 @@
 # Explore guide: Japan. Same format as china.txt.
 
+# @top id|Name|Wikipedia title for the photo|lat,lon|nights|why go. The 15 cities most worth a visit, best first.
+@top tokyo|Tokyo|Shibuya Crossing|35.6762,139.6503|4|Every neighbourhood a different city: Shibuya, Asakusa, Shinjuku at night.
+@top kyoto|Kyoto|Fushimi Inari-taisha|35.0116,135.7681|3|Temples, gardens and torii tunnels; Gion's lanes at dusk.
+@top osaka|Osaka|Dōtonbori|34.6937,135.5023|2|Japan's kitchen: street food in Dotonbori, the castle and Universal Studios.
+@top nara|Nara|Tōdai-ji|34.6851,135.8048|1|The giant Buddha and bowing deer, a short hop from Kyoto or Osaka.
+@top hiroshima|Hiroshima and Miyajima|Itsukushima Shrine|34.3853,132.4553|2|The Peace Memorial, okonomiyaki and the floating torii of Miyajima.
+@top hakone|Hakone|Lake Ashi|35.2324,139.1069|1|Hot springs, a volcanic valley and Fuji over Lake Ashi.
+@top fuji|Mount Fuji and Kawaguchiko|Lake Kawaguchi|35.5000,138.7600|1|Fuji reflected in the lake; July is the climbing season.
+@top kanazawa|Kanazawa|Kenroku-en|36.5613,136.6562|1|One of Japan's great gardens, geisha streets and the fish market.
+@top takayama|Takayama|Takayama Jinya|36.1461,137.2522|1|An old merchant town in the Alps, the way to Shirakawa-go.
+@top nikko|Nikko|Nikkō Tōshō-gū|36.7199,139.6982|1|Gilded shrines in a cedar forest, two hours from Tokyo.
+@top kamakura|Kamakura|Kōtoku-in|35.3192,139.5467|1|The Great Buddha, seaside temples and Enoshima, a day from Tokyo.
+@top himeji|Himeji|Himeji Castle|34.8394,134.6939|1|Japan's finest original castle, on the Shinkansen line.
+@top fukuoka|Fukuoka|Ōhori Park|33.5902,130.4017|2|Ramen stalls by the river, beaches and the door to Kyushu.
+@top sapporo|Sapporo|Odori Park|43.0618,141.3545|2|Cool July air, lavender fields of Furano and Hokkaido seafood.
+@top okinawa|Okinawa|Kerama Islands|26.2124,127.6809|3|Coral reefs and white beaches, the Kerama islands an hour by ferry.
+
 = tokyo|Tokyo|Japan|35.6762,139.6503|The biggest city on earth that still feels quiet: shrines in forests, neon towers, the best food anywhere.
 temple|Senso-ji|Sensō-ji|Asakusa|35.7148,139.7967|am|1.5|Tokyo's oldest temple and its Nakamise street. Come before 8 or after dark, when it is lit and empty.
 view|Tokyo Skytree|Tokyo Skytree|Oshiage|35.7101,139.8107|eve|1.5|634 m tower; the Tembo Galleria ramp at 450 m at sunset.
