@@ -93,7 +93,7 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${fmtDay(k+1,{day:'numeric'})}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
     setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
-  pill.classList.add('hide');it.classList.remove('hide');if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);
+  pill.classList.add('hide');it.classList.remove('hide');if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.toggle('dayv',UI.scope==='day'&&!UI.mins&&innerWidth>820);
   const scopes=[['day','Day'],['week','Week'],['city','City'],['trip','Trip'],['ideas','Ideas'+(ideasAll().length?' '+ideasAll().length:'')],['inbox','Inbox'+(inboxAll().length?' '+inboxAll().length:'')]].map(([k,t])=>`<button class="${UI.scope===k?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const days=winDays();const rng=UI.scope==='trip'?`${fmtDay(1,{day:'numeric',month:'short'})} – ${fmtDay(n,{day:'numeric',month:'short'})} · ${n} days`:UI.scope==='city'?esc(cityOnDay(UI.day).name)+' · '+fmtDay(days[0],{day:'numeric',month:'short'})+'–'+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):fmtDay(days[0],{day:'numeric',month:'short'})+(days.length>1?' – '+fmtDay(days[days.length-1],{day:'numeric',month:'short'}):'')+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
@@ -107,12 +107,29 @@ function renderItin(){requestAnimationFrame(svpFix);const it=$('#itin'),pill=$('
   if(UI.scope==='trip'){body.innerHTML=phone?`<div class="tdrow">${tripDates()}</div>`+tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
+  if(UI.scope==='day'){body.innerHTML=dayDesk(UI.day);return}
   let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div class="wrows">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}`;
   for(const d of days)h+=dayRow(d);h+='</div>';
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>plan days now, pick dates later</small></span></div>${trayHTML(nd)}</div>`;
   body.innerHTML=h;
   if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>{body.style.setProperty('--sx',body.scrollLeft+'px');laterPills(body)};if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
+
+// ---------- desktop: one day laid out across, with the phone's photo, tiles and cards ----------
+// Left: the city's photo with the date (on a travel day, the city you arrive in), then the weather and jet lag.
+// Right: the day's stops from left to right with the walks and rides between them, or, on an empty day, the best of the city.
+function dayDesk(d){const c=cityOnDay(d),lag=jetLag(d),w=c&&!c.travel&&!c.open?wxOf(c.name):null;
+  const nx=c&&c.travel?T.cities[T.cities.indexOf(c)+1]:null,pc=c&&!c.open?(c.travel?(nx&&!nx.travel&&!nx.open?nx:null):c):null,ph=pc?cityPhoto(pc):'';
+  const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind)),main=its.filter(i=>!i.grp||isChosen(i)),opts=its.filter(i=>i.grp&&!isChosen(i));
+  const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))],ck=dayCheck(d),ow=onTheWay(d);
+  const tiles=w||lag?`<div class="dtiles">${w?`<div class="dtile"><span>${ic('sun',15,2.2)}<b>${w[0]}°</b></span><small>Typical July · rain on ${w[1]} of 31 days</small></div>`:''}${lag?`<div class="dtile"><span>${ic('clock',15,2.2)}<b>${lag} h</b></span><small>Jet lag · your body is that far behind</small></div>`:''}</div>`:'';
+  const hero=`<div class="agh2 dhero ddhero${ph?'':' none'}"${ph?` style="background-image:url('${esc(ph)}')"`:''}><small class="dhl" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">Day ${d} · ${esc(dayLabel(d))}</small><h3>${esc(fmtDay(d))}</h3></div>`;
+  const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
+    return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+  const more=(ck.length?`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`:'')
+    +(ow.length?`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>wayChip(p,d,k<.15?'next door':Math.max(2,Math.round(k*14))+' min')).join('')}</div>`:'')
+    +(og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:'');
+  return `<div class="dday"><aside class="ddside">${hero}${tiles}</aside><div class="ddmain">${main.length?stopList(its):dayStart(d)}${more}</div></div>`}
 
 // ---------- phone: the days as an agenda, one card a day ----------
 // The day's header: the city's photo with the date on it; a plain heading when the day has no city photo
