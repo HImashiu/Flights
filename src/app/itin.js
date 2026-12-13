@@ -127,9 +127,9 @@ function renderItin(){requestAnimationFrame(svpFix);dayFrame();if(!UI.open)UI._f
   if(UI.scope==='trip'){body.innerHTML=phone?`<div class="tdrow">${tripDates()}</div>`+tripRoute():tripShape();return}
   if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=minutesView(UI.day);return}
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
-  if(phone){body.innerHTML=weekList(days);return}
   if(UI.scope==='day'){body.innerHTML=dayDesk(UI.day);dtScroll();return}
-  let h=weekCols(days);
+  // the phone keeps the timeline: a row per day, the hours running across (asked for back on 13 Dec); the desktop has day columns
+  let h=phone?`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div class="wrows">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}${days.map(dayRow).join('')}</div>`:weekCols(days);
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>plan days now, pick dates later</small></span></div>${trayHTML(nd)}</div>`;
   body.innerHTML=h;

@@ -129,3 +129,22 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);h.classList.remove('on');document.body.classList.remove('dpdrag');window.JUSTDRAG=Date.now();
     if(!dk){render();return}UI.rpSel=i;rpEdit(x=>{x.cs[i].k=k0+dk;if(!last)x.cs[i+1].k=k1-dk},'changed the nights in a route plan')};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
+// drag a route plan's card from No date yet onto a day: the plan goes on the trip from that day, as its start-day
+// buttons do. The day must have room for the whole plan in the open days; if not, it says where the plan fits.
+// (a mouse drags at once; a finger holds the card a moment first, so the tray still scrolls)
+document.addEventListener('pointerdown',e=>{const card=e.target.closest&&e.target.closest('#itin .rplan[data-id]');if(!card||e.button>0)return;
+  const r=rpList().find(x=>x.id===card.dataset.id);if(!r||!r.cs.length)return;const touch=e.pointerType==='touch',x0=e.clientX,y0=e.clientY,t0=Date.now();
+  let G=null,hot=null,dead=false;const starts=rpStarts(r),N=rpN(r);
+  const dayAt=(x,y)=>{const el=document.elementFromPoint(x,y),t=el&&el.closest('#itin [data-day],#itin [data-d]');return t&&!t.closest('.rplan')?{t,d:+(t.dataset.day||t.dataset.d)}:null};
+  const begin=()=>{const b=card.getBoundingClientRect();G=card.cloneNode(true);G.classList.add('rpghost');G.style.width=b.width+'px';document.body.appendChild(G);card.classList.add('rplift');document.body.classList.add('dpdrag');navigator.vibrate&&navigator.vibrate(10)};
+  const mv=ev=>{if(dead)return;const dx=ev.clientX-x0,dy=ev.clientY-y0;
+    if(!G){if(touch&&Date.now()-t0<350){if(Math.hypot(dx,dy)>8)dead=true;return}if(Math.hypot(dx,dy)<6)return;begin()}
+    ev.preventDefault();G.style.left=ev.clientX+'px';G.style.top=ev.clientY+'px';const h=dayAt(ev.clientX,ev.clientY);
+    if(hot&&(!h||h.t!==hot.t))hot.t.classList.remove('rpdrop','rpno');hot=h;if(h)h.t.classList.add(starts.includes(h.d)?'rpdrop':'rpno')};
+  const up=ev=>{removeEventListener('pointermove',mv,{capture:true});removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);
+    if(!G)return;G.remove();card.classList.remove('rplift');document.body.classList.remove('dpdrag');if(hot)hot.t.classList.remove('rpdrop','rpno');window.JUSTDRAG=Date.now();
+    const eat=c=>{c.stopPropagation();c.preventDefault()};addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>removeEventListener('click',eat,true),400);
+    if(ev.type==='pointercancel'||!hot)return;const d=hot.d;
+    if(!starts.includes(d)){toast(starts.length?`${r.n} needs ${rpNights(N)} in the open days: it fits from ${fmtDay(starts[0],{weekday:'short',day:'numeric'})}${starts.length>1?' to '+fmtDay(starts[starts.length-1],{weekday:'short',day:'numeric'}):''}`:`${r.n} needs ${rpNights(N)} in a row and the open days have fewer`,true);return}
+    const was=[UI.rp,UI.rpAt];UI.rp=r.id;UI.rpAt=d;ACT.rpput();if(UI.rp===r.id){UI.rp=was[0];UI.rpAt=was[1];render()}};
+  addEventListener('pointermove',mv,{capture:true,passive:false});addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true)});

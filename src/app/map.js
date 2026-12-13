@@ -24,9 +24,14 @@ function phShuffle(el){clearInterval(phDeal);phDeal=null;document.querySelectorA
 if(matchMedia('(hover:hover)').matches){document.addEventListener('mouseover',e=>{const s=e.target.closest&&e.target.closest('.phm.stk');if(s&&!s.classList.contains('fan'))phShuffle(s)});
   document.addEventListener('mouseout',e=>{const s=e.target.closest&&e.target.closest('.phm.stk.fan');if(s&&!s.contains(e.relatedTarget))phShuffle(null)})}
 function mW(){return 256*Math.pow(2,MAP.z)}
+// the camera stays where the base map can follow: MapLibre will not show past the top or bottom of the world, so neither do we
+// (zoomed out and panned north, the trip layer used to keep going while the map below it stopped)
+// (a place without coordinates must never leave the camera at NaN: it keeps its last good spot instead)
+function clampCam(){if(!MAP.el)return;if(![MAP.z,MAP.cx,MAP.cy].every(Number.isFinite))Object.assign(MAP,MAP.good||{z:4.6,cx:.8,cy:.38});
+  const W=mW(),m=(MAP.el.offsetHeight||0)/2/W;MAP.cy=m>=.5?.5:clamp(MAP.cy,m,1-m);MAP.good={z:MAP.z,cx:MAP.cx,cy:MAP.cy}}
 function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClientRect();return [x*W-MAP.cx*W+r.width/2,y*W-MAP.cy*W+r.height/2]}
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
-function fitMap(pts,pad=120){if(!pts.length)return;const r=MAP.el.getBoundingClientRect();const xs=pts.map(p=>wxy(p[0],p[1]));
+function fitMap(pts,pad=120){pts=pts.filter(p=>Number.isFinite(+p[0])&&Number.isFinite(+p[1])&&p[0]!=null&&p[1]!=null);if(!pts.length)return;const r=MAP.el.getBoundingClientRect();const xs=pts.map(p=>wxy(p[0],p[1]));
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
   if(innerWidth<=820){const L=96,R=40,Tp=150,B=200;const w=Math.max(120,r.width-L-R),h=Math.max(120,r.height-Tp-B);
     MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
@@ -53,7 +58,7 @@ function initMap(){
       MAP.z=clamp(PINCH.z+Math.log2(Math.hypot(a.x-b.x,a.y-b.y)/PINCH.d),2,18.5);const [wx,wy]=wxy(PINCH.at[0],PINCH.at[1]),W=mW();MAP.cx=wx-(mx-r.width/2)/W;MAP.cy=wy-(my-r.height/2)/W;
       if(!zr)zr=requestAnimationFrame(()=>{zr=0;drawMap()});return}
     if(!MAP.drag)return;const W=mW();const dx=e.clientX-MAP.drag.x,dy=e.clientY-MAP.drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
-    MAP.cx=MAP.drag.cx-dx/W;MAP.cy=MAP.drag.cy-dy/W;placeTerrain();MAP.ov.style.transform=`translate(${dx}px,${dy}px)`;drawEdges()});
+    MAP.cx=MAP.drag.cx-dx/W;MAP.cy=MAP.drag.cy-dy/W;clampCam();placeTerrain();MAP.ov.style.transform=`translate(${dx}px,${((MAP.drag.cy-MAP.cy)*W).toFixed(1)}px)`;drawEdges()});
   const end=e=>{if(MAP.pen){const pts=MAP.pen,kind=MAP.penKind||'pen';MAP.pen=null;const r4=p=>[+p[0].toFixed(4),+p[1].toFixed(4)];
       if(kind==='area'){const a=pts[0],b=pts[pts.length-1];const r=km({lon:a[0],lat:a[1]},{lon:b[0],lat:b[1]});if(r<.05){drawMap();return}const label=prompt('Name this area',r<15?'Stay around here':'Explore here');if(label===null){drawMap();return}
         change(()=>T.drawings.push({id:uid(),by:ME,kind:'area',c:r4(a),r:+r.toFixed(3),label,pts:[r4(a)]}),{text:'marked an area: '+label});return}
@@ -110,11 +115,14 @@ function routeLegs(){ // consecutive cities, with the move that joins them
 // a bordered plane or a one-piece bullet train riding each line, the line opening a round-ended gap around it
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 let LW=8,VMID=0;
-const APLL={BOG:[-74.15,4.70],MAD:[-3.57,40.49],PEK:[116.60,40.08],PVG:[121.80,31.14],NRT:[140.39,35.77],HND:[139.78,35.55],KIX:[135.24,34.43],ICN:[126.45,37.46],DOH:[51.61,25.27],IST:[28.75,41.26],DXB:[55.36,25.25],AMS:[4.76,52.31],CDG:[2.55,49.01],FRA:[8.56,50.04],LHR:[-0.45,51.47],MEX:[-99.07,19.44],LAX:[-118.41,33.94],SFO:[-122.38,37.62],YVR:[-123.18,49.19],DFW:[-97.04,32.90],JFK:[-73.78,40.64],IAH:[-95.34,29.98],PTY:[-79.38,9.07],CAN:[113.30,23.39],HKG:[113.92,22.31],TFU:[104.44,30.32],CKG:[106.64,29.72]};const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',INK='#1E1E24';
+const APLL={BOG:[-74.15,4.70],MAD:[-3.57,40.49],PEK:[116.60,40.08],PVG:[121.80,31.14],NRT:[140.39,35.77],HND:[139.78,35.55],KIX:[135.24,34.43],ICN:[126.45,37.46],DOH:[51.61,25.27],IST:[28.75,41.26],DXB:[55.36,25.25],AMS:[4.76,52.31],CDG:[2.55,49.01],FRA:[8.56,50.04],LHR:[-0.45,51.47],MEX:[-99.07,19.44],LAX:[-118.41,33.94],SFO:[-122.38,37.62],YVR:[-123.18,49.19],DFW:[-97.04,32.90],JFK:[-73.78,40.64],IAH:[-95.34,29.98],PTY:[-79.38,9.07],CAN:[113.30,23.39],HKG:[113.92,22.31],TFU:[104.44,30.32],CKG:[106.64,29.72]};const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',SEAC='#0E7490',INK='#1E1E24';
 const PLANE='M15 0C15 -1.2 13.8 -1.7 12.4 -1.7L4 -1.7L-3.2 -11.6C-3.5 -12.1 -4 -12.3 -4.6 -12.3L-6.4 -12.3L-2.4 -1.7L-9.2 -1.7L-11.8 -5.4C-12 -5.7 -12.3 -5.8 -12.6 -5.8L-14 -5.8L-12.6 0L-14 5.8L-12.6 5.8C-12.3 5.8 -12 5.7 -11.8 5.4L-9.2 1.7L-2.4 1.7L-6.4 12.3L-4.6 12.3C-4 12.3 -3.5 12.1 -3.2 11.6L4 1.7L12.4 1.7C13.8 1.7 15 1.2 15 0Z';
 // the vehicle drawn nose to the right at the origin; its length behind and ahead, for the gap in the line
 function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4:5.2);
     return {g:`<g transform="scale(${s.toFixed(3)})"><path d="${PLANE}" fill="#fff" stroke="#fff" stroke-width="${((PB*2+1.6*s)/s).toFixed(2)}" stroke-linejoin="round"/><path d="${PLANE}" fill="${col}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></g>`,back:14*s,front:15*s}}
+  // a ferry: a hull with a pointed bow and a cabin, white-bordered like the plane
+  if(mode==='boat'){const s=w/5.2,H='M-13 -4.6L6 -4.6Q12 -4.6 15 0Q12 4.6 6 4.6L-13 4.6Q-14.5 4.6 -14.5 3L-14.5 -3Q-14.5 -4.6 -13 -4.6Z';
+    return {g:`<g transform="scale(${s.toFixed(3)})"><path d="${H}" fill="#fff" stroke="#fff" stroke-width="${((PB*2)/s).toFixed(2)}" stroke-linejoin="round"/><path d="${H}" fill="${col}"/><rect x="-9" y="-2.4" width="10" height="4.8" rx="1.6" fill="#fff" opacity=".9"/></g>`,back:14.5*s,front:15*s}}
   // a Mini Metro carriage: a short rounded block a little wider than the line, in its colour, with a white border
   const L=3.6*w,H=1.6*w;
   return {g:`<rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${(.4*w).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="${PB*2}" paint-order="stroke"/>`,back:L/2,front:L/2}}
@@ -153,7 +161,10 @@ function sideBySide(PS){const st=(LW+2)/2,segs=[];
     const dot=A.ux*B.ux+A.uy*B.uy;if(Math.abs(dot)<.995)continue;const nx=-A.uy,ny=A.ux,off=(B.a[0]-A.a[0])*nx+(B.a[1]-A.a[1])*ny;if(Math.abs(off)>LW)continue;
     const t1=(B.a[0]-A.a[0])*A.ux+(B.a[1]-A.a[1])*A.uy,t2=(B.b[0]-A.a[0])*A.ux+(B.b[1]-A.a[1])*A.uy,ov=Math.min(A.l,Math.max(t1,t2))-Math.max(0,Math.min(t1,t2));if(ov<12)continue;
     seen.add(A.i+','+B.i);sh[A.i][0]-=nx*st;sh[A.i][1]-=ny*st;sh[B.i][0]+=nx*st;sh[B.i][1]+=ny*st}
-  PS.forEach((P,i)=>{let [dx,dy]=sh[i];const m=Math.hypot(dx,dy);if(!m)return;if(m>st*1.6){dx*=st*1.6/m;dy*=st*1.6/m}for(const q of P){q[0]+=dx;q[1]+=dy}})}
+  // the step aside fades out over the last 24 px at each end, so every line still arrives at the middle of its station
+  PS.forEach((P,i)=>{let [dx,dy]=sh[i];const m=Math.hypot(dx,dy);if(!m)return;if(m>st*1.6){dx*=st*1.6/m;dy*=st*1.6/m}
+    const L=plen(P);let acc=0;const at=P.map((q,k)=>(k&&(acc+=Math.hypot(q[0]-P[k-1][0],q[1]-P[k-1][1])),acc));
+    P.forEach((q,k)=>{const f=Math.min(1,at[k]/24,(L-at[k])/24);q[0]+=dx*f;q[1]+=dy*f})})}
 function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
   const c=diagFirst?[p[0]+sx*d,p[1]+sy*d]:ax>ay?[p[0]+sx*(ax-d),p[1]]:[p[0],p[1]+sy*(ay-d)];
   const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]);r=Math.min(r,l1*.9,l2*.9);if(r<1)return [p,q];
@@ -198,7 +209,7 @@ function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.i
 function mapKey(){const{sv,fold,...ui}=UI;return JSON.stringify([ui,T.cities,T.items,T.routes,T.drawings,T.notes,T.choice,typeof LAYERS!=='undefined'?LAYERS:0,
   MAP.z,MAP.cx,MAP.cy,MAP.tool,MAP.sel,MAP.hoverCity,MAP.pen,innerWidth,innerHeight,document.body.className])}
 function drawMapLazy(){const k=mapKey();if(k===MAP.lastKey)return;drawMap();MAP.lastKey=k}
-function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
+function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();clampCam();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1),MT=Math.max(MS,.9);MAP.el.style.setProperty('--ms',MS.toFixed(3));MAP.el.style.setProperty('--mt',MT.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;

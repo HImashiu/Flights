@@ -24,9 +24,16 @@ const DCLS={express:['Express',1,4],premier:['Premier',1.6,4],xl:['XL · 6 seats
 function didiCfg(){T.didi=T.didi||{cls:'express',km:[1.5,2.5],min:[.3,.5]};return T.didi}
 function didiCNY(L){const g=didiCfg(),m=DCLS[g.cls][1];const lo=(8+L.dist*g.km[0]+L.min*g.min[0])*m,hi=(10+L.dist*g.km[1]+L.min*g.min[1])*m;return [lo,hi,hi*1.8]}
 function riders(){return T.didi&&T.didi.riders||nPeople()}
-function legCost(L){if(L.mode==='walk')return {cny:0,each:0,yuan:'free'};if(L.mode==='metro'){const y=L.dist<6?3:L.dist<16?5:7;return {cny:y,each:y*rate('CNY'),txt:'¥'+y+' each',yuan:'¥'+y+' each'}}
-  const [lo,hi]=didiCNY(L);const r=riders(),cars=Math.ceil(r/DCLS[didiCfg().cls][2]);const each=hi*cars*rate('CNY')/r;
-  return {cny:hi*cars,each,lo:lo*cars,txt:'¥'+Math.round(lo)+'–'+Math.round(hi)+(cars>1?' × '+cars+' cars':'')+' · split by '+r,yuan:'¥'+Math.round(lo*cars)+'–'+Math.round(hi*cars)}}
+// Japan has no DiDi: a taxi there starts at ¥500 and runs about ¥400 a km (yen); its metro is ¥180–330 a ride
+function legJP(L){const c=cityById(L.b.city);return !!(c&&c.country==='Japan')}
+function taxiYen(L){const lo=500+L.dist*380,hi=500+L.dist*440+L.min*15;return [lo,hi,hi*1.25]}
+function legCost(L){const jp=legJP(L),cur=jp?'JPY':'CNY';if(L.mode==='walk')return {cny:0,cur,each:0,yuan:'free'};
+  if(L.mode==='metro'){const y=jp?(L.dist<6?180:L.dist<16?260:330):(L.dist<6?3:L.dist<16?5:7);return {cny:y,cur,each:y*rate(cur),txt:'¥'+y+' each',yuan:'¥'+y+' each'}}
+  const [lo,hi]=jp?taxiYen(L):didiCNY(L);const r=riders(),cars=Math.ceil(r/(jp?4:DCLS[didiCfg().cls][2]));const each=hi*cars*rate(cur)/r;
+  return {cny:hi*cars,cur,each,lo:lo*cars,txt:'¥'+Math.round(lo)+'–'+Math.round(hi)+(cars>1?' × '+cars+' cars':'')+' · split by '+r,yuan:'¥'+Math.round(lo*cars)+'–'+Math.round(hi*cars)}}
+// the same ride taken another way: its time and price, for the choice in the panel
+function legAs(L,m){if(m===L.mode)return L;const r=RTCACHE[(m==='walk'?'f':'c')+L.key],dist=r&&r.km||km(L.a,L.b)*1.3;
+  return {...L,mode:m,dist,min:m==='walk'?(r&&r.min||dist/4.6*60):m==='metro'?dist/30*60+12:(r&&r.min||dist/24*60+4)}}
 function fetchRoutes(){for(const L of legs()){if(L.mode==='metro'||L.routed)continue;const k=(L.mode==='walk'?'f':'c')+L.key;if(RTCACHE[k]!==undefined)continue;RTCACHE[k]=null;
   const prof=L.mode==='walk'?'routed-foot/route/v1/foot':'routed-car/route/v1/driving';
   fetch(`https://routing.openstreetmap.de/${prof}/${L.a.lon},${L.a.lat};${L.b.lon},${L.b.lat}?overview=full&geometries=geojson`).then(r=>r.json()).then(j=>{const rt=j.routes&&j.routes[0];if(!rt)return;
@@ -66,21 +73,23 @@ PANELS.ride=()=>{const c=cityById(UI.cityView);if(!c)return '';const st=dayStops
   let sel=UI.form.leg;if(sel==null||!L[sel])sel=L.findIndex(x=>x.mode==='didi');if(sel<0)sel=0;const S=L[sel];
   const tot=L.reduce((s,x)=>s+legCost(x).each,0),tmin=L.reduce((s,x)=>s+x.min,0);const r=riders();
   const days=Array.from({length:Math.max(1,c.nights+1)},(_,k)=>s0+k).filter(d=>d<=tripDays());
-  const nm={walk:['walk','Walk'],didi:['taxi','DiDi'],metro:['metro','Metro']};
-  let det='';if(S&&S.mode==='didi'){const [lo,hi,sg]=didiCNY(S);const cars=Math.ceil(r/DCLS[g.cls][2]);const mx=sg*cars;
-    det=`<div class="sl rsl">Ride ${sel+1} · ${esc(S.a.title)} → ${esc(S.b.title)}</div>
-    <div class="segs">${Object.entries(DCLS).map(([k,v])=>`<button class="${g.cls===k?'on':''}" data-act="dcls" data-v="${k}">${v[0]}</button>`).join('')}</div>
-    <div class="frow">${fd('Per km (¥)',`<input data-dd="km" value="${g.km[0]} – ${g.km[1]}">`)}${fd('Per minute (¥)',`<input data-dd="min" value="${g.min[0]} – ${g.min[1]}">`)}${fd('Riders',`<input data-dd="riders" value="${r}">`)}</div>
-    <div class="est"><div class="fdl"><span class="k">Optimistic</span><b style="margin-left:auto;font-size:20px">¥${Math.round(lo*cars)}</b></div>
-      <div class="dbar"><i style="width:${lo/sg*100}%"></i><i style="width:${(hi-lo)/sg*100}%;background:#FDBA74"></i></div>
-      <div class="fdl k"><span>¥${Math.round(lo*cars)} optimistic</span><span style="margin-left:auto">¥${Math.round(hi*cars)} typical</span><span style="margin-left:12px">¥${Math.round(mx)} with 1.8× surge</span></div>
-      <div class="fdl" style="border-top:1px solid #FDE68A;padding-top:6px"><span>${fmtN(lo*cars*rate('CNY'))} – ${fmtN(hi*cars*rate('CNY'))} COP</span><b style="margin-left:auto">${fmtN(lo*cars*rate('CNY')/r)} – ${fmtN(hi*cars*rate('CNY')/r)} each</b></div></div>
-    ${cars>1?`<div class="k">${cars} cars</div>`:''}`}
+  const jp=c.country==='Japan',cur=jp?'JPY':'CNY',nm={walk:['walk','Walk'],didi:['taxi',jp?'Taxi':'DiDi'],metro:['metro','Metro']};
+  // the ride picked in the list: the three ways to take it, each with its time and price, then how the car fare is worked out
+  let det='';if(S){det=`<div class="sl rsl">Ride ${sel+1} · ${esc(S.a.title)} → ${esc(S.b.title)}</div>
+    <div class="rways">${['walk','metro','didi'].map(m=>{const v=legAs(S,m),co=legCost(v);return `<button class="${S.mode===m?'on':''}" data-act="gomode" data-id="${S.b.id}" data-m="${m}" aria-pressed="${S.mode===m}">${ic(nm[m][0],15,2.2)}<b>${nm[m][1]}</b><small>${Math.round(v.min)} min · ${co.yuan}</small></button>`}).join('')}</div>`;
+    if(S.mode==='didi'){const [lo,hi,sg]=jp?taxiYen(S):didiCNY(S);const cars=Math.ceil(r/(jp?4:DCLS[g.cls][2]));const mx=sg*cars;
+    det+=(jp?'':`<div class="segs">${Object.entries(DCLS).map(([k,v])=>`<button class="${g.cls===k?'on':''}" data-act="dcls" data-v="${k}">${v[0]}</button>`).join('')}</div>
+    <div class="frow">${fd('Per km (¥)',`<input data-dd="km" value="${g.km[0]} – ${g.km[1]}">`)}${fd('Per minute (¥)',`<input data-dd="min" value="${g.min[0]} – ${g.min[1]}">`)}${fd('Riders',`<input data-dd="riders" value="${r}">`)}</div>`)+`
+    <div class="est"><div class="fdl"><span class="k">${jp?'Taxi meter · estimate':'Optimistic'}</span><b class="estv">¥${Math.round(lo*cars)}</b></div>
+      <div class="dbar"><i style="width:${lo/sg*100}%"></i><i class="hi" style="width:${(hi-lo)/sg*100}%"></i></div>
+      <div class="fdl k"><span>¥${Math.round(lo*cars)} ${jp?'light traffic':'optimistic'}</span><span class="estr">¥${Math.round(hi*cars)} typical</span><span>¥${Math.round(mx)} ${jp?'late at night':'with 1.8× surge'}</span></div>
+      <div class="fdl estt"><span>${fmtN(lo*cars*rate(cur))} – ${fmtN(hi*cars*rate(cur))} COP</span><b>${fmtN(lo*cars*rate(cur)/r)} – ${fmtN(hi*cars*rate(cur)/r)} each</b></div></div>
+    ${cars>1?`<div class="k">${cars} cars</div>`:''}`}}
   return phd('taxi','#FEF3C7','#92400E','Getting around · '+esc(c.name),'Day '+UI.day)+`<div class="pbody">
   <div class="segs">${days.map(d=>`<button class="${UI.day===d?'on':''}" data-act="rday" data-d="${d}">Day ${d}</button>`).join('')}</div>
   ${st.length<2?`<div class="empty">${ic('pin',24)}<b>${st.length?'Only one stop on this day':'No stops with a place on this day'}</b>Add places to Day ${UI.day} and the routes between them show up here.</div>`:''}
   ${L.map((x,k)=>{const co=legCost(x);const n=nm[x.mode];return `<div class="dleg ${sel===k?'on':''}" data-hov="${x.b.id}" data-act="leg2" data-k="${k}"><span class="dn">${k+1}</span><div class="dlt"><b>${esc(x.a.title)} → ${esc(x.b.title)}</b><small>${x.dist.toFixed(1)} km · ${Math.round(x.min)} min${x.mode==='walk'&&x.dist<1.5?' · short ride saves little':''}</small></div>
-    <button class="mbadge ${x.mode}" data-act="gomode" data-id="${x.b.id}" data-m="${x.mode==='walk'?'didi':x.mode==='didi'?'metro':'walk'}" title="Change: walk, DiDi or metro">${ic(n[0],12,2.2)} ${n[1]}</button><span class="dp">${co.yuan}</span></div>`}).join('')}
+    <span class="mbadge ${x.mode}">${ic(n[0],12,2.2)} ${n[1]}</span><span class="dp">${co.yuan}</span></div>`}).join('')}
   <button class="addrow" data-act="panel" data-p="place" data-arg="${c.id}" style="margin:0;width:auto">${ic('plus',14,2.4)} Add a stop</button>
   ${det}
   ${L.length?`<div class="sl rsl">Directions on your phone</div>${st.slice(1).map((i,k)=>`<div class="fdl"><span>${esc(i.title)}</span><a class="chip" style="margin-left:auto" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${st[k].lat},${st[k].lon}&destination=${i.lat},${i.lon}&travelmode=${L[k].mode==='walk'?'walking':L[k].mode==='metro'?'transit':'driving'}">Google</a><a class="chip" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?from=${st[k].lon},${st[k].lat}&to=${i.lon},${i.lat},${encodeURIComponent(i.local||i.title)}&mode=${L[k].mode==='walk'?'walk':L[k].mode==='metro'?'bus':'car'}">Amap</a></div>`).join('')}`:''}
@@ -94,7 +103,7 @@ Object.assign(ACT,{cityback:()=>{UI.cityView=null;if(UI.panel==='ride')UI.panel=
   rday:t=>{UI.day=+t.dataset.d;UI.form={};const st=dayStops();if(st.length)cvFit(st);render()},
   dcls:t=>{change(()=>didiCfg().cls=t.dataset.v)},
   saverides:()=>{const L=legs();change(()=>{T.items=T.items.filter(i=>!(i.kind==='ride'&&i.legOf&&dayOfItem(i)===UI.day));
-    for(const g of L){if(g.mode==='walk')continue;const co=legCost(g);const t0=toMin(g.b.t);const it=newItem({kind:'ride',title:(g.mode==='metro'?'Metro':'DiDi')+' → '+g.b.title,city:g.b.city,lat:g.b.lat,lon:g.b.lon,price:Math.round(co.cny),cur:'CNY',per:g.mode==='metro'?'each':'total',
+    for(const g of L){if(g.mode==='walk')continue;const co=legCost(g);const t0=toMin(g.b.t);const it=newItem({kind:'ride',title:(g.mode==='metro'?'Metro':legJP(g)?'Taxi':'DiDi')+' → '+g.b.title,city:g.b.city,lat:g.b.lat,lon:g.b.lon,price:Math.round(co.cny),cur:co.cur,per:g.mode==='metro'?'each':'total',
       sub:g.dist.toFixed(1)+' km · '+Math.round(g.min)+' min',t:t0!=null?toHHMM(Math.max(0,t0-Math.round(g.min))):null,dur:Math.round(g.min)});it.dOff=g.b.dOff;it.legOf=g.b.id;it.status='chosen';T.items.push(it)}},{text:'saved the rides for Day '+UI.day});toast('Rides saved to Day '+UI.day,true)}});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dd;if(!k)return;const g=didiCfg();const v=e.target.value;
   if(k==='riders'){const n=parseInt(v);if(n>0)change(()=>g.riders=n);return}

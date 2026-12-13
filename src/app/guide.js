@@ -143,7 +143,16 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
   if(f&&f.k==='r'||UI.xt==='routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
     out.s+=railNet(scr);
-    rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=gRoutePath(r).map(([a,b])=>scr(b,a));out.s+=gLine(pts,hot?'#111827':f?'#CBD5E1':'#64748B',hot?5:3,r.m==='train'?'':'2 9')});
+    // the route pointed at stands out; a ferry or river boat shows its way over the water in sea blue, with the boat sailing it
+    rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=gRoutePath(r).map(([a,b])=>scr(b,a)),d=pathD(pts),sea=r.m==='ferry'||r.m==='boat';
+      if(hot&&sea){out.s+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${LW+5}" stroke-linecap="round" stroke-linejoin="round"/>`+vehicleLine(d,'boat',SEAC,plen(pts),LW,false,'G'+r.id);
+        // its time on the water, halfway along the way ("2 h by air, or about 46 h by ferry" reads "About 46 h by ferry")
+        const half=plen(pts)/2;let m=pts[0],acc=0;for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(acc+l>=half){const t=(half-acc)/(l||1);m=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];break}acc+=l}
+        const wt=(r.d.match(/[^,]*\bby (ferry|boat|cruise)\b/)||[r.d])[0].replace(/^\s*(or\s+)?/,''),lab=wt.charAt(0).toUpperCase()+wt.slice(1);
+        if(on(m[0],m[1],0))out.h+=`<span class="rpill" style="left:${m[0].toFixed(1)}px;top:${(m[1]-LW-16).toFixed(1)}px;color:${SEAC}">${ic('ship',12,2.4)}${esc(lab)}</span>`}
+      else out.s+=gLine(pts,hot?'#111827':f?'#CBD5E1':'#64748B',hot?5:3,r.m==='train'?'':'2 9');
+      // the line itself answers the pointer too: resting on it picks its card, a click opens it
+      out.s+=`<path class="hit" d="${d}" stroke="transparent" stroke-width="16" fill="none" data-gr="${r.id}" data-act="gopen" data-g="r:${r.id}"/>`});
     for(const id of new Set(rs.flatMap(r=>[r.f,r.to]))){const c=GD.C[id];if(!c)continue;const [x,y]=scr(c.ll[1],c.ll[0]);if(!on(x,y,0))continue;out.h+=`<span class="gcdot" style="left:${x}px;top:${y}px"></span><span class="wlbl gclb" style="left:${x+10}px;top:${y}px">${esc(c.n)}</span>`;placed.push([x-6,y-9,x+12+c.n.length*7,y+9])}
     const show=f&&f.k==='r'?[f.r]:L.routes;for(const r of show)r.s.forEach((s,i)=>{const [x,y]=scr(s.ll[1],s.ll[0]);if(!on(x,y,0))return;const R=[x-18,y-18,x+18,y+18];if(!free(R))return;R.keep=1;placed.push(R);
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
@@ -171,8 +180,9 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
 (()=>{let t=0,ft=0;const set=v=>{if(UI.xh===v)return;UI.xh=v;cancelAnimationFrame(t);t=requestAnimationFrame(drawMap);clearTimeout(ft);
   // resting on a day or route card for a moment brings all of it into view
   if(v&&!UI.xd&&(v[0]==='d'||v[0]==='r'))ft=setTimeout(()=>{if(UI.xh===v)gFit(v)},420)};
-  document.addEventListener('mouseover',e=>{if(!e.target.closest||!matchMedia('(hover:hover)').matches)return;const c=e.target.closest('#xview [data-gh],#xview .gcard[data-g]');
-    if(c&&c.closest('#xview')){set(c.dataset.gh||c.dataset.g)}else if(UI.xh&&!e.target.closest('#ov'))set(null)})})();
+  let onMap=0;document.addEventListener('mouseover',e=>{if(!e.target.closest||!matchMedia('(hover:hover)').matches)return;const c=e.target.closest('#xview [data-gh],#xview .gcard[data-g]'),l=e.target.closest('#ov [data-gr]');
+    if(l){onMap=1;set('r:'+l.dataset.gr);return}
+    if(c&&c.closest('#xview')){onMap=0;set(c.dataset.gh||c.dataset.g)}else if(UI.xh&&(!e.target.closest('#ov')||onMap&&!e.target.closest('#ov .xpin,#ov .rpill'))){onMap=0;set(null)}})})();
 
 Object.assign(ACT,{
   gc:t=>{UI.xg=t.dataset.k;UI.xcm=0;UI.xmore=0;UI.xfo=0;UI.xd=null;UI.xh=null;UI.xo=null;UI.xk='all';renderExplore();$('#xview .xsc').scrollTop=0;drawMap();if(UI.xg)gFit();else exFit()},
