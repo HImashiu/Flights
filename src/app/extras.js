@@ -46,8 +46,17 @@ function dayExtras(d){return `<div class="dx">${dayExtras0(d)}</div>`}
 function dayExtras0(d){const ck=dayCheck(d),c=cityOnDay(d),lag=jetLag(d),w=c&&!c.travel&&!c.open?wxOf(c.name):null,ow=onTheWay(d);let h='';
   if(w||lag)h+=`<div class="dnote">${w?`<span>${ic('sun',13,2.2)} Typical July · ${w[0]}°, rain on ${w[1]} of 31 days</span>`:''}${lag?`<span>${ic('clock',13,2.2)} Jet lag · your body is about ${lag} h behind</span>`:''}</div>`;
   if(ck.length)h+=`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`;
-  if(ow.length)h+=`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>`<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),120))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',14)}</em>`}${esc(p.n)}<small>${k<.15?'next door':Math.max(2,Math.round(k*14))+' min'}</small>${ic('plus',12,2.6)}</button>`).join('')}</div>`;
+  if(ow.length)h+=`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>wayChip(p,d,k<.15?'next door':Math.max(2,Math.round(k*14))+' min')).join('')}</div>`;
   return h}
+function wayChip(p,d,note){return `<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),120))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',14)}</em>`}${esc(p.n)}${note?`<small>${esc(note)}</small>`:''}${ic('plus',12,2.6)}</button>`}
+// An empty day: what the city is known for, one tap to add, and the ways to find more. Nothing is added by itself.
+function dayStart(d){const c=cityOnDay(d);
+  if(!c||c.open)return `<div class="dempty dstart"><p>No city on this day yet.</p><div class="dacts"><button data-act="cityday" data-d="${d}">${ic('pin',13,2.2)} Choose a city</button></div></div>`;
+  if(c.travel)return `<div class="dempty dstart"><p>A travel day.</p><div class="dacts"><button data-act="citycard" data-d="${d}">${ic('plane',13,2.2)} Flights and stops</button></div></div>`;
+  if(!GD)gdLoad();const gid=String(c.name||'').toLowerCase(),all=GD?GD.places.filter(p=>p.c===gid&&p.k!=='hotel'&&!gIn(p)):[],seen=new Set(),top=all.filter(p=>{const w=String(p.n).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>=4&&!/^(park|night|street|the)$/.test(x));if(w.some(x=>seen.has(x)))return false;w.forEach(x=>seen.add(x));return true}).slice(0,6);
+  const ideas=ideasAll().filter(i=>i.city===c.id).length;
+  return `<div class="dempty dstart"><p>Nothing planned yet.</p>${top.length?`<div class="sl dsl">Start with · the best of ${esc(c.name)}</div><div class="dpick">${top.map(p=>`<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),250))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',20)}</em>`}<b>${esc(p.n)}</b><small>${esc((GK[p.k]||[])[0]||'')}</small><i>${ic('plus',13,2.6)}</i></button>`).join('')}</div>`:''}
+    <div class="dacts"><button data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',13,2.2)} Find places in ${esc(c.name)}</button>${ideas?`<button data-act="scope" data-s="ideas">${ic('idea',13,2.2)} ${ideas} idea${ideas>1?'s':''} for ${esc(c.name)}</button>`:''}</div></div>`}
 
 // ---- decide-by dates: an open choice closes when its tickets go on sale; the option with most votes then becomes the plan ----
 function decideBy(g){const its=groupItems(g);if(!its.length)return null;const d=Math.min(...its.map(i=>dayOfItem(i)||999));if(d===999)return null;const k=its[0].kind;

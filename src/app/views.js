@@ -221,7 +221,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const nx=next&&next.lat?next:null;
   el.innerHTML=`${pills}<div class="dhd"><h2>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h2><div class="dsub">${esc(dayLabel(d))}</div>
     <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
-  ${its.length?stopList(its):`<div class="dempty">Nothing planned yet.</div>`}${dayExtras(d)}
+  ${its.length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}
   <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:#DC2626':''}"></i></div></div>
   <label class="dadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}: “Lunch 80 CNY 13:00”"></label>`;
   centerPill(el)}

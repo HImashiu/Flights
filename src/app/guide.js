@@ -3,7 +3,7 @@
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
   for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;
-  if(exOn()){renderExplore();gFit();drawMap()}}).catch(()=>{gdLoad.on=0})}
+  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart'))render()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],food:['Food','food'],hotel:['Stay','bed']};
 const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',food:'#DC2626',hotel:'#334155'};
@@ -85,7 +85,7 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
       <div class="gfoot">${all?`<button class="xdone" data-act="gsaveall" data-g="${d.id}">${ic('check',14,2.6)} Stops saved</button>`:`<button class="sec" data-act="gsaveall" data-g="${d.id}">${ic('plus',14,2.6)} Save the stops</button>`}${put}</div>
       <ol class="gtl">${S.map((p,i)=>{const mv=i?gMove(gLL(S[i-1]),gLL(p)):null;return `${mv?`<li class="gmv">${mv[0]}${mv[1]}</li>`:''}<li class="gsp" data-act="gopen" data-g="p:${p.id}" data-gh="p:${p.id}"><span class="gt">${d.s[i][0]}</span><span class="gph">${gPh(p,250)}<b>${i+1}</b></span><span class="gtx"><b>${esc(p.n)}</b><span>${esc(p.y)}</span><small>${esc(GK[p.k][0])}${p.h?' · '+gHours(p.h):''}${p.p?' · '+gYen(p.p):''}</small></span></li>`}).join('')}</ol>
     </div>`}
-  if(k==='p'){const p=GD.P[id];if(!p)return '';const on=gIn(p),t=exNear(gLL(p))||exNear(gLL(p),400);const cv=dImg(p),ph=dGal([...(cv?[{u:gImg(cv,960)||cv,w:p.iw||4,h:p.ih||3,cv:1}]:[]),...(p.g||[]).filter(g=>!cv||g.u.split('/').pop()!==cv.split('/').pop())]);
+  if(k==='p'){const p=GD.P[id];if(!p)return '';const on=gIn(p),t=exNear(gLL(p))||exNear(gLL(p),400);const cv=dImg(p),ph=dGal([...(cv?[{u:gImg(cv,960)||cv,w:p.iw||4,h:p.ih||3,cv:1}]:[]),...(p.g||[]).filter(g=>!cv||gBase(g.u)!==gBase(cv))]);
     return `<div class="xpl">${back}<h3>${esc(p.n)}</h3>
       ${ph.length?`<div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">${exBy(g.by)||g.jul?`<figcaption>${esc([exBy(g.by),g.jul?'summer photo':''].filter(Boolean).join(' · '))}</figcaption>`:''}${g.cv?'':`<button class="gcov" data-act="dcover" data-g="${p.id}" data-u="${esc(g.u.replace(/\/\d+px-/,'/500px-'))}">Use as cover</button>`}</figure>`).join('')}${p.g||!p.wt?'':'<figure class="xgw" style="--ar:3/4"></figure>'}</div>`:`<div class="gbig">${gPh(p)}</div>`}
       <p>${esc(p.y)}</p>
@@ -100,6 +100,7 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
       <li class="gend"><span class="gt"></span><span class="gdot"></span><span class="gtx"><b>${esc(B?B.n:r.to)}</b></span></li></ol></div>`}
   return ''}
 // the ideal days a place is part of, as links
+const gBase=u=>decodeURIComponent(String(u||'').split('/').pop()).replace(/^\d+px-/,'').toLowerCase();
 function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds.length?`<div class="gused"><span>Part of</span>${ds.map(d=>`<button data-act="gopen" data-g="d:${d.id}"><i style="background:${GTC[d.t]}"></i>${esc(d.n)}</button>`).join('')}</div>`:''}
 
 // ---- into the trip, only when asked ----

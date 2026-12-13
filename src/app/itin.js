@@ -120,8 +120,7 @@ function agendaView(days){let h='<div class="agenda2">';
     const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
       return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
     h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}"><div class="agh2" data-act="goday" data-d="${d}"><h3>${dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}, ${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})} ${dt.getUTCDate()}</h3><span>Day ${d}</span></div><div class="dsub" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${esc(dayLabel(d))}</div>
-      ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its):`<div class="dempty">${!c||c.open?`<button data-act="cityday" data-d="${d}">${ic('pin',13,2.2)} Choose a city</button>`:c.travel?`<button data-act="citycard" data-d="${d}">${ic('plane',13,2.2)} Flights and stops</button>`:`<button data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',13,2.2)} Find places in ${esc(c.name)}</button>`}</div>`}
-      ${dayExtras(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
+      ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
   return h+'</div>'}
 
 
