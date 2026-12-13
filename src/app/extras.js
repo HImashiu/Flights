@@ -3,14 +3,19 @@
 
 // ---- who has the app open right now, and what they have open (over the live connection, nothing stored) ----
 const HERE={};
-function hereSend(){if(typeof RT==='undefined'||!RT.joined||document.hidden)return;RT.send(RT.topic,'broadcast',{type:'broadcast',event:'here',payload:{who:ME,edit:UI.edit||null,at:Date.now()}})}
-function hereGot(p){if(!p||!p.who||p.who===ME)return;const was=HERE[p.who];HERE[p.who]={at:Date.now(),edit:p.edit};hereMark();
+function hereSend(){if(typeof RT==='undefined'||!RT.joined||document.hidden)return;RT.send(RT.topic,'broadcast',{type:'broadcast',event:'here',payload:{who:ME,edit:UI.edit||null,rp:UI.rp||null,at:Date.now()}})}
+function hereGot(p){if(!p||!p.who||p.who===ME)return;const was=HERE[p.who];HERE[p.who]={at:Date.now(),edit:p.edit,rp:p.rp||null};hereMark();
+  if(p.rp&&p.rp===UI.rp&&(!was||was.rp!==p.rp)){const r=T.routes&&T.routes[p.rp];if(r)toast(pname(p.who)+' is in '+r.n+' too · you both see each other’s changes')}
+  if((was&&was.rp||null)!==(p.rp||null)&&UI.rp&&typeof render==='function')syncRender();
   if(p.edit&&p.edit===UI.edit&&(!was||was.edit!==p.edit)){const i=T.items.find(x=>x.id===p.edit);if(i)toast(pname(p.who)+' has '+i.title+' open too')}}
 const hereNow=id=>id===ME||(HERE[id]&&Date.now()-HERE[id].at<50000);
 function hereMark(){$$('#avs .av').forEach(a=>{const p=T.people.find(x=>x.name===a.title);if(!p)return;const on=hereNow(p.id)&&p.id!==ME;a.classList.toggle('here',on);
-  const e=on&&HERE[p.id].edit&&T.items.find(x=>x.id===HERE[p.id].edit);a.dataset.t=on?(e?p.name+' is looking at '+e.title:p.name+' is here now'):''})}
+  const e=on&&HERE[p.id].edit&&T.items.find(x=>x.id===HERE[p.id].edit),rr=on&&HERE[p.id].rp&&T.routes&&T.routes[HERE[p.id].rp];
+  a.dataset.t=on?(e?p.name+' is looking at '+e.title:rr?p.name+' is in '+rr.n:p.name+' is here now'):''})}
+// the people who have this route plan open right now, for its header
+const rpHere=id=>T.people.filter(p=>p.id!==ME&&hereNow(p.id)&&HERE[p.id].rp===id);
 setInterval(()=>{hereSend();hereMark()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hereSend()});
-{let lastEdit=null;setInterval(()=>{if(UI.edit!==lastEdit){lastEdit=UI.edit;hereSend()}},1500)}
+{let lastEdit=null,lastRp=null;setInterval(()=>{if(UI.edit!==lastEdit||(UI.rp||null)!==lastRp){lastEdit=UI.edit;lastRp=UI.rp||null;hereSend()}},1500)}
 
 // ---- time zones: home and where each trip city is, for jet lag ----
 const TZH={Colombia:-5,China:8,'Hong Kong':8,Japan:9,France:1,Spain:1,Netherlands:1,'United Kingdom':0,Germany:1,'South Korea':9,Taiwan:8,Thailand:7,Singapore:8,'United States':-5,Mexico:-6};

@@ -49,6 +49,9 @@ svg{display:block}
 .hbtn:hover{background:#E9EAEC}
 .hdot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg-muted)}
 .avs{display:flex;cursor:pointer}.avs .av+.av{margin-left:-8px}
+/* in a route plan: who else has it open */
+.rphere{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted);white-space:nowrap}.rphere .avs{cursor:default}.rphere .av{outline:2px solid var(--bg)}
+@media (max-width:820px){.rphere .rpht{display:none}}
 .av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:var(--fw-bold);flex:none;box-shadow:0 0 0 2px var(--bg);user-select:none}
 
 /* ---------- category nav ---------- */

@@ -133,13 +133,20 @@ let saveTimer=null;
 // Each synced thing carries its own edit time, so a merge keeps the newer copy of every item, city list or
 // setting instead of trusting whichever whole trip was saved last. stampTrip() finds what changed since the
 // last save by comparing each part to what it was then.
-const STAMP_LISTS=['items','todos','drawings','notes','rpits'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK','covers','decided','plans','routes'];
+const STAMP_LISTS=['items','todos','drawings','notes','rpits'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK','covers','decided','plans'];
+// Route plans are several people's work at once: each plan keeps its own edit times, one per piece (its name, the order of
+// its cities, each city by name), in r.fu, so two people on the same plan both keep what they did (see rpMerge in share.js).
+function rpSnap(r){const m={};for(const [k,v] of Object.entries(r))if(k!=='u'&&k!=='fu'&&k!=='cs')m[k]=JSON.stringify(v);
+  m.order=JSON.stringify((r.cs||[]).map(c=>c.n));for(const c of r.cs||[])m['@'+c.n]=JSON.stringify(c);return m}
 let STAMPS=null;
 function stampSnap(t){const m=new Map();for(const k of STAMP_LISTS)for(const x of t[k]||[])if(x&&x.id){const{u,...r}=x;m.set(k+':'+x.id,JSON.stringify(r))}
-  for(const k of STAMP_KEYS)if(t[k]!==undefined)m.set('$'+k,JSON.stringify(t[k]));return m}
+  for(const k of STAMP_KEYS)if(t[k]!==undefined)m.set('$'+k,JSON.stringify(t[k]));
+  for(const [id,r] of Object.entries(t.routes||{}))if(r)m.set('route:'+id,rpSnap(r));return m}
 function stampTrip(){const now=Date.now(),snap=stampSnap(T);T.fu=T.fu||{};
   if(STAMPS){for(const k of STAMP_LISTS)for(const x of T[k]||[]){if(!x||!x.id)continue;const key=k+':'+x.id;if(STAMPS.get(key)!==snap.get(key))x.u=now}
-    for(const k of STAMP_KEYS){const key='$'+k;if(snap.has(key)&&STAMPS.get(key)!==snap.get(key))T.fu[k]=now}}
+    for(const k of STAMP_KEYS){const key='$'+k;if(snap.has(key)&&STAMPS.get(key)!==snap.get(key))T.fu[k]=now}
+    for(const [id,r] of Object.entries(T.routes||{})){if(!r)continue;const a=STAMPS.get('route:'+id)||{},b=snap.get('route:'+id);let ch=false;
+      for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(a[k]!==b[k]){(r.fu=r.fu||{})[k]=now;ch=true}if(ch)r.u=now}}
   STAMPS=snap}
 // after taking someone else's copy, what we hold now is the baseline (nothing here was edited on this phone)
 function stampReset(){STAMPS=stampSnap(T)}

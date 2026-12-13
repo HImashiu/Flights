@@ -35,7 +35,16 @@ const SYNC_CFG={url:'https://cuiutfjnqqoczwhvteyk.supabase.co',key:'sb_publishab
 // Deletions are remembered in T.gone: id -> time (positive = deleted, negative = brought back), so they reach every phone.
 // rpits: the stops planned in a route plan's cities, kept apart from items until the plan is on the trip
 const SYNC_LISTS=['items','todos','drawings','notes','rpits'];
-function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x=>x&&x.id&&s.add(x.id)));return s}
+function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x=>x&&x.id&&s.add(x.id)));Object.keys(t.routes||{}).forEach(id=>s.add(id));return s}
+// One route plan from two people: each piece (its name, the order of its cities, each city) from whoever changed it last.
+// A city one of them took out stays out unless the other changed it later. Pieces never stamped follow the copy saved last.
+function rpMerge(m,x,newer){const fm=m.fu||{},fx=x.fu||{},whole=winsU(x,m,newer),pick=k=>{const a=fx[k]||0,b=fm[k]||0;return (a||b)?a>b:whole};
+  const out={},fu={},st=k=>{const v=Math.max(fx[k]||0,fm[k]||0);if(v)fu[k]=v};
+  for(const k of new Set([...Object.keys(m),...Object.keys(x)]))if(k!=='u'&&k!=='fu'&&k!=='cs'){const t=pick(k)?x:m;if(t[k]!==undefined)out[k]=t[k];st(k)}
+  const cm=new Map((m.cs||[]).map(c=>[c.n,c])),cx=new Map((x.cs||[]).map(c=>[c.n,c])),keep=new Map();
+  for(const n of new Set([...cm.keys(),...cx.keys()])){const t=pick('@'+n)?cx:cm;if(t.has(n))keep.set(n,t.get(n));st('@'+n)}
+  const cs=[];for(const c of (pick('order')?x:m).cs||[])if(keep.has(c.n)){cs.push(keep.get(c.n));keep.delete(c.n)}for(const c of keep.values())cs.push(c);st('order');
+  out.cs=cs;if(Object.keys(fu).length)out.fu=fu;const u=Math.max(m.u||0,x.u||0);if(u)out.u=u;return out}
 function trackGone(){if(!SYNC.prev){SYNC.prev=syncIds(T);return}const now=syncIds(T);T.gone=T.gone||{};const t=Date.now();
   SYNC.prev.forEach(id=>{if(!now.has(id))T.gone[id]=t});now.forEach(id=>{if(T.gone[id]>0)T.gone[id]=-t});SYNC.prev=now}
 function syncSig(k,x){return k==='items'?[x.kind,x.title,x.city,x.dOff,x.t].join('|'):k==='todos'?[x.g,x.title].join('|'):null}
@@ -59,6 +68,12 @@ function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
       else if(k==='todos'){const d=win?{...m.done,...x.done}:{...x.done,...m.done};if(win)Object.assign(m,x);m.done=d}
       else if(win)Object.assign(m,x)}
     T[k]=mine.filter(x=>!dead(x.id))}
+  // route plans: plan by plan. A plan only one side has and nobody stamped yet (saved before plans were merged one by one)
+  // keeps the old rule: the copy whose plans changed last decides whether it is still there.
+  {const mine=Object.assign({},T.routes||{}),theirs=o.routes||{},oldW=winsK(o,'routes',newer);
+    for(const [id,x] of Object.entries(theirs)){if(!x)continue;const m=mine[id];if(m)mine[id]=rpMerge(m,x,newer);else if(x.u||oldW)mine[id]=x}
+    for(const id of Object.keys(mine))if(dead(id)||(!theirs[id]&&!mine[id].u&&oldW&&o.routes))delete mine[id];
+    if(T.routes||Object.keys(mine).length)T.routes=mine}
   T.fu=T.fu||{};
   for(const k of STAMP_KEYS)if(o[k]!==undefined&&winsK(o,k,newer)){T[k]=o[k];if(o.fu&&o.fu[k])T.fu[k]=o.fu[k]}
   const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
@@ -82,6 +97,9 @@ const RT={ws:null,ref:0,hb:null,joined:false,back:1000,topic:'realtime:trip-'+SY
     ws.onclose=()=>{clearInterval(RT.hb);RT.ws=null;RT.joined=false;setTimeout(()=>RT.start(),RT.back);RT.back=Math.min(RT.back*2,30000)}},
   send(topic,event,payload){const ws=RT.ws;if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++RT.ref)}))},
   nudge(){RT.send(RT.topic,'broadcast',{type:'broadcast',event:'changed',payload:{at:Date.now()}})}};
+// someone else's change arrives while you type (a route plan's name, a city search): the page redraws once you leave the field
+function syncRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest&&a.closest('#itin,#side,#ecard')){
+    if(!SYNC.later){SYNC.later=1;a.addEventListener('blur',()=>{SYNC.later=0;setTimeout(render,0)},{once:true})}return}render()}
 const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   async start(){if(!SYNC_CFG.url||!SYNC_CFG.key)return;SYNC.on=true;SYNC.prev=syncIds(T);
     const ahead=await SYNC.pull();if(ahead)SYNC.flush(true);
@@ -92,7 +110,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   // returns true when this phone has something the server lacks
   async pull(){if(!navigator.onLine)return false;SYNC.at=Date.now();try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
-      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')render();return ahead}
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1

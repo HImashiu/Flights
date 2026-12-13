@@ -42,4 +42,23 @@ ok(B.T.rpits.find(s=>s.id==='rs2').dOff===0,'moving a planned stop to another da
 // putting the plan on the trip: the stops leave rpits and come back as items, on every phone
 A.change(()=>{const st=A.T.rpits.filter(s=>s.rp==='R');A.T.rpits=A.T.rpits.filter(s=>s.rp!=='R');st.forEach(s=>A.T.items.push({id:'it_'+s.id,title:s.title,city:A.T.cities[2].id,dOff:0}))});push(A);push(B);
 ok(!B.T.rpits.length&&B.T.items.some(i=>i.id==='it_rs1')&&B.T.items.some(i=>i.id==='it_rs2'),'a plan put on the trip: its stops become items on the other phone too');
+// ---- route plans: several people on the same plan, and on different plans, at once
+A.change(()=>{A.T.routes={P1:{n:'Plan one',cs:[{n:'Beijing',k:3},{n:'Xi\'an',k:2}]},P2:{n:'Plan two',cs:[{n:'Osaka',k:2}]}}});push(A);push(B);
+ok(B.T.routes&&B.T.routes.P1&&B.T.routes.P2,'route plans reach the other phone');
+// A changes plan one's nights in Beijing and renames plan two; B, not synced yet, adds a city to plan one and changes Xi'an
+wait(5);A.change(()=>{A.T.routes.P1.cs[0].k=4;A.T.routes.P2.n='Kansai'});
+wait(5);B.change(()=>{B.T.routes.P1.cs.push({n:'Chengdu',k:2});B.T.routes.P1.cs[1].k=1});
+push(A);push(B);push(A);
+const r1=A.T.routes.P1,r1b=B.T.routes.P1,nm=r=>r.cs.map(c=>c.n+c.k).join(',');
+ok(nm(r1)==='Beijing4,Xi\'an1,Chengdu2'&&nm(r1b)===nm(r1),'same plan, different cities: both people\'s changes are kept ('+nm(r1)+')');
+ok(A.T.routes.P2.n==='Kansai'&&B.T.routes.P2.n==='Kansai','a rename on another plan is not undone by the other phone');
+// same piece on both: the later change wins everywhere
+wait(5);A.change(()=>{A.T.routes.P1.cs[0].k=5});wait(5);B.change(()=>{B.T.routes.P1.cs[0].k=6});push(A);push(B);push(A);
+ok(A.T.routes.P1.cs[0].k===6&&B.T.routes.P1.cs[0].k===6,'the same city on both: the later change wins on both phones');
+// A takes a city out while B renames the plan: the city stays out, the name changes
+wait(5);A.change(()=>{A.T.routes.P1.cs=A.T.routes.P1.cs.filter(c=>c.n!=='Chengdu')});wait(5);B.change(()=>{B.T.routes.P1.n='Silk road'});push(A);push(B);push(A);
+ok(!A.T.routes.P1.cs.some(c=>c.n==='Chengdu')&&!B.T.routes.P1.cs.some(c=>c.n==='Chengdu')&&A.T.routes.P1.n==='Silk road','a city taken out stays out while the other renames the plan');
+// a plan deleted on one phone does not come back from the other
+wait(5);A.change(()=>{const r={...A.T.routes};delete r.P2;A.T.routes=r});push(A);wait(5);B.change(()=>{B.T.routes.P1.cs[0].k=2});push(B);push(A);
+ok(!A.T.routes.P2&&!B.T.routes.P2&&A.T.routes.P1.cs[0].k===2,'a deleted plan stays deleted while the other phone keeps editing');
 process.exit(fails?1:0);

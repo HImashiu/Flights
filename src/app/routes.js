@@ -35,6 +35,9 @@ function rpSugg(r,from){const last=r.cs.length?r.cs[r.cs.length-1]:from?{n:rpFro
   return KNOWN_CITIES.filter(k=>!have.has(k[0])&&k[0]!==last.n&&!k[0].includes(' · ')).map(k=>({n:k[0],co:k[1],lat:k[2],lon:k[3],d:km(last,{lat:k[2],lon:k[3]})}))
     .filter(k=>k.d<2500&&rpImg(k.n,250)).sort((a,b)=>a.d-b.d).slice(0,4)
     .map(k=>{const l=rpLeg(last.n,k.n);return {...k,s:l?`Train from ${last.n} · ${durTxt(l.min)}`:k.d<160?`Next to ${last.n}`:`${Math.round(k.d/10)*10} km from ${last.n}`}})}
+// who else has this plan open right now: their faces and names; what each of you changes reaches the other in a moment
+function rpHereH(r){const ps=typeof rpHere==='function'?rpHere(r.id):[];if(!ps.length)return '';const nm=ps.map(p=>p.name);
+  return `<span class="rphere" title="${esc(nm.join(', '))} · you see each other’s changes as you make them"><span class="avs">${ps.map(p=>av(p.id,22)).join('')}</span><span class="rpht">${esc(nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1]+' are here':nm[0]+' is here')}</span></span>`}
 function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='function')gdLoad();
   const N=rpN(r),cols=rpCols(r),{d0,blk,off}=rpWhere(r),open=blk?blk.n:0,n=Math.max(open,off+N,1),free=Math.max(0,open-off-N),from=rpFrom(d0||(blk&&blk.a)||1);
   const sel=r.cs.length?clamp(UI.rpSel??0,0,r.cs.length-1):null,a0=d0!=null?d0:blk?blk.a:null,phone=innerWidth<=820;
@@ -67,7 +70,7 @@ function rpEditor(){const r=rpCur();if(!r)return '';if(!GD&&typeof gdLoad==='fun
   const sub=r.cs.length?`${r.cs.length} cit${r.cs.length>1?'ies':'y'} · ${phone?'drag a line':'drag an edge'} to change the nights`:'Cities and nights now, the dates later';
   const fit=open?`<span class="refit"><span><b>${N}</b> of ${open} open days</span><span class="rebar">${r.cs.map((c,i)=>`<span style="flex:${c.k};background:${cols[i]}"></span>`).join('')}${free||off?`<span class="free" style="flex:${free+off}"></span>`:''}</span></span>`:'';
   return `<div class="igrab" aria-label="Pull down to close"><i></i></div>
-<div class="rehd"><button class="ib" data-act="rpback" aria-label="Back to the route">${ic('chevl',16,2.4)}</button><div class="retl"><input data-rpn="${r.id}" value="${esc(r.n)}" aria-label="Name of the route plan"><small>${sub}</small></div>${fit}<button class="pri sm" data-act="rpback">Done</button></div>
+<div class="rehd"><button class="ib" data-act="rpback" aria-label="Back to the route">${ic('chevl',16,2.4)}</button><div class="retl"><input data-rpn="${r.id}" value="${esc(r.n)}" aria-label="Name of the route plan"><small>${sub}</small></div>${rpHereH(r)}${fit}<button class="pri sm" data-act="rpback">Done</button></div>
 <div class="ibody rebody"><div class="re3">${bar}${pick}${sel!=null?rpCityPlan(r,sel):''}${sugg}${find}${when}<div class="plfoot"><button class="ghostb dang" data-act="rpdel">Delete the route plan</button></div></div></div>`}
 // the open days as a little calendar, a week to a row: tap the first day; the stretch the plan fills shows at once,
 // each night in its city's colour; days it cannot start on are faded
