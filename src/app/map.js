@@ -200,7 +200,7 @@ function mapKey(){const{sv,fold,...ui}=UI;return JSON.stringify([ui,T.cities,T.i
 function drawMapLazy(){const k=mapKey();if(k===MAP.lastKey)return;drawMap();MAP.lastKey=k}
 function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
-  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1);MAP.el.style.setProperty('--ms',MS.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
+  const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1),MT=Math.max(MS,.9);MAP.el.style.setProperty('--ms',MS.toFixed(3));MAP.el.style.setProperty('--mt',MT.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
@@ -246,7 +246,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(far(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;far([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
       if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat);svg+=tunnelLine(pathD(octi(pc,pn,true)),FLIGHTC,LW*.8)}
-      if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MS,o16=16*MS,h26=26*MS;
+      if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MT,o16=16*MS,h26=26*MT;
         svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
         html+=`<span class="btag l" style="top:${pc[1]}px;left:${pc[0]}px;opacity:${legF.toFixed(2)}" data-t="${pc[0].toFixed(1)},${pc[1].toFixed(1)},${(9*MS).toFixed(1)}" data-open="flights"><i>${day}</i><b>${esc(c.name)}</b></span>`}
@@ -259,7 +259,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(bogOn){const g=Math.atan2(e[1]-f[1],e[0]-f[0]),nx=-Math.sin(g)*LW*1.3,ny=Math.cos(g)*LW*1.3;
         svg+=`<path d="M${(e[0]-nx).toFixed(1)} ${(e[1]-ny).toFixed(1)}L${(e[0]+nx).toFixed(1)} ${(e[1]+ny).toFixed(1)}" stroke="${FLIGHTC}" stroke-width="${LW}" stroke-linecap="square"/>`}
       const day=side==='l'?fmtDay(1,{day:'numeric',month:'short'}):fmtDay(tripDays(),{day:'numeric',month:'short'});
-      const bw=(day.length*6.6+64)*MS,o16=16*MS,h26=26*MS;let ts=e[0]>Math.max(W*.7,W-bw/2-12)?'r':e[0]<Math.min(W*.3,bw/2+120)?'q':'l';const br=ts==='l'?[e[0]-bw/2,e[1]-o16-h26,e[0]+bw/2,e[1]-o16]:ts==='r'?[e[0]-bw+6,e[1]-o16-h26,e[0]+6,e[1]-o16]:[e[0]-6,e[1]-o16-h26,e[0]-6+bw,e[1]-o16];
+      const bw=(day.length*6.6+64)*MT,o16=16*MS,h26=26*MT;let ts=e[0]>Math.max(W*.7,W-bw/2-12)?'r':e[0]<Math.min(W*.3,bw/2+120)?'q':'l';const br=ts==='l'?[e[0]-bw/2,e[1]-o16-h26,e[0]+bw/2,e[1]-o16]:ts==='r'?[e[0]-bw+6,e[1]-o16-h26,e[0]+6,e[1]-o16]:[e[0]-6,e[1]-o16-h26,e[0]-6+bw,e[1]-o16];
       // never on top of the end station's own tag: slide back along the line until clear, or leave it out
       const hitE=r=>ENDB&&r[0]<ENDB[2]&&r[2]>ENDB[0]&&r[1]<ENDB[3]&&r[3]>ENDB[1];
       if(hitE(br)){const RQ=[...Q].reverse(),ix=RQ.findIndex(q=>Math.hypot(q[0]-e[0],q[1]-e[1])<1);let ok=false;
@@ -268,7 +268,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         for(const p of pts){if(!io(p))continue;const r2=[p[0]-bw/2,p[1]-o16-h26,p[0]+bw/2,p[1]-o16];if(!hitE(r2)&&!hitE([p[0]-8,p[1]-8,p[0]+8,p[1]+8])){e=p;br.splice(0,4,...r2);ok=true}}
         if(!ok)continue;ts='l'}
       LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
-      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b></span>`}}
+      html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><i>${day}</i><b>Bogotá</b>${bogOn?'':`<span class="bdir" style="rotate:${(Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI).toFixed(0)}deg">${ic('chev',12,2.8)}</span>`}</span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
   if(legF<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${legF.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
@@ -284,7 +284,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     const name=cs.length>1?(cs.every(o=>o.country===c.country)&&c.country!=='China'?c.country:cs.map(o=>o.name.split(' · ')[0]).join(' + ')):c.name.replace(' · ','–');
     const s0=st[c.id],last=cs[cs.length-1],e0=st[last.id]+last.nights,sub=fmtSpan(s0,e0);
     const nums=`<i>${sub}</i>`;
-    const w=(sub.length*6.6+name.length*7+30)*MS,h=26*MS;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
+    const w=(sub.length*6.6+name.length*7+30)*MT,h=26*MT;const act=cs.length>1?`data-zoomto="${cs.map(c=>c.id).join(',')}"`:`data-city="${c.id}"`;
     const today=UI.day&&cs.some(o=>UI.day>=st[o.id]&&UI.day<st[o.id]+Math.max(1,o.nights)),jp=c.country==='Japan';
     pins+=`<span class="stn${today?' now':''}" style="left:${x}px;top:${y}px;--pc:${c.color}" ${act}><svg width="${(30*MS).toFixed(1)}" height="${(30*MS).toFixed(1)}" viewBox="-15 -15 30 30">${today?`<circle r="13.5" fill="none" stroke="${c.color}" stroke-width="3" opacity=".5"/>`:''}${cs.length>1?`<rect x="-11.5" y="-7.6" width="23" height="15.2" rx="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`:jp?'<path d="M0 -8.6L8.6 6.4H-8.6Z" fill="#fff" stroke="'+INK+'" stroke-width="3.6" stroke-linejoin="round"/>':`<circle r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`}</svg></span>`;
     // beside the station first, then above or below, then off a corner; every spot keeps 4 px clear of the others
@@ -295,7 +295,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       ['sr',[x+A,y-dg2-h/2,x+A+w,y-dg2+h/2],-dg2],['sr',[x+A,y+dg2-h/2,x+A+w,y+dg2+h/2],dg2],['sl',[x-A-w,y-dg2-h/2,x-A,y-dg2+h/2],-dg2],['sl',[x-A-w,y+dg2-h/2,x-A,y+dg2+h/2],dg2]]){if(free(m4(r))){side=[sd,r,dy];break}}
     const rad=(today?13:9)*MS;
     if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}<b>${esc(name)}</b></span>`}
-    else{const mw=(sub.length*6.6+16)*MS,A=14*MS,H=13*MS,U=42*MS,cands=[['sr',[x+A,y-H,x+A+mw,y+H]],['sl',[x-A-mw,y-H,x-A,y+H]],['up',[x-mw/2,y-U,x+mw/2,y-A]],['bl',[x-mw/2,y+A,x+mw/2,y+U]]];
+    else{const mw=(sub.length*6.6+16)*MT,A=14*MS,H=13*MT,U=42*MS,cands=[['sr',[x+A,y-H,x+A+mw,y+H]],['sl',[x-A-mw,y-H,x-A,y+H]],['up',[x-mw/2,y-U,x+mw/2,y-A]],['bl',[x-mw/2,y+A,x+mw/2,y+U]]];
       const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
       labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}</span>`}
 }

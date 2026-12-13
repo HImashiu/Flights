@@ -33,7 +33,7 @@ const DOCKI={b:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 function exHead(cs,C){const n=c=>GD?GD.places.filter(p=>(GD.C[p.c]||{}).co===c).length:(EXD&&EXD.countries[c]||[]).length;
   const g=UI.xg||'',dock=gDockBtns();
   return `<div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${n(c)}</small></button>`).join('')}</div>${dock}${exShut()}</div>
-  <div class="gchips">${gTops(C).length?`<button class="${g==='@top'?'on':''} all" data-act="gc" data-k="@top">${ic('star',15,2.2)}Top ${gTops(C).length} cities</button>`:''}${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
+  <div class="gchips${g&&g!=='@top'&&!UI.xcm?' hide':''}${UI.xcm?' open':''}">${gTops(C).length?`<button class="${g==='@top'?'on':''} all" data-act="gc" data-k="@top">${ic('star',15,2.2)}Top ${gTops(C).length} cities</button>`:''}${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
     <button class="${g?'':'on'} all" data-act="gc" data-k="">${ic('grid',15,2.2)}All of ${esc(C)}</button></div>`}
 function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-label="Where Explore sits"><button class="${gDock()?'':'on'}" data-act="xdock" data-k="" aria-label="Below the map" title="Below the map">${DOCKI.b}</button><button class="${gDock()?'on':''}" data-act="xdock" data-k="side" aria-label="At the side" title="At the side">${DOCKI.s}</button></div>`:'';}
 
@@ -46,9 +46,9 @@ function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNea
   const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:[];
   if(UI.xk!=='all'&&!kinds.some(([k])=>k===UI.xk))UI.xk='all';const F=UI.xk||'all';
   const shown=F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k)===F);
-  return `<div class="gcity"><div class="gct"><h2>${esc(c.n)}</h2>${trip}</div><p>${esc(c.y)}</p>${typeof wxLine==='function'?wxLine(c):''}</div>${T0==='places'?dMissing(c,L):''}
-  <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}<small>${L[k].length}</small></button>`).join('')}</div>
-  ${kinds.length>1?`<div class="xchips">${[['all','All'],...kinds].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="gk" data-k="${k}">${esc(n)}</button>`).join('')}</div>`:''}
+  return `<div class="gcity"><div class="gct"><h2><button class="gcsel" data-act="gcmenu" aria-expanded="${!!UI.xcm}" title="Another city">${esc(c.n)}${ic('down',18,2.4)}</button></h2>${trip}</div><p class="gdesc${UI.xmore?' open':''}" data-act="gmore" title="${UI.xmore?'Less':'More'}">${esc(c.y)}</p>${typeof wxLine==='function'?wxLine(c):''}</div>${T0==='places'?dMissing(c,L):''}
+  <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}<small>${L[k].length}</small></button>`).join('')}${kinds.length>1?`<button class="gflt${UI.xfo||F!=='all'?' on':''}" data-act="gfo" aria-expanded="${!!(UI.xfo||F!=='all')}">${ic('sel',14,2.2)}${F==='all'?'Filter':esc((kinds.find(([k])=>k===F)||[,''])[1])}</button>`:''}</div>
+  ${kinds.length>1&&(UI.xfo||F!=='all')?`<div class="xchips">${[['all','All'],...kinds].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="gk" data-k="${k}">${esc(n)}</button>`).join('')}</div>`:''}
   <div class="ggrid g${T0}">${shown.map(T0==='days'?gDayCard:T0==='routes'?gRouteCard:gPlaceCard).join('')}</div>
   <div class="xsrc">Picked by hand · photos from Wikipedia and Wikimedia Commons</div>`}
 function gMos(ps){ps=ps.filter(p=>p&&p.img).slice(0,4);if(!ps.length)return `<span class="gmos n0"></span>`;
@@ -175,9 +175,12 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
     if(c&&c.closest('#xview')){set(c.dataset.gh||c.dataset.g)}else if(UI.xh&&!e.target.closest('#ov'))set(null)})})();
 
 Object.assign(ACT,{
-  gc:t=>{UI.xg=t.dataset.k;UI.xd=null;UI.xh=null;UI.xo=null;UI.xk='all';renderExplore();$('#xview .xsc').scrollTop=0;drawMap();if(UI.xg)gFit();else exFit()},
+  gc:t=>{UI.xg=t.dataset.k;UI.xcm=0;UI.xmore=0;UI.xfo=0;UI.xd=null;UI.xh=null;UI.xo=null;UI.xk='all';renderExplore();$('#xview .xsc').scrollTop=0;drawMap();if(UI.xg)gFit();else exFit()},
   gt:t=>{UI.xt=t.dataset.k;UI.xk='all';UI.xd=null;renderExplore();drawMap();gFit()},
-  gk:t=>{UI.xk=t.dataset.k;renderExplore();drawMap()},
+  gk:t=>{UI.xk=t.dataset.k;if(UI.xk==='all')UI.xfo=0;renderExplore();drawMap()},
+  gfo:()=>{if(UI.xk&&UI.xk!=='all'){UI.xk='all';UI.xfo=0}else UI.xfo=!UI.xfo;renderExplore();drawMap()},
+  gcmenu:()=>{UI.xcm=!UI.xcm;renderExplore()},
+  gmore:()=>{UI.xmore=!UI.xmore;renderExplore()},
   gopen:t=>{const g=t.dataset.g;if(!g||!GD)return;if(t.closest('#ov')&&g[0]==='p'&&UI.xd===g)return;UI.xd=g;UI.xh=null;if(XS.snap==='low'&&!gDock())XS.snap='mid',exPlace(true);gShow();gFit();drawMap();if(g[0]==='p'){const p=GD.P[g.slice(2)];if(p&&p.wt&&!p.g)gGal(p)}},
   gback:()=>{UI.xd=null;gShow();gFit();drawMap()},
   gsave:t=>{const p=GD&&GD.P[t.dataset.g];if(p)gSave(p)},

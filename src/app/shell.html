@@ -14,19 +14,13 @@ __CSS__
 <body>
 <div id="app">
   <header class="top">
-    <div class="tleft"><div class="ttl" id="ttl"></div><div class="segs" id="vseg"><button data-view="map">Map</button><button data-view="photos">Photos</button></div></div>
-    <div class="pill" role="group" aria-label="Trip">
-      <button class="pmin" data-act="pillopen" id="pMin" aria-label="Where, when and who"></button>
-      <button class="sbtn" data-act="where"><div>Where</div><div id="pWhere"></div></button><span class="pdiv"></span>
-      <button class="sbtn" data-act="when"><div>When</div><div id="pWhen"></div></button><span class="pdiv"></span>
-      <button class="sbtn" data-act="who"><div>Who</div><div id="pWho"></div></button>
-      <button class="go" data-act="search" aria-label="Search the trip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
-    </div>
+    <div class="tleft"><div class="ttl" id="ttl"></div><div class="segs" id="vseg"><button data-view="map">Map</button><button data-view="explore">Explore</button><button data-view="photos">Photos</button></div></div>
+    <button class="pill" data-act="search" aria-label="Search the trip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span id="pMin">Search the trip</span></button>
     <div class="tright">
       <button class="hbtn" data-act="todo" title="To-dos" id="hTodo"></button>
       <button class="hbtn" data-act="talk" title="Votes and chat" id="hTalk"></button>
       <button class="hbtn" data-act="settings" title="Trip settings" id="hSet"></button>
-      <button class="ghostb" data-act="share" id="bShare"></button><button class="ghostb" data-act="sheet" id="bSheet"></button>
+      <button class="ghostb" data-act="share" id="bShare"></button><button class="ghostb hide" data-act="sheet" id="bSheet"></button>
       <div class="avs" id="avs" data-act="people" title="Who’s going · share"></div>
     </div>
   </header>
@@ -45,7 +39,7 @@ __CSS__
   </div>
   <div class="card menu hide" id="menu">
     <div class="qa">
-      <div class="qin"><input id="qain" placeholder="Type anything: “Hotpot 120 CNY D5 19:00”, a link…" aria-label="Quick add"><button class="qmic" data-act="voice" aria-label="Say it" id="bMic"></button></div>
+      <div class="qin"><input id="qain" placeholder="Type anything: “Hotpot 120 CNY Tue 6 19:00”, a link…" aria-label="Quick add"><button class="qmic" data-act="voice" aria-label="Say it" id="bMic"></button></div>
       <div class="qto" id="qto"></div>
     </div>
     <div id="mrows"></div>

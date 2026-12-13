@@ -42,9 +42,11 @@ function onTheWay(d){if(!GD){gdLoad();return []}const stops=T.items.filter(i=>da
   const used=T.items.map(i=>words(i.title)),seen=[];
   return GD.places.filter(p=>p.k!=='hotel'&&!gIn(p)&&!have.some(h=>{const n=nm(p.n);return n.length>3&&(h.includes(n)||n.includes(h))})&&![...words(p.n)].some(w=>used.some(u=>u.has(w)))).map(p=>[p,Math.min(...stops.map(s=>km(gLL(p),s)))]).filter(([,k])=>k>=.05&&k<=1.2).sort((a,b)=>a[1]-b[1])
     .filter(([p])=>{const w=words(p.n);if([...w].some(x=>seen.includes(x)))return false;seen.push(...w);return true}).slice(0,8)}
+// the weather and the jet lag, said once: the weather on the day you arrive in a city, the jet lag on the first day it shows (after that the day's own warnings say when a stop falls in your night)
+function dayTiles(d){const c=cityOnDay(d),pv=d>1?cityOnDay(d-1):null,lag=jetLag(d),w=c&&!c.travel&&!c.open&&pv!==c?wxOf(c.name):null,lg=lag&&(d===1||!jetLag(d-1))?lag:0;
+  return w||lg?`<div class="dtiles">${w?`<div class="dtile"><span>${ic('sun',15,2.2)}<b>${w[0]}°</b></span><small>Typical July in ${esc(c.name.split(' · ')[0])} · rain on ${w[1]} of 31 days</small></div>`:''}${lg?`<div class="dtile"><span>${ic('clock',15,2.2)}<b>${lg} h</b></span><small>Jet lag · your body is that far behind</small></div>`:''}</div>`:''}
 function dayExtras(d){return `<div class="dx">${dayExtras0(d)}</div>`}
-function dayExtras0(d){const ck=dayCheck(d),c=cityOnDay(d),lag=jetLag(d),w=c&&!c.travel&&!c.open?wxOf(c.name):null,ow=onTheWay(d);let h='';
-  if(w||lag)h+=`<div class="dtiles">${w?`<div class="dtile"><span>${ic('sun',15,2.2)}<b>${w[0]}°</b></span><small>Typical July · rain on ${w[1]} of 31 days</small></div>`:''}${lag?`<div class="dtile"><span>${ic('clock',15,2.2)}<b>${lag} h</b></span><small>Jet lag · your body is that far behind</small></div>`:''}</div>`;
+function dayExtras0(d){const ck=dayCheck(d),ow=onTheWay(d);let h=dayTiles(d);
   if(ck.length)h+=`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`;
   if(ow.length)h+=`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>wayChip(p,d,k<.15?'next door':Math.max(2,Math.round(k*14))+' min')).join('')}</div>`;
   return h}

@@ -40,7 +40,7 @@ function renderExplore(){const el=$('#xview');if(!el)return;document.body.classL
   if(!GD||(!EXD&&UI.xg==='')){sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
   const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+UI.xdock+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
   if(UI.xg===undefined||(UI.xg&&UI.xg!=='@top'&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
-  if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+key+'|'+dSig();
+  if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+(UI.xcm?1:0)+(UI.xfo?1:0)+(UI.xmore?1:0)+'|'+key+'|'+dSig();
     if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${UI.xg==='@top'?gTopPage(C):gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}watchSeen();return}
   if(el.dataset.k!==key||!sc.querySelector('.xpage')){
     const all=EXD.countries[C]||[],list=exList();
@@ -100,7 +100,7 @@ function exFly(p){if(!MAP.el)return;const F=exFree(),z=clamp(Math.max(MAP.z,13.2
 function exFit(){if(!EXD||!MAP.el||!exOn())return;if(UI.xg)return gFit();const L=exList().slice(0,30);if(L.length)fitFree(L.map(p=>[p.lat,p.lon]),14)}
 
 Object.assign(ACT,{
-  explore:()=>{UI.ex=!exOn();UI.view='map';UI.xo=null;UI.xd=null;UI.xh=null;if(UI.ex&&innerWidth>820){UI.cityView=null;UI.sheet=false;UI.panel=null}render();if(UI.ex)setTimeout(exFit,60)},
+  explore:()=>{UI.ex=!exOn();UI.view='map';UI.xo=null;UI.xd=null;UI.xh=null;if(UI.ex&&innerWidth>820){UI.cityView=null;UI.sheet=false;UI.panel=null}UI._fd=null;render();if(UI.ex)setTimeout(exFit,60);else if(!UI.open&&typeof fitTrip==='function')setTimeout(fitTrip,60)},
   xc:t=>{UI.xc=t.dataset.k;UI.xo=null;UI.xd=null;UI.xg=gDefault(UI.xc);renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit();if(typeof slideInds==='function')requestAnimationFrame(slideInds)},
   xf:t=>{UI.xf=t.dataset.k;UI.xo=null;renderExplore();$('#xview .xsc').scrollTop=0;drawMap();exFit()},
   xopen:t=>{const p=exFind(t.dataset.xt);if(!p)return;UI.xo=p.t;if(XS.snap!=='mid'&&!gDock())exSnapTo('mid');exShow();exFly(p);drawMap()},

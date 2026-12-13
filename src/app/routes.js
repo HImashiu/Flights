@@ -83,11 +83,12 @@ function rpMap(){if(!MAP.ov)return;MAP.ov.querySelectorAll('.rpx').forEach(e=>e.
     h+=`<span class="rpx phm one rpp" style="left:${x}px;top:${y}px" data-act="rpsel" data-i="${i}" title="${esc(c.n)} · ${rpNights(c.k)}"><span class="phb">${ph?`<img src="${esc(ph)}" alt="">`:''}</span><span class="phn" style="background:${cols[i]}">${c.k}</span></span>`});
   MAP.ov.insertAdjacentHTML('beforeend',h)}
 function rpFrame(){const r=rpCur();if(!r||!r.cs.length||UI.view!=='map'||typeof fitMap!=='function')return;const {d0,blk}=rpWhere(r),from=rpFrom(d0||(blk&&blk.a)||1);
-  const xs=[...(from?[from]:[]),...r.cs].filter(c=>c.lat!=null).map(c=>wxy(c.lon,c.lat));if(!xs.length)return;
-  // frame it in the band of map left between the top bar and the sheet
-  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,bt=(ph?130:90)-mr.top+40,bb=(it&&!it.classList.contains('hide')?it.getBoundingClientRect().top:innerHeight-90)-mr.top-24;
+  bandFit([...(from?[from]:[]),...r.cs])}
+// frame places in the band of map left between the top bar and the sheet; one place alone opens at street level (max zoom 14)
+function bandFit(ps,zmax=8){const xs=ps.filter(c=>c&&c.lat!=null).map(c=>wxy(c.lon,c.lat));if(!xs.length||!MAP.el)return;
+  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,bt=(ph?130:90)-mr.top+40,bb=(it&&!it.classList.contains('hide')?it.getBoundingClientRect().top:innerHeight-90)-mr.top-48;
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
-  const W2=clamp(Math.min((bb-bt)/Math.max(y1-y0,1e-6),(mr.width-(ph?60:240))/Math.max(x1-x0,1e-6)),600,256*Math.pow(2,8));
+  const W2=clamp(Math.min((bb-bt)/Math.max(y1-y0,1e-6),(mr.width-(ph?60:240))/Math.max(x1-x0,1e-6)),600,256*Math.pow(2,zmax));
   MAP.z=Math.log2(W2/256);MAP.cx=(x0+x1)/2;MAP.cy=(y0+y1)/2+(mr.height/2-(bt+bb)/2)/W2;drawMap()}
 
 // ---------- changes ----------

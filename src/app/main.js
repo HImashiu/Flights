@@ -26,17 +26,14 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
   $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
 }
 function renderHeader(){const n=tripDays();
-  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span>${tripSpan(n)} · ${n} days</span>`;
-  const cs=T.cities.filter(c=>!c.travel);const countries=[...new Set(cs.map(c=>c.country))].join(' + ');
-  $('#pWhere').textContent=countries||'Add a city';$('#pWhen').textContent=fmtDay(1,{day:'numeric',month:'short'})+' – '+fmtDay(n,{day:'numeric',month:'short'});
-  $('#pWho').textContent=T.people.length+' travellers'+(T.maybe&&T.people.length<4?' · maybe a 4th':'');
-  $('#pMin').textContent=[countries||'Add a city',fmtSpan(1,n),T.people.length+' travellers'].join(' · ');
+  $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span data-act="when" title="Change the dates">${tripSpan(n)} · ${n} days</span>`;
+  $('#pMin').textContent='Search '+T.items.length+' things in the trip';
   const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
   $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
   const unseen=T.activity.filter(a=>a.by!==ME&&a.at>(T.seen[ME]||0)).length;
   $('#hTalk').innerHTML=ic('chat',16,2.2)+(unseen?'<i class="hdot"></i>':'');
   $('#avs').innerHTML=T.people.map(p=>av(p.id,32)).join('');
-  $$('#vseg button').forEach(b=>b.classList.toggle('on',b.dataset.view===UI.view));
+  const exv=!!UI.ex&&UI.view==='map';$$('#vseg button').forEach(b=>b.classList.toggle('on',b.dataset.view==='explore'?exv:b.dataset.view===UI.view&&!exv));
   $('#bSheet').classList.toggle('on',!!UI.sheet&&!UI.panel);
 }
 const CATS=[['All','grid'],['Flights','plane'],['Trains','train'],['Rides','taxi'],['Stays','bed'],['Food','food'],['Sights','sight'],['Photos','cam'],['Ideas','idea']];
@@ -46,8 +43,7 @@ function tripSpan(n){const w={weekday:'short',day:'numeric'},m={month:'short'},y
 // the category row lives in the map style menu, so the map keeps the height it used to take
 function renderNav(){const e=$('#cats');if(e)e.innerHTML=navHTML()}
 function navHTML(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
-  return CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('')+
-   `<button class="cat ${UI.ex&&UI.view==='map'?'on':''}" data-act="explore"><span class="ci">${ic('globe',22,1.6)}</span>Explore</button>`;
+  return CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('');
 }
 const DRAW=['pen','route','area','text','note'];
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
@@ -59,7 +55,7 @@ function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
   $('#menu').classList.toggle('hide',!UI.menu);$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
   if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
-    $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':'Day '+d}</button>`).join('')}
+    $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`).join('')}
   if(UI.layers)$('#lpop').innerHTML=`<div class="mlbl">Show</div><div class="lcats" id="cats">${navHTML()}</div><div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
     `<div class="swr" data-act="fit">${ic('globe',14)} Show the whole trip</div><div class="swr" data-act="cleardraw">${ic('trash',14)} Clear my drawings</div>`;
 }
@@ -116,7 +112,7 @@ function onClick(e){if(!e.synthetic&&Date.now()-(window.PINTAP||0)<700&&e.target
   if(d.wp&&!d.act){const p=nearById(d.wp);if(!p)return;NEAR.sel=p.id;const [x,y]=scr(p.lon,p.lat);openCard('wp',p.id,x,y);drawMap();return}
   if(d.zoomto){const cs=d.zoomto.split(',').map(cityById).filter(Boolean);fitMap(cs.map(c=>[c.lon,c.lat]),Math.min(innerWidth,innerHeight)/3);return}
   if(d.cat){UI.cat=d.cat;if(innerWidth>820){UI.ex=0;if(d.cat==='Flights'){openPanel('flights');return}if(UI.panel==='flights')UI.panel=null}render();return}
-  if(d.view){UI.view=d.view;UI.cityView=null;render();return}
+  if(d.view){const exv=!!UI.ex&&UI.view==='map';if(d.view==='explore'){if(!exv)ACT.explore();return}if(exv&&d.view==='map'){ACT.explore();return}UI.view=d.view;UI.ex=0;UI.cityView=null;render();return}
   if(d.tab){UI.tab=d.tab;mobileTab();return}
   if(d.tool){UI.draw=false;if(d.tool==='cam'){openPanel('photo');renderTools();return}MAP.tool=MAP.tool===d.tool?'sel':d.tool;renderTools();if(MAP.tool!=='sel')toast(TOOLS.find(x=>x[0]===d.tool)[2]+': '+(['pen','route','area'].includes(d.tool)?'drag on the map':'click on the map'));return}
   if(d.layer){LAYERS[d.layer]=!LAYERS[d.layer];renderTools();drawMap();return}
@@ -134,7 +130,6 @@ const ACT={
   undo:()=>undo(),
   menu:()=>{UI.menu=!UI.menu;UI.layers=false;UI.draw=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
   drawmenu:()=>{UI.draw=!UI.draw;UI.layers=false;UI.menu=false;renderTools();const b=$('#bDraw'),p=$('#dpop');if(b&&p){const r=b.getBoundingClientRect(),o=(p.offsetParent||document.body).getBoundingClientRect();p.style.top=(r.top-o.top-8)+'px';p.style.left=(r.right-o.left+14)+'px'}},
-  pillopen:()=>{const p=$('.pill');p.classList.add('open');const s=p.querySelector('.sbtn');if(s)s.focus()},
   layers:()=>{UI.layers=!UI.layers;UI.menu=false;UI.draw=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right+10+lp.offsetWidth>innerWidth?r.left-o.left-10-lp.offsetWidth:r.right-o.left+10)+'px'}},
   fit:()=>fitTrip(),
   mstyle:t=>{LAYERS.plain=t.dataset.v==='1';$('#map').classList.toggle('plain',LAYERS.plain);renderTools()},
@@ -159,12 +154,13 @@ function fitTrip(){const pts=T.cities.filter(c=>!c.travel).map(c=>[c.lon,c.lat])
 // quick add: "Lunch 120 CNY D3", a link, or plain text -> an idea on the chosen day
 function quickAdd(text){text=text.trim();if(!text)return;{const m=text.match(URLRX);if(m&&text.replace(m[0],'').trim().length<40){addLink(m[0],{text:text.replace(m[0],'').trim()});return}}const it={id:uid(),kind:'idea',title:text,city:null,dOff:null,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
   const url=text.match(/https?:\/\/\S+/);if(url){it.link=url[0];it.title=text.replace(url[0],'').trim()||new URL(url[0]).hostname.replace(/^www\./,'');if(/booking|airbnb|trip\.com|agoda|hotel/i.test(url[0]))it.kind='stay'}
-  const dm=text.match(/\b(?:d|day|d[ií]a)\s?(\d{1,2})\b/i);let day=UI.qaDay;if(dm){day=+dm[1];it.title=it.title.replace(dm[0],'').trim()}
+  const dm=text.match(/\b(?:d|day|d[ií]a)\s?(\d{1,2})\b/i),wm=text.match(/\b(?:mon|tue|wed|thu|fri|sat|sun|lun|mar|mi[eé]|jue|vie|s[aá]b|dom)[a-z]*\.?\s+(\d{1,2})\b|\b(\d{1,2})\s+(?:jul|aug|ago|jun)[a-z]*\b/i);let day=UI.qaDay;
+  if(wm){const n=+(wm[1]||wm[2]);for(let d=1;d<=tripDays();d++)if(+fmtDay(d,{day:'numeric'})===n){day=d;break}it.title=it.title.replace(wm[0],'').trim()}else if(dm){day=+dm[1];it.title=it.title.replace(dm[0],'').trim()}
   const tm=text.match(/\b(\d{1,2}):(\d{2})\b/);if(tm){it.t=tm[0];it.title=it.title.replace(tm[0],'').trim()}
   const pm=it.title.match(/(\d[\d.,]*\s?(?:k|m|mil)?\s?(?:cop|cny|rmb|yuan|jpy|yen|usd|eur|¥|\$|€)?)\s*$/i);if(pm&&/\d/.test(pm[1])){const p=parseAmt(pm[1]);if(p!=null){if(typeof p==='object'){it.price=p.v;it.cur=p.cur}else it.price=p;it.title=it.title.slice(0,pm.index).trim()}}
   it.kind=it.kind!=='idea'?it.kind:guessKind(it.title);
   if(day){const c=cityOnDay(day);if(c){it.city=c.id;it.dOff=day-cityStarts()[c.id]}}else{const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}
-  change(()=>T.items.push(it),{text:'added '+it.title,ref:it.id});toast('Added “'+it.title+'”'+(day?' to Day '+day:' to No date yet'),true)}
+  change(()=>T.items.push(it),{text:'added '+it.title,ref:it.id});toast('Added “'+it.title+'”'+(day?' to '+fmtDay(day,{weekday:'short',day:'numeric',month:'short'}):' to No date yet'),true)}
 function guessKind(s){s=s.toLowerCase();if(/lunch|dinner|breakfast|food|hotpot|dumpling|ramen|sushi|almuerzo|cena|desayuno|comida|restaurant/.test(s))return 'food';
   if(/hotel|hostel|stay|room|airbnb|hostal/.test(s))return 'stay';if(/didi|taxi|uber|metro|bus/.test(s))return 'ride';if(/flight|vuelo/.test(s))return 'flight';if(/train|tren/.test(s))return 'train';
   if(/mall|shop|market|compras|tienda/.test(s))return 'shop';if(/walk|caminar|bund|street|calle/.test(s))return 'walk';if(/temple|museum|garden|tower|park|palace|wall|templo|museo|jard[ií]n|parque/.test(s))return 'place';return 'idea'}
@@ -179,7 +175,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   {const p=$('.pill');p.addEventListener('mouseleave',()=>p.classList.remove('open'));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pill'))p.classList.remove('open')})}
   initMap();initItinDrag();
   // on a phone, typing shows only the line and its days, right on the keyboard; the tiles come back a moment after, so a tap on a day still lands
-  {const q=$('#qain');let tb=0;if(innerWidth<=820)q.placeholder='Type it: Hotpot 120 CNY D5 19:00';
+  {const q=$('#qain');let tb=0;if(innerWidth<=820)q.placeholder='Type it: Hotpot 120 CNY Tue 6 19:00';
    q.addEventListener('focus',()=>{clearTimeout(tb);if(innerWidth<=820)document.body.classList.add('qtyping')});
    q.addEventListener('blur',()=>{clearTimeout(tb);tb=setTimeout(()=>{if(document.activeElement!==q)document.body.classList.remove('qtyping')},380)})}
   // the place search, too, leaves the list in view above the keyboard
