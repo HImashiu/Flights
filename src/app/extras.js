@@ -50,10 +50,13 @@ function dayExtras0(d){const ck=dayCheck(d),c=cityOnDay(d),lag=jetLag(d),w=c&&!c
   return h}
 function wayChip(p,d,note){return `<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),120))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',14)}</em>`}${esc(p.n)}${note?`<small>${esc(note)}</small>`:''}${ic('plus',12,2.6)}</button>`}
 // An empty day: what the city is known for, one tap to add, and the ways to find more. Nothing is added by itself.
+// The best guide places of a city not in the trip yet, one per sight (four Great Wall sections count once)
+function cityTop(c,n){if(!GD){gdLoad();return []}const gid=String(c.name||'').toLowerCase(),seen=new Set();
+  return GD.places.filter(p=>p.c===gid&&p.k!=='hotel'&&!gIn(p)).filter(p=>{const w=String(p.n).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>=4&&!/^(park|night|street|the)$/.test(x));if(w.some(x=>seen.has(x)))return false;w.forEach(x=>seen.add(x));return true}).slice(0,n)}
 function dayStart(d){const c=cityOnDay(d);
   if(!c||c.open)return `<div class="dempty dstart"><p>No city on this day yet.</p><div class="dacts"><button data-act="cityday" data-d="${d}">${ic('pin',13,2.2)} Choose a city</button></div></div>`;
   if(c.travel)return `<div class="dempty dstart"><p>A travel day.</p><div class="dacts"><button data-act="citycard" data-d="${d}">${ic('plane',13,2.2)} Flights and stops</button></div></div>`;
-  if(!GD)gdLoad();const gid=String(c.name||'').toLowerCase(),all=GD?GD.places.filter(p=>p.c===gid&&p.k!=='hotel'&&!gIn(p)):[],seen=new Set(),top=all.filter(p=>{const w=String(p.n).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>=4&&!/^(park|night|street|the)$/.test(x));if(w.some(x=>seen.has(x)))return false;w.forEach(x=>seen.add(x));return true}).slice(0,6);
+  const top=cityTop(c,6);
   const ideas=ideasAll().filter(i=>i.city===c.id).length;
   return `<div class="dempty dstart"><p>Nothing planned yet.</p>${top.length?`<div class="sl dsl">Start with · the best of ${esc(c.name)}</div><div class="dpick">${top.map(p=>`<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),250))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',20)}</em>`}<b>${esc(p.n)}</b><small>${esc((GK[p.k]||[])[0]||'')}</small><i>${ic('plus',13,2.6)}</i></button>`).join('')}</div>`:''}
     <div class="dacts"><button data-act="panel" data-p="place" data-arg="${c.id}">${ic('search',13,2.2)} Find places in ${esc(c.name)}</button>${ideas?`<button data-act="scope" data-s="ideas">${ic('idea',13,2.2)} ${ideas} idea${ideas>1?'s':''} for ${esc(c.name)}</button>`:''}</div></div>`}

@@ -85,6 +85,7 @@ function renderModal(){const k=UI.modal;let h='';
     <div class="sl">Cities</div><div style="display:flex;gap:6px;flex-wrap:wrap">${T.cities.filter(c=>!c.travel).map(c=>`<button class="chip" data-act="mcity" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`}
   if(k==='cityday')h=cityDayModal();
   if(k==='citycard')h=cityCardModal();
+  if(k==='plan')h=planModal();
   $('#modal').innerHTML=`<div class="scrim" data-act="mclose"></div><div class="modal" role="dialog">${h}</div>`;if(k==='search')setTimeout(()=>{const g=$('#gq');g.focus();g.setSelectionRange(g.value.length,g.value.length)})}
 document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.value;renderModal()}});
 document.addEventListener('change',e=>{const d=e.target.dataset||{};
