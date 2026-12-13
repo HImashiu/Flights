@@ -20,7 +20,9 @@
   --ease:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.3,1.4,.5,1);--dur-1:120ms;--dur-2:200ms;--dur-3:320ms;--dur-4:560ms;--dur-loop:1.4s;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+/* phones: no browser tap box; a pressed control dims for a moment instead, like a native app */
+@media (hover:none){button,a,[data-act],[data-item]{-webkit-touch-callout:none}button:active,a:active{opacity:.72;transition:opacity var(--dur-1) var(--ease)}}
 button{font:inherit;color:inherit}
 input,select,textarea{font:inherit;color:inherit}
 svg{display:block}
