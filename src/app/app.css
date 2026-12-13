@@ -75,7 +75,11 @@ svg{display:block}
 .phb{position:relative;display:block;width:52px;height:52px;border-radius:var(--r-md);background:var(--bg);padding:3px;box-shadow:var(--sh-2)}
 .phb img{width:100%;height:100%;border-radius:var(--r-sm);object-fit:cover;display:block;background:var(--line-soft)}
 .phb::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bg)}
-.phm.stk::before{content:"";position:absolute;left:0;top:0;width:52px;height:52px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--sh-2);transform:translate(6px,-2px) rotate(8deg);z-index:-1}
+.phm .phb{transition:transform var(--dur-3) var(--ease-spring)}
+.phs{position:relative;display:block;width:52px;height:52px}.phs::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bg);z-index:4}
+.phs .phc{position:absolute;left:0;top:0;z-index:calc(3 - var(--k));transform:translate(calc(var(--k)*6px),calc(var(--k)*-2px)) rotate(calc(var(--k)*8deg))}.phs .phc::after{display:none}
+.phn{transition:transform var(--dur-3) var(--ease-spring)}
+@keyframes phshuf{0%,26%{transform:translate(-46px,-14px) rotate(-11deg) scale(1.15);z-index:1}33%,59%{transform:translate(0,-24px) rotate(0deg) scale(1.3);z-index:3}66%,92%{transform:translate(46px,-14px) rotate(11deg) scale(1.15);z-index:2}100%{transform:translate(-46px,-14px) rotate(-11deg) scale(1.15);z-index:1}}
 .phm.in .phb{background:var(--ok)}.phm.in .phb::after{border-top-color:var(--ok)}
 .phn{position:absolute;top:-9px;right:-9px;min-width:22px;height:22px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
 .phpop{position:absolute;left:50%;bottom:calc(100% + 12px);display:none;align-items:center;gap:var(--sp-3);width:max-content;max-width:320px;padding:var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-1);border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);transform:translateX(-50%);pointer-events:none}
@@ -83,7 +87,12 @@ svg{display:block}
 .phpop img{width:168px;height:120px;border-radius:var(--r-md);object-fit:cover;background:var(--line-soft);flex:none}
 .phpop span{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:120px}.phpop b{font-size:var(--fs-15);font-weight:var(--fw-bold);color:var(--ink);line-height:1.2}
 .phpop small{font-size:var(--fs-13);color:var(--muted);line-height:1.3}
-@media (hover:hover){.phm:hover{z-index:8}.phm:hover .phpop{display:flex}}
+.phpop.txt{padding:var(--sp-2) var(--sp-4);bottom:calc(100% + 44px)}.phpop.txt span{max-width:240px}
+@media (hover:hover){.phm:hover{z-index:8}.phm:hover .phpop{display:flex}
+  .phm:not(.stk):hover .phb{transform:scale(1.15) rotate(-3deg)}
+  .phm.stk:hover .phc{animation:phshuf calc(var(--dur-loop)*2) var(--ease) infinite both;animation-delay:calc(var(--k)*var(--dur-loop)*-2/3 - var(--dur-loop)*4/3)}
+  .phm.stk:hover .phn{transform:translate(52px,-26px)}}
+@media (prefers-reduced-motion:reduce){.phm.stk:hover .phc{animation-play-state:paused}}
 .npin{position:absolute;transform:translate(-50%,-100%);background:#FEF9C3;color:#713F12;border:2px solid var(--bg);border-radius:var(--r-md);padding:5px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);box-shadow:var(--sh-2);pointer-events:auto;cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ipin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:var(--r-sm);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-2);pointer-events:auto;cursor:pointer}
 .attr{position:absolute;right:8px;bottom:4px;font-size:var(--fs-10);color:var(--ink-2);background:rgba(255,255,255,.75);padding:1px 6px;border-radius:var(--r-xs);pointer-events:auto;z-index:3}

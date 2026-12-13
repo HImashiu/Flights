@@ -8,7 +8,11 @@ function photoBy(i,u){const p=T.people.find(p=>p.id===i.by),n=p?p.name:i.by||'';
 function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.photos.length,0),big=String(u).replace(/\/\d+px-/,'/500px-'),sm=typeof exSmall==='function'?exSmall(u):u;
   const d=dayOfItem(i),sub=its.length>1?esc(its.slice(1,3).map(i=>i.title).join(', '))+(its.length>3?` and ${its.length-3} more`:''):[esc(photoBy(i,u)),d?'Day '+d:''].filter(Boolean).join(' · ');
   const at=its.length>1?`data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"`:`data-item="${i.id}"`;
-  return `<span class="phm${its.length>1?' stk':''}${d?' in':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}"><span class="phb"><img src="${esc(sm)}" alt="" loading="lazy" decoding="async"></span>${n>1?`<span class="phn">${n}</span>`:''}<span class="phpop"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.src='${esc(sm)}'"><span><b>${esc(its.length>1?i.title:i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span></span>`}
+  const urls=its.flatMap(i=>i.photos.slice(0,1)).slice(0,3),img=v=>`<img src="${esc(typeof exSmall==='function'?exSmall(v):v)}" alt="" loading="lazy" decoding="async">`;
+  const face=its.length>1?`<span class="phs">${urls.map((v,k)=>`<span class="phb phc" style="--k:${k}">${img(v)}</span>`).join('')}</span>`:`<span class="phb">${img(u)}</span>`;
+  const pop=its.length>1?`<span class="phpop txt"><span><b>${its.length} places</b><small>${esc(its.slice(0,3).map(i=>i.title).join(', '))}${its.length>3?` and ${its.length-3} more`:''} · tap to spread them out</small></span></span>`
+    :`<span class="phpop"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.src='${esc(sm)}'"><span><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
+  return `<span class="phm${its.length>1?' stk':''}${d?' in':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}${pop}</span>`}
 function mW(){return 256*Math.pow(2,MAP.z)}
 function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClientRect();return [x*W-MAP.cx*W+r.width/2,y*W-MAP.cy*W+r.height/2]}
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}

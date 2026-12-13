@@ -85,7 +85,11 @@ svg{display:block}
 .phb{position:relative;display:block;width:52px;height:52px;border-radius:var(--r-md);background:var(--bg);padding:3px;box-shadow:var(--sh-2)}
 .phb img{width:100%;height:100%;border-radius:var(--r-sm);object-fit:cover;display:block;background:var(--line-soft)}
 .phb::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bg)}
-.phm.stk::before{content:"";position:absolute;left:0;top:0;width:52px;height:52px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--sh-2);transform:translate(6px,-2px) rotate(8deg);z-index:-1}
+.phm .phb{transition:transform var(--dur-3) var(--ease-spring)}
+.phs{position:relative;display:block;width:52px;height:52px}.phs::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bg);z-index:4}
+.phs .phc{position:absolute;left:0;top:0;z-index:calc(3 - var(--k));transform:translate(calc(var(--k)*6px),calc(var(--k)*-2px)) rotate(calc(var(--k)*8deg))}.phs .phc::after{display:none}
+.phn{transition:transform var(--dur-3) var(--ease-spring)}
+@keyframes phshuf{0%,26%{transform:translate(-46px,-14px) rotate(-11deg) scale(1.15);z-index:1}33%,59%{transform:translate(0,-24px) rotate(0deg) scale(1.3);z-index:3}66%,92%{transform:translate(46px,-14px) rotate(11deg) scale(1.15);z-index:2}100%{transform:translate(-46px,-14px) rotate(-11deg) scale(1.15);z-index:1}}
 .phm.in .phb{background:var(--ok)}.phm.in .phb::after{border-top-color:var(--ok)}
 .phn{position:absolute;top:-9px;right:-9px;min-width:22px;height:22px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
 .phpop{position:absolute;left:50%;bottom:calc(100% + 12px);display:none;align-items:center;gap:var(--sp-3);width:max-content;max-width:320px;padding:var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-1);border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);transform:translateX(-50%);pointer-events:none}
@@ -93,7 +97,12 @@ svg{display:block}
 .phpop img{width:168px;height:120px;border-radius:var(--r-md);object-fit:cover;background:var(--line-soft);flex:none}
 .phpop span{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:120px}.phpop b{font-size:var(--fs-15);font-weight:var(--fw-bold);color:var(--ink);line-height:1.2}
 .phpop small{font-size:var(--fs-13);color:var(--muted);line-height:1.3}
-@media (hover:hover){.phm:hover{z-index:8}.phm:hover .phpop{display:flex}}
+.phpop.txt{padding:var(--sp-2) var(--sp-4);bottom:calc(100% + 44px)}.phpop.txt span{max-width:240px}
+@media (hover:hover){.phm:hover{z-index:8}.phm:hover .phpop{display:flex}
+  .phm:not(.stk):hover .phb{transform:scale(1.15) rotate(-3deg)}
+  .phm.stk:hover .phc{animation:phshuf calc(var(--dur-loop)*2) var(--ease) infinite both;animation-delay:calc(var(--k)*var(--dur-loop)*-2/3 - var(--dur-loop)*4/3)}
+  .phm.stk:hover .phn{transform:translate(52px,-26px)}}
+@media (prefers-reduced-motion:reduce){.phm.stk:hover .phc{animation-play-state:paused}}
 .npin{position:absolute;transform:translate(-50%,-100%);background:#FEF9C3;color:#713F12;border:2px solid var(--bg);border-radius:var(--r-md);padding:5px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);box-shadow:var(--sh-2);pointer-events:auto;cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ipin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:var(--r-sm);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-2);pointer-events:auto;cursor:pointer}
 .attr{position:absolute;right:8px;bottom:4px;font-size:var(--fs-10);color:var(--ink-2);background:rgba(255,255,255,.75);padding:1px 6px;border-radius:var(--r-xs);pointer-events:auto;z-index:3}
@@ -2489,7 +2498,11 @@ function photoBy(i,u){const p=T.people.find(p=>p.id===i.by),n=p?p.name:i.by||'';
 function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.photos.length,0),big=String(u).replace(/\/\d+px-/,'/500px-'),sm=typeof exSmall==='function'?exSmall(u):u;
   const d=dayOfItem(i),sub=its.length>1?esc(its.slice(1,3).map(i=>i.title).join(', '))+(its.length>3?` and ${its.length-3} more`:''):[esc(photoBy(i,u)),d?'Day '+d:''].filter(Boolean).join(' · ');
   const at=its.length>1?`data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"`:`data-item="${i.id}"`;
-  return `<span class="phm${its.length>1?' stk':''}${d?' in':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}"><span class="phb"><img src="${esc(sm)}" alt="" loading="lazy" decoding="async"></span>${n>1?`<span class="phn">${n}</span>`:''}<span class="phpop"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.src='${esc(sm)}'"><span><b>${esc(its.length>1?i.title:i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span></span>`}
+  const urls=its.flatMap(i=>i.photos.slice(0,1)).slice(0,3),img=v=>`<img src="${esc(typeof exSmall==='function'?exSmall(v):v)}" alt="" loading="lazy" decoding="async">`;
+  const face=its.length>1?`<span class="phs">${urls.map((v,k)=>`<span class="phb phc" style="--k:${k}">${img(v)}</span>`).join('')}</span>`:`<span class="phb">${img(u)}</span>`;
+  const pop=its.length>1?`<span class="phpop txt"><span><b>${its.length} places</b><small>${esc(its.slice(0,3).map(i=>i.title).join(', '))}${its.length>3?` and ${its.length-3} more`:''} · tap to spread them out</small></span></span>`
+    :`<span class="phpop"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.src='${esc(sm)}'"><span><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
+  return `<span class="phm${its.length>1?' stk':''}${d?' in':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}${pop}</span>`}
 function mW(){return 256*Math.pow(2,MAP.z)}
 function scr(lon,lat){const [x,y]=wxy(lon,lat),W=mW(),r=MAP.el.getBoundingClientRect();return [x*W-MAP.cx*W+r.width/2,y*W-MAP.cy*W+r.height/2]}
 function unscr(px,py){const W=mW(),r=MAP.el.getBoundingClientRect();const x=MAP.cx+(px-r.width/2)/W,y=MAP.cy+(py-r.height/2)/W;return [x*360-180,unmerc(y)]}
@@ -3211,7 +3224,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='f587cb85602f';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='2d809aa96a99';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
