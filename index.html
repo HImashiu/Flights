@@ -426,9 +426,9 @@ svg{display:block}
 .facts2 input{border:0;background:none;outline:none;font-size:var(--fs-13);font-weight:var(--fw-bold);color:var(--ink);padding:0;width:100%}
 /* todo */
 .tprog{height:6px;border-radius:3px;background:var(--bg-muted);overflow:hidden}.tprog i{display:block;height:100%;background:var(--ok);border-radius:3px}
-.todo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--sh-1)}
+.todo{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--sh-1)}
 .todo.on .tdt b{color:var(--faint);text-decoration:line-through}
-.tdt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.tdt b{font-size:var(--fs-13);font-weight:var(--fw-semibold)}.tdt small{font-size:var(--fs-11);color:var(--muted)}
+.tdt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3;cursor:pointer}.tdmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}.tdopen{display:flex;gap:6px;margin-top:6px}.tdt b{font-size:var(--fs-13);font-weight:var(--fw-semibold)}.tdt small{font-size:var(--fs-11);color:var(--muted)}
 .tdw{display:flex;flex:none;gap:2px}.tdw .av{cursor:pointer}.tdw .av.done{box-shadow:0 0 0 2px var(--ok)}
 .tdc{flex:none;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--ink-3);background:var(--bg-muted);border-radius:var(--r-sm);padding:3px 7px;white-space:nowrap}.tdc.warn{background:var(--accent-tint);color:var(--accent-ink)}
 /* activity */
@@ -3138,7 +3138,7 @@ function toast(msg,undoable){const t=$('#toast'),open=!t.classList.contains('hid
   // it leaves the way it came: up and out, then hidden
   t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
 const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];
-  return `<span class="av" title="${esc(p.name)}" style="width:${s}px;height:${s}px;background:${bg};color:${fg};font-size:${Math.round(s*.42)}px;${extra}">${esc((p.name||id).slice(0,1).toUpperCase())}</span>`};
+  return `<span class="av" title="${esc(p.name)}" style="width:${s}px;height:${s}px;background:${bg};color:${fg};font-size:${Math.max(10,Math.round(s*.42))}px;${extra}">${esc((p.name||id).slice(0,1).toUpperCase())}</span>`};
 const pname=id=>(T.people.find(p=>p.id===id)||{name:id}).name;
 const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc" style="background:${K.bg};color:${K.fg};${extra}" data-item="${i.id}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}</span></span>`};
 const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
@@ -3310,7 +3310,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='17d3a65840f4';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='712796f8723f';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4347,7 +4347,11 @@ PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTo
   if(mode==='date')list=list.slice().sort((a,b)=>(a.due||'9')>(b.due||'9')?1:-1);
   const groups=mode==='date'?[['By date',list]]:[...new Set(list.map(t=>t.g))].map(g=>[g,list.filter(t=>t.g===g)]);
   const row=t=>{const all=t.who.every(w=>t.done[w]);const dueS=t.due&&t.due.match(/^\d{4}/)?new Date(t.due+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'';const soon=t.due&&!all&&new Date(t.due)-Date.now()<45*864e5;
-    return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"><b>${esc(t.title)}</b><small>${esc(t.sub||'')}</small></div><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,18,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span>${t.auto?'':`<button class="ib" style="width:24px;height:24px" data-act="tdx" data-id="${t.id}" aria-label="Delete">${ic('x',12)}</button>`}</div>`};
+    // the title and note get the full width; who and when sit on a second line; delete is inside the to-do (tap its title)
+    const open=!t.auto&&UI.form.topen===t.id;
+    return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"${t.auto?'':` data-act="topen" data-id="${t.id}" role="button" aria-expanded="${open}"`}><b>${esc(t.title)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}
+      <span class="tdmeta"><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,22,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span></span>
+      ${open?`<span class="tdopen"><button class="sec sm" data-act="tdx" data-id="${t.id}">${ic('trash',13,2.2)} Delete</button></span>`:''}</div></div>`};
   return phd('check','#ECFDF5','#047857','Before the trip',`${done} of ${all.length} done · you leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`)+`<div class="pbody">
   <div class="tprog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>
   <div class="segs">${[['all','All'],['mine','Mine'],['date','By date'],['done','Done']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="tmode" data-m="${k}">${n}</button>`).join('')}</div>
@@ -4358,7 +4362,8 @@ ACT.tfocus=()=>{const i=$('[data-f="tt"]');if(i){i.scrollIntoView({block:'center
 Object.assign(ACT,{tmode:t=>{UI.form.tm=t.dataset.m;render()},
   tdone:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td){const i=T.items.find(x=>'auto-'+x.id===t.dataset.id);if(i)change(()=>i.status='booked',{text:'booked '+i.title,ref:i.id});return}change(()=>{const all=td.who.every(w=>td.done[w]);td.who.forEach(w=>{if(all)delete td.done[w];else td.done[w]=1})},{text:'ticked '+td.title})},
   tdw:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td)return;const w=t.dataset.w;change(()=>{if(td.done[w])delete td.done[w];else td.done[w]=1})},
-  tdx:t=>change(()=>T.todos=T.todos.filter(x=>x.id!==t.dataset.id)),
+  tdx:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);UI.form.topen=null;change(()=>T.todos=T.todos.filter(x=>x.id!==t.dataset.id),{text:'deleted the to-do '+(td?td.title:'')})},
+  topen:t=>{if(t.closest('[data-act="tdw"]'))return;UI.form.topen=UI.form.topen===t.dataset.id?null:t.dataset.id;render()},
   twho:t=>{const w=t.dataset.w;let l=UI.form.tw||[ME];l=l.includes(w)?l.filter(x=>x!==w):[...l,w];UI.form.tw=l;render()},
   tadd:t=>{const f=UI.form;if(!f.tt){const i=document.querySelector('#side [data-f="tt"]');shake(i);if(i)i.focus();return}change(()=>T.todos.push({id:uid(),g:'Added by you',title:f.tt,sub:'',who:f.tw||[ME],done:{},due:f.td||''}),{text:'added a to-do: '+f.tt});UI.form={tm:f.tm};render()}});
 

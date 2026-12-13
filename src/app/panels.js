@@ -367,7 +367,11 @@ PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTo
   if(mode==='date')list=list.slice().sort((a,b)=>(a.due||'9')>(b.due||'9')?1:-1);
   const groups=mode==='date'?[['By date',list]]:[...new Set(list.map(t=>t.g))].map(g=>[g,list.filter(t=>t.g===g)]);
   const row=t=>{const all=t.who.every(w=>t.done[w]);const dueS=t.due&&t.due.match(/^\d{4}/)?new Date(t.due+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'';const soon=t.due&&!all&&new Date(t.due)-Date.now()<45*864e5;
-    return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"><b>${esc(t.title)}</b><small>${esc(t.sub||'')}</small></div><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,18,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span>${t.auto?'':`<button class="ib" style="width:24px;height:24px" data-act="tdx" data-id="${t.id}" aria-label="Delete">${ic('x',12)}</button>`}</div>`};
+    // the title and note get the full width; who and when sit on a second line; delete is inside the to-do (tap its title)
+    const open=!t.auto&&UI.form.topen===t.id;
+    return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"${t.auto?'':` data-act="topen" data-id="${t.id}" role="button" aria-expanded="${open}"`}><b>${esc(t.title)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}
+      <span class="tdmeta"><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,22,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span></span>
+      ${open?`<span class="tdopen"><button class="sec sm" data-act="tdx" data-id="${t.id}">${ic('trash',13,2.2)} Delete</button></span>`:''}</div></div>`};
   return phd('check','#ECFDF5','#047857','Before the trip',`${done} of ${all.length} done · you leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`)+`<div class="pbody">
   <div class="tprog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>
   <div class="segs">${[['all','All'],['mine','Mine'],['date','By date'],['done','Done']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="tmode" data-m="${k}">${n}</button>`).join('')}</div>
@@ -378,7 +382,8 @@ ACT.tfocus=()=>{const i=$('[data-f="tt"]');if(i){i.scrollIntoView({block:'center
 Object.assign(ACT,{tmode:t=>{UI.form.tm=t.dataset.m;render()},
   tdone:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td){const i=T.items.find(x=>'auto-'+x.id===t.dataset.id);if(i)change(()=>i.status='booked',{text:'booked '+i.title,ref:i.id});return}change(()=>{const all=td.who.every(w=>td.done[w]);td.who.forEach(w=>{if(all)delete td.done[w];else td.done[w]=1})},{text:'ticked '+td.title})},
   tdw:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);if(!td)return;const w=t.dataset.w;change(()=>{if(td.done[w])delete td.done[w];else td.done[w]=1})},
-  tdx:t=>change(()=>T.todos=T.todos.filter(x=>x.id!==t.dataset.id)),
+  tdx:t=>{const td=T.todos.find(x=>x.id===t.dataset.id);UI.form.topen=null;change(()=>T.todos=T.todos.filter(x=>x.id!==t.dataset.id),{text:'deleted the to-do '+(td?td.title:'')})},
+  topen:t=>{if(t.closest('[data-act="tdw"]'))return;UI.form.topen=UI.form.topen===t.dataset.id?null:t.dataset.id;render()},
   twho:t=>{const w=t.dataset.w;let l=UI.form.tw||[ME];l=l.includes(w)?l.filter(x=>x!==w):[...l,w];UI.form.tw=l;render()},
   tadd:t=>{const f=UI.form;if(!f.tt){const i=document.querySelector('#side [data-f="tt"]');shake(i);if(i)i.focus();return}change(()=>T.todos.push({id:uid(),g:'Added by you',title:f.tt,sub:'',who:f.tw||[ME],done:{},due:f.td||''}),{text:'added a to-do: '+f.tt});UI.form={tm:f.tm};render()}});
 
