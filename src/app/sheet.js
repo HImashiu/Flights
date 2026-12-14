@@ -97,7 +97,7 @@ function sheetKind(){let h=wholeTripRow();const te=tripEach();
   h+=srow(1,{name:'Food',sub:f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day, plus planned meals',icn:'food',each:fmtN(te.food),bar:'<span></span>'});
   h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
   ${f.mode==='day'?`<div class="fdl"><span>Each person, each day in China · ${cn} days</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div><div class="fdl"><span>Each day in Japan · ${jp} days</span><input data-food="perDayJp" value="${fmtN(f.perDayJp)}"></div>`
-  :`<div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
+  :`<div class="fdl"><span>Each person, each meal · ${cn+jp} days of 3 meals</span></div><div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
   return h}
 // settle up: who paid, who owes
 function balances(){const bal={};T.people.forEach(p=>bal[p.id]={paid:0,share:0});

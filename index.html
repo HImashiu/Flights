@@ -232,7 +232,6 @@ svg{display:block}
 .rail{position:absolute;right:0;top:88px;bottom:16px;width:44px;border:0;border-radius:14px 0 0 14px;background:var(--bg);box-shadow:var(--sh-3);cursor:pointer;z-index:20;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:10px;color:var(--ink-2)}
 .rail .rl{writing-mode:vertical-rl;display:flex;align-items:center;gap:8px;font-size:var(--fs-13)}
 .foodbox{margin:6px 18px 10px;padding:10px;border-radius:var(--r-lg);background:#FDF2F8;display:flex;flex-direction:column;gap:6px}
-.foodbox .segs{background:var(--bg)}.foodbox .segs .on{background:#BE185D;color:var(--bg)}
 .fdl{display:flex;align-items:center;font-size:var(--fs-12);color:var(--ink-3);gap:6px}.fdl input{margin-left:auto;width:90px;text-align:right;border:0;border-radius:var(--r-sm);padding:3px 6px;font-weight:var(--fw-semibold);background:var(--bg)}
 .pv{padding:8px 18px 14px;display:flex;flex-direction:column;gap:8px}
 .prow{display:flex;align-items:center;gap:10px}.prow b{display:block;font-size:var(--fs-13)}.prow small{font-size:var(--fs-11);color:var(--muted)}.prow>span:last-child{margin-left:auto;font-size:var(--fs-13);font-weight:var(--fw-semibold)}
@@ -3613,7 +3612,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='00c2d46441e3';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='601117c70e86';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3742,7 +3741,7 @@ function sheetKind(){let h=wholeTripRow();const te=tripEach();
   h+=srow(1,{name:'Food',sub:f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day, plus planned meals',icn:'food',each:fmtN(te.food),bar:'<span></span>'});
   h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
   ${f.mode==='day'?`<div class="fdl"><span>Each person, each day in China · ${cn} days</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div><div class="fdl"><span>Each day in Japan · ${jp} days</span><input data-food="perDayJp" value="${fmtN(f.perDayJp)}"></div>`
-  :`<div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
+  :`<div class="fdl"><span>Each person, each meal · ${cn+jp} days of 3 meals</span></div><div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
   return h}
 // settle up: who paid, who owes
 function balances(){const bal={};T.people.forEach(p=>bal[p.id]={paid:0,share:0});
