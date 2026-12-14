@@ -507,15 +507,16 @@ document.addEventListener('input',e=>{if(e.target.id==='cdq'){UI.cdQ=e.target.va
 const isoAdd=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 function tripDates(){const end=isoAdd(T.start,tripDays()-1);
   // two cells in the app's date form; the browser's own date picker sits under each, invisible, and opens on a tap
-  const cell=(k,lbl,d,v,min)=>`<label class="tdate"><span>${lbl}</span><b>${esc(fmtDay(d))}</b><input type="date" data-trip="${k}" value="${v}"${min?` min="${min}"`:''} aria-label="${lbl}" onclick="try{this.showPicker()}catch(e){}"></label>`;
+  const cell=(k,lbl,d,v,min)=>`<label class="tdate"><span>${lbl}</span><b>${esc(fmtDay(d))}</b><input type="date" data-trip="${k}" value="${v}"${min?` min="${min}"`:''} aria-label="${lbl}" onclick="try{this.showPicker()}catch(e){}" onchange="tripDateSet(this)"></label>`;
   return cell('start','Leave',1,T.start)+cell('end','Fly home',tripDays(),end,isoAdd(T.start,1))}
-document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.trip||!t.value)return;
+// on the field itself, not the document: if the itinerary redrew while the date picker was open, the old field still applies the date
+function tripDateSet(t){if(!t.dataset||!t.dataset.trip||!t.value)return;
   if(t.dataset.trip==='start'){change(()=>{T.start=t.value},{text:'moved the trip to leave on '+t.value});return}
   const want=Math.round((new Date(t.value+'T12:00:00')-new Date(T.start+'T12:00:00'))/864e5)+1,diff=want-tripDays();if(!diff)return;
   // the days come off, or go on, the last stay before the flight home: an open block first, else the last city
   const L=[...T.cities].reverse().find(c=>c.id!=='home'&&!c.fixed&&(c.open||!c.travel));if(!L){toast('Add a city first');render();return}
   if(L.nights+diff<1){toast('That would leave '+L.name.split(' · ')[0]+' with no nights');render();return}
-  change(()=>{L.nights+=diff},{text:'the trip now ends on '+t.value})});
+  change(()=>{L.nights+=diff},{text:'the trip now ends on '+t.value});toast('Back in Bogotá '+fmtDay(want,{weekday:'short',day:'numeric',month:'short'}),true)}
 
 // ---------- a free time on a day: the first gap between 09:00 and 22:00 long enough, so an added idea joins the day's lane ----------
 function freeSlot(day,dur=60,skip){const busy=T.items.filter(i=>i.id!==skip&&dayOfItem(i)===day&&i.t&&(!i.grp||isChosen(i))).map(i=>[toMin(i.t),toMin(i.t)+(i.dur||60)]).sort((a,b)=>a[0]-b[0]);
