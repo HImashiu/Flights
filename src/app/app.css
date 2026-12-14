@@ -382,7 +382,7 @@ svg{display:block}
 .ibody.zm .wempty{transform:translateX(var(--zx,0px))}
 .ibody.zm .axis::before{content:"";position:sticky;left:0;display:block;width:156px;height:100%;background:var(--bg);z-index:1}
 .ibody.zm .axis span{top:0}.ibody.zm .wb{overflow:clip}
-.ibody.zm .wb>svg{position:sticky;left:164px;flex:none}.ibody.zm .wb>span{position:sticky;left:182px}
+.ibody.zm .wb>svg{position:sticky;left:164px;flex:none}.ibody.zm .wb>span{position:sticky;left:182px;flex:none;max-width:none}
 .izm{display:inline-flex;gap:2px}.izm .ib:disabled{opacity:.35;cursor:default}
 .wrow.cur{background:var(--accent-soft);border-radius:var(--r-md)}
 .wday{position:absolute;left:0;top:6px;width:150px;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
