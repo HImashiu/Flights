@@ -1,0 +1,1055 @@
+{
+ "mk": "CN",
+ "cur": "CNY",
+ "chk": "2026-12-14",
+ "tax": [
+  {
+   "t": "Tax back: spend 200 yuan or more in one shop on one day and ask for the refund form; you get about 9% back when you leave, or at once in some shops. Bring your passport.",
+   "u": "https://english.shanghai.gov.cn/en-Individuals-ShoppingandTaxRefund-Departuretaxrefund/20260813/469b30ac4ff348b8ac3a1259f0e12d23.html"
+  }
+ ],
+ "brands": [
+  {
+   "id": "popmart",
+   "n": "Pop Mart",
+   "local": "泡泡玛特",
+   "cat": "toys",
+   "y": "Blind-box figures (Labubu, Molly, Dimoo, Skullpanda); big flagships and city-exclusive series, usually cheaper in mainland China than abroad.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/PopMart_Vending_Machine.jpg/500px-PopMart_Vending_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Jack4576",
+   "site": "https://www.popmart.com/",
+   "items": [
+    {
+     "n": "Blind box, standard (typical)",
+     "pr": 69,
+     "u": "https://www.trip.com/guide/shopping/shanghai-popmart.html"
+    },
+    {
+     "n": "Mini Labubu blind box (one box)",
+     "pr": 79,
+     "u": "https://www.globaltimes.cn/page/202508/1341999.shtml"
+    },
+    {
+     "n": "Skullpanda blind box",
+     "pr": 79,
+     "u": "https://www.trip.com/guide/shopping/shanghai-popmart.html",
+     "note": "about"
+    },
+    {
+     "n": "Molly Shanghai-exclusive figure",
+     "pr": 89,
+     "u": "https://www.trip.com/guide/shopping/shanghai-popmart.html",
+     "note": "from"
+    },
+    {
+     "n": "Molly limited edition",
+     "pr": 299,
+     "u": "https://www.trip.com/guide/shopping/shanghai-popmart.html",
+     "note": "from"
+    },
+    {
+     "n": "Mini Labubu full set of 14 boxes",
+     "pr": 1106,
+     "u": "https://www.chinadaily.com.cn/a/202508/30/WS68b265b7a3108622abc9df65.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-popmart-hkri-taikoo-hui-plaza-hongyi-plaza-nanji",
+     "c": "shanghai",
+     "n": "Pop Mart Global Flagship Store",
+     "a": "Huangpu",
+     "ll": [
+      31.24004,
+      121.48183
+     ],
+     "u": "https://www.trip.com/guide/shopping/shanghai-popmart.html",
+     "fl": 1
+    },
+    {
+     "id": "beijing-popmart-hopson-one",
+     "c": "beijing",
+     "n": "Pop Mart Chaoyang",
+     "a": "Chaoyang",
+     "ll": [
+      39.893,
+      116.47308
+     ],
+     "u": "https://english.beijing.gov.cn/latest/news/202607/t20260722_4777065.html",
+     "fl": 1
+    },
+    {
+     "id": "chengdu-popmart-chengdu-ifs-international-finance-square",
+     "c": "chengdu",
+     "n": "Pop Mart super experience store",
+     "a": "Chengdu IFS",
+     "ll": [
+      30.6572,
+      104.0785
+     ],
+     "u": "https://m.winshang.com/news686527.html",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "whiterabbit",
+   "n": "White Rabbit and Guanshengyuan",
+   "local": "大白兔 冠生园",
+   "cat": "food",
+   "y": "Shanghai's classic milk candy and its maker's own Nanjing Road shop; an easy gift to take home.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Tin_of_White_Rabbit_Sweets.jpg/500px-Tin_of_White_Rabbit_Sweets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "No machine-readable author provided. Gohwz assumed (based on copyright claims).",
+   "site": "https://www.wikipedia.org/wiki/White_Rabbit_(candy)",
+   "items": [],
+   "st": [
+    {
+     "id": "shanghai-whiterabbit-huangpu",
+     "c": "shanghai",
+     "n": "White Rabbit Store",
+     "a": "Huangpu",
+     "ll": [
+      31.24004,
+      121.48183
+     ],
+     "u": "https://english.shanghai.gov.cn/en-TrendyStores/20260130/401f0e3fd0a44f058dd4edaf55276b16.html",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "tongrentang",
+   "n": "Tong Ren Tang",
+   "local": "同仁堂",
+   "cat": "tea",
+   "y": "Beijing's best-known traditional Chinese medicine pharmacy, founded in the Qing dynasty; teas, herbs and tonics.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tongrentang_herbal_store.JPG/500px-Tongrentang_herbal_store.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Gisling",
+   "site": "https://r.visitbeijing.com.cn/brand/375",
+   "items": [],
+   "st": [
+    {
+     "id": "beijing-tongrentang-xicheng",
+     "c": "beijing",
+     "n": "Tong Ren Tang Xicheng",
+     "a": "Xicheng",
+     "ll": [
+      39.89454,
+      116.39024
+     ],
+     "u": "https://r.visitbeijing.com.cn/brand/375",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "xiaomi",
+   "n": "Xiaomi",
+   "local": "小米",
+   "cat": "electronics",
+   "y": "Phones and gadgets that are cheaper in mainland China than abroad.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Xiaomi_Store_Portugal.jpg/500px-Xiaomi_Store_Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Justin Sijbolts",
+   "site": "https://www.mi.com/",
+   "items": [
+    {
+     "n": "Xiaomi 15 12GB/256GB (Oct 2024 launch price)",
+     "pr": 4499,
+     "u": "https://www.gizmochina.com/?p=657703"
+    },
+    {
+     "n": "Xiaomi 15 Ultra 12GB+256GB",
+     "pr": 6499,
+     "u": "https://hao.cnyes.com/post/137948"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-xiaomi-osm",
+     "c": "shanghai",
+     "n": "Xiaomi Pudong",
+     "a": "Pudong",
+     "ll": [
+      31.24118,
+      121.49628
+     ],
+     "u": "https://www.openstreetmap.org/node/5330152423",
+     "osm": 1
+    },
+    {
+     "id": "beijing-xiaomi-osm",
+     "c": "beijing",
+     "n": "Xiaomi Central Dongcheng",
+     "a": "Central Dongcheng",
+     "ll": [
+      39.90754,
+      116.40797
+     ],
+     "u": "https://www.openstreetmap.org/node/12647245157",
+     "osm": 1
+    },
+    {
+     "id": "shenzhen-xiaomi-osm",
+     "c": "shenzhen",
+     "n": "Xiaomi",
+     "a": null,
+     "ll": [
+      22.53925,
+      114.06043
+     ],
+     "u": "https://www.openstreetmap.org/node/7953723906",
+     "osm": 1
+    },
+    {
+     "id": "chongqing-xiaomi-osm",
+     "c": "chongqing",
+     "n": "Xiaomi Liangjiang New Area",
+     "a": "Liangjiang New Area",
+     "ll": [
+      29.65401,
+      106.52631
+     ],
+     "u": "https://www.openstreetmap.org/node/11233299837",
+     "osm": 1
+    },
+    {
+     "id": "chengdu-xiaomi-osm",
+     "c": "chengdu",
+     "n": "Xiaomi Chengdu",
+     "a": "Chengdu",
+     "ll": [
+      30.5623,
+      104.04805
+     ],
+     "u": "https://www.openstreetmap.org/node/12500945441",
+     "osm": 1
+    },
+    {
+     "id": "xian-xiaomi-osm",
+     "c": "xian",
+     "n": "Xiaomi Weiyang",
+     "a": "Weiyang",
+     "ll": [
+      34.31995,
+      108.92918
+     ],
+     "u": "https://www.openstreetmap.org/node/8976595298",
+     "osm": 1
+    },
+    {
+     "id": "zhangjiajie-xiaomi-osm",
+     "c": "zhangjiajie",
+     "n": "Xiaomi Zhangjiajie",
+     "a": "Zhangjiajie",
+     "ll": [
+      29.35063,
+      110.54398
+     ],
+     "u": "https://www.openstreetmap.org/node/13266575201",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "miniso",
+   "n": "Miniso",
+   "local": "名创优品",
+   "cat": "discount",
+   "y": "Cheap variety chain; MINISO LAND flagships are large character and collectible stores.",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/7/70/Pink_theme_store_in_UK.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "ib": "YangZhouWu",
+   "site": "https://www.miniso.com",
+   "items": [],
+   "st": [
+    {
+     "id": "shanghai-miniso-osm",
+     "c": "shanghai",
+     "n": "Miniso Zhejiang Middle Road",
+     "a": "Zhejiang Middle Road",
+     "ll": [
+      31.23743,
+      121.47291
+     ],
+     "u": "https://www.openstreetmap.org/node/6147390985",
+     "osm": 1
+    },
+    {
+     "id": "beijing-miniso-osm",
+     "c": "beijing",
+     "n": "Miniso Central Dongcheng",
+     "a": "Central Dongcheng",
+     "ll": [
+      39.90844,
+      116.40421
+     ],
+     "u": "https://www.openstreetmap.org/node/13506337447",
+     "osm": 1
+    },
+    {
+     "id": "shenzhen-miniso-osm",
+     "c": "shenzhen",
+     "n": "Miniso",
+     "a": null,
+     "ll": [
+      22.53788,
+      114.06058
+     ],
+     "u": "https://www.openstreetmap.org/node/13251476816",
+     "osm": 1
+    },
+    {
+     "id": "chongqing-miniso-osm",
+     "c": "chongqing",
+     "n": "Miniso Yuzhong",
+     "a": "Yuzhong",
+     "ll": [
+      29.55824,
+      106.57357
+     ],
+     "u": "https://www.openstreetmap.org/node/4812478321",
+     "osm": 1
+    },
+    {
+     "id": "chengdu-miniso-osm",
+     "c": "chengdu",
+     "n": "Miniso Chunxi Road Commercial Area",
+     "a": "Chunxi Road Commercial Area",
+     "ll": [
+      30.65953,
+      104.06918
+     ],
+     "u": "https://www.openstreetmap.org/node/14232271707",
+     "osm": 1
+    },
+    {
+     "id": "xian-miniso-osm",
+     "c": "xian",
+     "n": "Miniso Lianhu, North Street",
+     "a": "Lianhu, North Street",
+     "ll": [
+      34.26822,
+      108.9429
+     ],
+     "u": "https://www.openstreetmap.org/node/8994626282",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "laopu-gold",
+   "n": "Laopu Gold",
+   "local": "老铺黄金",
+   "cat": "jewellery",
+   "y": "Heritage-craft 24k gold jewellery sold by weight at a premium per gram, in a handful of top malls; the brand people queue for in China.",
+   "items": [
+    {
+     "n": "Rose-window pink sapphire pendant, Collarbone chain, about 8",
+     "pr": 22520,
+     "u": "https://finance.eastmoney.com/a/202608213849255662.html"
+    },
+    {
+     "n": "Rose-window pink sapphire pendant, Chopin chain, about 13.8 ",
+     "pr": 34300,
+     "u": "https://finance.eastmoney.com/a/202608213849255662.html"
+    },
+    {
+     "n": "Gold and diamond filigree pendant, about 67 g",
+     "pr": 146000,
+     "u": "https://finance.sina.cn/2026-11-06/detail-inixuyww5459984.d.html"
+    },
+    {
+     "n": "Wide-edge filigree bangle, about 90.2 g",
+     "pr": 192600,
+     "u": "https://news.qq.com/rain/a/20260801A03TKQ00"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-laopu-gold-yuyuan",
+     "c": "shanghai",
+     "n": "Laopu Gold Shanghai Yuyuan",
+     "a": "Huangpu",
+     "ll": [
+      31.22736,
+      121.48306
+     ],
+     "u": "https://news.10jqka.com.cn/20260822/c679195136.shtml",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "chow-tai-fook",
+   "n": "Chow Tai Fook",
+   "local": "周大福",
+   "cat": "jewellery",
+   "y": "China's largest jewellery chain, with a Heritage (传承) line of hand-made gold; fixed-price pieces plus gold sold by weight, so prices follow the daily ",
+   "items": [
+    {
+     "n": "Pure gold jewellery, per gram",
+     "pr": 1262,
+     "u": "https://www.caixinglobal.com/2025-10-21/chow-tai-fook-to-hike-gold-product-prices-by-up-to-18-102374122.html"
+    },
+    {
+     "n": "Plain gold bangle EOF2429, 54 mm, about 10.46 g",
+     "pr": 12488,
+     "u": "https://news.sina.cn/sx/2026-08-22/detail-inipeimw3244165.d.html"
+    },
+    {
+     "n": "Heritage smooth bangle EOF2084, 56 mm, about 30.79 g",
+     "pr": 33513,
+     "u": "https://news.sina.cn/sx/2026-08-22/detail-inipeimw3244165.d.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-chow-tai-fook-nanjing-road",
+     "c": "shanghai",
+     "n": "Chow Tai Fook Nanjing East Road",
+     "a": "Huangpu",
+     "ll": [
+      31.23047,
+      121.45795
+     ],
+     "u": "https://www.cngold.org/jdwd_c2183.htm",
+     "fl": 1
+    },
+    {
+     "id": "shenzhen-chow-tai-fook-shenzhen-mixc",
+     "c": "shenzhen",
+     "n": "Chow Tai Fook MixC",
+     "a": "Luohu",
+     "ll": [
+      22.5179,
+      113.93891
+     ],
+     "u": "https://www.cngold.org/jdwd_c793.htm",
+     "fl": 1
+    },
+    {
+     "id": "beijing-chow-tai-fook-osm",
+     "c": "beijing",
+     "n": "Chow Tai Fook Xicheng",
+     "a": "Xicheng",
+     "ll": [
+      39.91081,
+      116.36825
+     ],
+     "u": "https://www.openstreetmap.org/node/11280517860",
+     "osm": 1
+    },
+    {
+     "id": "chongqing-chow-tai-fook-osm",
+     "c": "chongqing",
+     "n": "Chow Tai Fook Yuzhong",
+     "a": "Yuzhong",
+     "ll": [
+      29.56111,
+      106.57259
+     ],
+     "u": "https://www.openstreetmap.org/node/7578235327",
+     "osm": 1
+    },
+    {
+     "id": "chengdu-chow-tai-fook-osm",
+     "c": "chengdu",
+     "n": "Chow Tai Fook",
+     "a": null,
+     "ll": [
+      30.70433,
+      104.0425
+     ],
+     "u": "https://www.openstreetmap.org/node/7552953508",
+     "osm": 1
+    },
+    {
+     "id": "xian-chow-tai-fook-osm",
+     "c": "xian",
+     "n": "Chow Tai Fook",
+     "a": null,
+     "ll": [
+      34.29527,
+      108.94343
+     ],
+     "u": "https://www.openstreetmap.org/node/8987427591",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "lao-feng-xiang",
+   "n": "Lao Feng Xiang",
+   "local": "老凤祥",
+   "cat": "jewellery",
+   "y": "Shanghai jewellery house founded in 1848; sells plain gold and gold bars at the daily rate plus a per-gram making fee, usually cheaper than the fashio",
+   "items": [
+    {
+     "n": "Gold jewellery (足金), per gram, Zhejiang stores",
+     "pr": 1122,
+     "u": "https://www.cngold.org/jdwd_brand2_12.htm"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-lao-feng-xiang-bailian-zhonghuan-shopping-plaza",
+     "c": "shanghai",
+     "n": "Lao Feng Xiang Bailian Zhonghuan",
+     "a": "Putuo",
+     "ll": [
+      31.24741,
+      121.37913
+     ],
+     "u": "https://www.cngold.org/jdwd_c2119.htm",
+     "fl": null
+    },
+    {
+     "id": "shenzhen-lao-feng-xiang-jiaxiye-plaza",
+     "c": "shenzhen",
+     "n": "Lao Feng Xiang Minzhi Avenue",
+     "a": "Longhua",
+     "ll": [
+      22.62595,
+      114.03472
+     ],
+     "u": "https://m.cngold.org/home/m_jdwd_brand2.html",
+     "fl": null
+    },
+    {
+     "id": "chengdu-lao-feng-xiang-zongfu-road",
+     "c": "chengdu",
+     "n": "Lao Feng Xiang Zongfu Road",
+     "a": "Jinjiang",
+     "ll": [
+      30.65966,
+      104.07769
+     ],
+     "u": "https://www.cngold.org/jdwd_brand2_22_363.htm",
+     "fl": 1
+    },
+    {
+     "id": "xian-lao-feng-xiang-osm",
+     "c": "xian",
+     "n": "Lao Feng Xiang",
+     "a": null,
+     "ll": [
+      34.31552,
+      108.94505
+     ],
+     "u": "https://www.openstreetmap.org/node/8977207399",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "lining",
+   "n": "Li-Ning",
+   "local": "李宁",
+   "cat": "sportswear",
+   "y": "Chinese sportswear brand known for its Guochao styling and basketball and running shoes; the Sanlitun store is a showcase for its premium lines.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Lining_at_Suzhou_People%27s_Department_Store-20260521.jpg/500px-Lining_at_Suzhou_People%27s_Department_Store-20260521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Shwangtianyuan",
+   "site": "https://www.li-ning.com.cn",
+   "items": [
+    {
+     "n": "Way of Wade 9 Marshmallow basketball shoe (ABAR119-12)",
+     "pr": 1399,
+     "u": "https://www.smzdm.com/p/61036307/"
+    },
+    {
+     "n": "Way of Wade 10 Test R1 basketball shoe (ABAS115)",
+     "pr": 1399,
+     "u": "https://www.smzdm.com/p/63675894/"
+    }
+   ],
+   "st": [
+    {
+     "id": "beijing-lining-taikoo-li-sanlitun",
+     "c": "beijing",
+     "n": "Li-Ning Loong Store",
+     "a": "Chaoyang",
+     "ll": [
+      39.93354,
+      116.44805
+     ],
+     "u": "https://www.visitbeijing.com.cn/article/4PYHZKT74aE",
+     "fl": 1
+    },
+    {
+     "id": "shanghai-lining-osm",
+     "c": "shanghai",
+     "n": "Li-Ning Huangpu",
+     "a": "Huangpu",
+     "ll": [
+      31.22785,
+      121.48775
+     ],
+     "u": "https://www.openstreetmap.org/node/11314399670",
+     "osm": 1
+    },
+    {
+     "id": "shenzhen-lining-osm",
+     "c": "shenzhen",
+     "n": "Li-Ning",
+     "a": null,
+     "ll": [
+      22.53822,
+      114.0608
+     ],
+     "u": "https://www.openstreetmap.org/node/8377789153",
+     "osm": 1
+    },
+    {
+     "id": "chengdu-lining-osm",
+     "c": "chengdu",
+     "n": "Li-Ning Chunxi Road",
+     "a": "Chunxi Road",
+     "ll": [
+      30.65708,
+      104.0739
+     ],
+     "u": "https://www.openstreetmap.org/node/14232285605",
+     "osm": 1
+    },
+    {
+     "id": "xian-lining-osm",
+     "c": "xian",
+     "n": "Li-Ning",
+     "a": null,
+     "ll": [
+      34.32211,
+      108.96614
+     ],
+     "u": "https://www.openstreetmap.org/node/11747220822",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "anta",
+   "n": "Anta",
+   "local": "安踏",
+   "cat": "sportswear",
+   "y": "China's largest sportswear group; its big flagships carry Anta, Kolon Sport, Fila and other group brands under one roof.",
+   "site": "https://www.anta.com",
+   "items": [],
+   "st": [
+    {
+     "id": "beijing-anta-wangfujing-pedestrian-street",
+     "c": "beijing",
+     "n": "Anta Flagship Store Wangfujing",
+     "a": "Dongcheng",
+     "ll": [
+      39.91116,
+      116.40528
+     ],
+     "u": "https://archello.com/project/anta-flagship-store-wangfujing",
+     "fl": 1
+    },
+    {
+     "id": "shanghai-anta-east-nanjing-road-pedestrian-street",
+     "c": "shanghai",
+     "n": "Anta Flagship Store Nanjing Road",
+     "a": "Huangpu",
+     "ll": [
+      31.23472,
+      121.47444
+     ],
+     "u": "https://www.shine.cn/feature/lifestyle/2011169869",
+     "fl": 1
+    },
+    {
+     "id": "shenzhen-anta-osm",
+     "c": "shenzhen",
+     "n": "Anta Futian (Huanggang)",
+     "a": "Futian (Huanggang)",
+     "ll": [
+      22.53059,
+      114.02207
+     ],
+     "u": "https://www.openstreetmap.org/node/13255802427",
+     "osm": 1
+    },
+    {
+     "id": "chengdu-anta-osm",
+     "c": "chengdu",
+     "n": "Anta Chunxi Road",
+     "a": "Chunxi Road",
+     "ll": [
+      30.6575,
+      104.07501
+     ],
+     "u": "https://www.openstreetmap.org/node/14232285604",
+     "osm": 1
+    },
+    {
+     "id": "xian-anta-osm",
+     "c": "xian",
+     "n": "Anta",
+     "a": null,
+     "ll": [
+      34.31619,
+      108.96794
+     ],
+     "u": "https://www.openstreetmap.org/node/11747220794",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "bosideng",
+   "n": "Bosideng",
+   "local": "波司登",
+   "cat": "fashion",
+   "y": "Leading Chinese down-jacket brand; relevant for winter buys, though June to July is off-season so expect less stock and discounts.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bosideng_in_Changsha_20211210.jpg/500px-Bosideng_in_Changsha_20211210.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Huangdan2060",
+   "site": "https://www.bosideng.com",
+   "items": [
+    {
+     "n": "Men's goose down jacket (2025 collection)",
+     "pr": 2299,
+     "u": "https://jingdaily.com/intels/2026-01/09/bosideng-faces-scrutiny-over-jacket-pricing"
+    }
+   ],
+   "st": [
+    {
+     "id": "beijing-bosideng-sanlitun",
+     "c": "beijing",
+     "n": "Bosideng Dengfeng concept store",
+     "a": "Chaoyang",
+     "ll": [
+      39.93623,
+      116.44084
+     ],
+     "u": "https://www.news.cn/fashion/20241210/44fe68da0f7b41f9bf60a3792c2e3258/c.html",
+     "fl": 1
+    },
+    {
+     "id": "shanghai-bosideng-nanjing-road",
+     "c": "shanghai",
+     "n": "Bosideng Nanjing Road flagship",
+     "a": "Huangpu",
+     "ll": [
+      31.23472,
+      121.47444
+     ],
+     "u": "https://jingdaily.com/intels/2025-10/28/bosideng-opens-shanghai-flagship-with-kim-jones-line",
+     "fl": 1
+    },
+    {
+     "id": "shanghai-bosideng-global-harbor",
+     "c": "shanghai",
+     "n": "Bosideng Global Harbor",
+     "a": "Putuo",
+     "ll": [
+      31.23512,
+      121.40783
+     ],
+     "u": "https://www.maigoo.com/shop/818165.html",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "xtep",
+   "n": "Xtep",
+   "local": "特步",
+   "cat": "sportswear",
+   "y": "Chinese running brand with a strong marathon range (160X carbon-plate racers); it opened its first gold-label running store in Shanghai.",
+   "site": "https://www.xtep.com.cn",
+   "items": [
+    {
+     "n": "160X 8.0 PRO (women's)",
+     "pr": 1299,
+     "u": "https://www.shopnings.com/running/carbon-plated-elite-racing/xtep-160x-8-0-pro-carbon-plate-racing-running-shoes-women/"
+    },
+    {
+     "n": "160X 7.0 JET (He Jie collab)",
+     "pr": 1999,
+     "u": "https://www.lanjinger.com/d/1767857409714855225"
+    }
+   ],
+   "st": [
+    {
+     "id": "xian-xtep-osm",
+     "c": "xian",
+     "n": "Xtep",
+     "a": null,
+     "ll": [
+      34.27124,
+      108.98958
+     ],
+     "u": "https://www.openstreetmap.org/node/8985690395",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "huawei",
+   "n": "Huawei",
+   "local": "华为",
+   "cat": "electronics",
+   "y": "Phones, watches and earbuds from Huawei; the flagship stores let you handle the full range and ask for tax-free help.",
+   "site": "https://consumer.huawei.com/cn/",
+   "items": [
+    {
+     "n": "Mate 70 Pro 优享版",
+     "pr": 6199,
+     "u": "https://consumer.huawei.com/cn/phones/mate70-pro-youxiangban/",
+     "note": "from"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-huawei-nanjing-road",
+     "c": "shanghai",
+     "n": "Huawei Huangpu",
+     "a": "Huangpu",
+     "ll": [
+      31.23047,
+      121.45795
+     ],
+     "u": "https://consumer.huawei.com/cn/retail/nanjingdonglu",
+     "fl": 1
+    },
+    {
+     "id": "beijing-huawei-wangfujing-street",
+     "c": "beijing",
+     "n": "Huawei Dongcheng",
+     "a": "Dongcheng",
+     "ll": [
+      39.91984,
+      116.40466
+     ],
+     "u": "https://consumer.huawei.com/cn/stores/",
+     "fl": 1
+    },
+    {
+     "id": "shenzhen-huawei-zhuoyue-center",
+     "c": "shenzhen",
+     "n": "Huawei Futian",
+     "a": "Futian",
+     "ll": [
+      22.52123,
+      113.93798
+     ],
+     "u": "https://consumer.huawei.com/cn/retail/zhuoyue",
+     "fl": null
+    },
+    {
+     "id": "chengdu-huawei-osm",
+     "c": "chengdu",
+     "n": "Huawei Chengdu",
+     "a": "Chengdu",
+     "ll": [
+      30.56231,
+      104.04847
+     ],
+     "u": "https://www.openstreetmap.org/node/12500945440",
+     "osm": 1
+    },
+    {
+     "id": "xian-huawei-osm",
+     "c": "xian",
+     "n": "Huawei Weiyang",
+     "a": "Weiyang",
+     "ll": [
+      34.32712,
+      108.93826
+     ],
+     "u": "https://www.openstreetmap.org/node/8975921308",
+     "osm": 1
+    },
+    {
+     "id": "zhangjiajie-huawei-osm",
+     "c": "zhangjiajie",
+     "n": "Huawei Wulingyuan District",
+     "a": "Wulingyuan District",
+     "ll": [
+      29.35466,
+      110.56974
+     ],
+     "u": "https://www.openstreetmap.org/node/7835361788",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "dji",
+   "n": "DJI",
+   "local": "大疆",
+   "cat": "electronics",
+   "y": "Drones, pocket gimbal cameras and action cameras from the maker; flagship stores in Shenzhen, Beijing, Shanghai and Xi'an.",
+   "site": "https://www.dji.com/cn",
+   "items": [],
+   "st": [
+    {
+     "id": "shanghai-dji-xintiandi",
+     "c": "shanghai",
+     "n": "DJI Huangpu",
+     "a": "Huangpu",
+     "ll": [
+      31.22193,
+      121.47044
+     ],
+     "u": "https://www.dji.com/ch/where-to-buy/flagship/sh",
+     "fl": 1
+    },
+    {
+     "id": "xian-dji-datang-everbright-city",
+     "c": "xian",
+     "n": "DJI Yanta",
+     "a": "Yanta",
+     "ll": [
+      34.19847,
+      108.95929
+     ],
+     "u": "https://www.dji.com/cn/where-to-buy",
+     "fl": 1
+    },
+    {
+     "id": "shenzhen-dji-osm",
+     "c": "shenzhen",
+     "n": "DJI Nanshan",
+     "a": "Nanshan",
+     "ll": [
+      22.52488,
+      113.98701
+     ],
+     "u": "https://www.openstreetmap.org/node/5305182201",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "perfect-diary",
+   "n": "Perfect Diary",
+   "local": "完美日记",
+   "cat": "beauty",
+   "y": "Cheap, trend-led Guangzhou makeup brand with colourful eyeshadow palettes and lipsticks; stores are small and aimed at young shoppers.",
+   "site": "https://www.perfectdiary.com",
+   "items": [],
+   "st": [
+    {
+     "id": "shanghai-perfect-diary-zhongshan-bei-lu-putuo",
+     "c": "shanghai",
+     "n": "Perfect Diary Zhongshan Bei Lu",
+     "a": "Putuo",
+     "ll": [
+      31.2425,
+      121.41261
+     ],
+     "u": "https://www.smartshanghai.com/wire/shopping/super-popular-online-makeup-brand-opens-real-store-in-putuo",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "harmay",
+   "n": "Harmay",
+   "local": "话梅",
+   "cat": "beauty",
+   "y": "Chinese multi-brand beauty collection store that stocks niche and Chinese indie brands, popular for browsing and gifts.",
+   "site": "https://harmay.com",
+   "items": [],
+   "st": [
+    {
+     "id": "shanghai-harmay-anfu-lu-street",
+     "c": "shanghai",
+     "n": "Harmay Anfu Lu",
+     "a": "Xuhui",
+     "ll": [
+      31.19093,
+      121.4887
+     ],
+     "u": "https://www.timeoutshanghai.com/venue/Shops__Services-Cosmetics/57139/Harmay.html",
+     "fl": 1
+    },
+    {
+     "id": "shenzhen-harmay-one-avenue",
+     "c": "shenzhen",
+     "n": "Harmay One Avenue",
+     "a": "Futian",
+     "ll": [
+      22.5403,
+      114.05996
+     ],
+     "u": "https://mtr.com.hk/archive/ch/services/ShenZhen/10_HARMAY_C.pdf",
+     "fl": 1
+    },
+    {
+     "id": "chengdu-harmay-mixc-chengdu",
+     "c": "chengdu",
+     "n": "Harmay MixC Chengdu",
+     "a": "MixC Chengdu",
+     "ll": [
+      30.65686,
+      104.11862
+     ],
+     "u": "https://m.winshang.com/news742458.html",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "daoxiangcun",
+   "n": "Daoxiangcun",
+   "local": "稻香村",
+   "cat": "food",
+   "y": "Beijing pastry house from 1895; ox-tongue pastry, mung bean cake and boxed sweets are the usual gifts to take home.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Beijing_Daoxiangcun_Foodstuff_counter_at_CSF_Market_Shuangyushu_Store_%2820200908125720%29.jpg/500px-Beijing_Daoxiangcun_Foodstuff_counter_at_CSF_Market_Shuangyushu_Store_%2820200908125720%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "N509FZ",
+   "site": "https://www.daoxiangcun.com",
+   "items": [],
+   "st": [
+    {
+     "id": "beijing-daoxiangcun-dongsi-north-street",
+     "c": "beijing",
+     "n": "Daoxiangcun No. 0 Store",
+     "a": "Dongcheng",
+     "ll": [
+      39.92864,
+      116.41094
+     ],
+     "u": "https://r.visitbeijing.com.cn/leisure/439",
+     "fl": 1
+    },
+    {
+     "id": "beijing-daoxiangcun-dashilan-street",
+     "c": "beijing",
+     "n": "Daoxiangcun Dashilan",
+     "a": "Xicheng",
+     "ll": [
+      39.89454,
+      116.39024
+     ],
+     "u": "https://r.visitbeijing.com.cn/food/8",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "jnby",
+   "n": "JNBY",
+   "local": "江南布衣",
+   "cat": "fashion",
+   "y": "Hangzhou designer label with loose, layered womenswear and several sub-brands; the multi-brand JNBY+ stores show the full range.",
+   "site": "https://www.jnby.com",
+   "items": [],
+   "st": [
+    {
+     "id": "beijing-jnby-china-world-mall",
+     "c": "beijing",
+     "n": "JNBY+ China World Mall",
+     "a": "Chaoyang",
+     "ll": [
+      39.909,
+      116.453
+     ],
+     "u": "https://www.chinadaily.com.cn/a/201912/24/WS5e01ab05a310cf3e355804e0.html",
+     "fl": 1
+    }
+   ]
+  }
+ ]
+}

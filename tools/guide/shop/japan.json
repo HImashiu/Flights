@@ -1,0 +1,1455 @@
+{
+ "mk": "JP",
+ "cur": "JPY",
+ "chk": "2026-12-14",
+ "tax": [
+  {
+   "t": "Tax back: since November 2026 you pay the full price and get the 10% tax back when you leave Japan, on 5,000 yen or more in one shop on one day. Bring your passport.",
+   "u": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html"
+  }
+ ],
+ "brands": [
+  {
+   "id": "uniqlo",
+   "n": "Uniqlo",
+   "local": "ユニクロ",
+   "cat": "fashion",
+   "y": "Japan's everyday basics brand; the Ginza and Kyoto global flagships carry the full range and tax-free counters, and Japan prices are often lower than ",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Uniqlo_Ginza_2018.jpg/500px-Uniqlo_Ginza_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Wpcpey",
+   "site": "https://www.uniqlo.com/jp/ja/",
+   "items": [
+    {
+     "n": "Heattech crew neck T, 9/10 sleeve",
+     "pr": 1290,
+     "u": "https://www.uniqlo.com/jp/ja/products/E461003-000"
+    },
+    {
+     "n": "AIRism cotton oversized T",
+     "pr": 1990,
+     "u": "https://www.uniqlo.com/jp/ja/products/E494074-000"
+    },
+    {
+     "n": "Pokemon UT graphic tee",
+     "pr": 1990,
+     "u": "https://www.uniqlo.com/jp/ja/products/E489910-000"
+    },
+    {
+     "n": "Dry-EX polo shirt",
+     "pr": 2990,
+     "u": "https://www.uniqlo.com/jp/ja/products/E483972-000"
+    },
+    {
+     "n": "Premium linen shirt",
+     "pr": 3990,
+     "u": "https://www.uniqlo.com/jp/ja/products/E475647-000"
+    },
+    {
+     "n": "Ultra Light Down jacket",
+     "pr": 7990,
+     "u": "https://www.uniqlo.com/jp/ja/products/E470067-000"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-uniqlo-ginza",
+     "c": "tokyo",
+     "n": "UNIQLO TOKYO",
+     "a": "Ginza",
+     "ll": [
+      35.70692,
+      139.66567
+     ],
+     "u": "https://www.uniqlo.com/jp/ja/contents/corp/press-release/2019/11/19111815_store.html",
+     "fl": 1
+    },
+    {
+     "id": "osaka-uniqlo-shinsaibashi",
+     "c": "osaka",
+     "n": "UNIQLO Shinsaibashisuji",
+     "a": "Shinsaibashi",
+     "ll": [
+      34.6712,
+      135.50147
+     ],
+     "u": "https://www.fashionsnap.com/article/2021-09-13/uniqlo-gu-shinsaibashi/",
+     "fl": null
+    },
+    {
+     "id": "kyoto-uniqlo-kawaramachi",
+     "c": "kyoto",
+     "n": "UNIQLO Kyoto",
+     "a": "Kawaramachi",
+     "ll": [
+      35.03998,
+      135.79082
+     ],
+     "u": "https://www.uniqlo.com/jp/ja/special-feature/cp/kyoto",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "gu",
+   "n": "GU",
+   "local": "ジーユー",
+   "cat": "fashion",
+   "y": "Uniqlo's cheaper, trend-led sister brand; most items cost 1,000 to 4,000 yen.",
+   "site": "https://www.gu-global.com/jp/ja/",
+   "items": [
+    {
+     "n": "Cotton crew neck T",
+     "pr": 990,
+     "u": "https://www.gu-global.com/jp/ja/products/E359077-000"
+    },
+    {
+     "n": "Tuck wide pants",
+     "pr": 2990,
+     "u": "https://www.gu-global.com/jp/ja/products/E360654-000"
+    },
+    {
+     "n": "Baggy jeans",
+     "pr": 2990,
+     "u": "https://www.gu-global.com/jp/ja/products/E361414-000"
+    },
+    {
+     "n": "Wide cargo pants",
+     "pr": 3990,
+     "u": "https://www.gu-global.com/jp/ja/products/E360420-000"
+    },
+    {
+     "n": "Sweat lounge set (Pokemon)",
+     "pr": 3990,
+     "u": "https://www.gu-global.com/jp/ja/products/E361125-000"
+    }
+   ],
+   "st": [
+    {
+     "id": "osaka-gu-shinsaibashi",
+     "c": "osaka",
+     "n": "GU Shinsaibashisuji",
+     "a": "Shinsaibashi",
+     "ll": [
+      34.67343,
+      135.50134
+     ],
+     "u": "https://www.fashionsnap.com/article/2021-09-13/uniqlo-gu-shinsaibashi/",
+     "fl": null
+    },
+    {
+     "id": "tokyo-gu-osm",
+     "c": "tokyo",
+     "n": "GU Ginza",
+     "a": "Ginza",
+     "ll": [
+      35.67363,
+      139.76504
+     ],
+     "u": "https://www.openstreetmap.org/node/11524805661",
+     "osm": 1
+    },
+    {
+     "id": "kyoto-gu-osm",
+     "c": "kyoto",
+     "n": "GU Downtown",
+     "a": "Downtown",
+     "ll": [
+      35.00775,
+      135.76872
+     ],
+     "u": "https://www.openstreetmap.org/node/4468265105",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "pokemoncenter",
+   "n": "Pokemon Center",
+   "local": "ポケモンセンター",
+   "cat": "toys",
+   "y": "The official Pokemon shops, with plush, cards and goods that are only sold there; Tokyo DX and Osaka DX are the largest.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Pokemon_Center_Tohoku_in_SENDAI_PARCO.jpg/500px-Pokemon_Center_Tohoku_in_SENDAI_PARCO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "広瀬川 (Hirosegawa)",
+   "site": "https://www.pokemon.co.jp/shop/",
+   "items": [
+    {
+     "n": "Card Game deck case, Eevee Collection",
+     "pr": 500,
+     "u": "https://www.pokemoncenter-online.com/4521329460772.html"
+    },
+    {
+     "n": "Pokemon Card Game MEGA Starter Set ex Eevee ex",
+     "pr": 1800,
+     "u": "https://www.pokemoncenter-online.com/4521329462141.html"
+    },
+    {
+     "n": "Plush, Pomuken",
+     "pr": 2200,
+     "u": "https://www.pokemoncenter-online.com/4521329455136.html"
+    },
+    {
+     "n": "Plush, Pikachu in farm outfit (PIKA PIKA Fresh Farm)",
+     "pr": 3850,
+     "u": "https://www.pokemoncenter-online.com/4521329452944.html"
+    },
+    {
+     "n": "Pokemon Card Game MEGA Special Deck Set",
+     "pr": 5500,
+     "u": "https://www.pokemoncenter-online.com/4521329463155.html"
+    },
+    {
+     "n": "Pokemon Visual Art Book, Book 1",
+     "pr": 5500,
+     "u": "https://www.pokemoncenter-online.com/9784824018731.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-pokemoncenter-shibuya",
+     "c": "tokyo",
+     "n": "Pokemon Shibuya",
+     "a": "Shibuya",
+     "ll": [
+      35.66196,
+      139.69842
+     ],
+     "u": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-shibuya/",
+     "fl": null
+    },
+    {
+     "id": "kyoto-pokemoncenter-shijo-karasuma",
+     "c": "kyoto",
+     "n": "Pokemon Kyoto",
+     "a": "Shijo-Karasuma",
+     "ll": [
+      35.00288,
+      135.76801
+     ],
+     "u": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/",
+     "fl": 1
+    },
+    {
+     "id": "osaka-pokemoncenter-osm",
+     "c": "osaka",
+     "n": "Pokemon Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.70191,
+      135.49645
+     ],
+     "u": "https://www.openstreetmap.org/node/4328301119",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "onitsukatiger",
+   "n": "Onitsuka Tiger",
+   "local": "オニツカタイガー",
+   "cat": "sportswear",
+   "y": "Kobe-born retro sneaker brand; the Mexico 66 is the classic buy and is usually dearer outside Japan.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Onitsuka_Corsair.jpg/500px-Onitsuka_Corsair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "LeDroider",
+   "site": "https://www.onitsukatiger.com/jp/ja-jp/",
+   "items": [
+    {
+     "n": "Middle socks",
+     "pr": 2970,
+     "u": "https://www.onitsukatiger.com/jp/ja-jp/product/middle-socks/3183a949_250.html"
+    },
+    {
+     "n": "Cap",
+     "pr": 14300,
+     "u": "https://www.onitsukatiger.com/jp/ja-jp/product/cap/3183a960_001.html"
+    },
+    {
+     "n": "Mexico 66",
+     "pr": 16500,
+     "u": "https://www.onitsukatiger.com/jp/ja-jp/product/mexico-66/1183c102_751.html"
+    },
+    {
+     "n": "Mexico 66 SD",
+     "pr": 18700,
+     "u": "https://www.onitsukatiger.com/jp/ja-jp/product/mexico-66-sd/1183a872_101.html"
+    },
+    {
+     "n": "Sweat top",
+     "pr": 22000,
+     "u": "https://www.onitsukatiger.com/jp/ja-jp/product/sweat-top/2183b562_001.html"
+    },
+    {
+     "n": "Shoulder bag",
+     "pr": 27500,
+     "u": "https://www.onitsukatiger.com/jp/ja-jp/product/shoulder-bag/3183b336_001.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-onitsukatiger-omotesando",
+     "c": "tokyo",
+     "n": "Onitsuka Tiger Omotesando",
+     "a": "Omotesando",
+     "ll": [
+      35.6682,
+      139.70984
+     ],
+     "u": "https://www.onitsukatiger.com/jp/magazine/shoplocation/omotesando/",
+     "fl": 1
+    },
+    {
+     "id": "osaka-onitsukatiger-shinsaibashi",
+     "c": "osaka",
+     "n": "Onitsuka Tiger Osaka Shinsaibashi",
+     "a": "Shinsaibashi",
+     "ll": [
+      34.67332,
+      135.50147
+     ],
+     "u": "https://www.onitsukatiger.com/jp/magazine/shoplocation/osaka-shinsaibashi/",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "nintendo",
+   "n": "Nintendo Store",
+   "local": "Nintendo TOKYO / OSAKA / KYOTO",
+   "cat": "toys",
+   "y": "Nintendo's own shops, selling character goods and consoles; some Mario and Zelda goods are made only for the shops.",
+   "site": "https://www.nintendo.com/jp/officialstore/index.html",
+   "items": [
+    {
+     "n": "amiibo, Mario (Super Mario series)",
+     "pr": 1980,
+     "u": "https://store-jp.nintendo.com/item/hardware-accessory/VM_NVL_C_ABAC"
+    },
+    {
+     "n": "Super Mario Question Block storage box (Nintendo TOKYO item)",
+     "pr": 2530,
+     "u": "https://store-jp.nintendo.com/item/goods/VM_NSJ_8_AEAAA"
+    },
+    {
+     "n": "Super Mario tote bag (Nintendo TOKYO item)",
+     "pr": 4180,
+     "u": "https://store-jp.nintendo.com/item/goods/VM_NSJ_8_AEAAD"
+    },
+    {
+     "n": "Super Mario Super Mushroom cushion (Nintendo TOKYO item)",
+     "pr": 7480,
+     "u": "https://store-jp.nintendo.com/item/goods/VM_NSJ_8_AEAAB"
+    },
+    {
+     "n": "Nintendo Switch 2 (Japan-only) bundle with a choice of softw",
+     "pr": 63980,
+     "u": "https://store-jp.nintendo.com/item/hardware-accessory/VM_BEE_S_KB6MA"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-nintendo-shibuya",
+     "c": "tokyo",
+     "n": "Nintendo TOKYO",
+     "a": "Shibuya",
+     "ll": [
+      35.66204,
+      139.6987
+     ],
+     "u": "https://www.nintendo.com/jp/officialstore/index.html",
+     "fl": 1
+    },
+    {
+     "id": "osaka-nintendo-umeda",
+     "c": "osaka",
+     "n": "Nintendo OSAKA",
+     "a": "Umeda",
+     "ll": [
+      34.70179,
+      135.49689
+     ],
+     "u": "https://www.nintendo.com/jp/officialstore/index.html",
+     "fl": 1
+    },
+    {
+     "id": "kyoto-nintendo-kawaramachi",
+     "c": "kyoto",
+     "n": "Nintendo KYOTO",
+     "a": "Kawaramachi",
+     "ll": [
+      35.00357,
+      135.76809
+     ],
+     "u": "https://www.nintendo.com/jp/officialstore/index.html",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "donki",
+   "n": "Don Quijote",
+   "local": "ドン・キホーテ",
+   "cat": "discount",
+   "y": "Jammed discount chain open late, selling snacks, cosmetics, electronics and souvenirs under one roof; many branches have tax-free counters.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Don_Quijote_Headquarters_-01.jpg/500px-Don_Quijote_Headquarters_-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Aimaimyi",
+   "site": "https://www.donki.com/",
+   "items": [],
+   "st": [
+    {
+     "id": "tokyo-donki-shibuya",
+     "c": "tokyo",
+     "n": "MEGA Don Quijote Shibuya Honten",
+     "a": "Shibuya",
+     "ll": [
+      35.66045,
+      139.69784
+     ],
+     "u": "https://www.donki.com/store/shop_list.php",
+     "fl": 1
+    },
+    {
+     "id": "osaka-donki-dotonbori",
+     "c": "osaka",
+     "n": "Don Quijote Dotonbori",
+     "a": "Dotonbori",
+     "ll": [
+      34.6697,
+      135.50423
+     ],
+     "u": "https://www.donki.com/store/shop_list.php",
+     "fl": 1
+    },
+    {
+     "id": "kyoto-donki-osm",
+     "c": "kyoto",
+     "n": "Don Quijote Downtown",
+     "a": "Downtown",
+     "ll": [
+      35.00386,
+      135.76432
+     ],
+     "u": "https://www.openstreetmap.org/node/13953602378",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "snowpeak",
+   "n": "Snow Peak",
+   "local": "スノーピーク",
+   "cat": "outdoor",
+   "y": "Niigata camping brand known for titanium cookware and mugs; cheaper at home than abroad and the Tokyo store sits inside KITTE.",
+   "site": "https://www.snowpeak.co.jp/",
+   "items": [
+    {
+     "n": "Titanium single mug 300",
+     "pr": 3190,
+     "u": "https://ec.snowpeak.co.jp/item/SNP0117A0184?clr_id=101"
+    },
+    {
+     "n": "Titanium single mug 450",
+     "pr": 3520,
+     "u": "https://ec.snowpeak.co.jp/item/SNP0117A0185?clr_id=101"
+    },
+    {
+     "n": "Titanium Sierra cup (online)",
+     "pr": 3960,
+     "u": "https://ec.snowpeak.co.jp/item/SNP0123A0119?clr_id=101"
+    },
+    {
+     "n": "Deep titanium Sierra cup with lid",
+     "pr": 4840,
+     "u": "https://ec.snowpeak.co.jp/item/SNP0125A0209?clr_id=101"
+    },
+    {
+     "n": "Titanium single mug set",
+     "pr": 5500,
+     "u": "https://ec.snowpeak.co.jp/item/SNP0125A0380?clr_id=101"
+    },
+    {
+     "n": "Titanium shot glass Duo",
+     "pr": 8250,
+     "u": "https://ec.snowpeak.co.jp/item/SNP0126A0246?clr_id=101"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-snowpeak-marunouchi",
+     "c": "tokyo",
+     "n": "Snow Peak Land Station Tokyo",
+     "a": "Marunouchi",
+     "ll": [
+      35.67951,
+      139.76496
+     ],
+     "u": "https://www.snowpeak.co.jp/landstation/tokyo/",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "itoya",
+   "n": "Ito-ya",
+   "local": "銀座 伊東屋",
+   "cat": "home",
+   "y": "Twelve-floor Ginza stationery store with pens, paper and desk goods; many items are Japan-only.",
+   "site": "https://www.ito-ya.co.jp/",
+   "items": [
+    {
+     "n": "ROMEO No.3 ballpoint pen, slim barrel",
+     "pr": 16500,
+     "u": "https://www.ito-ya.co.jp/category/E1/49963855163961.html"
+    },
+    {
+     "n": "ROMEO No.3 ballpoint pen, thick barrel",
+     "pr": 17600,
+     "u": "https://www.ito-ya.co.jp/category/E1/49963855163721.html"
+    },
+    {
+     "n": "Zebra THE ZEBRA HAMON 0.7 ballpoint pen",
+     "pr": 59400,
+     "u": "https://www.ito-ya.co.jp/category/E1/49016811700121.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-itoya-ginza",
+     "c": "tokyo",
+     "n": "Ginza Ito-ya Main Store",
+     "a": "Ginza",
+     "ll": [
+      35.67296,
+      139.76743
+     ],
+     "u": "https://www.ito-ya.co.jp/ext/store/ginza/ginza/index.html",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "tokyobanana",
+   "n": "Tokyo Banana",
+   "local": "東京ばな奈",
+   "cat": "food",
+   "y": "Banana-custard sponge cakes sold as the standard Tokyo gift; the Tokyo Station store has the range and character editions.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Tokyo_Banana_%281%29.jpg/500px-Tokyo_Banana_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "毒島みるく",
+   "site": "https://www.tokyobanana.jp/",
+   "items": [
+    {
+     "n": "Ginza strawberry cake, 4 pieces",
+     "pr": 777,
+     "u": "https://www.paqtomog.com/shop/g/g7151/"
+    },
+    {
+     "n": "Koala's March x Tokyo Banana caramel banana, 6 bags",
+     "pr": 972,
+     "u": "https://www.paqtomog.com/shop/g/g7587/"
+    },
+    {
+     "n": "Ginza strawberry cake, 8 pieces",
+     "pr": 1458,
+     "u": "https://www.paqtomog.com/shop/g/g7152/"
+    },
+    {
+     "n": "Tokyo Banana pie, 15 pieces",
+     "pr": 1512,
+     "u": "https://www.paqtomog.com/shop/g/g7003/"
+    },
+    {
+     "n": "Tokyo Banana shoulder bag (goods)",
+     "pr": 2850,
+     "u": "https://www.paqtomog.com/shop/g/g7393/"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-tokyobanana-tokyo-station",
+     "c": "tokyo",
+     "n": "Tokyo Banana, Tokyo Station First Avenue",
+     "a": "Tokyo Station",
+     "ll": [
+      35.68083,
+      139.76694
+     ],
+     "u": "https://www.tokyobanana.jp/special/bananas.html",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "kiddyland",
+   "n": "Kiddy Land",
+   "local": "キデイランド",
+   "cat": "toys",
+   "y": "Character-goods department store on Omotesando, with Sanrio, Disney, Snoopy and Ghibli goods over several floors.",
+   "site": "https://www.kiddyland.co.jp/",
+   "items": [],
+   "st": [
+    {
+     "id": "tokyo-kiddyland-harajuku",
+     "c": "tokyo",
+     "n": "Kiddy Land Harajuku",
+     "a": "Harajuku",
+     "ll": [
+      35.66611,
+      139.70412
+     ],
+     "u": "https://www.kiddyland.co.jp/shoplist/",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "loft",
+   "n": "Loft",
+   "local": "ロフト",
+   "cat": "home",
+   "y": "Lifestyle and stationery chain with cosmetics, travel goods and seasonal gifts; the Shibuya and Umeda stores are the biggest.",
+   "site": "https://www.loft.co.jp/",
+   "items": [],
+   "st": [
+    {
+     "id": "tokyo-loft-shibuya",
+     "c": "tokyo",
+     "n": "Shibuya Loft",
+     "a": "Shibuya",
+     "ll": [
+      35.66208,
+      139.6975
+     ],
+     "u": "https://www.loft.co.jp/shop_list/",
+     "fl": 1
+    },
+    {
+     "id": "tokyo-loft-ginza",
+     "c": "tokyo",
+     "n": "Ginza Loft",
+     "a": "Ginza",
+     "ll": [
+      35.6741,
+      139.76623
+     ],
+     "u": "https://www.loft.co.jp/shop_list/",
+     "fl": null
+    },
+    {
+     "id": "osaka-loft-umeda",
+     "c": "osaka",
+     "n": "Umeda Loft",
+     "a": "Umeda",
+     "ll": [
+      34.701,
+      135.4987
+     ],
+     "u": "https://www.loft.co.jp/shop_list/",
+     "fl": 1
+    },
+    {
+     "id": "kyoto-loft-osm",
+     "c": "kyoto",
+     "n": "Loft Downtown",
+     "a": "Downtown",
+     "ll": [
+      35.00796,
+      135.76871
+     ],
+     "u": "https://www.openstreetmap.org/node/4621509492",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "animate",
+   "n": "Animate",
+   "local": "アニメイト",
+   "cat": "toys",
+   "y": "Largest anime and manga goods retailer; the Ikebukuro main store is a stop for fans.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Animate_in_Daxue_Road%2CYangpu_District%2C_Shanghai%2CChina.jpg/500px-Animate_in_Daxue_Road%2CYangpu_District%2C_Shanghai%2CChina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Qdjuncheng",
+   "site": "https://www.animate.co.jp/",
+   "items": [],
+   "st": [
+    {
+     "id": "tokyo-animate-ikebukuro",
+     "c": "tokyo",
+     "n": "Animate Ikebukuro Main Store",
+     "a": "Ikebukuro",
+     "ll": [
+      35.73131,
+      139.71554
+     ],
+     "u": "https://www.animate.co.jp/shop/ikebukuro/",
+     "fl": 1
+    },
+    {
+     "id": "osaka-animate-umeda",
+     "c": "osaka",
+     "n": "Animate Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.70472,
+      135.4959
+     ],
+     "u": "https://www.animate.co.jp/shop/umeda/",
+     "fl": 1
+    },
+    {
+     "id": "kyoto-animate-osm",
+     "c": "kyoto",
+     "n": "Animate Downtown",
+     "a": "Downtown",
+     "ll": [
+      35.00536,
+      135.76761
+     ],
+     "u": "https://www.openstreetmap.org/node/4290994992",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "muji",
+   "n": "Muji",
+   "local": "無印良品",
+   "cat": "home",
+   "y": "Plain, well-made stationery, clothes, storage and packaged food at Japan prices; the Ginza and Kyoto stores are the big ones.",
+   "site": "https://www.muji.com/jp/ja/store",
+   "items": [
+    {
+     "n": "Gel ink ballpoint pen 0.5 mm, knock type",
+     "pr": 120,
+     "u": "https://www.muji.com/jp/ja/store/cmdty/detail/4550002794118"
+    },
+    {
+     "n": "Uneven baumkuchen, marron",
+     "pr": 180,
+     "u": "https://www.muji.com/jp/ja/store/cmdty/detail/4550584385148"
+    },
+    {
+     "n": "Women's socks, ankle-hugging (Ashinari Chokkaku)",
+     "pr": 390,
+     "u": "https://www.muji.com/jp/ja/store/cmdty/detail/4550723432467"
+    },
+    {
+     "n": "Butter chicken curry, ready to heat 180 g",
+     "pr": 390,
+     "u": "https://www.muji.com/jp/ja/store/cmdty/detail/4550583931650"
+    },
+    {
+     "n": "Extra-large baumkuchen, plain",
+     "pr": 999,
+     "u": "https://www.muji.com/jp/ja/store/cmdty/detail/4550584361357"
+    },
+    {
+     "n": "Cordless ultrasonic aroma diffuser",
+     "pr": 3990,
+     "u": "https://www.muji.com/jp/ja/store/cmdty/detail/4550583648824"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-muji-osm",
+     "c": "tokyo",
+     "n": "Muji Yaesu",
+     "a": "Yaesu",
+     "ll": [
+      35.68609,
+      139.77464
+     ],
+     "u": "https://www.openstreetmap.org/node/10113431140",
+     "osm": 1
+    },
+    {
+     "id": "osaka-muji-osm",
+     "c": "osaka",
+     "n": "Muji Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.69946,
+      135.49754
+     ],
+     "u": "https://www.openstreetmap.org/node/8928684222",
+     "osm": 1
+    },
+    {
+     "id": "kyoto-muji-osm",
+     "c": "kyoto",
+     "n": "Muji Nakagyo",
+     "a": "Nakagyo",
+     "ll": [
+      35.01221,
+      135.74127
+     ],
+     "u": "https://www.openstreetmap.org/node/12517663642",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "daiso",
+   "n": "Daiso",
+   "local": "ダイソー",
+   "cat": "discount",
+   "y": "Japan's biggest 100-yen chain; most things are 110 yen with ranges at 330, 550 and 770 yen, good for small gifts and travel bits.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Daiso_100Yen.jpg/500px-Daiso_100Yen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Wikimedia Commons",
+   "site": "https://www.daisojapan.com/",
+   "items": [
+    {
+     "n": "Pouch-type net bag",
+     "pr": 110,
+     "u": "https://jp.daisonet.com/products/4550480950655"
+    },
+    {
+     "n": "Standard Products compact eco bag",
+     "pr": 330,
+     "u": "https://jp.daisonet.com/products/standard-products-%E3%82%A8%E3%82%B3%E3%83%90%E3%83%83%E3%82%B0-%E3%81%8F%E3%81%97%E3%82%85%E3%81%A3%E3%81%A8%E3%82%B3%E3%83%B3%E3%83%91%E3%82%AF%E3%83%88"
+    },
+    {
+     "n": "SP bath salt",
+     "pr": 330,
+     "u": "https://jp.daisonet.com/products/sp%E3%83%90%E3%82%B9%E3%82%BD%E3%83%AB%E3%83%88"
+    },
+    {
+     "n": "SP foldable container",
+     "pr": 550,
+     "u": "https://jp.daisonet.com/products/sp%E6%8A%98%E3%82%8A%E7%95%B3%E3%81%BF%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A"
+    },
+    {
+     "n": "SP organic cotton towel",
+     "pr": 770,
+     "u": "https://jp.daisonet.com/products/sp-%E3%82%AA%E3%83%BC%E3%82%AC%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B3%E3%83%83%E3%83%88%E3%83%B3%E3%82%BF%E3%82%AA%E3%83%AB"
+    },
+    {
+     "n": "TP tool box",
+     "pr": 770,
+     "u": "https://jp.daisonet.com/products/tp%E3%83%84%E3%83%BC%E3%83%AB%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-daiso-osm",
+     "c": "tokyo",
+     "n": "Daiso Ginza",
+     "a": "Ginza",
+     "ll": [
+      35.6738,
+      139.76523
+     ],
+     "u": "https://www.openstreetmap.org/node/13362680670",
+     "osm": 1
+    },
+    {
+     "id": "osaka-daiso-osm",
+     "c": "osaka",
+     "n": "Daiso Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.6968,
+      135.49534
+     ],
+     "u": "https://www.openstreetmap.org/node/14022063025",
+     "osm": 1
+    },
+    {
+     "id": "kyoto-daiso-osm",
+     "c": "kyoto",
+     "n": "Daiso Downtown",
+     "a": "Downtown",
+     "ll": [
+      35.0051,
+      135.76728
+     ],
+     "u": "https://www.openstreetmap.org/node/5179425323",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "matsukiyo",
+   "n": "Matsumoto Kiyoshi",
+   "local": "マツモトキヨシ",
+   "cat": "pharmacy",
+   "y": "Japan's largest drugstore chain: sunscreen, skincare, cold and pain medicine, snacks, with tax-free counters in tourist areas.",
+   "site": "https://www.matsukiyo.co.jp/",
+   "items": [
+    {
+     "n": "Loxonin S 12 tablets (class 1 medicine)",
+     "pr": 712,
+     "u": "https://www.matsukiyo.co.jp/store/online/p/4987107610867"
+    },
+    {
+     "n": "Biore UV Sarasara Perfect Milk 40 ml",
+     "pr": 943,
+     "u": "https://www.matsukiyo.co.jp/store/online/p/4901301303844"
+    },
+    {
+     "n": "Biore UV Aqua Rich Aqua Protect Lotion 70 ml",
+     "pr": 968,
+     "u": "https://www.matsukiyo.co.jp/store/online/p/4901301394026"
+    },
+    {
+     "n": "Biore UV Aqua Rich Aqua Protect Mist 60 ml",
+     "pr": 1306,
+     "u": "https://www.matsukiyo.co.jp/store/online/p/4901301416438"
+    },
+    {
+     "n": "Loxonin S Premium 24 tablets",
+     "pr": 1408,
+     "u": "https://www.matsukiyo.co.jp/store/online/p/4987107619013"
+    },
+    {
+     "n": "Biore UV Athlizm Sunburn Protect Milk 60 ml",
+     "pr": 2200,
+     "u": "https://www.matsukiyo.co.jp/store/online/p/4901301378460"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-matsukiyo-osm",
+     "c": "tokyo",
+     "n": "Matsumoto Kiyoshi Marunouchi",
+     "a": "Marunouchi",
+     "ll": [
+      35.67431,
+      139.76281
+     ],
+     "u": "https://www.openstreetmap.org/node/5065132723",
+     "osm": 1
+    },
+    {
+     "id": "osaka-matsukiyo-osm",
+     "c": "osaka",
+     "n": "Matsumoto Kiyoshi Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.7118,
+      135.49733
+     ],
+     "u": "https://www.openstreetmap.org/node/12672282487",
+     "osm": 1
+    },
+    {
+     "id": "kyoto-matsukiyo-osm",
+     "c": "kyoto",
+     "n": "Matsumoto Kiyoshi Fushimi",
+     "a": "Fushimi",
+     "ll": [
+      34.93286,
+      135.7646
+     ],
+     "u": "https://www.openstreetmap.org/node/1739153697",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "biccamera",
+   "n": "Bic Camera",
+   "local": "ビックカメラ",
+   "cat": "electronics",
+   "y": "Big electronics and appliance stores with games, cameras, rice cookers and beauty gadgets, with a tax-free counter and point system.",
+   "site": "https://www.biccamera.com/",
+   "items": [
+    {
+     "n": "Anker 5200 mAh power bank, Charmander design (A1211N92)",
+     "pr": 2816,
+     "u": "https://www.biccamera.com/bc/item/3717278"
+    },
+    {
+     "n": "Anker Power Bank 10000 mAh 22.5 W (A1257011)",
+     "pr": 3490,
+     "u": "https://www.biccamera.com/bc/item/12957261"
+    },
+    {
+     "n": "Nintendo Switch 2 Camera",
+     "pr": 5980,
+     "u": "https://www.biccamera.com/bc/item/14027566"
+    },
+    {
+     "n": "Nintendo Switch 2 All-in Box",
+     "pr": 9980,
+     "u": "https://www.biccamera.com/bc/item/14027568"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-biccamera-osm",
+     "c": "tokyo",
+     "n": "Bic Camera Marunouchi",
+     "a": "Marunouchi",
+     "ll": [
+      35.6755,
+      139.76301
+     ],
+     "u": "https://www.openstreetmap.org/node/6568119694",
+     "osm": 1
+    },
+    {
+     "id": "osaka-biccamera-osm",
+     "c": "osaka",
+     "n": "Bic Camera Namba",
+     "a": "Namba",
+     "ll": [
+      34.66672,
+      135.50265
+     ],
+     "u": "https://www.openstreetmap.org/node/5738431670",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "yodobashi",
+   "n": "Yodobashi Camera",
+   "local": "ヨドバシカメラ",
+   "cat": "electronics",
+   "y": "Japan's largest electronics chain; Akiba and Umeda are huge multi-floor stores covering games, cameras, hobby, toys and appliances.",
+   "site": "https://www.yodobashi.com/",
+   "items": [
+    {
+     "n": "Anker Nano Power Bank 5000 mAh 22.5 W, black (A1653N11)",
+     "pr": 3810,
+     "u": "https://www.yodobashi.com/product/100000001009009788"
+    },
+    {
+     "n": "Anker Nano Power Bank 10000 mAh 45 W, retractable cable, bla",
+     "pr": 5190,
+     "u": "https://www.yodobashi.com/product/100000001009368872"
+    },
+    {
+     "n": "Anker Nano Power Bank MagGo Slim 5000 mAh, black",
+     "pr": 7990,
+     "u": "https://www.yodobashi.com/product/100000001009252159"
+    },
+    {
+     "n": "Nintendo Switch 2 All-in Box",
+     "pr": 9070,
+     "u": "https://www.yodobashi.com/product/100000001009063432"
+    },
+    {
+     "n": "Nintendo Switch 2 console (Japanese, domestic)",
+     "pr": 59980,
+     "u": "https://www.yodobashi.com/product/100000001009063421"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-yodobashi-osm",
+     "c": "tokyo",
+     "n": "Yodobashi Camera Akihabara",
+     "a": "Akihabara",
+     "ll": [
+      35.69906,
+      139.77455
+     ],
+     "u": "https://www.openstreetmap.org/node/4588253392",
+     "osm": 1
+    },
+    {
+     "id": "osaka-yodobashi-osm",
+     "c": "osaka",
+     "n": "Yodobashi Camera Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.70421,
+      135.49636
+     ],
+     "u": "https://www.openstreetmap.org/node/6991502502",
+     "osm": 1
+    },
+    {
+     "id": "kyoto-yodobashi-osm",
+     "c": "kyoto",
+     "n": "Yodobashi Camera Shimogyo",
+     "a": "Shimogyo",
+     "ll": [
+      34.98824,
+      135.75895
+     ],
+     "u": "https://www.openstreetmap.org/way/160731923",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "n": "Hands",
+   "local": "ハンズ",
+   "cat": "home",
+   "y": "Hobby and craft store with stationery, kitchen tools, travel goods and its own Hand Marks and muqna lines.",
+   "site": "https://hands.net/",
+   "items": [
+    {
+     "n": "Original mini hand cream 20 g",
+     "pr": 398,
+     "u": "https://hands.net/goods/4549917237117"
+    },
+    {
+     "n": "muqna emulsion, moist, 160 mL",
+     "pr": 1078,
+     "u": "https://hands.net/goods/4549917203020"
+    },
+    {
+     "n": "Hand Marks salad tongs",
+     "pr": 1078,
+     "u": "https://hands.net/goods/4903779474071"
+    },
+    {
+     "n": "Hand Marks stainless turner",
+     "pr": 1190,
+     "u": "https://hands.net/goods/4971884757525"
+    },
+    {
+     "n": "Hand Marks iron tamagoyaki pan",
+     "pr": 3800,
+     "u": "https://hands.net/goods/4903449116393"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-hands-osm",
+     "c": "tokyo",
+     "n": "Hands Marunouchi",
+     "a": "Marunouchi",
+     "ll": [
+      35.6813,
+      139.76867
+     ],
+     "u": "https://www.openstreetmap.org/node/13165033562",
+     "osm": 1
+    },
+    {
+     "id": "osaka-hands-osm",
+     "c": "osaka",
+     "n": "Hands Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.70154,
+      135.49636
+     ],
+     "u": "https://www.openstreetmap.org/node/5152027304",
+     "osm": 1
+    },
+    {
+     "id": "kyoto-hands-osm",
+     "c": "kyoto",
+     "n": "Hands Downtown",
+     "a": "Downtown",
+     "ll": [
+      35.00355,
+      135.76075
+     ],
+     "u": "https://www.openstreetmap.org/node/4167712689",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "asics",
+   "n": "ASICS",
+   "local": "アシックス",
+   "cat": "sportswear",
+   "y": "Japanese running-shoe maker; Japan has the widest range, including Japan-only colourways and Onitsuka-adjacent lifestyle lines, at lower prices than a",
+   "site": "https://www.asics.com/jp/ja-jp/",
+   "items": [
+    {
+     "n": "GEL-KAYANO 31 men's",
+     "pr": 16720,
+     "u": "https://item.rakuten.co.jp/abcmartsports/6844620001/"
+    },
+    {
+     "n": "GEL-KAYANO 31 women's",
+     "pr": 16720,
+     "u": "https://item.rakuten.co.jp/abcmartsports/6844750001/"
+    },
+    {
+     "n": "GEL-NIMBUS 27",
+     "pr": 16720,
+     "u": "https://search.kakaku.com/GEL-NIMBUS%2027/"
+    },
+    {
+     "n": "GEL-NIMBUS 28",
+     "pr": 22000,
+     "u": "https://search.kakaku.com/GEL-NIMBUS%2027/"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-asics-osm",
+     "c": "tokyo",
+     "n": "ASICS Ginza",
+     "a": "Ginza",
+     "ll": [
+      35.6684,
+      139.75599
+     ],
+     "u": "https://www.openstreetmap.org/node/5780600745",
+     "osm": 1
+    },
+    {
+     "id": "osaka-asics-osm",
+     "c": "osaka",
+     "n": "ASICS Honmachi",
+     "a": "Honmachi",
+     "ll": [
+      34.67789,
+      135.50135
+     ],
+     "u": "https://www.openstreetmap.org/node/4686336304",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "beams",
+   "n": "Beams",
+   "local": "ビームス",
+   "cat": "fashion",
+   "y": "Japanese select-shop chain mixing own label with Japanese and international brands and many collaborations.",
+   "site": "https://www.beams.co.jp/",
+   "items": [],
+   "st": [
+    {
+     "id": "tokyo-beams-osm",
+     "c": "tokyo",
+     "n": "Beams Ginza",
+     "a": "Ginza",
+     "ll": [
+      35.67228,
+      139.76499
+     ],
+     "u": "https://www.openstreetmap.org/node/7440039135",
+     "osm": 1
+    },
+    {
+     "id": "osaka-beams-osm",
+     "c": "osaka",
+     "n": "Beams Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.70414,
+      135.50045
+     ],
+     "u": "https://www.openstreetmap.org/node/5634080300",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "montbell",
+   "n": "Montbell",
+   "local": "モンベル",
+   "cat": "outdoor",
+   "y": "Osaka outdoor brand with light, well-priced gear and clothing, sold mostly in Japan.",
+   "site": "https://www.montbell.jp/",
+   "items": [
+    {
+     "n": "Sock-on Sandal",
+     "pr": 5300,
+     "u": "https://kakaku.com/item/S0000980156/",
+     "note": "lowest price seen"
+    },
+    {
+     "n": "Pocketable Daypack 20",
+     "pr": 5500,
+     "u": "https://kakaku.com/item/S0001050829/",
+     "note": "lowest price seen"
+    },
+    {
+     "n": "U.L. Comfort System Pad 25",
+     "pr": 9800,
+     "u": "https://kakaku.com/item/K0001074108/",
+     "note": "lowest price seen"
+    },
+    {
+     "n": "Trail Hiker Wide trekking shoes",
+     "pr": 16800,
+     "u": "https://kakaku.com/item/S0001049243/",
+     "note": "lowest price seen"
+    },
+    {
+     "n": "Down Hugger 800 #2 sleeping bag",
+     "pr": 42900,
+     "u": "https://kakaku.com/item/K0001671835/",
+     "note": "lowest price seen"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-montbell-osm",
+     "c": "tokyo",
+     "n": "Montbell Marunouchi",
+     "a": "Marunouchi",
+     "ll": [
+      35.67585,
+      139.76889
+     ],
+     "u": "https://www.openstreetmap.org/node/5837446966",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "shiseido",
+   "n": "Shiseido",
+   "local": "資生堂",
+   "cat": "beauty",
+   "y": "Japan's oldest cosmetics house; skincare and Anessa sunscreen are the usual buys, often cheaper than abroad.",
+   "site": "https://www.shiseido.co.jp/",
+   "items": [
+    {
+     "n": "Anessa Perfect UV Skincare Milk NA 60 mL",
+     "pr": 3058,
+     "u": "https://www.shiseido.co.jp/anessa/products/suncare/perfect_uv_sm/"
+    },
+    {
+     "n": "Anessa Perfect UV Skincare Milk a 60 mL",
+     "pr": 3300,
+     "u": "https://www.shiseido.co.jp/sw/c/products/SWFG070410.seam?shohin_pl_c_cd=E80202&online_shohin_ctlg_kbn=1"
+    },
+    {
+     "n": "Eudermine G lotion 125 mL",
+     "pr": 6600,
+     "u": "https://www.shiseido.co.jp/sw/c/products/SWFG070410.seam?shohin_pl_c_cd=037001"
+    },
+    {
+     "n": "Eudermine Essence Lotion 145 mL",
+     "pr": 9900,
+     "u": "https://brand.shiseido.co.jp/eudermine.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-shiseido-osm",
+     "c": "tokyo",
+     "n": "Shiseido Ginza",
+     "a": "Ginza",
+     "ll": [
+      35.66869,
+      139.76214
+     ],
+     "u": "https://www.openstreetmap.org/node/2950138182",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "jumpshop",
+   "n": "Jump Shop",
+   "local": "ジャンプショップ",
+   "cat": "toys",
+   "y": "Shueisha's official Weekly Shonen Jump shop for One Piece, Naruto and similar manga merchandise.",
+   "site": "https://jumpshop-online.com/",
+   "items": [
+    {
+     "n": "One Piece standing clear card collection vol.1 (1 random)",
+     "pr": 1100,
+     "u": "https://jumpshop-online.com/products/18066209"
+    },
+    {
+     "n": "One Piece pochi envelopes (3 designs x 2)",
+     "pr": 1650,
+     "u": "https://jumpshop-online.com/products/18066211"
+    },
+    {
+     "n": "One Piece banquet beer mug",
+     "pr": 1760,
+     "u": "https://jumpshop-online.com/products/18044727"
+    },
+    {
+     "n": "One Piece big clear bag",
+     "pr": 2970,
+     "u": "https://jumpshop-online.com/products/18054344"
+    },
+    {
+     "n": "One Piece foam-print T-shirt M",
+     "pr": 5280,
+     "u": "https://jumpshop-online.com/products/18062415"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-jumpshop-osm",
+     "c": "tokyo",
+     "n": "Jump Shop Marunouchi",
+     "a": "Marunouchi",
+     "ll": [
+      35.68052,
+      139.76801
+     ],
+     "u": "https://www.openstreetmap.org/node/5896269889",
+     "osm": 1
+    },
+    {
+     "id": "osaka-jumpshop-osm",
+     "c": "osaka",
+     "n": "Jump Shop Umeda",
+     "a": "Umeda",
+     "ll": [
+      34.7038,
+      135.49996
+     ],
+     "u": "https://www.openstreetmap.org/node/5896269887",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "seiko",
+   "n": "Seiko",
+   "local": "セイコー",
+   "cat": "jewellery",
+   "y": "Japanese watchmaker; 5 Sports automatics and Prospex divers are priced well below overseas.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ginza_4-Chome_Crossing_2021-04-28.jpg/500px-Ginza_4-Chome_Crossing_2021-04-28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Asanagi",
+   "site": "https://www.seikowatches.com/jp-ja/",
+   "items": [
+    {
+     "n": "5 Sports SBSA055",
+     "pr": 30800,
+     "u": "https://store.seikowatches.com/products/sbsa055"
+    },
+    {
+     "n": "5 Sports SBSA001",
+     "pr": 42900,
+     "u": "https://store.seikowatches.com/products/SBSA001"
+    },
+    {
+     "n": "5 Sports SBSA143",
+     "pr": 45100,
+     "u": "https://store.seikowatches.com/products/sbsa143"
+    },
+    {
+     "n": "5 Sports SBSA221",
+     "pr": 46200,
+     "u": "https://store.seikowatches.com/products/sbsa221"
+    },
+    {
+     "n": "5 Sports SBSA017",
+     "pr": 51700,
+     "u": "https://store.seikowatches.com/products/sbsa017"
+    },
+    {
+     "n": "5 Sports SBSA311 (limited)",
+     "pr": 59400,
+     "u": "https://store.seikowatches.com/products/sbsa311"
+    }
+   ],
+   "st": [
+    {
+     "id": "tokyo-seiko-osm",
+     "c": "tokyo",
+     "n": "Seiko Ginza",
+     "a": "Ginza",
+     "ll": [
+      35.67177,
+      139.76464
+     ],
+     "u": "https://www.openstreetmap.org/node/7440092837",
+     "osm": 1
+    }
+   ]
+  }
+ ]
+}

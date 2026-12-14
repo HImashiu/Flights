@@ -1,0 +1,805 @@
+{
+ "mk": "HK",
+ "cur": "HKD",
+ "chk": "2026-12-14",
+ "tax": [
+  {
+   "t": "No sales tax: the price on the tag is what you pay.",
+   "u": "https://discoverhongkong.com/ca/plan/traveller-info/frequently-asked-questions.html"
+  }
+ ],
+ "brands": [
+  {
+   "id": "apple",
+   "n": "Apple",
+   "local": "蘋果",
+   "cat": "electronics",
+   "y": "Hong Kong has no sales tax, so Apple devices are usually priced lower than in Colombia; the Canton Road and ifc stores are among the most visited Appl",
+   "site": "https://www.apple.com/hk/",
+   "items": [
+    {
+     "n": "AirPods 5",
+     "pr": 1099,
+     "u": "https://www.apple.com/hk/shop/buy-airpods/airpods-pro-3"
+    },
+    {
+     "n": "AirPods Pro 3",
+     "pr": 1849,
+     "u": "https://www.apple.com/hk/shop/buy-airpods/airpods-pro-3"
+    },
+    {
+     "n": "AirPods Max 2",
+     "pr": 4599,
+     "u": "https://www.apple.com/hk/shop/buy-airpods/airpods-pro-3"
+    },
+    {
+     "n": "iPhone 17 256GB",
+     "pr": 7799,
+     "u": "https://www.apple.com/hk/shop/buy-iphone/iphone-17",
+     "note": "from"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-apple-central",
+     "c": "hongkong",
+     "n": "Apple ifc mall",
+     "a": "Central",
+     "ll": [
+      22.285,
+      114.15917
+     ],
+     "u": "https://www.apple.com/hk/retail/ifcmall/",
+     "fl": 1
+    },
+    {
+     "id": "hongkong-apple-tsim-sha-tsui",
+     "c": "hongkong",
+     "n": "Apple Canton Road",
+     "a": "Tsim Sha Tsui",
+     "ll": [
+      22.29923,
+      114.16877
+     ],
+     "u": "https://www.apple.com/hk/retail/cantonroad/",
+     "fl": null
+    },
+    {
+     "id": "hongkong-apple-causeway-bay",
+     "c": "hongkong",
+     "n": "Apple Causeway Bay",
+     "a": "Causeway Bay",
+     "ll": [
+      22.2798,
+      114.1836
+     ],
+     "u": "https://www.apple.com/hk/retail/causewaybay/",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "chowtaifook",
+   "n": "Chow Tai Fook",
+   "local": "周大福",
+   "cat": "jewellery",
+   "y": "Hong Kong's biggest jewellery chain; gold is sold by weight at a posted daily price and the Canton Road flagship is a tourist stop.",
+   "site": "https://www.chowtaifook.com/en-hk/",
+   "items": [
+    {
+     "n": "Crayon Shinchan and Shiro 999.9 gold coin",
+     "pr": 500,
+     "u": "https://www.chowtaifook.com/en-hk/eshop/jewellery/collections/crayon-shinchan/crayon-shinchan-and-shiro-999.9-gold-coin/R23157.html"
+    },
+    {
+     "n": "Rabbit Carrot 999.9 gold earrings",
+     "pr": 1717,
+     "u": "https://www.chowtaifook.com/en-hk/eshop/jewellery/earrings/rabbit-carrot-999.9-gold-earrings/F207250.html"
+    },
+    {
+     "n": "Shiro 999 gold charm",
+     "pr": 2500,
+     "u": "https://www.chowtaifook.com/en-hk/eshop/jewellery/collections/crayon-shinchan/shiro-999-gold-charm/R23899.html"
+    },
+    {
+     "n": "Maruko 999 gold charm",
+     "pr": 2700,
+     "u": "https://www.chowtaifook.com/en-hk/eshop/jewellery/collections/chibi-maruko-chan/maruko-999-gold-charm/R18733.html"
+    },
+    {
+     "n": "Shinchan 999 gold charm",
+     "pr": 3000,
+     "u": "https://www.chowtaifook.com/en-hk/eshop/jewellery/collections/crayon-shinchan/shinchan-999-gold-charm/R24299.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-chowtaifook-tsim-sha-tsui",
+     "c": "hongkong",
+     "n": "Chow Tai Fook Canton Road Flagship",
+     "a": "Tsim Sha Tsui",
+     "ll": [
+      22.29756,
+      114.16936
+     ],
+     "u": "https://www.chowtaifook.com/en-hk/stores",
+     "fl": 1
+    },
+    {
+     "id": "hongkong-chowtaifook-causeway-bay",
+     "c": "hongkong",
+     "n": "Chow Tai Fook Times Square",
+     "a": "Causeway Bay",
+     "ll": [
+      22.27833,
+      114.18222
+     ],
+     "u": "https://www.chowtaifook.com/en-hk/stores",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "keewah",
+   "n": "Kee Wah Bakery",
+   "local": "奇華餅家",
+   "cat": "food",
+   "y": "Old Hong Kong bakery known for egg rolls, wife cakes and pineapple shortcakes in gift boxes that travel well.",
+   "site": "https://keewah.com/en/",
+   "items": [
+    {
+     "n": "Butter cookies, 8 pcs",
+     "pr": 28,
+     "u": "https://keewah.com/en/all-products/butter-cookies.html"
+    },
+    {
+     "n": "Hong Kong City Collection wife cakes, 5 pcs",
+     "pr": 65,
+     "u": "https://keewah.com/en/kee-wah-gifts/kee-wah-giftbox/hong-kong-city-collection-winter-melon-pastries-wife-cakes-5-pcs.html"
+    },
+    {
+     "n": "Assorted crispy eggrolls gift box",
+     "pr": 113,
+     "u": "https://keewah.com/en/kee-wah-gifts/assorted-crispy-eggrolls-gift-box.html"
+    },
+    {
+     "n": "Eggrolls 400g",
+     "pr": 118,
+     "u": "https://keewah.com/en/eggrolls-new-2026.html"
+    },
+    {
+     "n": "Taiwanese pineapple shortcake gift box, 6 pcs",
+     "pr": 118,
+     "u": "https://keewah.com/en/chinese-new-year/traditional-taiwanese-pineapple-shortcake-gift-set.html"
+    },
+    {
+     "n": "Assorted eggrolls, 9 packs",
+     "pr": 128,
+     "u": "https://keewah.com/en/assorted-eggrolls-giftbox-2026.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-keewah-central",
+     "c": "hongkong",
+     "n": "Kee Wah Bakery ifc mall",
+     "a": "Central",
+     "ll": [
+      22.285,
+      114.15917
+     ],
+     "u": "https://keewah.com/en/location/",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "jenny",
+   "n": "Jenny Bakery",
+   "local": "珍妮曲奇",
+   "cat": "food",
+   "y": "The butter cookie tins that Hong Kong visitors queue for; only two small shops, cash only, and the tins are the souvenir.",
+   "site": "https://jennybakery.com/hongkong/",
+   "items": [
+    {
+     "n": "4 Mix butter cookies, small 320g",
+     "pr": 80,
+     "u": "https://jennybakery.com/wp-content/uploads/2024/12/PriceList2024vB.jpg"
+    },
+    {
+     "n": "Nougat candy, 30 pcs",
+     "pr": 100,
+     "u": "https://jennybakery.com/wp-content/uploads/2024/12/PriceList2024vB.jpg"
+    },
+    {
+     "n": "Mocha and tea butter cookies 460g",
+     "pr": 130,
+     "u": "https://jennybakery.com/wp-content/uploads/2024/12/PriceList2024vB.jpg"
+    },
+    {
+     "n": "4 Mix butter cookies, large 640g",
+     "pr": 150,
+     "u": "https://jennybakery.com/wp-content/uploads/2024/12/PriceList2024vB.jpg"
+    },
+    {
+     "n": "8 Mix nuts cookies, small 460g",
+     "pr": 150,
+     "u": "https://jennybakery.com/wp-content/uploads/2024/12/PriceList2024vB.jpg"
+    },
+    {
+     "n": "Pecan cookies 460g",
+     "pr": 150,
+     "u": "https://jennybakery.com/wp-content/uploads/2024/12/PriceList2024vB.jpg"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-jenny-tsim-sha-tsui",
+     "c": "hongkong",
+     "n": "Jenny Bakery Tsim Sha Tsui",
+     "a": "Tsim Sha Tsui",
+     "ll": [
+      22.29735,
+      114.17249
+     ],
+     "u": "https://jennybakery.com/hongkong/",
+     "fl": 1
+    },
+    {
+     "id": "hongkong-jenny-sheung-wan",
+     "c": "hongkong",
+     "n": "Jenny Bakery Sheung Wan",
+     "a": "Sheung Wan",
+     "ll": [
+      22.28524,
+      114.15371
+     ],
+     "u": "https://jennybakery.com/hongkong/",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "broadway",
+   "n": "Broadway",
+   "local": "百老匯",
+   "cat": "electronics",
+   "y": "Hong Kong's main local electronics and appliance chain, with Dyson, DJI and Insta360 at Hong Kong prices.",
+   "site": "https://www.broadwaylifestyle.com/",
+   "items": [
+    {
+     "n": "Dyson Supersonic Travel hair dryer HD19",
+     "pr": 2490,
+     "u": "https://www.broadwaylifestyle.com/products/dyson-supersonic%E2%84%A2-travel-hair-dryer-hd19-in-prussian-blue-rich-copper"
+    },
+    {
+     "n": "Dyson Corrale CoolShine straightener",
+     "pr": 2690,
+     "u": "https://www.broadwaylifestyle.com/products/dyson-corrale-coolshine%E2%84%A2-straightener-in-ceramic-pink-and-rose-gold"
+    },
+    {
+     "n": "Dyson Supersonic Nural hair dryer HD16",
+     "pr": 3490,
+     "u": "https://www.broadwaylifestyle.com/products/dyson-supersonic-nural%E2%84%A2-hair-dryer-hd16-in-limited-edition-in-plum-and-copper",
+     "note": "limited edition"
+    },
+    {
+     "n": "DJI Osmo 360 II standard combo",
+     "pr": 3899,
+     "u": "https://www.broadwaylifestyle.com/products/all-angles-all-epic"
+    },
+    {
+     "n": "Dyson Airwrap Co-anda2x multi-styler",
+     "pr": 5490,
+     "u": "https://www.broadwaylifestyle.com/products/dyson-airwrap-co-anda2x%E2%84%A2-muti-styler-dryer-in-ceramic-pink-and-rose-gold"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-broadway-causeway-bay",
+     "c": "hongkong",
+     "n": "Broadway Times Square",
+     "a": "Causeway Bay",
+     "ll": [
+      22.27833,
+      114.18222
+     ],
+     "u": "https://www.broadwaylifestyle.com/pages/store-location",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "euyansang",
+   "n": "Eu Yan Sang",
+   "local": "余仁生",
+   "cat": "tea",
+   "y": "Long-established Chinese medicine and wellness chain with shops across Hong Kong; sells herbs, cordyceps and ready-made tonics.",
+   "site": "https://shop.euyansang.com.hk/",
+   "items": [
+    {
+     "n": "Spleen and stomach powder",
+     "pr": 102,
+     "u": "https://shop.euyansang.com.hk/SalePage/Index/2857"
+    },
+    {
+     "n": "Eye-care formula (upgraded)",
+     "pr": 129,
+     "u": "https://shop.euyansang.com.hk/SalePage/Index/625798"
+    },
+    {
+     "n": "Hair-darkening capsules",
+     "pr": 338,
+     "u": "https://shop.euyansang.com.hk/SalePage/Index/2832"
+    },
+    {
+     "n": "Organic cordyceps Cs-4 mycelium capsules (upgraded)",
+     "pr": 368,
+     "u": "https://shop.euyansang.com.hk/SalePage/Index/615591"
+    },
+    {
+     "n": "Ganoderma broken-wall spore formula",
+     "pr": 438,
+     "u": "https://shop.euyansang.com.hk/SalePage/Index/2713"
+    },
+    {
+     "n": "Wild cordyceps capsules",
+     "pr": 1790,
+     "u": "https://shop.euyansang.com.hk/SalePage/Index/2859"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-euyansang-causeway-bay",
+     "c": "hongkong",
+     "n": "Eu Yan Sang Pak Sha Road",
+     "a": "Causeway Bay",
+     "ll": [
+      22.30507,
+      114.17046
+     ],
+     "u": "https://shop.euyansang.com.hk/Shop/StoreDetail/12/43?lang=en-US",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "sasa",
+   "n": "Sasa",
+   "local": "莎莎",
+   "cat": "beauty",
+   "y": "Hong Kong's biggest cosmetics chain, known for SK-II, La Mer and niche perfumes at Hong Kong prices with frequent sales.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/HK_TST_Nathan_Road_night_SaSa_shop_Nov-2013.JPG/500px-HK_TST_Nathan_Road_night_SaSa_shop_Nov-2013.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Leifraehoyeim",
+   "site": "https://www.sasa.com.hk/",
+   "items": [
+    {
+     "n": "SK-II Facial Treatment Clear Lotion 230ml",
+     "pr": 430,
+     "u": "https://www.sasa.com.hk/SalePage/Index/6503?lang=en-US"
+    },
+    {
+     "n": "Shu Uemura ultime8 cleansing oil 450ml",
+     "pr": 470,
+     "u": "https://www.sasa.com.hk/SalePage/Index/364944"
+    },
+    {
+     "n": "SK-II Facial Treatment Essence 230ml",
+     "pr": 888,
+     "u": "https://www.sasa.com.hk/SalePage/Index/328800?lang=en-US",
+     "note": "sale price"
+    },
+    {
+     "n": "SK-II Facial Treatment Essence 330ml",
+     "pr": 1220,
+     "u": "https://www.sasa.com.hk/SalePage/Index/289125?lang=en-US"
+    },
+    {
+     "n": "Le Labo Santal 33 eau de parfum 100ml",
+     "pr": 1999,
+     "u": "https://www.sasa.com.hk/SalePage/Index/15565",
+     "note": "online exclusive"
+    },
+    {
+     "n": "La Mer moisturising cream 100ml",
+     "pr": 2098,
+     "u": "https://www.sasa.com.hk/SalePage/Index/334162"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-sasa-tsim-sha-tsui",
+     "c": "hongkong",
+     "n": "Sasa Carnarvon Road",
+     "a": "Tsim Sha Tsui",
+     "ll": [
+      22.29979,
+      114.17342
+     ],
+     "u": "https://www.sasa.com.hk/Shop/StoreDetail/17/209?lang=en-US",
+     "fl": 1
+    },
+    {
+     "id": "hongkong-sasa-causeway-bay",
+     "c": "hongkong",
+     "n": "Sasa Kai Chiu Road",
+     "a": "Causeway Bay",
+     "ll": [
+      22.39974,
+      114.19078
+     ],
+     "u": "https://www.sasa.com.hk/Shop/StoreDetail/17/127?lang=en-US",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "fookmingtong",
+   "n": "Fook Ming Tong",
+   "local": "福茗堂",
+   "cat": "tea",
+   "y": "Hong Kong tea house chain selling Tieguanyin, pu-erh, oolong and teaware in gift tins.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/HK_%E4%B8%AD%E7%92%B0_Central_%E5%9C%8B%E9%9A%9B%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83%E5%95%86%E5%A0%B4_IFC_mall_shop_1350pm_%E7%A6%8F%E8%8C%97%E5%A0%82_%E8%8C%B6%E8%8E%8A_leave_shop_December_2025_N13P_01.jpg/500px-HK_%E4%B8%AD%E7%92%B0_Central_%E5%9C%8B%E9%9A%9B%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83%E5%95%86%E5%A0%B4_IFC_mall_shop_1350pm_%E7%A6%8F%E8%8C%97%E5%A0%82_%E8%8C%B6%E8%8E%8A_leave_shop_December_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "BASIOO OOMW10 H00CA",
+   "site": "https://www.fookmingtong.com/",
+   "items": [
+    {
+     "n": "Macaron tin, jasmine tea bags (8)",
+     "pr": 128,
+     "u": "https://www.fookmingtong.com/products/%E9%A6%AC%E5%8D%A1%E9%BE%8D%E7%BD%90%E7%B6%A0-%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6%E5%8C%858%E5%80%8B"
+    },
+    {
+     "n": "Osmanthus Tieguanyin (2026 new tea)",
+     "pr": 200,
+     "u": "https://www.fookmingtong.com/products/%E6%A1%82%E8%8A%B1%E9%90%B5%E8%A7%80%E9%9F%B3"
+    },
+    {
+     "n": "Tea-heart chocolate (jasmine, Longjing, Tieguanyin)",
+     "pr": 268,
+     "u": "https://www.fookmingtong.com/products/%E7%A6%8F%E8%8C%97%E5%A0%82%E8%8C%B6%E5%BF%83%E6%9C%B1%E5%8F%A4%E5%8A%9B-%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6-%E9%BE%8D%E4%BA%95%E5%92%8C%E9%90%B5%E8%A7%80%E9%9F%B3"
+    },
+    {
+     "n": "Taiwan Dong Ding oolong (2026 winter tea)",
+     "pr": 300,
+     "u": "https://www.fookmingtong.com/products/%E5%8F%B0%E7%81%A3%E5%87%8D%E9%A0%82%E7%83%8F%E9%BE%8D-2025%E5%B9%B4%E5%86%AC%E8%8C%B6"
+    },
+    {
+     "n": "Traditional Nanyan special Tieguanyin (2026 autumn tea)",
+     "pr": 330,
+     "u": "https://www.fookmingtong.com/products/%E5%82%B3%E7%B5%B1%E5%8D%97%E5%B2%A9%E7%89%B9%E7%B4%9A%E9%90%B5%E8%A7%80%E9%9F%B3%E7%A7%8B%E8%8C%B6"
+    },
+    {
+     "n": "Four seasons tea gift box",
+     "pr": 498,
+     "u": "https://www.fookmingtong.com/products/%E5%9B%9B%E5%AD%A3%E8%8C%B6%E8%91%89%E7%A6%AE%E7%9B%92"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-fookmingtong-central",
+     "c": "hongkong",
+     "n": "Fook Ming Tong ifc mall",
+     "a": "Central",
+     "ll": [
+      22.285,
+      114.15917
+     ],
+     "u": "https://www.fookmingtong.com/pages/store-location",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "wingwah",
+   "n": "Wing Wah",
+   "local": "榮華餅家",
+   "cat": "food",
+   "y": "Hong Kong cake shop from Yuen Long, known for wife cakes, panda cookies and egg rolls.",
+   "site": "https://www.wingwah.com/en/",
+   "items": [
+    {
+     "n": "Wife cake with winter melon paste, 6 pcs",
+     "pr": 60,
+     "u": "https://www.wingwah.com/en/model/75-wife-cake-with-winter-melon-paste-sweet-flaky-pastry-6pcs",
+     "note": "online price"
+    },
+    {
+     "n": "Wife cake with white lotus seed paste, 6 pcs",
+     "pr": 63,
+     "u": "https://www.wingwah.com/en/model/214-wife-cake-with-white-lotus-seed-paste-sweet-flaky-pastry-6pcs",
+     "note": "online price"
+    },
+    {
+     "n": "Panda cookies (686)",
+     "pr": 80,
+     "u": "https://www.wingwah.com/en/model/686-panda-cookies",
+     "note": "online price"
+    },
+    {
+     "n": "Egg roll 450g",
+     "pr": 90,
+     "u": "https://www.wingwah.com/en/model/82-wing-wah-egg-roll-450g"
+    },
+    {
+     "n": "Panda cookies, 18 pcs",
+     "pr": 102,
+     "u": "https://www.wingwah.com/en/model/151-wing-wah-panda-cookies-18pcs"
+    },
+    {
+     "n": "Red Robe oolong tea",
+     "pr": 310,
+     "u": "https://www.wingwah.com/en/model/424-red-robe-oolong-tea",
+     "note": "online price"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-wingwah-tsim-sha-tsui",
+     "c": "hongkong",
+     "n": "Wing Wah Tsim Sha Tsui",
+     "a": "Tsim Sha Tsui",
+     "ll": [
+      22.29616,
+      114.17314
+     ],
+     "u": "https://www.wingwah.com/tc/stores/?r=hk",
+     "fl": 1
+    },
+    {
+     "id": "hongkong-wingwah-causeway-bay",
+     "c": "hongkong",
+     "n": "Wing Wah Causeway Bay",
+     "a": "Causeway Bay",
+     "ll": [
+      22.28026,
+      114.18228
+     ],
+     "u": "https://www.wingwah.com/tc/stores/?r=hk",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "hangheung",
+   "n": "Hang Heung",
+   "local": "恆香老餅家",
+   "cat": "food",
+   "y": "Yuen Long bakery that popularised the wife cake; sells egg rolls, panda-themed cookies and pineapple cakes.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_HangHeungCakeShop.JPG/500px-HK_HangHeungCakeShop.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Chong Fat",
+   "site": "https://www.hangheung.com.hk/",
+   "items": [
+    {
+     "n": "Mini almond cookies, 18 pcs",
+     "pr": 35,
+     "u": "https://www.hangheung.com.hk/products/%E8%BF%B7%E4%BD%A0%E4%B8%80%E5%8F%A3%E6%9D%8F%E4%BB%81%E9%A4%8518%E4%BB%B6-%E7%BD%90"
+    },
+    {
+     "n": "Mini wife cake gift box, 8 pcs",
+     "pr": 48,
+     "u": "https://www.hangheung.com.hk/products/%E6%81%86%E9%A6%99%E4%B8%80%E5%8F%A3%E8%80%81%E5%A9%86%E9%A4%85%E7%A6%AE%E7%9B%92-8%E4%BB%B6-%E7%9B%92"
+    },
+    {
+     "n": "Pandastic pineapple cake, 4 pcs",
+     "pr": 68,
+     "u": "https://www.hangheung.com.hk/products/pineapple-cake-4pcs"
+    },
+    {
+     "n": "Pandastic matcha butter cookies, 18 pcs",
+     "pr": 68,
+     "u": "https://www.hangheung.com.hk/products/pandastic%E7%86%8A%E8%B2%93%E7%B3%BB%E5%88%97-%E6%8A%B9%E8%8C%B6%E7%89%9B%E6%B2%B9%E6%9B%B2%E5%A5%8718%E4%BB%B6-%E7%BD%90"
+    },
+    {
+     "n": "Salted egg yolk egg rolls, 21 sticks",
+     "pr": 98,
+     "u": "https://www.hangheung.com.hk/products/%E5%92%B8%E8%9B%8B%E9%9B%9E%E8%9B%8B%E5%8D%B721%E6%94%AF%E8%A3%9D"
+    },
+    {
+     "n": "Handmade egg rolls, 21 sticks",
+     "pr": 128,
+     "u": "https://www.hangheung.com.hk/products/%E6%89%8B%E9%80%A0%E9%9B%9E%E8%9B%8B%E5%8D%B721%E6%94%AF%E8%A3%9D"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-hangheung-yuen-long",
+     "c": "hongkong",
+     "n": "Hang Heung Yuen Long flagship",
+     "a": "Yuen Long",
+     "ll": [
+      22.44445,
+      114.02348
+     ],
+     "u": "https://www.hangheung.com.hk/pages/branch-information",
+     "fl": 1
+    },
+    {
+     "id": "hongkong-hangheung-tsim-sha-tsui",
+     "c": "hongkong",
+     "n": "Hang Heung Tsim Sha Tsui",
+     "a": "Tsim Sha Tsui",
+     "ll": [
+      22.30449,
+      114.17969
+     ],
+     "u": "https://www.hangheung.com.hk/pages/branch-information",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "popmart",
+   "n": "Pop Mart",
+   "local": "泡泡瑪特",
+   "cat": "toys",
+   "y": "Chinese designer-toy brand behind Labubu and Skullpanda blind boxes; Hong Kong stores and prices are the reference for collectors.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/PopMart_Vending_Machine.jpg/500px-PopMart_Vending_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Jack4576",
+   "site": "https://www.popmart.com/hk",
+   "items": [
+    {
+     "n": "Labubu Happy Train blind box",
+     "pr": 99,
+     "u": "https://hk.trip.com/guide/en/labubu%2Bhong%2Bkong.html"
+    },
+    {
+     "n": "Labubu Birthday Party blind box",
+     "pr": 99,
+     "u": "https://hk.trip.com/guide/en/labubu%2Bhong%2Bkong.html"
+    },
+    {
+     "n": "Labubu High Energy Ahead blind box",
+     "pr": 109,
+     "u": "https://hk.trip.com/guide/en/labubu%2Bhong%2Bkong.html"
+    },
+    {
+     "n": "Skullpanda x Labubu blind box",
+     "pr": 129,
+     "u": "https://hk.trip.com/guide/en/labubu%2Bhong%2Bkong.html"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-popmart-causeway-bay",
+     "c": "hongkong",
+     "n": "Pop Mart Times Square",
+     "a": "Causeway Bay",
+     "ll": [
+      22.27833,
+      114.18222
+     ],
+     "u": "https://hk.trip.com/guide/en/labubu+hong+kong.html",
+     "fl": null
+    }
+   ]
+  },
+  {
+   "id": "giordano",
+   "n": "Giordano",
+   "local": "佐丹奴",
+   "cat": "fashion",
+   "y": "Hong Kong's home-grown basics chain, with plain tees, polos and Snoopy collaborations at low everyday prices.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Giordanojf.JPG/500px-Giordanojf.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Ramon FVelasquez",
+   "site": "https://giordano.com.hk/",
+   "items": [
+    {
+     "n": "Men's New Classics cotton jersey crew-neck tee",
+     "pr": 99,
+     "u": "https://giordano.com.hk/products/men-perfect-tee-new-classics-cotton-jersey-crew-neck-tee-28027201001"
+    },
+    {
+     "n": "Women's mercerized cotton everyday tee",
+     "pr": 249,
+     "u": "https://giordano.com.hk/products/women-mercerized-cotton-everyday-tee-28327295001"
+    },
+    {
+     "n": "Unisex Snoopy cotton striped long-sleeve tee",
+     "pr": 249,
+     "u": "https://giordano.com.hk/products/unisex-snoopy-cotton-stitched-striped-long-sleeve-tee-28027001001"
+    },
+    {
+     "n": "Men's 3-pack cotton briefs",
+     "pr": 299,
+     "u": "https://giordano.com.hk/products/mens-3-pack-logo-waistband-cotton-briefs-28177124001"
+    },
+    {
+     "n": "Men's New Classics mercerized cotton zip polo",
+     "pr": 349,
+     "u": "https://giordano.com.hk/products/men-mercerized-cotton-zip-polo-28017492001"
+    },
+    {
+     "n": "Women's stretch oxford cropped pocket shirt",
+     "pr": 399,
+     "u": "https://giordano.com.hk/products/women-new-classics-stretch-oxford-cropped-short-sleeve-pocket-shirt-28347201001"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-giordano-osm",
+     "c": "hongkong",
+     "n": "Giordano Kowloon",
+     "a": "Kowloon",
+     "ll": [
+      22.29829,
+      114.1723
+     ],
+     "u": "https://www.openstreetmap.org/node/4848019831",
+     "osm": 1
+    }
+   ]
+  },
+  {
+   "id": "god",
+   "n": "G.O.D. Goods of Desire",
+   "local": "住好啲",
+   "cat": "home",
+   "y": "Hong Kong lifestyle label with cheeky local-culture homeware, cushion covers, tees and souvenirs that make easy gifts.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Front_Street_View_LKF.jpg/500px-Front_Street_View_LKF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Goodsofdesirehk",
+   "site": "https://god.com.hk/",
+   "items": [
+    {
+     "n": "Vintage Brands cushion cover 45x45 cm, China Brand",
+     "pr": 278,
+     "u": "https://god.com.hk/products/cushion-cover-china-brand"
+    },
+    {
+     "n": "Districts Names cushion cover 45x45 cm",
+     "pr": 278,
+     "u": "https://god.com.hk/products/districts-names-cushion-cover-45x45cm"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-god-central",
+     "c": "hongkong",
+     "n": "G.O.D. D'Aguilar Street",
+     "a": "Central",
+     "ll": [
+      22.28143,
+      114.15617
+     ],
+     "u": "https://god.com.hk/pages/retail-store-locations",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "taicheong",
+   "n": "Tai Cheong Bakery",
+   "local": "泰昌餅家",
+   "cat": "food",
+   "y": "The shop that made the Hong Kong egg tart famous, with a cookie-crust tart and a flaky one, baked fresh and eaten while warm.",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/HK_SKD_%E5%B0%87%E8%BB%8D%E6%BE%B3_TKO_%E5%AF%B6%E7%90%B3%E7%AB%99_Po_Lam_MTR_Station_shop_Tai_Cheong_Bakery_October_2021_SS2.jpg/500px-HK_SKD_%E5%B0%87%E8%BB%8D%E6%BE%B3_TKO_%E5%AF%B6%E7%90%B3%E7%AB%99_Po_Lam_MTR_Station_shop_Tai_Cheong_Bakery_October_2021_SS2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "ib": "Laui MAO ropllaiee",
+   "site": "https://www.discoverhongkong.com/in/plan/qts/shops-results/shops-details.id14845.tai-cheong-bakery.html",
+   "items": [
+    {
+     "n": "Signature cookie-crust egg tart (each)",
+     "pr": 12,
+     "u": "https://www.mirrormedia.mg/story/amp/20260925tour001"
+    },
+    {
+     "n": "Flaky-crust egg tart (each)",
+     "pr": 12,
+     "u": "https://www.mirrormedia.mg/story/amp/20260925tour001"
+    }
+   ],
+   "st": [
+    {
+     "id": "hongkong-taicheong-central",
+     "c": "hongkong",
+     "n": "Tai Cheong Bakery Central",
+     "a": "Central",
+     "ll": [
+      22.28263,
+      114.15358
+     ],
+     "u": "https://www.discoverhongkong.com/in/plan/qts/shops-results/shops-details.id14845.tai-cheong-bakery.html",
+     "fl": 1
+    }
+   ]
+  }
+ ]
+}

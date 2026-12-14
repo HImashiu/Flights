@@ -102,12 +102,13 @@ if os.path.isdir(sh_dir):
         for b in m['brands']:
             st = [s for s in b.get('st') or [] if s['c'] in cids and s['id'] not in have]
             if not st: continue
-            g['brands'].append({k: v for k, v in {'id': b['id'], 'mk': m['mk'], 'cur': m['cur'], 'n': b['n'], 'local': b.get('local'), 'cat': b['cat'], 'y': b['y'],
+            bid = m['mk'].lower() + '-' + b['id']  # the same brand in two markets has two price lists
+            g['brands'].append({k: v for k, v in {'id': bid, 'mk': m['mk'], 'cur': m['cur'], 'n': b['n'], 'local': b.get('local'), 'cat': b['cat'], 'y': b['y'],
                                 'img': b.get('img'), 'ib': b.get('ib'), 'site': b.get('site'), 'items': b.get('items') or [], 'chk': m.get('chk')}.items() if v is not None})
             for s in st:
                 have.add(s['id'])
                 g['places'].append({k: v for k, v in {'id': s['id'], 'c': s['c'], 'k': 'shop', 'n': s['n'], 'a': s.get('a'), 'll': s['ll'], 'y': b['y'],
-                                    'img': s.get('img') or b.get('img'), 'ib': s.get('ib') if s.get('img') else b.get('ib'), 'b': b['id'], 'fl': 1 if s.get('fl') else None,
+                                    'img': s.get('img') or b.get('img'), 'ib': s.get('ib') if s.get('img') else b.get('ib'), 'b': bid, 'fl': 1 if s.get('fl') else None,
                                     'src': s.get('u') or b.get('site'), 'sw': 1}.items() if v is not None})
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
