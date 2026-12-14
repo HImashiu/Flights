@@ -71,8 +71,26 @@ open(os.path.join(here, 'data', 'rail.json'), 'w', encoding='utf-8').write(rail)
 explore = open(src('explore.json'), encoding='utf-8').read() if os.path.exists(src('explore.json')) else '{"countries":{}}'
 open(os.path.join(here, 'data', 'explore.json'), 'w', encoding='utf-8').write(explore)
 guide = open(src('guide.json'), encoding='utf-8').read() if os.path.exists(src('guide.json')) else '{"cities":[],"places":[],"days":[],"routes":[]}'
+# the wide sweep (tools/guide/sweep/<city>.json: Wikivoyage, Wikipedia, OpenStreetMap, Trip.com and travel sites, each with its photo), added after
+# the hand-picked places so a rebuild of src/guide.json by tools/guide.py never loses it
+SWEEP_CITIES = {
+    'xian': {'id': 'xian', 'n': "Xi'an", 'co': 'China', 'll': [34.3416, 108.9398],
+             'y': "The old capital of thirteen dynasties: a whole city wall to cycle, the Terracotta Army, and the Muslim Quarter's noodles and lamb."},
+    'zhangjiajie': {'id': 'zhangjiajie', 'n': 'Zhangjiajie', 'co': 'China', 'll': [29.117, 110.479],
+                    'y': 'Thousands of sandstone pillars in the clouds at Wulingyuan, Tianmen Mountain\'s cable car and cave, and glass bridges over canyons.'},
+}
+sw_dir = os.path.join(here, 'tools', 'guide', 'sweep')
+if os.path.isdir(sw_dir):
+    g = json.loads(guide); have = {p['id'] for p in g['places']}; cids = {c['id'] for c in g['cities']}
+    for f in sorted(os.listdir(sw_dir)):
+        if not f.endswith('.json'): continue
+        cid = f[:-5]
+        if cid not in cids and cid in SWEEP_CITIES: g['cities'].append(SWEEP_CITIES[cid]); cids.add(cid)
+        if cid not in cids: continue
+        g['places'] += [p for p in json.load(open(os.path.join(sw_dir, f), encoding='utf-8')) if p['id'] not in have]
+    guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
-datav = hashlib.sha1((airports + rail + explore).encode('utf-8')).hexdigest()[:8]
+datav = hashlib.sha1((airports + rail + explore + guide).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
 # a build id: an open page asks for version.json when it comes back to the front and reloads if the site has moved on
