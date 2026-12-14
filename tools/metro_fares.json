@@ -1,0 +1,300 @@
+{
+ "tokyo": {
+  "cur": "JPY",
+  "single": {
+   "min": 180,
+   "max": 330,
+   "how": "By distance. Tokyo Metro regular ticket: 180 (1-6 km), 210 (7-11), 260 (12-19), 300 (20-27), 330 (28-40 km); IC fares are 1 yen lower in the first bands (178, 209, 252). Toei has its own distance table that I could not read (page returned no figures). JR East Yamanote Line starts at 160 yen since the 14 Mar 2026 revision (reported by news sites; JR East fare table blocked automated access).",
+   "u": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+   "note": "Tokyo Metro figures come from a search-engine excerpt of this official page; the page itself returned 403 to automated fetches. Toei max and JR max not verified."
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "Tokyo Subway Ticket 24h",
+    "pr": 1000,
+    "cov": "Tokyo Metro + Toei subway, unlimited, 24 h from first use; child 500",
+    "u": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016"
+   },
+   {
+    "n": "Tokyo Subway Ticket 48h",
+    "pr": 1500,
+    "cov": "Tokyo Metro + Toei subway; child 750",
+    "u": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016"
+   },
+   {
+    "n": "Tokyo Subway Ticket 72h",
+    "pr": 2000,
+    "cov": "Tokyo Metro + Toei subway; child 1000",
+    "u": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016"
+   },
+   {
+    "n": "Tokyo Metro & Toei Subway One-day Ticket",
+    "pr": 1100,
+    "cov": "Tokyo Metro + Toei subway, calendar day; child 550",
+    "u": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016"
+   },
+   {
+    "n": "Toei One-day Pass",
+    "pr": 700,
+    "cov": "Toei Subway, Toei Bus, Tokyo Sakura Tram, Nippori-Toneri Liner (no Tokyo Metro); child 350",
+    "u": "https://www.kotsu.metro.tokyo.jp/eng/tickets/value.html",
+    "note": "Price from a search excerpt of the Toei English page; not confirmed by fetch and may predate the March 2026 revision."
+   },
+   {
+    "n": "Haneda & Tokyo Subway Ticket",
+    "pr": "1600-2600",
+    "cov": "Subway ticket bundled with a Keikyu/Monorail airport ride; price depends on days (24/48/72 h)",
+    "u": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016"
+   }
+  ],
+  "pay": "Suica or PASMO IC cards (Welcome Suica and Tourist PASMO for visitors, mobile versions possible) work on all of these; contactless credit-card tap is reported to work on Tokyo Metro and Toei but not on JR East lines or the Tokyo Monorail.",
+  "pay_u": [
+   "https://www.gotokyo.org/en/plan/getting-around/ic-card/index.html",
+   "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+  ],
+  "pay_note": "GO TOKYO does not say whether foreign-issued cards work for tap; japan-guide (updated 2026-09-03, third party) lists Visa, Mastercard, JCB, Amex, Diners, Discover, UnionPay as accepted brands.",
+  "air": [
+   {
+    "n": "Tokyo Monorail Haneda (T1/T2/T3) -> Hamamatsucho",
+    "pr": 520,
+    "note": "IC 519; child 260; same for all terminals",
+    "u": "https://www.tokyo-monorail.co.jp/english/guidance/train_info.html"
+   },
+   {
+    "n": "Monorail + Yamanote Line discount ticket (weekends, holidays and listed dates only, to Mar 2027)",
+    "pr": 590,
+    "u": "https://www.tokyo-monorail.co.jp/english/tickets/value/yamanote.html"
+   }
+  ],
+  "seen": "2026-12-14"
+ },
+ "osaka": {
+  "cur": "JPY",
+  "single": {
+   "min": 190,
+   "max": 390,
+   "how": "By distance, 5 zones: 190 (to 3 km), 240 (to 7), 290 (to 13), 340 (to 19), 390 (over 19 km); shortest route counts. Yumeshima (Expo island) section adds 90 yen.",
+   "u": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "Enjoy Eco Card (1 day) weekday",
+    "pr": 820,
+    "cov": "All Osaka Metro lines except Yumeshima station, plus Osaka City Bus; child 310",
+    "u": "https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php"
+   },
+   {
+    "n": "Enjoy Eco Card (1 day) Sat/Sun/holiday",
+    "pr": 620,
+    "cov": "Same coverage",
+    "u": "https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php"
+   },
+   {
+    "n": "Osaka Amazing Pass 1-day",
+    "pr": 3500,
+    "cov": "Unlimited buses and trains in Osaka City area plus attractions; digital QR only",
+    "u": "https://osaka-amazing-pass.com/en/info.html",
+    "note": "This price is for sales until 2027-03-31; the June 2027 price is not published yet."
+   },
+   {
+    "n": "Osaka Amazing Pass 2-day",
+    "pr": 5000,
+    "cov": "Same, two consecutive days",
+    "u": "https://osaka-amazing-pass.com/en/info.html",
+    "note": "Same caveat. Kansai Airport 28 h version 5300; Itami version 3800/5400."
+   }
+  ],
+  "pay": "ICOCA, Suica and other IC cards work, and Osaka Metro also accepts contactless Visa, Mastercard, JCB, Amex, Diners, Discover and UnionPay cards or phones at the gates since 2025 (the page does not say whether foreign-issued cards are accepted; third parties say yes).",
+  "pay_u": [
+   "https://subway.osakametro.co.jp/en/guide/page/contactless_payment.php",
+   "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+  ],
+  "air": [
+   {
+    "n": "Nankai Rapi:t digital ticket Namba <-> Kansai Airport, regular seat",
+    "pr": 1410,
+    "note": "Super Seat 1590. Nankai Airport Express needs only the normal fare. Value from a search excerpt of the Nankai page, not fetched.",
+    "u": "https://www.nankai.co.jp/en_railway/ticket/rapit"
+   }
+  ],
+  "seen": "2026-12-14"
+ },
+ "kyoto": {
+  "cur": "JPY",
+  "single": {
+   "min": 220,
+   "max": 360,
+   "how": "By distance and number of stations on the two lines (Karasuma, Tozai); adult fare 220 to 360 yen.",
+   "u": "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/tika/howtoride_tika.html"
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "Kyoto City Subway 1-Day Pass",
+    "pr": 800,
+    "cov": "All Kyoto City Subway lines, unlimited on the day; child 400; not Kintetsu/Keihan Otsu line transfers",
+    "u": "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/ticket/regular_1day_card_tika.html"
+   },
+   {
+    "n": "Subway & Bus 1-Day Pass",
+    "pr": 1100,
+    "cov": "Subway, all Kyoto City Bus, selected Kyoto Bus, Keihan Bus and JR Bus routes; child 550; valid on the day, not 24 h",
+    "u": "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/ticket/regular_1day_card_comm.html"
+   }
+  ],
+  "pay": "IC cards (ICOCA, Suica, PASMO, PiTaPa) work; the official page says credit and debit cards cannot be used at the gates.",
+  "pay_u": [
+   "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/tika/howtoride_tika.html"
+  ],
+  "air": [],
+  "gaps": "No station-pair example and no airport line fare found from an operator page (JR Haruka not found).",
+  "seen": "2026-12-14"
+ },
+ "shanghai": {
+  "cur": "CNY",
+  "single": {
+   "min": 3,
+   "max": null,
+   "how": "By distance. From 1 Dec 2026: 3 yuan for 0-4 km, then +1 yuan per successive band of 4, 4, 4, 7, 7, 10 and 10 km, then +1 per 15 km beyond 50 km. Before that date it was 3 yuan for up to 6 km and +1 per 10 km. Excludes maglev, Jinshan railway and the municipal airport line. Maximum fare not stated in any page I could read.",
+   "u": "https://www.news.cn/20261123/a4ce9cbab7054903926812ab28ab3f0f/c.html",
+   "note": "Xinhua report of the Shanghai development and reform commission notice; the official PDF fare table was unreadable. Old rule: https://english.shanghai.gov.cn/en-Transportation/20231214/c727f5e15eff4b8c9340651dd95f3f7c.html"
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "Metro 1-day pass (from 1 Dec 2026)",
+    "pr": 24,
+    "cov": "Unlimited metro rides for 24 h from first entry; no maglev or newer suburban lines",
+    "u": "https://m.gmw.cn/2026-11/23/content_1304588616.htm",
+    "note": "State-media report; was 18 yuan before 1 Dec 2026 (official: https://english.shanghai.gov.cn/en-TravelYourWay/20251010/6f1beb560360472b8edaffd6187f4988.html)."
+   },
+   {
+    "n": "Metro 3-day pass (from 1 Dec 2026)",
+    "pr": 60,
+    "cov": "72 h from first entry; same exclusions",
+    "u": "https://m.gmw.cn/2026-11/23/content_1304588616.htm",
+    "note": "Was 45 yuan before 1 Dec 2026."
+   },
+   {
+    "n": "Maglev and Metro Pass",
+    "pr": 55,
+    "cov": "One-day metro pass plus one economy maglev single; round-trip version 85",
+    "u": "https://english.shanghai.gov.cn/en-TravelYourWay/20251010/6f1beb560360472b8edaffd6187f4988.html",
+    "note": "Pre-December 2026 price; may have changed with the day-pass rise."
+   },
+   {
+    "n": "Ride-count tickets (35/45/60/90 rides)",
+    "pr": "190/210/270/390",
+    "cov": "30 days from activation, real-name, own use; sold on apps",
+    "u": "https://www.news.cn/20261123/a4ce9cbab7054903926812ab28ab3f0f/c.html"
+   }
+  ],
+  "pay": "Tap a Visa, Mastercard, Amex, JCB or UnionPay contactless card at the gates, or use the Metro Daduhui or Suishenxing apps with Alipay or WeChat Pay (foreign cards can be linked), or buy single tickets at machines.",
+  "pay_u": [
+   "https://english.shanghai.gov.cn/en-TravelYourWay/20251010/6f1beb560360472b8edaffd6187f4988.html"
+  ],
+  "air": [
+   {
+    "n": "Airport Link Line (Hongqiao-Pudong), full trip",
+    "pr": 26,
+    "note": "Starts at 4 yuan; separate fare system",
+    "u": "https://english.shanghai.gov.cn/en-TravelYourWay/20251010/6f1beb560360472b8edaffd6187f4988.html"
+   },
+   {
+    "n": "Maglev Longyang Road <-> Pudong Airport, single",
+    "pr": null,
+    "note": "Only a secondary report of 50 yuan (40 with same-day air ticket); no operator page found. Not verified."
+   }
+  ],
+  "seen": "2026-12-14"
+ },
+ "shenzhen": {
+  "cur": "CNY",
+  "single": {
+   "min": 2,
+   "max": null,
+   "how": "By distance: 2 yuan for the first 4 km, then +1 yuan per 4 km (4-12 km), per 6 km (12-24 km) and per 8 km beyond 24 km. Business-class car on Line 11 costs more.",
+   "u": "https://www.sz.gov.cn/ztfw/jtly/wyc_184756/ggjtcx/csgdjtcx/",
+   "note": "Rule taken from a 2020 transport bureau page via search excerpt; no current official fare table found, so max fare is not given."
+  },
+  "eg": [],
+  "pass": [],
+  "pay": "Since 30 June 2026 you can tap contactless Visa, Mastercard, Amex, JCB or UnionPay cards (including foreign-issued, and phone wallets) in a trial on all 17 lines and 432 stations, with all gates planned by end of 2026; Alipay or WeChat QR and the Shenzhen Tong card (5% discount) also work.",
+  "pay_u": [
+   "https://qh.sz.gov.cn/en/news/content/post_12876923.html",
+   "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
+  ],
+  "air": [],
+  "gaps": "No day pass or tourist pass found from an operator page. No airport-line surcharge found.",
+  "seen": "2026-12-14"
+ },
+ "hongkong": {
+  "cur": "HKD",
+  "single": {
+   "min": 4.0,
+   "max": 34.6,
+   "how": "By distance and line, from MTR open data (adult Octopus fares, urban and Tung Chung/Disneyland lines, excluding Lo Wu and Lok Ma Chau, which cost up to 60.8; also excludes Airport Express). QR single tickets and contactless bank cards cost a little more or the adult Octopus rate respectively.",
+   "u": "https://opendata.mtr.com.hk/data/mtr_lines_fares.csv",
+   "note": "File last modified 2026-04-02. MTR kept 2026 fares frozen (RTHK, https://news.rthk.hk/rthk/en/component/k2/1849064-20260327.htm); a 2027 adjustment is not known."
+  },
+  "eg": [
+   {
+    "t": "Central -> Tsim Sha Tsui",
+    "pr": 10.6,
+    "u": "https://opendata.mtr.com.hk/data/mtr_lines_fares.csv"
+   },
+   {
+    "t": "Central -> Mong Kok",
+    "pr": 13.2,
+    "u": "https://opendata.mtr.com.hk/data/mtr_lines_fares.csv"
+   },
+   {
+    "t": "Central -> Causeway Bay",
+    "pr": 5.9,
+    "u": "https://opendata.mtr.com.hk/data/mtr_lines_fares.csv"
+   }
+  ],
+  "pass": [
+   {
+    "n": "MTR Tourist Day Pass",
+    "pr": 75,
+    "cov": "24 h unlimited MTR, Light Rail and MTR Bus; child 35; not Airport Express, Lo Wu or Lok Ma Chau; tourists only, passport needed",
+    "u": "https://www.mtr.com.hk/en/customer/tickets/day_pass_tourist.html"
+   },
+   {
+    "n": "Tourist Octopus with 2 Airport Express single rides",
+    "pr": 260,
+    "cov": "Includes HK$50 stored value; card and rides non-refundable",
+    "u": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html"
+   }
+  ],
+  "pay": "Octopus card, MTR QR tickets in apps, or a contactless Visa, Mastercard and other bank cards charged the adult Octopus fare (the MTR leaflet does not say whether foreign-issued cards are accepted; UnionPay debit is excluded).",
+  "pay_u": [
+   "https://www.mtr.com.hk/en/customer/tickets/tf_index.html",
+   "https://www.mtr.com.hk/archive/ch/pdf/joyyou/adult-child-elder-octopus-fare-leaflet2026.pdf"
+  ],
+  "air": [
+   {
+    "n": "Airport Express Airport <-> Hong Kong station (Octopus, contactless, QR wallet)",
+    "pr": 120,
+    "note": "QR ticket 130; round trip 215; child 60",
+    "u": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html"
+   },
+   {
+    "n": "Airport Express Airport <-> Kowloon",
+    "pr": 105,
+    "note": "QR 115; round trip 195",
+    "u": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html"
+   },
+   {
+    "n": "Airport Express Airport <-> Tsing Yi",
+    "pr": 73,
+    "note": "QR 80; round trip 130",
+    "u": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html"
+   }
+  ],
+  "seen": "2026-12-14"
+ }
+}

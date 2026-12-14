@@ -78,7 +78,7 @@ let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.
 // (our zoom counts 256 px tiles, MapLibre's 512 px tiles, hence the -1)
 function initBase(){if(mapHidden()){MAP.mlWait=1;return}MAP.mlWait=0;if(!window.maplibregl&&!document.getElementById('mlsrc')){const sc=document.createElement('script');sc.src='vendor/maplibre-gl.js';sc.async=true;sc.id='mlsrc';document.head.appendChild(sc)}const go=()=>{if(MAP.ml||!window.maplibregl)return;try{
     MAP.ml=new maplibregl.Map({container:'base',style:gameStyle(),interactive:false,attributionControl:false,fadeDuration:0,maxZoom:19,renderWorldCopies:true,trackResize:false});
-    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOID.k='';drawMap()});placeTerrain()}catch(e){MAP.ml=null}};
+    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOID.k='';drawMap();metroInit()});placeTerrain()}catch(e){MAP.ml=null}};
   if(window.maplibregl)go();else{const s=document.getElementById('mlsrc');s&&s.addEventListener('load',go)}}
 let BSZ='';function placeTerrain(){const m=MAP.ml;if(!m)return;const r=MAP.el.getBoundingClientRect(),k=r.width+'x'+r.height;if(k!==BSZ){BSZ=k;m.resize()}
   // only move the base map when the camera moved: every jumpTo repaints the whole WebGL map
@@ -106,7 +106,7 @@ function railRoute(a,b){if(!RAILL.length||!a||!b)return null;const k=a.lon+','+a
   RCACHE.set(k,out);return out}
 
 // ---------- what the map shows ----------
-const LAYERS={photos:true,options:true,drawings:true,places:true};
+const LAYERS={photos:true,options:true,drawings:true,places:true,metro:true};
 function catOn(kind){return UI.cat==='All'||KIND[kind]&&KIND[kind].cat===UI.cat}
 function routeLegs(){ // consecutive cities, with the move that joins them
   const out=[];const cs=T.cities.filter(c=>!c.travel||c.id==='home');
@@ -213,7 +213,7 @@ function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.i
 function mapKey(){const{sv,fold,...ui}=UI;return JSON.stringify([ui,T.cities,T.items,T.routes,T.drawings,T.notes,T.choice,typeof LAYERS!=='undefined'?LAYERS:0,
   MAP.z,MAP.cx,MAP.cy,MAP.tool,MAP.sel,MAP.hoverCity,MAP.pen,innerWidth,innerHeight,document.body.className])}
 function drawMapLazy(){const k=mapKey();if(k===MAP.lastKey)return;drawMap();MAP.lastKey=k}
-function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;if(MAP.mlWait)initBase();clampCam();placeTerrain();
+function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())return;metroFare();if(MAP.mlWait)initBase();clampCam();placeTerrain();
   // far out everything on the map is drawn smaller: 0.6 at continent zoom, full size from about z 6.6
   const MS=MAP.ms=clamp(.6+.13*(MAP.z-3.5),.6,1),MT=Math.max(MS,.9);MAP.el.style.setProperty('--ms',MS.toFixed(3));MAP.el.style.setProperty('--mt',MT.toFixed(3));LW=Math.max(3.5,(innerWidth<=820?6:8)*MS);const STAND=standIn();if(MAP.ml)avoidStations(MAP.ml,T.cities.filter(c=>!c.travel&&c.lat!=null&&c.lon!=null).map(c=>[+c.lon.toFixed(3),+c.lat.toFixed(3)]).concat(STAND?[[STAND.lon,STAND.lat]]:[]));const r=MAP.el.getBoundingClientRect();
   const st=cityStarts();let svg='',html='';const W=r.width,H=r.height;
@@ -490,3 +490,39 @@ function edgePins(W,H,placed){const cs=T.cities.filter(c=>!c.travel);if(!cs.leng
     if(placed)placed.push(side==='l'?[0,ey-24,w+8,ey+24]:[W-w-8,ey-24,W,ey+24]);
     h+=`<span class="epin ${side}" style="top:${ey.toFixed(0)}px;--pc:${c.color}" data-goto="${c.id}" aria-label="Go to ${esc(c.name)}"><i>${ic(side==='l'?'chevl':'chev',14,2.6)}</i><b>${st[c.id]}</b><small><em>${name}</em>${fmtN(d)} km</small></span>`}
   return h}
+// ---------- city trains: each metro line in its own colour under the map's labels, stations once zoomed in ----------
+// data/metro.json (tools/metro.py, OpenStreetMap) carries the fares too (tools/metro_fares.json, from the operators' pages)
+let METRO=null;const METROL=['metro-case','metro','metro-st','metro-st-label'];
+const metroName=l=>(l.n||l.ref||'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s*-+>.*$/,'').trim();
+function metroInit(){const m=MAP.ml;if(!m||METRO)return;METRO={};
+  fetch('data/metro.json?v='+DATAV).then(r=>r.json()).then(d=>{METRO=d;METRO.ctr={};const F=[],S=[];
+    for(const [cid,c] of Object.entries(d.cities||{})){
+      for(const l of c.lines||[])for(const p of l.c||[]){const q=[];let x=0,y=0;for(let i=0;i<p.length;i+=2){x+=p[i];y+=p[i+1];q.push([x/1e5,y/1e5])}
+        if(q.length>1)F.push({type:'Feature',properties:{col:l.col||'#6B7280'},geometry:{type:'LineString',coordinates:q}})}
+      const st=c.st||[];if(st.length)METRO.ctr[cid]=[st.reduce((a,s)=>a+s[2],0)/st.length,st.reduce((a,s)=>a+s[1],0)/st.length];
+      for(const s of st)S.push({type:'Feature',properties:{n:s[0]},geometry:{type:'Point',coordinates:[s[2],s[1]]}})}
+    const before=m.getLayer('road-label')?'road-label':undefined,W=(a,b,c)=>['interpolate',['linear'],['zoom'],9,a,13,b,16,c];
+    m.addSource('metro',{type:'geojson',data:{type:'FeatureCollection',features:F}});m.addSource('metrost',{type:'geojson',data:{type:'FeatureCollection',features:S}});
+    m.addLayer({id:'metro-case',type:'line',source:'metro',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':W(1.6,4.6,8)}},before);
+    m.addLayer({id:'metro',type:'line',source:'metro',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','col'],'line-width':W(.8,2.6,5),'line-opacity':['interpolate',['linear'],['zoom'],9,.45,12,.9]}},before);
+    m.addLayer({id:'metro-st',type:'circle',source:'metrost',minzoom:12.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],12.5,2,16,5],'circle-color':'#fff','circle-stroke-color':'#1E1E24','circle-stroke-width':1.2}},before);
+    m.addLayer({id:'metro-st-label',type:'symbol',source:'metrost',minzoom:14,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':10,'text-offset':[0,.9],'text-anchor':'top','text-padding':6,'text-optional':true},paint:{'text-color':'#374151','text-halo-color':'#fff','text-halo-width':1.3}});
+    metroShow();drawMap()}).catch(()=>{METRO=null})}
+function metroShow(){const m=MAP.ml;if(!m||!m.getLayer('metro'))return;const v=LAYERS.metro===false?'none':'visible';METROL.forEach(id=>m.setLayoutProperty(id,'visibility',v))}
+// near a city with trains: what a ride and a pass cost there, one tap from the details
+const METRON={tokyo:'Tokyo',osaka:'Osaka',kyoto:'Kyoto',shanghai:'Shanghai',shenzhen:'Shenzhen',hongkong:'Hong Kong'};
+function metroCity(){if(!METRO||!METRO.ctr||MAP.z<10.5||LAYERS.metro===false)return null;const r=MAP.el.getBoundingClientRect(),[lon,lat]=unscr(r.width/2,r.height/2);
+  let best=null,bd=30;for(const [cid,[x,y]] of Object.entries(METRO.ctr)){const d=km({lat,lon},{lat:y,lon:x});if(d<bd&&METRO.fares&&METRO.fares[cid]){bd=d;best=cid}}return best}
+function metroFare(){let el=$('#mfare');const cid=metroCity();if(!cid){el&&el.remove();return}
+  if(!el){el=document.createElement('div');el.id='mfare';el.className='mfare';MAP.el.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('a'))return;e.stopPropagation();el.classList.toggle('open');metroFare()})}
+  if(el.dataset.c===cid&&el.dataset.o===String(el.classList.contains('open')))return;el.dataset.c=cid;el.dataset.o=String(el.classList.contains('open'));
+  const f=METRO.fares[cid],cur=f.cur,sym={JPY:'¥',CNY:'¥',HKD:'HK$'}[cur]||cur+' ',P=v=>v==null?'':typeof v==='number'?sym+fmtN(v):sym+String(v).replace(/\d+/g,n=>fmtN(+n)).replace(/-/g,'–'),cop=v=>typeof v==='number'?' · '+fmtN(toCOP(v,cur))+' COP':'',s=f.single||{};
+  const one=s.min!=null?P(s.min)+(s.max!=null?'–'+P(s.max).replace(sym,''):'+'):'';
+  const row=(n,v,u,sub)=>`<a class="mfr" href="${esc(u||'#')}" target="_blank" rel="noopener"><span><b>${esc(n)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${P(v)}<small>${cop(v)}</small></em></a>`;
+  el.innerHTML=`<div class="mfh">${ic('train',14,2.2)}<b>${METRON[cid]} trains</b><span>${one?'a ride '+one:''}</span>${ic(el.classList.contains('open')?'down':'chev',12,2.6)}</div>`+(el.classList.contains('open')?`<div class="mfb">
+    ${one?row('One ride',s.min,s.u,(s.max!=null?'up to '+P(s.max)+', ':'')+'by distance'):''}
+    ${(f.eg||[]).map(x=>row(x.t,x.pr,x.u)).join('')}
+    ${(f.pass||[]).filter(x=>x.pr!=null).map(x=>row(x.n,x.pr,x.u,(x.cov||'').split(';')[0])).join('')}
+    ${(f.air||[]).filter(x=>x.pr!=null).map(x=>row(x.n,x.pr,x.u)).join('')}
+    ${f.pay?`<p>${esc(f.pay)}</p>`:''}<p class="mfs">Each adult. From the operators' own pages, checked ${esc(fmtSeen(f.seen))}; tap a price for its page.</p></div>`:'');}
+const fmtSeen=s=>{const d=s&&new Date(s);return d&&!isNaN(d)?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'2026'};

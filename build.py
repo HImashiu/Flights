@@ -68,6 +68,11 @@ page = app('shell.html')
 os.makedirs(os.path.join(here, 'data'), exist_ok=True)
 open(os.path.join(here, 'data', 'ap.json'), 'w', encoding='utf-8').write(open(src('ap.json'), encoding='utf-8').read())
 open(os.path.join(here, 'data', 'rail.json'), 'w', encoding='utf-8').write(rail)
+# city metro lines and their fares (tools/metro.py, tools/metro_fares.json): fetched when the map is near a city
+metro = open(src('metro.json'), encoding='utf-8').read() if os.path.exists(src('metro.json')) else '{"cities":{}}'
+fares = json.load(open(os.path.join(here, 'tools', 'metro_fares.json'), encoding='utf-8')) if os.path.exists(os.path.join(here, 'tools', 'metro_fares.json')) else {}
+mj = json.loads(metro); mj['fares'] = fares
+open(os.path.join(here, 'data', 'metro.json'), 'w', encoding='utf-8').write(json.dumps(mj, ensure_ascii=False, separators=(',', ':')))
 explore = open(src('explore.json'), encoding='utf-8').read() if os.path.exists(src('explore.json')) else '{"countries":{}}'
 open(os.path.join(here, 'data', 'explore.json'), 'w', encoding='utf-8').write(explore)
 guide = open(src('guide.json'), encoding='utf-8').read() if os.path.exists(src('guide.json')) else '{"cities":[],"places":[],"days":[],"routes":[]}'
@@ -112,7 +117,7 @@ if os.path.isdir(sh_dir):
                                     'src': s.get('u') or b.get('site'), 'sw': 1}.items() if v is not None})
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
-datav = hashlib.sha1((airports + rail + explore + guide).encode('utf-8')).hexdigest()[:8]
+datav = hashlib.sha1((airports + rail + explore + guide + metro + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
 # a build id: an open page asks for version.json when it comes back to the front and reloads if the site has moved on
