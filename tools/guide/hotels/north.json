@@ -1,0 +1,592 @@
+[
+ {
+  "id": "beijing-peninsula",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "The Peninsula Beijing",
+  "local": "北京王府半岛酒店",
+  "a": "Wangfujing",
+  "ll": [
+   39.91371,
+   116.41029
+  ],
+  "y": "Classic luxury hotel a short walk from Wangfujing and the Forbidden City, known for large suites and its Cantonese restaurant.",
+  "p": 4,
+  "st": 5,
+  "img": "https://www.peninsula.com/-/media/images/beijing/new/at-a-glance/lobby-staircase_1074.jpg",
+  "ib": "The Peninsula Hotels (og:image)",
+  "site": "https://www.peninsula.com/en/beijing/5-star-luxury-hotel-wangfujing",
+  "pc": "CNY",
+  "one": {
+   "pr": 5821,
+   "room": "Grand Premier Suite King (listed for 3 adults, 1 king bed + extra bed assumed)"
+  },
+  "two": {
+   "pr": 6530,
+   "room": "2 x Superior Suite (king)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-374792/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Trip.com lists the Grand Premier Suite for 3 adults, 2 breakfasts included, free cancellation; bed arrangement shown as 1 king bed only, confirm the extra bed. two: 2 x 3,265 Superior Suite, free cancellation, breakfast optional (not included). Hotel rate via OTA, not the hotel's own site."
+ },
+ {
+  "id": "beijing-mo-qianmen",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Mandarin Oriental Qianmen, Beijing",
+  "local": "北京前门文华东方酒店",
+  "a": "Qianmen",
+  "ll": null,
+  "y": "Restored courtyard houses next to Tiananmen Square and Qianmen Street, with butler service and private courtyards.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.mandarinoriental.com/en/beijing/qianmen",
+  "pc": "CNY",
+  "one": {
+   "pr": 30613,
+   "room": "2-Bedroom Courtyard (king + 2 singles, sleeps 4; breakfast for 4)"
+  },
+  "two": {
+   "pr": 23564,
+   "room": "2 x Deluxe Courtyard (king)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-122098513/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: smallest room Trip.com offers for 3 adults is a 257 sqm two-bedroom courtyard, breakfast for 4 included, free cancellation. two: 2 x 11,782 Deluxe Courtyard (2 adults each, breakfast and free cancellation). Coordinates and photo not found."
+ },
+ {
+  "id": "beijing-mo-wangfujing",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Mandarin Oriental Wangfujing, Beijing",
+  "local": "北京王府井文华东方酒店",
+  "a": "Wangfujing",
+  "ll": [
+   39.91118,
+   116.40385
+  ],
+  "y": "All-suite hotel in the Wangfujing area opened 2021, known for its hammam spa and large rooms.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.mandarinoriental.com/en/beijing/wangfujing",
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 18628,
+   "room": "2 x Deluxe Suite (king)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-28234467/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. No room for 3 adults is listed (all suites are 2-adult, 1 king bed); two rooms priced from 2 x 9,314 Deluxe Suite with meal(s) and free cancellation. Coordinates from Wikidata Q111650454. Photo not found."
+ },
+ {
+  "id": "beijing-bvlgari",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Bvlgari Hotel Beijing",
+  "local": "北京宝格丽酒店",
+  "a": "Liangmaqiao / Sanlitun",
+  "ll": [
+   39.94647,
+   116.45157
+  ],
+  "y": "Small design hotel in the Lufthansa area with a courtyard garden and Bvlgari's Italian restaurant.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.bulgarihotels.com/zh_CN/beijing",
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 12593,
+   "room": "2 x Superior Queen Room (king bed, 58 sqm)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-6806947/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. No 3-adult room listed. two: Trip.com's own 2 rooms for 3 adults total 12,593 (early bird, with meal(s), free cancellation). Coordinates: OpenStreetMap (5-decimals, 39.94647 116.45157 rounded). Photo not found (official site blocks scripts)."
+ },
+ {
+  "id": "beijing-rosewood",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Rosewood Beijing",
+  "local": "北京瑰丽酒店",
+  "a": "Guomao / CBD",
+  "ll": [
+   39.91882,
+   116.45452
+  ],
+  "y": "Large Chaoyang hotel with big rooms, a spa and several restaurants, close to the CBD and Chaoyangmen.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.rosewoodhotels.com/en/beijing",
+  "pc": "CNY",
+  "one": {
+   "pr": 4081,
+   "room": "Deluxe King Room (3 adults)"
+  },
+  "two": {
+   "pr": 6530,
+   "room": "2 x Deluxe Twin Room (2 single beds)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-1198297/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Deluxe King Room listed for 3 adults, pay at hotel, breakfast not shown as included. two: 2 x 3,265 Deluxe Twin Room (2-adult rate, free cancellation, room only). Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "beijing-waldorf",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Waldorf Astoria Beijing",
+  "local": "北京华尔道夫酒店",
+  "a": "Wangfujing",
+  "ll": [
+   39.91457,
+   116.40778
+  ],
+  "y": "Hotel by the Forbidden City with a Peacock Alley lobby lounge and a Chinese restaurant, opened 2016.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://waldorfastoria3.hilton.com/en/hotels/china/waldorf-astoria-beijing-BJSWAWA/index.html",
+  "pc": "CNY",
+  "one": {
+   "pr": 3449,
+   "room": "Deluxe Family Room (1 king + 1 single bed, 45 sqm)"
+  },
+  "two": {
+   "pr": 5748,
+   "room": "2 x Deluxe King Room"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-735707/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Hilton advance-purchase rate, room only, 30-minute cancellation window. two: 2 x 2,874 Deluxe King (Hilton advance purchase, 2 adults). Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "beijing-puxuan",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "The PuXuan Hotel and Spa",
+  "local": "北京璞瑄酒店",
+  "a": "Wangfujing / Dongcheng",
+  "ll": null,
+  "y": "Boutique hotel with views to the Forbidden City and Jingshan Park and a large spa.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 5906,
+   "room": "2 x Grand Twin Room (2 single beds, 50 sqm)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-28704027/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. No 3-adult room listed; two: Trip.com 2 rooms for 3 adults total 5,906, free cancellation, room only (15% Trip.com discount applied). Coordinates, photo and official site not found."
+ },
+ {
+  "id": "beijing-ritz",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "The Ritz-Carlton Beijing",
+  "local": "北京丽思卡尔顿酒店",
+  "a": "Central Park, Chaoyang",
+  "ll": [
+   39.90921,
+   116.47472
+  ],
+  "y": "Chaoyang hotel by Central Park with large rooms and an executive lounge, one of the city's longest-running luxury names.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.ritzcarlton.com/en/hotels/china/beijing/",
+  "pc": "CNY",
+  "one": {
+   "pr": 2243,
+   "room": "Deluxe Double Room (queen bed, 3 adults)"
+  },
+  "two": {
+   "pr": 3686,
+   "room": "2 x Deluxe Double Room (queen bed)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-393315/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: listed for 3 adults, special discount rate, breakfast not shown. two: 2 x 1,843 (2 adults, free cancellation, room only). Coordinates from OpenStreetMap. Note: this is the Dawanglu (Central Park) hotel, not Financial Street."
+ },
+ {
+  "id": "beijing-parkhyatt",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Park Hyatt Beijing",
+  "local": "北京柏悦酒店",
+  "a": "CBD / Jianguomen",
+  "ll": [
+   39.90626,
+   116.45351
+  ],
+  "y": "Tower hotel in the CBD with skyline views, a rooftop-level restaurant and a well-regarded spa.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.hyatt.com/park-hyatt/pekph-park-hyatt-beijing",
+  "pc": "CNY",
+  "one": {
+   "pr": 3148,
+   "room": "1 King Bed (45 sqm, 3 adults)"
+  },
+  "two": {
+   "pr": 5130,
+   "room": "2 x King Bed (45 sqm)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-419951/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Hyatt flagship-store rate listed for 3 adults; breakfast not stated. two: 2 x 2,565 (2 adults, free cancellation). Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "beijing-fs",
+  "c": "beijing",
+  "k": "hotel",
+  "n": "Four Seasons Hotel Beijing",
+  "local": "北京四季酒店",
+  "a": "Liangmaqiao",
+  "ll": [
+   39.94883,
+   116.46055
+  ],
+  "y": "Embassy-district hotel with a Cantonese restaurant, a large pool and spa, and a long run of top international ratings.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.fourseasons.com/beijing/",
+  "pc": "CNY",
+  "one": {
+   "pr": 2682,
+   "room": "Deluxe Room King Bed City View (3 adults)"
+  },
+  "two": {
+   "pr": 4198,
+   "room": "2 x Deluxe Room King Bed"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/beijing-hotel-detail-391750/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. Both are the cheapest non-refundable room-only rates (3-adult 2,682; 2-adult 2,099 x 2). Free-cancellation 2-adult rate is 2,332 each. Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "xian-ritz",
+  "c": "xian",
+  "k": "hotel",
+  "n": "The Ritz-Carlton, Xi'an",
+  "local": "西安丽思卡尔顿酒店",
+  "a": "Gaoxin / Hi-tech Zone",
+  "ll": [
+   34.22518,
+   108.89323
+  ],
+  "y": "Large 2019 hotel with big rooms, a spa and several restaurants, one of the top-rated luxury hotels in the city.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 3032,
+   "room": "2 x Deluxe Double Bed Room (2 double beds)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-41410905/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. No 3-adult room shown on the first listing; Trip.com offers 2 rooms for 3 adults at 3,032 total (free cancellation, room only). Coordinates from OpenStreetMap. Official site not verified."
+ },
+ {
+  "id": "xian-w",
+  "c": "xian",
+  "k": "hotel",
+  "n": "W Xi'an",
+  "local": "西安W酒店",
+  "a": "Qujiang",
+  "ll": [
+   34.19849,
+   108.98383
+  ],
+  "y": "Modern hotel by Qujiang Pool Park with lake-view rooms and balconies, aimed at a younger crowd.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.marriott.com/en-us/hotels/xiywh-w-xian/overview/",
+  "pc": "CNY",
+  "one": {
+   "pr": 1440,
+   "room": "Wonderful Double (2 queen beds, 63 sqm, listed for 4 adults)"
+  },
+  "two": {
+   "pr": 2880,
+   "room": "2 x Wonderful Double"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-6746873/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: free-cancellation rate, room only. two: computed as 2 x the same room rate; the 2-adult page did not load. Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "xian-sofitel",
+  "c": "xian",
+  "k": "hotel",
+  "n": "Sofitel Legend People's Grand Hotel Xi'an",
+  "local": "西安人民大厦雅高索菲特传奇酒店",
+  "a": "City centre",
+  "ll": [
+   34.26642,
+   108.955
+  ],
+  "y": "Restored 1953 Soviet-style landmark with courtyard gardens, one of the city's best-known hotels.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 3370,
+   "room": "2 x Superior Room (king, garden view)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-839111/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. No 3-adult room listed. two: Trip.com 2 rooms for 3 adults total 3,370 (early-bird rate, breakfast not stated). Coordinates from OpenStreetMap (listed as Sofitel on Renmin Square)."
+ },
+ {
+  "id": "xian-westin",
+  "c": "xian",
+  "k": "hotel",
+  "n": "The Westin Xi'an",
+  "local": "西安威斯汀大酒店",
+  "a": "Giant Wild Goose Pagoda",
+  "ll": [
+   34.21627,
+   108.9567
+  ],
+  "y": "Hotel next to the Big Wild Goose Pagoda with a Tang-dynasty-style garden and a large pool.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.marriott.com/en-us/hotels/xiyxi-the-westin-xian/overview/",
+  "pc": "CNY",
+  "one": {
+   "pr": 816,
+   "room": "Westin Studio Family Room, Sofa Bed (king + sofa bed, 3 adults)"
+  },
+  "two": {
+   "pr": 1632,
+   "room": "2 x Westin Studio Family Room"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-420032/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: free-cancellation rate, room only. two: computed as 2 x 816 (Trip.com showed 859 for 2 adults in the same room on a different rate plan). Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "xian-shangrila",
+  "c": "xian",
+  "k": "hotel",
+  "n": "Shangri-La Hotel, Xi'an",
+  "local": "西安香格里拉大酒店",
+  "a": "Gaoxin / Keji Road",
+  "ll": [
+   34.23493,
+   108.89277
+  ],
+  "y": "Long-running business and family hotel in Gaoxin with a garden and a large pool.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.shangri-la.com/en/xian/shangrila/",
+  "pc": "CNY",
+  "one": {
+   "pr": 960,
+   "room": "Deluxe Family Room, Garden View (king + sofa bed)"
+  },
+  "two": {
+   "pr": 1250,
+   "room": "2 x Deluxe City-view Twin Room"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-429589/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: listed for 3 adults, 'last 1' room left. two: 2 x 625 is the non-refundable Shangri-La Circle (member) rate; non-member rate is 735 each. Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "xian-hilton",
+  "c": "xian",
+  "k": "hotel",
+  "n": "Hilton Xi'an",
+  "local": "西安富力希尔顿酒店",
+  "a": "Dongxin Street, Xincheng",
+  "ll": [
+   34.26655,
+   108.96168
+  ],
+  "y": "City-centre Hilton near the Bell Tower and city wall, opened 2011.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.hilton.com/en/hotels/xiyhihi-hilton-xian/",
+  "pc": "CNY",
+  "one": {
+   "pr": 2135,
+   "room": "Deluxe Suite (queen bed, 80 sqm, 3 adults)"
+  },
+  "two": {
+   "pr": 1454,
+   "room": "2 x Hilton Twin Room (2 double beds)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-371197/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Hilton advance-purchase rate, room only. two: 2 x 727 (2 adults, Hilton advance purchase). Coordinates from OpenStreetMap. Trip.com names the property Hilton Xi'an City Wall."
+ },
+ {
+  "id": "xian-sheraton",
+  "c": "xian",
+  "k": "hotel",
+  "n": "Sheraton Xi'an North City Hotel",
+  "local": "西安赛瑞喜来登大酒店",
+  "a": "Longshouyuan / North City",
+  "ll": [
+   34.2923,
+   108.94195
+  ],
+  "y": "Large hotel in the northern city centre with apartment-style suites.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.marriott.com/en-us/hotels/xiysi-sheraton-xian-north-city-hotel/overview/",
+  "pc": "CNY",
+  "one": {
+   "pr": 1474,
+   "room": "Superior Apartment Suite 2-Bedroom (king + 2 doubles, 160 sqm, sleeps 4)"
+  },
+  "two": {
+   "pr": 1042,
+   "room": "2 x Prestige Twin Room (2 double beds)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-396430/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: free-cancellation rate, room only. two: 2 x 521 (2 adults, free cancellation). Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "xian-grandhyatt",
+  "c": "xian",
+  "k": "hotel",
+  "n": "Grand Hyatt Xi'an",
+  "local": "西安君悦酒店",
+  "a": "Gaoxin / Maike Center",
+  "ll": [
+   34.19406,
+   108.87601
+  ],
+  "y": "High-rise hotel in the Hi-tech Zone with large rooms and a good gym and pool.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.hyatt.com/grand-hyatt/xiygh-grand-hyatt-xian",
+  "pc": "CNY",
+  "one": {
+   "pr": 1411,
+   "room": "Deluxe King Room Skyline View (queen + single bed, 3 adults)"
+  },
+  "two": {
+   "pr": 2276,
+   "room": "2 x King Room CBD Night View"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-17284478/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Hyatt flagship-store rate, room only. two: 2 x 1,138 (2 adults, free cancellation). Coordinates from OpenStreetMap."
+ },
+ {
+  "id": "xian-angsana",
+  "c": "xian",
+  "k": "hotel",
+  "n": "Angsana Lintong Hot Spring Hotel",
+  "local": "西安临潼悦椿温泉酒店",
+  "a": "Lintong (near Terracotta Army)",
+  "ll": null,
+  "y": "Hot-spring resort in Lintong, the district of the Terracotta Warriors, with private spring pools in rooms.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 4664,
+   "room": "Two-room suite (king + bunk bed in living room, 120 sqm)"
+  },
+  "two": {
+   "pr": 5398,
+   "room": "2 x King room (60 sqm)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-1210812/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. one: Suite listed for 3 adults. two: 2 x 2,699 with meal(s) and free cancellation. Lintong is about 30 km from central Xi'an. Coordinates, photo and official site not found."
+ },
+ {
+  "id": "xian-ic",
+  "c": "xian",
+  "k": "hotel",
+  "n": "InterContinental Xi'an Hi-Tech Zone",
+  "local": "西安高新洲际酒店",
+  "a": "Gaoxin / Yanping Gate",
+  "ll": null,
+  "y": "IHG's luxury-brand hotel in the Hi-tech Zone with a pool and three restaurants.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": "https://www.ihg.com/intercontinental/hotels/us/en/xian/siahz/hoteldetail",
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 1677,
+   "room": "2 x Classic Twin Room (2 single beds, 45 sqm)"
+  },
+  "pd": "2027-06-10",
+  "ps": "https://www.trip.com/hotels/xi-an-hotel-detail-40614211/hotel/?checkIn=2027-06-10&checkOut=2027-06-11&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate for 10-11 Jun 2027, nearest night Trip.com sells (29-30 Jun not yet open); prices include taxes and fees. No 3-adult room on the first listing (More Room Types not expanded). two: Trip.com 2 rooms for 3 adults total 1,677 with free cancellation. Coordinates not found."
+ }
+]

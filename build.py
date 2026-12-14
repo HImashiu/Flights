@@ -118,6 +118,37 @@ if os.path.isdir(sh_dir):
                                     'img': s.get('img') or b.get('img'), 'ib': s.get('ib') if s.get('img') else b.get('ib'), 'b': bid, 'fl': 1 if s.get('fl') else None,
                                     'src': s.get('u') or b.get('site'), 'sw': 1}.items() if v is not None})
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
+# the top five-star hotels (tools/guide/hotels/*.json, ranked per city, with Trip.com prices for 3 people in one room or two):
+# each joins the same hotel already in the guide (keeping its photo) or is added; one without coordinates is left out
+ho_dir = os.path.join(here, 'tools', 'guide', 'hotels')
+if os.path.isdir(ho_dir):
+    import re as _re
+    g = json.loads(guide); cids = {c['id'] for c in g['cities']}
+    def _k(n): return set(w for w in _re.sub(r"[^a-z0-9 ]", " ", n.lower().replace('&', ' ')).split() if w not in ('the', 'hotel', 'hotels', 'resort', 'and', 'a', 'by', 'shanghai', 'beijing', 'shenzhen', 'hong', 'kong', 'tokyo', 'osaka', 'kyoto', 'chengdu', 'chongqing', 'xian', 'xi', 'an', 'zhangjiajie', 'pudong', 'bund'))
+    rank, skipped = {}, []
+    for f in sorted(os.listdir(ho_dir)):
+        if not f.endswith('.json'): continue
+        for h in json.load(open(os.path.join(ho_dir, f), encoding='utf-8')):
+            if h.get('c') not in cids: continue
+            rank[h['c']] = rank.get(h['c'], 0) + 1; r = rank[h['c']]
+            kh = _k(h['n']); same = None
+            for p in g['places']:
+                if p.get('c') == h['c'] and p.get('k') == 'hotel':
+                    kp = _k(p['n'])
+                    if kh and kp and (kh <= kp or kp <= kh or len(kh & kp) / min(len(kh), len(kp)) >= .75): same = p; break
+            add = {k: h[k] for k in ('one', 'two', 'pc', 'pd', 'ps', 'seen', 'note', 'st', 'ref', 'local') if h.get(k) is not None}
+            add['top'] = r
+            if h.get('ps'): add['book'] = h['ps']
+            if same:
+                same.update(add)
+                if len(h.get('y') or '') > len(same.get('y') or ''): same['y'] = h['y']
+                if h.get('img') and not same.get('img'): same['img'], same['ib'] = h['img'], h.get('ib')
+            elif h.get('ll'):
+                q = {k: h[k] for k in ('id', 'c', 'k', 'n', 'a', 'll', 'y', 'p', 'img', 'ib') if h.get(k) is not None}
+                q.update(add); q.setdefault('w', 'any'); q.setdefault('h', 0.0); g['places'].append(q)
+            else: skipped.append(h['n'])
+    if skipped: print('hotels without coordinates, left out:', ', '.join(skipped))
+    guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
 datav = hashlib.sha1((airports + rail + explore + guide + metro + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
