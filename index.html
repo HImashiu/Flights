@@ -2744,8 +2744,16 @@ function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities)
 function foodEach(){const f=T.food,{cn,jp}=foodDays();if(f.mode==='day')return cn*f.perDay+jp*f.perDayJp;
   const m=f.meals;const base=(cn+jp)*(m.b+m.l+m.d);const planned=T.items.filter(i=>i.kind==='food'&&dayOfItem(i)&&i.price!=null).reduce((s,i)=>s+Math.max(0,(eachCost(i)||0)-m.d),0);return base+planned}
 // Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
+// A night's stay differs by city, not only by country. The group sets a typical price per country (Settings);
+// each city is that times how dear it usually is against the rest of its country (an estimate: Tokyo and Kyoto
+// above Japan's, Osaka and Hiroshima below; Shanghai and Hong Kong above China's, Chengdu and Chongqing below).
+// A price set for the city itself (in Compare stays) wins.
+const STAY_X={Tokyo:1.25,Kyoto:1.2,Hakone:1.3,Nikko:.9,Kamakura:1.1,Osaka:.9,Nara:.85,Kobe:.9,Nagoya:.85,Kanazawa:.85,Takayama:.85,Hiroshima:.8,Fukuoka:.8,Sapporo:.85,Okinawa:1,
+  'Hong Kong':2,Macau:1.4,Shanghai:1.3,Beijing:1.2,Hangzhou:1.05,Suzhou:.95,Shenzhen:1,Guangzhou:.95,Chengdu:.8,Chongqing:.75,"Xi'an":.8,Guilin:.7,Yangshuo:.7,Zhangjiajie:.7,Kunming:.75,Lijiang:.8};
+const cityKey=c=>String(c.name||'').split(' · ')[0];
+function stayRateOf(c){const k=cityKey(c),own=T.stayRate[k];if(typeof own==='number')return own;return Math.round((T.stayRate[c.country]||150000)*(STAY_X[k]||1)/1000)*1000}
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
-  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*(T.stayRate[c.country]||150000),est:true}}
+  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
 const isMove=i=>i.kind==='train'||i.kind==='flight';
 function legInto(c){const its=T.items.filter(i=>isMove(i)&&i.city===c.id&&inPlan(i));
@@ -3594,7 +3602,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='4fb3623a6619';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='491fc5ebe37b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3689,10 +3697,10 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
     if(UI.fold[fk]){const S=stayEach(c);h+='<div class="spldays">';
       const GI=!c.travel&&typeof getIn==='function'?getIn():null;
       if(GI&&GI.c===c){const dn=GI.done;h+=srow(2,{name:'From '+GI.ap,sub:dn?esc(dn.title.split(' · ')[0])+' · '+esc(fmtDay(GI.day,{weekday:'short',day:'numeric'}))+' '+dn.t+' · estimate':'not planned yet · you land '+GI.land,icn:dn&&dn.giMode==='didi'?'taxi':'train',each:dn?fmtN(eachCost(dn)):'',bar:'<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="getin">'+(dn?'Change':'Choose')+'</button></span>'});
-        const S=stayEach(c);h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
+        const S=stayEach(c);h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(stayRateOf(c))+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
         if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
       else if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
-        h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
+        h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(stayRateOf(c))+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
         if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
       for(let d=0;d<=c.nights;d++){if(c.travel&&d>1)break;const di=its.filter(i=>i.dOff===d);if(!di.length&&d===c.nights&&!c.travel)continue;const dk='d:'+(s+d);
         const dt=di.filter(i=>inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0);const db=c.budget&&c.nights?c.budget/Math.max(c.nights,1):null;
@@ -4717,8 +4725,8 @@ PANELS.stay=()=>{const f=UI.form;const c=cityById(f.city)||T.cities.find(x=>!x.t
   return phd('bed','#F5F3FF','#6D28D9','Stay · '+esc(c.name),`${c.nights} night${c.nights===1?'':'s'} · ${fmtDay(s,{day:'numeric',month:'short'})} – ${fmtDay(s+c.nights,{day:'numeric',month:'short'})} · ${nPeople()} people`)+`<div class="pbody">
   <div class="segs"><button class="${tab==='cmp'?'on':''}" data-act="stab" data-v="cmp">Compare ${props.length}</button><button data-act="stmap">On the map</button><button class="${tab==='link'?'on':''}" data-act="stab" data-v="link">Paste a link</button></div>
   <div class="frow">${fd('Check in',`<input readonly value="${fmtDay(s,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Check out',`<input readonly value="${fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Rooms',`<input data-sroom value="${esc(rooms)}">`)}</div>
-  ${tab==='link'?propose:`${cards||`<div class="empty">${ic('bed',22)}<b>No stays proposed for ${esc(c.name)} yet</b>Until someone proposes one, the sheet counts the typical price: ${fmtN((T.stayRate[c.country]||150000)*c.nights)} each.</div>`}
-  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}${fd('Typical price a night, each',`<input data-f="rate" value="${fmtN(T.stayRate[c.country]||150000)}" data-act-change="rate">`)}</div>`}
+  ${tab==='link'?propose:`${cards||`<div class="empty">${ic('bed',22)}<b>No stays proposed for ${esc(c.name)} yet</b>Until someone proposes one, the sheet counts the typical price: ${fmtN(stayRateOf(c)*c.nights)} each.</div>`}
+  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}${fd('Typical night in '+esc(cityKey(c))+', each',`<input data-f="rate" value="${fmtN(stayRateOf(c))}" data-act-change="rate">`)}</div>`}
   <div class="hint">${ic('info',13)}<span>Prices come from the link each person pasted, for the whole room, split by everyone. The chosen one counts in the sheet; vote with the heart.</span></div></div>
   <div class="pfoot"><div><div class="k">${lead?'Leading · '+(lead.votes||[]).length+' of '+nPeople()+' votes':'No proposals'}</div><b>${lead&&eachCost(lead)!=null?fmtN(eachCost(lead)):'—'}</b> <span class="k">each</span></div><span style="margin-left:auto"></span>${lead?(ch===lead.alt?`<button class="sec" disabled>${ic('check',13,2.6)} Chosen</button>`:`<button class="pri" data-act="choose" data-g="${lead.grp}" data-a="${lead.alt}" title="${esc(lead.title)}">Choose this stay</button>`):''}</div>`};
 ACT.stab=t=>{UI.form.stab=t.dataset.v;$('#side').innerHTML=renderPanel()};
@@ -4733,7 +4741,7 @@ Object.assign(ACT,{
   sadd:()=>{const f=UI.form,c=cityById(f.city);if(!f.sname){toast('Give the stay a name');return}const g='stay-'+c.id;const p=parseAmt(f.sprice);
     const it=newItem({kind:'stay',title:f.sname,city:c.id,dOff:0,t:'14:00',price:typeof p==='number'?p:p&&p.v,cur:p&&p.cur||f.scur||'CNY',per:'night',tags:(f.stags||'').split(',').map(s=>s.trim()).filter(Boolean),link:f.slink||'',grp:g,alt:nextAlt(g),status:'option'});
     change(()=>{T.items.push(it);if(!T.choice[g])T.choice[g]=it.alt},{text:'proposed a stay '+it.title,ref:it.id});UI.form={city:c.id};render()}});
-document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel==='stay'){const c=cityById(UI.form.city);const v=parseAmt(e.target.value);if(typeof v==='number')change(()=>T.stayRate[c.country]=v,{text:'changed the typical stay price in '+c.country})}
+document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel==='stay'){const c=cityById(UI.form.city);const v=parseAmt(e.target.value);if(typeof v==='number'&&v!==stayRateOf(c))change(()=>{T.stayRate=Object.assign({},T.stayRate,{[cityKey(c)]:v})},{text:'changed the typical stay price in '+cityKey(c)})}
   if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
 
 // ---------- PLACE: search Wikipedia, facts, put on a day ----------

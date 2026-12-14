@@ -235,8 +235,16 @@ function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities)
 function foodEach(){const f=T.food,{cn,jp}=foodDays();if(f.mode==='day')return cn*f.perDay+jp*f.perDayJp;
   const m=f.meals;const base=(cn+jp)*(m.b+m.l+m.d);const planned=T.items.filter(i=>i.kind==='food'&&dayOfItem(i)&&i.price!=null).reduce((s,i)=>s+Math.max(0,(eachCost(i)||0)-m.d),0);return base+planned}
 // Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
+// A night's stay differs by city, not only by country. The group sets a typical price per country (Settings);
+// each city is that times how dear it usually is against the rest of its country (an estimate: Tokyo and Kyoto
+// above Japan's, Osaka and Hiroshima below; Shanghai and Hong Kong above China's, Chengdu and Chongqing below).
+// A price set for the city itself (in Compare stays) wins.
+const STAY_X={Tokyo:1.25,Kyoto:1.2,Hakone:1.3,Nikko:.9,Kamakura:1.1,Osaka:.9,Nara:.85,Kobe:.9,Nagoya:.85,Kanazawa:.85,Takayama:.85,Hiroshima:.8,Fukuoka:.8,Sapporo:.85,Okinawa:1,
+  'Hong Kong':2,Macau:1.4,Shanghai:1.3,Beijing:1.2,Hangzhou:1.05,Suzhou:.95,Shenzhen:1,Guangzhou:.95,Chengdu:.8,Chongqing:.75,"Xi'an":.8,Guilin:.7,Yangshuo:.7,Zhangjiajie:.7,Kunming:.75,Lijiang:.8};
+const cityKey=c=>String(c.name||'').split(' · ')[0];
+function stayRateOf(c){const k=cityKey(c),own=T.stayRate[k];if(typeof own==='number')return own;return Math.round((T.stayRate[c.country]||150000)*(STAY_X[k]||1)/1000)*1000}
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
-  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*(T.stayRate[c.country]||150000),est:true}}
+  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
 const isMove=i=>i.kind==='train'||i.kind==='flight';
 function legInto(c){const its=T.items.filter(i=>isMove(i)&&i.city===c.id&&inPlan(i));
