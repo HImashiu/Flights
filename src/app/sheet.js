@@ -62,10 +62,11 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
       ${tot?splBar(P,tot):''}</div></div>`;
     if(UI.fold[fk]){const S=stayEach(c);h+='<div class="spldays">';
       if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
-        h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip" style="height:22px;font-size:11px" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'})}
+        h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
+        if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
       for(let d=0;d<=c.nights;d++){if(c.travel&&d>1)break;const di=its.filter(i=>i.dOff===d);if(!di.length&&d===c.nights&&!c.travel)continue;const dk='d:'+(s+d);
         const dt=di.filter(i=>inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0);const db=c.budget&&c.nights?c.budget/Math.max(c.nights,1):null;
-        h+=srow(2,{name:fmtDay(s+d),sub:di.length?di.length+' item'+(di.length>1?'s':'')+' · '+di.filter(i=>i.price!=null).length+' priced':'nothing yet',fold:di.length?dk:null,bar:db?tbar(dt/db*100,fmtK(db),dt>db):'<span></span>',each:dt?fmtN(dt):null});
+        h+=srow(2,{name:fmtDay(s+d),sub:di.length?di.length+' item'+(di.length>1?'s':'')+' · '+di.filter(i=>i.price!=null).length+' priced':'nothing yet',fold:di.length?dk:null,bar:db?tbar(dt/db*100,fmtK(db),dt>db):'<span></span>',each:dt?fmtN(dt):''});
         if(UI.fold[dk])di.sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999)).forEach(i=>h+=itemRow(i))}
       const nd=its.filter(i=>i.dOff==null);if(nd.length){const nk='n:'+c.id;h+=srow(2,{name:'No date yet',sub:ndSub(nd),fold:nk,each:ndEach(nd)});if(UI.fold[nk])nd.forEach(i=>h+=itemRow(i))}
       h+='</div>'}}
@@ -191,7 +192,13 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),c=cityOnDay(d),trav=c&&
 function lkOpen(d,e,c){const cnt=e-d+1;const col=c&&!c.travel?c.color:'#9CA3AF';const nm='';
   return `<div class="lkrow lkempty${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}${cnt>1?'–'+fmtDay(e,{weekday:'short'}):''}</small><b>${fmtDay(d,{day:'numeric'})}${cnt>1?'<span>–'+fmtDay(e,{day:'numeric'})+'</span>':''}</b><i style="background:${col}"></i></div>
     <div class="lkrr"><button class="lkfree" style="--c:${col}" data-act="${c&&c.open?'cityday':'goday'}" data-d="${d}"><span>${c&&c.open?(cnt>1?cnt+' days without a city':'A day without a city'):(cnt>1?cnt+' open days':'Open day')+nm}</span>${ic('plus',14,2.6)}</button></div></div>`}
-function lkCityHead(c,s,e,its){const n=tripDays();const tot=its.reduce((a,i)=>a+(eachCost(i)||0),0),np=its.filter(i=>i.price==null||i.price==='').length;
+// a city's typical stay price and its food allowance are in the total, so they are shown under the city, one tap from changing them
+function foodSub(c){const f=T.food,jp=c.country==='Japan';return (f.mode==='day'?fmtN(jp?f.perDayJp:f.perDay)+' a day each':'breakfast, lunch and dinner each')+' · estimate'}
+function lkEst(c){if(c.travel||c.open||!c.nights)return '';const S=stayEach(c),f=T.food,jp=c.country==='Japan',F=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d);
+  const ch=[];if(S.est)ch.push(`<button class="chip" data-act="panel" data-p="stay" data-arg="${c.id}" title="No stay chosen yet: ${c.nights} night${c.nights>1?'s':''} at the typical price for ${esc(c.country||'')} count until one is · tap to compare stays">${ic('bed',13,2.2)}<span>Typical stay</span><b>≈ ${fmtN(S.v)}</b></button>`);
+  if(F)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(foodSub(c))} · change it under Kind">${ic('food',13,2.2)}<span>Food</span><b>≈ ${fmtN(F)}</b></button>`);
+  return ch.length?`<div class="lkest splleg">${ch.join('')}</div>`:''}
+function lkCityHead(c,s,e,its){const n=tripDays();const own=!c.travel&&!c.open&&c.nights;const tot=its.filter(i=>!own||i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0)+(own?stayEach(c).v+cityFood(c):0),np=its.filter(i=>i.price==null||i.price==='').length;
   const dates=esc(fmtDay(s,{weekday:'short',day:'numeric'}))+(e>s?' – '+esc(fmtDay(e,{weekday:'short',day:'numeric',month:'short'})):' '+esc(fmtDay(s,{month:'short'})));
   const act=c.open?`data-act="cityday" data-d="${s}"`:c.travel&&!c.fixed?`data-act="goday" data-d="${s}"`:`data-act="citycard" data-id="${c.id}" data-d="${s}"`;
   return `<div class="lkch" style="--c:${c.color};--n:${n}" ${act}>${c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',13,2.2)}</span>`:c.open?`<span class="rnd" style="--c:#D1D5DB"></span>`:`<span class="rnd" style="--c:${c.color}"></span>`}
@@ -204,7 +211,7 @@ function look4(){const H=lkHead();const n=tripDays();const st=cityStarts();let b
     if(c&&c.id==='home'&&!T.items.some(i=>dayOfItem(i)>=d&&dayOfItem(i)<=e&&inPlan(i))){d=e+1;continue}
     const its=T.items.filter(i=>{const x=dayOfItem(i);return x>=d&&x<=e&&inPlan(i)});
     let body='';let k=d;while(k<=e){if(lkDayItems(k).length){body+=lkDay(k);k++}else{let z=k;while(z<e&&!lkDayItems(z+1).length)z++;body+=lkOpen(k,z,c);k=z+1}}
-    b+=`<section class="lksec${c&&c.open?' lkopensec':''}">${c&&!c.open?lkCityHead(c,d,e,its):''}${body}</section>`;d=e+1}
+    b+=`<section class="lksec${c&&c.open?' lkopensec':''}">${c&&!c.open?lkCityHead(c,d,e,its)+lkEst(c):''}${body}</section>`;d=e+1}
   return `<div class="inner lk">${H.html}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():b+lkNoDate()}</div></div>`}
 
 // in the sheet, picking a day scrolls the sheet to it
