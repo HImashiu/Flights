@@ -423,6 +423,8 @@ svg{display:block}
 .wol{width:16px;height:16px;border-radius:var(--r-xs);background:var(--bg);color:var(--accent-ink);font-size:var(--fs-11);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;flex:none}
 .wb.ghost{opacity:.75;font-weight:var(--fw-medium)}.wb.hatch{background:repeating-linear-gradient(135deg,#EFF6FF 0 6px,#DBEAFE 6px 12px)!important;color:#1E3A8A!important}
 .wb.air,#itin .wb.air,.wb.pre,#itin .wb.pre{border-top-left-radius:0;border-bottom-left-radius:0}
+.axl{position:absolute;left:var(--sp-4);font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}#itin .axis .axl{top:6px}
+.wland{position:absolute;display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-11);color:var(--muted);white-space:nowrap;cursor:pointer}.wland b{color:var(--ink);font-weight:var(--fw-semibold)}
 .wcont{font-style:normal;font-weight:var(--fw-medium);opacity:.7;margin-left:auto;padding-left:6px;font-size:var(--fs-11)}.wb.cont,#itin .wb.cont{border-top-right-radius:0;border-bottom-right-radius:0}
 .widea{display:flex;align-items:center;gap:8px;padding:10px 0 4px;border-top:1px solid var(--bg-muted);margin-top:6px}
 .widea .wday{position:static;width:150px;flex:none}
@@ -3611,7 +3613,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='3a095da1ad7d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='00c2d46441e3';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3867,24 +3869,27 @@ function look4(){const H=lkHead();const n=tripDays();const st=cityStarts();let b
 
 // ===== itin.js =====
 // ---------- itinerary ----------
-const H0=6*60,H1=24*60;
+// Every row is in local time: where you are that day. The hours start at 06:00, or earlier when something in view
+// happens before then (a 00:05 departure, a flight landing at 04:35), so its start and end are on the scale.
+let H0=6*60;const H1=24*60,NH=()=>(H1-H0)/60;
+function hourStart(days){let m=6*60;for(const d of days){for(const i of T.items)if(dayOfItem(i)===d&&i.t&&(!i.grp||isChosen(i))){const s=toMin(i.t);if(s!=null)m=Math.min(m,s)}for(const x of landOn(d))m=Math.min(m,x.end-30)}return clamp(Math.floor(m/60)*60,0,6*60)}
 // on a phone the day column narrows and the hours get room: the timeline scrolls sideways under the fixed day column
 const PH=()=>innerWidth<=820,LB=()=>PH()?56:156,PITCH=()=>PH()?40:30,BH=()=>PH()?34:24;
-const hzMin=()=>Math.max(.15,(innerWidth-LB()-12)/(18*88));
-const HRS=()=>{if(!PH()&&!zd())return [6,9,12,15,18,21,24];const hp=ixW()/18,st=hp<40?3:hp<64?2:1;return Array.from({length:18},(_,k)=>k+6).filter(h=>(h-6)%st===0)};
+const hzMin=()=>Math.max(.15,(innerWidth-LB()-12)/(NH()*88));
+const HRS=()=>{const a=H0/60,n=NH();if(!PH()&&!zd())return Array.from({length:n+1},(_,k)=>k+a).filter(h=>h%3===0||(h===a&&a%3===1));const hp=ixW()/n,st=hp<40?3:hp<64?2:1;return Array.from({length:n},(_,k)=>k+a).filter(h=>h%st===0)};
 // on the desktop the hours fit the width (1×) and stretch up to 4× (pinch, Ctrl and scroll, or − and +); the day column stays put
 const HZD=4,zd=()=>!PH()&&(UI.hzd||1)>1.01;
-function ixW(){if(PH())return 18*88*Math.max(hzMin(),UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)*clamp(UI.hzd||1,1,HZD)}
+function ixW(){if(PH())return NH()*88*Math.max(hzMin(),UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)*clamp(UI.hzd||1,1,HZD)}
 const tX=m=>LB()+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
 const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
   const [s,len]=UI.win;return Array.from({length:len},(_,k)=>s+k).filter(d=>d>=1&&d<=n)}
 function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);const x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26);const chosen=!i.grp||isChosen(i),pre=m!=null&&m<H0,ar=isMove(i)?mvArr(i):null;
-  const short=w<56;const cls=['wb',pre?'pre':'',m+(i.dur||60)>H1?'cont':'',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
+  const zf=i.kind==='flight'&&fTz(i.from,dayOfItem(i)||1)!=null&&fTz(i.from,dayOfItem(i)||1)!==fTz(i.to,dayOfItem(i)||1);const short=w<56;const cls=['wb',pre?'pre':'',m+(i.dur||60)>H1?'cont':'',chosen?'':'ghost',UI.sel===i.id?'sel':'',short?'ic1':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
   const end=m+(i.dur||60);const za0=fTz(i.from,1),tk=(i.stops||[]).map(x=>{const zs=fTz(x.ap,1),a=toMin(x.arr);return a==null||za0==null||zs==null||m==null?null:tX(m+(x.dArr||0)*1440+a-zs-(m-za0))-tX(m)}).filter(px=>px!=null&&px>w-80&&px<w-4);
-  const cont=end>H1?`<i class="wcont"${tk.length?` style="margin-right:${Math.round(w-Math.min(...tk)+2)}px"`:''}>${ar?`${i.kind==='flight'?'lands':'arrives'} ${fmtDay(dayOfItem(i)+ar.dp,{weekday:'short'})} ${ar.t}`:'next day'}</i>`:'';
+  const cont=end>H1?`<i class="wcont"${tk.length?` style="margin-right:${Math.round(w-Math.min(...tk)+2)}px"`:''}>${ar?`${i.kind==='flight'?'lands':'arrives'} ${fmtDay(dayOfItem(i)+ar.dp,{weekday:'short'})} ${ar.t}${zf?' '+esc(apCity(i.to))+' time':''}`:'next day'}</i>`:'';
   const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':K.fg;
-  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${isMove(i)&&i.dur?` <small style="opacity:.8;font-weight:500">${pre?i.t+' · ':''}${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr),dd=toMin(x.dep);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za),lay=dd!=null?((dd-a)%1440+1440)%1440:0;const px=tX(m+off)-tX(m),pw=Math.max(5,tX(m+off+lay)-tX(m+off));return px>4&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px;width:${Math.min(pw,w-4-px).toFixed(1)}px" title="${esc(apCity(x.ap))}${lay?' · '+durTxt(lay)+' between flights':''}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>`}
+  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${isMove(i)&&i.dur?` <small style="opacity:.8;font-weight:500">${zf?i.t+' '+esc(apCity(i.from))+' time · ':pre?i.t+' · ':''}${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr),dd=toMin(x.dep);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za),lay=dd!=null?((dd-a)%1440+1440)%1440:0;const px=tX(m+off)-tX(m),pw=Math.max(5,tX(m+off+lay)-tX(m+off));return px>4&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px;width:${Math.min(pw,w-4-px).toFixed(1)}px" title="${esc(apCity(x.ap))}${lay?' · '+durTxt(lay)+' between flights':''}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>`}
 function lanesFor(list,init=[]){const L=init.slice();const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),w0=(i.dur||60)/(H1-H0)*ixW(),wd=w0<56?26:w0,e=s+Math.floor((wd-2)/ixW()*(H1-H0));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
 // a soft grey path along the day: thin between things, swelling smoothly around each one
 function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
@@ -3895,17 +3900,20 @@ function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)
   return `<svg class="lriver" width="${x1+8}" height="${Math.max(...dn)+8}" aria-hidden="true"><path d="M${x0},${cy} L${P(up)} L${x1},${cy} L${P(dn,1)} Z" /></svg>`}
 // A flight or train that runs past midnight is also on the day (or days) after: until it lands, in the local time where it lands.
 function landOn(d){const out=[];for(const i of T.items){if(!isMove(i)||(i.grp&&!isChosen(i))||!i.t||!i.dur)continue;const d0=dayOfItem(i);if(d0==null||d0>=d)continue;
-  const A=mvArr(i).e,k=d-d0;if(A>k*1440)out.push({i,end:Math.min(A-k*1440,1440),last:A<=(k+1)*1440})}return out}
+  const A=mvArr(i).e,k=d-d0;if(A>k*1440)out.push({i,end:Math.min(A-k*1440,1440),last:A<=(k+1)*1440,first:k===1})}return out}
 // an empty day's button starts after an overnight flight lands
-const wx0=d=>landOn(d).reduce((m,x)=>Math.max(m,tX(x.end)+8),LB());
+const wx0=d=>landOn(d).reduce((m,x)=>Math.max(m,tX(x.end)+(x.last&&tX(x.end)-LB()<240?196:8)),LB());
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options&&!(PH()&&UI.scope==='week'));
   // a flight still landing from the night before holds the top lane only until it lands; what comes after shares it
   const air=landOn(d).filter(x=>catOn(x.i.kind));
-  const {lanes,at}=lanesFor(main.slice(),air.map(x=>x.end));const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
+  const LW=180,lout=x=>x.last&&tX(x.end)-LB()<LW+60;const {lanes,at}=lanesFor(main.slice(),air.map(x=>x.end+(lout(x)?Math.ceil((LW+8)/ixW()*(H1-H0)):0)));const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
   let y=8,h='';const bx=[];
-  air.forEach(({i,end,last},k)=>{const t=y+k*PITCH(),K=KIND[i.kind]||KIND.other,x=LB(),w=Math.max(tX(end)-x,26),bg=i.kind==='train'?'#E8590C':K.bg,fg=i.kind==='train'?'#fff':K.fg;bx.push([x,x+w,t,t+BH()+2]);
-    h+=`<div class="wb air" style="left:${x}px;top:${t}px;width:${w}px;background:${bg};color:${fg}" data-item="${i.id}" data-hov="${i.id}" title="${esc(i.title)}${last?' · lands '+toHHMM(end%1440):''}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}${last?` <small style="opacity:.8;font-weight:500">lands ${toHHMM(end%1440)}</small>`:''}</span></div>`});
+  air.forEach((A,k)=>{const {i,end,last}=A;const t=y+k*PITCH(),K=KIND[i.kind]||KIND.other,x=LB(),w=Math.max(tX(end)-x,26),bg=i.kind==='train'?'#E8590C':K.bg,fg=i.kind==='train'?'#fff':K.fg;bx.push([x,x+w,t,t+BH()+2]);
+    const d0=dayOfItem(i)||1,za=i.kind==='flight'?fTz(i.from,d0):null,zb=i.kind==='flight'?fTz(i.to,d0):null,dz=za!=null&&zb!=null?zb-za:0,zn=dz?' '+esc(apCity(i.to))+' time':'',lt=toHHMM(end%1440),out=lout(A);
+    const note=last?`lands ${lt}${zn}`:dz?`in the air · clocks go ${durTxt(Math.abs(dz))} ${dz>0?'ahead':'back'}`:'in the air';
+    h+=`<div class="wb air" style="left:${x}px;top:${t}px;width:${w}px;background:${bg};color:${fg}" data-item="${i.id}" data-hov="${i.id}" title="${esc(i.title)} · ${note}">${ic(K.icon,12,2.2)}${out?'':`<span>${esc(i.title)} <small style="opacity:.8;font-weight:500">${note}</small></span>`}</div>`;
+    if(out)h+=`<span class="wland" style="left:${x+w+6}px;top:${t}px;height:${BH()}px" data-item="${i.id}" data-hov="${i.id}"><b>Lands ${lt}</b>${zn}</span>`});
   for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);h+=wbox(i,t)}
   y+=lanes*PITCH();
   if(untimed.length){let x=PH()?tX(7*60)+4:LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
@@ -3915,10 +3923,10 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
     for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
   // days with no city: one button names the whole gap, on its first day in view; the other days just say so
   if(!its.length&&c&&c.open){const g0=st[c.id],g1=g0+Math.max(c.nights,1)-1,first=Math.max(g0,winDays()[0]||g0);
-    h+=`<div class="wempty" style="left:${wx0(d)}px;top:8px">${d===first?`<button class="wcity" data-act="cityday" data-d="${d}">${ic('pin',13,2.4)} Choose a city for ${esc(fmtSpan(g0,g1))}</button>`:'<span>No city yet</span>'}</div>`}
+    h+=`<div class="wempty" style="left:${wx0(d)}px;top:8px${PH()&&landOn(d).length?`;margin-left:${wx0(d)-LB()+8}px`:''}">${d===first?`<button class="wcity" data-act="cityday" data-d="${d}">${ic('pin',13,2.4)} Choose a city for ${esc(fmtSpan(g0,g1))}</button>`:'<span>No city yet</span>'}</div>`}
   // an empty day in a city: one quiet "Plan this day"; the choices come after the tap
   if(!its.length&&c&&!c.travel&&!c.open){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
-    h+=`<div class="wempty" style="left:${wx0(d)}px;top:8px">${UI.planDay===d?`<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button>`:`<button class="wpday" data-act="planday" data-d="${d}">${ic('plus',12,2.4)} Plan this day</button>`}</div>`;y=40}
+    h+=`<div class="wempty" style="left:${wx0(d)}px;top:8px${PH()&&landOn(d).length?`;margin-left:${wx0(d)-LB()+8}px`:''}">${UI.planDay===d?`<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button>`:`<button class="wpday" data-act="planday" data-d="${d}">${ic('plus',12,2.4)} Plan this day</button>`}</div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
   if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${h}</div>`;
   return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px${zd()?`;width:${LB()+ixW()+12}px`:''}"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
@@ -4003,7 +4011,8 @@ function renderItin(){requestAnimationFrame(svpFix);dayFrame();if(!UI.open)UI._f
   if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
   if(UI.scope==='day'){body.innerHTML=dayDesk(UI.day);dtScroll();return}
   // the timeline: a row per day, the hours running across (asked for back on the phone and the desktop, 13 Dec)
-  let h=`<div class="axis">${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div class="wrows">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}${days.map(dayRow).join('')}</div>`;
+  H0=hourStart(days);
+  let h=`<div class="axis">${PH()?'':'<b class="axl">Local time</b>'}${HRS().map(hh=>`<span style="left:${tX(hh*60)}px">${String(hh).padStart(2,'0')}</span>`).join('')}</div><div class="wrows">${HRS().map(hh=>`<i class="gl" style="left:${tX(hh*60)}px"></i>`).join('')}${days.map(dayRow).join('')}</div>`;
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>plan days now, pick dates later</small></span></div>${trayHTML(nd)}</div>`;
   body.innerHTML=h;
@@ -4215,7 +4224,7 @@ function initItinDrag(){let D=null;
     if(r!==D.row){D.row&&D.row.classList.remove('dropt');r&&r.classList.add('dropt');D.row=r}
     const br=b.getBoundingClientRect();
     if(D.chip){D.box.style.transform=`translate(${dx}px,${dy}px)`;D.box.style.position='relative';D.box.style.zIndex=20;D.m=null;return}
-    const mm=clamp(Math.round(xT(D.left+dx)/15)*15,H0,H1-15);D.m=mm;
+    const mm=clamp(Math.round(xT(D.left+dx)/15)*15,0,H1-15);D.m=mm;
     const ty=r&&D.row0?r.getBoundingClientRect().top-D.row0.getBoundingClientRect().top:dy;
     D.box.style.transform=`translate(${tX(mm)-D.left}px,${ty}px)`;
     let g=$('#gline');if(!g){g=document.createElement('div');g.id='gline';g.className='ghostline';b.appendChild(g)}g.style.left=tX(mm)+'px';
@@ -4240,7 +4249,7 @@ function initItinDrag(){let D=null;
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'))||d.row;$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
       if(day==null){render();return}const c=cityOnDay(day);
-      change(()=>{i.city=c.id;i.dOff=day-cityStarts()[c.id];if(m!=null&&m>=H0)i.t=toHHMM(m)},{text:'moved '+i.title+' to Day '+day+(m!=null?' · '+toHHMM(m):''),ref:i.id});toast('Moved to Day '+day+(m!=null?' · '+toHHMM(m):''),true)}
+      change(()=>{i.city=c.id;i.dOff=day-cityStarts()[c.id];if(m!=null&&m>=0)i.t=toHHMM(m)},{text:'moved '+i.title+' to Day '+day+(m!=null?' · '+toHHMM(m):''),ref:i.id});toast('Moved to Day '+day+(m!=null?' · '+toHHMM(m):''),true)}
     else if(d.kind==='rz'){if(d.dur)change(()=>d.i.dur=d.dur,{text:'changed how long '+d.i.title+' takes'})}
     else if(d.kind.startsWith('win')){for(const sw of $$('.swin,.sthumb')){sw.classList.remove('drag');sw.style.left=(UI.win[0]-1)*d.CW+'px';sw.style.width=UI.win[1]*d.CW+'px'}setTimeout(render,230)}
     else if(d.kind==='cmove'){$$('[data-city-row].dropt').forEach(r=>r.classList.remove('dropt'));const c=d.c;

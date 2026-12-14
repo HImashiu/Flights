@@ -411,6 +411,8 @@ svg{display:block}
 .wol{width:16px;height:16px;border-radius:var(--r-xs);background:var(--bg);color:var(--accent-ink);font-size:var(--fs-11);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;flex:none}
 .wb.ghost{opacity:.75;font-weight:var(--fw-medium)}.wb.hatch{background:repeating-linear-gradient(135deg,#EFF6FF 0 6px,#DBEAFE 6px 12px)!important;color:#1E3A8A!important}
 .wb.air,#itin .wb.air,.wb.pre,#itin .wb.pre{border-top-left-radius:0;border-bottom-left-radius:0}
+.axl{position:absolute;left:var(--sp-4);font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}#itin .axis .axl{top:6px}
+.wland{position:absolute;display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-11);color:var(--muted);white-space:nowrap;cursor:pointer}.wland b{color:var(--ink);font-weight:var(--fw-semibold)}
 .wcont{font-style:normal;font-weight:var(--fw-medium);opacity:.7;margin-left:auto;padding-left:6px;font-size:var(--fs-11)}.wb.cont,#itin .wb.cont{border-top-right-radius:0;border-bottom-right-radius:0}
 .widea{display:flex;align-items:center;gap:8px;padding:10px 0 4px;border-top:1px solid var(--bg-muted);margin-top:6px}
 .widea .wday{position:static;width:150px;flex:none}
