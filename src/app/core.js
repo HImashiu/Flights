@@ -185,13 +185,20 @@ const cityById=id=>T.cities.find(c=>c.id===id);
 function dayOfItem(i){if(i.city==null||i.dOff==null)return null;const s=cityStarts()[i.city];return s==null?null:s+i.dOff}
 function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities){if(st[c.id]<=n)cur=c}return cur}
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
-  if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];if(prev&&prev.nights>0||prev)return (prev?prev.name.replace(/ → .*/,''):'')+' → '+arr[arr.length-1].name}
+  if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];
+    // still flying: an overnight flight that lands on a later day is the day's name
+    const pf=routeFlight(prev),pa=pf&&typeof mvArr==='function'&&mvArr(pf);if(pa&&(dayOfItem(pf)||1)+pa.dp>n)return 'In the air · '+cName(prev);
+    if(routeFlight(arr[arr.length-1]))return cName(arr[arr.length-1]);
+    if(prev&&prev.nights>0||prev)return (prev?prev.name.replace(/ → .*/,''):'')+' → '+arr[arr.length-1].name}
   return here?cName(here):''}
 // a flying day's name follows its booked flight: where it leaves from, its stops, the city it lands for.
 // The stored name ('Bogotá → Beijing') is only the fallback, for before a flight is chosen.
-function routeFlight(c){return c&&c.travel&&/→/.test(c.name)?T.items.find(i=>i.kind==='flight'&&i.city===c.id&&inPlan(i)):null}
-function cName(c){const f=routeFlight(c);if(!f)return c?c.name:'';const ap=x=>(typeof AP!=='undefined'&&AP.get(x)||{}).city||x,k=T.cities.indexOf(c),nx=T.cities.slice(k+1).find(x=>!x.travel&&!x.open);
-  return [c.name.split(/\s*→\s*/)[0],...(f.stops||[]).map(s=>ap(s.ap)),nx?nx.name.split(' · ')[0]:ap(f.to)].join(' → ')}
+function routeFlight(c){return c&&c.travel&&!c.open?T.items.find(i=>i.kind==='flight'&&i.city===c.id&&inPlan(i)):null}
+// It names the airports' cities as people say them (Paris, not "Paris (Roissy-en-France, Val-d'Oise)"), the place it
+// really lands (Beijing, even when the plan's first city is Tokyo) and home by the trip's own spelling (Bogotá).
+function cName(c){const f=routeFlight(c);if(!f)return c?c.name:'';const o=T.cities[0],home=o&&o.travel?o.name.split(/\s*→\s*/)[0]:null,of=routeFlight(o);
+  const ap=x=>of&&home&&x===of.from?home:String((typeof AP!=='undefined'&&AP.get(x)||{}).city||x).replace(/\s*\(.*\)$/,'');
+  return [c===o&&home?home:ap(f.from),...(f.stops||[]).map(s=>ap(s.ap)),ap(f.to)].join(' → ')}
 // exchange rates: live ones (fetched at most every 12 h, kept on this phone, never synced as a trip change),
 // unless someone typed their own for that currency; the trip's saved rates are the fallback
 let FXL={rates:{},at:0};try{FXL=JSON.parse(localStorage.getItem('trip-fx'))||FXL}catch(e){}
