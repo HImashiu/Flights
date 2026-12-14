@@ -526,8 +526,8 @@ svg{display:block}
 .stopr .dot{width:10px;height:10px;border-radius:50%;border:2.5px solid #2563EB;flex:none;background:var(--bg)}
 .mx{width:100%;border-collapse:separate;border-spacing:2px;font-size:var(--fs-11);table-layout:fixed}
 .mx th{font-weight:var(--fw-semibold);color:var(--muted);font-size:var(--fs-11);text-align:center;padding:3px}
-.mx th[scope=row]{text-align:left}
-.mx td{background:var(--bg-subtle);border-radius:var(--r-sm);text-align:center;padding:4px 2px;cursor:pointer}
+.mxw{overflow-x:auto;margin:0 calc(-1 * var(--sp-1))}.mx th[scope=row]{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}.mx thead th:first-child{width:72px;position:sticky;left:0;background:var(--bg);z-index:1}
+.mx td{background:var(--bg-subtle);border-radius:var(--r-sm);text-align:center;padding:4px 0;cursor:pointer;white-space:nowrap}
 .mx td:hover{background:var(--accent-tint)}.mx td.on{background:var(--accent);color:var(--bg)}.mx td.on small{color:#fed7aa}
 .mx td b{display:block;font-size:var(--fs-12)}.mx td small{font-size:var(--fs-11);color:var(--muted)}.mx td.x{background:none;cursor:default}
 .res{border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-1);padding:10px 12px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
