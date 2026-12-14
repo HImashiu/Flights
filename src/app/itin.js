@@ -151,7 +151,7 @@ function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSy
   const days=winDays();const rng=UI.scope==='trip'?`${fmtSpan(1,n)} · ${n} days`:fmtSpan(days[0],days[days.length-1])+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:var(--fs-20)">Itinerary</b><div class="wleg">${wk?`<span><i style="background:#E8590C"></i>The plan</span><span><i style="background:var(--line-soft)"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span>`:`<span>${routeSum()}</span>`}</div></div>
-<div class="scope"><div class="segs">${scopes}</div>${ideasB}${UI.scope==='day'&&innerWidth>820?`<button class="ib${UI.mins?' on':''}" data-act="mins" data-v="${UI.mins?0:1}" aria-pressed="${!!UI.mins}" title="${UI.mins?'Back to the hour line':'As a list, minute by minute'}">${ic('list',17,2.2)}</button>`:''}${wk&&innerWidth>820?`<span class="izm"><button class="ib" data-act="hzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${zd()?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="hzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.hzd||1)<HZD-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'||UI.scope==='day'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope"><div class="segs">${scopes}</div>${ideasB}${UI.scope==='day'&&innerWidth>820?`<button class="ib${UI.mins?' on':''}" data-act="mins" data-v="${UI.mins?0:1}" aria-pressed="${!!UI.mins}" title="${UI.mins?'Back to the hour line':'As a list, minute by minute'}">${ic('list',17,2.2)}</button>`:''}${UI.scope==='day'&&!UI.mins&&innerWidth>820?`<span class="izm"><button class="ib" data-act="dzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${(UI.dz||1)>DZ[0]+.01?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="dzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.dz||1)<DZ[1]-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${wk&&innerWidth>820?`<span class="izm"><button class="ib" data-act="hzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${zd()?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="hzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.hzd||1)<HZD-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'||UI.scope==='day'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(Math.max(260,(sc.clientWidth>100?sc.clientWidth:innerWidth)-32))):nightsBar();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
@@ -214,7 +214,13 @@ function nightsBar(){const n=tripDays(),st=cityStarts(),cur=cityOnDay(UI.day),L=
 // Between two stops the walk or ride, then what is left of the gap as a dashed slot to fill.
 // Drag a stop's icon along the line to change its time (or onto a date in the route bar to change its day);
 // drag a card's edge to change how long it takes. Points at or selected, small arrows beside the icon show it moves.
-const DT={PXH:72,GAP:8,B0:510};
+const DT={PXH:72,GAP:8,B0:510},DZ=[.35,3];
+// zoom the day line: keep the time under the pointer (or the middle) where it is
+function dzSet(k,mx){const w=$('.dpw');if(!w)return;mx=mx??w.clientWidth/2;const m=dtM(mx+w.scrollLeft);k=clamp(k,DZ[0],DZ[1]);if(Math.abs(k-1)<.04)k=1;
+  if(Math.abs(k-(UI.dz||1))<.001)return;UI.dz=k;UI.dpsx=Math.max(0,(m-DT.B0)/60*72*k-mx);UI.dpd=UI.day;renderItin()}
+document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!e.target.closest)return;const w=e.target.closest('#itin .dpw');if(!w)return;
+  e.preventDefault();dzSet((UI.dz||1)*Math.exp(-e.deltaY*(e.deltaMode?.05:.0025)),e.clientX-w.getBoundingClientRect().left)},{passive:false});
+document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#itin .dpru'))dzSet((UI.dz||1)>1.01||(UI.dz||1)<.99?1:2,e.clientX-$('.dpw').getBoundingClientRect().left)});
 const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const walk=k<2,min=walk?Math.round(k/4.5*60):Math.round(k/25*60+5);
@@ -226,19 +232,21 @@ function mvArr(i){const s=toMin(i.t);if(s==null)return null;let e=s+(i.dur||60);
   if(i.kind==='flight'&&typeof fTz==='function'){const d=dayOfItem(i)||1,a=fTz(i.from,d),b=fTz(i.to,d);if(a!=null&&b!=null)e=e-a+b}
   const dp=Math.floor(e/1440);return {e,dp,t:toHHMM(((e%1440)+1440)%1440)}}
 function dtArr(i){const a=mvArr(i);return a?a.t+(a.dp>0?`<sup>+${a.dp}</sup>`:''):''}
-function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0;
+function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride'),tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
   let B0=8*60+30,B1=23*60;for(const i of tm){B0=Math.min(B0,Math.floor((st(i)-30)/60)*60+30);B1=Math.max(B1,Math.min(24*60,en(i)+60))}B0=Math.max(0,B0);DT.B0=B0;
   // stops that overlap share the card band, one lane each
   const lane=new Map();for(let a=0;a<tm.length;){let b=a,e=en(tm[a]);while(b+1<tm.length&&st(tm[b+1])<e){b++;e=Math.max(e,en(tm[b]))}
     const L=[];for(let k=a;k<=b;k++){let j=0;while(L[j]!=null&&L[j]>st(tm[k]))j++;L[j]=en(tm[k]);lane.set(tm[k].id,j)}for(let k=a;k<=b;k++)lane.set(tm[k].id+'n',L.length);a=b+1}
+  const tkFace=i=>{const K=KIND[i.kind]||KIND.other;return `<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`};
+  const air=PL?[]:landOn(d).filter(o=>o.end>B0),airEnd=air.reduce((m,o)=>Math.max(m,Math.min(o.end,B1)),0);
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
   tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,(Math.min(en(i),24*60)-st(i))/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
     const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
     const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
     // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
-    const face=th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:mv(i)?`<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`:'';
+    const face=th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:mv(i)?tkFace(i):'';
     const kick=txt?`<small class="dpkk" style="color:${K.fg}">${i.kind==='stay'?'Check in':K.n}</small>`:'';
     h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${nl>1?' cmp':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
       <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" ${PL?'':'data-drag="dmove"'} tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
@@ -249,15 +257,16 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?`<span class="dpgo">${ic(hp.walk?'walk':'taxi',13,2.3)}<span>${hp.min} min</span></span>`:'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
-  const last=tm[tm.length-1],le=last?en(last):9*60;
-  if(!PL&&le<22*60){const a=last?dtX(le):dtX(9*60);h+=`<button class="dpgap end" data-act="dpadd" data-d="${d}" data-t="${toHHMM(le)}" style="left:${a}px;width:${dtX(B1)-a}px"><span class="dpfr">${last?'Free after '+toHHMM(le):'Nothing with a time yet'}${ic('plus',11,2.6)}</span></button>`}
-  // still in the air from an overnight flight: the hours before it lands are shaded, with the landing on the hour scale
-  for(const {i,end,last} of PL?[]:landOn(d)){if(end<=B0)continue;const K=KIND[i.kind]||KIND.other,w=dtX(Math.min(end,B1));
-    h=`<div class="dpair" data-item="${i.id}" style="width:${w}px;--k:${K.fg}" title="${esc(i.title)}"><span>${ic(K.icon,12,2.4)}${last?'Lands '+toHHMM(end%1440):esc(i.title)}</span></div>`+h}
-  let ru='';for(let m=Math.ceil(B0/60)*60;m<=B1;m+=60)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
+  const last=tm[tm.length-1],le=Math.max(last?en(last):airEnd?0:9*60,airEnd?Math.ceil((airEnd+60)/5)*5:0);
+  if(!PL&&le<22*60){const a=dtX(le);h+=`<button class="dpgap end" data-act="dpadd" data-d="${d}" data-t="${toHHMM(le)}" style="left:${a}px;width:${dtX(B1)-a}px"><span class="dpfr">${last||airEnd?'Free after '+toHHMM(le):'Nothing with a time yet'}${ic('plus',11,2.6)}</span></button>`}
+  // still in the air from an overnight flight: the same ticket card as on the day it left, running until it lands
+  for(const {i,end,last} of air){const K=KIND[i.kind]||KIND.other,x0=dtX(B0),w=Math.max(60,dtX(Math.min(end,B1))-x0-G),sel=UI.sel===i.id,sub=[i.local,i.sub].filter(Boolean).join(' · ');
+    h=`<div class="dpc dpcont${sel?' sel':''}" data-item="${i.id}" style="left:${x0}px;width:${w}px"><div class="dph"><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><b>${last?'Lands '+toHHMM(end%1440):'In the air'}</b><small>Left ${esc(fmtDay(dayOfItem(i),{weekday:'short'}))} ${i.t}</small></div>
+      <div class="tlpl" style="top:40px;height:156px" title="${esc(i.title)}">${tkFace(i)}<div><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div></div>`+h}
+  let ru='';const rs=P<30?180:P<48?120:60;for(let m=Math.ceil(B0/rs)*rs;m<=B1;m+=rs)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
-  const wd=dtX(B1);if(PL)DT.B0=B0keep;
+  const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep}
   return `<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
@@ -505,6 +514,7 @@ Object.assign(ACT,{
     requestAnimationFrame(()=>{const b=$('#ibody'),r=b&&b.querySelector('.wrow.cur');if(r&&(r.offsetTop<b.scrollTop||r.offsetTop+r.offsetHeight>b.scrollTop+b.clientHeight))b.scrollTop=Math.max(0,r.offsetTop-40)})},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},
   hzd:t=>hzdSet((UI.hzd||1)*(t.dataset.v==='1'?1.5:1/1.5)),
+  dzd:t=>dzSet((UI.dz||1)*(t.dataset.v==='1'?1.5:1/1.5)),
   // a city in the route bar: the first time shows its first day, again opens the city
   nbcity:t=>{const c=cityById(t.dataset.id);if(!c)return;const was=UI.nbsel===c.id;UI.nbsel=c.id;if(c===cityOnDay(UI.day)&&UI.scope==='day'){if(was)openCityCard(c.id,UI.day);else render();return}UI.day=cityStarts()[c.id]+(c.travel?0:Math.min(1,c.nights-1));if(UI.scope==='week'&&realCity(c))UI.scope='city';else if(UI.scope==='city')UI.scope=realCity(c)&&c!==cityOnDay(UI.day)?'city':'week';else if(UI.scope==='trip')UI.scope='day';render()},
   // a free slot on the day line: the + menu, on this day, with the time already typed

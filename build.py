@@ -1,3 +1,4 @@
+import sys
 # Builds the site from the source files.
 #   index.html   - the trip planner (src/app/*: shell, styles and scripts, all inlined)
 #   classic.html - the first planner (src/template.html), kept as it was
@@ -71,7 +72,8 @@ open(os.path.join(here, 'data', 'rail.json'), 'w', encoding='utf-8').write(rail)
 # city metro lines and their fares (tools/metro.py, tools/metro_fares.json): fetched when the map is near a city
 metro = open(src('metro.json'), encoding='utf-8').read() if os.path.exists(src('metro.json')) else '{"cities":{}}'
 fares = json.load(open(os.path.join(here, 'tools', 'metro_fares.json'), encoding='utf-8')) if os.path.exists(os.path.join(here, 'tools', 'metro_fares.json')) else {}
-mj = json.loads(metro); mj['fares'] = fares
+sys.path.insert(0, os.path.join(here, 'tools')); import metro_keep
+mj = metro_keep.clean(json.loads(metro)); mj['fares'] = fares
 open(os.path.join(here, 'data', 'metro.json'), 'w', encoding='utf-8').write(json.dumps(mj, ensure_ascii=False, separators=(',', ':')))
 explore = open(src('explore.json'), encoding='utf-8').read() if os.path.exists(src('explore.json')) else '{"countries":{}}'
 open(os.path.join(here, 'data', 'explore.json'), 'w', encoding='utf-8').write(explore)

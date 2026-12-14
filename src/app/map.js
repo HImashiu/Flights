@@ -130,17 +130,16 @@ function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4
   // a Mini Metro carriage: a short rounded block a little wider than the line, in its colour, with a white border
   const L=3.6*w,H=1.6*w;
   return {g:`<rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${(.4*w).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="${PB*2}" paint-order="stroke"/>`,back:L/2,front:L/2}}
-// one leg: the line with a moving gap, and its vehicle on the shared clock (reduced motion parks it halfway)
+// one leg: the line and its vehicle on the shared clock (reduced motion parks it halfway)
 const VPH=new Map();
 function vehicleLine(d,mode,col,len,w,sel,key){const vs=MAP.ms||1,V=vehShape(mode,col,w*vs),gap=V.back+V.front+2*(PB+PG)*vs+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
   const glow=sel?`<path d="${d}" stroke="#FFD43B" stroke-width="${w+16}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`:'';
   const solid=glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   // short legs keep a plain line: a vehicle there would sit on the stations
   if(len<(innerWidth<=820?130:110)||g>30)return solid;
-  const L=(100-g).toFixed(2),G=g.toFixed(2),off=p=>(100-g/2-p-c0).toFixed(2);
-  if(RMQ.matches)return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="${L} ${G}" stroke-dashoffset="${off(50)}"/><g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
+  if(RMQ.matches)return solid+`<g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
   // the vehicle grows out of the station it leaves while it speeds up, cruises at a steady speed on screen, then slows and
-  // shrinks into the next one. The line opens around it: a cut-out that widens with it, closed by two round line ends.
+  // shrinks into the next one.
   const dur=clamp(len/(innerWidth<=820?26:32),5,45),now=performance.now()/1000,ph0=key&&VPH.get(key),
     t0=ph0?now-(((now-ph0.t0)/ph0.dur)%1)*dur:0,b0=-(((now-t0)%dur+dur)%dur);if(key)VPH.set(key,{t0,dur});
   // (the place along the line is kept across redraws: a new length only changes the speed of what is left)
@@ -149,13 +148,8 @@ function vehicleLine(d,mode,col,len,w,sel,key){const vs=MAP.ms||1,V=vehShape(mod
   const kt=`keyTimes="0;${T1};${T2};1" calcMode="spline"`,ks=`keySplines=".2 .6 .35 1;0 0 1 1;.65 0 .8 .4"`;
   const move=`<animateMotion ${t} rotate="auto" path="${d}" keyPoints="0;${a.toFixed(3)};${(1-a).toFixed(3)};1" ${kt} keySplines=".333 0 .667 .333;0 0 1 1;.333 .667 .667 1"/>`;
   const grow=`<animateTransform attributeName="transform" type="scale" values="0;1;1;0" ${kt} ${ks} ${t}/>`;
-  const H=(gap/2).toFixed(1),cx=((V.front-V.back)/2).toFixed(1),hh=w+4,id='vm'+(++VMID);
-  const span=`<animateTransform attributeName="transform" type="scale" values="0 1;1 1;1 1;0 1" ${kt} ${ks} ${t}/>`;
-  const cap=sg=>`<g transform="translate(0)"><animateTransform attributeName="transform" type="translate" values="0;${sg}${H};${sg}${H};0" ${kt} ${ks} ${t}/><circle r="${w/2}" fill="${col}"/></g>`;
-  return glow+`<mask id="${id}" maskUnits="userSpaceOnUse" x="-9999" y="-9999" width="19998" height="19998"><rect x="-9999" y="-9999" width="19998" height="19998" fill="#fff"/><g>${move}<g transform="translate(${cx})"><g transform="scale(0 1)">${span}<rect x="-${H}" y="${-hh/2}" width="${gap.toFixed(1)}" height="${hh}" fill="#000"/></g></g></g></mask>`
-    +`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#${id})"/>`
-    +`<mask id="${id}c" maskUnits="userSpaceOnUse" x="-9999" y="-9999" width="19998" height="19998"><path d="${d}" stroke="#fff" stroke-width="${w+1}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></mask>`
-    +`<g mask="url(#${id}c)"><g>${move}<g transform="translate(${cx})">${cap('-')}${cap('')}</g></g></g><g class="veh">${move}<g transform="scale(0)">${grow}${V.g}</g></g>`}
+  // the carriage rides on top of a solid line, its white border keeping it apart: no cut-out in the line, so nothing flickers when the map redraws
+  return solid+`<g class="veh">${move}<g transform="scale(0)">${grow}${V.g}</g></g>`}
 // a leg not booked yet: a dashed double line
 function tunnelLine(d,col,w){return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-dasharray="${w} ${(w*.7).toFixed(1)}" stroke-linejoin="round"/><path d="${d}" stroke="#F6F3EA" stroke-width="${(w*.4).toFixed(1)}" fill="none" stroke-linejoin="round"/>`}
 function sideBySide(PS){const st=(LW+2)/2,segs=[];

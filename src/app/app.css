@@ -1188,8 +1188,7 @@ button.dpgap{cursor:pointer}button.dpgap:hover{color:var(--accent-ink)}button.dp
 .dpmark b{position:absolute;top:0;left:6px;padding:2px 6px;border-radius:var(--r-pill);background:var(--accent);color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-bold);white-space:nowrap}
 .dpru{position:absolute;left:0;right:0;top:206px;height:22px;border-top:1px solid var(--line-soft)}
 /* still in the air: the hours before an overnight flight lands, shaded, the landing marked on the hour scale */
-.dpair{position:absolute;left:0;top:0;height:228px;border-right:2px solid var(--k);background:repeating-linear-gradient(135deg,var(--bg-muted) 0 6px,var(--bg) 6px 12px);cursor:pointer}
-.dpair span{position:absolute;right:var(--sp-1);bottom:1px;z-index:1;display:flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg);color:var(--k);font-size:var(--fs-11);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dpcont .tlpl{border-top-left-radius:0;border-bottom-left-radius:0}.dpcont .dph small{color:var(--muted);font-size:var(--fs-11);margin-left:var(--sp-1)}
 .dpru span{position:absolute;top:0;transform:translateX(-50%);padding-top:5px;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);font-variant-numeric:tabular-nums}
 .dpru span::before{content:"";position:absolute;left:50%;top:0;width:1px;height:4px;background:var(--line-strong)}
 .dpnt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}.dpnt .sl{margin:0}
@@ -2260,18 +2259,21 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 .lkch .rtl{margin-left:-36px}
 .lkch:hover .rtx b{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
 .lksec .lkrow:last-child{border-bottom:0}
-.lkday{border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-1);overflow:hidden}
-.lkday.cur{box-shadow:0 0 0 2px var(--accent)}
+.lkday{border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh-1);overflow:hidden}
+.lkday.cur{border-color:var(--ink-3)}
 .lkdh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-3) var(--sp-3) var(--sp-1);cursor:pointer}
-.lkdh b{font-size:var(--fs-13);font-weight:var(--fw-bold)}.lkdh span{font-size:var(--fs-13);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.lkdh b{font-size:var(--fs-15);font-weight:var(--fw-bold)}.lkdh span{font-size:var(--fs-13);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--ink-3)}
 .lkr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-3);cursor:pointer}.lkr:last-child{padding-bottom:var(--sp-3)}
 .lkr:hover{background:var(--bg-subtle)}
 .lkr .ii{width:30px;height:30px;border-radius:var(--r-md);background:color-mix(in srgb,var(--k) 13%,var(--bg));color:var(--k)}
+.lktk{grid-template-columns:1fr auto;row-gap:var(--sp-1)}.lktk>.lkrx{grid-row:2}.lktk>:last-child{grid-row:1/3;grid-column:2}
+.lktf{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-3)}.lktf .tke b{font-size:var(--fs-15)}.lktf .tkl span{width:28px;height:28px}
+.lkr .lkph{width:44px;height:44px;border-radius:var(--r-md);background:var(--bg-muted) center/cover}
 .lkrx{display:flex;flex-direction:column;gap:2px;min-width:0}.lkrx b,.lkrx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lkrx b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.lkrx b i{font-style:normal;font-weight:var(--fw-medium);color:var(--muted);font-variant-numeric:tabular-nums;margin-right:var(--sp-2)}.lkrx small{font-size:var(--fs-12);color:var(--muted)}
 .lkday .lkopt{margin:0 var(--sp-3) var(--sp-3)}
 .lkfree2{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);width:100%;padding:var(--sp-2) var(--sp-3);border:1.5px dashed var(--line);border-radius:var(--r-lg);background:none;font:inherit;color:var(--muted);text-align:left;cursor:pointer;transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
-.lkfree2:hover,.lkfree2.cur{border-color:var(--accent);color:var(--accent-ink)}
+.lkfree2:hover,.lkfree2.cur{border-color:var(--faint);background:var(--bg-subtle)}
 .lkfree2 span{display:flex;flex-direction:column;gap:2px}.lkfree2 b{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink-2)}.lkfree2 small{font-size:var(--fs-12)}
 .lkroute .lkest{padding:0;margin-top:calc(var(--sp-1) * -1)}
 .lktop{padding-bottom:10px}
