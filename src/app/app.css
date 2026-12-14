@@ -164,6 +164,17 @@ svg{display:block}
 .fd>span{font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}
 .fd input,.fd select,.fd textarea{border:0;padding:1px 0;font-size:var(--fs-13);font-weight:var(--fw-medium);background:none;outline:none;min-width:0;width:100%}
 .fd textarea{resize:vertical;min-height:44px;font-weight:var(--fw-regular)}
+/* a list to choose from (select.js): the app's card under the field, a row per choice, a tick on the current one */
+.fd select{cursor:pointer}
+.selpop{position:fixed;z-index:200;display:flex;flex-direction:column;gap:1px;padding:var(--sp-1);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--line-soft),var(--sh-3);animation:popIn var(--dur-2) var(--ease)}
+.selpop .sl{margin:0;padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+.selo{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:36px;padding:0 var(--sp-3);border:0;border-radius:var(--r-sm);background:none;font:inherit;font-size:var(--fs-13);color:var(--ink);text-align:left;cursor:pointer}
+.selo b{flex:none;font-weight:var(--fw-semibold)}
+.selo small{min-width:0;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selo svg{flex:none;margin-left:auto;color:var(--accent)}
+.selo:hover,.selo:focus-visible{background:var(--bg-muted);outline:none}
+.selo.on{background:var(--accent-soft)}.selo.on:hover,.selo.on:focus-visible{background:var(--accent-tint)}
+.selo:disabled{color:var(--faint);cursor:default;background:none}
 .frow{display:flex;gap:6px;align-items:stretch}
 .hint{display:flex;gap:8px;font-size:var(--fs-12);color:var(--muted);line-height:1.45;background:var(--bg-subtle);border-radius:var(--r-md);padding:9px 12px}.hint svg{flex:none;margin-top:2px}
 .hint a{color:var(--link);font-weight:var(--fw-semibold);text-decoration:none}
