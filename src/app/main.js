@@ -14,7 +14,10 @@ const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)retu
 function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=1;return}if(typeof MAP!=='undefined')MAP.obsT=0;
   document.title=T.name+' · trip planner';
   renderHeader();renderNav();renderTools();
+  // redrawing the side pane keeps where it was scrolled to, as long as it shows the same thing (opening a row, a price)
+  const sk=UI.panel?'p:'+UI.panel+':'+(UI.arg||''):UI.sheet?'s:'+UI.sv:'',sEl=sk===render.sk&&$('#side').querySelector('#sbody,.pbody'),sTop=sEl?sEl.scrollTop:0;
   $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
+  if(sTop){const n=$('#side').querySelector('#sbody,.pbody');if(n)n.scrollTop=sTop}render.sk=sk;
   $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
   document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
   $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('panel-on',!!UI.panel);document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
