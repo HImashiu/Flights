@@ -3,8 +3,10 @@ const H0=6*60,H1=24*60;
 // on a phone the day column narrows and the hours get room: the timeline scrolls sideways under the fixed day column
 const PH=()=>innerWidth<=820,LB=()=>PH()?56:156,PITCH=()=>PH()?40:30,BH=()=>PH()?34:24;
 const hzMin=()=>Math.max(.15,(innerWidth-LB()-12)/(18*88));
-const HRS=()=>{if(!PH())return [6,9,12,15,18,21,24];const hp=ixW()/18,st=hp<40?3:hp<64?2:1;return Array.from({length:18},(_,k)=>k+6).filter(h=>(h-6)%st===0)};
-function ixW(){if(PH())return 18*88*Math.max(hzMin(),UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)}
+const HRS=()=>{if(!PH()&&!zd())return [6,9,12,15,18,21,24];const hp=ixW()/18,st=hp<40?3:hp<64?2:1;return Array.from({length:18},(_,k)=>k+6).filter(h=>(h-6)%st===0)};
+// on the desktop the hours fit the width (1×) and stretch up to 4× (pinch, Ctrl and scroll, or − and +); the day column stays put
+const HZD=4,zd=()=>!PH()&&(UI.hzd||1)>1.01;
+function ixW(){if(PH())return 18*88*Math.max(hzMin(),UI.hz||1);const b=$('#ibody');return Math.max(400,(b?b.clientWidth:900)-LB()-8)*clamp(UI.hzd||1,1,HZD)}
 const tX=m=>LB()+(clamp(m,H0,H1)-H0)/(H1-H0)*ixW();
 const xT=x=>H0+(x-LB())/ixW()*(H1-H0);
 function winDays(){const n=tripDays();if(UI.scope==='day')return [UI.day];if(UI.scope==='city'){const c=cityOnDay(UI.day);const s=cityStarts()[c.id];return Array.from({length:Math.max(c.nights,0)+1},(_,k)=>s+k).filter(d=>d<=n)}
@@ -51,7 +53,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
     h+=`<div class="wempty" style="left:${wx0(d)}px;top:8px">${UI.planDay===d?`<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button>`:`<button class="wpday" data-act="planday" data-d="${d}">${ic('plus',12,2.4)} Plan this day</button>`}</div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
   if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${h}</div>`;
-  return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
+  return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px${zd()?`;width:${LB()+ixW()+12}px`:''}"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
 function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(!its.length)return `<div class="empty">${ic('cal',22)}<b>Day ${d} is empty</b>Add something with the + button, or drop an idea from No date yet.</div>`;
   let h='<div class="mins">',prev=null;
@@ -123,7 +125,7 @@ function renderItin(){requestAnimationFrame(svpFix);dayFrame();if(!UI.open)UI._f
   const days=winDays();const rng=UI.scope==='trip'?`${fmtSpan(1,n)} · ${n} days`:fmtSpan(days[0],days[days.length-1])+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:var(--fs-20)">Itinerary</b><div class="wleg">${wk?`<span><i style="background:#E8590C"></i>The plan</span><span><i style="background:var(--line-soft)"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span>`:`<span>${routeSum()}</span>`}</div></div>
-<div class="scope"><div class="segs">${scopes}</div>${ideasB}${UI.scope==='day'&&innerWidth>820?`<button class="ib${UI.mins?' on':''}" data-act="mins" data-v="${UI.mins?0:1}" aria-pressed="${!!UI.mins}" title="${UI.mins?'Back to the hour line':'As a list, minute by minute'}">${ic('list',17,2.2)}</button>`:''}${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'||UI.scope==='day'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope"><div class="segs">${scopes}</div>${ideasB}${UI.scope==='day'&&innerWidth>820?`<button class="ib${UI.mins?' on':''}" data-act="mins" data-v="${UI.mins?0:1}" aria-pressed="${!!UI.mins}" title="${UI.mins?'Back to the hour line':'As a list, minute by minute'}">${ic('list',17,2.2)}</button>`:''}${wk&&innerWidth>820?`<span class="izm"><button class="ib" data-act="hzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${zd()?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="hzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.hzd||1)<HZD-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'||UI.scope==='day'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(Math.max(260,(sc.clientWidth>100?sc.clientWidth:innerWidth)-32))):nightsBar();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
@@ -137,6 +139,7 @@ function renderItin(){requestAnimationFrame(svpFix);dayFrame();if(!UI.open)UI._f
   const nd=T.items.filter(i=>i.dOff==null&&(UI.scope!=='city'||i.city===cityOnDay(UI.day).id));
   h+=`<div class="widea"><div class="wday"><span class="wn" style="background:#fff;color:#6b7280;box-shadow:inset 0 0 0 1.5px #d1d5db">?</span><span><b>No date yet</b><small>plan days now, pick dates later</small></span></div>${trayHTML(nd)}</div>`;
   body.innerHTML=h;
+  if(!PH()){const z=zd();body.classList.toggle('zm',z);if(z){$('.axis',body).style.width=(LB()+ixW()+12)+'px';body.scrollLeft=UI.hzx||0}else UI.hzx=0;body.onscroll=()=>{UI.hzx=body.scrollLeft;body.style.setProperty('--zx',body.scrollLeft+'px')};body.onscroll()}
   if(PH()){$('.axis',body).style.width=(LB()+ixW()+12)+'px';const key=UI.scope+':'+days[0];body.onscroll=()=>{body.style.setProperty('--sx',body.scrollLeft+'px');laterPills(body)};if(renderItin.at!==key){renderItin.at=key;body.scrollLeft=tX(7*60)-LB()-4;const r=body.querySelector('.wrow.cur');if(r)body.scrollTop=Math.max(0,r.offsetTop-40)}body.onscroll()}}
 
 // ---------- desktop: one day laid out across, with the phone's photo, tiles and cards ----------
@@ -427,6 +430,7 @@ Object.assign(ACT,{
     // the day you were on stays in view
     requestAnimationFrame(()=>{const b=$('#ibody'),r=b&&b.querySelector('.wrow.cur');if(r&&(r.offsetTop<b.scrollTop||r.offsetTop+r.offsetHeight>b.scrollTop+b.clientHeight))b.scrollTop=Math.max(0,r.offsetTop-40)})},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},
+  hzd:t=>hzdSet((UI.hzd||1)*(t.dataset.v==='1'?1.5:1/1.5)),
   // a city in the route bar: the first time shows its first day, again opens the city
   nbcity:t=>{const c=cityById(t.dataset.id);if(!c)return;const was=UI.nbsel===c.id;UI.nbsel=c.id;if(c===cityOnDay(UI.day)&&UI.scope==='day'){if(was)openCityCard(c.id,UI.day);else render();return}UI.day=cityStarts()[c.id]+(c.travel?0:Math.min(1,c.nights-1));if(UI.scope==='week'&&realCity(c))UI.scope='city';else if(UI.scope==='city')UI.scope=realCity(c)&&c!==cityOnDay(UI.day)?'city':'week';else if(UI.scope==='trip')UI.scope='day';render()},
   // a free slot on the day line: the + menu, on this day, with the time already typed
@@ -571,3 +575,11 @@ Object.assign(ACT,{
   ccchange:()=>{const c=cityById(UI.ccId);const d=UI.ccDay||cityStarts()[c.id];closeModal();openCityDay(d)},
   ccdays:()=>{const c=cityById(UI.ccId);closeModal();UI.day=cityStarts()[c.id];UI.scope='city';UI.open=true;render()},
 });
+
+// desktop zoom of the week timeline: the time at mx (px from the timeline's left edge, default its middle) stays where it is
+function hzdSet(k,mx){const b=$('#ibody');if(!b)return;mx=mx??b.clientWidth/2;const m=xT(mx+b.scrollLeft);
+  k=clamp(k,1,HZD);if(k<1.03)k=1;if(Math.abs(k-(UI.hzd||1))<.001)return;UI.hzd=k;UI.hzx=Math.max(0,tX(m)-mx);renderItin()}
+// Ctrl (or ⌘) and the wheel, or a trackpad pinch (which the browser sends as one), over the hours; a double click on them fits the day again
+document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||PH())return;const b=$('#ibody');if(!b||!b.contains(e.target)||!b.querySelector('.axis'))return;
+  e.preventDefault();const r=b.getBoundingClientRect();hzdSet((UI.hzd||1)*Math.exp(-e.deltaY*(e.deltaMode?.05:.0025)),e.clientX-r.left)},{passive:false});
+document.addEventListener('dblclick',e=>{if(PH()||!e.target.closest||!e.target.closest('#ibody .axis'))return;hzdSet(UI.hzd>1.01?1:2,e.clientX-$('#ibody').getBoundingClientRect().left)});

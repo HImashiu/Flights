@@ -375,6 +375,15 @@ svg{display:block}
 .axis{position:sticky;top:0;height:18px;z-index:3;background:var(--bg)}
 .axis span{position:absolute;font-size:var(--fs-11);color:var(--muted);transform:translateX(-50%)}
 .wrows{position:relative}.wrow{position:relative;border-bottom:1px solid var(--bg-muted)}
+/* zoomed in, the hours scroll sideways under the day column, as on the phone */
+.ibody.zm .wday{position:sticky;left:0;top:0;width:156px;height:100%;padding-top:6px;box-sizing:border-box;z-index:4;background:var(--bg)}
+.ibody.zm .wrow.cur .wday{background:var(--accent-soft)}
+.ibody.zm .widea{position:sticky;left:0}
+.ibody.zm .wempty{transform:translateX(var(--zx,0px))}
+.ibody.zm .axis::before{content:"";position:sticky;left:0;display:block;width:156px;height:100%;background:var(--bg);z-index:1}
+.ibody.zm .axis span{top:0}.ibody.zm .wb{overflow:clip}
+.ibody.zm .wb>svg{position:sticky;left:164px;flex:none}.ibody.zm .wb>span{position:sticky;left:182px}
+.izm{display:inline-flex;gap:2px}.izm .ib:disabled{opacity:.35;cursor:default}
 .wrow.cur{background:var(--accent-soft);border-radius:var(--r-md)}
 .wday{position:absolute;left:0;top:6px;width:150px;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
 .wday>span:last-child{display:flex;flex-direction:column;line-height:1.25;min-width:0}.wday b{font-size:var(--fs-13)}.wday small{font-size:var(--fs-11);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
