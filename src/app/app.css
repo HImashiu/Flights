@@ -2277,8 +2277,8 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 .lkrx{display:flex;flex-direction:column;gap:2px;min-width:0}.lkrx b,.lkrx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lkrx b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.lkrx b i{font-style:normal;font-weight:var(--fw-medium);color:var(--muted);font-variant-numeric:tabular-nums;margin-right:var(--sp-2)}.lkrx small{font-size:var(--fs-12);color:var(--muted)}
 .lkday .lkopt{margin:0 var(--sp-3) var(--sp-3)}
-.lkfree2{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);width:100%;padding:var(--sp-2) var(--sp-3);border:1.5px dashed var(--line);border-radius:var(--r-lg);background:none;font:inherit;color:var(--muted);text-align:left;cursor:pointer;transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
-.lkfree2:hover,.lkfree2.cur{border-color:var(--faint);background:var(--bg-subtle)}
+.lkfree2{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);width:100%;padding:var(--sp-2) var(--sp-3);border:0;border-radius:var(--r-lg);background:var(--bg-subtle);font:inherit;color:var(--muted);text-align:left;cursor:pointer;transition:background var(--dur-1) var(--ease)}
+.lkfree2:hover,.lkfree2.cur{background:var(--bg-muted)}
 .lkfree2 span{display:flex;flex-direction:column;gap:2px}.lkfree2 b{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink-2)}.lkfree2 small{font-size:var(--fs-12)}
 .lkroute .lkest{padding:0;margin-top:calc(var(--sp-1) * -1)}
 .lktop{padding-bottom:10px}

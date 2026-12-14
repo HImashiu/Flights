@@ -5,12 +5,12 @@
   "k": "hotel",
   "n": "The Ritz-Carlton, Chengdu",
   "local": "成都富力丽思卡尔顿酒店",
-  "a": "Qingyang",
+  "a": "Qingyang, by Tianfu Square",
   "ll": [
    30.6664,
    104.06751
   ],
-  "y": "Tagged five-star in OpenStreetMap; Marriott luxury brand on the Qingyang side of the old city.",
+  "y": "Tagged five-star in OpenStreetMap; 350-room Ritz-Carlton on the Qingyang side of the old centre, 9.4/10 on Trip.com.",
   "p": 4,
   "st": 5,
   "img": null,
@@ -18,11 +18,14 @@
   "site": "https://www.ritzcarlton.com/zh-cn/hotels/cturz-the-ritz-carlton-chengdu",
   "pc": "CNY",
   "one": null,
-  "two": null,
+  "two": {
+   "pr": 2332,
+   "room": "2 × Deluxe King Room (1 queen bed), free cancellation, room only"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=512284&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No room for 3: Trip.com recommends 2 rooms for 3 adults, so one=null. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
  },
  {
   "id": "chengdu-st-regis",
@@ -30,12 +33,12 @@
   "k": "hotel",
   "n": "The St. Regis Chengdu",
   "local": "成都瑞吉酒店",
-  "a": "Qingyang / city centre",
+  "a": "Qingyang / Taisheng South Road",
   "ll": [
    30.6635,
    104.07218
   ],
-  "y": "Tagged five-star in OpenStreetMap; St. Regis near Tianfu Square.",
+  "y": "Tagged five-star in OpenStreetMap; St. Regis near Chunxi Road and Taikoo Li, 9.5/10 on Trip.com from about 8,700 reviews.",
   "p": 4,
   "st": 5,
   "img": null,
@@ -43,61 +46,135 @@
   "site": "https://www.marriott.com.cn/hotels/ctuxr-the-st-regis-chengdu",
   "pc": "CNY",
   "one": null,
-  "two": null,
+  "two": {
+   "pr": 2716,
+   "room": "2 × Deluxe Queen Room (1 king bed), prepay, China-travel-deal discount, room only"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=1066373&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. A 3-person room (Panda-Themed Three-Person Family Deluxe Room, king + single) exists but its price is shown only to signed-in members ('Access Member Price'), so one=null; I did not sign in. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
  },
  {
-  "id": "chengdu-grand-hyatt",
+  "id": "chengdu-upper-house",
   "c": "chengdu",
   "k": "hotel",
-  "n": "Grand Hyatt Chengdu",
-  "local": "成都群光君悦酒店",
-  "a": "Chunxi Road, Jinjiang",
+  "n": "Upper House Chengdu",
+  "local": "成都居舍",
+  "a": "Taikoo Li, Jinjiang",
   "ll": [
-   30.65619,
-   104.07411
+   30.65392,
+   104.08194
   ],
-  "y": "Large Hyatt hotel on Chunxi Road, the main shopping district.",
+  "y": "Boutique hotel in a historic building inside Taikoo Li, 9.6/10 on Trip.com from about 1,900 reviews; Trip.com lists it as 5-star.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
-  "site": "https://www.hyatt.com/zh-CN/hotel/china/grand-hyatt-chengdu/ctugh",
+  "site": null,
   "pc": "CNY",
-  "one": null,
-  "two": null,
+  "one": {
+   "pr": 3343,
+   "room": "Studio 60 (1 king bed) with extra bed, 1 breakfast included, non-refundable"
+  },
+  "two": {
+   "pr": 5176,
+   "room": "2 × Studio 60 (1 king bed), room only, non-refundable"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=2036397&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
  },
  {
-  "id": "chengdu-jw-marriott",
+  "id": "chengdu-niccolo",
   "c": "chengdu",
   "k": "hotel",
-  "n": "JW Marriott Hotel Chengdu",
-  "local": "成都JW万豪酒店",
-  "a": "Chunxi Road, Jinjiang",
+  "n": "Niccolo Chengdu",
+  "local": "成都尼依格罗酒店",
+  "a": "IFS / Chunxi Road, Jinjiang",
   "ll": [
-   30.65927,
-   104.0675
+   30.65732,
+   104.07984
   ],
-  "y": "JW Marriott in the Chunxi Road area, close to the old centre.",
+  "y": "Niccolo Hotels' Chengdu flagship above the IFS complex next to Chunxi Road, 5-star on Trip.com.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
-  "site": "https://www.marriott.com/en-us/hotels/ctumj-jw-marriott-hotel-chengdu/overview/",
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 2810,
+   "room": "N3 Grand Premier Temple View Family Room (1 queen bed + 1 single bed), 3 breakfasts, free cancellation"
+  },
+  "two": {
+   "pr": 3044,
+   "room": "2 × N1 Deluxe Temple View King Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=1666127&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chengdu-waldorf-astoria",
+  "c": "chengdu",
+  "k": "hotel",
+  "n": "Waldorf Astoria Chengdu",
+  "local": "成都华尔道夫酒店",
+  "a": "Tianfu New Area (south)",
+  "ll": [
+   30.5869,
+   104.0665
+  ],
+  "y": "Waldorf Astoria in the Tianfu CBD south of the centre, 5-star on Trip.com.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 5255,
+   "room": "Two-Bedroom Adjoining Family Suite (1 king + 2 double beds), 3 breakfasts, free cancellation"
+  },
+  "two": {
+   "pr": 3180,
+   "room": "2 × King Deluxe Tianfu View Room, room only, non-refundable"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=6869710&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Cheapest 3-adult room is a two-bedroom suite. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chengdu-w-chengdu",
+  "c": "chengdu",
+  "k": "hotel",
+  "n": "W Chengdu",
+  "local": "成都W酒店",
+  "a": "Tianfu New Area (south)",
+  "ll": [
+   30.58543,
+   104.05254
+  ],
+  "y": "W hotel in the Tianfu CBD, 5-star on Trip.com.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
   "pc": "CNY",
   "one": null,
-  "two": null,
+  "two": {
+   "pr": 2206,
+   "room": "2 × Wonderful Room (1 king bed), room only, non-refundable, prepay"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=6752442&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No room for 3: Trip.com recommends 2 rooms, so one=null. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
  },
  {
   "id": "chengdu-shangri-la",
@@ -110,7 +187,159 @@
    30.64538,
    104.08361
   ],
-  "y": "Shangri-La on the Jinjiang river bank by the Anshun Bridge area.",
+  "y": "Shangri-La on the Jinjiang river near Taikoo Li, 5-star on Trip.com.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 1053,
+   "room": "Deluxe Select River View Twin-Triple Occupancy (2 single beds + sofa bed), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1894,
+   "room": "2 × Deluxe City-view King Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=425825&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chengdu-six-senses-qingcheng",
+  "c": "chengdu",
+  "k": "hotel",
+  "n": "Six Senses Qing Cheng Mountain",
+  "local": "青城山六善酒店",
+  "a": "Qingcheng Mountain, Dujiangyan",
+  "ll": [
+   30.89667,
+   103.5897
+  ],
+  "y": "Six Senses resort at the foot of Mount Qingcheng, about an hour from Chengdu; a retreat rather than a city stay.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": null,
+  "two": {
+   "pr": 5018,
+   "room": "2 × Six Senses Suite (king), 2 breakfasts each, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=2383329&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No room for 3 found: Trip.com recommends 2 rooms, so one=null. Outside the city (Dujiangyan). Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chengdu-tonino-lamborghini",
+  "c": "chengdu",
+  "k": "hotel",
+  "n": "Tonino Lamborghini Hotel Chengdu",
+  "local": "成都托尼洛·兰博基尼酒店",
+  "a": "Chunxi Road, Jinjiang",
+  "ll": [
+   30.65565,
+   104.06241
+  ],
+  "y": "Italian car-brand hotel by Chunxi Road, rated 5-star by Trip.com; much cheaper than the international luxury brands.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 924,
+   "room": "Comfort King Room with Sofa Bed (1 king bed + sofa bed), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1876,
+   "room": "2 × Deluxe King Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=133340391&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chengdu-longemont",
+  "c": "chengdu",
+  "k": "hotel",
+  "n": "The Longemont Chengdu",
+  "local": "成都龙之梦大酒店",
+  "a": "Chenghua (east)",
+  "ll": [
+   30.63214,
+   104.14218
+  ],
+  "y": "Large Chinese-owned 5-star in the east of the city, away from the old centre.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 758,
+   "room": "Deluxe Family Room (1 king bed + 1 single bed), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1056,
+   "room": "2 × Superior Double Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=5795151&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Included to reach 10; weaker reputation than the others. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chongqing-intercontinental-raffles-city",
+  "c": "chongqing",
+  "k": "hotel",
+  "n": "InterContinental Chongqing Raffles City",
+  "local": "重庆来福士洲际酒店",
+  "a": "Chaotianmen, Yuzhong",
+  "ll": [
+   29.56856,
+   106.58421
+  ],
+  "y": "InterContinental in the Raffles City towers where the Yangtze meets the Jialing; named in Trip.com's luxury list.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 2374,
+   "room": "King Classic River View (1 king bed), room only, non-refundable, pay at hotel"
+  },
+  "two": {
+   "pr": 2772,
+   "room": "2 × Twin Classic City View (2 double beds), room only, non-refundable"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=61905308&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Trip.com sells the king room for 3 adults but I could not confirm an extra bed is included. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chongqing-regent",
+  "c": "chongqing",
+  "k": "hotel",
+  "n": "Regent Chongqing",
+  "local": "重庆丽晶酒店",
+  "a": "Jiangbei riverfront",
+  "ll": [
+   29.574,
+   106.56687
+  ],
+  "y": "Regent hotel on the Jiangbei bank facing Hongyadong, 9.6/10 on Trip.com from about 4,500 reviews.",
   "p": 4,
   "st": 5,
   "img": null,
@@ -120,84 +349,34 @@
   "one": null,
   "two": null,
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=6238298&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No price: Trip.com shows 'This hotel is not currently accepting bookings' for these dates. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
  },
  {
-  "id": "chengdu-upper-house",
-  "c": "chengdu",
+  "id": "chongqing-niccolo",
+  "c": "chongqing",
   "k": "hotel",
-  "n": "Upper House Chengdu",
-  "local": "成都居舍",
-  "a": "Taikoo Li, Jinjiang",
+  "n": "Niccolo Chongqing",
+  "local": "重庆尼依格罗酒店",
+  "a": "Jiangbei, Guanyinqiao / riverside",
   "ll": [
-   30.65152,
-   104.08447
+   29.57867,
+   106.56949
   ],
-  "y": "Boutique luxury hotel by Taikoo Li, listed 5-star on Trip.com.",
+  "y": "Niccolo Hotels' Chongqing hotel in the IFS tower, 9.6/10 on Trip.com from about 10,000 reviews.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
-  "site": "https://us.trip.com/hotels/chengdu-hotel-detail-2036397/upper-house-chengdu/",
+  "site": null,
   "pc": "CNY",
   "one": null,
   "two": null,
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=11290129&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected. Coordinates from the Trip.com page, not OSM."
- },
- {
-  "id": "chengdu-intercontinental-century-city",
-  "c": "chengdu",
-  "k": "hotel",
-  "n": "InterContinental Century City Chengdu",
-  "local": "成都世纪城天堂洲际大饭店",
-  "a": "Hi-Tech Zone (south)",
-  "ll": [
-   30.56208,
-   104.06969
-  ],
-  "y": "Tagged five-star in OpenStreetMap; resort-style hotel by the New Century Global Center, away from the old centre.",
-  "p": 4,
-  "st": 5,
-  "img": null,
-  "ib": null,
-  "site": "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuha/hoteldetail",
-  "pc": "CNY",
-  "one": null,
-  "two": null,
-  "pd": "2027-06-29",
-  "ps": null,
-  "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
- },
- {
-  "id": "chengdu-intercontinental-global-center",
-  "c": "chengdu",
-  "k": "hotel",
-  "n": "InterContinental Chengdu Global Center",
-  "local": "成都环球中心天堂洲际大饭店",
-  "a": "Hi-Tech Zone (south)",
-  "ll": [
-   30.56945,
-   104.06115
-  ],
-  "y": "Tagged five-star in OpenStreetMap; at the New Century Global Center in the south of the city.",
-  "p": 4,
-  "st": 5,
-  "img": null,
-  "ib": null,
-  "site": "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail",
-  "pc": "CNY",
-  "one": null,
-  "two": null,
-  "pd": "2027-06-29",
-  "ps": null,
-  "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No price: Trip.com shows 'This hotel is not currently accepting bookings' for these dates. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
  },
  {
   "id": "chongqing-conrad",
@@ -210,44 +389,25 @@
    29.53166,
    106.55927
   ],
-  "y": "Hilton luxury brand south of the Yangtze; named in Trip.com and Hotels.com five-star lists.",
+  "y": "Conrad on the upper floors of a Nanping tower with wide city views; 9.5/10 on Trip.com.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
   "site": null,
   "pc": "CNY",
-  "one": null,
-  "two": null,
+  "one": {
+   "pr": 1828,
+   "room": "Deluxe King Bed Room City View (1 king bed), room only, non-refundable, prepay"
+  },
+  "two": {
+   "pr": 2722,
+   "room": "2 × Deluxe King Bed Room City View, room only, non-refundable"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=118388103&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
- },
- {
-  "id": "chongqing-regent",
-  "c": "chongqing",
-  "k": "hotel",
-  "n": "Regent Chongqing",
-  "local": "重庆富豪酒店",
-  "a": "Jiangbei, riverfront",
-  "ll": [
-   29.574,
-   106.56687
-  ],
-  "y": "Regent hotel on the Jiangbei bank facing Jiefangbei; named in Trip.com's luxury list.",
-  "p": 4,
-  "st": 5,
-  "img": null,
-  "ib": null,
-  "site": null,
-  "pc": "CNY",
-  "one": null,
-  "two": null,
-  "pd": "2027-06-29",
-  "ps": null,
-  "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Trip.com sells the king room for 3 adults; extra bed not confirmed. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
  },
  {
   "id": "chongqing-westin-liberation-square",
@@ -260,7 +420,7 @@
    29.55989,
    106.57634
   ],
-  "y": "Westin in the Jiefangbei centre, listed five-star on Booking.com.",
+  "y": "Westin in the Jiefangbei centre, 9.4/10 on Trip.com from about 4,700 reviews.",
   "p": 4,
   "st": 5,
   "img": null,
@@ -270,9 +430,9 @@
   "one": null,
   "two": null,
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=853869&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. The only room Trip.com showed for 3 adults on these dates was the Presidential Suite (CNY 69,285 before tax); the 2-adult page showed no other room, so two=null. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used). The only room Trip.com offered for 3 adults was the Presidential Suite (CNY 80,786), left out here as not a normal option."
  },
  {
   "id": "chongqing-jw-marriott",
@@ -285,7 +445,7 @@
    29.56001,
    106.56734
   ],
-  "y": "JW Marriott in the Jiefangbei centre; named on Hotels.com's five-star list.",
+  "y": "JW Marriott in the Jiefangbei centre.",
   "p": 4,
   "st": 5,
   "img": null,
@@ -293,61 +453,197 @@
   "site": null,
   "pc": "CNY",
   "one": null,
-  "two": null,
+  "two": {
+   "pr": 1800,
+   "room": "2 × Deluxe Queen Room (1 king bed), room only, non-refundable, prepay"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=1502444&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No room for 3: Trip.com recommends 2 rooms, so one=null. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
  },
  {
-  "id": "chongqing-sheraton",
+  "id": "chongqing-hyatt-regency-metropolitan",
   "c": "chongqing",
   "k": "hotel",
-  "n": "Sheraton Chongqing Hotel",
-  "local": "重庆世纪金源喜来登酒店",
-  "a": "Nan'an (Nanbin Road)",
+  "n": "Hyatt Regency Metropolitan Chongqing",
+  "local": "重庆大都会凯悦酒店",
+  "a": "Jiefangbei, Yuzhong",
   "ll": [
-   29.54642,
-   106.58288
+   29.55941,
+   106.57498
   ],
-  "y": "Sheraton on the south bank facing the Yuzhong peninsula.",
+  "y": "Hyatt Regency in the Jiefangbei centre, 5-star on Trip.com.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
   "site": null,
   "pc": "CNY",
-  "one": null,
-  "two": null,
+  "one": {
+   "pr": 1236,
+   "room": "1 King Bed (1 queen bed), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1656,
+   "room": "2 × 1 King Bed, room only, free cancellation"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=426103&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Trip.com sells the king room for 3 adults; extra bed not confirmed. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chongqing-kempinski",
+  "c": "chongqing",
+  "k": "hotel",
+  "n": "Kempinski Hotel Chongqing",
+  "local": "重庆凯宾斯基酒店",
+  "a": "Nan'an (Nanbin Road)",
+  "ll": [
+   29.53785,
+   106.55766
+  ],
+  "y": "Kempinski on the south bank, 5-star on Trip.com and tagged five-star in OpenStreetMap.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 1011,
+   "room": "Deluxe Family Suite (1 king bed), 2 breakfasts, free cancellation, pay at hotel"
+  },
+  "two": {
+   "pr": 1194,
+   "room": "2 × Deluxe King Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=425778&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chongqing-le-meridien-nanan",
+  "c": "chongqing",
+  "k": "hotel",
+  "n": "Le Meridien Chongqing Nan'an",
+  "local": "重庆富力艾美酒店",
+  "a": "Nan'an",
+  "ll": [
+   29.52734,
+   106.56652
+  ],
+  "y": "Le Meridien on the south bank, 5-star on Trip.com.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 835,
+   "room": "Deluxe Double Room (1 king bed) with extra bed, free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1270,
+   "room": "2 × Deluxe Double Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=396484&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "chongqing-lixury",
+  "c": "chongqing",
+  "k": "hotel",
+  "n": "The Lixury Hotel Chongqing, Unbound Collection by Hyatt",
+  "local": "重庆丽思瑞凯悦臻选酒店",
+  "a": "Jiefangbei, Yuzhong",
+  "ll": [
+   29.56185,
+   106.5742
+  ],
+  "y": "Unbound Collection hotel in Jiefangbei with river views, 5-star on Trip.com.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 1816,
+   "room": "1 King Bed River View Premium (1 king bed), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 2466,
+   "room": "2 × 1 King Bed River View Deluxe, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=33344529&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Trip.com sells the king room for 3 adults; extra bed not confirmed. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
  },
  {
   "id": "zhangjiajie-pullman",
   "c": "zhangjiajie",
   "k": "hotel",
   "n": "Pullman Zhangjiajie",
-  "local": "张家界南国铂尔曼酒店",
+  "local": "张家界京武雅高铂尔曼酒店",
   "a": "Wulingyuan",
   "ll": [
    29.34702,
    110.53626
   ],
-  "y": "Accor upscale hotel near the Wulingyuan entrance; the strongest international-brand option in the area.",
+  "y": "Accor upscale hotel near the Wulingyuan entrance; the main international-brand option.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
-  "site": "https://all.accor.com/hotel/7934/index.en.shtml",
+  "site": "https://all.accor.com/hotel/7934/index.th.shtml",
   "pc": "CNY",
   "one": null,
-  "two": null,
+  "two": {
+   "pr": 982,
+   "room": "2 × Superior Queen Room (1 king bed), room only, prepay, 30-minute cancellation window"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=430198&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected. Pullman is a 5-star by Accor; Zhangjiajie has few true luxury hotels."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. No room for 3: Trip.com recommends 2 rooms, so one=null. Upscale rather than luxury. Coordinates from OpenStreetMap. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "zhangjiajie-harmona",
+  "c": "zhangjiajie",
+  "k": "hotel",
+  "n": "Harmona Resort & Spa Zhangjiajie",
+  "local": "张家界禾田居度假酒店",
+  "a": "Cili, outside Wulingyuan",
+  "ll": [
+   29.38667,
+   110.63814
+  ],
+  "y": "Resort and spa in Cili county, about 30 km from the Wulingyuan entrance; 5-star on Trip.com.",
+  "p": 4,
+  "st": 5,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 976,
+   "room": "Huozhai Mountain-View Terrace Twin Room (2 double beds) with extra bed, 2 breakfasts, free cancellation"
+  },
+  "two": {
+   "pr": 1376,
+   "room": "2 × same twin room, 2 breakfasts each, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=651553&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page.  Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
  },
  {
   "id": "zhangjiajie-hilton-garden-inn-wulingyuan",
@@ -355,23 +651,91 @@
   "k": "hotel",
   "n": "Hilton Garden Inn Zhangjiajie Wulingyuan",
   "local": "张家界武陵源希尔顿花园酒店",
-  "a": "Wulingyuan",
+  "a": "Wulingyuan, near Forest Park gate",
   "ll": [
-   29.33816,
-   110.54619
+   29.33894,
+   110.54607
   ],
-  "y": "Hilton-branded hotel labelled 5-star on Booking.com and Trip.com; an upscale rather than luxury brand.",
+  "y": "Hilton-branded hotel labelled 5-star on Trip.com and Booking.com; an upscale rather than luxury brand.",
+  "p": 4,
+  "st": 4,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 897,
+   "room": "Deluxe Queen Room (1 queen bed), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1276,
+   "room": "2 × Queen Guest Room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=127627506&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Trip.com sells the queen room for 3 adults; extra bed not confirmed. Few true luxury hotels in Zhangjiajie. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "zhangjiajie-four-points-tianmen",
+  "c": "zhangjiajie",
+  "k": "hotel",
+  "n": "Four Points by Sheraton Zhangjiajie Tianmen Mountain",
+  "local": "张家界天门山福朋喜来登酒店",
+  "a": "Yongding, by Tianmen Mountain",
+  "ll": [
+   29.12156,
+   110.4887
+  ],
+  "y": "Four Points hotel near the Tianmen Mountain cable car; labelled 5-star on Trip.com, an upscale rather than luxury brand.",
+  "p": 4,
+  "st": 4,
+  "img": null,
+  "ib": null,
+  "site": null,
+  "pc": "CNY",
+  "one": {
+   "pr": 932,
+   "room": "City View Luxurious Triple Room (3 double beds), free cancellation, prepay, room only"
+  },
+  "two": {
+   "pr": 1098,
+   "room": "2 × double room, room only, free cancellation"
+  },
+  "pd": "2027-06-29",
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=134985789&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
+  "seen": "2026-12-14",
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Few true luxury hotels in Zhangjiajie. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
+ },
+ {
+  "id": "zhangjiajie-huatian-tianmen",
+  "c": "zhangjiajie",
+  "k": "hotel",
+  "n": "Huatian Hotel Zhangjiajie (Tianmen)",
+  "local": "张家界华天大酒店(天门山店)",
+  "a": "Yongding, by Tianmen Mountain",
+  "ll": [
+   29.11744,
+   110.47651
+  ],
+  "y": "Chinese 5-star hotel chain property near Tianmen Mountain.",
   "p": 4,
   "st": 5,
   "img": null,
   "ib": null,
   "site": null,
   "pc": "CNY",
-  "one": null,
-  "two": null,
+  "one": {
+   "pr": 427,
+   "room": "Family-friendly 2-bed Room (1 king + 1 single), 2 breakfasts, free cancellation"
+  },
+  "two": {
+   "pr": 706,
+   "room": "2 × Superior Panoramic Single Room (1 king bed), room only, free cancellation"
+  },
   "pd": "2027-06-29",
-  "ps": null,
+  "ps": "https://www.trip.com/hotels/detail/?hotelId=1251328&checkIn=2027-06-29&checkOut=2027-06-30&adult=3&crn=1&curr=CNY",
   "seen": "2026-12-14",
-  "note": "No price: OTA and hotel booking pages for 2027-06-29/30 could not be read (rates load by script behind bot checks; not bypassed). Coordinates from OpenStreetMap (Nominatim/Overpass), queried 2026-12-14. Photo not collected. Included only because few better options exist."
+  "note": "Trip.com (OTA) rate read from the rendered room list for 29-30 Jun 2027, 1 room 3 adults, CNY, total incl. taxes and fees, 2026-12-14; not the hotel's own rate. 'one' is the cheapest room Trip.com sold for 3 adults; 'two' is computed as 2 x the cheapest 2-adult room price read on the same page. Few true luxury hotels in Zhangjiajie. Coordinates from the Trip.com page, converted from the GCJ-02 datum to WGS-84. No photo found (Commons has none; Trip.com images not used)."
  }
 ]

@@ -135,7 +135,8 @@ if os.path.isdir(ho_dir):
             for p in g['places']:
                 if p.get('c') == h['c'] and p.get('k') == 'hotel':
                     kp = _k(p['n'])
-                    if kh and kp and (kh <= kp or kp <= kh or len(kh & kp) / min(len(kh), len(kp)) >= .75): same = p; break
+                    near = h.get('ll') and p.get('ll') and abs(h['ll'][0]-p['ll'][0]) < .0014 and abs(h['ll'][1]-p['ll'][1]) < .0016  # about 150 m
+                    if kh and kp and (kh == kp or (min(len(kh), len(kp)) >= 2 or near) and (kh <= kp or kp <= kh or len(kh & kp) / min(len(kh), len(kp)) >= .75)): same = p; break
             add = {k: h[k] for k in ('one', 'two', 'pc', 'pd', 'ps', 'seen', 'note', 'st', 'ref', 'local') if h.get(k) is not None}
             add['top'] = r
             if h.get('ps'): add['book'] = h['ps']
