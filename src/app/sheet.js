@@ -188,13 +188,19 @@ function lkNoDate(){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp
 // The Trip sheet: cities as sections (the Trip view's rows), days inside them (the Week view's day column and coloured pills)
 function lkOpenRun(d,n){const c=cityOnDay(d);let e=d;while(e<n&&!lkDayItems(e+1).length&&cityOnDay(e+1)===c)e++;return [e,c]}
 // on a travel day the section already names the route and carries the price: a flight's row shows what is new, its flight numbers and stops
-function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),c=cityOnDay(d),trav=c&&c.travel&&!c.open;
-  return `<div class="lkrow${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i></div><div class="lkrr">${its.map(i=>{const K=KIND[i.kind]||KIND.other;const solid=i.grp&&i.kind==='train';
-    const lean=trav&&isMove(i),via=i.stops&&i.stops.length?'via '+i.stops.map(x=>apCity(x.ap)).join(', '):'',nm=lean&&i.fnos&&i.fnos.length?i.fnos.join(' · '):i.title;
-    return `<div class="lkpill${solid?' solid':''}" data-item="${i.id}" data-hov="${i.id}" style="--bg:${K.bg};--fg:${K.fg}"><span class="lktm">${i.t||'—'}${i.dayShift?`<sup>+${i.dayShift}</sup>`:''}</span>${ic(K.icon,15,2.2)}<b class="lkt">${esc(nm)}${via?`<small class="lkvia">${esc(via)}</small>`:""}</b>${lean&&eachCost(i)!=null?'':lkPrice(i)}</div>`}).join('')}
-    ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div></div>`}
+// each day is a card: its date and total on top, then what happens that day, one row each (as under a city in Place);
+// a flight or train is the same route chip Place puts between cities
+function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),c=cityOnDay(d),trav=c&&c.travel&&!c.open,tot=its.reduce((a,i)=>a+(eachCost(i)||0),0),np=its.filter(i=>eachCost(i)==null).length;
+  const row=i=>{const K=KIND[i.kind]||KIND.other,lean=trav&&isMove(i);
+    if(isMove(i)){const via=i.stops&&i.stops.length?' via '+i.stops.map(x=>apCity(x.ap)).join(', '):'',nm=i.title+via,e=eachCost(i);
+      return `<div class="splleg lkleg"><button class="chip" data-item="${i.id}" data-hov="${i.id}">${ic(K.icon,13,2.2)}<span>${i.t?esc(i.t)+(i.dayShift?'<sup>+'+i.dayShift+'</sup>':'')+' · ':''}${esc(lean&&i.fnos&&i.fnos.length?i.fnos.join(' · '):nm)}</span>${e!=null?`<b>${e===0?'free':fmtN(e)}</b>`:'<b class="np">no price yet</b>'}</button></div>`}
+    const e=eachCost(i),sub=[i.sub,K.n].filter(Boolean)[0]||'';
+    return `<div class="tr" data-item="${i.id}" data-hov="${i.id}"><span class="tn"><span class="ii" style="--k:${K.fg}">${ic(K.icon,13)}</span><span class="tx"><b>${i.t?esc(i.t)+' ':''}${esc(i.title)}</b><small>${esc(sub)}</small></span></span>${lkPrice(i)}</div>`};
+  return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}" style="--c:${c?c.color:'#D1D5DB'}"><div class="lkdh" data-act="goday" data-d="${d}"><span><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b><small>${its.length} thing${its.length===1?'':'s'}${np?' · '+np+' to price':''}</small></span>${tot?`<b class="lkdt">${fmtN(tot)}</b>`:''}</div>
+    ${its.map(row).join('')}
+    ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div>`}
 function lkOpen(d,e,c){const cnt=e-d+1;const col=c&&!c.travel?c.color:'#9CA3AF';const nm='';
-  return `<div class="lkrow lkempty${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}"><div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}${cnt>1?'–'+fmtDay(e,{weekday:'short'}):''}</small><b>${fmtDay(d,{day:'numeric'})}${cnt>1?'<span>–'+fmtDay(e,{day:'numeric'})+'</span>':''}</b><i style="background:${col}"></i></div>
+  return `<div class="lkday lkempty${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}" style="--c:${col}"><div class="lkdh" data-act="goday" data-d="${d}"><span><b>${esc(cnt>1?fmtSpan(d,e):fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b><small>nothing planned</small></span></div>
     <div class="lkrr"><button class="lkfree" style="--c:${col}" data-act="${c&&c.open?'cityday':'goday'}" data-d="${d}"><span>${c&&c.open?(cnt>1?cnt+' days without a city':'A day without a city'):(cnt>1?cnt+' open days':'Open day')+nm}</span>${ic('plus',14,2.6)}</button></div></div>`}
 // a city's typical stay price and its food allowance are in the total, so they are shown under the city, one tap from changing them
 function foodSub(c){const f=T.food,jp=c.country==='Japan';return (f.mode==='day'?fmtN(jp?f.perDayJp:f.perDay)+' a day each':'breakfast, lunch and dinner each')+' · estimate'}

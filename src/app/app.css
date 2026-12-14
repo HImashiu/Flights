@@ -403,7 +403,10 @@ svg{display:block}
 .wb{position:absolute;height:24px;border-radius:var(--r-sm);border:2px solid var(--bg);box-shadow:var(--sh-1);display:flex;align-items:center;gap:5px;padding:0 8px;font-size:var(--fs-12);font-weight:var(--fw-semibold);white-space:nowrap;overflow:hidden;cursor:grab;transition:box-shadow .15s;user-select:none;touch-action:none}
 .wb span{overflow:hidden;text-overflow:ellipsis}.wb:hover{box-shadow:var(--sh-2);z-index:2}
 .wb.sel{box-shadow:0 0 0 2px var(--ink),0 2px 8px rgba(16,24,40,.2);z-index:3}
-.wb.dragging{opacity:.85;box-shadow:var(--sh-3);z-index:9;cursor:grabbing}
+.wb.dragging{box-shadow:var(--sh-3);z-index:9;cursor:grabbing;pointer-events:none}.wb.lift{scale:1.04;rotate:-1.5deg;box-shadow:var(--sh-3);z-index:9;transition:scale var(--dur-1) var(--ease),rotate var(--dur-1) var(--ease)}
+.dslot{position:absolute;box-sizing:border-box;border:2px dashed var(--accent);border-radius:var(--r-sm);background:var(--accent-soft);pointer-events:none;z-index:1;transition:left var(--dur-1) var(--ease),top var(--dur-1) var(--ease)}
+.mselbar{position:fixed;left:50%;bottom:var(--sp-6);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);background:var(--bg);border-radius:var(--r-pill);box-shadow:var(--sh-3);white-space:nowrap}.mselbar b{font-size:var(--fs-13);margin-right:var(--sp-1)}.mselbar .pri{display:inline-flex;align-items:center;gap:var(--sp-1)}
+@media (max-width:820px){.mselbar{bottom:calc(var(--sp-10)*2 + var(--sp-1))}}
 .wb .rz{position:absolute;right:0;top:0;bottom:0;width:7px;cursor:ew-resize}
 .wb.ic1{width:26px!important;padding:0;justify-content:center}.wb.ic1 span{display:none}
 .wb.opt{background:var(--bg-muted);color:var(--ink-3);font-weight:var(--fw-medium);padding-left:3px;cursor:pointer}
@@ -1144,7 +1147,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .dpc.nar .tlpl>div{display:none}.dpc.nar .tlph{flex:1;height:auto}.dpc.cmp .tlph{display:none}
 .dpc:hover .tlpl{box-shadow:0 0 0 1.5px var(--line-strong)}
 .dpc.sel .tlpl{box-shadow:0 0 0 2px var(--accent)}.dpc.sel .dph b,.dpc.lift .dph b{color:var(--accent)}
-.dpc.lift{z-index:3}.dpc.lift .tlc{cursor:grabbing;box-shadow:0 0 0 3px var(--bg),var(--sh-2)}.dpc.lift .dpar{color:var(--accent)}.dpc.lift .tlpl{box-shadow:0 0 0 2px var(--accent),var(--sh-2)}
+.dpc.lift{z-index:3}.dpc.lift .tlc{cursor:grabbing;box-shadow:0 0 0 3px var(--bg),var(--sh-2)}.dpc.lift .dpar{color:var(--accent)}.dpc.lift .tlpl{box-shadow:0 0 0 2px var(--accent),var(--sh-3);scale:1.03;rotate:-1deg;transition:scale var(--dur-1) var(--ease),rotate var(--dur-1) var(--ease)}
 .dpz{position:absolute;width:12px;cursor:ew-resize;z-index:2;touch-action:none}
 .dpz.l{left:-6px}.dpz.r{right:-6px}
 .dpz::after{content:"";position:absolute;top:var(--sp-3);bottom:var(--sp-3);left:4.5px;width:3px;border-radius:var(--r-pill);background:var(--accent);opacity:0;transition:opacity var(--dur-1) var(--ease)}
@@ -1173,6 +1176,7 @@ button.dpgap{cursor:pointer}button.dpgap:hover{color:var(--accent-ink)}button.dp
 .dpc.tt .dph b{display:none}.dpc.tt:hover .dph b,.dpc.tt.sel .dph b,.dpc.tt.lift .dph b{display:inline}
 .dpc.tt .tlpl::after{content:attr(data-t);position:absolute;left:var(--sp-1);bottom:var(--sp-1);z-index:1;padding:2px 6px;border-radius:var(--r-pill);background:var(--bg);font-size:var(--fs-11);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;color:var(--ink)}
 .dclr{align-self:flex-start;margin-top:var(--sp-3)}.agd2 .dclr{margin:var(--sp-3) var(--sp-4) 0;min-height:40px}.dpc.nar.txt .tlpl p{display:none}
+.dpslot{position:absolute;box-sizing:border-box;border:2px dashed var(--accent);border-radius:var(--r-lg);background:var(--accent-soft);pointer-events:none;z-index:0;transition:left var(--dur-1) var(--ease)}
 .dpmark{position:absolute;top:0;bottom:22px;width:2px;margin-left:-1px;background:var(--accent);z-index:4;pointer-events:none}
 .dpmark b{position:absolute;top:0;left:6px;padding:2px 6px;border-radius:var(--r-pill);background:var(--accent);color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-bold);white-space:nowrap}
 .dpru{position:absolute;left:0;right:0;top:206px;height:22px;border-top:1px solid var(--line-soft)}
@@ -1243,7 +1247,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
   #itin .wrow.cur{background:var(--accent-soft)}
   #itin .wb{height:34px;border:0;border-radius:var(--r-md);font-size:var(--fs-12);box-shadow:none;padding:0 10px}
   #itin .wb.sel{box-shadow:0 0 0 2.5px var(--ink),0 6px 14px rgba(16,24,40,.22)}
-  #itin .wb.lift,#itin .wb.dragging{box-shadow:var(--sh-3);scale:1.04;z-index:9}
+  #itin .wb.lift,#itin .wb.dragging{box-shadow:var(--sh-3);z-index:9}#itin .wb.lift{scale:1.05;rotate:-1.5deg}
   #itin .wb .rz{display:none}
   #itin .wb.opt{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);height:34px}
   #itin .gl{top:0}
@@ -2249,6 +2253,17 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 .lkch .rtl{margin-left:-36px}
 .lkch:hover .rtx b{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
 .lksec .lkrow:last-child{border-bottom:0}
+.lksec{padding-bottom:var(--sp-2)}
+.lkday{margin:var(--sp-2) var(--sp-3) 0;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-1);overflow:hidden}
+.lkday.cur{box-shadow:0 0 0 2px var(--c)}
+.lkdh{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-3) var(--sp-3) var(--sp-2);cursor:pointer;border-left:4px solid var(--c)}
+.lkdh span{display:flex;flex-direction:column;gap:2px;min-width:0}.lkdh b{font-size:var(--fs-15);font-weight:var(--fw-bold)}.lkdh small{font-size:var(--fs-12);color:var(--muted)}
+.lkdh .lkdt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lkday .tr{grid-template-columns:1fr auto;padding:var(--sp-2) var(--sp-3);border-bottom:0;border-top:1px solid var(--bg-subtle)}
+.lkday .tx{display:flex;flex-direction:column;min-width:0}.lkday .tx b,.lkday .tx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lkday .lkleg{padding:var(--sp-1) var(--sp-3) var(--sp-2)}
+.lkday .lkopt{margin:0 var(--sp-3) var(--sp-2)}
+.lkday .lkrr{padding:0 var(--sp-3) var(--sp-3)}
 .lktop{padding-bottom:10px}
 #side .lk .thd{position:static}
 /* PC: Explore sits beside the Trip sheet or a panel, never under it */
