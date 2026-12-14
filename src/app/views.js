@@ -93,7 +93,7 @@ function renderModal(){const k=UI.modal;let h='';
   if(k==='cityday')h=cityDayModal();
   if(k==='citycard')h=cityCardModal();
   if(k==='plan')h=planModal();
-  $('#modal').innerHTML=`<div class="scrim" data-act="mclose"></div><div class="modal" role="dialog">${h}</div>`;if(k==='search')setTimeout(()=>{const g=$('#gq');g.focus();g.setSelectionRange(g.value.length,g.value.length)})}
+  $('#modal').innerHTML=`<div class="scrim" data-act="mclose"></div><div class="modal${k==='plan'?' mwide':''}" role="dialog">${h}</div>`;if(k==='search')setTimeout(()=>{const g=$('#gq');g.focus();g.setSelectionRange(g.value.length,g.value.length)})}
 document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.value;renderModal()}});
 document.addEventListener('change',e=>{const d=e.target.dataset||{};
   if(d.pn)change(()=>T.people.find(p=>p.id===d.pn).name=e.target.value||d.pn);

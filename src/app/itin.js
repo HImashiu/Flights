@@ -194,7 +194,7 @@ function mvArr(i){const s=toMin(i.t);if(s==null)return null;let e=s+(i.dur||60);
   if(i.kind==='flight'&&typeof fTz==='function'){const d=dayOfItem(i)||1,a=fTz(i.from,d),b=fTz(i.to,d);if(a!=null&&b!=null)e=e-a+b}
   const dp=Math.floor(e/1440);return {e,dp,t:toHHMM(((e%1440)+1440)%1440)}}
 function dtArr(i){const a=mvArr(i);return a?a.t+(a.dp>0?`<sup>+${a.dp}</sup>`:''):''}
-function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
+function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0;
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride'),tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
   let B0=8*60+30,B1=23*60;for(const i of tm){B0=Math.min(B0,Math.floor((st(i)-30)/60)*60+30);B1=Math.max(B1,Math.min(24*60,en(i)+60))}B0=Math.max(0,B0);DT.B0=B0;
@@ -209,23 +209,24 @@ function dayTrack(d,its){const mv=i=>i.kind==='train'||i.kind==='flight';
     const face=th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:mv(i)?`<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`:'';
     const kick=txt?`<small class="dpkk" style="color:${K.fg}">${i.kind==='stay'?'Check in':K.n}</small>`:'';
     h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${nl>1?' cmp':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
-      <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" data-drag="dmove" tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
+      <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" ${PL?'':'data-drag="dmove"'} tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
       <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
-      <i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i></div>`;
+      ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
-    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=free>=30&&b-a>=72;if(!go&&!fr)return;
+    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;if(!go&&!fr)return;
     const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?`<span class="dpgo">${ic(hp.walk?'walk':'taxi',13,2.3)}<span>${hp.min} min</span></span>`:'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=last?en(last):9*60;
-  if(le<22*60){const a=last?dtX(le):dtX(9*60);h+=`<button class="dpgap end" data-act="dpadd" data-d="${d}" data-t="${toHHMM(le)}" style="left:${a}px;width:${dtX(B1)-a}px"><span class="dpfr">${last?'Free after '+toHHMM(le):'Nothing with a time yet'}${ic('plus',11,2.6)}</span></button>`}
+  if(!PL&&le<22*60){const a=last?dtX(le):dtX(9*60);h+=`<button class="dpgap end" data-act="dpadd" data-d="${d}" data-t="${toHHMM(le)}" style="left:${a}px;width:${dtX(B1)-a}px"><span class="dpfr">${last?'Free after '+toHHMM(le):'Nothing with a time yet'}${ic('plus',11,2.6)}</span></button>`}
   // still in the air from an overnight flight: the hours before it lands are shaded, with the landing on the hour scale
-  for(const {i,end,last} of landOn(d)){if(end<=B0)continue;const K=KIND[i.kind]||KIND.other,w=dtX(Math.min(end,B1));
+  for(const {i,end,last} of PL?[]:landOn(d)){if(end<=B0)continue;const K=KIND[i.kind]||KIND.other,w=dtX(Math.min(end,B1));
     h=`<div class="dpair" data-item="${i.id}" style="width:${w}px;--k:${K.fg}" title="${esc(i.title)}"><span>${ic(K.icon,12,2.4)}${last?'Lands '+toHHMM(end%1440):esc(i.title)}</span></div>`+h}
   let ru='';for(let m=Math.ceil(B0/60)*60;m<=B1;m+=60)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
-  return `<div class="dpw"><div class="dpin" style="width:${dtX(B1)}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
+  const wd=dtX(B1);if(PL)DT.B0=B0keep;
+  return `<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dpw'))UI.dpsx=t.scrollLeft},true);
