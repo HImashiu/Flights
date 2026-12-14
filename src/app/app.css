@@ -1852,6 +1852,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gst{font-size:var(--fs-13);color:var(--ink-2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gph{position:relative;display:block;aspect-ratio:4/3;background:var(--line-soft);overflow:hidden}
 .gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gph img.gpi{object-fit:contain;padding:var(--sp-3);box-sizing:border-box;background:var(--bg)}
 .gnone{position:absolute;inset:0;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--bg-muted))}
 .gnone svg{opacity:.7}
 .gpl .gph{aspect-ratio:3/2}
@@ -1866,6 +1867,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gprl b{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--fs-13);font-weight:var(--fw-bold);white-space:nowrap}
 .gprl small{font-size:var(--fs-11);font-weight:var(--fw-regular);color:var(--muted)}
 .gprl svg{flex:none;color:var(--muted)}
+.gprl img{flex:none;width:48px;height:48px;border-radius:var(--r-sm);object-fit:cover;background:var(--bg)}
 .gsl{margin-top:var(--sp-4)}
 .gtob{margin-top:var(--sp-3);height:40px}.gtob svg:last-child{margin-left:var(--sp-1);color:var(--muted)}
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}

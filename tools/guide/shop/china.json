@@ -42,6 +42,18 @@
      "note": "from"
     },
     {
+     "n": "Labubu 'One Meow Turns Cat' blind box",
+     "pr": 129,
+     "u": "https://finance.eastmoney.com/a/202610163898489595.html",
+     "note": "per box"
+    },
+    {
+     "n": "Labubu 'Retro Barbershop' blind box",
+     "pr": 159,
+     "u": "https://finance.eastmoney.com/a/202610163898489595.html",
+     "note": "per box"
+    },
+    {
      "n": "Molly limited edition",
      "pr": 299,
      "u": "https://www.trip.com/guide/shopping/shanghai-popmart.html",
@@ -153,14 +165,57 @@
    "site": "https://www.mi.com/",
    "items": [
     {
+     "n": "Xiaomi Smart Band 10 Pro",
+     "pr": 399,
+     "u": "https://news.qq.com/rain/a/20260521A0A53U00",
+     "img": "https://inews.gtimg.com/om_ls/OFSIh-N1dxyHO5Q26aZjUqeiGubKhKqkkf31lHGtzTuw8AA_330330/0"
+    },
+    {
+     "n": "Xiaomi 17T (12+256)",
+     "pr": 2999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2168622.shtml"
+    },
+    {
+     "n": "Xiaomi 17T Pro (12+256)",
+     "pr": 3999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2168674.shtml"
+    },
+    {
+     "n": "Xiaomi 17 (12+256)",
+     "pr": 4499,
+     "u": "https://detail.zol.com.cn/cell_phone/index2142373.shtml"
+    },
+    {
      "n": "Xiaomi 15 12GB/256GB (Oct 2024 launch price)",
      "pr": 4499,
      "u": "https://www.gizmochina.com/?p=657703"
     },
     {
+     "n": "Xiaomi 17 Max (12+256)",
+     "pr": 4799,
+     "u": "https://news.qq.com/rain/a/20260521A09YXJ00",
+     "img": "https://inews.gtimg.com/om_ls/Orq88dUFHh25eu_CtrvgHfkEY69TLFsyZQ5XpyY6hHEoAAA_330330/0"
+    },
+    {
+     "n": "Xiaomi 17 Pro (12+256)",
+     "pr": 4999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2142374.shtml"
+    },
+    {
+     "n": "Xiaomi 17 Pro Max (12+512)",
+     "pr": 5999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2142375.shtml"
+    },
+    {
      "n": "Xiaomi 15 Ultra 12GB+256GB",
      "pr": 6499,
      "u": "https://hao.cnyes.com/post/137948"
+    },
+    {
+     "n": "Xiaomi 17 Ultra (12+512)",
+     "pr": 6999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2151146.shtml",
+     "img": "https://2f.zol-img.com.cn/product/274_320x240/61/ce6GSWSDEymso.png"
     }
    ],
    "st": [
@@ -418,7 +473,7 @@
      "id": "shenzhen-chow-tai-fook-shenzhen-mixc",
      "c": "shenzhen",
      "n": "Chow Tai Fook MixC",
-     "a": "Luohu",
+     "a": "Nanshan",
      "ll": [
       22.5179,
       113.93891
@@ -551,6 +606,39 @@
    "site": "https://www.li-ning.com.cn",
    "items": [
     {
+     "n": "Chitu 9 running shoe",
+     "pr": 399,
+     "u": "https://post.smzdm.com/p/az86g2go/",
+     "img": "https://a.zdmimg.com/202609/30/6abce4d5580e61637.png_e1080.jpg",
+     "note": "list price"
+    },
+    {
+     "n": "Chitu 9 Pro running shoe",
+     "pr": 599,
+     "u": "https://post.smzdm.com/p/az86g2go/",
+     "img": "https://a.zdmimg.com/202609/30/6abce4d5580e61637.png_e1080.jpg",
+     "note": "list price"
+    },
+    {
+     "n": "Feidian 6 Elite running shoe",
+     "pr": 701.1,
+     "u": "https://www.smzdm.com/p/179290385/",
+     "img": "https://y.zdmimg.com/202607/26/6a65910b0685e9352.jpg_a640.jpg",
+     "note": "deal price"
+    },
+    {
+     "n": "Chitu 9 Ultra running shoe",
+     "pr": 899,
+     "u": "https://post.smzdm.com/p/a0328v20/",
+     "img": "http://a.zdmimg.com/202607/11/6a522e535045b3170.jpg_e600.jpg",
+     "note": "list price"
+    },
+    {
+     "n": "Way of Wade 12 basketball shoe",
+     "pr": 1199,
+     "u": "https://post.smzdm.com/p/ae6oqlmq/"
+    },
+    {
      "n": "Way of Wade 9 Marshmallow basketball shoe (ABAR119-12)",
      "pr": 1399,
      "u": "https://www.smzdm.com/p/61036307/"
@@ -631,7 +719,21 @@
    "cat": "sportswear",
    "y": "China's largest sportswear group; its big flagships carry Anta, Kolon Sport, Fila and other group brands under one roof.",
    "site": "https://www.anta.com",
-   "items": [],
+   "items": [
+    {
+     "n": "Mach 6 running shoe",
+     "pr": 239,
+     "u": "https://post.smzdm.com/p/awwzv8wg/",
+     "img": "https://a.zdmimg.com/202610/01/6abe5857c1ced2543.jpg_e1080.jpg",
+     "note": "deal price"
+    },
+    {
+     "n": "C202 8 running shoe",
+     "pr": 799,
+     "u": "https://post.smzdm.com/p/apqmplk0/",
+     "img": "https://a.zdmimg.com/202610/06/6ac502fc9f0896654.jpg_e1080.jpg"
+    }
+   ],
    "st": [
     {
      "id": "beijing-anta-wangfujing-pedestrian-street",
@@ -759,9 +861,34 @@
    "site": "https://www.xtep.com.cn",
    "items": [
     {
+     "n": "160X 6.5 Pro Champion racing shoe",
+     "pr": 599,
+     "u": "https://www.smzdm.com/p/186153601/",
+     "img": "https://y.zdmimg.com/202611/15/6af88f224661d4122.jpg_a640.jpg",
+     "note": "deal price"
+    },
+    {
+     "n": "160X 8.0 racing shoe",
+     "pr": 999,
+     "u": "https://post.smzdm.com/p/ad796ekk/",
+     "img": "https://a.zdmimg.com/202609/14/6aa709035ca4a8412.jpg_e1080.jpg"
+    },
+    {
+     "n": "160X 8.0 Pro racing shoe",
+     "pr": 1299,
+     "u": "https://post.smzdm.com/p/ad796ekk/",
+     "img": "https://a.zdmimg.com/202609/14/6aa709035ca4a8412.jpg_e1080.jpg"
+    },
+    {
      "n": "160X 8.0 PRO (women's)",
      "pr": 1299,
      "u": "https://www.shopnings.com/running/carbon-plated-elite-racing/xtep-160x-8-0-pro-carbon-plate-racing-running-shoes-women/"
+    },
+    {
+     "n": "160X 8.0 Ultra racing shoe",
+     "pr": 1699,
+     "u": "https://post.smzdm.com/p/ad796ekk/",
+     "img": "https://a.zdmimg.com/202609/14/6aa709035ca4a8412.jpg_e1080.jpg"
     },
     {
      "n": "160X 7.0 JET (He Jie collab)",
@@ -793,10 +920,50 @@
    "site": "https://consumer.huawei.com/cn/",
    "items": [
     {
+     "n": "Huawei FreeClip 2",
+     "pr": 1299,
+     "u": "https://tech.ifeng.com/c/8xQQqCJVfEU",
+     "img": "https://x0.ifengimg.com/res/2026/07F26BB1F00695309CA0136302F8448897FCA433_size7_w720_h380.webp"
+    },
+    {
+     "n": "Huawei Watch GT 6",
+     "pr": 1488,
+     "u": "https://tech.ifeng.com/c/8muY8YV7rcj",
+     "img": "https://x0.ifengimg.com/ucms/2025_39/C65737F547862A0D5E23CA142BDE5B7B1657B1C1_size35_w626_h352.jpg",
+     "note": "from"
+    },
+    {
+     "n": "Huawei nova 14 Pro (256GB)",
+     "pr": 3499,
+     "u": "https://detail.zol.com.cn/cell_phone/index2128094.shtml"
+    },
+    {
+     "n": "Huawei Mate 80 (12+256)",
+     "pr": 5499,
+     "u": "https://consumer.huawei.com/cn/phones/mate80/",
+     "img": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/phones/mate80/list/green.png",
+     "note": "from"
+    },
+    {
+     "n": "Huawei Mate 80 Pro",
+     "pr": 5999,
+     "u": "https://www.ifanr.com/1645965"
+    },
+    {
      "n": "Mate 70 Pro 优享版",
      "pr": 6199,
      "u": "https://consumer.huawei.com/cn/phones/mate70-pro-youxiangban/",
      "note": "from"
+    },
+    {
+     "n": "Huawei Pura X View (12+512)",
+     "pr": 6999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2175631.shtml"
+    },
+    {
+     "n": "Huawei Mate 80 Pro Max (16+512)",
+     "pr": 7999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2148015.shtml"
     }
    ],
    "st": [
@@ -830,8 +997,8 @@
      "n": "Huawei Futian",
      "a": "Futian",
      "ll": [
-      22.52123,
-      113.93798
+      22.53941,
+      114.06089
      ],
      "u": "https://consumer.huawei.com/cn/retail/zhuoyue",
      "fl": null
@@ -881,7 +1048,69 @@
    "cat": "electronics",
    "y": "Drones, pocket gimbal cameras and action cameras from the maker; flagship stores in Shenzhen, Beijing, Shanghai and Xi'an.",
    "site": "https://www.dji.com/cn",
-   "items": [],
+   "items": [
+    {
+     "n": "Osmo Mobile 7",
+     "pr": 349,
+     "u": "https://store.dji.com/cn/product/osmo-mobile-7p?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/f2d4dd9b58d99cc71339fb56e80a1d2c@ultra.jpg?format=webp"
+    },
+    {
+     "n": "Mic Mini (2 mics + case)",
+     "pr": 399,
+     "u": "https://store.dji.com/cn/product/dji-mic-mini?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/241e8c793e5526746a3e73ced3e94a1a@ultra.jpg?format=webp",
+     "note": "sale price"
+    },
+    {
+     "n": "Osmo Mobile 7P",
+     "pr": 599,
+     "u": "https://store.dji.com/cn/product/osmo-mobile-7p?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/f2d4dd9b58d99cc71339fb56e80a1d2c@ultra.jpg?format=webp"
+    },
+    {
+     "n": "Neo 2 drone",
+     "pr": 1499,
+     "u": "https://store.dji.com/cn/product/dji-neo-2?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/61dae2255c85099d9fcab59698d6acbf@ultra.jpg?format=webp",
+     "note": "drone only"
+    },
+    {
+     "n": "Flip drone",
+     "pr": 2228,
+     "u": "https://store.dji.com/cn/product/dji-flip?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/ff214d869bc96008e29aaed683700be4@ultra.jpg?format=webp",
+     "note": "sale price"
+    },
+    {
+     "n": "Mic 3 wireless mic set",
+     "pr": 2299,
+     "u": "https://store.dji.com/cn/product/dji-mic-3?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/4f56cc1c5fda204dd55e323c88c87fd2@ultra.jpg?format=webp",
+     "note": "2 mics + case"
+    },
+    {
+     "n": "Osmo Action 6",
+     "pr": 2998,
+     "u": "https://store.dji.com/cn/product/osmo-action-6?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/da6fd0066288bdac7a1d731bb85d2fc5@ultra.jpg?format=webp",
+     "note": "from"
+    },
+    {
+     "n": "Osmo Pocket 4",
+     "pr": 3199,
+     "u": "https://store.dji.com/cn/product/osmo-pocket-4?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/d94b26866e0ca4fcd4b0a312eddbd9b4@ultra.jpg?format=webp",
+     "note": "from"
+    },
+    {
+     "n": "Mini 5 Pro drone",
+     "pr": 4788,
+     "u": "https://store.dji.com/cn/product/dji-mini-5-pro?set_region=CN",
+     "img": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/2738b91eed7c870d58218efd2cb93541@ultra.jpg?format=webp",
+     "note": "from"
+    }
+   ],
    "st": [
     {
      "id": "shanghai-dji-xintiandi",
@@ -1047,6 +1276,205 @@
       116.453
      ],
      "u": "https://www.chinadaily.com.cn/a/201912/24/WS5e01ab05a310cf3e355804e0.html",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "honor",
+   "n": "Honor",
+   "local": "荣耀",
+   "cat": "electronics",
+   "y": "Strong-value Magic and numbered phones, with a foldable at a lower price than rivals.",
+   "site": "https://www.honor.com/cn/",
+   "items": [
+    {
+     "n": "Honor 400 (12+256)",
+     "pr": 2499,
+     "u": "https://detail.zol.com.cn/cell_phone/index2128506.shtml"
+    },
+    {
+     "n": "Honor 500 (12+256)",
+     "pr": 2699,
+     "u": "https://detail.zol.com.cn/cell_phone/index2148022.shtml"
+    },
+    {
+     "n": "Honor 600 (12+256)",
+     "pr": 3299,
+     "u": "https://detail.zol.com.cn/cell_phone/index2166092.shtml"
+    },
+    {
+     "n": "Honor 500 Pro (12+256)",
+     "pr": 3599,
+     "u": "https://detail.zol.com.cn/cell_phone/index2148023.shtml"
+    },
+    {
+     "n": "Honor 600 Pro (12+256)",
+     "pr": 3899,
+     "u": "https://detail.zol.com.cn/cell_phone/index2166089.shtml"
+    },
+    {
+     "n": "Honor 700 (12+256)",
+     "pr": 3999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2182869.shtml"
+    },
+    {
+     "n": "Honor Magic8 (12+256)",
+     "pr": 4499,
+     "u": "https://detail.zol.com.cn/cell_phone/index2144212.shtml",
+     "img": "https://2e.zol-img.com.cn/product/273_320x240/946/cersv7i0gg8FA.jpg"
+    },
+    {
+     "n": "Honor Magic8 Pro Air (12+256)",
+     "pr": 4999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2153746.shtml"
+    },
+    {
+     "n": "Honor Magic8 Pro (12+256)",
+     "pr": 5699,
+     "u": "https://detail.zol.com.cn/cell_phone/index2144216.shtml"
+    },
+    {
+     "n": "Honor Magic V6 (12+256)",
+     "pr": 8999,
+     "u": "https://detail.zol.com.cn/cell_phone/index2158917.shtml"
+    }
+   ],
+   "st": [
+    {
+     "id": "shenzhen-honor-nanshan",
+     "c": "shenzhen",
+     "n": "Honor Flagship Shenzhen Bay MixC",
+     "a": "Nanshan",
+     "ll": [
+      22.5179,
+      113.93891
+     ],
+     "u": "https://www.honor.com/cn/",
+     "fl": 1
+    }
+   ]
+  },
+  {
+   "id": "361",
+   "n": "361°",
+   "local": "361度",
+   "cat": "sportswear",
+   "y": "Budget running shoes such as the Feiran line, with carbon plates at about 300 yuan.",
+   "site": "https://www.361sport.com",
+   "items": [
+    {
+     "n": "Feiran 4 MIX running shoe",
+     "pr": 299,
+     "u": "https://post.smzdm.com/p/arzewpxz/",
+     "img": "https://a.zdmimg.com/202605/26/6a1546460a6926603.jpg_e1080.jpg",
+     "note": "618 price"
+    }
+   ],
+   "st": [
+    {
+     "id": "shanghai-361-french-concession",
+     "c": "shanghai",
+     "n": "361° French Concession",
+     "a": "French Concession",
+     "ll": [
+      31.15375,
+      121.42675
+     ],
+     "u": "https://www.openstreetmap.org/node/11993093223"
+    }
+   ]
+  },
+  {
+   "id": "insta360",
+   "n": "Insta360",
+   "local": "影石",
+   "cat": "electronics",
+   "y": "Shenzhen-born 360 and action cameras; the X-series and Ace Pro are the signature buys, often sold with bundles cheaper than abroad.",
+   "site": "https://www.insta360.com/cn",
+   "items": [
+    {
+     "n": "Mic Pro",
+     "pr": 439,
+     "u": "https://store.insta360.com/cn/product/mic-pro?c=6717",
+     "img": "https://wassets.insta360.com/store/8511abd5e505406c8cc6ed8ef66287d3/TRC-T.png",
+     "note": "from"
+    },
+    {
+     "n": "Flow 2 gimbal",
+     "pr": 539,
+     "u": "https://store.insta360.com/cn/product/flow-2-pro?c=3782",
+     "img": "https://wassets.insta360.com/store/5b77eb5a0fbb41ca89251753f85f80b4/Insta360_flow_2_Series.png",
+     "note": "from"
+    },
+    {
+     "n": "Link 2 webcam",
+     "pr": 838,
+     "u": "https://store.insta360.com/cn/product/link-2?c=3401",
+     "img": "https://res.insta360.com/static/d53416c1f23fbee2fe09b995737c1839/Link2&2C%E7%99%BD%E8%89%B2.png",
+     "note": "from"
+    },
+    {
+     "n": "X4 Air",
+     "pr": 2039,
+     "u": "https://store.insta360.com/cn/product/x4-air?c=6278",
+     "img": "https://res.insta360.com/static/970bde29c7eb835571eb43155bfbc5e7/Connect.jpg",
+     "note": "from"
+    },
+    {
+     "n": "Ace Pro 2",
+     "pr": 2098,
+     "u": "https://store.insta360.com/cn/product/ace-pro-2?c=3611",
+     "img": "https://res.insta360.com/static/464f5b7db26c306915357b511aea7864/%E5%9B%BE%E6%96%87%E5%AF%BC%E8%88%AA%E5%9B%BE.png",
+     "note": "from"
+    },
+    {
+     "n": "GO Ultra",
+     "pr": 2208,
+     "u": "https://store.insta360.com/cn/product/go-ultra?c=6118",
+     "img": "https://res.insta360.com/static/918e5dc374f026be834cc63885ad4091/TC4.png",
+     "note": "from"
+    },
+    {
+     "n": "X5 360 camera",
+     "pr": 2803,
+     "u": "https://store.insta360.com/cn/product/x5?c=3885",
+     "img": "https://res.insta360.com/static/ba21758d58d0a0e193ac80c426839e59/X5.jpg",
+     "note": "from"
+    },
+    {
+     "n": "Ace Pro 3",
+     "pr": 3298,
+     "u": "https://store.insta360.com/cn/product/ace-pro-3?c=7113",
+     "img": "https://wassets.insta360.com/store/034099d0e4404e2bb8f0856556773ac6/AP3.png",
+     "note": "from"
+    },
+    {
+     "n": "Luna",
+     "pr": 3569,
+     "u": "https://store.insta360.com/cn/product/luna-series?c=6767",
+     "img": "https://wassets.insta360.com/store/b3a76992669143bd9bf645bca90b6b73/Z0%E7%B3%BB%E5%88%97.png",
+     "note": "from"
+    },
+    {
+     "n": "X6 360 camera",
+     "pr": 3699,
+     "u": "https://store.insta360.com/cn/product/x6?c=6921",
+     "img": "https://wassets.insta360.com/store/5605f5b827d5449eb9093df52eb457dd/C9.png",
+     "note": "from"
+    }
+   ],
+   "st": [
+    {
+     "id": "shenzhen-insta360-bao-an",
+     "c": "shenzhen",
+     "n": "Insta360 Bao'an",
+     "a": "Bao'an",
+     "ll": [
+      22.5566,
+      113.88306
+     ],
+     "u": "https://www.insta360.com/cn",
      "fl": 1
     }
    ]
