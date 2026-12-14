@@ -108,3 +108,28 @@ Object.assign(ACT,{cityback:()=>{UI.cityView=null;if(UI.panel==='ride')UI.panel=
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dd;if(!k)return;const g=didiCfg();const v=e.target.value;
   if(k==='riders'){const n=parseInt(v);if(n>0)change(()=>g.riders=n);return}
   const m=v.match(/([\d.]+)\s*[–-]\s*([\d.]+)/)||v.match(/([\d.]+)/);if(!m)return;const a=+m[1],b=+(m[2]||m[1]);change(()=>g[k]=[Math.min(a,b),Math.max(a,b)])});
+
+// ---------- the way in from the airport ----------
+// A flight that lands at an airport that is not the first city's own (Haneda for Tokyo) leaves a dashed line on the map.
+// Its pill, the airport or Getting there in the sheet show the ways into the city with the same estimates as the rides
+// between stops (by distance), and one tap puts the ride on the day you land, 45 minutes after landing.
+const apShort=c=>{const a=AP.get(c);if(!a)return c;return a.name.replace(a.city,'').replace(/\b(International|Airport)\b/g,'').replace(/\s+/g,' ').trim()||c};
+function getIn(){const S=typeof standIn==='function'&&standIn();if(!S||!S.next||S.next.lat==null)return null;const c=S.next,A=mvArr(S.end);if(!A)return null;
+  const day=dayOfItem(S.end)+A.dp,at=Math.min((A.e%1440+1440)%1440+45,23*60+30);
+  const a={lat:S.lat,lon:S.lon},b={lat:c.lat,lon:c.lon,city:c.id,title:c.name},dist=km(a,b)*1.3;
+  const ways=['metro','didi'].map(m=>{const L={a,b,mode:m,dist,min:m==='metro'?dist/30*60+12:dist/24*60+4};return {m,L,co:legCost(L)}});
+  const done=T.items.find(i=>i.kind==='ride'&&i.apIn===S.ap&&i.city===c.id);
+  return {S,c,day,land:A.t,at,ways,done,ap:apShort(S.ap)}}
+const giName=(m,c)=>m==='metro'?(c.country==='Japan'?'Train and metro':'Metro'):(c.country==='Japan'?'Taxi':'DiDi');
+PANELS.getin=()=>{const G=getIn();if(!G)return phd('train',KIND.train.bg,KIND.train.fg,'The way in','')+`<div class="pbody"><div class="empty">${ic('plane',22)}<b>Every flight lands in a city of the trip</b>Nothing to plan from the airport.</div></div>`;
+  const when=fmtDay(G.day,{weekday:'short',day:'numeric',month:'short'});
+  return phd('train',KIND.train.bg,KIND.train.fg,esc(G.ap)+' → '+esc(G.c.name),'You land '+esc(when)+' at '+G.land)+`<div class="pbody">
+  <div class="sl">Ways into ${esc(G.c.name)} · about ${Math.round(G.ways[0].L.dist)} km</div><div class="plist2">${G.ways.map(w=>{const K=w.m==='metro'?KIND.train:KIND.ride,on=G.done&&G.done.giMode===w.m;
+    return `<div class="pres2"><span class="prow"><span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(w.m==='metro'?'train':'taxi',20,1.8)}</span><span class="ptx"><b>${giName(w.m,G.c)}</b><small>about ${Math.round(w.L.min)} min · ${esc(w.co.txt)} · estimate</small><em>${on?'On '+esc(fmtDay(G.day,{weekday:'short',day:'numeric'}))+' at '+G.done.t:'≈ '+fmtN(w.co.each)+' COP each'}</em></span></span><button class="pplus${on?' ok':''}" data-act="getinadd" data-m="${w.m}" aria-label="${on?'Added':'Put '+giName(w.m,G.c)+' on '+esc(when)}">${ic(on?'check':'plus',18,2.6)}</button></div>`}).join('')}</div>
+  <div class="hint keep">${ic('info',13)}<span>Estimates from the distance, as for the rides between stops. The + puts it on ${esc(when)} at ${toHHMM(G.at)}, 45 minutes after you land; check the fare before you go.</span></div></div>`};
+Object.assign(ACT,{getinadd:t=>{const G=getIn();if(!G)return;const w=G.ways.find(x=>x.m===t.dataset.m);if(!w)return;const co=w.co,nm=giName(w.m,G.c);
+  const it=newItem({kind:'ride',title:nm+' · '+G.ap+' → '+G.c.name,city:G.c.id,lat:G.c.lat,lon:G.c.lon,price:Math.round(co.cny),cur:co.cur,per:w.m==='metro'?'each':'total',
+    sub:Math.round(w.L.dist)+' km · about '+Math.round(w.L.min)+' min · estimate',t:toHHMM(G.at),dur:Math.round(w.L.min)});
+  it.apIn=G.S.ap;it.giMode=w.m;it.status='chosen';it.dOff=Math.max(0,G.day-cityStarts()[G.c.id]);
+  change(()=>{T.items=T.items.filter(i=>!(i.kind==='ride'&&i.apIn===G.S.ap&&i.city===G.c.id));T.items.push(it)},{text:'planned the way in from '+G.ap,ref:it.id});
+  toast(nm+' on '+fmtDay(G.day,{weekday:'short',day:'numeric'})+' at '+it.t,true)}});

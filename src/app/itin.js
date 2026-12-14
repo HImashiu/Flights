@@ -77,7 +77,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const te=tripEach();
 // the day strip: days on a grey track, the chosen days under a white thumb; each city one joined colour line; names placed where they fit whole
 let SCRUBF=null;const scrubW=(t,px)=>{if(!SCRUBF){SCRUBF=document.createElement('canvas').getContext('2d')}SCRUBF.font=`600 ${px}px ${getComputedStyle(document.body).fontFamily}`;return SCRUBF.measureText(t).width};
 function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')return [UI.day,1];if(UI.scope==='city'){const c=cityOnDay(UI.day);return [st[c.id],c.nights+1]}if(UI.scope==='trip')return [1,n];return UI.win}
-function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1);if(UI.scope!=='trip')el.classList.toggle('now',d===UI.day)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
+function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;k.querySelectorAll('[data-nbd]').forEach(el=>{const d=+el.dataset.nbd;if(!el.querySelector('b'))el.classList.toggle('in',d>=s&&d<s+len)});$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1);if(UI.scope!=='trip')el.classList.toggle('now',d===UI.day)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 // phone: the strip can be wider than the screen (two fingers zoom it, one finger scrolls it); by default each day gets at least 34 px
@@ -171,10 +171,12 @@ function nightsBar(){const n=tripDays(),st=cityStarts(),cur=cityOnDay(UI.day),L=
     else{const ph=cityPhoto(c);h+=`<button class="nbs${k===1?' n1':''}${ph?'':' np'}${on}" style="grid-column:span ${k};--c:${c.color}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="nbcity" data-id="${c.id}" title="${esc(c.name)} · ${c.nights} night${c.nights===1?'':'s'}"><b>${esc(c.name)}</b><small>${c.nights} night${c.nights===1?'':'s'}</small></button>`}}
   let acc=0;sp.forEach(([c,k],j)=>{acc+=k;const nx=sp[j+1];if(!nx||T.cities[T.cities.indexOf(c)+1]!==nx[0])return;const ok=x=>(!x.travel||x.open)&&!x.fixed;if(!ok(c)||!ok(nx[0])||c.open&&nx[0].open||(c!==ns&&nx[0]!==ns))return;
     h+=`<span class="nbh" data-drag="rknob" data-id="${c.id}" style="left:calc((100% + 3px) * ${acc} / ${n} - 1.5px)" title="Drag to move a night between ${esc(c.open?'the open days':c.name)} and ${esc(nx[0].open?'the open days':nx[0].name)}"><i></i></span>`});
-  const [ws,wl]=UI.scope==='day'&&cur?[st[cur.id],cur.nights+1]:scrubWin();let tk='';
+  // the days in view sit in a white window on a grey track, as on the day strip: drag it to move, drag a grip to take more days
+  const [ws,wl]=scrubWin();let tk='';
   for(let d=1;d<=n;d++){const t=fmtDay(d,{day:'numeric'}),on=d===UI.day&&UI.scope!=='trip';
     tk+=`<button class="${on?'on':d>=ws&&d<ws+wl?'in':''}" data-act="goday" data-d="${d}" data-nbd="${d}" aria-label="${esc(fmtDay(d))}">${on?`<b>${t}</b>`:t}</button>`}
-  return `<div class="nbar" style="--n:${n}"><div class="nbsegs">${h}</div><div class="nbt">${tk}</div></div>`}
+  const win=UI.scope==='trip'?'':`<div class="sthumb" style="left:${(ws-1)/n*100}%;width:${wl/n*100}%"></div><div class="swin" style="left:${(ws-1)/n*100}%;width:${wl/n*100}%" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div>`;
+  return `<div class="nbar" style="--n:${n}"><div class="nbsegs">${h}</div><div class="nbt">${tk}${win}</div></div>`}
 // ---------- desktop day: the stops on an hour line ----------
 // Three bands on one hour scale: the line with each stop's icon and time, the cards as wide as they last, the hours.
 // Between two stops the walk or ride, then what is left of the gap as a dashed slot to fill.
@@ -328,7 +330,7 @@ function initItinDrag(){let D=null;
   document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin'))return;const kind=h.dataset.drag;if(e.pointerType==='touch'&&(kind==='item'||kind==='chip'||kind==='rz'))return;
     if(kind==='rz'||kind==='item'||kind==='chip'){const box=h.closest('[data-item]');const i=T.items.find(x=>x.id===box.dataset.item);if(!i)return;
       D={kind:kind==='rz'?'rz':'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:kind==='chip',left:box.offsetLeft,w:box.offsetWidth}}
-    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk').offsetWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:[UI.day,1])],CW}}
+    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk,.nbt').offsetWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:scrubWin())],CW}}
     else if(kind==='cmove'){const c=cityById(h.dataset.id);D={kind,c,bar:h,x0:e.clientX,y0:e.clientY,PX:h.offsetWidth/Math.max(c.nights,.5)+.0001,ax:null}}
     else if(kind==='nights'){e.stopPropagation();const c=cityById(h.dataset.id);D={kind,c,x0:e.clientX,n0:c.nights,PX:h.parentElement.offsetWidth/Math.max(c.nights,.5)}}
     if(D){e.preventDefault();h.setPointerCapture&&h.setPointerCapture(e.pointerId)}});
@@ -359,7 +361,7 @@ function initItinDrag(){let D=null;
         const tc=r&&cityById(r.dataset.cityRow);D.to=tc&&!tc.fixed&&tc!==D.c?tc:null;if(D.to)r.classList.add('dropt')}}
     else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
   document.addEventListener('pointerup',e=>{if(!D)return;if(D.kind==='move'&&D.moved&&D.raf){cancelAnimationFrame(D.raf);moveFrame()}const d=D;D=null;if(d.raf)cancelAnimationFrame(d.raf);const g=$('#gline');if(g)g.remove();const rp=window.RPEND;window.RPEND=0;if(rp)setTimeout(render,0);
-    if(!d.moved){if(d.box)d.box.classList.remove('lift');if(d.kind&&d.kind.startsWith('win')){const k=$('.swin')&&e.target.closest('.strk');if(k){const dd=Math.floor((e.clientX-k.getBoundingClientRect().left)/d.CW)+1;const el=k.querySelector(`.scd[data-d="${dd}"]`);el&&el.click()}}return}
+    if(!d.moved){if(d.box)d.box.classList.remove('lift');if(d.kind&&d.kind.startsWith('win')){const k=$('.swin')&&e.target.closest('.strk,.nbt');if(k){const dd=Math.floor((e.clientX-k.getBoundingClientRect().left)/d.CW)+1;const el=k.querySelector(`.scd[data-d="${dd}"],[data-nbd="${dd}"]`);el&&el.click()}}return}
     window.JUSTDRAG=Date.now();if(d.box)d.box.dataset.moved='1';
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'))||d.row;$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;

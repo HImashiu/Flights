@@ -15,7 +15,9 @@ function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.
     :`<span class="phb"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(sm)}'"><span class="pht"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
   // the pop-up opens upward, or downward when the bars at the top of the map would cover it
   const dn=y-66-(its.length>1?130:90)<(photoPin.top||0)+8;
-  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
+  // near a side of the map a single photo grows away from it, so its card stays on screen
+  const sd=its.length>1?'':x<166?' phl':photoPin.w&&x>photoPin.w-166?' phr':'';
+  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}${sd}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
 // a stack under the mouse deals its front photo to the back every 2.4 s; the CSS grows whichever is in front
 let phDeal=null;
 function phShuffle(el){clearInterval(phDeal);phDeal=null;document.querySelectorAll('.phm.stk.fan').forEach(e=>e!==el&&e.classList.remove('fan'));if(!el)return;el.classList.add('fan');
@@ -256,7 +258,11 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const M=Math.max(W,H),far=q=>q[0]>-M&&q[0]<W+M&&q[1]>-M&&q[1]<H+M;
       let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(far(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;far([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
-      if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat);svg+=tunnelLine(pathD(octi(pc,pn,true)),FLIGHTC,LW*.8)}
+      if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat),pp=octi(pc,pn,true),G=typeof getIn==='function'?getIn():null,dn=G&&G.done;
+        svg+=dn?`<path d="${pathD(pp)}" stroke="${FLIGHTC}" stroke-width="${(LW*.8).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:tunnelLine(pathD(pp),FLIGHTC,LW*.8);
+        // the way in, one tap away: beside the airport, on the side away from the city (its tag and the city's are on the other)
+        const vx=pn[0]-pc[0],vy=pn[1]-pc[1],vl=Math.hypot(vx,vy)||1,m=[pc[0]-vx/vl*26*MT,pc[1]-vy/vl*26*MT];
+        if(G&&on(pc[0],pc[1],0))html+=`<span class="rpill gipill" style="left:${m[0].toFixed(1)}px;top:${m[1].toFixed(1)}px" data-act="panel" data-p="getin" title="How to get from ${esc(G.ap)} into ${esc(G.c.name)}">${ic(dn&&dn.giMode==='didi'?'taxi':'train',12,2.4)}${dn?esc(giName(dn.giMode,G.c))+' · '+dn.t:'Way into '+esc(G.c.name)}</span>`}
       if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MT,o16=16*MS,h26=26*MT;
         svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
@@ -336,7 +342,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
-  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
+  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}else if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}

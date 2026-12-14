@@ -100,7 +100,9 @@ svg{display:block}
 .phm.one .phb img{flex:none;width:46px;height:46px;transition:width var(--dur-3) var(--ease),height var(--dur-3) var(--ease),border-radius var(--dur-3) var(--ease)}
 .pht{display:flex;flex-direction:column;gap:2px;flex:none;width:124px;opacity:0;transition:opacity var(--dur-2) var(--ease)}
 .pht b{font-size:var(--fs-15);font-weight:var(--fw-bold);color:var(--ink);line-height:1.2}.pht small{font-size:var(--fs-13);color:var(--muted);line-height:1.3}
-.phm.one.phdn{transform:translate(-50%,0);margin-top:8px}.phm.one.phdn::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--bg)}
+.phm.one.phdn{transform:translate(-50%,0);margin-top:8px}
+.phm.one.phl{transform:translate(-26px,-100%)}.phm.one.phr{transform:translate(calc(-100% + 26px),-100%)}.phm.one.phl.phdn{transform:translate(-26px,0)}.phm.one.phr.phdn{transform:translate(calc(-100% + 26px),0)}
+.phm.one.phl::after{left:26px}.phm.one.phr::after{left:auto;right:20px;margin-left:0}.phm.one.phdn::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--bg)}
 /* a stack: fanned behind its front photo; on hover the front photo grows into a card with its name, as if it were alone, and every few seconds it is dealt to the back and the next one grows */
 .phs{position:relative;display:block;width:52px;height:52px}.phs::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bg);z-index:4;transition:opacity var(--dur-2) var(--ease)}
 .phs .phc{position:absolute;left:0;top:0;display:flex;align-items:center;gap:0;overflow:hidden;z-index:calc(3 - var(--k));transform:translate(calc(var(--k)*6px),calc(var(--k)*-2px)) rotate(calc(var(--k)*8deg));transition:left var(--dur-3) var(--ease),top var(--dur-3) var(--ease),width var(--dur-3) var(--ease),height var(--dur-3) var(--ease),padding var(--dur-3) var(--ease),gap var(--dur-3) var(--ease),border-radius var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}.phs .phc::after{display:none}
@@ -293,7 +295,8 @@ svg{display:block}
 .nbh i::after{content:"";width:2px;height:12px;border-radius:var(--r-pill);background:var(--line-strong)}
 .nbh:hover i::after{background:var(--muted)}.nbh.on i{background:var(--ink)}.nbh.on i::after{background:var(--bg)}
 .nbar .rtip{top:-38px}
-.nbt{margin-top:var(--sp-1);height:22px}
+.nbt{position:relative;margin-top:var(--sp-1);height:30px;column-gap:0;background:var(--bg-subtle);border-radius:var(--r-md)}
+.nbt button{position:relative;z-index:1}.nbt .swin{z-index:2}
 .nbt button{display:grid;place-items:center;min-width:0;padding:0;border:0;border-radius:var(--r-pill);background:none;font:inherit;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);font-variant-numeric:tabular-nums;cursor:pointer}
 .nbt button.in{color:var(--ink)}.nbt button:hover{background:var(--bg-muted)}
 .nbt button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--fw-bold)}
@@ -1187,6 +1190,8 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .tear.cty{width:26px;height:26px;margin:-34px 0 0 -13px;transform-origin:50% 34px}
 .tear:hover{scale:1.1}.tear:active{scale:.94}
 .rpill{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:var(--r-pill);padding:3px 9px 3px 7px;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--ink-2);box-shadow:var(--sh-1);white-space:nowrap;z-index:3;pointer-events:none}
+/* the way in from the airport: the pill on its line opens the choice */
+.rpill.gipill{pointer-events:auto;cursor:pointer;color:var(--accent-ink)}.rpill.gipill:hover{background:var(--bg-muted)}
 .ipin.tipx{border-radius:50%;border:0;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 1px 5px rgba(16,24,40,.28)}
 /* sights around, when zoomed into a city */
 .wpin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--bg);color:#0F766E;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px var(--bg),0 1px 5px rgba(16,24,40,.3);pointer-events:auto;cursor:pointer;z-index:2;transition:scale .16s}
@@ -2789,7 +2794,9 @@ function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.
     :`<span class="phb"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(sm)}'"><span class="pht"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
   // the pop-up opens upward, or downward when the bars at the top of the map would cover it
   const dn=y-66-(its.length>1?130:90)<(photoPin.top||0)+8;
-  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
+  // near a side of the map a single photo grows away from it, so its card stays on screen
+  const sd=its.length>1?'':x<166?' phl':photoPin.w&&x>photoPin.w-166?' phr':'';
+  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}${sd}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
 // a stack under the mouse deals its front photo to the back every 2.4 s; the CSS grows whichever is in front
 let phDeal=null;
 function phShuffle(el){clearInterval(phDeal);phDeal=null;document.querySelectorAll('.phm.stk.fan').forEach(e=>e!==el&&e.classList.remove('fan'));if(!el)return;el.classList.add('fan');
@@ -3030,7 +3037,11 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const M=Math.max(W,H),far=q=>q[0]>-M&&q[0]<W+M&&q[1]>-M&&q[1]<H+M;
       let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(far(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;far([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
-      if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat);svg+=tunnelLine(pathD(octi(pc,pn,true)),FLIGHTC,LW*.8)}
+      if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat),pp=octi(pc,pn,true),G=typeof getIn==='function'?getIn():null,dn=G&&G.done;
+        svg+=dn?`<path d="${pathD(pp)}" stroke="${FLIGHTC}" stroke-width="${(LW*.8).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:tunnelLine(pathD(pp),FLIGHTC,LW*.8);
+        // the way in, one tap away: beside the airport, on the side away from the city (its tag and the city's are on the other)
+        const vx=pn[0]-pc[0],vy=pn[1]-pc[1],vl=Math.hypot(vx,vy)||1,m=[pc[0]-vx/vl*26*MT,pc[1]-vy/vl*26*MT];
+        if(G&&on(pc[0],pc[1],0))html+=`<span class="rpill gipill" style="left:${m[0].toFixed(1)}px;top:${m[1].toFixed(1)}px" data-act="panel" data-p="getin" title="How to get from ${esc(G.ap)} into ${esc(G.c.name)}">${ic(dn&&dn.giMode==='didi'?'taxi':'train',12,2.4)}${dn?esc(giName(dn.giMode,G.c))+' · '+dn.t:'Way into '+esc(G.c.name)}</span>`}
       if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MT,o16=16*MS,h26=26*MT;
         svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
@@ -3110,7 +3121,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
-  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
+  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}else if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}
@@ -3542,7 +3553,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='0dd7b2df7d19';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
+  {const BUILD='924b5050de7e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:')return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -3635,7 +3646,11 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
       <div class="splrow"><span><b>${esc(c.name)}</b><small>${esc(cityWhen(c))}</small></span><span class="splsum"><b>${fmtN(tot)}</b><small>${c.nights?fmtN(tot/c.nights)+' a night':''}</small></span></div>
       ${tot?splBar(P,tot):''}</div></div>`;
     if(UI.fold[fk]){const S=stayEach(c);h+='<div class="spldays">';
-      if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
+      const GI=!c.travel&&typeof getIn==='function'?getIn():null;
+      if(GI&&GI.c===c){const dn=GI.done;h+=srow(2,{name:'From '+GI.ap,sub:dn?esc(dn.title.split(' · ')[0])+' · '+esc(fmtDay(GI.day,{weekday:'short',day:'numeric'}))+' '+dn.t+' · estimate':'not planned yet · you land '+GI.land,icn:dn&&dn.giMode==='didi'?'taxi':'train',each:dn?fmtN(eachCost(dn)):'',bar:'<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="getin">'+(dn?'Change':'Choose')+'</button></span>'});
+        const S=stayEach(c);h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
+        if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
+      else if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:#F3F4F6;color:#6b7280">Estimate</span>':'<span></span>'});
         h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(T.stayRate[c.country]||150000)+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
         if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
       for(let d=0;d<=c.nights;d++){if(c.travel&&d>1)break;const di=its.filter(i=>i.dOff===d);if(!di.length&&d===c.nights&&!c.travel)continue;const dk='d:'+(s+d);
@@ -3872,7 +3887,7 @@ function tripShape(){const st=cityStarts(),n=tripDays();const te=tripEach();
 // the day strip: days on a grey track, the chosen days under a white thumb; each city one joined colour line; names placed where they fit whole
 let SCRUBF=null;const scrubW=(t,px)=>{if(!SCRUBF){SCRUBF=document.createElement('canvas').getContext('2d')}SCRUBF.font=`600 ${px}px ${getComputedStyle(document.body).fontFamily}`;return SCRUBF.measureText(t).width};
 function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')return [UI.day,1];if(UI.scope==='city'){const c=cityOnDay(UI.day);return [st[c.id],c.nights+1]}if(UI.scope==='trip')return [1,n];return UI.win}
-function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1);if(UI.scope!=='trip')el.classList.toggle('now',d===UI.day)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
+function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;k.querySelectorAll('[data-nbd]').forEach(el=>{const d=+el.dataset.nbd;if(!el.querySelector('b'))el.classList.toggle('in',d>=s&&d<s+len)});$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1);if(UI.scope!=='trip')el.classList.toggle('now',d===UI.day)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
 const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
 const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 // phone: the strip can be wider than the screen (two fingers zoom it, one finger scrolls it); by default each day gets at least 34 px
@@ -3966,10 +3981,12 @@ function nightsBar(){const n=tripDays(),st=cityStarts(),cur=cityOnDay(UI.day),L=
     else{const ph=cityPhoto(c);h+=`<button class="nbs${k===1?' n1':''}${ph?'':' np'}${on}" style="grid-column:span ${k};--c:${c.color}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="nbcity" data-id="${c.id}" title="${esc(c.name)} · ${c.nights} night${c.nights===1?'':'s'}"><b>${esc(c.name)}</b><small>${c.nights} night${c.nights===1?'':'s'}</small></button>`}}
   let acc=0;sp.forEach(([c,k],j)=>{acc+=k;const nx=sp[j+1];if(!nx||T.cities[T.cities.indexOf(c)+1]!==nx[0])return;const ok=x=>(!x.travel||x.open)&&!x.fixed;if(!ok(c)||!ok(nx[0])||c.open&&nx[0].open||(c!==ns&&nx[0]!==ns))return;
     h+=`<span class="nbh" data-drag="rknob" data-id="${c.id}" style="left:calc((100% + 3px) * ${acc} / ${n} - 1.5px)" title="Drag to move a night between ${esc(c.open?'the open days':c.name)} and ${esc(nx[0].open?'the open days':nx[0].name)}"><i></i></span>`});
-  const [ws,wl]=UI.scope==='day'&&cur?[st[cur.id],cur.nights+1]:scrubWin();let tk='';
+  // the days in view sit in a white window on a grey track, as on the day strip: drag it to move, drag a grip to take more days
+  const [ws,wl]=scrubWin();let tk='';
   for(let d=1;d<=n;d++){const t=fmtDay(d,{day:'numeric'}),on=d===UI.day&&UI.scope!=='trip';
     tk+=`<button class="${on?'on':d>=ws&&d<ws+wl?'in':''}" data-act="goday" data-d="${d}" data-nbd="${d}" aria-label="${esc(fmtDay(d))}">${on?`<b>${t}</b>`:t}</button>`}
-  return `<div class="nbar" style="--n:${n}"><div class="nbsegs">${h}</div><div class="nbt">${tk}</div></div>`}
+  const win=UI.scope==='trip'?'':`<div class="sthumb" style="left:${(ws-1)/n*100}%;width:${wl/n*100}%"></div><div class="swin" style="left:${(ws-1)/n*100}%;width:${wl/n*100}%" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div>`;
+  return `<div class="nbar" style="--n:${n}"><div class="nbsegs">${h}</div><div class="nbt">${tk}${win}</div></div>`}
 // ---------- desktop day: the stops on an hour line ----------
 // Three bands on one hour scale: the line with each stop's icon and time, the cards as wide as they last, the hours.
 // Between two stops the walk or ride, then what is left of the gap as a dashed slot to fill.
@@ -4123,7 +4140,7 @@ function initItinDrag(){let D=null;
   document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin'))return;const kind=h.dataset.drag;if(e.pointerType==='touch'&&(kind==='item'||kind==='chip'||kind==='rz'))return;
     if(kind==='rz'||kind==='item'||kind==='chip'){const box=h.closest('[data-item]');const i=T.items.find(x=>x.id===box.dataset.item);if(!i)return;
       D={kind:kind==='rz'?'rz':'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:kind==='chip',left:box.offsetLeft,w:box.offsetWidth}}
-    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk').offsetWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:[UI.day,1])],CW}}
+    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk,.nbt').offsetWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:scrubWin())],CW}}
     else if(kind==='cmove'){const c=cityById(h.dataset.id);D={kind,c,bar:h,x0:e.clientX,y0:e.clientY,PX:h.offsetWidth/Math.max(c.nights,.5)+.0001,ax:null}}
     else if(kind==='nights'){e.stopPropagation();const c=cityById(h.dataset.id);D={kind,c,x0:e.clientX,n0:c.nights,PX:h.parentElement.offsetWidth/Math.max(c.nights,.5)}}
     if(D){e.preventDefault();h.setPointerCapture&&h.setPointerCapture(e.pointerId)}});
@@ -4154,7 +4171,7 @@ function initItinDrag(){let D=null;
         const tc=r&&cityById(r.dataset.cityRow);D.to=tc&&!tc.fixed&&tc!==D.c?tc:null;if(D.to)r.classList.add('dropt')}}
     else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
   document.addEventListener('pointerup',e=>{if(!D)return;if(D.kind==='move'&&D.moved&&D.raf){cancelAnimationFrame(D.raf);moveFrame()}const d=D;D=null;if(d.raf)cancelAnimationFrame(d.raf);const g=$('#gline');if(g)g.remove();const rp=window.RPEND;window.RPEND=0;if(rp)setTimeout(render,0);
-    if(!d.moved){if(d.box)d.box.classList.remove('lift');if(d.kind&&d.kind.startsWith('win')){const k=$('.swin')&&e.target.closest('.strk');if(k){const dd=Math.floor((e.clientX-k.getBoundingClientRect().left)/d.CW)+1;const el=k.querySelector(`.scd[data-d="${dd}"]`);el&&el.click()}}return}
+    if(!d.moved){if(d.box)d.box.classList.remove('lift');if(d.kind&&d.kind.startsWith('win')){const k=$('.swin')&&e.target.closest('.strk,.nbt');if(k){const dd=Math.floor((e.clientX-k.getBoundingClientRect().left)/d.CW)+1;const el=k.querySelector(`.scd[data-d="${dd}"],[data-nbd="${dd}"]`);el&&el.click()}}return}
     window.JUSTDRAG=Date.now();if(d.box)d.box.dataset.moved='1';
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'))||d.row;$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
@@ -5751,6 +5768,31 @@ Object.assign(ACT,{cityback:()=>{UI.cityView=null;if(UI.panel==='ride')UI.panel=
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dd;if(!k)return;const g=didiCfg();const v=e.target.value;
   if(k==='riders'){const n=parseInt(v);if(n>0)change(()=>g.riders=n);return}
   const m=v.match(/([\d.]+)\s*[–-]\s*([\d.]+)/)||v.match(/([\d.]+)/);if(!m)return;const a=+m[1],b=+(m[2]||m[1]);change(()=>g[k]=[Math.min(a,b),Math.max(a,b)])});
+
+// ---------- the way in from the airport ----------
+// A flight that lands at an airport that is not the first city's own (Haneda for Tokyo) leaves a dashed line on the map.
+// Its pill, the airport or Getting there in the sheet show the ways into the city with the same estimates as the rides
+// between stops (by distance), and one tap puts the ride on the day you land, 45 minutes after landing.
+const apShort=c=>{const a=AP.get(c);if(!a)return c;return a.name.replace(a.city,'').replace(/\b(International|Airport)\b/g,'').replace(/\s+/g,' ').trim()||c};
+function getIn(){const S=typeof standIn==='function'&&standIn();if(!S||!S.next||S.next.lat==null)return null;const c=S.next,A=mvArr(S.end);if(!A)return null;
+  const day=dayOfItem(S.end)+A.dp,at=Math.min((A.e%1440+1440)%1440+45,23*60+30);
+  const a={lat:S.lat,lon:S.lon},b={lat:c.lat,lon:c.lon,city:c.id,title:c.name},dist=km(a,b)*1.3;
+  const ways=['metro','didi'].map(m=>{const L={a,b,mode:m,dist,min:m==='metro'?dist/30*60+12:dist/24*60+4};return {m,L,co:legCost(L)}});
+  const done=T.items.find(i=>i.kind==='ride'&&i.apIn===S.ap&&i.city===c.id);
+  return {S,c,day,land:A.t,at,ways,done,ap:apShort(S.ap)}}
+const giName=(m,c)=>m==='metro'?(c.country==='Japan'?'Train and metro':'Metro'):(c.country==='Japan'?'Taxi':'DiDi');
+PANELS.getin=()=>{const G=getIn();if(!G)return phd('train',KIND.train.bg,KIND.train.fg,'The way in','')+`<div class="pbody"><div class="empty">${ic('plane',22)}<b>Every flight lands in a city of the trip</b>Nothing to plan from the airport.</div></div>`;
+  const when=fmtDay(G.day,{weekday:'short',day:'numeric',month:'short'});
+  return phd('train',KIND.train.bg,KIND.train.fg,esc(G.ap)+' → '+esc(G.c.name),'You land '+esc(when)+' at '+G.land)+`<div class="pbody">
+  <div class="sl">Ways into ${esc(G.c.name)} · about ${Math.round(G.ways[0].L.dist)} km</div><div class="plist2">${G.ways.map(w=>{const K=w.m==='metro'?KIND.train:KIND.ride,on=G.done&&G.done.giMode===w.m;
+    return `<div class="pres2"><span class="prow"><span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(w.m==='metro'?'train':'taxi',20,1.8)}</span><span class="ptx"><b>${giName(w.m,G.c)}</b><small>about ${Math.round(w.L.min)} min · ${esc(w.co.txt)} · estimate</small><em>${on?'On '+esc(fmtDay(G.day,{weekday:'short',day:'numeric'}))+' at '+G.done.t:'≈ '+fmtN(w.co.each)+' COP each'}</em></span></span><button class="pplus${on?' ok':''}" data-act="getinadd" data-m="${w.m}" aria-label="${on?'Added':'Put '+giName(w.m,G.c)+' on '+esc(when)}">${ic(on?'check':'plus',18,2.6)}</button></div>`}).join('')}</div>
+  <div class="hint keep">${ic('info',13)}<span>Estimates from the distance, as for the rides between stops. The + puts it on ${esc(when)} at ${toHHMM(G.at)}, 45 minutes after you land; check the fare before you go.</span></div></div>`};
+Object.assign(ACT,{getinadd:t=>{const G=getIn();if(!G)return;const w=G.ways.find(x=>x.m===t.dataset.m);if(!w)return;const co=w.co,nm=giName(w.m,G.c);
+  const it=newItem({kind:'ride',title:nm+' · '+G.ap+' → '+G.c.name,city:G.c.id,lat:G.c.lat,lon:G.c.lon,price:Math.round(co.cny),cur:co.cur,per:w.m==='metro'?'each':'total',
+    sub:Math.round(w.L.dist)+' km · about '+Math.round(w.L.min)+' min · estimate',t:toHHMM(G.at),dur:Math.round(w.L.min)});
+  it.apIn=G.S.ap;it.giMode=w.m;it.status='chosen';it.dOff=Math.max(0,G.day-cityStarts()[G.c.id]);
+  change(()=>{T.items=T.items.filter(i=>!(i.kind==='ride'&&i.apIn===G.S.ap&&i.city===G.c.id));T.items.push(it)},{text:'planned the way in from '+G.ap,ref:it.id});
+  toast(nm+' on '+fmtDay(G.day,{weekday:'short',day:'numeric'})+' at '+it.t,true)}});
 
 // ===== share.js =====
 // ---------- sharing without a server: a link with the plan inside, or a file ----------
