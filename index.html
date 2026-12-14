@@ -3677,7 +3677,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='1a20d3923cd4';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='0bf288cd8f82';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -6031,6 +6031,12 @@ function trackGone(){if(!SYNC.prev){SYNC.prev=syncIds(T);return}const now=syncId
   SYNC.prev.forEach(id=>{if(!now.has(id))T.gone[id]=t});now.forEach(id=>{if(T.gone[id]>0)T.gone[id]=-t});SYNC.prev=now}
 function syncSig(k,x){return k==='items'?[x.kind,x.title,x.city,x.dOff,x.t].join('|'):k==='todos'?[x.g,x.title].join('|'):null}
 // which copy of one thing wins: its own edit time when both have one, else the copy of the trip saved last
+// true when this copy holds an edit the server's copy lacks: a newer edit time, or a thing the server never had and nobody
+// deleted. A phone that finds this after a pull sends its copy again, so an edit overwritten by an older copy comes back.
+function newerHere(o){if(!o||!Array.isArray(o.items))return false;const g=o.gone||{};
+  for(const k of SYNC_LISTS){const by=new Map((o[k]||[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
+    for(const x of T[k]||[]){if(!x||!x.id)continue;const m=by.get(x.id);if(m?(x.u||0)>(m.u||0):!(g[x.id]>0))return true}}
+  for(const k of STAMP_KEYS)if(((T.fu||{})[k]||0)>((o.fu||{})[k]||0))return true;return false}
 const winsU=(x,m,newer)=>(x.u||m.u)?(x.u||0)>(m.u||0):newer;
 const winsK=(o,k,newer)=>{const a=(o.fu||{})[k],b=(T.fu||{})[k];return (a||b)?(a||0)>(b||0):newer};
 function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
@@ -6092,14 +6098,16 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   // returns true when this phone has something the server lacks
   async pull(){if(!navigator.onLine)return false;SYNC.at=Date.now();try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
-      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(!SYNC.busy&&!T.seed&&newerHere(j[0].data))SYNC.push();if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
   readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
-  async flush(skipPull){if(!navigator.onLine||SYNC.busy||SYNC.readOnly())return;SYNC.busy=true;
-    try{if(!skipPull)await SYNC.pull();const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
-      if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true;RT.nudge()}catch(e){SYNC.ok=false}finally{SYNC.busy=false}}};
+  // never sends without first taking the server's copy in: a failed read sends nothing (a copy that missed others' edits would
+  // overwrite them). A save while a send is under way goes out right after it, not never.
+  async flush(skipPull){if(!navigator.onLine||SYNC.readOnly())return;if(SYNC.busy){SYNC.again=1;return}SYNC.busy=true;SYNC.again=0;
+    try{if(!skipPull){await SYNC.pull();if(!SYNC.ok)return}const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
+      if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true;RT.nudge()}catch(e){SYNC.ok=false}finally{SYNC.busy=false;if(SYNC.again){SYNC.again=0;SYNC.push()}}}};
 
 // ===== inbox.js =====
 // ---------- Inbox: links and videos shared in, the places found in them, and tips from people who know the cities ----------

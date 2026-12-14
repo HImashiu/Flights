@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm');const root=process.argv[2]||require("pat
 function phone(name){const store={};const ctx={console,Date,Math,JSON,Map,Set,Object,Array,String,Number,isNaN,Intl,setTimeout:()=>0,clearTimeout(){},setInterval(){},
   localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},location:{hash:'',pathname:'/'},navigator:{onLine:true},document:{},
   STATIONS:[],FARES:[],ETA:{},ICONS:{},ACT:{},toast(){},render(){},addEventListener(){}};vm.createContext(ctx);
-  const src=['core','share'].map(f=>fs.readFileSync(root+'/src/app/'+f+'.js','utf8')).join('\n')+'\n;this.api={get T(){return T},set T(v){T=v},load,change,syncMerge,lean,SYNC};';
+  const src=['core','share'].map(f=>fs.readFileSync(root+'/src/app/'+f+'.js','utf8')).join('\n')+'\n;this.api={get T(){return T},set T(v){T=v},load,change,syncMerge,lean,SYNC,newerHere};';
   vm.runInContext(src,ctx);ctx.api.load();ctx.api.SYNC.on=true;return ctx.api}
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 const wait=ms=>{const e=Date.now()+ms;while(Date.now()<e);};
@@ -61,4 +61,10 @@ ok(!A.T.routes.P1.cs.some(c=>c.n==='Chengdu')&&!B.T.routes.P1.cs.some(c=>c.n==='
 // a plan deleted on one phone does not come back from the other
 wait(5);A.change(()=>{const r={...A.T.routes};delete r.P2;A.T.routes=r});push(A);wait(5);B.change(()=>{B.T.routes.P1.cs[0].k=2});push(B);push(A);
 ok(!A.T.routes.P2&&!B.T.routes.P2&&A.T.routes.P1.cs[0].k===2,'a deleted plan stays deleted while the other phone keeps editing');
+// an older copy overwrote the server: the phone that holds the newer edit sees it must send it again; once sent, nobody is ahead
+{let srv=JSON.parse(JSON.stringify(A.lean(A.T)));B.syncMerge(srv);wait(5);A.change(()=>{A.T.items.find(i=>i.id===X).title='A, after B'});
+  const stale=JSON.parse(JSON.stringify(B.lean(B.T)));A.syncMerge(stale);
+  ok(A.newerHere(stale)&&A.T.items.find(i=>i.id===X).title==='A, after B','a phone sees when the server lost its newer edit, and keeps it');
+  srv=JSON.parse(JSON.stringify(A.lean(A.T)));B.syncMerge(srv);
+  ok(!A.newerHere(srv)&&!B.newerHere(srv)&&B.T.items.find(i=>i.id===X).title==='A, after B','after sending, the edit is on both phones and neither is ahead');}
 process.exit(fails?1:0);
