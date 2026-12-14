@@ -1505,5 +1505,152 @@
 "io": "dish",
 "sub": "tea",
 "src": "https://www.openstreetmap.org/node/7835374099"
+},
+{
+"id": "zhangjiajie-72-wonder-tower",
+"c": "zhangjiajie",
+"k": "sight",
+"n": "72 Wonder Tower",
+"wt": null,
+"a": null,
+"ll": [
+29.14851,
+110.45023
+],
+"y": "",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/0103x12000lgqckyt5EE5.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"src": "https://www.trip.com/travel-guide/attraction/zhangjiajie/72-wonder-tower-135452452"
+},
+{
+"id": "zhangjiajie-wulingyuan",
+"c": "zhangjiajie",
+"k": "nature",
+"n": "Wulingyuan",
+"wt": null,
+"a": null,
+"ll": [
+29.35668,
+110.46459
+],
+"y": "",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/0103q120009h4fu0eDEA5.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"src": "https://www.trip.com/travel-guide/attraction/zhangjiajie/wulingyuan-91732"
+},
+{
+"id": "zhangjiajie-zhangjiajie-charming-xiangxi-show",
+"c": "zhangjiajie",
+"k": "exp",
+"n": "Zhangjiajie Charming Xiangxi Show",
+"wt": null,
+"a": null,
+"ll": [
+29.34735,
+110.53757
+],
+"y": "",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/35061b000001azi3p1115.png",
+"ib": "Trip.com",
+"sw": 1,
+"src": "https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-charming-xiangxi-show-18090315"
+},
+{
+"id": "zhangjiajie-avatar-hallelujah-mountain",
+"c": "zhangjiajie",
+"k": "nature",
+"n": "Avatar Hallelujah Mountain",
+"wt": null,
+"a": null,
+"ll": [
+29.34519,
+110.43722
+],
+"y": "Mountain in People's Republic of China",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Wulingyuan_3.jpg/500px-Wulingyuan_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "John Philip",
+"sw": 1,
+"src": "https://www.wikidata.org/entity/Q15925953",
+"zh": "阿凡达-哈利路亚山"
+},
+{
+"id": "zhangjiajie-yuhuangdong-grottoes",
+"c": "zhangjiajie",
+"k": "sight",
+"n": "Yuhuangdong Grottoes",
+"wt": null,
+"a": null,
+"ll": [
+29.12975,
+110.39782
+],
+"y": "Taoist stone sculptures on Makong Mountain, Hunan Province, China",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Yuhuangdong_Grottoes.jpg/500px-Yuhuangdong_Grottoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Chlich",
+"sw": 1,
+"src": "https://www.wikidata.org/entity/Q24837320",
+"zh": "玉皇洞石窟"
+},
+{
+"id": "zhangjiajie-tianmenshan-temple",
+"c": "zhangjiajie",
+"k": "temple",
+"n": "Tianmenshan Temple",
+"wt": null,
+"a": null,
+"ll": [
+29.0407,
+110.4778
+],
+"y": "Buddhist temple in China",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Tian_Men_Shan_Temple_2.jpg/500px-Tian_Men_Shan_Temple_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "huangdan2060",
+"sw": 1,
+"src": "https://www.wikidata.org/entity/Q10940810",
+"zh": "天门山寺"
+},
+{
+"id": "zhangjiajie-zhangjiajie-unesco-global-geopark",
+"c": "zhangjiajie",
+"k": "nature",
+"n": "Zhangjiajie UNESCO Global Geopark",
+"wt": null,
+"a": null,
+"ll": [
+29.31389,
+110.44
+],
+"y": "UNESCO Global Geopark in China",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Zhangjiajie_Park_V_%2830262380606%29.jpg/500px-Zhangjiajie_Park_V_%2830262380606%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Ludger Heide",
+"sw": 1,
+"src": "https://www.wikidata.org/entity/Q119289967"
+},
+{
+"id": "zhangjiajie-tianmen-mountain-cable-car",
+"c": "zhangjiajie",
+"k": "sight",
+"n": "Tianmen Mountain Cable Car",
+"wt": null,
+"a": null,
+"ll": [
+29.05058,
+110.47576
+],
+"y": "Aerial tramway in China",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/China_IMG_3073_%2828997388374%29.jpg/500px-China_IMG_3073_%2828997388374%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Kuruman from Tokyo, Japan",
+"sw": 1,
+"src": "https://www.wikidata.org/entity/Q123506920"
 }
 ]
