@@ -289,6 +289,14 @@ svg{display:block}
 .nbt button.in{color:var(--ink)}.nbt button:hover{background:var(--bg-muted)}
 .nbt button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--fw-bold)}
 .nbt button.drop{background:var(--accent-tint);color:var(--accent-ink)}
+/* the days in view: a white card sitting in the track like a segmented control, its grips inside its ends */
+.nbt{height:32px}
+.nbt .sthumb::before{inset:2px;border-radius:var(--r-sm);background:var(--bg);box-shadow:var(--sh-1)}
+.nbt .sthumb.drag::before{box-shadow:var(--sh-2)}
+.nbt .swin .sh.l,.nbt .swin .sh.r{top:50%;height:12px;margin-top:-6px;width:2px;border-radius:var(--r-pill);background:var(--line-strong);transition:background var(--dur-1) var(--ease)}
+.nbt .swin .sh.l{left:6px}.nbt .swin .sh.r{right:6px}
+.nbt:hover .swin .sh.l,.nbt:hover .swin .sh.r,.nbt .swin.drag .sh.l,.nbt .swin.drag .sh.r{background:var(--faint)}
+.nbt button b{width:20px;height:20px}
 /* Route plan: cities and nights without dates. Its card sits in No date yet; its editor is the Route sheet,
    with the route bar's segments laid over the open days (a column a night) */
 .rplan{--c:var(--ink)}

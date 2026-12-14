@@ -58,7 +58,7 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
     const P=cityParts(c),tot=P.stays+P.food+P.todo,ph=cityPhoto(c),its=T.items.filter(i=>i.city===c.id);
     h+=`<div class="splstop" style="--c:${c.color}"><i class="spldot"></i><div class="splcard${UI.fold[fk]?' on':''}" data-act="fold" data-k="${fk}" role="button" aria-expanded="${!!UI.fold[fk]}">
       <em class="splph" style="${ph?`background-image:url('${esc(ph)}')`:''}"></em>
-      <div class="splrow"><span><b>${esc(c.name)}</b><small>${esc(cityWhen(c))}</small></span><span class="splsum"><b>${fmtN(tot)}</b><small>${c.nights?fmtN(tot/c.nights)+' a night':''}</small></span></div>
+      <div class="splrow"><span><b>${esc(cName(c))}</b><small>${esc(cityWhen(c))}</small></span><span class="splsum"><b>${fmtN(tot)}</b><small>${c.nights?fmtN(tot/c.nights)+' a night':''}</small></span></div>
       ${tot?splBar(P,tot):''}</div></div>`;
     if(UI.fold[fk]){const S=stayEach(c);h+='<div class="spldays">';
       const GI=!c.travel&&typeof getIn==='function'?getIn():null;
@@ -206,7 +206,7 @@ function lkCityHead(c,s,e,its){const n=tripDays();const own=!c.travel&&!c.open&&
   const dates=esc(fmtDay(s,{weekday:'short',day:'numeric'}))+(e>s?' – '+esc(fmtDay(e,{weekday:'short',day:'numeric',month:'short'})):' '+esc(fmtDay(s,{month:'short'})));
   const act=c.open?`data-act="cityday" data-d="${s}"`:c.travel&&!c.fixed?`data-act="goday" data-d="${s}"`:`data-act="citycard" data-id="${c.id}" data-d="${s}"`;
   return `<div class="lkch" style="--c:${c.color};--n:${n}" ${act}>${c.travel?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',13,2.2)}</span>`:c.open?`<span class="rnd" style="--c:#D1D5DB"></span>`:`<span class="rnd" style="--c:${c.color}"></span>`}
-    <div class="rtx"><b>${c.open?'Open days':esc(c.name)}</b><small>${dates}${c.nights&&!c.travel?' · '+c.nights+' night'+(c.nights>1?'s':''):''}</small></div>
+    <div class="rtx"><b>${c.open?'Open days':esc(cName(c))}</b><small>${dates}${c.nights&&!c.travel?' · '+c.nights+' night'+(c.nights>1?'s':''):''}</small></div>
     ${tot||np?`<span class="lkctot"><b>${tot?fmtN(tot):''}</b>${np?`<small>${np} to price</small>`:''}</span>`:''}
     ${c.travel?'':`<div class="rtl"><span class="gbar" style="left:${(s-1)/n*100}%;width:${(e-s+1)/n*100}%;--c:${c.color}"></span></div>`}</div>`}
 function look4(){const H=lkHead();const n=tripDays();const st=cityStarts();let b='';
