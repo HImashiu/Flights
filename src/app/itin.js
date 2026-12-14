@@ -469,7 +469,7 @@ function ihClamp(h){return Math.round(clamp(h,200,ihMax()))}
 UI.ih=+localStorage.ih||0;
 function ihFit(){if(innerWidth<=820||!MAP.el)return;const el=$('#itin');if(!el||el.classList.contains('hide'))return;const sh=el.offsetHeight+16;
   const cs=T.cities.filter(c=>!c.travel&&c.lat!=null).map(c=>[c.lon,c.lat]);let pts=cs;
-  if(!pts.length){const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i));pts=[...new Set(o.flatMap(i=>[i.from,i.to]))].filter(a=>APLL[a]&&a!=='BOG').map(a=>APLL[a])}
+  if(!pts.length){const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i));pts=[...new Set(o.flatMap(i=>[i.from,i.to]))].filter(a=>apLL(a)&&a!=='BOG').map(a=>apLL(a))}
   if(!pts.length)return;const r=MAP.el.getBoundingClientRect(),vis=pts.some(p=>{const [x,y]=scr(p[0],p[1]);return x>0&&x<r.width&&y>0&&y<r.height-sh});if(vis)return;
   const W0=256*Math.pow(2,MAP.z);if(pts.length===1){const [x,y]=wxy(pts[0][0],pts[0][1]);const z=clamp(MAP.z,3,8),W=256*Math.pow(2,z);camTo(z,x,y+(sh/2)/W);return}
   fitMap(pts);const W=256*Math.pow(2,MAP.z);MAP.cy+=(sh/2)/W;drawMap()}

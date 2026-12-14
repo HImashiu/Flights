@@ -118,6 +118,8 @@ function routeLegs(){ // consecutive cities, with the move that joins them
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 let LW=8,VMID=0;
 const APLL={BOG:[-74.15,4.70],MAD:[-3.57,40.49],PEK:[116.60,40.08],PVG:[121.80,31.14],NRT:[140.39,35.77],HND:[139.78,35.55],KIX:[135.24,34.43],ICN:[126.45,37.46],DOH:[51.61,25.27],IST:[28.75,41.26],DXB:[55.36,25.25],AMS:[4.76,52.31],CDG:[2.55,49.01],FRA:[8.56,50.04],LHR:[-0.45,51.47],MEX:[-99.07,19.44],LAX:[-118.41,33.94],SFO:[-122.38,37.62],YVR:[-123.18,49.19],DFW:[-97.04,32.90],JFK:[-73.78,40.64],IAH:[-95.34,29.98],PTY:[-79.38,9.07],CAN:[113.30,23.39],HKG:[113.92,22.31],TFU:[104.44,30.32],CKG:[106.64,29.72]};const PB=3.4,PG=2.6,TRAINC='#EB5A1E',FLIGHTC='#2F64E0',SEAC='#0E7490',INK='#1E1E24';
+// an airport's [lon, lat]: the short list first, else the full airport list (a layover like Toronto is only there)
+const apLL=a=>APLL[a]||(typeof AP!=='undefined'&&AP.get(a)&&AP.get(a).lat!=null?[AP.get(a).lon,AP.get(a).lat]:null);
 const PLANE='M15 0C15 -1.2 13.8 -1.7 12.4 -1.7L4 -1.7L-3.2 -11.6C-3.5 -12.1 -4 -12.3 -4.6 -12.3L-6.4 -12.3L-2.4 -1.7L-9.2 -1.7L-11.8 -5.4C-12 -5.7 -12.3 -5.8 -12.6 -5.8L-14 -5.8L-12.6 0L-14 5.8L-12.6 5.8C-12.3 5.8 -12 5.7 -11.8 5.4L-9.2 1.7L-2.4 1.7L-6.4 12.3L-4.6 12.3C-4 12.3 -3.5 12.1 -3.2 11.6L4 1.7L12.4 1.7C13.8 1.7 15 1.2 15 0Z';
 // the vehicle drawn nose to the right at the origin; its length behind and ahead, for the gap in the line
 function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4:5.2);
@@ -202,9 +204,9 @@ function arc(p,q,bend=.18){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],
 const mapHidden=()=>innerWidth<=820&&UI.tab&&UI.tab!=='map'&&UI.tab!=='explore';
 // no city planned yet: the way in ends at the airport of its last flight, marked like a station
 function standIn(){const fc=T.cities.find(c=>!c.travel&&c.lat!=null);const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i)).sort((p,q)=>(p.dOff||0)-(q.dOff||0)||(p.dayShift||0)-(q.dayShift||0)),ap=o.length?o[o.length-1].to:null;
-  if(!ap||!APLL[ap]||ap==='BOG')return null;if(fc&&(CITY_AP[fc.name]||CITY_AP[fc.name.split(' · ')[0]])===ap)return null;
+  if(!ap||!apLL(ap)||ap==='BOG')return null;if(fc&&(CITY_AP[fc.name]||CITY_AP[fc.name.split(' · ')[0]])===ap)return null;
   // the flight lands somewhere that is not the first city of the plan: it ends at its airport, and a dashed line waits for the way on
-  return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:APLL[ap][0],lat:APLL[ap][1],ap,end:o[o.length-1],next:fc||null}}
+  return {name:Object.keys(CITY_AP).find(k=>CITY_AP[k]===ap)||ap,lon:apLL(ap)[0],lat:apLL(ap)[1],ap,end:o[o.length-1],next:fc||null}}
 // render() redraws the map only when something it shows changed: the trip's places and lines, what is selected or
 // hovered, the camera and the window. Any other call (panning, zooming, data arriving) draws and forgets the key.
 // (the trip sheet's tab and folds never show on the map; no layout reads here, they would force one on every render)
@@ -250,8 +252,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
       const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=c.ap||CITY_AP[c.name]||'';
       let aps=its.length?[its[0].from,...its.flatMap(i=>[...(i.stops||[]).map(x=>x.ap),i.to])]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
-      aps=aps.filter((a,i)=>APLL[a]&&a!==cap&&aps.indexOf(a)===i);
-      let lon=c.lon;const chain=[pc];for(const a of aps.reverse()){let l=APLL[a][0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,APLL[a][1]))}
+      aps=aps.filter((a,i)=>apLL(a)&&a!==cap&&aps.indexOf(a)===i);
+      // the line starts where the flights start: a flight home that leaves from another city (Beijing, while the trip ends in Tokyo) is drawn from there, with no made-up leg to it
+      aps.reverse();let lon=c.lon,p0=pc;{const ea=its.length?(side==='r'?its[0].from:its[its.length-1].to):null,o=ea&&aps[0]===ea&&aps.length>1&&apLL(ea);if(o&&km({lat:c.lat,lon:c.lon},{lat:o[1],lon:o[0]})>150){let l=o[0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;p0=scr(l,o[1]);aps.shift()}}
+      const chain=[p0];for(const a of aps){const ll=apLL(a);let l=ll[0];while(l-lon>180)l-=360;while(lon-l>180)l+=360;lon=l;chain.push(scr(l,ll[1]))}
       let P=[];for(let k=1;k<chain.length;k++){const seg=octi(chain[k-1],chain[k],false,40);P=P.concat(k>1?seg.slice(1):seg)}
       // keep what is on screen and a screen beyond each edge, so dragging the map never shows where the line was cut
       const inn=q=>q[0]>-60&&q[0]<W+60&&q[1]>-60&&q[1]<H+60,bogOn=inn(P[P.length-1])&&on(P[P.length-1][0],P[P.length-1][1]);
