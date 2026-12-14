@@ -247,7 +247,16 @@ function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.it
   if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
 const isMove=i=>i.kind==='train'||i.kind==='flight';
-function legInto(c){const its=T.items.filter(i=>isMove(i)&&i.city===c.id&&inPlan(i));
+// A train or flight is filed under the city it leaves from (it is on that city's last day), but it is the way INTO
+// the city it goes to: Tokyo → Osaka is how you reach Osaka. So each move counts for the first city at or after
+// the one it is filed under whose name matches where it goes (its station or airport, else the end of its title).
+// The flights out and home stay with their travel days.
+function moveDest(i){const S=typeof STA!=='undefined'&&STA.get&&STA.get(i.to),A=typeof AP!=='undefined'&&AP.get(i.to);
+  return [S&&S.city,A&&A.city,String(i.title||'').split(/\s*→\s*/).pop()].filter(Boolean).map(x=>x.split(/[ (]/)[0].toLowerCase())}
+function moveLegCity(i){const c0=cityById(i.city);if(!c0||c0.travel)return i.city;const ds=moveDest(i);if(!ds.length)return i.city;
+  const hit=x=>x.name.split(' · ').some(n=>{n=n.toLowerCase();return ds.some(d=>d===n||d.startsWith(n)||n.startsWith(d))});
+  if(hit(c0))return i.city;const k=T.cities.indexOf(c0),m=T.cities.slice(k+1).find(x=>!x.travel&&!x.open&&hit(x));return m?m.id:i.city}
+function legInto(c){const its=T.items.filter(i=>isMove(i)&&inPlan(i)&&moveLegCity(i)===c.id);
   if(its.length){const pr=its.filter(i=>i.price!=null&&i.price!=='');const v=pr.reduce((s,i)=>s+(eachCost(i)||0),0);
     if(pr.length)return {v,items:its,label:its.map(i=>i.title).join(' + '),min:its.reduce((s,i)=>s+(i.dur||0),0),est:false,mode:its[0].kind};
     const CS=T.cities.filter(x=>!x.open),prev=CS[CS.indexOf(c)-1];const f=prev&&!prev.travel&&!c.travel&&refFare(prev,c);
