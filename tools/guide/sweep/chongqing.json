@@ -881,7 +881,7 @@
 {
 "id": "chongqing-chongqing-science-and-technology-museum",
 "c": "chongqing",
-"k": "museum",
+"k": "tech",
 "n": "Chongqing Science and Technology Museum",
 "wt": null,
 "a": "Liangjiang New Area",
@@ -4373,5 +4373,24 @@
 "io": "dish",
 "sub": "hot pot",
 "src": "https://www.openstreetmap.org/way/1301041881"
+},
+{
+"id": "chongqing-red-star-pavilion",
+"c": "chongqing",
+"k": "view",
+"n": "Red Star Pavilion",
+"wt": null,
+"a": "Yuzhong",
+"ll": [
+29.55618,
+106.55286
+],
+"y": "Hilltop pavilion in Pipa Mountain Park with a free, wide night view over the Yuzhong skyline and the rivers.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/%E6%9E%87%E6%9D%B7%E5%B1%B1%E7%BA%A2%E6%98%9F%E4%BA%AD.jpg/500px-%E6%9E%87%E6%9D%B7%E5%B1%B1%E7%BA%A2%E6%98%9F%E4%BA%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "虹色分子",
+"sw": 1,
+"zh": "红星亭",
+"src": "https://joujoutravels.com/chongqing-at-night/"
 }
 ]

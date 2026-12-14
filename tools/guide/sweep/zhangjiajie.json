@@ -1040,7 +1040,7 @@
 {
 "id": "zhangjiajie-bailong-elevator",
 "c": "zhangjiajie",
-"k": "exp",
+"k": "tech",
 "n": "Bailong Elevator",
 "wt": null,
 "a": "Zhangjiajie National Forest Park",
@@ -1652,5 +1652,152 @@
 "ib": "Kuruman from Tokyo, Japan",
 "sw": 1,
 "src": "https://www.wikidata.org/entity/Q123506920"
+},
+{
+"id": "zhangjiajie-helong-park",
+"c": "zhangjiajie",
+"k": "sight",
+"n": "Helong Park",
+"wt": null,
+"a": "Wulingyuan",
+"ll": [
+29.38206,
+110.48786
+],
+"y": "Memorial park to Marshal He Long below Tianzi Mountain: bronze statue, weapons museum and stele forest. Free with the forest park ticket.",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/0101t12000o3yxiwg0472.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"zh": "贺龙公园",
+"src": "https://www.advantour.com/china/zhangjiajie/he-long-park.htm",
+"pr": 0,
+"pc": "CNY",
+"ps": "https://www.advantour.com/china/zhangjiajie/he-long-park.htm",
+"pn": "entry, included in forest park ticket"
+},
+{
+"id": "zhangjiajie-zhangjiajie-museum",
+"c": "zhangjiajie",
+"k": "museum",
+"n": "Zhangjiajie Museum",
+"wt": null,
+"a": "Yongding",
+"ll": [
+29.13509,
+110.44972
+],
+"y": "City museum in the Dayong area, in the same building as the geological museum.",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/0104t12000izmxk6dCAE3.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"zh": "张家界博物馆",
+"src": "https://uk.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-museum-38439722"
+},
+{
+"id": "zhangjiajie-zhangjiajie-world-geopark-museum",
+"c": "zhangjiajie",
+"k": "museum",
+"n": "Zhangjiajie World Geopark Museum",
+"wt": null,
+"a": "Yongding",
+"ll": [
+29.34572,
+110.46649
+],
+"y": "Geology museum explaining the sandstone pillar landscape of Wulingyuan and the wider geopark.",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/0103f120005543lc771C2.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"zh": "张家界世界地质公园博物馆",
+"src": "https://uk.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-shijie-dizhi-park-museum-13376664"
+},
+{
+"id": "zhangjiajie-tianmen-mountain-glass-skywalk",
+"c": "zhangjiajie",
+"k": "exp",
+"n": "Tianmen Mountain Glass Skywalk",
+"wt": null,
+"a": "Tianmen Mountain",
+"ll": [
+29.04967,
+110.47378
+],
+"y": "Glass-floored path clinging to Coiling Dragon Cliff near the summit; shoe covers are required.",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/0106k12000ljld47dF35E.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"zh": "天门山玻璃栈道",
+"src": "https://uk.trip.com/travel-guide/city/tianmen-mountain-glass-walkway-20940931/"
+},
+{
+"id": "zhangjiajie-qixing-mountain-via-ferrata",
+"c": "zhangjiajie",
+"k": "exp",
+"n": "Qixing Mountain Via Ferrata",
+"wt": null,
+"a": "Zhangjiajie",
+"ll": [
+29.02486,
+110.46171
+],
+"y": "Guided via ferrata climb on Qixing Mountain, for adventure seekers.",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/1lo6112000hb850ryD508.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"zh": "七星山飞拉达",
+"src": "https://uk.trip.com/toplist/tripbest/zhangjiajie-best-things-to-do-100001412809"
+},
+{
+"id": "zhangjiajie-dayong-ancient-city",
+"c": "zhangjiajie",
+"k": "night",
+"n": "Dayong Ancient City",
+"wt": null,
+"a": "Yongding",
+"ll": [
+29.12318,
+110.48016
+],
+"y": "Rebuilt old town beside 72 Wonder Tower with an immersive evening show and Haoliu Street variety show; free to enter.",
+"p": null,
+"img": "https://ak-d.tripcdn.com/images/1lo1j12000t19hoky3816.jpg",
+"ib": "Trip.com",
+"sw": 1,
+"zh": "大庸古城",
+"src": "https://uk.trip.com/toplist/tripbest/zhangjiajie-best-nightspots-10070000023141/",
+"pr": 0,
+"pc": "CNY",
+"ps": "https://uk.trip.com/travel-guide/attraction/zhangjiajie/dayong-ancient-city-154241280",
+"pn": "entry"
+},
+{
+"id": "zhangjiajie-gongpopo-tujia-kitchen",
+"c": "zhangjiajie",
+"k": "food",
+"n": "Gongpopo Tujia Kitchen",
+"wt": null,
+"a": "Yongding",
+"ll": [
+29.38801,
+111.13447
+],
+"y": "Home-style Tujia kitchen near the Tianmen Mountain cable car.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Philippine_Food.jpg/500px-Philippine_Food.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Philippine Department of Tourism",
+"sw": 1,
+"zh": "龚婆婆土厨",
+"sub": "Stewed pig's feet in clay pot",
+"src": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+"io": "dish",
+"pr": 51,
+"pc": "CNY",
+"ps": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+"pn": "per person"
 }
 ]

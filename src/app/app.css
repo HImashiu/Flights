@@ -1858,6 +1858,16 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 /* a guide price's note and source, under the place's photos */
 .gsrc{display:flex;flex-direction:column;gap:2px;margin:var(--sp-2) 0;font-size:var(--fs-12);color:var(--muted)}.gsrc span{color:var(--ink-2)}.gsrc.shut b{display:flex;align-items:center;gap:var(--sp-1);color:var(--bad-ink)}.gmeta .shut{color:var(--bad-ink)}
 .gsrc a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+/* a brand's price list and its stores: one quiet well, a row each, the price on the right with what it is in our money */
+.gshop{list-style:none;margin:var(--sp-2) 0;padding:0;border-radius:var(--r-md);background:var(--bg-subtle)}
+.gshop li+li{border-top:1px solid var(--line-soft)}
+.gshop a,.gshop button{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:44px;padding:var(--sp-2) var(--sp-3);border:0;background:none;text-align:left;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer}
+.gshop span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:var(--fs-13);font-weight:var(--fw-semibold)}
+.gshop b{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--fs-13);font-weight:var(--fw-bold);white-space:nowrap}
+.gshop small{font-size:var(--fs-11);font-weight:var(--fw-regular);color:var(--muted)}
+.gshop svg{flex:none;color:var(--muted)}
+.gsl{margin-top:var(--sp-4)}
+.gtob{margin-top:var(--sp-3);height:40px}.gtob svg:last-child{margin-left:var(--sp-1);color:var(--muted)}
 .gmeta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--muted)}.gmeta i{font-style:normal;font-weight:var(--fw-bold)}.gmeta .gpr{color:var(--ink)}
 /* discovery on a place card: a small row of the same tags as the place view */
 .gcb .xtags{margin-top:var(--sp-1);gap:4px}.gcb .xtags span{height:22px;padding:0 8px;font-size:var(--fs-11);gap:4px}

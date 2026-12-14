@@ -1013,7 +1013,7 @@
  {
   "id": "shanghai-shanghai-science-and-technology-museum",
   "c": "shanghai",
-  "k": "museum",
+  "k": "tech",
   "n": "Shanghai Science and Technology Museum",
   "wt": null,
   "a": "Pudong",
@@ -1319,7 +1319,7 @@
  {
   "id": "shanghai-shanghai-railway-museum",
   "c": "shanghai",
-  "k": "museum",
+  "k": "tech",
   "n": "Shanghai Railway Museum",
   "wt": null,
   "a": "Zhabei",
@@ -1741,7 +1741,7 @@
  {
   "id": "shanghai-shanghai-auto-museum",
   "c": "shanghai",
-  "k": "museum",
+  "k": "tech",
   "n": "Shanghai Auto Museum",
   "wt": null,
   "a": "Jiading",
@@ -2755,7 +2755,7 @@
  {
   "id": "shanghai-shanghai-astronomy-museum",
   "c": "shanghai",
-  "k": "museum",
+  "k": "tech",
   "n": "Shanghai Astronomy Museum",
   "wt": null,
   "a": "Lingang, Pudong",
@@ -3679,5 +3679,24 @@
   "tier": "mid-range",
   "src": "https://uk.trip.com/hot/hotels-in-shanghai",
   "book": "https://uk.trip.com/hotels/shanghai-hotel-detail-106876528/the-treasury-hotel/"
+ },
+ {
+  "id": "shanghai-jiangwan-stadium",
+  "c": "shanghai",
+  "k": "gem",
+  "n": "Jiangwan Stadium",
+  "wt": null,
+  "a": "Yangpu",
+  "ll": [
+   31.30502,
+   121.50994
+  ],
+  "y": "Old stadium where you can sit in the empty stands, a quiet oddity.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/A_picture_from_China_every_day_222.jpg/500px-A_picture_from_China_every_day_222.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Carsten Ullrich from Shanghai, China",
+  "sw": 1,
+  "zh": "江湾体育场",
+  "src": "https://jaapgrolleman.com/my-favorite-places-in-shanghai"
  }
 ]

@@ -359,7 +359,7 @@
  {
   "id": "shenzhen-seg-plaza",
   "c": "shenzhen",
-  "k": "shop",
+  "k": "tech",
   "n": "SEG Plaza",
   "wt": null,
   "a": "Center",
@@ -1469,7 +1469,7 @@
  {
   "id": "shenzhen-shenzhen-science-technology-museum",
   "c": "shenzhen",
-  "k": "museum",
+  "k": "tech",
   "n": "Shenzhen Science & Technology Museum",
   "wt": null,
   "a": "Guangming",
@@ -2442,5 +2442,81 @@
   "pc": "CNY",
   "ps": "https://www.booking.com/luxury/city/cn/shenzhen.html?aid=337891",
   "pn": "night · From US$165.90 x7.2 (Booking)"
+ },
+ {
+  "id": "shenzhen-tencent-seafront-towers",
+  "c": "shenzhen",
+  "k": "sight",
+  "n": "Tencent Seafront Towers",
+  "wt": null,
+  "a": "Nanshan (Houhai)",
+  "ll": [
+   22.5255,
+   113.9305
+  ],
+  "y": "Twin towers of Tencent's headquarters joined by sky bridges; exterior only, pair with a walk in Shenzhen Bay Park.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Tencent_binghai_building202012.jpg/500px-Tencent_binghai_building202012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Charlie fong",
+  "sw": 1,
+  "zh": "腾讯滨海大厦",
+  "src": "https://www.nomadotravel.app/en/guides/shenzhen-hidden-gems"
+ },
+ {
+  "id": "shenzhen-dongshan-temple",
+  "c": "shenzhen",
+  "k": "temple",
+  "n": "Dongshan Temple",
+  "wt": null,
+  "a": "Dapeng (Longgang)",
+  "ll": [
+   22.59932,
+   114.51505
+  ],
+  "y": "Ming-era Zen temple on Longtou hillside above Daya Bay, still in active use.",
+  "p": null,
+  "img": "https://ak-d.tripcdn.com/images/01033120009d35ew05F84.jpg",
+  "ib": "Trip.com",
+  "sw": 1,
+  "zh": "东山寺",
+  "src": "https://au.trip.com/travel-guide/attraction/shenzhen/dapeng-dongshan-temple-18129236?curr=USD"
+ },
+ {
+  "id": "shenzhen-meridian-view-centre-at-diwang-building",
+  "c": "shenzhen",
+  "k": "view",
+  "n": "Meridian View Centre at Diwang Building",
+  "wt": null,
+  "a": "Luohu",
+  "ll": [
+   22.54528,
+   114.10583
+  ],
+  "y": "Observation floor high in the Diwang Building (Shun Hing Square), with views over Shenzhen and across to Hong Kong.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Shun_Hing_Square_exterior_southwest2021.jpg/500px-Shun_Hing_Square_exterior_southwest2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Charlie fong",
+  "sw": 1,
+  "zh": "地王大厦观光中心",
+  "src": "https://shenzhenshopper.com/1250-shenzhens-top-20-must-see-attractions-and-shopping.html"
+ },
+ {
+  "id": "shenzhen-i-factory",
+  "c": "shenzhen",
+  "k": "gem",
+  "n": "I-Factory",
+  "wt": null,
+  "a": "Shekou (Nanshan)",
+  "ll": [
+   22.47135,
+   113.8919
+  ],
+  "y": "Disused industrial site in Shekou used for art shows, with graffiti tucked into corners; free entry with a sign-in.",
+  "p": null,
+  "img": "https://www.thatsmags.com/image/view/202106/ifactory.jpg",
+  "ib": "thatsmags.com",
+  "sw": 1,
+  "zh": "1980 I-Factory 创意园",
+  "src": "https://www.thatsmags.com/shenzhen/post/32878/explore-cultural-creative-park-i-factory-in-shenzhen"
  }
 ]

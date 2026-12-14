@@ -516,7 +516,7 @@
  {
   "id": "hongkong-hong-kong-space-museum",
   "c": "hongkong",
-  "k": "museum",
+  "k": "tech",
   "n": "Hong Kong Space Museum",
   "wt": null,
   "a": "Kowloon",
@@ -3959,5 +3959,269 @@
   "sw": 1,
   "tier": "budget",
   "src": "https://iamaileen.com/best-hotels-in-hong-kong/"
+ },
+ {
+  "id": "hongkong-lugard-road-lookout",
+  "c": "hongkong",
+  "k": "view",
+  "n": "Lugard Road lookout",
+  "wt": null,
+  "a": "The Peak",
+  "ll": [
+   22.27426,
+   114.14901
+  ],
+  "y": "Free path round the Peak with a lookout over Central, Kowloon and the harbour; best at dusk.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Lugard_road.jpg/500px-Lugard_road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Ngchikit at English Wikipedia",
+  "sw": 1,
+  "zh": "盧吉道",
+  "src": "https://www.localiiz.com/post/whatson-things-to-do-hong-kong-skyline-views-guide"
+ },
+ {
+  "id": "hongkong-sky-terrace-428",
+  "c": "hongkong",
+  "k": "view",
+  "n": "Sky Terrace 428",
+  "wt": null,
+  "a": "The Peak",
+  "ll": [
+   22.2713,
+   114.15016
+  ],
+  "y": "Open-air 360-degree platform on top of the Peak Tower, the highest in town.",
+  "p": null,
+  "img": "https://www.discoverhongkong.com/eng/attractions/hong-kong-after-dark.thumb.800.480.png?ck=1789022904",
+  "ib": "discoverhongkong.com",
+  "sw": 1,
+  "zh": "凌霄閣摩天台428",
+  "src": "https://www.discoverhongkong.com/ca/explore/attractions/hong-kong-night-view.html"
+ },
+ {
+  "id": "hongkong-lion-rock",
+  "c": "hongkong",
+  "k": "view",
+  "n": "Lion Rock",
+  "wt": null,
+  "a": "Kowloon",
+  "ll": [
+   22.3531,
+   114.18707
+  ],
+  "y": "Rock summit above Kowloon, a Hong Kong symbol, with views of the city on a short hike.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Lion_Rock_5.jpg/500px-Lion_Rock_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Minghong",
+  "sw": 1,
+  "zh": "獅子山",
+  "src": "https://en.wikipedia.org/wiki/Lion_Rock"
+ },
+ {
+  "id": "hongkong-devil-s-peak",
+  "c": "hongkong",
+  "k": "view",
+  "n": "Devil's Peak",
+  "wt": null,
+  "a": "Lei Yue Mun",
+  "ll": [
+   22.29389,
+   114.24389
+  ],
+  "y": "Small hill at the harbour mouth, with old forts and a view over Victoria Harbour and the island.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%E6%9F%8F%E6%9E%B6%E5%B1%B1%E5%B1%B1%E9%A0%82%E6%99%AF%E8%89%B2.jpg/500px-%E6%9F%8F%E6%9E%B6%E5%B1%B1%E5%B1%B1%E9%A0%82%E6%99%AF%E8%89%B2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Nhk9",
+  "sw": 1,
+  "zh": "魔鬼山",
+  "src": "https://en.wikipedia.org/wiki/Devil%27s_Peak,_Hong_Kong"
+ },
+ {
+  "id": "hongkong-hong-kong-observation-wheel",
+  "c": "hongkong",
+  "k": "exp",
+  "n": "Hong Kong Observation Wheel",
+  "wt": null,
+  "a": "Central",
+  "ll": [
+   22.2853,
+   114.1617
+  ],
+  "y": "Ferris wheel on the Central waterfront with views of the harbour and Victoria Peak.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Hong_Kong_Observation_Wheel_Sept_2018.jpg/500px-Hong_Kong_Observation_Wheel_Sept_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Erc Chw",
+  "sw": 1,
+  "zh": "香港摩天輪",
+  "src": "https://en.wikipedia.org/wiki/Hong_Kong_Observation_Wheel"
+ },
+ {
+  "id": "hongkong-peak-tram",
+  "c": "hongkong",
+  "k": "exp",
+  "n": "Peak Tram",
+  "wt": null,
+  "a": "Central",
+  "ll": [
+   22.27204,
+   114.15487
+  ],
+  "y": "Funicular railway up to Victoria Peak, running since 1888, steep and scenic.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/CWA_6th_Generation_Peak_Tram.jpg/500px-CWA_6th_Generation_Peak_Tram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Samson Ng . D201@EAL",
+  "sw": 1,
+  "zh": "山頂纜車",
+  "src": "https://en.wikipedia.org/wiki/Peak_Tram"
+ },
+ {
+  "id": "hongkong-un-chau-estate-flower-tunnel",
+  "c": "hongkong",
+  "k": "gem",
+  "n": "Un Chau Estate Flower Tunnel",
+  "wt": null,
+  "a": "Sham Shui Po",
+  "ll": [
+   22.33647,
+   114.15616
+  ],
+  "y": "Flower-covered walkway inside a public housing estate garden, listed by Atlas Obscura.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Un_Chau_Estate.JPG/500px-Un_Chau_Estate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Exploringlife",
+  "sw": 1,
+  "zh": "元州邨",
+  "src": "https://www.atlasobscura.com/things-to-do/hong-kong"
+ },
+ {
+  "id": "hongkong-yim-tin-tsai",
+  "c": "hongkong",
+  "k": "gem",
+  "n": "Yim Tin Tsai",
+  "wt": null,
+  "a": "Sai Kung",
+  "ll": [
+   22.45241,
+   114.21389
+  ],
+  "y": "Small island near Sai Kung with abandoned village houses, reached by boat.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Malvern_College_Hong_Kong_202102.jpg/500px-Malvern_College_Hong_Kong_202102.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Wpcpey",
+  "sw": 1,
+  "zh": "鹽田仔",
+  "src": "https://www.nzherald.co.nz/travel/hidden-hong-kong-12-spots-you-wont-find-in-a-guide-book/GQP75AMAM27DZPJZNVDVQUEX7E"
+ },
+ {
+  "id": "hongkong-apliu-street",
+  "c": "hongkong",
+  "k": "tech",
+  "n": "Apliu Street",
+  "wt": null,
+  "a": "Sham Shui Po",
+  "ll": [
+   22.33031,
+   114.16205
+  ],
+  "y": "Street market known for electronics, gadgets, cables and second-hand gear.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Apliu_Street_201506.jpg/500px-Apliu_Street_201506.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Wing1990hk",
+  "sw": 1,
+  "zh": "鴨寮街",
+  "src": "https://en.wikipedia.org/wiki/Apliu_Street"
+ },
+ {
+  "id": "hongkong-golden-computer-arcade",
+  "c": "hongkong",
+  "k": "tech",
+  "n": "Golden Computer Arcade",
+  "wt": null,
+  "a": "Sham Shui Po",
+  "ll": [
+   22.33202,
+   114.16203
+  ],
+  "y": "Multi-floor mall of small shops for PCs, parts, games and consumer electronics.",
+  "p": null,
+  "img": "https://discoverhongkong.com/content/dam/dhk/data/poi/media/g/golden-computer-centre-and-arcade/golden-computer-centre-and-arcade-1200x630.jpg",
+  "ib": "discoverhongkong.com",
+  "sw": 1,
+  "zh": "黃金電腦商場",
+  "src": "https://discoverhongkong.com/uk/place-to-go/golden-computer-centre-and-arcade.html"
+ },
+ {
+  "id": "hongkong-mong-kok-computer-centre",
+  "c": "hongkong",
+  "k": "tech",
+  "n": "Mong Kok Computer Centre",
+  "wt": null,
+  "a": "Mong Kok",
+  "ll": [
+   22.31852,
+   114.17109
+  ],
+  "y": "Computer and gadget mall open since the 1990s, with small shops for laptops, parts and phones.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/MongKokComputerCentre_20071107.jpg/500px-MongKokComputerCentre_20071107.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "WiNG",
+  "sw": 1,
+  "zh": "旺角電腦中心",
+  "src": "https://www.apliu-street.hk/sham-shui-po-electronics-district-complete-guide-2025"
+ },
+ {
+  "id": "hongkong-hong-kong-science-museum",
+  "c": "hongkong",
+  "k": "tech",
+  "n": "Hong Kong Science Museum",
+  "wt": null,
+  "a": "Tsim Sha Tsui East",
+  "ll": [
+   22.30093,
+   114.17752
+  ],
+  "y": "Large hands-on science and technology museum with interactive exhibits.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/HKScienceMuseumview.jpg/500px-HKScienceMuseumview.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "WiNG",
+  "sw": 1,
+  "zh": "香港科學館",
+  "src": "https://en.wikipedia.org/wiki/Hong_Kong_Science_Museum"
+ },
+ {
+  "id": "hongkong-cyberport",
+  "c": "hongkong",
+  "k": "tech",
+  "n": "Cyberport",
+  "wt": null,
+  "a": "Pok Fu Lam",
+  "ll": [
+   22.26181,
+   114.13021
+  ],
+  "y": "Digital technology hub on the south shore with a public waterfront and start-up showrooms.",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Hong_Kong_Cyberport.jpg/500px-Hong_Kong_Cyberport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Yukakei",
+  "sw": 1,
+  "zh": "數碼港",
+  "src": "https://en.wikipedia.org/wiki/Cyberport"
+ },
+ {
+  "id": "hongkong-hong-kong-science-park",
+  "c": "hongkong",
+  "k": "tech",
+  "n": "Hong Kong Science Park",
+  "wt": null,
+  "a": "Sha Tin",
+  "ll": [
+   22.42657,
+   114.21125
+  ],
+  "y": "The city's technology park, with public exhibitions",
+  "p": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Hong_Kong_Science_Park_Overview_201806.jpg/500px-Hong_Kong_Science_Park_Overview_201806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Wpcpey",
+  "sw": 1
  }
 ]

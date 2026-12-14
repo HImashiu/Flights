@@ -2,11 +2,13 @@
 // data/guide.json comes from tools/guide.py (the lists in tools/guide/*.txt, with Wikipedia's photos and coordinates)
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
-  for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;
+  for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;
   if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np'))render();if(UI.modal==='plan'&&typeof planRender==='function')planRender()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
-const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],food:['Food','food'],hotel:['Stay','bed']};
-const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',food:'#DC2626',hotel:'#334155'};
+const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],tech:['Tech','chip'],food:['Food','food'],hotel:['Stay','bed']};
+const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',tech:'#0891B2',food:'#DC2626',hotel:'#334155'};
+// shopping brands: what kind of shop each is
+const SHC={fashion:'Fashion',sportswear:'Sportswear',beauty:'Beauty',pharmacy:'Pharmacy',electronics:'Electronics',toys:'Toys and anime',home:'Home and stationery',jewellery:'Jewellery',department:'Department stores',discount:'Discount stores',food:'Food to take home',outdoor:'Outdoor',bags:'Bags',tea:'Tea and medicine'};
 const GT={classic:'First day',morning:'Ideal morning',afternoon:'Ideal afternoon',evening:'Ideal evening',night:'Night out',nature:'Nature day',food:'Food day',art:'Art day',culture:'Culture day',family:'Fun day',rainy:'Rainy day',history:'History day',zen:'Gardens day',festival:'Festival',neighbourhoods:'Neighbourhoods'};
 const GTC={classic:'#111827',morning:'#D97706',afternoon:'#0284C7',evening:'#7C3AED',night:'#1E1B4B',nature:'#15803D',food:'#DC2626',art:'#DB2777',culture:'#B45309',family:'#0891B2',rainy:'#475569',history:'#92400E',zen:'#4D7C0F',festival:'#E11D48',neighbourhoods:'#0F766E'};
 const GW={am:'Morning',pm:'Afternoon',eve:'Evening',night:'Night',any:'Any time'};
@@ -25,7 +27,9 @@ function gDefault(C){const cs=gCities(C);for(const t of T.cities){if(t.travel||t
 const gCover=id=>{const p=GD.places.find(p=>p.c===id&&p.img&&/sight|temple|view/.test(p.k))||GD.places.find(p=>p.c===id&&p.img);return p?gImg(p.img,120):''};
 const gIn=p=>T.items.some(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());
 const gRoutes=id=>GD.routes.filter(r=>r.f===id||r.to===id);
-function gLists(id){const P=GD.places.filter(p=>p.c===id);return {days:GD.days.filter(d=>d.c===id),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'),eat:P.filter(p=>p.k==='food'),stay:P.filter(p=>p.k==='hotel'),routes:gRoutes(id)}}
+function gLists(id){const P=GD.places.filter(p=>p.c===id),st=P.filter(p=>p.b&&GD.B[p.b]);return {days:GD.days.filter(d=>d.c===id),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&!p.b),eat:P.filter(p=>p.k==='food'),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:P.filter(p=>p.k==='hotel'),routes:gRoutes(id)}}
+// a brand's stores in a city, the flagship first
+const gStores=(b,cid)=>GD.places.filter(p=>p.b===b.id&&p.c===cid).sort((x,y)=>(y.fl?1:0)-(x.fl?1:0));
 
 // ---- the header: country, the cities as photo chips, the dock and close buttons ----
 const DOCKI={b:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 13h18" /><rect x="3" y="13" width="18" height="7" rx="2" fill="currentColor" stroke="none"/></svg>',
@@ -40,17 +44,17 @@ function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-l
 
 // ---- the city page ----
 function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNearTrip(c);
-  const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['stay','Stay'],['routes','Getting here']].filter(([k])=>L[k].length);
+  const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['shop','Shop'],['stay','Stay'],['routes','Getting here']].filter(([k])=>L[k].length);
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0];
   let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
-  const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:[];
+  const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]]):[];
   if(UI.xk!=='all'&&!kinds.some(([k])=>k===UI.xk))UI.xk='all';const F=UI.xk||'all';
-  const shown=F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k)===F);
+  const shown=F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k||x.cat)===F);
   return `<div class="gcity"><div class="gct"><h2><button class="gcsel" data-act="gcmenu" aria-expanded="${!!UI.xcm}" title="Another city">${esc(c.n)}${ic('down',18,2.4)}</button></h2>${trip}</div><p class="gdesc${UI.xmore?' open':''}" data-act="gmore" title="${UI.xmore?'Less':'More'}">${esc(c.y)}</p>${typeof wxLine==='function'?wxLine(c):''}</div>${T0==='places'?dMissing(c,L):''}
   <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}<small>${L[k].length}</small></button>`).join('')}${kinds.length>1?`<button class="gflt${UI.xfo||F!=='all'?' on':''}" data-act="gfo" aria-expanded="${!!(UI.xfo||F!=='all')}">${ic('sel',14,2.2)}${F==='all'?'Filter':esc((kinds.find(([k])=>k===F)||[,''])[1])}</button>`:''}</div>
   ${kinds.length>1&&(UI.xfo||F!=='all')?`<div class="xchips">${[['all','All'],...kinds].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="gk" data-k="${k}">${esc(n)}</button>`).join('')}</div>`:''}
-  <div class="ggrid g${T0}">${shown.map(T0==='days'?gDayCard:T0==='routes'?gRouteCard:gPlaceCard).join('')}</div>
-  <div class="xsrc">${list.some(p=>p.sw)?'Some picked by hand, more gathered from Wikivoyage, OpenStreetMap and travel sites · each photo says whose it is':'Picked by hand · photos from Wikipedia and Wikimedia Commons'}</div>`}
+  <div class="ggrid g${T0}">${shown.map(T0==='days'?gDayCard:T0==='routes'?gRouteCard:T0==='shop'?b=>gBrandCard(b,c.id):gPlaceCard).join('')}</div>
+  <div class="xsrc">${T0==='shop'?'Brands from shopping guides and their own sites · prices from their online stores, each linked':list.some(p=>p.sw)?'Some picked by hand, more gathered from Wikivoyage, OpenStreetMap and travel sites · each photo says whose it is':'Picked by hand · photos from Wikipedia and Wikimedia Commons'}</div>`}
 function gMos(ps){ps=ps.filter(p=>p&&p.img).slice(0,4);if(!ps.length)return `<span class="gmos n0"></span>`;
   return `<span class="gmos n${ps.length}">${ps.map((p,i)=>`<span><img src="${esc(gImg(p.img,i?250:500))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)"></span>`).join('')}</span>`}
 function gDayCard(d){const S=d.s.map(s=>GD.P[s[1]]);const last=S[S.length-1];
@@ -62,6 +66,10 @@ function gPh(p,w){const u=dImg(p);return u?`<img src="${esc(gImg(u,w))}" alt="" 
 function gPlaceCard(p){const on=gIn(p);
   return `<button class="gcard gpl" data-act="gopen" data-g="p:${p.id}"><span class="gph">${gPh(p,500)}<em class="xq${on?' on':''}" role="button" data-act="gsave" data-g="${p.id}" aria-label="${on?'Saved · take out':'Save as an idea'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span>
     <span class="gcb"><span class="gmeta"><i style="color:${GKC[p.k]}">${esc(GK[p.k][0])}</i>${p.w&&p.w!=='any'?`<span>${GW[p.w]}</span>`:''}${p.h?`<span>${gHours(p.h)}</span>`:''}${dCardMeta(p)}</span><b>${esc(p.n)}</b><span class="gwhy">${esc(p.y)}</span>${p.a?`<span class="garea">${ic('pin',12,2.2)}${esc(p.a)}</span>`:''}${dCardTags(p)}</span></button>`}
+// a brand: its photo, what kind of shop, the price range of what people buy there, where its store is
+function gBrandCard(b,cid){const st=gStores(b,cid),f=st[0],on=st.some(gIn),pr=(b.items||[]).map(i=>i.pr).filter(v=>v!=null),lo=Math.min(...pr),hi=Math.max(...pr);
+  return `<button class="gcard gpl" data-act="gopen" data-g="b:${b.id}"><span class="gph">${b.img?`<img src="${esc(gImg(b.img,500))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:${GKC.shop}">${ic('bag',26,1.8)}</span>`}${f?`<em class="xq${on?' on':''}" role="button" data-act="gsave" data-g="${f.id}" aria-label="${on?'Saved · take out':'Save the store as an idea'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em>`:''}</span>
+    <span class="gcb"><span class="gmeta"><i style="color:${GKC.shop}">${esc(SHC[b.cat]||'Shopping')}</i>${pr.length?`<span class="gpr">${CURS[b.cur]||''}${fmtN(lo)}${hi>lo?' – '+fmtN(hi):''}</span>`:''}</span><b>${esc(b.n)}</b><span class="gwhy">${esc(b.y)}</span>${f&&f.a?`<span class="garea">${ic('pin',12,2.2)}${esc(f.a)}${st.length>1?' · '+st.length+' stores':''}</span>`:''}</span></button>`}
 function gRouteCard(r){const A=GD.C[r.f],B=GD.C[r.to];
   return `<button class="gcard grt" data-act="gopen" data-g="r:${r.id}"><span class="gcb"><span class="grh"><b>${esc(r.n)}</b><i>${esc(gMode(r.m))}</i></span><span class="gtm">${esc(r.d)}</span>
     <span class="gline"><u title="${esc(A?A.n:'')}"></u>${r.s.map(s=>`<em></em><span title="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="" loading="lazy">`:''}</span>`).join('')}<em></em><u title="${esc(B?B.n:'')}"></u></span>
@@ -73,8 +81,20 @@ function gShow(force){const el=$('#xview'),lay=el&&el.querySelector('.xlay');if(
   const sig=o+'|'+(o?gSig(o):'');if(!force&&lay.dataset.o===o&&lay.dataset.s===sig)return;const was=lay.dataset.o||'';lay.dataset.o=o;lay.dataset.s=sig;
   const h=o&&gDetail(o);if(!h){UI.xd=null;if(was){el.classList.remove('xplace');lay.innerHTML='';sc.scrollTop=UI.xst||0}return}
   if(!was)UI.xst=sc.scrollTop;lay.innerHTML=h;el.classList.add('xplace');if(was!==o)sc.scrollTop=0}
-function gSig(o){const [k,id]=o.split(':');if(k==='p'){const p=GD.P[id];return p?(gIn(p)?1:0)+'|'+(p.g?p.g.length:'-')+'|'+dSavedBy(p).map(i=>(i.votes||[]).join('')+'/'+(i.nay||[]).join('')+i.by).join()+'|'+((T.covers||{})[id]||'')+'|'+(EXD?1:0)+ME:''}
+function gSig(o){const [k,id]=o.split(':');if(k==='b'){const b=GD.B[id];return b?gStores(b,UI.xg).map(p=>gIn(p)?1:0).join('')+'|'+rate(b.cur):''}if(k==='p'){const p=GD.P[id];return p?(gIn(p)?1:0)+'|'+(p.g?p.g.length:'-')+'|'+dSavedBy(p).map(i=>(i.votes||[]).join('')+'/'+(i.nay||[]).join('')+i.by).join()+'|'+((T.covers||{})[id]||'')+'|'+(EXD?1:0)+ME:''}
   if(k==='d'){const d=GD.D[id];return d?d.s.map(s=>gIn(GD.P[s[1]])?1:0).join('')+T.cities.map(c=>c.id+c.nights).join(''):''}return ''}
+// a brand opened: what it is, what things cost there (with our money), the visitor tax rule, its stores in this city
+const gMon=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1]:''};
+function gBrand(b,c,back){if(!b||!c)return '';const st=gStores(b,c.id),f=st[0],on=f&&gIn(f),t=f&&(exNear(gLL(f))||exNear(gLL(f),400)),tax=(GD.shoptax||{})[b.mk]||[],cur=T.currency||'COP';
+  return `<div class="xpl">${back}<h3>${esc(b.n)}</h3>
+    ${b.img?`<div class="xgal"><figure style="--ar:3/2"><img src="${esc(gImg(b.img,960)||b.img)}" alt="" decoding="async" onerror="exRetry(this)">${exBy(b.ib)?`<figcaption>${esc(exBy(b.ib))}</figcaption>`:''}</figure></div>`:''}
+    <p>${esc(b.y)}</p>
+    <div class="xtags"><span style="color:${GKC.shop}">${ic('bag',12,2.4)} ${esc(SHC[b.cat]||'Shopping')}</span>${b.local?`<span lang="${b.mk==='JP'?'ja':'zh'}">${esc(b.local)}</span>`:''}<span>${ic('pin',12,2.2)} ${st.length} store${st.length>1?'s':''} in ${esc(c.n)}</span></div>
+    ${(b.items||[]).length?`<div class="sl gsl">What it costs</div><ul class="gshop">${b.items.map(i=>`<li><a href="${esc(i.u)}" target="_blank" rel="noopener"><span>${esc(i.n)}${i.note?`<small>${esc(i.note)}</small>`:''}</span><b>${CURS[b.cur]||''}${fmtN(i.pr)}<small>${fmtN(toCOP(i.pr,b.cur))} ${esc(cur)}</small></b></a></li>`).join('')}</ul>
+      <div class="gsrc"><span>Tap a price to see the page it comes from</span>${b.chk?`<span>Checked ${gMon(b.chk)}</span>`:''}</div>`:''}
+    ${tax.map(x=>`<div class="gsrc"><span>${esc(x.t)}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(gHost(x.u))}</a></div>`).join('')}
+    ${st.length?`<div class="sl gsl">Stores in ${esc(c.n)}</div><ul class="gshop">${st.map(p=>`<li><button data-act="gopen" data-g="p:${p.id}"><span>${esc(p.n)}<small>${esc([p.fl?'Flagship':'',p.a].filter(Boolean).join(' · '))}</small></span>${gIn(p)?ic('check',14,2.6):ic('chev',14,2.4)}</button></li>`).join('')}</ul>`:''}
+    <div class="xbtns">${f?(on?`<button class="xdone" data-act="gsave" data-g="${f.id}">${ic('check',14,2.6)} Saved</button>`:`<button class="pri" data-act="gsave" data-g="${f.id}">${ic('plus',14,2.6)} ${t?'Save to '+esc(t.name.split(' · ')[0]):'Save as an idea'}</button>`):''}${b.site?`<a class="sec" href="${esc(b.site)}" target="_blank" rel="noopener">${esc(gHost(b.site))}</a>`:''}${f?`<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${f.ll[0]},${f.ll[1]}" target="_blank" rel="noopener">Maps</a>`:''}</div></div>`}
 function gMove(a,b){const k=km(a,b);return k<1.4?[ic('walk',13,2.2),Math.max(3,Math.round(k*14))+' min walk']:k<12?[ic('taxi',13,2.2),Math.round(k*3+6)+' min by taxi or metro']:[ic('train',13,2.2),Math.round(k/50*60+20)+' min by train or car']}
 function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div class="xplh gbk"><button class="ib xback" data-act="gback" aria-label="Back">${ic('chevl',18,2.4)}</button><span>${esc(c?c.n:'')}</span>${gDockBtns()}</div>`;
   if(k==='d'){const d=GD.D[id];if(!d)return '';const S=d.s.map(s=>GD.P[s[1]]),last=S[S.length-1];let walk=0;for(let i=1;i<S.length;i++)walk+=km(gLL(S[i-1]),gLL(S[i]));
@@ -91,9 +111,10 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
       ${ph.length?`<div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">${exBy(g.by)||g.jul||g.dish?`<figcaption>${esc([g.dish?'The dish, not this place':'',exBy(g.by),g.jul?'summer photo':''].filter(Boolean).join(' · '))}</figcaption>`:''}${g.cv?'':`<button class="gcov" data-act="dcover" data-g="${p.id}" data-u="${esc(g.u.replace(/\/\d+px-/,'/500px-'))}">Use as cover</button>`}</figure>`).join('')}${p.g||!p.wt?'':'<figure class="xgw" style="--ar:3/4"></figure>'}</div>`:`<div class="gbig">${gPh(p)}</div>`}
       <p>${esc(p.y)}</p>
       <div class="xtags"><span style="color:${GKC[p.k]}">${ic(GK[p.k][1],12,2.4)} ${esc(GK[p.k][0])}</span>${p.a?`<span>${ic('pin',12,2.2)} ${esc(p.a)}</span>`:''}${p.zh?`<span lang="zh">${esc(p.zh)}</span>`:''}${p.tier?`<span>${esc(p.tier[0].toUpperCase()+p.tier.slice(1))}</span>`:''}${p.sub&&p.k==='food'?`<span>Known for ${esc(p.sub)}</span>`:''}${p.w&&p.w!=='any'?`<span>Best: ${GW[p.w].toLowerCase()}</span>`:''}${p.h?`<span>${ic('clock',12,2.2)} ${gHours(p.h)}</span>`:''}${dPriceChip(p)}</div>
-      ${dDetail(p)}${gUsed(p)}
+      ${p.b&&GD.B[p.b]?`<button class="ghostb gtob" data-act="gopen" data-g="b:${p.b}">${ic('bag',14,2.2)} ${esc(GD.B[p.b].n)}: prices and stores${ic('chev',14,2.4)}</button>`:''}${dDetail(p)}${gUsed(p)}
       <div class="xbtns">${on?`<button class="xdone" data-act="gsave" data-g="${p.id}">${ic('check',14,2.6)} Saved</button>`:`<button class="pri" data-act="gsave" data-g="${p.id}">${ic('plus',14,2.6)} ${t?'Save to '+esc(t.name.split(' · ')[0]):'Save as an idea'}</button>`}
         ${p.wt?`<a class="sec" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(p.wt.replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${!p.wt&&(p.book||p.src)?`<a class="sec" href="${esc(p.book||p.src)}" target="_blank" rel="noopener">${esc(gHost(p.book||p.src))}</a>`:''}<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Maps</a></div></div>`}
+  if(k==='b')return gBrand(GD.B[id],c,back);
   if(k==='r'){const r=GD.R[id];if(!r)return '';const A=GD.C[r.f],B=GD.C[r.to];
     return `<div class="xpl gdl">${back}<i class="gtag" style="background:#2F64E0">${esc(gMode(r.m))}</i><h3>${esc(r.n)}</h3><p>${esc(r.y)}</p><div class="gchip2"><span>${ic('clock',13,2.2)}${esc(r.d)}</span><span>${r.s.length} stops on the way</span></div>
       <ol class="gtl grl"><li class="gend"><span class="gt"></span><span class="gdot"></span><span class="gtx"><b>${esc(A?A.n:r.f)}</b></span></li>
@@ -124,11 +145,12 @@ function fitFree(lls,maxZ=15){if(!MAP.el||!lls.length)return;const F=exFree(),pt
   const z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1e-9),h/((y1-y0)*256||1e-9))),3,maxZ),W=256*Math.pow(2,z);
   camTo(z,(x0+x1)/2-((F.x0+F.x1)/2-F.r.width/2)/W,(y0+y1)/2-((F.y0+F.y1)/2+10-F.r.height/2)/W)}
 // what is on the map: the open day, place or route; else what the tab lists
-function gFocus(o){if(!o)return null;const [k,id]=o.split(':');return k==='d'?GD.D[id]&&{k,d:GD.D[id]}:k==='p'?GD.P[id]&&{k,p:GD.P[id]}:k==='r'?GD.R[id]&&{k,r:GD.R[id]}:null}
+function gFocus(o){if(!o)return null;const [k,id]=o.split(':');return k==='d'?GD.D[id]&&{k,d:GD.D[id]}:k==='p'?GD.P[id]&&{k,p:GD.P[id]}:k==='r'?GD.R[id]&&{k,r:GD.R[id]}:k==='b'?GD.B&&GD.B[id]&&{k,b:GD.B[id]}:null}
 function gFit(o){if(!GD||!exOn()||!UI.xg)return;if(UI.xg==='@top'){const ts=gTops(UI.xc);return fitFree(ts.map(t=>t.ll),6)}const f=gFocus(o===undefined?UI.xd:o);
   if(f&&f.k==='p'){const p=f.p,z=clamp(Math.max(MAP.z,14),3,16);const F=exFree(),W=256*Math.pow(2,z),[x,y]=wxy(p.ll[1],p.ll[0]);camTo(z,x-((F.x0+F.x1)/2-F.r.width/2)/W,y-((F.y0+F.y1)/2+30-F.r.height/2)/W);return}
   if(f&&f.k==='d')return fitFree(f.d.s.map(s=>GD.P[s[1]].ll),15.5);
   if(f&&f.k==='r')return fitFree(gRoutePath(f.r),9);
+  if(f&&f.k==='b'){const st=gStores(f.b,UI.xg);if(st.length)return fitFree(st.map(p=>p.ll),15)}
   const L=gLists(UI.xg),c=GD.C[UI.xg];
   if(UI.xt==='routes'){const pts=L.routes.flatMap(gRoutePath);return fitFree(pts,9)}
   const ps=(UI.xt==='days'?L.places.concat(L.eat):L[UI.xt]||[]).filter(p=>km(gLL(p),gLL(c))<40);fitFree(ps.length?ps.map(p=>p.ll):[c.ll],14)}
@@ -159,7 +181,7 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
     return out}
   const sel=f&&f.k==='p'?f.p:null;if(sel){const [x,y]=S(sel);out.h+=gBig(sel,x,y,placed)}
-  const list=UI.xt==='days'?L.places.concat(L.eat):UI.xt==='routes'?[]:L[UI.xt]||[];let n=0;
+  const list=f&&f.k==='b'?gStores(f.b,UI.xg):UI.xt==='days'?L.places.concat(L.eat):UI.xt==='routes'?[]:UI.xt==='shop'?L.stores:L[UI.xt]||[];let n=0;
   for(const p of list){if(p===sel)continue;const [x,y]=S(p);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;r.keep=1;placed.push(r);out.h+=gPinH(p,x,y);if(++n>=90)break}
   return out}
 

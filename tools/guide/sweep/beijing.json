@@ -2209,7 +2209,7 @@
 {
 "id": "beijing-beijing-planetarium",
 "c": "beijing",
-"k": "exp",
+"k": "tech",
 "n": "Beijing Planetarium",
 "wt": null,
 "a": "Xicheng",
@@ -6215,5 +6215,170 @@
 "zh": "李先生",
 "src": "https://www.openstreetmap.org/node/2515010944",
 "book": "https://www.mrlee.com.cn"
+},
+{
+"id": "beijing-beijing-olympic-tower",
+"c": "beijing",
+"k": "view",
+"n": "Beijing Olympic Tower",
+"wt": null,
+"a": "Olympic Green",
+"ll": [
+40.00651,
+116.38784
+],
+"y": "Open-air 360-degree deck over the Olympic Green and the forested north of the city.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/20200109_Beijing_Olympic_Tower-3.jpg/500px-20200109_Beijing_Olympic_Tower-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Balon Greyjoy",
+"sw": 1,
+"zh": "奥林匹克塔",
+"src": "https://beijingtravel.github.io/travel-blog/beijings-skyline-best-observation-decks-amp-views.htm"
+},
+{
+"id": "beijing-dixia-cheng-underground-city",
+"c": "beijing",
+"k": "gem",
+"n": "Dixia Cheng (Underground City)",
+"wt": null,
+"a": "Qianmen area",
+"ll": [
+40.34001,
+116.05152
+],
+"y": "Cold War air-raid tunnel network under the old city, with entrances hidden in homes and shops.",
+"p": null,
+"img": "https://img.atlasobscura.com/zbEvHW_IraCBM2FcQ5i8yfqGeZ_yCwKDqdDEI85HhvA/rt:fit/w:600/q:81/sm:1/scp:1/ar:1/aHR0cHM6Ly9hdGxh/cy1kZXYuczMuYW1h/em9uYXdzLmNvbS91/cGxvYWRzL3BsYWNl/X2ltYWdlcy9hMGNj/YzlkMDdmMzc4NTg0/OGJfNDMzNDk4MzM2/X2M2ZjRhYjEyNWZf/ei5qcGc.jpg",
+"ib": "atlasobscura.com",
+"sw": 1,
+"zh": "地下城",
+"src": "https://atlasobscura.com/places/dixia-cheng-beijing-s-underground-city"
+},
+{
+"id": "beijing-yandaixie-street",
+"c": "beijing",
+"k": "gem",
+"n": "Yandaixie Street",
+"wt": null,
+"a": "Shichahai, Xicheng",
+"ll": [
+39.93768,
+116.38861
+],
+"y": "Short old lane of antique dealers and tobacco shops between the Drum Tower area and Houhai.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Yandai_Xiejie_4.jpg/500px-Yandai_Xiejie_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "EditQ",
+"sw": 1,
+"zh": "烟袋斜街",
+"src": "https://www.nomadotravel.app/en/guides/beijing-hidden-gems"
+},
+{
+"id": "beijing-china-science-and-technology-museum",
+"c": "beijing",
+"k": "tech",
+"n": "China Science and Technology Museum",
+"wt": null,
+"a": "Olympic Green",
+"ll": [
+40.00472,
+116.39222
+],
+"y": "National science museum with hands-on labs, special effects and VR experiments.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/China_Science_and_Technology_Museum_%2820210403155720%29.jpg/500px-China_Science_and_Technology_Museum_%2820210403155720%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "N509FZ",
+"sw": 1,
+"zh": "中国科学技术馆",
+"src": "https://chinahighlights.com/beijing/modern-beijing.htm"
+},
+{
+"id": "beijing-zhongguancun",
+"c": "beijing",
+"k": "tech",
+"n": "Zhongguancun",
+"wt": null,
+"a": "Haidian",
+"ll": [
+39.98111,
+116.30889
+],
+"y": "China's Silicon Valley, with tech campuses, an innovation centre, incubator and exhibition hall.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Zhongguancun_from_Huangzhuang_North_Footbridge_%2820201214122926%29.jpg/500px-Zhongguancun_from_Huangzhuang_North_Footbridge_%2820201214122926%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "N509FZ",
+"sw": 1,
+"zh": "中关村",
+"src": "https://chinahighlights.com/beijing/modern-beijing.htm"
+},
+{
+"id": "beijing-china-space-museum",
+"c": "beijing",
+"k": "tech",
+"n": "China Space Museum",
+"wt": null,
+"a": "Fengtai",
+"ll": [
+39.98084,
+116.34451
+],
+"y": "National aerospace museum with rockets, missiles and satellites.",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/China_space_museum.jpg/500px-China_space_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Ilovechinarailways",
+"sw": 1,
+"zh": "中国航天博物馆",
+"src": "https://english.beijing.gov.cn/travellinginbeijing/routes/202605/t20260507_4639397.html"
+},
+{
+"id": "beijing-china-railway-museum",
+"c": "beijing",
+"k": "tech",
+"n": "China Railway Museum",
+"wt": null,
+"a": "Chaoyang",
+"ll": [
+39.9963,
+116.5103
+],
+"y": "Locomotives and carriages from a century of Chinese railways",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Entrance_of_China_Railway_Museum_%2820250213152553%29.jpg/500px-Entrance_of_China_Railway_Museum_%2820250213152553%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "N509FZ",
+"sw": 1
+},
+{
+"id": "beijing-china-aviation-museum",
+"c": "beijing",
+"k": "tech",
+"n": "China Aviation Museum",
+"wt": null,
+"a": "Changping",
+"ll": [
+40.18317,
+116.35675
+],
+"y": "Hundreds of aircraft, many inside a mountain hangar",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Visitors_in_Civil_Aviation_Area%2C_1st_Floor_of_Aviation_Museum_20140330b.jpg/500px-Visitors_in_Civil_Aviation_Area%2C_1st_Floor_of_Aviation_Museum_20140330b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "玄史生",
+"sw": 1
+},
+{
+"id": "beijing-beijing-auto-museum",
+"c": "beijing",
+"k": "tech",
+"n": "Beijing Auto Museum",
+"wt": null,
+"a": "Fengtai",
+"ll": [
+39.82753,
+116.29617
+],
+"y": "Cars and the story of motoring in China",
+"p": null,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Beijing_Automobile_Museum_%28from_south%29_entrance_2016_April.jpg/500px-Beijing_Automobile_Museum_%28from_south%29_entrance_2016_April.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"ib": "Morio",
+"sw": 1
 }
 ]

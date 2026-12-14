@@ -89,6 +89,27 @@ if os.path.isdir(sw_dir):
         if cid not in cids: continue
         g['places'] += [p for p in json.load(open(os.path.join(sw_dir, f), encoding='utf-8')) if p['id'] not in have]
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
+# shopping (tools/guide/shop/<market>.json): the brands people go for, each with its price list, and their stores, which join the
+# places as shops tied to their brand (b) so they sit on the map, open, and save like any place
+sh_dir = os.path.join(here, 'tools', 'guide', 'shop')
+if os.path.isdir(sh_dir):
+    g = json.loads(guide); cids = {c['id'] for c in g['cities']}; have = {p['id'] for p in g['places']}
+    g['brands'], g['shoptax'] = [], {}
+    for f in sorted(os.listdir(sh_dir)):
+        if not f.endswith('.json'): continue
+        m = json.load(open(os.path.join(sh_dir, f), encoding='utf-8'))
+        g['shoptax'][m['mk']] = m.get('tax') or []
+        for b in m['brands']:
+            st = [s for s in b.get('st') or [] if s['c'] in cids and s['id'] not in have]
+            if not st: continue
+            g['brands'].append({k: v for k, v in {'id': b['id'], 'mk': m['mk'], 'cur': m['cur'], 'n': b['n'], 'local': b.get('local'), 'cat': b['cat'], 'y': b['y'],
+                                'img': b.get('img'), 'ib': b.get('ib'), 'site': b.get('site'), 'items': b.get('items') or [], 'chk': m.get('chk')}.items() if v is not None})
+            for s in st:
+                have.add(s['id'])
+                g['places'].append({k: v for k, v in {'id': s['id'], 'c': s['c'], 'k': 'shop', 'n': s['n'], 'a': s.get('a'), 'll': s['ll'], 'y': b['y'],
+                                    'img': s.get('img') or b.get('img'), 'ib': s.get('ib') if s.get('img') else b.get('ib'), 'b': b['id'], 'fl': 1 if s.get('fl') else None,
+                                    'src': s.get('u') or b.get('site'), 'sw': 1}.items() if v is not None})
+    guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
 datav = hashlib.sha1((airports + rail + explore + guide).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
