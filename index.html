@@ -3756,7 +3756,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='45351a92bbb6';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='3ba48729be61';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5704,7 +5704,7 @@ function gDefault(C){const cs=gCities(C);for(const t of T.cities){if(t.travel||t
 const gCover=id=>{const p=GD.places.find(p=>p.c===id&&p.img&&/sight|temple|view/.test(p.k))||GD.places.find(p=>p.c===id&&p.img);return p?gImg(p.img,120):''};
 const gIn=p=>T.items.some(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());
 const gRoutes=id=>GD.routes.filter(r=>r.f===id||r.to===id);
-function gLists(id){const P=GD.places.filter(p=>p.c===id),st=P.filter(p=>p.b&&GD.B[p.b]);return {days:GD.days.filter(d=>d.c===id),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&!p.b),eat:P.filter(p=>p.k==='food'),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:P.filter(p=>p.k==='hotel').sort((a,b)=>(a.top||99)-(b.top||99)),routes:gRoutes(id)}}
+function gLists(id){const P=GD.places.filter(p=>p.c===id),st=P.filter(p=>p.b&&GD.B[p.b]);return {days:GD.days.filter(d=>d.c===id),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&!p.b),eat:P.filter(p=>p.k==='food'),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:gStayList(P),routes:gRoutes(id)}}
 // a brand's stores in a city, the flagship first
 const gStores=(b,cid)=>GD.places.filter(p=>p.b===b.id&&p.c===cid).sort((x,y)=>(y.fl?1:0)-(x.fl?1:0));
 
@@ -5724,9 +5724,9 @@ function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNea
   const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['shop','Shop'],['stay','Stay'],['routes','Getting here']].filter(([k])=>L[k].length);
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0];
   let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
-  const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]]):T0==='stay'&&list.some(p=>p.top)?[['top','Top five-star']]:[];
+  const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]]):T0==='stay'&&list.some(p=>p.rk)?[['top','Five-star under US$400']]:[];
   if(UI.xk!=='all'&&!kinds.some(([k])=>k===UI.xk))UI.xk='all';const F=UI.xk||'all';
-  const shown=T0==='stay'&&F==='top'?list.filter(p=>p.top):F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k||x.cat)===F);
+  const shown=T0==='stay'&&F==='top'?list.filter(p=>p.rk||p.top&&gNight(p)==null):F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k||x.cat)===F);
   return `<div class="gcity"><div class="gct"><h2><button class="gcsel" data-act="gcmenu" aria-expanded="${!!UI.xcm}" title="Another city">${esc(c.n)}${ic('down',18,2.4)}</button></h2>${trip}</div><p class="gdesc${UI.xmore?' open':''}" data-act="gmore" title="${UI.xmore?'Less':'More'}">${esc(c.y)}</p>${typeof wxLine==='function'?wxLine(c):''}</div>${T0==='places'?dMissing(c,L):''}
   <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}<small>${L[k].length}</small></button>`).join('')}${kinds.length>(T0==='stay'?0:1)?`<button class="gflt${UI.xfo||F!=='all'?' on':''}" data-act="gfo" aria-expanded="${!!(UI.xfo||F!=='all')}">${ic('sel',14,2.2)}${F==='all'?'Filter':esc((kinds.find(([k])=>k===F)||[,''])[1])}</button>`:''}</div>
   ${kinds.length>(T0==='stay'?0:1)&&(UI.xfo||F!=='all')?`<div class="xchips">${[['all','All'],...kinds].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="gk" data-k="${k}">${esc(n)}</button>`).join('')}</div>`:''}
@@ -5742,7 +5742,14 @@ const gHost=u=>{const h=String(u).replace(/^https?:\/\/((www|m|[a-z]{2})\.)?/,''
 function gPh(p,w){const u=dImg(p);return u?`<img src="${esc(gImg(u,w))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:${GKC[p.k]||'#475569'}">${ic((GK[p.k]||[])[1]||'pin',26,1.8)}</span>`}
 function gPlaceCard(p){const on=gIn(p);
   return `<button class="gcard gpl" data-act="gopen" data-g="p:${p.id}"><span class="gph">${gPh(p,500)}<em class="xq${on?' on':''}" role="button" data-act="gsave" data-g="${p.id}" aria-label="${on?'Saved · take out':'Save as an idea'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span>
-    <span class="gcb"><span class="gmeta"><i style="color:${GKC[p.k]}">${p.top?(p.st===5?'Five-star':'Top hotel')+' · no. '+p.top:esc(GK[p.k][0])}</i>${p.w&&p.w!=='any'?`<span>${GW[p.w]}</span>`:''}${p.h?`<span>${gHours(p.h)}</span>`:''}${p.top?'':dCardMeta(p)}</span><b>${esc(p.n)}</b><span class="gwhy">${esc(p.y)}</span>${p.top?gStay(p):''}${p.a?`<span class="garea">${ic('pin',12,2.2)}${esc(p.a)}</span>`:''}${dCardTags(p)}</span></button>`}
+    <span class="gcb"><span class="gmeta"><i style="color:${GKC[p.k]}">${p.top?gStayTag(p):esc(GK[p.k][0])}</i>${p.w&&p.w!=='any'?`<span>${GW[p.w]}</span>`:''}${p.h?`<span>${gHours(p.h)}</span>`:''}${p.top?'':dCardMeta(p)}</span><b>${esc(p.n)}</b><span class="gwhy">${esc(p.y)}</span>${p.top?gStay(p):''}${p.a?`<span class="garea">${ic('pin',12,2.2)}${esc(p.a)}</span>`:''}${dCardTags(p)}</span></button>`}
+// the best hotels, but none over US$400 a night for the three of us (the cheaper of one room for 3 or two rooms):
+// those under it keep their order and are numbered again; one with no price yet follows; dearer ones drop to the end of the list
+const STAYCAP=400;
+const gNight=p=>{const v=[p.one,p.two].filter(o=>o&&o.pr!=null).map(o=>toCOP(o.pr,p.pc));return v.length?Math.min(...v):null};
+function gStayList(P){const H=P.filter(p=>p.k==='hotel'),cap=STAYCAP*rate('USD'),g=p=>!p.top?3:gNight(p)==null?1:gNight(p)<=cap?0:2;
+  const L=H.sort((a,b)=>g(a)-g(b)||(a.top||99)-(b.top||99));let n=0;for(const p of L)p.rk=g(p)===0?++n:0;return L}
+const gStayTag=p=>{const k=p.st===5?'Five-star':'Top hotel';return p.rk?k+' · no. '+p.rk:gNight(p)==null?k+' · no price yet':'Over US$'+STAYCAP+' a night'};
 // a night for the three of us: one room that takes 3, or two rooms; in the local money and in pesos
 function gStay(p,full){const sym=CURS[p.pc]||(p.pc?p.pc+' ':''),row=(n,o)=>`<span class="ghr"><small>${n}</small>${o&&o.pr!=null?`<b>${sym}${fmtN(o.pr)}</b><em>${fmtN(toCOP(o.pr,p.pc))} COP</em>`:`<i>${full?'no room for 3 listed':'not listed'}</i>`}</span>`;
   if(!p.one&&!p.two)return p.ref&&p.ref.pr!=null?`<span class="ghp"><span class="ghr"><small>From, any room</small><b>${sym}${fmtN(p.ref.pr)}</b><em>no price for 3 yet</em></span></span>`:'';
