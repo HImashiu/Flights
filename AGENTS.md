@@ -44,7 +44,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/views.js` | Item editor, Day view stop list, popups, photos |
 | `src/app/explore.js`, `guide.js` | Explore photo wall and the city guide (data: `data/explore.json`, `data/guide.json`) |
 | `src/app/share.js` | Share link / file, Supabase live sync (`syncMerge`) |
-| `src/app/ref.js` | Train fare tables (China, Japan) |
+| `src/app/ref.js` | Train fare tables (China, Japan) and the timetable `TT` (from `tools/rail/timetable.json`): `TT['CDE-XAN']={src,n,first,last,trains:[...]}`, each row `[no, fromStation, dep, toStation, arr, +days, minutes, 'sleeper'\|'slow'\|'', note, priceCNY, seat, slowFlag]`. Japan routes carry `every:1`: a row is a service (Nozomi, Hikari, Kodama) that leaves at the time asked. The train panel (`trainInfo`, `trainRows`, `trainPick` in `panels.js`) names each train in words (High-speed, Bullet, Night express, Regular) and splits Fast trains / Slow trains |
 | `src/app/icons.js` | Line icons (`ic(name,size,stroke)`) |
 | `data/` | `ap.json` airports, `rail.json` rail tracks (OSM), `explore.json`, `guide.json` |
 | `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py` |

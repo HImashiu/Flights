@@ -5,7 +5,7 @@ what it sees, and ends with `no errors`. That line means no page errors happened
 
 ```bash
 cd /path/to/Flights && python3 build.py && python3 -m http.server 8765 &
-cd tests/e2e && mkdir -p out && for t in fs fl2 fx t3 cc sh it1 it2 td pz wk strip; do echo "== $t"; node $t.js | tail -3; done
+cd tests/e2e && mkdir -p out && for t in fs fl2 fx t3 cc sh it1 it2 td pz wk strip trains mapfar routes; do echo "== $t"; node $t.js | tail -3; done
 ```
 
 Needs `npm i playwright` (or a global Playwright with Chromium). Screenshots go to `tests/e2e/out/`, which is ignored by git.
@@ -23,3 +23,6 @@ Needs `npm i playwright` (or a global Playwright with Chromium). Screenshots go 
 | `pz.js` | Pinch zoom; empty-day buttons stay put while scrolling |
 | `wk.js` | Week view lanes and cards |
 | `strip.js` | Day strip |
+| `trains.js` | Train panel: fast and slow groups in words, real stations and prices, edit a placed train in place (uses `trip.js`) |
+| `mapfar.js` | Map from afar: no tag, photo stack or pill on another, PC and phone |
+| `routes.js` | Explore: the country's Routes page, a route opens on the map |

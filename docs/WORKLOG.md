@@ -307,3 +307,18 @@ everything pending".
   map and money ignore them until the plan is placed. Putting the plan on the trip turns them into items on the
   real days, with times; deleting the plan or taking a city out asks first, then removes its stops.
 - Tests: three more in `tests/sync.test.js` (two phones planning the same city, moving a stop, placing the plan).
+
+## Trains in words, a clear map from afar, Routes in Explore (15 Dec)
+
+- Trains: real Dec 2026 timetables (travelchinaguide.com) for Chengdu–Xi'an, Xi'an–Beijing, Shenzhen–Zhangjiajie,
+  Zhangjiajie–Chongqing and the slow trains of Chongqing–Chengdu, both ways, with each train's stations, seat and
+  price; Tokyo–Osaka as Nozomi / Hikari / Kodama with yen fares. The Add a train panel is one list: Fast trains /
+  Slow trains, each row says what the train is in words, its stations, time, seat and price in pesos. A placed train
+  opens the same panel to change the train in place (same id); a Day card without a train number says
+  "Choose the train". Tests: `tests/e2e/trains.js` (with the trip's shape in `tests/e2e/trip.js`).
+- Map from afar (below zoom 5, or a hop under 120 px): lines are straight, no rounded bend; a date tag or photo
+  stack with no room is left out instead of drawn on top of another; the arrival airport's dot, tag and "Way into"
+  pill only show once the airport stands apart from its city. The way home that starts at another city's airport
+  (Beijing) starts at a dot. Test: `tests/e2e/mapfar.js` (no overlaps at three zooms, PC and phone).
+- Explore: a Routes chip beside Top cities opens every route of the country (the slow scenic ways with their stops);
+  a city's "Getting here" tab is now "Routes". Test: `tests/e2e/routes.js`.

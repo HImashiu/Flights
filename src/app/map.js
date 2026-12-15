@@ -163,9 +163,10 @@ function sideBySide(PS){const st=(LW+2)/2,segs=[];
   PS.forEach((P,i)=>{let [dx,dy]=sh[i];const m=Math.hypot(dx,dy);if(!m)return;if(m>st*1.6){dx*=st*1.6/m;dy*=st*1.6/m}
     const L=plen(P);let acc=0;const at=P.map((q,k)=>(k&&(acc+=Math.hypot(q[0]-P[k-1][0],q[1]-P[k-1][1])),acc));
     P.forEach((q,k)=>{const f=Math.min(1,at[k]/24,(L-at[k])/24);q[0]+=dx*f;q[1]+=dy*f})})}
-function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
+// far out (or a hop only a few dozen px long) a line is straight: a bend that small reads as a curve
+function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);if(MAP.z<5||Math.hypot(dx,dy)<120)return [p,q];
   const c=diagFirst?[p[0]+sx*d,p[1]+sy*d]:ax>ay?[p[0]+sx*(ax-d),p[1]]:[p[0],p[1]+sy*(ay-d)];
-  const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]);r=Math.min(r,l1*.9,l2*.9);if(r<1)return [p,q];
+  const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]);r=Math.min(r,l1*.4,l2*.4);if(r<1)return [p,q];
   const u1=[(c[0]-p[0])/l1,(c[1]-p[1])/l1],u2=[(q[0]-c[0])/l2,(q[1]-c[1])/l2],a=[c[0]-u1[0]*r,c[1]-u1[1]*r],b=[c[0]+u2[0]*r,c[1]+u2[1]*r];
   const out=[p,a];for(let i=1;i<10;i++){const t=i/10;out.push([(1-t)**2*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*c[1]+t*t*b[1]])}return out.concat([b,q])}
 // a speech-bubble tail from a tag (a pill, box r) to the place it names, stopping just short of its mark (radius rad)
@@ -256,17 +257,20 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const M=Math.max(W,H),far=q=>q[0]>-M&&q[0]<W+M&&q[1]>-M&&q[1]<H+M;
       let Q=[P[0]];for(let k=1;k<P.length;k++){const q=P[k];if(far(q)){Q.push(q);continue}const o=Q[Q.length-1];let lo2=0,hi2=1;for(let it=0;it<20;it++){const m2=(lo2+hi2)/2;far([o[0]+(q[0]-o[0])*m2,o[1]+(q[1]-o[1])*m2])?lo2=m2:hi2=m2}Q.push([o[0]+(q[0]-o[0])*lo2,o[1]+(q[1]-o[1])*lo2]);break}
       if(Q.length<2||plen(Q)<20)continue;
-      if(c.ap&&c.next){const pn=scr(c.next.lon,c.next.lat),pp=octi(pc,pn,true),G=typeof getIn==='function'?getIn():null,dn=G&&G.done;
+      const apOn=c.ap&&c.next&&(()=>{const pn=scr(c.next.lon,c.next.lat);return Math.hypot(pn[0]-pc[0],pn[1]-pc[1])>44*MS})();
+      if(apOn){const pn=scr(c.next.lon,c.next.lat),pp=octi(pc,pn,true),G=typeof getIn==='function'?getIn():null,dn=G&&G.done;
         svg+=dn?`<path d="${pathD(pp)}" stroke="${FLIGHTC}" stroke-width="${(LW*.8).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:tunnelLine(pathD(pp),FLIGHTC,LW*.8);
         // the way in, one tap away: beside the airport, on the side away from the city (its tag and the city's are on the other)
         const vx=pn[0]-pc[0],vy=pn[1]-pc[1],vl=Math.hypot(vx,vy)||1,m=[pc[0]-vx/vl*26*MT,pc[1]-vy/vl*26*MT];
-        if(G&&on(pc[0],pc[1],0))html+=`<span class="rpill gipill" style="left:${m[0].toFixed(1)}px;top:${m[1].toFixed(1)}px" data-act="panel" data-p="getin" title="How to get from ${esc(G.ap)} into ${esc(G.c.name)}">${ic(dn&&dn.giMode==='didi'?'taxi':'train',12,2.4)}${dn?esc(giName(dn.giMode,G.c))+' · '+dn.t:'Way into '+esc(G.c.name)}</span>`}
-      if(c.ap&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MT,o16=16*MS,h26=26*MT;
+        if(G&&on(pc[0],pc[1],0)&&Math.hypot(vx,vy)>110){LINEB.push([m[0]-70,m[1]-14,m[0]+70,m[1]+14]);html+=`<span class="rpill gipill" style="left:${m[0].toFixed(1)}px;top:${m[1].toFixed(1)}px" data-act="panel" data-p="getin" title="How to get from ${esc(G.ap)} into ${esc(G.c.name)}">${ic(dn&&dn.giMode==='didi'?'taxi':'train',12,2.4)}${dn?esc(giName(dn.giMode,G.c))+' · '+dn.t:'Way into '+esc(G.c.name)}</span>`}}
+      if(apOn&&on(pc[0],pc[1])){const day=fmtDay(1+(c.end.dOff||0)+(c.end.dayShift||0),{day:'numeric',month:'short'}),bw=(day.length*6.6+c.name.length*7+40)*MT,o16=16*MS,h26=26*MT;
         svg+=`<circle cx="${pc[0].toFixed(1)}" cy="${pc[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
         html+=`<span class="btag l" style="top:${pc[1]}px;left:${pc[0]}px;opacity:${legF.toFixed(2)}" data-t="${pc[0].toFixed(1)},${pc[1].toFixed(1)},${(9*MS).toFixed(1)}" data-open="flights"><b>${esc(c.name)}</b><i>${day}</i></span>`}
       const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0),Pd=side==='l'?[...Q].reverse():Q,d=pathD(Pd);
       svg+=vehicleLine(d,'flight',FLIGHTC,plen(Pd),LW,false,'B'+side);
+      // a way home that starts at another city's airport (Beijing) starts at a dot, like a station
+      if(p0!==pc&&on(p0[0],p0[1])){svg+=`<circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;LINEB.push([p0[0]-10,p0[1]-10,p0[0]+10,p0[1]+10])}
       for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18||!on(x,y))continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
       // the tag: at Bogotá when it is on screen (the line ends there in a bar), else where the line leaves the screen
       const ph2=innerWidth<=820,ins=[ph2?16:100,ph2?160:80,W-(ph2?16:24),H-(ph2?240:90)];let e=Q[Q.length-1],f=Q[Q.length-2];
@@ -311,7 +315,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     const rad=(today?13:9)*MS;
     if(side){placed.push(side[1]);const off=side[0][0]==='s'?0:side[1][0]+w/2-x;labels+=`<span class="ctag ${side[0]}" style="left:${x+off}px;top:${y+side[2]}px;--tx:${-off}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}><b>${esc(name)}</b>${nums}</span>`}
     else{const mw=(sub.length*6.6+16)*MT,A=14*MS,H=13*MT,U=42*MS,cands=[['sr',[x+A,y-H,x+A+mw,y+H]],['sl',[x-A-mw,y-H,x-A,y+H]],['up',[x-mw/2,y-U,x+mw/2,y-A]],['bl',[x-mw/2,y+A,x+mw/2,y+U]]];
-      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r))||pool.map(c=>[c,placed.filter(b=>hit(c[1],b)).length]).sort((a,b)=>a[1]-b[1])[0][0];placed.push(pick[1]);
+      const inside=cands.filter(([,r])=>r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2&&!obs.some(b=>hit(r,b)));const pool=inside.length?inside:cands;const pick=pool.find(([,r])=>free(r));if(!pick)continue;placed.push(pick[1]);
       labels+=`<span class="ctag mini ${pick[0]}" style="left:${x}px;top:${y}px;--pc:${c.color}" data-t="${x.toFixed(1)},${y.toFixed(1)},${rad}" ${act}>${nums}</span>`}
 }
   html+=boxes+pins+labels;
@@ -342,8 +346,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
   if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
-      const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
-    for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}else if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}
+      const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44/MS);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
+    for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
     html+=`<span class="ipin tipx${big?' big':''}" style="left:${x}px;top:${y}px;background:#fff;color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:13,2.2)}</span>`;

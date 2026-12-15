@@ -26,7 +26,8 @@ const gNearTrip=c=>exNear(gLL(c));
 function gDefault(C){const cs=gCities(C);for(const t of T.cities){if(t.travel||t.lat==null||t.country!==C)continue;const g=cs.find(c=>km(gLL(c),t)<60);if(g)return g.id}return (cs[0]||{}).id||''}
 const gCover=id=>{const p=GD.places.find(p=>p.c===id&&p.img&&/sight|temple|view/.test(p.k))||GD.places.find(p=>p.c===id&&p.img);return p?gImg(p.img,120):''};
 const gIn=p=>T.items.some(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());
-const gRoutes=id=>GD.routes.filter(r=>r.f===id||r.to===id);
+// '@routes' is the country's own page of routes: every way between its cities, the slow scenic ones with their stops
+const gRoutes=id=>id==='@routes'?GD.routes.filter(r=>[r.f,r.to].some(c=>(GD.C[c]||{}).co===UI.xc)):GD.routes.filter(r=>r.f===id||r.to===id);
 function gLists(id){const P=GD.places.filter(p=>p.c===id),st=P.filter(p=>p.b&&GD.B[p.b]);return {days:GD.days.filter(d=>d.c===id),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&!p.b),eat:P.filter(p=>p.k==='food'),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:gStayList(P),routes:gRoutes(id)}}
 // a brand's stores in a city, the flagship first
 const gStores=(b,cid)=>GD.places.filter(p=>p.b===b.id&&p.c===cid).sort((x,y)=>(y.fl?1:0)-(x.fl?1:0));
@@ -37,14 +38,14 @@ const DOCKI={b:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 function exHead(cs,C){const n=c=>GD?GD.places.filter(p=>(GD.C[p.c]||{}).co===c).length:(EXD&&EXD.countries[c]||[]).length;
   const g=UI.xg||'',dock=gDockBtns();
   return `<div class="xhd"><h2>Explore</h2><div class="segs xseg">${cs.map(c=>`<button class="${c===C?'on':''}" data-act="xc" data-k="${c}">${c}<small>${n(c)}</small></button>`).join('')}</div>${dock}${exShut()}</div>
-  <div class="gchips${g&&g!=='@top'&&!UI.xcm?' hide':''}${UI.xcm?' open':''}">${gTops(C).length?`<button class="${g==='@top'?'on':''} all" data-act="gc" data-k="@top">${ic('star',15,2.2)}Top ${gTops(C).length} cities</button>`:''}${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
+  <div class="gchips${g&&g[0]!=='@'&&!UI.xcm?' hide':''}${UI.xcm?' open':''}">${gTops(C).length?`<button class="${g==='@top'?'on':''} all" data-act="gc" data-k="@top">${ic('star',15,2.2)}Top ${gTops(C).length} cities</button>`:''}${gRoutes.n(C)?`<button class="${g==='@routes'?'on':''} all" data-act="gc" data-k="@routes">${ic('train',15,2.2)}Routes</button>`:''}${gCities(C).map(c=>{const t=gNearTrip(c),m=(GMAIN[C]||[]).includes(c.id);return `<button class="${c.id===g?'on':''}${m?'':' sm'}" data-act="gc" data-k="${c.id}">${c.id===g?'':''}<em style="background-image:url('${esc(gCover(c.id))}')"></em>${esc(c.n.replace(/ and .*/,''))}${t?`<i style="background:${t.color}"></i>`:''}</button>`}).join('')}
     <button class="${g?'':'on'} all" data-act="gc" data-k="">${ic('grid',15,2.2)}All of ${esc(C)}</button></div>`}
 function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-label="Where Explore sits"><button class="${gDock()?'':'on'}" data-act="xdock" data-k="" aria-label="Below the map" title="Below the map">${DOCKI.b}</button><button class="${gDock()?'on':''}" data-act="xdock" data-k="side" aria-label="At the side" title="At the side">${DOCKI.s}</button></div>`:'';}
 
 
 // ---- the city page ----
 function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNearTrip(c);
-  const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['shop','Shop'],['stay','Stay'],['routes','Getting here']].filter(([k])=>L[k].length);
+  const tabs=[['days','Ideal days'],['places','Places'],['eat','Eat'],['shop','Shop'],['stay','Stay'],['routes','Routes']].filter(([k])=>L[k].length);
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0];
   let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
   const kinds=T0==='days'?[...new Set(list.map(d=>d.t))].map(k=>[k,GT[k]||k]):T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]]):T0==='stay'&&list.some(p=>p.rk)?[['top','Five-star under US$400']]:[];
@@ -165,7 +166,7 @@ function gFit(o){if(!GD||!exOn()||!UI.xg)return;if(UI.xg==='@top'){const ts=gTop
   if(f&&f.k==='r')return fitFree(gRoutePath(f.r),9);
   if(f&&f.k==='b'){const st=gStores(f.b,UI.xg);if(st.length)return fitFree(st.map(p=>p.ll),15)}
   const L=gLists(UI.xg),c=GD.C[UI.xg];
-  if(UI.xt==='routes'){const pts=L.routes.flatMap(gRoutePath);return fitFree(pts,9)}
+  if(UI.xt==='routes'||UI.xg==='@routes'){const pts=L.routes.flatMap(gRoutePath);return fitFree(pts,9)}
   const ps=(UI.xt==='days'?L.places.concat(L.eat):UI.xt==='shop'?L.stores:L[UI.xt]||[]).filter(p=>km(gLL(p),gLL(c))<40);fitFree(ps.length?ps.map(p=>p.ll):[c.ll],14)}
 const gLine=(pts,col,w,dash)=>{const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
   return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`};
@@ -177,7 +178,7 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
   if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=gLine(xy,GTC[f.d.t]||'#111827',4,'1 9');
     ps.forEach((p,i)=>{const [x,y]=xy[i];const R=[x-22,y-22,x+22,y+22];R.keep=1;placed.push(R);out.h+=gPinH(p,x,y,' num',i+1)});
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
-  if(f&&f.k==='r'||UI.xt==='routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
+  if(f&&f.k==='r'||UI.xt==='routes'||UI.xg==='@routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
     out.s+=railNet(scr);
     // the route pointed at stands out; a ferry or river boat shows its way over the water in sea blue, with the boat sailing it
     rs.slice().reverse().forEach(r=>{const hot=f&&f.r===r,pts=gRoutePath(r).map(([a,b])=>scr(b,a)),d=pathD(pts),sea=r.m==='ferry'||r.m==='boat';
@@ -255,6 +256,8 @@ const gTripOf=t=>T.cities.find(c=>!c.travel&&c.lat!=null&&km(c,gLL(t))<40);
 function gRailFrom(t){const me=gLL(t),from=T.cities.filter(c=>!c.travel&&c.lat!=null&&c.country===t.co&&km(c,me)>=40).sort((a,b)=>km(a,me)-km(b,me))[0];if(!from)return null;
   const straight=km(from,me),q=typeof railRoute==='function'?railRoute(from,me):null;let k=0;if(q)for(let i=1;i<q.length;i++)k+=km({lat:q[i-1][1],lon:q[i-1][0]},{lat:q[i][1],lon:q[i][0]});
   return q&&k<straight*1.8?{from,h:k/290+.4,train:1}:{from,h:straight/700+2.5,train:0}}
+function gRoutesPage(C){const rs=gRoutes('@routes');
+  return `<div class="gcity"><div class="gct"><h2>Routes in ${esc(C)}</h2></div></div><div class="ggrid groutes">${rs.map(gRouteCard).join('')}</div>`}
 function gTopPage(C){const ts=gTops(C),st=cityStarts();
   return `<div class="gcity"><div class="gct"><h2>Top ${ts.length} cities in ${esc(C)}</h2></div><p>The cities most worth the trip, best first. Grey lines on the map are the high-speed railways; the ones on a line are an easy train ride apart.</p></div>
   <div class="gtop">${ts.map((t,i)=>{const in_=gTripOf(t),r=in_?null:gRailFrom(t),g=GD.C[t.id];
@@ -274,3 +277,5 @@ Object.assign(ACT,{
   gtadd:(t,e)=>{e&&e.stopPropagation&&e.stopPropagation();const x=gTops(UI.xc)[+t.dataset.k];if(!x||gTripOf(x))return;addTripCity([x.n.replace(/ and .*/,''),x.co,x.ll[0],x.ll[1]],x.nt);el$k();renderExplore();drawMap()},
   gtfit:t=>{const x=gTops(UI.xc)[+t.dataset.k];if(x)fitFree([x.ll],8)}});
 function el$k(){const el=$('#xview');if(el)el.dataset.k=''}
+
+gRoutes.n=C=>GD.routes.filter(r=>[r.f,r.to].some(c=>(GD.C[c]||{}).co===C)).length;

@@ -217,7 +217,7 @@ Object.assign(ACT,{
 });
 
 // ---------- TRAIN (same ticket design as flights) ----------
-PANEL_INIT.train=()=>{const a=UI.arg;UI.form={};let x,y;if(a&&a.includes('>')){[x,y]=a.split('>').map(cityById)}else{const c=cityOnDay(UI.day),k=T.cities.indexOf(c);x=T.cities[k];y=T.cities[k+1]}
+PANEL_INIT.train=()=>{const a=UI.arg;if(a==='edit')return;UI.form={};let x,y;if(a&&a.includes('>')){[x,y]=a.split('>').map(cityById)}else{const c=cityOnDay(UI.day),k=T.cities.indexOf(c);x=T.cities[k];y=T.cities[k+1]}
   UI.form.from=x&&CITY_STA[x.name]||'BJS';UI.form.to=y&&CITY_STA[y.name]||'SHH';UI.form.day=String(y?cityStarts()[y.id]:UI.day);UI.form.dep='08:00';UI.form.tab=STA.get(UI.form.from)&&STA.get(UI.form.from).country==='Japan'?'jp':'cn';render();setTimeout(()=>trainFit(UI.form.tab==='jp'?'Japan':'China',true),60)};
 function trainOpts(a,b){const pr=x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);const out=[];const t=ETA[a+'-'+b]||ETA[b+'-'+a];const r=FARES.find(pr);const c=CHEAP.find(pr);
   const A=STA.get(a),B=STA.get(b);
@@ -228,49 +228,77 @@ function trainOpts(a,b){const pr=x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);c
   return out}
 // the day follows the from-station: the last day in that city (the day you leave it)
 function trainDayFor(code){const S=STA.get(code);if(!S)return null;const c=T.cities.find(x=>!x.travel&&(x.name===S.city||x.name.split(' · ').includes(S.city)||CITY_STA[x.name]===code));return c?cityStarts()[c.id]+c.nights:null}
-PANELS.train=()=>{const f=UI.form;if(f._dayFrom!==f.from){if(f._dayFrom!==undefined||!f.day){const d=trainDayFor(f.from);if(d)f.day=String(d)}f._dayFrom=f.from}const a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const day=+(f.day||UI.day);const dep=toMin(f.dep||'08:00');
-  const sorted=opts.slice().sort(f.sort==='cheap'?(x,y)=>toCOP(x.amt,x.cur)-toCOP(y.amt,y.cur):(x,y)=>(x.min||999)-(y.min||999));const pick=f.pick||(sorted[0]&&sorted[0].k);
-  // the day's trains on this route, from a published timetable (TT in ref.js): one picked gives the ticket its train, times and stations
-  if(f._tt!==a+'-'+b){f._tt=a+'-'+b;f.train=null}const tt=TT[a+'-'+b],tr=trainOf(f);
+// a timetable row in words: what kind of train it is, fast or slow, and what one seat costs
+function trainInfo(x,a,b){const tt=TT[a+'-'+b]||{},jp=!!tt.every,L=x[0][0],sl=x[7]==='sleeper';
+  const w=jp?({Nozomi:'Fastest',Hikari:'A few stops',Kodama:'Every stop'}[x[0]]||'Shinkansen')
+    :L==='G'?'High-speed':L==='C'?'Intercity':L==='D'?(sl?'Night bullet':'Bullet'):L==='Z'||L==='T'?'Night express':L==='K'?'Regular':'Local';
+  const slow=!!x[11]||sl||(!jp&&!'GDC'.includes(L));let price=x[9],seat=x[10]||'',cur=jp?'JPY':'CNY';
+  if(price==null){const pr=y=>(y[0]===a&&y[1]===b)||(y[0]===b&&y[1]===a),r=FARES.find(pr),c=CHEAP.find(pr);
+    if(slow&&c&&c[3]==='CNY'){price=c[2];seat=/sleeper/.test(c[4])?'hard sleeper':'hard seat'}else if(r&&!slow){price=r[2];seat=r[3]==='JPY'?'reserved':'2nd class';cur=r[3]}}
+  return {w,slow,beds:/sleeper/.test(seat)||sl,price,cur,seat}}
+// the route's trains as rows, each with its own times (a route that runs all day leaves at the time asked)
+function trainRows(f){const a=f.from,b=f.to,tt=TT[a+'-'+b];if(!tt)return [];
+  return tt.trains.map(x=>{const I=trainInfo(x,a,b),dp=tt.every?toMin(f.dep||'08:00'):toMin(x[2]),ar=dp+x[6];
+    return {x,n:x[0],...I,dep:toHHMM(dp),arr:toHHMM(ar%1440),days:tt.every?Math.floor(ar/1440):x[5],min:x[6],fromSta:x[1],toSta:x[3]}}).sort((p,q)=>toMin(p.dep)-toMin(q.dep))}
+// the train picked, or the first fast one leaving at or after the time asked
+function trainPick(f,rows){const g=f.grp||(rows.some(r=>!r.slow)?'fast':'slow'),inG=rows.filter(r=>(g==='slow')===r.slow);
+  return rows.find(r=>r.n===f.train)||inG.find(r=>toMin(r.dep)>=toMin(f.dep||'08:00'))||inG[0]||rows[0]||null}
+function trainSub(r){return [r.n,r.w,r.seat,r.fromSta+' → '+r.toSta].filter(Boolean).join(' · ')}
+PANELS.train=()=>{const f=UI.form;if(!f.replace&&f._dayFrom!==f.from){if(f._dayFrom!==undefined||!f.day){const d=trainDayFor(f.from);if(d)f.day=String(d)}f._dayFrom=f.from}const a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const day=+(f.day||UI.day);const dep=toMin(f.dep||'08:00');
+  const tt=TT[a+'-'+b],rows=trainRows(f),fastR=rows.filter(r=>!r.slow),slowR=rows.filter(r=>r.slow),grp=f.grp||(fastR.length?'fast':'slow'),pick=rows.length?trainPick(f,rows):null;
+  const cop=r=>r.price!=null?toCOP(r.price,r.cur):null,sym=c=>c==='EUR'?'€':'¥';
+  // the ticket: the train picked, or (no timetable) the reference fare as an estimate
+  let ticket='',po=null;
+  if(pick){const p=cop(pick);po={amt:pick.price,cur:pick.cur};
+    ticket=tkCard({on:true,attrs:'',fromName:pick.fromSta,fromCode:a,fromTime:pick.dep,toName:pick.toSta,toCode:b,toTime:pick.arr+(pick.days?`<sup>+${pick.days}</sup>`:''),
+      midTop:esc(pick.n+' · '+pick.w),icon:'train',dur:durTxt(pick.min),status:esc((pick.seat?pick.seat[0].toUpperCase()+pick.seat.slice(1):'')+(pick.price!=null?' · '+sym(pick.cur)+fmtN(pick.price):'')+(tt.every?' · '+pick.x[8]:'')),price:p!=null?fmtN(p):'—'})}
+  else if(opts.length){const sorted=opts.slice().sort((x,y)=>(x.min||999)-(y.min||999)),k=f.pick||sorted[0].k;
+    ticket=sorted.map(o=>{const ar=(o.night?20*60+30:dep)+(o.min||0);return tkCard({on:k===o.k,attrs:`data-act="tpick" data-k="${o.k}"`,fromName:A?A.name:a,fromCode:a,fromTime:toHHMM(o.night?20*60+30:dep),toName:B?B.name:b,toCode:b,toTime:o.min?'≈ '+toHHMM(ar%1440)+(ar>=1440?'<sup>+'+Math.floor(ar/1440)+'</sup>':''):'',
+      midTop:esc(o.name),icon:'train',dur:o.min?'≈ '+durTxt(o.min):'',status:`${k===o.k?ic('check',13,3)+' ':''}${sym(o.cur)}${fmtN(o.amt)} · estimate, no timetable yet`,price:fmtN(toCOP(o.amt,o.cur))})}).join('');
+    const o=sorted.find(x=>x.k===k);po=o&&{amt:o.amt,cur:o.cur}}
+  else ticket=`<div class="empty">${ic('train',22)}<b>No fare for this pair yet</b>Pick two stations in the same country, or type a price after adding.</div>`;
+  // fast and slow, side by side: the shortest trip and the lowest fare of each
+  const sum=R=>R.length?{min:Math.min(...R.map(r=>r.min)),p:Math.min(...R.map(r=>cop(r)??Infinity))}:null,sf=sum(fastR),ss=sum(slowR);
+  const tabs=rows.length&&!tt.every?`<div class="sorts" style="grid-template-columns:1fr 1fr">${[['fast','Fast trains',sf,fastR],['slow','Slow trains',ss,slowR]].map(([k,n,s,R])=>`<button class="${grp===k?'on':''}" data-act="tgrp" data-g="${k}" ${R.length?'':'disabled'}><b>${n}</b><small>${s?R.length+' · from '+durTxt(s.min)+(s.p<Infinity?' · '+fmtN(s.p):''):'none on this route'}</small></button>`).join('')}</div>`:'';
+  const list=tt&&tt.every?rows:(grp==='slow'?slowR:fastR);
+  const rowsH=list.length?`<div class="tklist" style="--tk:${grp==='slow'&&!tt.every?'#7C3AED':'#EA580C'}">${list.map(r=>{const p=cop(r);return `<div class="tkrow${pick&&pick.n===r.n?' on':''}" role="button" tabindex="0" data-act="ttrain" data-n="${esc(r.n)}" aria-pressed="${pick&&pick.n===r.n}"><span class="alt" style="background:${r.slow?'#7C3AED':'#E8590C'}">${esc(tt.every?r.n.slice(0,2):r.n[0])}</span>
+    <span class="tkrw"><b>${esc(r.dep)} – ${esc(r.arr)}${r.days?'<sup>+'+r.days+'</sup>':''}</b><small>${esc(r.n)} · ${esc(r.w)}</small><small>${esc(r.fromSta)} → ${esc(r.toSta)}</small></span><span class="tkrp"><b>${durTxt(r.min).replace(' m','m').replace(' h ','h ')}</b><small>${p!=null?fmtN(p):'—'}</small><small>${esc(r.seat)}</small></span></div>`}).join('')}</div>`:'';
+  const hint=tt?`<div class="hint">${ic('clock',13)}<span>${tt.every?'Shinkansen leave every few minutes all day, '+esc(tt.first)+'–'+esc(tt.last)+'. Set the time you want to leave.':(tt.n?'About '+tt.n+' trains a day, '+esc(tt.first)+'–'+esc(tt.last)+'. ':'')+'Timetable from '+esc(tt.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+', Dec 2026; July times move a little. Tickets open 15 days before.'}</span></div>`:'';
   const st=[...STA.values()].filter(s=>f.tab==='jp'?s.country==='Japan':f.tab==='es'?s.country==='Spain':s.country==='China'||s.country==='Hong Kong');
-  // the stations by country; a station named like its city is just the city
   const byC=[...STA.values()].reduce((m,s)=>((m[s.country]=m[s.country]||[]).push(s),m),{});
   const sel=(n,v)=>`<select data-f="${n}" data-rerender>${Object.entries(byC).map(([k,ss])=>`<optgroup label="${esc(k)}">${ss.map(s=>`<option value="${s.code}" ${s.code===v?'selected':''}>${esc(s.name)}${s.name===s.city?'':' · '+esc(s.city)}</option>`).join('')}</optgroup>`).join('')}</select>`;
-  const cards=sorted.map(o=>{const cop=toCOP(o.amt,o.cur);const T0=tkTrain(o,tr,tt),mn=T0?T0[6]:o.min,ap=T0?'':'≈ ';const dp=T0?toMin(T0[2]):o.night?20*60+30:dep;const ar=dp+(mn||0);const isB=T0&&T0===tr?null:o.k==='fast'&&opts.length>1?['Fastest','#FFF7ED','#C2410C']:o.k==='cheap'?['Cheapest','#EFF6FF','#1D4ED8']:null;
-    return tkCard({on:pick===o.k,attrs:`data-act="tpick" data-k="${o.k}"`,fromName:T0?T0[1]:A?A.name:a,fromCode:a,fromTime:toHHMM(dp),toName:T0?T0[3]:B?B.name:b,toCode:b,toTime:mn?ap+toHHMM(ar%1440)+(ar>=1440?'<sup>+'+Math.floor(ar/1440)+'</sup>':''):'',
-      midTop:esc(T0?T0[0]+' · '+(o.night?'sleeper':o.name.split(' · ')[1]||'2nd class'):o.name),icon:'train',dur:(mn?ap+durTxt(mn)+' trip':'')+(A&&B?' · '+fmtN(km(A,B)*1.15)+' km':''),
-      status:`${pick===o.k?ic('check',13,3)+' ':''}${isB?isB[0]+' · ':''}${o.cur==='CNY'?'¥':o.cur==='JPY'?'¥':o.cur+' '}${fmtN(o.amt)} · ${esc(o.note)}`,price:`${fmtN(cop)}`})}).join('')||`<div class="empty">${ic('train',22)}<b>No fare for this pair yet</b>Pick two stations in the same country, or type a price after adding.</div>`;
-  // China shows every city it has fares for; Japan its seven main stops (not Sendai or the airport link)
-  const deps=tt?`<div class="sl" style="justify-content:space-between">Trains ${esc(A.city)} → ${esc(B.city)}<span>${tt.n?'about '+tt.n+' a day':''}${tt.first&&tt.last?(tt.n?' · ':'')+esc(tt.first)+'–'+esc(tt.last):''}</span></div>
-  <div class="tklist" style="--tk:#EA580C">${tt.trains.slice().sort((x,y)=>toMin(x[2])-toMin(y[2])).map(x=>{const sl=x[7]==='sleeper';return `<div class="tkrow${f.train===x[0]?' on':''}" role="button" tabindex="0" data-act="ttrain" data-n="${esc(x[0])}" aria-pressed="${f.train===x[0]}"><span class="alt" style="background:${sl?'#7C3AED':'#E8590C'}">${esc(x[0][0])}</span>
-    <span class="tkrw"><b>${esc(x[2])} – ${esc(x[4])}${x[5]?'<sup>+'+x[5]+'</sup>':''}</b><small>${esc(x[0])} · ${esc(x[1])} → ${esc(x[3])}</small></span><span class="tkrp"><b>${durTxt(x[6]).replace(' m','m').replace(' h ','h ')}</b><small>${sl?'sleeper':x[5]?'overnight':'direct'}${x[8]?' · '+esc(x[8]):''}</small></span></div>`}).join('')}</div>
-  <div class="hint">${ic('clock',13)}<span>Timetable from ${esc(tt.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}, 2026. Pick a train to put it on the ticket; times move a little each season, so check again when tickets open, 15 days before.</span></div>`:'';
   const codes=st.map(s=>s.code).filter(c=>STA.get(c).country!=='Japan'||['TYO','KNZ','NGY','KYO','OSA','HIJ','FUK'].includes(c));
   let mt=`<div class="mxw"><table class="mx"${PH()&&codes.length>7?` style="min-width:${64+codes.length*44}px"`:''}><thead><tr><th></th>${codes.map(c=>`<th scope="col">${esc(STA.get(c).city.slice(0,4))}</th>`).join('')}</tr></thead><tbody>`;
   for(const x of codes){mt+=`<tr><th scope="row">${esc(STA.get(x).city)}</th>`;for(const y of codes){if(x===y){mt+='<td class="x"></td>';continue}const o=trainOpts(x,y)[0];mt+=o?`<td class="${(x===a&&y===b)||(x===b&&y===a)?'on':''}" data-act="tcell" data-a="${x}" data-b="${y}" title="${esc(STA.get(x).city+' → '+STA.get(y).city+' · '+o.name+' · '+(o.cur==='COP'?'':(o.cur==='EUR'?'€':'¥')+fmtN(o.amt)+' ≈ ')+fmtN(toCOP(o.amt,o.cur))+' COP')}"><b>${fmtN(toCOP(o.amt,o.cur)/1000)}</b><small>${o.min?(o.min>=60?Math.floor(o.min/60)+'h'+(o.min%60?String(o.min%60).padStart(2,'0'):''):o.min+'m'):''}</small></td>`:'<td class="x">—</td>'}mt+='</tr>'}mt+='</tbody></table></div>';
-  const po=sorted.find(o=>o.k===pick);
-  return phd('train','#FFF7ED','#C2410C','Add a train','')+`<div class="pbody">
+  const ed=!!f.replace;
+  return phd('train','#FFF7ED','#C2410C',ed?'Edit train':'Add a train','')+`<div class="pbody">
   <div class="frow" style="align-items:center">${fd('From',sel('from',a))}<button class="ib" data-act="tswap" aria-label="Swap" style="border:1px solid #e5e7eb;border-radius:50%">${ic('swap',14)}</button>${fd('To',sel('to',b))}</div>
-  ${PH()?`<div class="fdays">${datePills(+day,'fday')}</div>`:''}<div class="frow">${PH()?'':fd('Day',daySelect('day',day,false).replace('<select ','<select data-rerender '))}${fd('Departs',`<input type="time" data-f="dep" value="${esc(f.dep||'08:00')}">`)}</div>
-  <div class="sorts" style="grid-template-columns:1fr 1fr"><button class="${f.sort!=='cheap'?'on':''}" data-act="tsort" data-s="fast"><b>Fastest</b><small>${opts[0]&&opts[0].min?durTxt(opts[0].min):'—'}</small></button><button class="${f.sort==='cheap'?'on':''}" data-act="tsort" data-s="cheap"><b>Cheapest</b><small>${opts.length?fmtN(Math.min(...opts.map(o=>toCOP(o.amt,o.cur))))+' each':'—'}</small></button></div>
-  <div class="tklist" style="--tk:#EA580C">${cards}</div>
-  ${deps}
-  <div class="sl" style="justify-content:space-between">Fares · thousand COP<span class="segs" style="padding:2px">${[['cn','China'],['jp','Japan'],['es','Spain']].map(([k,n])=>`<button class="${(f.tab||'cn')===k?'on':''}" data-act="ttab" data-t="${k}">${n}</button>`).join('')}</span></div>${mt}
-  <div class="hint">${f.tab==='jp'?ic('yen',13):ic('info',13)}<span>${f.tab==='jp'?'Japan prices are kept in yen, shown in COP at ¥1 ≈ '+fmtRate(rate('JPY'))+' COP (change it in Settings). A 7-day JR Pass is ¥50,000 ≈ '+fmtN(toCOP(50000,'JPY'))+': only worth it with two long rides.':'Click a cell to fill From and To. China tickets go on sale 15 days before the train, on 12306 or Trip.com.'}</span></div></div>
-  <div class="pfoot"><div><div class="k">Day ${day} · ${nPeople()} tickets</div><b>${po?fmtN(toCOP(po.amt,po.cur)*nPeople()):'—'}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span><button class="sec" data-act="tsave" data-mode="opt">Add as an option</button><button class="pri" data-act="tsave" ${po?'':'disabled'}>Add to Day ${day}</button></div>`};
-// the picked train, while the departure time is still its own
-// the train a ticket card stands for: the one picked, or the overnight train its fare is for (T109 in 'overnight train T109, …')
-function tkTrain(o,tr,tt){if(tr&&(tr[7]==='sleeper')===!!o.night)return tr;if(!o.night||!tt)return null;const m=o.name.match(/\b([GDZTKC]\d+)\b/);return m&&tt.trains.find(x=>x[0]===m[1])||null}
-function trainOf(f){const x=f.train&&TT[f.from+'-'+f.to]&&TT[f.from+'-'+f.to].trains.find(y=>y[0]===f.train);return x&&(x[7]==='sleeper'||!f.dep||f.dep===x[2])?x:null}
-Object.assign(ACT,{ttrain:t=>{const f=UI.form,x=(TT[f.from+'-'+f.to]||{trains:[]}).trains.find(y=>y[0]===t.dataset.n);if(!x)return;
-    if(f.train===x[0])f.train=null;else{f.train=x[0];if(x[7]!=='sleeper')f.dep=x[2];f.pick=x[7]==='sleeper'?'cheap':'fast'}render()},
-  tswap:()=>{const f=UI.form;[f.from,f.to]=[f.to,f.from];render()},tsort:t=>{UI.form.sort=t.dataset.s;UI.form.pick=null;render()},tpick:t=>{UI.form.pick=t.dataset.k;render()},
-  ttab:t=>{UI.form.tab=t.dataset.t;render();trainFit({cn:'China',jp:'Japan',es:'Spain'}[t.dataset.t])},tcell:t=>{UI.form.from=t.dataset.a;UI.form.to=t.dataset.b;UI.form.pick=null;render()},
-  tsave:t=>{const f=UI.form,a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const opts=trainOpts(a,b);const o=opts.find(x=>x.k===(f.pick||opts[0]&&opts[0].k))||opts[0];const day=+(f.day||UI.day);const tr=trainOf(f),T0=o?tkTrain(o,tr,TT[a+'-'+b]):null;
+  ${PH()?`<div class="fdays">${datePills(+day,'fday')}</div>`:''}<div class="frow">${PH()?'':fd('Day',daySelect('day',day,false).replace('<select ','<select data-rerender '))}${fd(tt&&!tt.every?'Leave after':'Departs',`<input type="time" data-f="dep" data-rerender value="${esc(f.dep||'08:00')}">`)}</div>
+  <div class="tklist" style="--tk:${pick&&pick.slow?'#7C3AED':'#EA580C'}">${ticket}</div>
+  ${tabs}${rowsH}${hint}
+  ${ed?'':`<div class="sl" style="justify-content:space-between">Fares · thousand COP<span class="segs" style="padding:2px">${[['cn','China'],['jp','Japan'],['es','Spain']].map(([k,n])=>`<button class="${(f.tab||'cn')===k?'on':''}" data-act="ttab" data-t="${k}">${n}</button>`).join('')}</span></div>${mt}
+  <div class="hint">${f.tab==='jp'?ic('yen',13):ic('info',13)}<span>${f.tab==='jp'?'Japan prices are kept in yen, shown in COP at ¥1 ≈ '+fmtRate(rate('JPY'))+' COP (change it in Settings). A 7-day JR Pass is ¥50,000 ≈ '+fmtN(toCOP(50000,'JPY'))+': only worth it with two long rides.':'Click a cell to fill From and To. China tickets go on sale 15 days before the train, on 12306 or Trip.com.'}</span></div>`}</div>
+  <div class="pfoot"><div><div class="k">Day ${day} · ${nPeople()} tickets</div><b>${po&&po.amt!=null?fmtN(toCOP(po.amt,po.cur)*nPeople()):'—'}</b> <span class="k">COP</span></div><span style="margin-left:auto"></span>${ed?`<button class="sec dang" data-act="tdel">${ic('trash',13)} Delete</button>`:`<button class="sec" data-act="tsave" data-mode="opt">Add as an option</button>`}<button class="pri" data-act="tsave" ${po?'':'disabled'}>${ed?'Save':'Add to Day '+day}</button></div>`};
+// a train already on the trip opens here, with its timetable, to pick the exact train
+function tEditOpen(id){const i=T.items.find(x=>x.id===id);if(!i)return;openPanel('train','edit');const f=UI.form;
+  Object.assign(f,{replace:[id],from:i.from,to:i.to,day:String(dayOfItem(i)||UI.day),dep:i.t||'08:00',train:null,_dayFrom:i.from,tab:STA.get(i.from)&&STA.get(i.from).country==='Japan'?'jp':'cn'});
+  const n=(i.sub||'').split(' · ')[0],tt=TT[i.from+'-'+i.to];if(tt&&tt.trains.some(x=>x[0]===n))f.train=n;if(f.train){const r=trainRows(f).find(r=>r.n===n);if(r)f.grp=r.slow?'slow':'fast'}render();setTimeout(()=>{const o=document.querySelector('#side .tkrow.on');o&&o.scrollIntoView({block:'center'})},60)}
+Object.assign(ACT,{ttrain:t=>{const f=UI.form,r=trainRows(f).find(y=>y.n===t.dataset.n);if(!r)return;f.train=r.n;if(!TT[f.from+'-'+f.to].every)f.dep=r.dep;render()},
+  tgrp:t=>{const f=UI.form;f.grp=t.dataset.g;f.train=null;render()},
+  tswap:()=>{const f=UI.form;[f.from,f.to]=[f.to,f.from];f.train=null;f.grp=null;render()},tpick:t=>{UI.form.pick=t.dataset.k;render()},
+  ttab:t=>{UI.form.tab=t.dataset.t;render();trainFit({cn:'China',jp:'Japan',es:'Spain'}[t.dataset.t])},tcell:t=>{const f=UI.form;f.from=t.dataset.a;f.to=t.dataset.b;f.pick=null;f.train=null;f.grp=null;render()},
+  tdel:()=>{const ids=UI.form.replace||[];change(()=>T.items=T.items.filter(i=>!ids.includes(i.id)),{text:'deleted a train'});UI.panel=null;render();toast('Train deleted',true)},
+  tsave:t=>{const f=UI.form,a=f.from,b=f.to,A=STA.get(a),B=STA.get(b);const day=+(f.day||UI.day);const rows=trainRows(f),r=rows.length?trainPick(f,rows):null;
+    let fields;
+    if(r)fields={title:(A?A.city:a)+' → '+(B?B.city:b)+(r.beds?' · sleeper':''),from:a,to:b,price:r.price,cur:r.cur,t:r.dep,dur:r.min,sub:trainSub(r)};
+    else{const opts=trainOpts(a,b),o=opts.find(x=>x.k===(f.pick||opts[0]&&opts[0].k))||opts[0];if(!o)return;
+      fields={title:(A?A.city:a)+' → '+(B?B.city:b)+(o.night?' · sleeper':''),from:a,to:b,price:o.amt,cur:o.cur,t:o.night?'20:30':f.dep||'08:00',dur:o.min||120,sub:o.name}}
+    const night=r?r.beds&&r.days>0:/sleeper|overnight/i.test(fields.sub);
+    if(f.replace){const id=f.replace[0];change(()=>{const i=T.items.find(x=>x.id===id);if(!i)return;Object.assign(i,fields);placeOnDay(i,day)},{text:'changed the train '+fields.title});UI.panel=null;render();toast('Saved '+fields.title,true);return}
     let grp=null,alt=null;const ex=T.items.find(i=>i.kind==='train'&&((i.from===a&&i.to===b)||(i.from===b&&i.to===a)));
     if(t.dataset.mode==='opt'||ex){grp=ex&&ex.grp||('t-'+uid());if(ex&&!ex.grp){ex.grp=grp;ex.alt='A';T.choice[grp]='A'}alt=nextAlt(grp)}
-    const it=newItem({kind:'train',title:(A?A.city:a)+' → '+(B?B.city:b)+(o&&o.night?' · sleeper':''),from:a,to:b,price:o?o.amt:null,cur:o?o.cur:'CNY',t:T0?T0[2]:o&&o.night?'20:30':f.dep||'08:00',dur:T0?T0[6]:o&&o.min||120,sub:T0?T0[0]+' · '+(o.night?'sleeper':o.name.split(' · ')[1]||'2nd class')+' · '+T0[1]+' → '+T0[3]:o?o.name:'',status:grp?'option':'chosen',grp:grp||undefined,alt:alt||undefined});
-    placeOnDay(it,day);if(B){const c=T.cities.find(c=>CITY_STA[c.name]===b);if(c&&!o.night){it.city=c.id;it.dOff=0}}
+    const it=newItem({kind:'train',...fields,status:grp?'option':'chosen',grp:grp||undefined,alt:alt||undefined});
+    placeOnDay(it,day);if(B){const c=T.cities.find(c=>CITY_STA[c.name]===b);if(c&&!night){it.city=c.id;it.dOff=0}}
     change(()=>T.items.push(it),{text:'added a train '+it.title+(alt?' as option '+alt:'')});UI.panel=null;render();toast('Train added'+(alt?' as option '+alt+' · pick it in the itinerary':''),true)}});
 
 // ---------- STAY: compare proposals, vote, choose ----------
