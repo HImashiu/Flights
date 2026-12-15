@@ -342,3 +342,13 @@ everything pending".
   (`tools/metro_hours.json`), fares by distance (`tools/metro_fares.json`). Ride times are estimates (36 km/h, half
   a minute a stop, 4 min to change, half the headway waiting). Test: `tests/metro.test.js`.
 - City photo cards in the route bar lost their coloured bottom strip.
+
+## Explore opens on Best; the way between stops on the desktop day (15 Dec)
+
+- Asked: "The problem is not the amount. It's how they are shown"; "I don't know how to add a metro or DiDi".
+- Each city page in Explore opens on a Best tab: short ranked lists (Must see, Where to eat, After dark, Walks,
+  Hidden gems, Shopping, Where to stay, Ready-made days), five rows each at most, numbered, in the day plan's own
+  row (photo with the save button, name, why, kind · area · price). "See all N" opens the full tab. The map shows
+  just those places. Hand-picked places rank before the wider sweep; restaurants, walks, stores and hotels by rank.
+- Desktop day track: the way between two stops is a button in the gap; it opens the app's choice list (the same
+  card as every list in the app) with Walk, Metro (its lines and fare) and DiDi, each with its minutes.

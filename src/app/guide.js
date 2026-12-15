@@ -46,17 +46,37 @@ function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-l
 
 // ---- the city page ----
 function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNearTrip(c);
-  const MN=gMetro(c),cnt=k=>k==='shop'?L.shop.length+L.rstores.length:k==='metro'?(MN?MN.lines.length:0):L[k].length,tabs=[['plan','Day plan'],['walks','Walks'],['eat','Eat'],['places','Places'],['shop','Shop'],['stay','Stay'],['routes','Routes'],['metro','Metro']].filter(([k])=>cnt(k));
+  const MN=gMetro(c),cnt=k=>k==='best'?gBest(c,L).length:k==='shop'?L.shop.length+L.rstores.length:k==='metro'?(MN?MN.lines.length:0):L[k].length,tabs=[['best','Best'],['plan','Day plan'],['walks','Walks'],['eat','Eat'],['places','Places'],['shop','Shop'],['stay','Stay'],['routes','Routes'],['metro','Metro']].filter(([k])=>cnt(k));
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0]||[];
   let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
-  const kinds=T0==='plan'||T0==='walks'?[]:T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?[...['best','cheap'].filter(k=>L.rstores.some(p=>p.rl===k)).map(k=>[k,k==='best'?'Best stores':'Cheap stores']),...Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]])]:T0==='stay'&&list.some(p=>p.rk)?[['top','Five-star under US$400']]:[];
+  const kinds=T0==='plan'||T0==='walks'||T0==='best'?[]:T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?[...['best','cheap'].filter(k=>L.rstores.some(p=>p.rl===k)).map(k=>[k,k==='best'?'Best stores':'Cheap stores']),...Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]])]:T0==='stay'&&list.some(p=>p.rk)?[['top','Five-star under US$400']]:[];
   if(UI.xk!=='all'&&!kinds.some(([k])=>k===UI.xk))UI.xk='all';const F=UI.xk||'all';
   const shown=T0==='shop'&&(F==='best'||F==='cheap')?L.rstores.filter(p=>p.rl===F):T0==='stay'&&F==='top'?list.filter(p=>p.rk||p.top&&gNight(p)==null):F==='all'?(T0==='places'?dOrder(list):list):(T0==='places'&&dFilter(F,list))||list.filter(x=>(x.t||x.k||x.cat)===F);
   return `<div class="gcity"><div class="gct"><h2><button class="gcsel" data-act="gcmenu" aria-expanded="${!!UI.xcm}" title="Another city">${esc(c.n)}${ic('down',18,2.4)}</button></h2>${trip}</div><p class="gdesc${UI.xmore?' open':''}" data-act="gmore" title="${UI.xmore?'Less':'More'}">${esc(c.y)}</p>${typeof wxLine==='function'?wxLine(c):''}</div>${T0==='places'?dMissing(c,L):''}
-  <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}<small>${cnt(k)}</small></button>`).join('')}${kinds.length>(T0==='stay'?0:1)?`<button class="gflt${UI.xfo||F!=='all'?' on':''}" data-act="gfo" aria-expanded="${!!(UI.xfo||F!=='all')}">${ic('sel',14,2.2)}${F==='all'?'Filter':esc((kinds.find(([k])=>k===F)||[,''])[1])}</button>`:''}</div>
+  <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}${k==='best'?'':`<small>${cnt(k)}</small>`}</button>`).join('')}${kinds.length>(T0==='stay'?0:1)?`<button class="gflt${UI.xfo||F!=='all'?' on':''}" data-act="gfo" aria-expanded="${!!(UI.xfo||F!=='all')}">${ic('sel',14,2.2)}${F==='all'?'Filter':esc((kinds.find(([k])=>k===F)||[,''])[1])}</button>`:''}</div>
   ${kinds.length>(T0==='stay'?0:1)&&(UI.xfo||F!=='all')?`<div class="xchips">${[['all','All'],...kinds].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="gk" data-k="${k}">${esc(n)}</button>`).join('')}</div>`:''}
-  ${T0==='metro'?mxCity(c,MN):T0==='plan'?dpPage(c):`<div class="ggrid g${T0}">${shown.map(T0==='routes'?gRouteCard:T0==='shop'&&F!=='best'&&F!=='cheap'?b=>gBrandCard(b,c.id):gPlaceCard).join('')}</div>`}
-  ${T0==='metro'?'':`<div class="xsrc">${T0==='plan'||T0==='walks'||(T0==='eat'&&list.some(p=>p.rk))||(T0==='shop'&&(F==='best'||F==='cheap'))?'Ranked from the guides each place links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='shop'?'Brands from shopping guides and their own sites · prices from their online stores, each linked':list.some(p=>p.sw)?'Some picked by hand, more gathered from Wikivoyage, OpenStreetMap and travel sites · each photo says whose it is':'Picked by hand · photos from Wikipedia and Wikimedia Commons'}</div>`}`}
+  ${T0==='metro'?mxCity(c,MN):T0==='best'?gBestPage(c,L):T0==='plan'?dpPage(c):`<div class="ggrid g${T0}">${shown.map(T0==='routes'?gRouteCard:T0==='shop'&&F!=='best'&&F!=='cheap'?b=>gBrandCard(b,c.id):gPlaceCard).join('')}</div>`}
+  ${T0==='metro'?'':`<div class="xsrc">${T0==='best'?'Hand-picked places first, then the wider sweep; restaurants, walks, stores and hotels ranked from the guides each links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='plan'||T0==='walks'||(T0==='eat'&&list.some(p=>p.rk))||(T0==='shop'&&(F==='best'||F==='cheap'))?'Ranked from the guides each place links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='shop'?'Brands from shopping guides and their own sites · prices from their online stores, each linked':list.some(p=>p.sw)?'Some picked by hand, more gathered from Wikivoyage, OpenStreetMap and travel sites · each photo says whose it is':'Picked by hand · photos from Wikipedia and Wikimedia Commons'}</div>`}`}
+// ---- Best: what to do first in a city, a short ranked list per kind (the guide's own order, hand picks before the wider sweep;
+// restaurants, walks, stores and hotels by their rank), each row the day plan's own row: photo, name, why, what it costs ----
+const BESTN=5;
+function gBest(c,L){const hand=p=>p.sw?1:0,top=(ps,n)=>ps.map((p,i)=>[p,i]).sort((a,b)=>(a[0].rk||99)-(b[0].rk||99)||hand(a[0])-hand(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,n||BESTN);
+  const pl=L.places,S=[
+    ['places','Must see',top(pl.filter(p=>!['gem','night','shop','tech'].includes(p.k))),pl.length],
+    ['eat','Where to eat',top(L.eat),L.eat.length],
+    ['places','After dark',top(pl.filter(p=>p.k==='night'||p.w==='night')),0],
+    ['walks','Walks',top(L.walks,3),L.walks.length],
+    ['places','Hidden gems',top(pl.filter(p=>p.k==='gem')),0],
+    ['shop','Shopping',top(L.rstores.filter(p=>p.rl==='best')).concat(top(L.rstores.filter(p=>p.rl==='cheap'),2)),L.rstores.length+L.shop.length],
+    ['stay','Where to stay',L.stay.slice(0,3),L.stay.length]];
+  return S.filter(s=>s[2].length)}
+function gBestRow(p,k){const on=gIn(p),n=p.k==='hotel'?gNight(p):null,meta=[p.k==='food'?p.cu||'Food':p.k==='shop'?(p.rl==='cheap'?'Cheap':'Best store'):p.k==='hotel'?gStayTag(p).split(' · ')[0]:(GK[p.k]||['Place'])[0],
+    p.a,p.k==='walk'?gHours(p.h):'',n!=null?fmtN(n)+' COP a night':p.p?gYen(p.p):''].filter(Boolean).join(' · ');
+  return `<li class="gsp" data-act="gopen" data-g="p:${p.id}" data-gh="p:${p.id}"><span class="gt">${k+1}</span><span class="gph">${gPh(p,250)}<em class="xq${on?' on':''}" role="button" data-act="gsave" data-g="${p.id}" aria-label="${on?'Saved · take out':'Save as an idea'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span><span class="gtx"><b>${esc(p.n)}</b><span>${esc(p.y||'')}</span><small>${esc(meta)}</small></span></li>`}
+function gBestPage(c,L){const days=(L.days||[]).slice(0,3);
+  return `<div class="gbest">${gBest(c,L).map(([k,n,ps,all])=>`<section class="gbs"><div class="gbh"><h3>${esc(n)}</h3>${all>ps.length?`<button class="lnk" data-act="gt" data-k="${k}">See all ${all}</button>`:''}</div><ol class="gtl">${ps.map(gBestRow).join('')}</ol></section>`).join('')}
+    ${days.length?`<section class="gbs"><div class="gbh"><h3>Ready-made days</h3><button class="lnk" data-act="gt" data-k="plan">Plan a day</button></div><ol class="gtl">${days.map((d,i)=>{const S=d.s.map(s=>GD.P[s[1]]).filter(Boolean),p=S[0]||{};
+      return `<li class="gsp" data-act="gopen" data-g="d:${d.id}"><span class="gt">${i+1}</span><span class="gph">${gPh(p,250)}</span><span class="gtx"><b>${esc(d.n)}</b><span>${esc(S.map(x=>x.n).join(' · '))}</span><small>${d.s[0][0]} – ${gEnd(d.s[d.s.length-1][0],(S[S.length-1]||{}).h)} · ${d.s.length} stops</small></span></li>`}).join('')}</ol></section>`:''}</div>`}
 function gMos(ps){ps=ps.filter(p=>p&&p.img).slice(0,4);if(!ps.length)return `<span class="gmos n0"></span>`;
   return `<span class="gmos n${ps.length}">${ps.map((p,i)=>`<span><img src="${esc(gImg(p.img,i?250:500))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)"></span>`).join('')}</span>`}
 function gDayCard(d){const S=d.s.map(s=>GD.P[s[1]]);const last=S[S.length-1];
@@ -173,7 +193,7 @@ function gFit(o){if(!GD||!exOn()||!UI.xg)return;if(UI.xg==='@top'){const ts=gTop
   if(f&&f.k==='b'){const st=gStores(f.b,UI.xg);if(st.length)return fitFree(st.map(p=>p.ll),15)}
   const L=gLists(UI.xg),c=GD.C[UI.xg];
   if(UI.xt==='routes'||UI.xg==='@routes'){const pts=L.routes.flatMap(gRoutePath);return fitFree(pts,9)}
-  const ps=(UI.xt==='shop'?L.stores.concat(L.rstores):L[UI.xt]||[]).filter(p=>km(gLL(p),gLL(c))<40);fitFree(ps.length?ps.map(p=>p.ll):[c.ll],14)}
+  const ps=(UI.xt==='best'?gBest(c,L).flatMap(s=>s[2]):UI.xt==='shop'?L.stores.concat(L.rstores):L[UI.xt]||[]).filter(p=>km(gLL(p),gLL(c))<40);fitFree(ps.length?ps.map(p=>p.ll):[c.ll],14)}
 const gLine=(pts,col,w,dash)=>{const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
   return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`};
 function gPinH(p,x,y,cls='',n){return `<span class="xpin gp${p.img?'':' dot'}${gIn(p)?' in':''}${cls}" style="left:${x}px;top:${y}px;${p.img?'':'--k:'+(GKC[p.k]||'#475569')}" data-act="gopen" data-g="p:${p.id}" data-gp="${p.id}" aria-label="${esc(p.n)}">${p.img?`<img src="${esc(gImg(p.img,120))}" alt="" loading="lazy" decoding="async">`:ic((GK[p.k]||[])[1]||'pin',14,2.2)}${n?`<b>${n}</b>`:''}</span>`}
@@ -202,7 +222,7 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
     return out}
   const sel=f&&f.k==='p'?f.p:null;if(sel){if(sel.k==='walk')out.s+=dpPath(sel,scr);const [x,y]=S(sel);out.h+=gBig(sel,x,y,placed)}
-  const list=f&&f.k==='b'?gStores(f.b,UI.xg):UI.xt==='routes'||UI.xt==='plan'?[]:UI.xt==='shop'?L.stores.concat(L.rstores):L[UI.xt]||[];let n=0;
+  const list=f&&f.k==='b'?gStores(f.b,UI.xg):UI.xt==='routes'||UI.xt==='plan'?[]:UI.xt==='best'?gBest(GD.C[UI.xg],L).flatMap(s=>s[2]):UI.xt==='shop'?L.stores.concat(L.rstores):L[UI.xt]||[];let n=0;
   for(const p of list){if(p===sel)continue;const [x,y]=S(p);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;r.keep=1;placed.push(r);out.h+=gPinH(p,x,y);if(++n>=90)break}
   return out}
 
@@ -229,7 +249,7 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
     if(c&&c.closest('#xview')){onMap=0;set(c.dataset.gh||c.dataset.g)}else if(UI.xh&&(!e.target.closest('#ov')||onMap&&!e.target.closest('#ov .xpin,#ov .rpill'))){onMap=0;set(null)}})})();
 
 Object.assign(ACT,{
-  gc:t=>{UI.xg=t.dataset.k;UI.xcm=0;UI.xmore=0;UI.xfo=0;UI.xd=null;UI.xh=null;UI.xo=null;UI.xk='all';renderExplore();$('#xview .xsc').scrollTop=0;drawMap();if(UI.xg)gFit();else exFit()},
+  gc:t=>{if(UI.xg!==t.dataset.k)UI.xt='best';UI.xg=t.dataset.k;UI.xcm=0;UI.xmore=0;UI.xfo=0;UI.xd=null;UI.xh=null;UI.xo=null;UI.xk='all';renderExplore();$('#xview .xsc').scrollTop=0;drawMap();if(UI.xg)gFit();else exFit()},
   gt:t=>{UI.xt=t.dataset.k;UI.xk=UI.xt==='shop'&&GD&&GD.places.some(p=>p.c===UI.xg&&p.rl==='best')?'best':'all';UI.xd=null;renderExplore();drawMap();gFit()},
   gk:t=>{UI.xk=t.dataset.k;if(UI.xk==='all')UI.xfo=0;renderExplore();drawMap()},
   gfo:()=>{if(UI.xk&&UI.xk!=='all'){UI.xk='all';UI.xfo=0}else UI.xfo=!UI.xfo;renderExplore();drawMap()},
