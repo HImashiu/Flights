@@ -91,6 +91,13 @@ function hopTickets(H,dep){const R=H.R,N=R.N,Hr=mxHours(N.ids[0]),late=m=>m!=nul
     if(t!=null)t=t1;k++}
   return `<div class="tklist hoptk">${out.join('')}</div>`}
 ACT.hopgo=t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const m=t.dataset.m;if(i.go===m)return;change(()=>{i.go=m},{text:hopName(m,(cityById(i.city)||{}).country==='Japan')+' to '+i.title,ref:i.id})};
+// the hop's ways as the app's choice list (the desktop day track): each with its minutes, the metro with its lines
+ACT.hopmenu=t=>{const b=T.items.find(x=>x.id===t.dataset.id),a=T.items.find(x=>x.id===t.dataset.a);if(!a||!b)return;const H=hopPlan(a,b);
+  const R=H.R||(MX?null:undefined),lines=H.R?H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '):'';
+  selMenu(t,[{v:'walk',i:ic('walk',15,2.2),b:'Walk',s:H.walkMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='walk',off:H.km>=6},
+    {v:'metro',i:ic('metro',15,2.2),b:'Metro',s:H.R?Math.round(H.R.total)+' min · '+lines+(H.R.fare?' · ¥'+H.R.fare.p:''):'No line runs between these two',on:H.mode==='metro',off:!H.R},
+    {v:'didi',i:ic('taxi',15,2.2),b:hopName('didi',H.jp),s:H.carMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='didi',off:H.km<.5}],
+    m=>ACT.hopgo({dataset:{id:b.id,m}}))};
 ACT.hopx=t=>{UI.hopx=UI.hopx===t.dataset.id?null:t.dataset.id;render()};
 
 // ---------- a city's metro in Explore (the Metro tab of a city page): when trains run, what a ride costs, passes, paying, and its lines ----------

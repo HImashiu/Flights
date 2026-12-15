@@ -171,7 +171,7 @@ svg{display:block}
 .selo{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:36px;padding:0 var(--sp-3);border:0;border-radius:var(--r-sm);background:none;font:inherit;font-size:var(--fs-13);color:var(--ink);text-align:left;cursor:pointer}
 .selo b{flex:none;font-weight:var(--fw-semibold)}
 .selo small{min-width:0;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.selo svg{flex:none;margin-left:auto;color:var(--accent)}
+.selo svg{flex:none;margin-left:auto;color:var(--accent)}.selo>svg:first-child{margin-left:0;color:var(--ink-2)}
 .selo:hover,.selo:focus-visible{background:var(--bg-muted);outline:none}
 .selo.on{background:var(--accent-soft)}.selo.on:hover,.selo.on:focus-visible{background:var(--accent-tint)}
 .selo:disabled{color:var(--faint);cursor:default;background:none}
@@ -1195,7 +1195,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 /* between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there */
 .dpgap{position:absolute;top:40px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);font-weight:var(--fw-semibold);line-height:1.25;color:var(--muted);white-space:nowrap;text-align:center}
 .dpgap::before{content:"";position:absolute;inset:0 var(--sp-2);border-radius:var(--r-lg);transition:background-color var(--dur-1) var(--ease)}
-.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}
+.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */

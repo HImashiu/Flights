@@ -14,7 +14,14 @@ function selOpen(s){selClose();const box=s.closest('.fd')||s,r=box.getBoundingCl
   const w=Math.max(r.width,240),below=innerHeight-r.bottom-12,above=r.top-12,up=below<240&&above>below,mh=Math.min(360,up?above:below);
   Object.assign(p.style,{left:Math.max(8,Math.min(r.left,innerWidth-w-8))+'px',width:w+'px',maxHeight:mh+'px',[up?'bottom':'top']:(up?innerHeight-r.top+4:r.bottom+4)+'px'});
   const cur=p.querySelector('.selo.on')||p.querySelector('.selo:not(:disabled)');if(cur){cur.scrollIntoView({block:'center'});cur.focus({preventScroll:true})}}
-function selPick(b){const s=SELP.sel;if(!s)return;const i=+b.dataset.i;selClose(true);if(s.selectedIndex===i)return;
+// the same card for a choice that is not a field (walk, metro or DiDi on a hop): rows of {v,b,s,on,off}, pick(v) on a tap
+function selMenu(at,rows,pick){selClose();const r=at.getBoundingClientRect(),p=document.createElement('div');p.className='selpop';p.setAttribute('role','listbox');
+  p.innerHTML=rows.map((o,k)=>`<button type="button" class="selo${o.on?' on':''}" role="option" aria-selected="${!!o.on}" data-i="${k}"${o.off?' disabled':''}>${o.i||''}<b>${esc(o.b)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}${o.on?ic('check',15,2.4):''}</button>`).join('');
+  document.body.appendChild(p);SELP.el=p;SELP.sel={isConnected:true,menu:1,pick:v=>pick(rows[v].v),focus(){}};
+  const w=Math.max(r.width,250),below=innerHeight-r.bottom-12,above=r.top-12,up=below<200&&above>below;
+  Object.assign(p.style,{left:Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+'px',width:w+'px',maxHeight:Math.min(360,up?above:below)+'px',[up?'bottom':'top']:(up?innerHeight-r.top+4:r.bottom+4)+'px'});
+  const cur=p.querySelector('.selo.on')||p.querySelector('.selo:not(:disabled)');if(cur)cur.focus({preventScroll:true})}
+function selPick(b){const s=SELP.sel;if(!s)return;if(s.menu){const i=+b.dataset.i;selClose();s.pick(i);return}const i=+b.dataset.i;selClose(true);if(s.selectedIndex===i)return;
   s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('mousedown',e=>{const s=e.target.closest&&e.target.closest('select');
   if(s&&!s.multiple&&!s.disabled&&e.button===0&&selFine()){e.preventDefault();if(SELP.sel===s)selClose(true);else{s.focus({preventScroll:true});selOpen(s)}return}

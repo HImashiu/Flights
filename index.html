@@ -185,7 +185,7 @@ svg{display:block}
 .selo{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:36px;padding:0 var(--sp-3);border:0;border-radius:var(--r-sm);background:none;font:inherit;font-size:var(--fs-13);color:var(--ink);text-align:left;cursor:pointer}
 .selo b{flex:none;font-weight:var(--fw-semibold)}
 .selo small{min-width:0;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.selo svg{flex:none;margin-left:auto;color:var(--accent)}
+.selo svg{flex:none;margin-left:auto;color:var(--accent)}.selo>svg:first-child{margin-left:0;color:var(--ink-2)}
 .selo:hover,.selo:focus-visible{background:var(--bg-muted);outline:none}
 .selo.on{background:var(--accent-soft)}.selo.on:hover,.selo.on:focus-visible{background:var(--accent-tint)}
 .selo:disabled{color:var(--faint);cursor:default;background:none}
@@ -1209,7 +1209,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 /* between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there */
 .dpgap{position:absolute;top:40px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);font-weight:var(--fw-semibold);line-height:1.25;color:var(--muted);white-space:nowrap;text-align:center}
 .dpgap::before{content:"";position:absolute;inset:0 var(--sp-2);border-radius:var(--r-lg);transition:background-color var(--dur-1) var(--ease)}
-.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}
+.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */
@@ -3825,7 +3825,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='ef4f3b399071';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='9c2ca90816b8';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4320,7 +4320,7 @@ document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('
 const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const H=hopPlan(p,{...q,go:b.go,city:b.city},cityById(b.city)||cityById(a.city));
-  return {walk:H.mode==='walk',icon:hopIcon(H.mode),min:H.min,txt:hopTxt(H)}}
+  return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H)}}
 // travel that does not fit: a stop that starts before the one before it ends plus the time to get there.
 // Flights, trains and stays keep their times; everything else can move later to make room.
 const dayFixed=i=>i.kind==='flight'||i.kind==='train'||i.kind==='stay'||!!i.dayShift;
@@ -4365,9 +4365,9 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
     const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
     // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
-    if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span></button>`;return}
+    if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span>${PL?'':`<span class="dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="Walk, metro or DiDi">${esc(hp.name)}${ic('down',11,2.6)}</span>`}</button>`;return}
     if(!go&&!fr)return;
-    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
+    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}${cap?' cap':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=Math.max(last?en(last):airEnd?0:9*60,airEnd?Math.ceil((airEnd+60)/5)*5:0);
@@ -5674,7 +5674,14 @@ function selOpen(s){selClose();const box=s.closest('.fd')||s,r=box.getBoundingCl
   const w=Math.max(r.width,240),below=innerHeight-r.bottom-12,above=r.top-12,up=below<240&&above>below,mh=Math.min(360,up?above:below);
   Object.assign(p.style,{left:Math.max(8,Math.min(r.left,innerWidth-w-8))+'px',width:w+'px',maxHeight:mh+'px',[up?'bottom':'top']:(up?innerHeight-r.top+4:r.bottom+4)+'px'});
   const cur=p.querySelector('.selo.on')||p.querySelector('.selo:not(:disabled)');if(cur){cur.scrollIntoView({block:'center'});cur.focus({preventScroll:true})}}
-function selPick(b){const s=SELP.sel;if(!s)return;const i=+b.dataset.i;selClose(true);if(s.selectedIndex===i)return;
+// the same card for a choice that is not a field (walk, metro or DiDi on a hop): rows of {v,b,s,on,off}, pick(v) on a tap
+function selMenu(at,rows,pick){selClose();const r=at.getBoundingClientRect(),p=document.createElement('div');p.className='selpop';p.setAttribute('role','listbox');
+  p.innerHTML=rows.map((o,k)=>`<button type="button" class="selo${o.on?' on':''}" role="option" aria-selected="${!!o.on}" data-i="${k}"${o.off?' disabled':''}>${o.i||''}<b>${esc(o.b)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}${o.on?ic('check',15,2.4):''}</button>`).join('');
+  document.body.appendChild(p);SELP.el=p;SELP.sel={isConnected:true,menu:1,pick:v=>pick(rows[v].v),focus(){}};
+  const w=Math.max(r.width,250),below=innerHeight-r.bottom-12,above=r.top-12,up=below<200&&above>below;
+  Object.assign(p.style,{left:Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+'px',width:w+'px',maxHeight:Math.min(360,up?above:below)+'px',[up?'bottom':'top']:(up?innerHeight-r.top+4:r.bottom+4)+'px'});
+  const cur=p.querySelector('.selo.on')||p.querySelector('.selo:not(:disabled)');if(cur)cur.focus({preventScroll:true})}
+function selPick(b){const s=SELP.sel;if(!s)return;if(s.menu){const i=+b.dataset.i;selClose();s.pick(i);return}const i=+b.dataset.i;selClose(true);if(s.selectedIndex===i)return;
   s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('mousedown',e=>{const s=e.target.closest&&e.target.closest('select');
   if(s&&!s.multiple&&!s.disabled&&e.button===0&&selFine()){e.preventDefault();if(SELP.sel===s)selClose(true);else{s.focus({preventScroll:true});selOpen(s)}return}
@@ -6425,6 +6432,13 @@ function hopTickets(H,dep){const R=H.R,N=R.N,Hr=mxHours(N.ids[0]),late=m=>m!=nul
     if(t!=null)t=t1;k++}
   return `<div class="tklist hoptk">${out.join('')}</div>`}
 ACT.hopgo=t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const m=t.dataset.m;if(i.go===m)return;change(()=>{i.go=m},{text:hopName(m,(cityById(i.city)||{}).country==='Japan')+' to '+i.title,ref:i.id})};
+// the hop's ways as the app's choice list (the desktop day track): each with its minutes, the metro with its lines
+ACT.hopmenu=t=>{const b=T.items.find(x=>x.id===t.dataset.id),a=T.items.find(x=>x.id===t.dataset.a);if(!a||!b)return;const H=hopPlan(a,b);
+  const R=H.R||(MX?null:undefined),lines=H.R?H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '):'';
+  selMenu(t,[{v:'walk',i:ic('walk',15,2.2),b:'Walk',s:H.walkMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='walk',off:H.km>=6},
+    {v:'metro',i:ic('metro',15,2.2),b:'Metro',s:H.R?Math.round(H.R.total)+' min · '+lines+(H.R.fare?' · ¥'+H.R.fare.p:''):'No line runs between these two',on:H.mode==='metro',off:!H.R},
+    {v:'didi',i:ic('taxi',15,2.2),b:hopName('didi',H.jp),s:H.carMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='didi',off:H.km<.5}],
+    m=>ACT.hopgo({dataset:{id:b.id,m}}))};
 ACT.hopx=t=>{UI.hopx=UI.hopx===t.dataset.id?null:t.dataset.id;render()};
 
 // ---------- a city's metro in Explore (the Metro tab of a city page): when trains run, what a ride costs, passes, paying, and its lines ----------
