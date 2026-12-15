@@ -316,7 +316,8 @@ everything pending".
   Slow trains, each row says what the train is in words, its stations, time, seat and price in pesos. A placed train
   opens the same panel to change the train in place (same id); a Day card without a train number says
   "Choose the train". Tests: `tests/e2e/trains.js` (with the trip's shape in `tests/e2e/trip.js`).
-- Map from afar (below zoom 5, or a hop under 120 px): lines are straight, no rounded bend; a date tag or photo
+- Map from afar: lines keep the metro bends (straight runs, 45° turns) at every zoom, with a tight corner (half the
+  old radius, scaled with zoom, at most a quarter of each side) so they never read as curves; a date tag or photo
   stack with no room is left out instead of drawn on top of another; the arrival airport's dot, tag and "Way into"
   pill only show once the airport stands apart from its city. The way home that starts at another city's airport
   (Beijing) starts at a dot. Test: `tests/e2e/mapfar.js` (no overlaps at three zooms, PC and phone).
