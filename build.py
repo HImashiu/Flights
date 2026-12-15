@@ -39,7 +39,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
 # China, Taiwan and Japan as plain GeoJSON, so the base map can tint every other country at low zoom
@@ -149,6 +149,50 @@ if os.path.isdir(ho_dir):
                 q.update(add); q.setdefault('w', 'any'); q.setdefault('h', 0.0); g['places'].append(q)
             else: skipped.append(h['n'])
     if skipped: print('hotels without coordinates, left out:', ', '.join(skipped))
+    guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
+# ranked picks (tools/guide/picks/*.json): per city, the places to eat, the night out, the best and the cheap clothes stores, and the walks
+# (wander, look around, go into shops), each ranked from the guides it names; one already in the guide takes the rank and keeps its photo;
+# one without coordinates is left out
+pk_dir = os.path.join(here, 'tools', 'guide', 'picks')
+if os.path.isdir(pk_dir):
+    import re as _re
+    g = json.loads(guide); cids = {c['id'] for c in g['cities']}; have = {p['id'] for p in g['places']}
+    byn = {(p['c'], p['n'].lower()): p for p in g['places'] if not p.get('b')}
+    KIND = {'eat': 'food', 'night': 'night', 'best': 'shop', 'cheap': 'shop', 'walk': 'walk'}
+    MEALW = {'breakfast': 'am', 'lunch': 'pm', 'dinner': 'eve', 'late': 'night', 'any': 'any'}
+    left = []
+    for f in sorted(os.listdir(pk_dir)):
+        if not f.endswith('.json'): continue
+        for e in json.load(open(os.path.join(pk_dir, f), encoding='utf-8')):
+            L = e.get('list') or ('walk' if e.get('pts') else None)
+            if e.get('c') not in cids or L not in KIND: continue
+            if L == 'walk' and e.get('pts'): e['ll'] = e['pts'][0]['ll']
+            if not e.get('ll'): left.append(e['n']); continue
+            k = KIND[L]; src = [u for u in (e.get('src') or []) if u]
+            q = {'c': e['c'], 'k': k, 'n': e['n'], 'a': e.get('a'), 'll': [round(e['ll'][0], 5), round(e['ll'][1], 5)], 'y': e.get('y'),
+                 'rk': e.get('rank'), 'rl': L, 'img': e.get('img'), 'ib': e.get('ib'), 'src': src[0] if src else None, 'srcs': src or None,
+                 'lo': e.get('local'), 'cu': e.get('cu'), 'o': e.get('o') or e.get('eg'), 'bk': e.get('bk'), 'aw': e.get('aw'), 'meal': e.get('meal'), 'seen': e.get('seen')}
+            if k == 'food':
+                q.update({'w': MEALW.get(e.get('meal'), 'any'), 'h': {1: .75, 2: 1.25}.get(e.get('pl'), 2.0), 'p': e.get('pl')})
+                if e.get('pp') is not None: q.update({'pr': e['pp'], 'pc': e.get('cur'), 'ps': q['src']})
+            elif k == 'night': q.update({'w': 'night', 'h': 1.5, 'p': e.get('pl')})
+            elif k == 'shop': q.update({'w': 'pm', 'h': 1.0, 'p': e.get('pl')})
+            else:
+                q.update({'w': e.get('w') or 'pm', 'h': e.get('h') or 2.0, 'km': e.get('km'), 't': e.get('t'),
+                          'pts': [{kk: v for kk, v in {'n': x['n'], 'll': [round(x['ll'][0], 5), round(x['ll'][1], 5)], 'k': x.get('k'), 'y': x.get('y')}.items() if v} for x in e['pts'] if x.get('ll')],
+                          'path': e.get('path')})
+            q = {kk: v for kk, v in q.items() if v is not None}
+            same = byn.get((e['c'], e['n'].lower()))
+            if same and same.get('k') in (k, 'food', 'night', 'shop', 'exp', 'gem', 'view'):
+                for kk, v in q.items():
+                    if kk in ('img', 'ib') and same.get('img'): continue
+                    if kk in ('c', 'n', 'k', 'll') : continue
+                    same[kk] = v
+                continue
+            base = e['c'] + '-' + _re.sub(r'[^a-z0-9]+', '-', e['n'].lower()).strip('-'); pid = base; n = 2
+            while pid in have: pid = base + '-' + str(n); n += 1
+            have.add(pid); q['id'] = pid; g['places'].append(q); byn[(e['c'], e['n'].lower())] = q
+    if left: print('picks without coordinates, left out:', len(left))
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
 datav = hashlib.sha1((airports + rail + explore + guide + metro + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]
