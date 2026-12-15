@@ -1157,6 +1157,17 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .dpc .tln{font-size:var(--fs-13);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dpc .tlpl p{display:block;margin:0;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dpc.nar .tlpl>div{display:none}.dpc.nar .tlph{flex:1;height:auto}.dpc.cmp .tlph{display:none}
+/* a short stop is only its photo: its name sits beside it, at the top of the free time, which moves its note to the bottom */
+.dpcap{position:absolute;left:calc(100% + var(--sp-2));display:flex;flex-direction:column;gap:2px;padding-top:var(--sp-1);cursor:pointer}
+.dpcap p{margin:0;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpc:hover .dpcap .tln{color:var(--accent-ink)}.dpc.sel .dpcap .tln{color:var(--accent)}
+.dpgap.cap{justify-content:flex-end;padding-bottom:var(--sp-3)}
+/* no free time beside it either: pointed at or selected, the card opens to full size over its neighbour */
+.dpc.nc:hover,.dpc.nc.sel{z-index:3}
+.dpc.nc:hover .tlpl,.dpc.nc.sel .tlpl{right:auto;width:180px;box-shadow:0 0 0 1.5px var(--line-strong),var(--sh-2)}
+.dpc.nc.sel .tlpl{box-shadow:0 0 0 2px var(--accent),var(--sh-2)}
+.dpc.nc:hover .tlpl>div,.dpc.nc.sel .tlpl>div{display:flex}.dpc.nc:hover .tlph,.dpc.nc.sel .tlph{flex:none;height:88px}
+.dpc.nc.tt:not(.sel):not(.lift):hover .dph b{display:none}.dpc.nc.tt:hover .tlpl::after,.dpc.nc.tt.sel .tlpl::after{top:var(--sp-1);bottom:auto}
 .dpc:hover .tlpl{box-shadow:0 0 0 1.5px var(--line-strong)}
 .dpc.sel .tlpl{box-shadow:0 0 0 2px var(--accent)}.dpc.sel .dph b,.dpc.lift .dph b{color:var(--accent)}
 .dpc.lift{z-index:3}.dpc.lift .tlc{cursor:grabbing;box-shadow:0 0 0 3px var(--bg),var(--sh-2)}.dpc.lift .dpar{color:var(--accent)}.dpc.lift .tlpl{box-shadow:0 0 0 2px var(--accent),var(--sh-3);scale:1.03;rotate:-1deg;transition:scale var(--dur-1) var(--ease),rotate var(--dur-1) var(--ease)}
