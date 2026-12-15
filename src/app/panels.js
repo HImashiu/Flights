@@ -365,7 +365,7 @@ async function placeSearch(q,c){const run=async(g,lim)=>{const j=await wiki({act
   const near=c&&c.lat!=null?run(pre+' nearcoord:150km,'+c.lat.toFixed(3)+','+c.lon.toFixed(3),15).catch(()=>[]):Promise.resolve([]);
   let all=await run(pre,40).catch(()=>null);if(!all||!all.length)all=await run(w,40);
   const seen=new Set();return [...await near,...all].filter(p=>!seen.has(p.pageid)&&seen.add(p.pageid))}
-let wt=0,wn=0;LIVE.place=inp=>{clearTimeout(wt);wt=setTimeout(async()=>{const f=UI.form,q=f.q||'';if(q.trim().length<2)return;const n=++wn;
+let wt=0,wn=0;LIVE.place=inp=>{const sv=$('#psaved');if(sv)sv.innerHTML=placeSaved();clearTimeout(wt);wt=setTimeout(async()=>{const f=UI.form,q=f.q||'';if(q.trim().length<2)return;const n=++wn;
   try{const r=await placeSearch(q,cityById(f.city));if(n!==wn||UI.form!==f)return;f.res=placeFilter(r);f.near=false;f.err=null;f.pick=null;placeFill()}
   catch(e){if(n!==wn)return;f.err='Wikipedia did not answer. You can still add it by hand below.'}
   const el=$('#placeres');if(el)el.innerHTML=placeResults()},450)};
@@ -382,8 +382,20 @@ function placeTile(p,sz){return p.thumbnail?`<img class="ptile" src="${esc(p.thu
 function placeResults(){const f=UI.form;if(f.err)return `<div class="hint keep">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k"><span class="shim">Looking for places nearby…</span></div>':'<div class="k" style="padding:14px 4px">Type a place in China or Japan.</div>';
   const c=cityById(f.city);const hand=f.q&&f.q.length>1?`<button class="phand" data-act="phand">${ic('pen',13,2.2)} Not here? Add “${esc(f.q)}” by hand</button>`:'';
   if(!f.res.length)return `<div class="empty">${ic('search',22)}<b>No places found</b>Try the English name.</div>`+hand;
-  return (f.near==='guide'?'<div class="sl">The best of '+esc((c||{}).name||'')+' · from the city guide</div>':f.near?'<div class="sl">Near the centre of '+esc((c||{}).name||'')+'</div>':'')+'<div class="plist2">'+f.res.map(p=>{const ok=f.added&&f.added[p.pageid];const dd=placeDist(p,c);
+  return (f.near==='guide'?'<div class="sl">The best of '+esc((c||{}).name||'')+' · from the city guide</div>':f.near?'<div class="sl">Near the centre of '+esc((c||{}).name||'')+'</div>':ideasAll().length?'<div class="sl">On Wikipedia</div>':'')+'<div class="plist2">'+f.res.map(p=>{const ok=f.added&&f.added[p.pageid];const dd=placeDist(p,c);
     return `<div class="pres2"><button class="prow" data-act="ppick" data-id="${p.pageid}">${placeTile(p)}<span class="ptx"><b>${esc(p.title)}</b><small>${esc(p.description?p.description.charAt(0).toUpperCase()+p.description.slice(1):(p.extract||'').slice(0,90))}</small>${dd?`<em>${dd}</em>`:''}</span></button><button class="pplus${ok?' ok':''}" data-act="pplus" data-id="${p.pageid}" aria-label="${ok?'Added':'Add '+esc(p.title)}">${ic(ok?'check':'plus',18,2.6)}</button></div>`}).join('')+'</div>'+hand}
+// what the three of us saved for this city and haven't put on a day: found by typing, narrowed by kind, put on the chosen day in one tap
+function placeSaved(){const f=UI.form,c=cityById(f.city),q=(f.q||'').trim().toLowerCase(),day=f.day?+f.day:null;
+  // an idea saved without a city counts for the city it is near
+  const L=ideasAll().filter(i=>!c||i.city===c.id||!cityById(i.city)&&i.lat!=null&&c.lat!=null&&km(i,c)<40);if(!L.length)return '';
+  const kinds=[...new Set(L.map(i=>KIND[i.kind]?i.kind:'other'))],sk=kinds.includes(f.sk)?f.sk:'';
+  const M=L.filter(i=>(!sk||(KIND[i.kind]?i.kind:'other')===sk)&&(!q||(i.title+' '+(i.sub||'')+' '+(i.note||'')).toLowerCase().includes(q))),n=f.sall?M.length:4;
+  const row=i=>{const K=KIND[i.kind]||KIND.other,u=thumb(i,120);
+    return `<div class="pres2"><span class="prow">${u?`<img class="ptile" src="${esc(u)}" alt="" loading="lazy">`:`<span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(K.icon,20,1.8)}</span>`}<span class="ptx"><b>${esc(i.title)}</b><small>${esc(K.n)} · saved by ${esc(pname(i.by))}</small></span></span>${day?`<button class="pplus" data-act="iput" data-id="${i.id}" data-d="${day}" aria-label="Put ${esc(i.title)} on ${esc(fmtDay(day,{weekday:'short',day:'numeric'}))}">${ic('plus',18,2.6)}</button>`:''}</div>`};
+  return `<div class="sl">Saved for ${esc(c?c.name.split(' · ')[0]:'the trip')} · ${L.length}</div>`+
+    (kinds.length>1?`<div class="xchips psk"><button class="${sk?'':'on'}" data-act="psk" data-k="">All</button>${kinds.map(k=>`<button class="${sk===k?'on':''}" data-act="psk" data-k="${k}">${esc(KIND[k].n)} <small>${L.filter(i=>(KIND[i.kind]?i.kind:'other')===k).length}</small></button>`).join('')}</div>`:'')+
+    (M.length?`<div class="plist2">${M.slice(0,n).map(row).join('')}</div>${M.length>n?`<button class="phand" data-act="psall">${ic('down',13,2.4)} All ${M.length} saved</button>`:''}`:`<p class="k psnone">Nothing saved${q?' matches “'+esc(f.q)+'”':' of this kind'}</p>`)+
+    ''}
 PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);const c=cityById(f.city);const dl=f.day?'Day '+f.day:'ideas';
   const facts=`<div class="facts2"><label>${ic('clock',14)}<span><small>Open</small><input data-f="hours" placeholder="add hours" value="${esc(F('hours',''))}"></span></label><label>${ic('cal',14)}<span><small>Time needed</small><input data-f="dur" placeholder="2 h" value="${esc(F('dur','2 h'))}"></span></label><label>${ic('ticket',14)}<span><small>Ticket each</small><input data-f="price" placeholder="add price" value="${esc(F('price',''))}"></span></label><label>${ic('clock',14)}<span><small>At</small><input type="time" data-f="t" value="${esc(F('t',''))}"></span></label></div>`;
   const det=p?`<button class="pback" data-act="ppick" data-id="">${ic('chevl',15,2.4)} All results</button><div class="cardb pdet">${p.thumbnail?`<img class="pdimg" src="${esc(p.thumbnail.source)}" alt="">`:placeTile(p,34)}
@@ -392,8 +404,8 @@ PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick
   return phd('pin','#ECFDF5','#047857','Add a place','')+`<div class="pbody">
   <div class="psbar">${ic('search',15)}<input data-f="q" data-live aria-label="Search a place" placeholder="Yu Garden, panda base…" value="${esc(f.q||'')}"></div>
   ${placeCities().length?`<div class="pcities">${placeCities().map(x=>`<button class="${x.id===f.city?'on':''}" data-act="pcity" data-id="${x.id}" style="--cc:${x.color}"><i></i>${esc(x.name.split(/ [·+–-] /)[0])}</button>`).join('')}</div>`:''}
-  <div class="pdays"><button class="${f.day?'':'on'}" data-act="fday" data-d="">No date</button>${Array.from({length:tripDays()},(_,k)=>k+1).map(d=>{const cc=cityOnDay(d);return `<button class="${+f.day===d?'on':''}" data-act="fday" data-d="${d}" style="--cc:${cc?cc.color:'#9CA3AF'}" title="${esc(cc?cc.name:'')}"><i></i>${esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`}).join('')}</div>
-  ${det||`<div id="placeres">${placeResults()}</div>`}</div>
+  <div class="pdays"><button class="${f.day?'':'on'}" data-act="fday" data-d="">No date</button>${(c&&cityStarts()[c.id]!=null?Array.from({length:Math.max(1,c.nights)},(_,k)=>cityStarts()[c.id]+k):Array.from({length:tripDays()},(_,k)=>k+1)).map(d=>{const cc=cityOnDay(d);return `<button class="${+f.day===d?'on':''}" data-act="fday" data-d="${d}" style="--cc:${cc?cc.color:'#9CA3AF'}" title="${esc(cc?cc.name:'')}"><i></i>${esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`}).join('')}</div>
+  ${det||`<div id="psaved">${placeSaved()}</div><div id="placeres">${placeResults()}</div>`}</div>
   ${det?`<div class="pfoot"><span style="margin-left:auto"></span><button class="pri" data-act="padd">Add to ${dl}</button></div>`:''}`};
 // one place from a Wikipedia result (or typed by hand), onto the chosen day or into ideas
 function addFromWiki(p,o){const f=UI.form;o=o||{};const pr=parseAmt(o.price||'');const dm=String(o.dur||'').match(/(\d+(?:\.\d+)?)\s*h/);const mm=String(o.dur||'').match(/(\d+)\s*m/);
@@ -401,7 +413,8 @@ function addFromWiki(p,o){const f=UI.form;o=o||{};const pr=parseAmt(o.price||'')
     lat:p&&p.coordinates?p.coordinates[0].lat:null,lon:p&&p.coordinates?p.coordinates[0].lon:null,wiki:p?(p.gp&&GD&&GD.P[p.gp]&&GD.P[p.gp].wt)||p.title:null,photos:p&&p.thumbnail?[p.thumbnail.source]:[]});
   if(/free|gratis/i.test(o.price||''))it.price=0;placeOnDay(it,f.day?+f.day:null);if(!f.day)it.city=f.city;
   change(()=>T.items.push(it),{text:'added '+name,ref:it.id});toast('Added '+name+(f.day?' to Day '+f.day:' to ideas'),true);return it}
-Object.assign(ACT,{ppick:t=>{UI.form.pick=t.dataset.id?+t.dataset.id:null;UI.form.hand=false;render();const b=$('#side .pbody');if(b)b.scrollTop=0},
+Object.assign(ACT,{psk:t=>{UI.form.sk=t.dataset.k;UI.form.sall=false;const sv=$('#psaved');if(sv)sv.innerHTML=placeSaved()},psall:()=>{UI.form.sall=true;const sv=$('#psaved');if(sv)sv.innerHTML=placeSaved()},
+  ppick:t=>{UI.form.pick=t.dataset.id?+t.dataset.id:null;UI.form.hand=false;render();const b=$('#side .pbody');if(b)b.scrollTop=0},
   padd:()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);if(!p&&!f.name&&!(f.hand&&f.q)){toast('Search a place or type its name');return}
     if(p){f.added=f.added||{};f.added[p.pageid]=1}addFromWiki(p,{price:f.price,dur:f.dur,hours:f.hours,t:f.t,name:f.name||f.q});f.pick=null;f.hand=false;f.price=f.dur=f.hours=f.t=f.name='';render()},
   pplus:t=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===+t.dataset.id);if(!p)return;f.added=f.added||{};if(f.added[p.pageid]){toast(p.title+' is already in the trip');return}

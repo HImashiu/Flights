@@ -2165,6 +2165,10 @@ button.zh{border:0;width:100%;cursor:pointer;font:inherit;text-align:left}
 .pdays button i{width:6px;height:6px;border-radius:50%;background:var(--cc)}
 .pdays button.on{background:var(--ink);color:var(--bg);box-shadow:none}
 .prow{justify-content:flex-start}
+/* saved places in the add panel: the same rows, kinds as chips */
+.psk{margin:var(--sp-1) 0;padding:0}.psk small{font-size:var(--fs-11);opacity:.7}
+.psnone{padding:var(--sp-2) var(--sp-1)}
+span.prow{cursor:default}
 .ptx{flex:1;text-align:left;align-items:flex-start}
 /* the phone add menu: big tiles, the typing line under them, the keyboard only when it is tapped */
 @media (max-width:820px){
