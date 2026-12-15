@@ -1,13 +1,16 @@
 // unfurl: turns a pasted link into a small card for the trip planner.
 //
 //   GET /functions/v1/unfurl?url=<link>
-//   200 { title, image, author, caption, provider, url, embed }
+//   200 { title, image, author, caption, provider, url, embed, hotel }
 //   4xx/5xx { error }
 //
 // YouTube and TikTok are read through their public oEmbed endpoints; Instagram,
 // Xiaohongshu and every other page through OpenGraph / Twitter meta tags. Short
 // links (vm.tiktok.com, xhslink.com, youtu.be, ...) are followed hop by hop, and
 // every hop is checked so the function never fetches a private or loopback address.
+// A hotel page's own schema.org data (name, address, rating, "from" price, photos) comes
+// back as `hotel`. Trip.com hotel links, short or long, are read from the hotel's public page,
+// the one its robots.txt lets servers read.
 // No key is needed.
 
 import { gate, jsonReply, makeRateLimiter } from "../_shared/http.ts";

@@ -2,7 +2,7 @@
 // Run: deno test supabase/functions/tests/   (no network, no key)
 
 import { assert, assertEquals, assertRejects } from "jsr:@std/assert@1";
-import { assertPublic, Blocked, embedFor, isPrivateIp, parseMeta, providerOf } from "../unfurl/lib.ts";
+import { assertPublic, Blocked, embedFor, isPrivateIp, parseHotel, parseMeta, parsePrice, providerOf, tripHotelUrl } from "../unfurl/lib.ts";
 import { readImage, readPlace, tidyAnswer } from "../whatsthis/lib.ts";
 import { gate, makeRateLimiter } from "../_shared/http.ts";
 
@@ -128,4 +128,35 @@ Deno.test("gate: origins, method, rate limit", () => {
   assertEquals(gate(req("https://himashiu.github.io"), "GET", lim).stop, null);
   assertEquals(gate(req("https://himashiu.github.io"), "GET", lim).stop, null);
   assertEquals(gate(req("https://himashiu.github.io"), "GET", lim).stop?.status, 429);
+});
+
+Deno.test("Trip.com hotel links become the hotel's public page", () => {
+  assertEquals(
+    tripHotelUrl(new URL("https://us.trip.com/hotels/detail/?cityEnName=Shanghai&hotelId=425378&checkIn=2027-06-20")),
+    "https://www.trip.com/hotels/shanghai-hotel-detail-425378/",
+  );
+  assertEquals(
+    tripHotelUrl(new URL("https://www.trip.com/hotels/shanghai-hotel-detail-7270168/w-shanghai-the-bund/")),
+    "https://www.trip.com/hotels/shanghai-hotel-detail-7270168/",
+  );
+  assertEquals(tripHotelUrl(new URL("https://www.trip.com/m/hotels/detail?hotelId=7270168")), "https://www.trip.com/hotels/hotel-hotel-detail-7270168/");
+  assertEquals(tripHotelUrl(new URL("https://www.trip.com/flights/")), null);
+  assertEquals(tripHotelUrl(new URL("https://example.com/hotels/detail/?hotelId=1")), null);
+});
+
+Deno.test("prices and a page's Hotel data", () => {
+  assertEquals(parsePrice("US$171"), { text: "US$171", v: 171, cur: "USD" });
+  assertEquals(parsePrice("CN¥1,234")?.cur, "CNY");
+  assertEquals(parsePrice("JPY 23,000")?.v, 23000);
+  const html = `<script type="application/ld+json">{"@type":"Hotel","name":"W Shanghai - The Bund",
+    "address":{"streetAddress":"No. 66 Lvshun Road, Shanghai"},"image":"https://ak-d.tripcdn.com/images/a_R_960_660_R5_D.jpg",
+    "aggregateRating":{"bestRating":10,"reviewCount":"2983","ratingValue":"9.2"},"priceRange":"From US$323"}</script>
+    <img src="https://ak-d.tripcdn.com/images/b_Z_1280_853_R50_Q90.jpg">`;
+  const h = parseHotel(html, "https://www.trip.com/hotels/shanghai-hotel-detail-7270168/")!;
+  assertEquals(h.name, "W Shanghai - The Bund");
+  assertEquals(h.rating, 9.2);
+  assertEquals(h.reviews, 2983);
+  assertEquals(h.price, { text: "From US$323", v: 323, cur: "USD" });
+  assertEquals(h.photos.length, 2);
+  assertEquals(parseHotel("<p>no data</p>", "https://example.com/"), null);
 });

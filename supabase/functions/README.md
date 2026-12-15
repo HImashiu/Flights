@@ -5,7 +5,7 @@ stays in Supabase, so it never appears in the page.
 
 | Function    | Call                                                 | Answer                                                         |
 | ----------- | ---------------------------------------------------- | -------------------------------------------------------------- |
-| `unfurl`    | `GET /functions/v1/unfurl?url=<link>`                | `{title, image, author, caption, provider, url, embed}`        |
+| `unfurl`    | `GET /functions/v1/unfurl?url=<link>`                | `{title, image, author, caption, provider, url, embed, hotel}` |
 | `whatsthis` | `POST /functions/v1/whatsthis` `{image, lat?, lon?}` | `{name, local_name, what, why_it_matters, confidence, model}` |
 
 Both functions:
@@ -26,6 +26,13 @@ Both functions:
   in an `<iframe>`. Xiaohongshu has no embed (`null`).
 - **Any other page**: OpenGraph / Twitter meta tags, falling back to `<title>`. A link straight to an image returns
   that image.
+- **Hotels**: a page that carries schema.org `Hotel` data (Trip.com, Booking and most hotel sites do) also returns
+  `hotel: {name, address, rating, best, reviews, price: {text, v, cur}, photos}`. `price` is the page's own "from"
+  price, not the price for the trip's dates. The stay form shows it with the site and the day it was read.
+- **Trip.com**: its robots.txt keeps servers off `/hotels/detail/?hotelId=…` and `/m/…`, which is what its share
+  button gives. Any Trip.com link with a hotel id is read from the hotel's public page
+  `www.trip.com/hotels/<city>-hotel-detail-<id>/`, which robots.txt allows. A `trip.com/w/…` short link is followed
+  only as far as the redirect that names the hotel id. A link with no hotel id gets a 400 that says so.
 - Short links (`vm.tiktok.com`, `xhslink.com`, `youtu.be`, …) are followed one hop at a time, up to 6 hops. Every
   hop must be http(s) on a public address. Loopback, private, link-local (including `169.254.169.254`), CGNAT,
   multicast and IPv6 local ranges are refused, and so are names that resolve to them. URLs with a username or
@@ -47,7 +54,7 @@ Both functions:
 
 ## Deploy (you run these)
 
-Both are deployed (13 Dec 2026, version 1, JWT check off). Run these again only after changing a function.
+Both are deployed (JWT check off): `unfurl` version 2 on 15 Dec 2026 (hotels), `whatsthis` version 1 on 13 Dec 2026. Run these again only after changing a function.
 
 You need the Supabase CLI: `npm i -g supabase`, or put `npx supabase` in front of each command. Open a terminal in the
 repository folder:

@@ -16,6 +16,18 @@ export type Card = {
   provider: string;
   url: string;
   embed: string | null;
+  hotel?: Hotel | null;
+};
+
+/** A hotel page's own schema.org "Hotel" data, when it has one. */
+export type Hotel = {
+  name: string | null;
+  address: string | null;
+  rating: number | null;
+  best: number | null;
+  reviews: number | null;
+  price: { text: string; v: number | null; cur: string | null } | null;
+  photos: string[];
 };
 
 const cache = new Map<string, { at: number; card: Card }>();
@@ -201,6 +213,106 @@ const clip = (s: string | null | undefined, n: number) => {
   return !t ? null : t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t;
 };
 
+// ---------- hotels ----------
+
+/** Trip.com hotel links, in any form, as the hotel's public page. robots.txt keeps servers off
+ * /hotels/detail/?hotelId= and the /m/ pages, and lets them read /hotels/<city>-hotel-detail-<id>/. */
+export function tripHotelUrl(u: URL): string | null {
+  if (!/(^|\.)trip\.com$/i.test(u.hostname)) return null;
+  const id = u.pathname.match(/hotel-detail-(\d+)/i)?.[1] || u.searchParams.get("hotelId") ||
+    u.searchParams.get("hotelid");
+  if (!id || !/^\d{1,12}$/.test(id)) return null;
+  const city = (u.searchParams.get("cityEnName") || u.pathname.match(/\/hotels\/([a-z-]+)-hotel-detail-/i)?.[1] || "hotel")
+    .toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") || "hotel";
+  return `https://www.trip.com/hotels/${city}-hotel-detail-${id}/`;
+}
+
+/** A Trip.com short link (trip.com/w/…): its redirects are followed only as far as the hotel id, so no
+ * page robots.txt keeps servers off is ever read. */
+async function tripShort(start: URL, signal: AbortSignal): Promise<string | null> {
+  let url = start.toString();
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const u = new URL(url);
+    const page = tripHotelUrl(u);
+    if (page) return page;
+    if (!/(^|\.)trip\.com$/i.test(u.hostname) || (hop === 0 && !/^\/w\//i.test(u.pathname))) return null;
+    if (/^\/(m\/|webapp\/|hotels\/detail)/i.test(u.pathname)) return null; // robots.txt: not for servers
+    await assertPublic(u);
+    const res = await fetch(u, { redirect: "manual", signal, headers: { "User-Agent": UA } });
+    await res.body?.cancel();
+    const loc = res.headers.get("location");
+    if (!(res.status >= 300 && res.status < 400 && loc)) return null;
+    url = new URL(loc, u).toString();
+  }
+  return null;
+}
+
+const CUR: [RegExp, string][] = [[/US\$|USD|^\$/i, "USD"], [/CN¥|RMB|CNY|元/i, "CNY"], [/JP¥|JPY|円/i, "JPY"], [/€|EUR/i, "EUR"], [/COP/i, "COP"]];
+export function parsePrice(text: string): { text: string; v: number | null; cur: string | null } | null {
+  const t = text.replace(/\s+/g, " ").trim();
+  const m = t.match(/((?:[A-Z]{2,3})?\s?[$¥€£₩]|[A-Z]{3})\s?([\d.,]+)/);
+  if (!m) return t ? { text: t, v: null, cur: null } : null;
+  const v = Number(m[2].replace(/,/g, ""));
+  const sym = m[1].trim();
+  const cur = CUR.find(([r]) => r.test(sym))?.[1] ?? (sym === "¥" ? "CNY" : null);
+  return { text: t, v: Number.isFinite(v) ? v : null, cur };
+}
+
+/** The first schema.org Hotel (or LodgingBusiness) in the page's JSON-LD, and its photos. */
+export function parseHotel(html: string, pageUrl: string): Hotel | null {
+  let h: Record<string, unknown> | null = null;
+  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let j: unknown;
+    try {
+      j = JSON.parse(m[1]);
+    } catch (_) {
+      continue;
+    }
+    const all = (Array.isArray(j) ? j : [j, ...((j as Record<string, unknown>)?.["@graph"] as unknown[] || [])]) as Record<
+      string,
+      unknown
+    >[];
+    h = all.find((x) => x && /^(Hotel|LodgingBusiness|Resort|Hostel|BedAndBreakfast|Motel)$/.test(String(x["@type"]))) ||
+      null;
+    if (h) break;
+  }
+  if (!h) return null;
+  const adr = h.address as Record<string, string> | string | undefined;
+  const address = typeof adr === "string" ? adr : adr?.streetAddress || [adr?.addressLocality, adr?.addressRegion].filter(Boolean).join(", ") || null;
+  const ar = (h.aggregateRating || {}) as Record<string, string>;
+  const num = (v: unknown) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+  const offer = (h.offers || {}) as Record<string, unknown>;
+  const priceText = String(h.priceRange || (offer.price != null ? `${offer.priceCurrency || ""} ${offer.price}` : "")).trim();
+  const imgs: string[] = [];
+  const add = (v: unknown) => {
+    for (const x of Array.isArray(v) ? v : [v]) {
+      const s = typeof x === "string" ? x : (x as Record<string, string>)?.url || (x as Record<string, string>)?.contentUrl;
+      const a = absUrl(s, pageUrl);
+      if (a && !imgs.includes(a)) imgs.push(a);
+    }
+  };
+  add(h.image);
+  add(h.photo);
+  // Trip.com: the gallery is the large photos at the top of the page, before the other hotels it suggests
+  if (/(^|\.)trip\.com$/i.test(new URL(pageUrl).hostname)) {
+    for (const m of html.matchAll(/https:\/\/ak-d\.tripcdn\.com\/images\/[\w/]+?_Z_1280_853[\w]*\.(?:jpg|webp)/g)) {
+      if (!imgs.includes(m[0])) imgs.push(m[0]);
+      if (imgs.length >= 8) break;
+    }
+  }
+  const price = priceText ? parsePrice(priceText.replace(/^from\s*/i, "")) : null;
+  if (price && /^from/i.test(priceText)) price.text = priceText;
+  return {
+    name: clip(String(h.name || ""), 160),
+    address: clip(address, 200),
+    rating: num(ar.ratingValue),
+    best: num(ar.bestRating),
+    reviews: num(ar.reviewCount),
+    price,
+    photos: imgs.slice(0, 8),
+  };
+}
+
 // ---------- providers ----------
 
 type Provider = "youtube" | "tiktok" | "instagram" | "xiaohongshu" | "web";
@@ -273,14 +385,24 @@ const GENERIC_TITLE =
   /^(Instagram|Login • Instagram|TikTok|TikTok - Make Your Day|小红书|小红书 - 你的生活指南|rednote.*|.*global lifestyle hub.*)$/i;
 
 export async function unfurl(input: string, signal: AbortSignal): Promise<Card> {
+  // 0. A Trip.com hotel link is read from the hotel's public page.
+  const iu = new URL(input);
+  const trip = tripHotelUrl(iu) || (/(^|\.)trip\.com$/i.test(iu.hostname) ? await tripShort(iu, signal) : null);
+  if (/(^|\.)trip\.com$/i.test(iu.hostname) && !trip && /^\/(m\/|w\/|webapp\/|hotels\/detail)/i.test(iu.pathname)) {
+    throw new Blocked("Trip.com does not let servers read that page: open the hotel and share it again");
+  }
   // 1. Follow redirects to the real page (short links), checking every hop.
-  const { res, url: finalUrl } = await safeFetch(input, signal, "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5");
+  const { res, url: finalUrl } = await safeFetch(trip || input, signal, "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5");
   const final = new URL(finalUrl);
   const p = providerOf(final.hostname);
   const type = res.headers.get("content-type") || "";
   let meta: Record<string, string> = {};
-  if (res.ok && /html|xml/i.test(type)) meta = parseMeta(await readText(res, MAX_HTML_BYTES));
-  else await res.body?.cancel();
+  let hotel: Hotel | null = null;
+  if (res.ok && /html|xml/i.test(type)) {
+    const html = await readText(res, MAX_HTML_BYTES);
+    meta = parseMeta(html);
+    hotel = parseHotel(html, finalUrl);
+  } else await res.body?.cancel();
   // Login walls and error pages say nothing about the post: drop what they say and
   // keep the link as it was pasted.
   const walled = p !== "web" &&
@@ -340,5 +462,6 @@ export async function unfurl(input: string, signal: AbortSignal): Promise<Card> 
     provider: PROVIDER_NAME[p] || oe?.provider_name || meta["og:site_name"] || final.hostname.replace(/^www\./, ""),
     url: walled ? input : p === "web" && canonical ? canonical : finalUrl,
     embed: embedFor(p, final) ?? embedFor(providerOf(new URL(input).hostname), new URL(input)),
+    hotel,
   };
 }

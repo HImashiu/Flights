@@ -551,6 +551,13 @@ svg{display:block}
 .tl{display:flex;align-items:center;gap:8px;font-size:var(--fs-12);color:var(--muted)}.tl i{flex:1;height:0;border-top:2px solid var(--line-strong)}
 /* stay */
 .scard{display:flex;gap:12px;padding:10px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-1);cursor:pointer}
+/* adding a stay: the link first; what the page says shows as photos, rating and its "from" price */
+.sadd2{gap:var(--sp-3)}.sadd2>.pri{align-self:flex-start}
+.sread{display:flex;flex-direction:column;gap:var(--sp-1)}.sread small{font-size:var(--fs-12);color:var(--ink-3)}
+.sphs{display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;margin-bottom:var(--sp-1)}.sphs::-webkit-scrollbar{display:none}
+.sphs img{flex:none;width:132px;height:96px;object-fit:cover;border-radius:var(--r-md);background:var(--line-soft)}
+.slink{color:var(--link);font-weight:var(--fw-semibold);text-decoration:none}
+.empty .pri{margin-top:var(--sp-3)}
 .scard:hover{box-shadow:var(--sh-3)}.scard.on{box-shadow:0 0 0 2px var(--ink),0 4px 14px rgba(16,24,40,.14)}
 .sph{width:96px;height:112px;border-radius:var(--r-md);background:var(--line);flex:none;border:3px solid var(--bg);box-shadow:var(--sh-1);object-fit:cover}
 .sinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.sname{display:flex;align-items:center;gap:6px}.sname b{font-size:var(--fs-15)}.sinfo>small{font-size:var(--fs-12);color:var(--muted)}
