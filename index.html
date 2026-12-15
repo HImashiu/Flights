@@ -1960,13 +1960,17 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gput span{font-size:var(--fs-13);font-weight:var(--fw-bold);margin-right:2px}
 .gput button{height:38px;padding:0 13px;border-radius:var(--r-md);border:0;background:var(--ink);color:var(--bg);font:var(--fw-semibold) var(--fs-13)/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
 .gput button:hover{background:#2B3445}
-/* the day plan: one row for each part of the day, the picks first in each, then the ranked options close to the stop before */
+/* the day plan: plans to start from side by side, then the chosen one as a timeline where each stop can be swapped for one close by */
 .dphd{justify-content:space-between}.dphd .gchip2{margin:0}
-.dpr{margin:0 0 var(--sp-5)}
-.dprh{display:flex;align-items:baseline;gap:var(--sp-2);margin:0 0 var(--sp-2)}.dprh b{font-size:var(--fs-15);font-weight:var(--fw-bold)}.dprh span{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--muted)}
 .dpst{display:grid;grid-auto-flow:column;grid-auto-columns:176px;gap:var(--sp-3);overflow-x:auto;margin:0 calc(-1 * var(--sp-6));padding:2px var(--sp-6) 6px;scroll-padding:0 var(--sp-6);overscroll-behavior-x:contain}
+.dpst.dpps{grid-auto-columns:270px;margin-bottom:var(--sp-4)}
 .dpo .gcb{padding:9px 12px 12px}.dpo .gcb>b{font-size:var(--fs-13);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dpo.on{box-shadow:0 0 0 2px var(--accent),var(--sh-1)}
+.dpp.on{box-shadow:0 0 0 2px var(--accent),var(--sh-1)}
+.gsp.dpsp{grid-template-columns:46px 108px 1fr auto}.dpsp .gt small{display:block;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}
+.dpsp .gtx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dpact{display:flex;align-items:center;gap:var(--sp-1)}.dpact .ghostb.on{border-color:var(--ink);color:var(--ink)}
+.dpalt{list-style:none;margin:var(--sp-1) 0 var(--sp-3)}.dpalt .k{margin:var(--sp-2) 0 0 64px;font-size:var(--fs-13);color:var(--muted)}
+.dptl{margin-bottom:var(--sp-4)}.dpadd{margin-bottom:var(--sp-2)}.dpadd button{display:inline-flex;align-items:center;gap:var(--sp-1)}
 /* what to order, a walk's stops */
 .dpord{font-size:var(--fs-13)}.dpord b{font-weight:var(--fw-bold);margin-right:var(--sp-1)}
 .gwk{list-style:none;margin:0 0 var(--sp-4);padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
@@ -2016,6 +2020,8 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
   .gmv{margin-left:58px}
   .gput{margin-left:0}
   .dpst{grid-auto-columns:150px;gap:10px;margin:0 calc(-1 * var(--sp-4));padding:2px var(--sp-4) 6px;scroll-padding:0 var(--sp-4)}
+  .dpst.dpps{grid-auto-columns:250px}
+  .gsp.dpsp{grid-template-columns:58px 72px 1fr;grid-template-rows:auto auto}.dpsp .gph{height:56px}.dpsp .dpact{grid-column:3;justify-content:flex-start}.dpalt .k{margin-left:0}
 }
 .ihd .iclose{flex:none;margin-left:4px;border:1px solid var(--line);border-radius:50%}
 #itin.closing{opacity:.55;transition:opacity .12s}
@@ -3792,7 +3798,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='e1e7c70b066a';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='38331cb01ba9';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5663,7 +5669,7 @@ function renderExplore(){const el=$('#xview');if(!el)return;document.body.classL
   if(!GD||(!EXD&&UI.xg==='')){sc.innerHTML=`<div class="xhd"><h2>Explore</h2>${exShut()}</div><div class="xwait">${ic('globe',22)}<b>Getting the photos…</b></div>`;el.dataset.k='';return}
   const cs=exCountries();if(!cs.includes(UI.xc))UI.xc=cs[0]||'China';const C=UI.xc,F=UI.xf||'all',key=exKey(C,F)+'|'+UI.xdock+'|'+(el.clientWidth<=620?2:el.clientWidth<1000?3:4);
   if(UI.xg===undefined||(UI.xg&&UI.xg[0]!=='@'&&(GD.C[UI.xg]||{}).co!==C))UI.xg=gDefault(C);
-  if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+(UI.xcm?1:0)+(UI.xfo?1:0)+(UI.xmore?1:0)+'|'+key+'|'+dSig()+(UI.xt==='plan'?'|'+JSON.stringify(dpAll()[UI.xg]||''):'');
+  if(UI.xg){const k='g|'+UI.xg+'|'+UI.xt+'|'+UI.xk+'|'+(UI.xcm?1:0)+(UI.xfo?1:0)+(UI.xmore?1:0)+'|'+key+'|'+dSig()+(UI.xt==='plan'?'|'+JSON.stringify(dpAll()[UI.xg]||'')+UI.dpsw:'');
     if(el.dataset.k!==k||!sc.querySelector('.xpage')){sc.innerHTML=`<div class="xpage">${exHead(cs,C)}${UI.xg==='@top'?gTopPage(C):UI.xg==='@routes'?gRoutesPage(C):gPage()}</div><div class="xlay"></div>`;el.dataset.k=k;gShow(true)}else{gMarks();gShow()}watchSeen();return}
   if(el.dataset.k!==key||!sc.querySelector('.xpage')){
     const all=EXD.countries[C]||[],list=exList();
@@ -6178,41 +6184,65 @@ function dpFits(p,s){if(p.k==='hotel'||p.b||p.cl)return false;const w=p.w||'any'
 function dpPool(c,s){const P=GD.places.filter(p=>p.c===c.id&&km(gLL(p),gLL(c))<40&&dpFits(p,s));let i=0,j=0;
   return P.map(p=>({p,q:p.rk!=null?p.rk-1+(p.k==='shop'?5:0):p.sw?20+j++:2+i++}))}
 // the options for a part of the day, the best ones close to the place before first
-function dpOpts(c,s,prev,used){return dpPool(c,s).filter(o=>!used.has(o.p.id)).map(o=>({p:o.p,v:o.q+(prev?km(gLL(prev),gLL(o.p))*1.5:0)})).sort((a,b)=>a.v-b.v).map(o=>o.p)}
+function dpOpts(c,s,prev,used,wk=1.5,seen){return dpPool(c,s).filter(o=>!used.has(o.p.id)).map(o=>({p:o.p,v:o.q+(prev?km(gLL(prev),gLL(o.p))*wk:0)+(seen&&seen.has(o.p.id)?8:0)})).sort((a,b)=>a.v-b.v).map(o=>o.p)}
 // the draft of each city, on this phone
 let DP=null;const dpAll=()=>{if(!DP)try{DP=JSON.parse(localStorage.getItem('dplan')||'{}')}catch(e){DP={}}return DP};
 const dpKeep=()=>{try{localStorage.setItem('dplan',JSON.stringify(DP))}catch(e){}};
-// a first draft: the best of each part of the day, each close to the one before
-function dpTop(c){const s={},used=new Set();let prev=null;for(const [k] of DPS){const p=dpOpts(c,k,prev,used)[0];s[k]=p?[p.id]:[];if(p){used.add(p.id);prev=p}}s.from='top';return s}
-function dpGet(c){const A=dpAll();let s=A[c.id];if(!s||!DPS.every(([k])=>Array.isArray(s[k])))s=A[c.id]=dpTop(c);for(const [k] of DPS)s[k]=s[k].filter(id=>GD.P[id]);return s}
+// a whole day from one first stop: then the best of each part of the day close to the stop before
+// (a plan of several keeps to its own part of the city, and takes what the plans before it took only when nothing else is near)
+function dpGrow(c,first,seen){const s={},used=new Set();let prev=null;for(const [k] of DPS){const p=k==='am'&&first?first:dpOpts(c,k,prev,used,seen?2.5:1.5,seen)[0];s[k]=p?[p.id]:[];if(p){used.add(p.id);prev=p;if(seen)seen.add(p.id)}}return s}
+// several plans for a city: each starts at another of the best morning places, at least 2.5 km from the others' (another part of
+// the city); then the guide's ideal days
+function dpGen(c){GD._dpg=GD._dpg||{};if(GD._dpg[c.id])return GD._dpg[c.id];const am=dpPool(c,'am').sort((a,b)=>a.q-b.q).map(o=>o.p),an=[];
+  for(const p of am){if(km(gLL(p),gLL(c))<15&&an.every(a=>km(gLL(a),gLL(p))>2.5))an.push(p);if(an.length>=4)break}
+  const seen=new Set();return GD._dpg[c.id]=an.map((a,i)=>({id:'@g'+i,n:a.n+' and around',s:dpGrow(c,a,seen)}))}
+function dpPlans(c){return [...dpGen(c),...GD.days.filter(d=>d.c===c.id).map(d=>({id:d.id,n:d.n,t:d.t,s:dpFromDay(d)}))]}
+const dpCopy=o=>{const s={from:o.id};for(const [k] of DPS)s[k]=(o.s[k]||[]).slice();return s};
+function dpGet(c){const A=dpAll();let s=A[c.id];if(!s||!DPS.every(([k])=>Array.isArray(s[k]))){const o=dpPlans(c)[0];s=A[c.id]=o?dpCopy(o):{from:''};for(const [k] of DPS)s[k]=s[k]||[]}
+  for(const [k] of DPS)s[k]=s[k].filter(id=>GD.P[id]);return s}
 // an ideal day of the guide, sorted into the parts of the day by its own times
 function dpFromDay(d){const s={from:d.id};for(const [k] of DPS)s[k]=[];for(const [t,id] of d.s){const p=GD.P[id];if(!p)continue;const h=dpMin(t)/60;
   s[p.k==='food'?(h<16?'lunch':'dinner'):h<12?'am':h<18.5?'pm':'night'].push(id)}return s}
 // the stops in order, each with its time: a part of the day starts at its hour, or later when the stop before runs over
-function dpStops(c){const s=dpGet(c),out=[];let end=null,prev=null;
-  for(const [k,,t0] of DPS)for(const id of s[k]){const p=GD.P[id];let t=dpMin(t0);if(end!=null)t=Math.max(t,end+dpGo(prev,p));t=Math.ceil(t/15)*15;
+function dpStopsOf(s){const out=[];let end=null,prev=null;
+  for(const [k,,t0] of DPS)for(const id of s[k]||[]){const p=GD.P[id];if(!p)continue;let t=dpMin(t0);if(end!=null)t=Math.max(t,end+dpGo(prev,p));t=Math.ceil(t/15)*15;
     out.push({k,p,t});end=t+Math.round((p.h||1)*60);prev=p}
   return out}
+const dpStops=c=>dpStopsOf(dpGet(c));
+const dpEnd=st=>{const l=st[st.length-1];return l?l.t+Math.round((l.p.h||1)*60):0};
 // the draft as a day of the guide, so the map draws it and "Put on" places it like any ideal day
 function dpDay(c){const st=dpStops(c),d={id:'@plan',c:c.id,t:'classic',n:c.n+' day plan',y:'',s:st.map(x=>[dpHM(x.t),x.p.id])};GD.D['@plan']=d;return d}
 const dpOn=()=>!!(GD&&UI.xt==='plan'&&UI.xg&&GD.C[UI.xg]);
+// what could take a stop's place: fits the same part of the day, the best close to both the stop before and the one after
+function dpNear(c,k,prev,next,used){return dpPool(c,k).filter(o=>!used.has(o.p.id)).map(o=>({p:o.p,v:o.q+((prev?km(gLL(prev),gLL(o.p)):0)+(next?km(gLL(o.p),gLL(next)):0))*1.2})).sort((a,b)=>a.v-b.v).map(o=>o.p)}
 
 // ---- the tab ----
-function dpCard(p,k,on,prev){const mv=prev&&prev!==p?gMove(gLL(prev),gLL(p)):null,meta=p.k==='food'?(p.cu||'Food'):p.k==='walk'?'Walk':GK[p.k][0];
-  return `<button class="gcard gpl dpo${on?' on':''}" data-act="gopen" data-g="p:${p.id}" data-gh="p:${p.id}"><span class="gph">${gPh(p,250)}${p.rk?`<b class="grk">${p.rk}</b>`:''}<em class="xq${on?' on':''}" role="button" data-act="dppick" data-s="${k}" data-g="${p.id}" aria-label="${on?'Take out of the plan':'Put in the plan'}">${ic('plus',14,2.8)}${ic('check',13,3)}</em></span>
+// an option: tapped, it puts this place in the plan (in place of the one being swapped)
+function dpCard(p,k,prev,r){const mv=prev&&prev!==p?gMove(gLL(prev),gLL(p)):null,meta=p.k==='food'?(p.cu||'Food'):p.k==='walk'?'Walk':GK[p.k][0];
+  return `<button class="gcard gpl dpo" data-act="gopen" data-g="p:${p.id}" data-gh="p:${p.id}"><span class="gph">${gPh(p,250)}${p.rk?`<b class="grk">${p.rk}</b>`:''}<em class="xq" role="button" data-act="dppick" data-s="${k}" data-g="${p.id}"${r?` data-r="${r}"`:''} aria-label="${r?'Swap in':'Put in the plan'}">${ic(r?'swap':'plus',14,2.6)}${ic('check',13,3)}</em></span>
     <span class="gcb"><span class="gmeta"><i style="color:${GKC[p.k]}">${esc(meta)}</i>${p.km?`<span>${p.km} km</span>`:''}${p.h?`<span>${gHours(p.h)}</span>`:''}${dCardMeta(p)}</span><b>${esc(p.n)}</b>${mv?`<span class="garea">${mv[0]}${esc(mv[1])}</span>`:p.a?`<span class="garea">${ic('pin',12,2.2)}${esc(p.a)}</span>`:''}</span></button>`}
-function dpPage(c){const s=dpGet(c),st=dpStops(c),d=dpDay(c),t=gNearTrip(c);let put='';
+// a plan to start from: its photos, hours and stops, like an ideal day
+function dpPlanCard(o,on,i){const st=dpStopsOf(o.s);if(!st.length)return '';
+  return `<button class="gcard gday dpp${on?' on':''}" data-act="dpfrom" data-g="${o.id}">${gMos(st.map(x=>x.p))}<span class="gcb"><i class="gtag" style="background:${o.t?GTC[o.t]||'#111827':'#111827'}">${esc(o.t?GT[o.t]||o.t:'Plan '+(i+1))}</i><b>${esc(o.n)}</b>
+    <span class="gtm">${dpHM(st[0].t)} – ${dpHM(dpEnd(st))}<small>${st.length} stops</small></span><span class="gst">${st.map(x=>esc(x.p.n)).join(' · ')}</span></span></button>`}
+const DPN=Object.fromEntries(DPS.map(([k,n])=>[k,n]));
+function dpPage(c){const s=dpGet(c),st=dpStops(c),t=gNearTrip(c);dpDay(c);let put='';
   if(t&&st.length){const s0=cityStarts()[t.id],n=Math.max(1,t.nights);put=`<div class="gput"><span>Put on</span>${Array.from({length:n},(_,i)=>`<button data-act="dpput" data-n="${s0+i}">${esc(fmtDay(s0+i,{weekday:'short',day:'numeric'}))}</button>`).join('')}</div>`}
   let walk=0;for(let i=1;i<st.length;i++)walk+=km(gLL(st[i-1].p),gLL(st[i].p));
-  const last=st[st.length-1],days=GD.days.filter(x=>x.c===c.id);
-  const from=`<div class="xchips dpfrom"><button class="${s.from==='top'?'on':''}" data-act="dpfrom" data-g="top">Top picks</button>${days.map(x=>`<button class="${s.from===x.id?'on':''}" data-act="dpfrom" data-g="${x.id}">${esc(x.n)}</button>`).join('')}</div>`;
-  const head=st.length?`<div class="gfoot dphd"><div class="gchip2"><span>${ic('clock',13,2.2)}${dpHM(st[0].t)} – ${dpHM(last.t+Math.round((last.p.h||1)*60))}</span><span>${st.length} stop${st.length>1?'s':''}</span><span>${walk<1?'All close by':Math.round(walk)+' km between the stops'}</span></div>${put}</div>`:'';
-  const used=new Set(st.map(x=>x.p.id));let prev=null;
-  const rows=DPS.map(([k,n,t0])=>{const mine=s[k].map(id=>GD.P[id]),first=st.find(x=>x.k===k),before=prev;
-    const opts=dpOpts(c,k,mine[mine.length-1]||before,used).slice(0,10);if(mine.length)prev=mine[mine.length-1];
-    if(!mine.length&&!opts.length)return '';
-    return `<section class="dpr"><div class="dprh"><b>${n}</b><span>${first?dpHM(first.t):t0}</span></div><div class="dpst">${mine.map(p=>dpCard(p,k,1,before)).join('')}${opts.map(p=>dpCard(p,k,0,mine[mine.length-1]||before)).join('')}</div></section>`}).join('');
-  return from+head+rows}
+  const plans=`<div class="dpst dpps">${dpPlans(c).map((o,i)=>dpPlanCard(o,s.from===o.id,i)).join('')}</div>`;
+  const head=st.length?`<div class="gfoot dphd"><div class="gchip2"><span>${ic('clock',13,2.2)}${dpHM(st[0].t)} – ${dpHM(dpEnd(st))}</span><span>${st.length} stop${st.length>1?'s':''}</span><span>${walk<1?'All close by':Math.round(walk)+' km between the stops'}</span></div>${put}</div>`:'';
+  const used=new Set(st.map(x=>x.p.id)),sw=UI.dpsw||'';
+  const alts=(k,prev,next,r)=>{const L=dpNear(c,k,prev,next,used).slice(0,8);return L.length?`<li class="dpalt"><div class="dpst">${L.map(p=>dpCard(p,k,prev,r)).join('')}</div></li>`:`<li class="dpalt"><p class="k">Nothing else close by for the ${DPN[k].toLowerCase()}</p></li>`};
+  const tl=st.map((x,i)=>{const mv=i?gMove(gLL(st[i-1].p),gLL(x.p)):null,p=x.p,on=sw===x.k+':'+p.id;
+    return `${mv?`<li class="gmv">${mv[0]}${mv[1]}</li>`:''}<li class="gsp dpsp" data-act="gopen" data-g="p:${p.id}" data-gh="p:${p.id}"><span class="gt">${dpHM(x.t)}<small>${DPN[x.k]}</small></span><span class="gph">${gPh(p,250)}<b>${i+1}</b></span>
+      <span class="gtx"><b>${esc(p.n)}</b><span>${esc(p.y||'')}</span><small>${esc(p.k==='food'?(p.cu||'Food'):GK[p.k][0])}${p.h?' · '+gHours(p.h):''}${p.p?' · '+gYen(p.p):''}</small></span>
+      <span class="dpact"><button class="ghostb${on?' on':''}" data-act="dpsw" data-s="${x.k}" data-g="${p.id}" aria-expanded="${on}">${ic('swap',14,2.2)}Swap</button><button class="ib" data-act="dpdrop" data-s="${x.k}" data-g="${p.id}" aria-label="Take ${esc(p.n)} out of the plan" title="Take out">${ic('x',14,2.4)}</button></span></li>
+      ${on?alts(x.k,st[i-1]&&st[i-1].p,st[i+1]&&st[i+1].p,p.id):''}`}).join('');
+  // adding a stop to a part of the day
+  const add=`<div class="xchips dpadd">${DPS.map(([k,n])=>`<button class="${sw===k+':'?'on':''}" data-act="dpsw" data-s="${k}" data-g="">${ic('plus',13,2.4)} ${n}</button>`).join('')}</div>`;
+  const ak=sw.endsWith(':')?sw.slice(0,-1):'';let addAlts='';
+  if(ak){const ord=DPS.map(([k])=>k),bef=st.filter(x=>ord.indexOf(x.k)<=ord.indexOf(ak)).pop(),aft=st.find(x=>ord.indexOf(x.k)>ord.indexOf(ak));addAlts=`<ol class="gtl">${alts(ak,bef&&bef.p,aft&&aft.p,'')}</ol>`}
+  return plans+head+`<ol class="gtl dptl">${tl}</ol>`+add+addAlts}
 // a walk opened: its stops in walking order
 function dpWalk(p){if(!p.pts||!p.pts.length)return '';
   return `<ol class="gwk">${p.pts.map((x,i)=>`<li><b>${i+1}</b><span><em>${esc(x.n)}</em>${x.y?`<small>${esc(x.y)}</small>`:''}</span></li>`).join('')}</ol>`}
@@ -6220,10 +6250,14 @@ function dpWalk(p){if(!p.pts||!p.pts.length)return '';
 function dpPath(p,scr,col){const ll=p.path&&p.path.length>1?p.path:(p.pts||[]).map(x=>x.ll);if(ll.length<2)return '';return gLine(ll.map(([a,b])=>scr(b,a)),col||GKC.walk,4)}
 
 Object.assign(ACT,{
-  dppick:t=>{const c=GD&&GD.C[UI.xg],p=GD&&GD.P[t.dataset.g];if(!c||!p)return;const s=dpGet(c),k=t.dataset.s,L=s[k];
-    if(L.includes(p.id))s[k]=L.filter(x=>x!==p.id);else{for(const [kk] of DPS)s[kk]=s[kk].filter(x=>x!==p.id);s[k]=k==='lunch'||k==='dinner'?[p.id]:[...L,p.id].slice(-3)}
-    s.from='';dpKeep();renderExplore();drawMap()},
-  dpfrom:t=>{const c=GD&&GD.C[UI.xg];if(!c)return;const g=t.dataset.g,d=GD.D[g];dpAll()[c.id]=g==='top'?dpTop(c):d?dpFromDay(d):dpTop(c);dpKeep();renderExplore();drawMap();gFit()},
+  // swap a stop for an option, or put an option in a part of the day
+  dppick:t=>{const c=GD&&GD.C[UI.xg],p=GD&&GD.P[t.dataset.g];if(!c||!p)return;const s=dpGet(c),k=t.dataset.s,r=t.dataset.r;
+    for(const [kk] of DPS)s[kk]=s[kk].filter(x=>x!==p.id);
+    if(r&&s[k].includes(r))s[k]=s[k].map(x=>x===r?p.id:x);else s[k]=k==='lunch'||k==='dinner'?[p.id]:[...s[k],p.id].slice(-3);
+    UI.dpsw='';dpKeep();renderExplore();drawMap()},
+  dpdrop:t=>{const c=GD&&GD.C[UI.xg];if(!c)return;const s=dpGet(c),k=t.dataset.s;s[k]=s[k].filter(x=>x!==t.dataset.g);UI.dpsw='';dpKeep();renderExplore();drawMap()},
+  dpsw:t=>{const v=t.dataset.s+':'+(t.dataset.g||'');UI.dpsw=UI.dpsw===v?'':v;renderExplore();drawMap()},
+  dpfrom:t=>{const c=GD&&GD.C[UI.xg];if(!c)return;const o=dpPlans(c).find(o=>o.id===t.dataset.g);if(!o)return;dpAll()[c.id]=dpCopy(o);UI.dpsw='';dpKeep();renderExplore();drawMap();gFit()},
   dpput:t=>{const c=GD&&GD.C[UI.xg];if(!c)return;gPut(dpDay(c),+t.dataset.n)}});
 
 // ===== city.js =====

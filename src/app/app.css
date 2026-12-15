@@ -1946,13 +1946,17 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gput span{font-size:var(--fs-13);font-weight:var(--fw-bold);margin-right:2px}
 .gput button{height:38px;padding:0 13px;border-radius:var(--r-md);border:0;background:var(--ink);color:var(--bg);font:var(--fw-semibold) var(--fs-13)/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
 .gput button:hover{background:#2B3445}
-/* the day plan: one row for each part of the day, the picks first in each, then the ranked options close to the stop before */
+/* the day plan: plans to start from side by side, then the chosen one as a timeline where each stop can be swapped for one close by */
 .dphd{justify-content:space-between}.dphd .gchip2{margin:0}
-.dpr{margin:0 0 var(--sp-5)}
-.dprh{display:flex;align-items:baseline;gap:var(--sp-2);margin:0 0 var(--sp-2)}.dprh b{font-size:var(--fs-15);font-weight:var(--fw-bold)}.dprh span{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--muted)}
 .dpst{display:grid;grid-auto-flow:column;grid-auto-columns:176px;gap:var(--sp-3);overflow-x:auto;margin:0 calc(-1 * var(--sp-6));padding:2px var(--sp-6) 6px;scroll-padding:0 var(--sp-6);overscroll-behavior-x:contain}
+.dpst.dpps{grid-auto-columns:270px;margin-bottom:var(--sp-4)}
 .dpo .gcb{padding:9px 12px 12px}.dpo .gcb>b{font-size:var(--fs-13);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dpo.on{box-shadow:0 0 0 2px var(--accent),var(--sh-1)}
+.dpp.on{box-shadow:0 0 0 2px var(--accent),var(--sh-1)}
+.gsp.dpsp{grid-template-columns:46px 108px 1fr auto}.dpsp .gt small{display:block;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted)}
+.dpsp .gtx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dpact{display:flex;align-items:center;gap:var(--sp-1)}.dpact .ghostb.on{border-color:var(--ink);color:var(--ink)}
+.dpalt{list-style:none;margin:var(--sp-1) 0 var(--sp-3)}.dpalt .k{margin:var(--sp-2) 0 0 64px;font-size:var(--fs-13);color:var(--muted)}
+.dptl{margin-bottom:var(--sp-4)}.dpadd{margin-bottom:var(--sp-2)}.dpadd button{display:inline-flex;align-items:center;gap:var(--sp-1)}
 /* what to order, a walk's stops */
 .dpord{font-size:var(--fs-13)}.dpord b{font-weight:var(--fw-bold);margin-right:var(--sp-1)}
 .gwk{list-style:none;margin:0 0 var(--sp-4);padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
@@ -2002,6 +2006,8 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
   .gmv{margin-left:58px}
   .gput{margin-left:0}
   .dpst{grid-auto-columns:150px;gap:10px;margin:0 calc(-1 * var(--sp-4));padding:2px var(--sp-4) 6px;scroll-padding:0 var(--sp-4)}
+  .dpst.dpps{grid-auto-columns:250px}
+  .gsp.dpsp{grid-template-columns:58px 72px 1fr;grid-template-rows:auto auto}.dpsp .gph{height:56px}.dpsp .dpact{grid-column:3;justify-content:flex-start}.dpalt .k{margin-left:0}
 }
 .ihd .iclose{flex:none;margin-left:4px;border:1px solid var(--line);border-radius:50%}
 #itin.closing{opacity:.55;transition:opacity .12s}
