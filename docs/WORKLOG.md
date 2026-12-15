@@ -352,3 +352,10 @@ everything pending".
   just those places. Hand-picked places rank before the wider sweep; restaurants, walks, stores and hotels by rank.
 - Desktop day track: the way between two stops is a button in the gap; it opens the app's choice list (the same
   card as every list in the app) with Walk, Metro (its lines and fare) and DiDi, each with its minutes.
+
+## A pasted stay goes to its own city; map fixes (15 Dec)
+- Stays: the hotel's address (or name) says which trip city it belongs to, and the form switches to that city. A hotel in a place
+  not on the route (e.g. Shangri-La) says so and asks which city it is for; Add waits until one is picked. A "For" choice is always there.
+- Map: a hovered photo grows away from the tool column and the sheet, and a fanned stack slides over, so its card is never cut off.
+- Explore day plans draw each hop the way it is travelled (`hopSvg` in metro.js): metro along the line, walks and DiDi along the streets.
+- The Shanghai → Shenzhen line "gap" was checked again: the train line is now continuous.

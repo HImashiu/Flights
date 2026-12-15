@@ -71,6 +71,15 @@ function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*
   return {mode,auto,chosen:!!b.go,noMetro:want==='metro'&&!R&&!!MX,min:mode==='walk'?walkMin:mode==='metro'?Math.round(R.total):carMin,km:k,R,walkMin,carMin,jp:!!(c&&c.country==='Japan'),c}}
 // a metro hop door to door: the walk to the station, the lines, the walk from the last one ("walk 9 min, Line 14, walk 6 min")
 const hopWalks=R=>`walk ${R.walkIn.min} min, ${R.rides.map(r=>R.N.lines[r.line].n).join(', ')}, walk ${R.walkOut.min} min`;
+// one hop drawn on the map the way it is travelled: a metro ride station to station in each line's colour with a dotted walk at each end,
+// a walk along the streets (dotted), a DiDi along the roads; straight only until the streets have loaded. scr(lon,lat) gives screen points
+function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.length<2)return '';const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+    return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="0.1 6.5"':''}/>`};
+  const A=scr(a.lon,a.lat),B=scr(b.lon,b.lat);
+  if(H.mode==='metro'){const N=H.R.N,xy=i=>scr(N.st[i].lon,N.st[i].lat);let at=A,s='';
+    for(const r of H.R.rides){const q=r.stops.map(xy);s+=line([at,q[0]],col,3.2,1)+line(q,N.lines[r.line].col||'#475569',4.6);at=q[q.length-1]}return s+line([at,B],col,3.2,1)}
+  const rt=typeof hopRoute==='function'?hopRoute(a,b,H.mode==='walk'?'foot':'car'):null;
+  return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"

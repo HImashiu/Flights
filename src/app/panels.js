@@ -303,7 +303,7 @@ Object.assign(ACT,{ttrain:t=>{const f=UI.form,r=trainRows(f).find(y=>y.n===t.dat
 
 // ---------- STAY: compare proposals, vote, choose ----------
 PANEL_INIT.stay=()=>{UI.form={city:UI.arg||(cityOnDay(UI.day)||{}).id};if(cityById(UI.form.city)?.travel)UI.form.city=T.cities.find(c=>!c.travel).id;render()};
-PANELS.stay=()=>{const f=UI.form;const c=cityById(f.city)||T.cities.find(x=>!x.travel);const g='stay-'+c.id;const props=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
+PANELS.stay=()=>{const f=UI.form;if(f.scity&&f.scity!==f.city)f.city=f.scity;const c=cityById(f.city)||T.cities.find(x=>!x.travel);const g='stay-'+c.id;const props=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
   // a hotel saved from Explore or Add a place joins the comparison once, through change() so it syncs
   if(props.some(i=>!i.grp||!i.alt))setTimeout(()=>{const L=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&(!i.grp||!i.alt));if(L.length)change(()=>L.forEach(i=>{i.grp=g;i.alt=nextAlt(g);i.status=i.status||'option';if(i.dOff==null){i.dOff=0;i.t=i.t||'14:00'}}),{text:'added the saved hotels to the stays in '+c.name})},0);
   const ch=T.choice[g];const s=cityStarts()[c.id];
@@ -315,9 +315,10 @@ PANELS.stay=()=>{const f=UI.form;const c=cityById(f.city)||T.cities.find(x=>!x.t
   const lead=props.slice().sort((a,b)=>(b.votes||[]).length-(a.votes||[]).length)[0];
   const tab=f.stab||(props.length?'cmp':'link');const rooms=c.rooms||'1 for '+nPeople()+', or '+Math.ceil(nPeople()/2);
   const propose=stayForm(c);
-  return phd('bed','#F5F3FF','#6D28D9','Stay · '+esc(c.name),`${c.nights} night${c.nights===1?'':'s'} · ${fmtDay(s,{day:'numeric',month:'short'})} – ${fmtDay(s+c.nights,{day:'numeric',month:'short'})} · ${nPeople()} people`)+`<div class="pbody">
+  const pick=tab==='link'&&f.snot&&!f.scity;
+  return phd('bed','#F5F3FF','#6D28D9',pick?'Stay':'Stay · '+esc(c.name),pick?'Which city is it for?':`${c.nights} night${c.nights===1?'':'s'} · ${fmtDay(s,{day:'numeric',month:'short'})} – ${fmtDay(s+c.nights,{day:'numeric',month:'short'})} · ${nPeople()} people`)+`<div class="pbody">
   <div class="segs"><button class="${tab==='cmp'?'on':''}" data-act="stab" data-v="cmp">Compare ${props.length}</button><button data-act="stmap">On the map</button><button class="${tab==='link'?'on':''}" data-act="stab" data-v="link">Add a stay</button></div>
-  <div class="frow">${fd('Check in',`<input readonly value="${fmtDay(s,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Check out',`<input readonly value="${fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Rooms',`<input data-sroom value="${esc(rooms)}">`)}</div>
+  ${pick?'':`<div class="frow">${fd('Check in',`<input readonly value="${fmtDay(s,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Check out',`<input readonly value="${fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Rooms',`<input data-sroom value="${esc(rooms)}">`)}</div>`}
   ${tab==='link'?propose:`${cards||`<div class="empty">${ic('bed',22)}<b>No stays proposed for ${esc(c.name)} yet</b>Until someone proposes one, the sheet counts the typical price: ${fmtN(stayRateOf(c)*c.nights)} each.<button class="pri sm" data-act="stab" data-v="link">${ic('plus',13,2.6)} Add a stay</button></div>`}
   <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}${fd('Typical night in '+esc(cityKey(c))+', each',`<input data-f="rate" value="${fmtN(stayRateOf(c))}" data-act-change="rate">`)}</div>`}
   <div class="hint">${ic('info',13)}<span>Prices come from the link each person pasted, for the whole room, split by everyone. The chosen one counts in the sheet; vote with the heart.</span></div></div>
@@ -326,15 +327,24 @@ ACT.stab=t=>{UI.form.stab=t.dataset.v;$('#side').innerHTML=renderPanel()};
 ACT.stmap=()=>{const id=UI.form.city;openCity(id);openPanel('stay');UI.form.city=id;render()};
 document.addEventListener('change',e=>{if(e.target.dataset.sroom!=null&&UI.panel==='stay'){const c=cityById(UI.form.city);const v=e.target.value.trim();change(()=>c.rooms=v,{text:'set the rooms in '+c.name})}});
 // a pasted link is read by the unfurl function: a hotel page gives its name, address, rating, "from" price and photos
+// the trip city a hotel is in, read from its address and name ("…, Pudong, Shanghai, China" is Shanghai; "Osaka · Kyoto" matches
+// either name); null when it names none of them
+const stayNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
+function stayCityOf(addr,name){const a=stayNorm(addr),n=stayNorm(name);
+  for(const src of [a,n]){if(!src)continue;const c=T.cities.find(x=>!x.travel&&x.name.split(' · ').some(p=>{const k=stayNorm(p);return k.length>2&&src.includes(k)}));if(c)return c}return null}
+// where the address says it is, for the note: the town and region, without the country
+const stayWhere=a=>{const p=String(a||'').split(',').map(s=>s.trim()).filter(Boolean);if(p.length>1&&/^(china|japan|people's republic of china)$/i.test(p[p.length-1]))p.pop();return p.slice(-2).join(', ')};
 const stayHost=u=>{try{return new URL(u).hostname.replace(/^(www|m|us|uk|au|sg|en)\./,'')}catch(e){return 'link'}};
 function stayForm(c){const f=UI.form,ph=f.sphotos||[],cur0=c.country==='Japan'?'JPY':'CNY';
   const prev=f.sload?`<div class="sread"><span class="shim">Reading ${esc(stayHost(f.slink))}…</span></div>`
     :f.serr?`<div class="hint keep">${ic('info',13)}<span>${esc(f.serr)}</span></div>`
     :ph.length?`<div class="sread"><div class="sphs">${ph.map(u=>`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}</div>${f.srate||f.saddr?`<small>${[f.srate,f.saddr].filter(Boolean).map(esc).join(' · ')}</small>`:''}${f.sfrom?`<small>${esc(f.sfrom)} a night on ${esc(f.ssite)}, ${esc(f.sdate)} · for your dates it can differ</small>`:''}</div>`:'';
-  return `<div class="cardb sadd2"><div class="frow">${fd('Link from Trip.com, Booking, Airbnb…',`<input data-f="slink" data-slink inputmode="url" placeholder="Paste the hotel's link" value="${esc(F('slink',''))}">`)}</div>${prev}
+  const tc=T.cities.filter(x=>!x.travel),pick=f.snot&&!f.scity,city=fd('For',`<select data-f="scity" data-rerender>${pick?'<option value="" selected disabled>Which city?</option>':''}${tc.map(x=>`<option value="${x.id}"${!pick&&x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`);
+  return `<div class="cardb sadd2"><div class="frow">${fd('Link from Trip.com, Booking, Airbnb…',`<input data-f="slink" data-slink inputmode="url" placeholder="Paste the hotel's link" value="${esc(F('slink',''))}">`)}</div>${prev}${f.snot?`<div class="hint keep">${ic('info',13)}<span>This hotel is in ${esc(f.snot)}, which is not one of the trip's cities. Pick the city it is for, or add ${esc(f.snot.split(', ')[0])} to the route first.</span></div>`:''}
   <div class="frow">${fd('Name',`<input data-f="sname" placeholder="Hotel near the Bund" value="${esc(F('sname',''))}">`)}</div>
+  <div class="frow">${city}</div>
   <div class="frow">${fd('Price a night',`<input data-f="sprice" inputmode="decimal" placeholder="620" value="${esc(F('sprice',''))}">`)}${fd('Currency',curSelect('scur',F('scur',cur0)))}${fd('Beds / rooms',`<input data-f="stags" placeholder="3 beds, breakfast" value="${esc(F('stags',''))}">`)}</div>
-  <button class="pri" data-act="sadd"${f.sload?' disabled':''}>${ic('plus',13,2.6)} Add to ${esc(c.name.split(' · ')[0])}</button></div>`}
+  <button class="pri" data-act="sadd"${f.sload||pick?' disabled':''}>${ic('plus',13,2.6)} ${pick?'Pick the city first':'Add to '+esc(c.name.split(' · ')[0])}</button></div>`}
 const stayRedraw=()=>{if(UI.panel!=='stay')return;const b=$('#side .pbody'),y=b?b.scrollTop:0;$('#side').innerHTML=renderPanel();const n=$('#side .pbody');if(n)n.scrollTop=y};
 let stayN=0,stayT=0;
 document.addEventListener('input',e=>{if(e.target.dataset.slink==null)return;const f=UI.form,v=e.target.value.trim();f.slink=v;let u;try{u=new URL(v)}catch(x){return}
@@ -347,11 +357,13 @@ document.addEventListener('input',e=>{if(e.target.dataset.slink==null)return;con
       if(name&&!f.sname)f.sname=name;f.sphotos=(h&&h.photos&&h.photos.length?h.photos:j.image?[j.image]:[]).slice(0,8);f.saddr=h&&h.address||'';
       f.srate=h&&h.rating!=null?h.rating+'/'+(h.best||10)+(h.reviews?' · '+fmtN(h.reviews)+' reviews':''):'';f.ssite=stayHost(j.url||v).replace(/\.com$/,'.com');f.sdate=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
       const p=h&&h.price;if(p&&p.v!=null&&p.cur&&T.rates[p.cur]){if(!f.sprice){f.sprice=String(p.v);f.scur=p.cur}f.sfrom=p.text;f.sfromv=p.v;f.sfromc=p.cur}else f.sfrom='';
-      if(!h&&!j.image)f.serr='That page has no hotel details. Type the name and price below.'}
+      if(!h&&!j.image)f.serr='That page has no hotel details. Type the name and price below.';
+      const hc=f.saddr||name?stayCityOf(f.saddr,name):null;f.snot='';f.scity='';
+      if(hc){f.city=hc.id}else if(f.saddr)f.snot=stayWhere(f.saddr)}
     stayRedraw()})()},e.inputType==='insertFromPaste'?0:700)});
 Object.assign(ACT,{
   vote:(t,e)=>{e.stopPropagation();const i=T.items.find(x=>x.id===t.dataset.id);change(()=>{i.votes=i.votes||[];i.votes=i.votes.includes(ME)?i.votes.filter(v=>v!==ME):[...i.votes,ME]},{text:'voted for '+i.title,ref:i.id})},
-  sadd:()=>{const f=UI.form,c=cityById(f.city);if(f.sload)return;if(!(f.sname||'').trim()){toast('Give the stay a name');const n=$('[data-f="sname"]');if(n)n.focus();return}const g='stay-'+c.id;const p=parseAmt(f.sprice||'');
+  sadd:()=>{const f=UI.form,c=cityById(f.city);if(f.sload)return;if(f.snot&&!f.scity){toast('Pick the city this stay is for');return}if(!(f.sname||'').trim()){toast('Give the stay a name');const n=$('[data-f="sname"]');if(n)n.focus();return}const g='stay-'+c.id;const p=parseAmt(f.sprice||'');
     // the currency shown is the one saved, even when nobody touched the box
     const cur=p&&p.cur||F('scur',c.country==='Japan'?'JPY':'CNY'),tags=[...(f.stags||'').split(',').map(s=>s.trim()).filter(Boolean),...(f.srate?[f.srate.split(' · ')[0]]:[])];
     const it=newItem({kind:'stay',title:f.sname.trim(),city:c.id,dOff:0,t:'14:00',price:typeof p==='number'?p:p&&p.v,cur,per:'night',sub:f.saddr||'',tags,link:f.slink||'',photos:f.sphotos||[],

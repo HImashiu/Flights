@@ -202,7 +202,7 @@ function gBig(p,x,y,placed){const R=[x-34,y-76,x+34,y+30];R.keep=1;placed.push(R
 function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;if(UI.xg==='@top')return gTopMap(scr,on,free,placed);let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
   if(dpOn()&&!UI.xd&&(!f||f.k==='p')){const d=GD.D['@plan'];if(d&&d.c===UI.xg&&d.s.length)f={k:'d',d}}
   const S=p=>scr(p.ll[1],p.ll[0]);
-  if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=gLine(xy,GTC[f.d.t]||'#111827',4,'1 9')+ps.map(p=>p.k==='walk'?dpPath(p,scr):'').join('');
+  if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=ps.slice(1).map((p,k)=>hopSvg(gLL(ps[k]),gLL(p),scr,GTC[f.d.t]||'#111827')).join('')+ps.map(p=>p.k==='walk'?dpPath(p,scr):'').join('');
     ps.forEach((p,i)=>{const [x,y]=xy[i];const R=[x-22,y-22,x+22,y+22];R.keep=1;placed.push(R);out.h+=gPinH(p,x,y,' num',i+1)});
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
   if(f&&f.k==='r'||UI.xt==='routes'||UI.xg==='@routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;

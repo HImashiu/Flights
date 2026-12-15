@@ -16,8 +16,10 @@ function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.
   // the pop-up opens upward, or downward when the bars at the top of the map would cover it
   const dn=y-66-(its.length>1?130:90)<(photoPin.top||0)+8;
   // near a side of the map a single photo grows away from it, so its card stays on screen
-  const sd=its.length>1?'':x<166?' phl':photoPin.w&&x>photoPin.w-166?' phr':'';
-  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}${sd}" style="left:${x}px;top:${y}px" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
+  // near a side of the map (the tool column, the sheet) a single photo grows away from it, and a fanned stack slides over, so the card stays in view
+  const L=(photoPin.l||0)+8,R=(photoPin.r||photoPin.w||1e9)-8;
+  const sd=its.length>1?'':x-158<L?' phl':x+158>R?' phr':'',sx=its.length>1?(x-160<L?L-(x-160):x+214>R?R-(x+214):0):0;
+  return `<span class="phm${its.length>1?' stk':' one'}${d?' in':''}${dn?' phdn':''}${sd}" style="left:${x}px;top:${y}px${sx?`;--sx:${Math.round(sx)}px`:''}" ${at} aria-label="${esc(its.length>1?its.length+' places with photos':i.title)}">${face}${n>1?`<span class="phn">${n}</span>`:''}</span>`}
 // a stack under the mouse deals its front photo to the back every 2.4 s; the CSS grows whichever is in front
 let phDeal=null;
 function phShuffle(el){clearInterval(phDeal);phDeal=null;document.querySelectorAll('.phm.stk.fan').forEach(e=>e!==el&&e.classList.remove('fan'));if(!el)return;el.classList.add('fan');
@@ -350,7 +352,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
-  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
+  if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;// the room a photo can grow into: between the tool column on the left and the sheet or panel on the right
+    {const ml=MAP.el.getBoundingClientRect().left,vis=e=>e&&e.offsetParent!==null&&!e.classList.contains('hide')?e.getBoundingClientRect():null,tl=vis(document.querySelector('.tools')),sd=vis(document.querySelector('#side'));
+      photoPin.l=tl&&tl.width<120?tl.right-ml:0;photoPin.r=sd&&sd.left>W/3?sd.left-ml:W}
+    photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44/MS);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}if(!free(r))continue;placed.push(r);html+=photoPin(its,x,y)}}
