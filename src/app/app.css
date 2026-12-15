@@ -1181,6 +1181,9 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
+/* not enough time to get to the next stop: said in the gap, and one button for the whole day */
+.dpgap.short .dpgo{color:var(--warn-ink)}
+.dfix{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3);color:var(--warn-ink)}.dfix small{font-size:var(--fs-12);font-weight:var(--fw-bold);background:var(--warn-soft);border-radius:var(--r-pill);padding:1px 7px}
 button.dpgap{cursor:pointer}button.dpgap:hover{color:var(--accent-ink)}button.dpgap:hover .dpgo{color:inherit}button.dpgap:hover::before{background:var(--bg-muted)}
 .dpin.moving .dpfr{opacity:0}.dpin.moving .dpgap{pointer-events:none}
 /* a card without a photo: a train or flight shows its ticket, anything else is words */

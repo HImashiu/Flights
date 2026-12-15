@@ -57,7 +57,9 @@ function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'
   if(UI.draw)$('#dpop').innerHTML='<div class="mlbl">Draw</div>'+DRAW.map(k=>{const t=T8(k);return `<div class="swr${MAP.tool===k?' on':''}" data-tool="${k}">${ic(t[1],16)} ${t[2].replace(/:.*/,'')}</div>`}).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
   $('#menu').classList.toggle('hide',!UI.menu);if(UI.menu){const m=$('#mrps');if(m)m.innerHTML=menuRps()}$('#bAdd').setAttribute('aria-expanded',!!UI.menu);document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);$('#lpop').classList.toggle('hide',!UI.layers);
-  if(UI.menu){const qd=UI.qaDay;const days=[null,UI.day,UI.day+1];
+  // the day it goes on is always one of the buttons shown: a day picked from the timeline's + is shown too, and forgotten when the menu closes
+  if(!UI.menu)UI.qaDay=null;
+  if(UI.menu){const qd=UI.qaDay;const days=[...new Set([null,qd,UI.day,UI.day+1].filter(d=>d==null||d>=1&&d<=tripDays()))];
     $('#qto').innerHTML='<small>Put it on</small>'+days.map(d=>`<button class="${qd===d?'on':''}" data-qad="${d==null?'':d}">${d==null?'No date yet':esc(fmtDay(d,{weekday:'short',day:'numeric'}))}</button>`).join('')}
   if(UI.layers)$('#lpop').innerHTML=`<div class="mlbl">Show</div><div class="lcats" id="cats">${navHTML()}</div><div class="segs" style="margin-bottom:4px"><button class="${LAYERS.plain?'':'on'}" data-act="mstyle" data-v="0">Map</button><button class="${LAYERS.plain?'on':''}" data-act="mstyle" data-v="1">Plain</button></div>`+[['photos','Photos on the map'],['options','Options not picked'],['places','Places when zoomed in'],['drawings','Drawings and notes'],['metro','City trains and fares']].map(([k,t])=>`<div class="swr" data-layer="${k}">${t}<span class="swt ${LAYERS[k]?'on':''}"><i></i></span></div>`).join('')+
     `<div class="swr" data-act="fit">${ic('globe',14)} Show the whole trip</div><div class="swr" data-act="cleardraw">${ic('trash',14)} Clear my drawings</div>`;
@@ -162,8 +164,8 @@ function quickAdd(text){text=text.trim();if(!text)return;{const m=text.match(URL
   const tm=text.match(/\b(\d{1,2}):(\d{2})\b/);if(tm){it.t=tm[0];it.title=it.title.replace(tm[0],'').trim()}
   const pm=it.title.match(/(\d[\d.,]*\s?(?:k|m|mil)?\s?(?:cop|cny|rmb|yuan|jpy|yen|usd|eur|¥|\$|€)?)\s*$/i);if(pm&&/\d/.test(pm[1])){const p=parseAmt(pm[1]);if(p!=null){if(typeof p==='object'){it.price=p.v;it.cur=p.cur}else it.price=p;it.title=it.title.slice(0,pm.index).trim()}}
   it.kind=it.kind!=='idea'?it.kind:guessKind(it.title);
-  if(day){const c=cityOnDay(day);if(c){it.city=c.id;it.dOff=day-cityStarts()[c.id]}}else{const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}
-  change(()=>T.items.push(it),{text:'added '+it.title,ref:it.id});toast('Added “'+it.title+'”'+(day?' to '+fmtDay(day,{weekday:'short',day:'numeric',month:'short'}):' to No date yet'),true)}
+  if(day){const c=cityOnDay(day);if(c){it.city=c.id;it.dOff=day-cityStarts()[c.id];if(!it.t)it.t=freeSlot(day,it.dur,it.id)}}else{const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}
+  change(()=>T.items.push(it),{text:'added '+it.title,ref:it.id});toast('Added “'+it.title+'”'+(day?' to '+fmtDay(day,{weekday:'short',day:'numeric',month:'short'})+(it.t?' · '+it.t:''):' to No date yet'),true)}
 function guessKind(s){s=s.toLowerCase();if(/lunch|dinner|breakfast|food|hotpot|dumpling|ramen|sushi|almuerzo|cena|desayuno|comida|restaurant/.test(s))return 'food';
   if(/hotel|hostel|stay|room|airbnb|hostal/.test(s))return 'stay';if(/didi|taxi|uber|metro|bus/.test(s))return 'ride';if(/flight|vuelo/.test(s))return 'flight';if(/train|tren/.test(s))return 'train';
   if(/mall|shop|market|compras|tienda/.test(s))return 'shop';if(/walk|caminar|bund|street|calle/.test(s))return 'walk';if(/temple|museum|garden|tower|park|palace|wall|templo|museo|jard[ií]n|parque/.test(s))return 'place';return 'idea'}

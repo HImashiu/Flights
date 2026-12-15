@@ -225,6 +225,17 @@ const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const walk=k<2,min=walk?Math.round(k/4.5*60):Math.round(k/25*60+5);
   return {walk,min,txt:walk?`${min} min walk · ${k.toFixed(1)} km`:`${min} min by car · ${Math.round(k)} km`}}
+// travel that does not fit: a stop that starts before the one before it ends plus the time to get there.
+// Flights, trains and stays keep their times; everything else can move later to make room.
+const dayFixed=i=>i.kind==='flight'||i.kind==='train'||i.kind==='stay'||!!i.dayShift;
+function dayRun(d){return T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.kind!=='ride'&&toMin(i.t)!=null&&!i.dayShift).sort((a,b)=>toMin(a.t)-toMin(b.t))}
+function dayShort(d){const L=dayRun(d),out=[];for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];if(dayFixed(b)||a.kind==='stay')continue;const hp=dtHop(a,b);if(!hp)continue;
+  const need=toMin(a.t)+(a.dur||60)+hp.min;if(toMin(b.t)<need)out.push({a,b,short:need-toMin(b.t)})}return out}
+// each stop moves to when the one before ends plus the way there, on the 5-minute grid; the ones after follow only if they now clash
+function daySpace(d){const L=dayRun(d);let n=0;change(()=>{for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];if(dayFixed(b)||a.kind==='stay')continue;const hp=dtHop(a,b);
+  const need=Math.ceil((toMin(a.t)+(a.dur||60)+(hp?hp.min:0))/5)*5;if(toMin(b.t)<need&&(hp||toMin(b.t)<toMin(a.t)+(a.dur||60))){b.t=toHHMM(Math.min(need,H1-(b.dur||15)));n++}}},{text:'spaced Day '+d+' by the time to get between stops'});
+  toast(n?n+' stop'+(n>1?'s':'')+' moved later to make room to get there':'Every stop already has time to get there',true)}
+const dayFixB=d=>{const s=dayShort(d);return s.length?`<button class="ghostb dfix" data-act="dspace" data-d="${d}">${ic('clock',14,2.2)}Make room to get between stops<small>${s.length}</small></button>`:''};
 // when a train or flight gets in, in the local time where it lands
 // When a flight or train arrives, in the local time where it arrives: e counts minutes from midnight of the day it left,
 // dp is how many days later that is. Time zones come from each airport on the trip's dates (Toronto is on summer time in July).
@@ -256,7 +267,10 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
       ${cap?`<div class="dpcap" style="top:${top}px;width:${cap}px"><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div>`:''}
       ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
-    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;if(!go&&!fr)return;
+    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
+    // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
+    if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.walk?'walk':'taxi',13,2.3)}<span>${-free} min short</span></span></button>`;return}
+    if(!go&&!fr)return;
     const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?`<span class="dpgo">${ic(hp.walk?'walk':'taxi',13,2.3)}<span>${hp.min} min</span></span>`:'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}${cap?' cap':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
@@ -270,7 +284,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep}
-  return `<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
+  return `${PL||d==null?'':dayFixB(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dpw'))UI.dpsx=t.scrollLeft},true);
@@ -397,7 +411,7 @@ function initItinDrag(){let D=null;
     const r=document.elementsFromPoint(x,y).find(el=>el.classList&&el.classList.contains('wrow'))||D.row;
     if(r!==D.row){D.row&&D.row.classList.remove('dropt');r&&r.classList.add('dropt');D.row=r}
     if(D.chip){D.box.style.position='relative';D.box.style.zIndex=20;D.m=null;return}
-    const mm=clamp(Math.round(xT(D.left+dx)/15)*15,0,H1-15);D.m=mm;
+    const mm=clamp(Math.round(xT(D.left+dx)/15)*15,H0,H1-15);D.m=mm;
     D.ty=r&&D.row0?r.getBoundingClientRect().top-D.row0.getBoundingClientRect().top:0;D.tx=tX(mm)-D.left;
     // the slot sits in the day row it will land in, in the same place a block there would
     let sl=$('#dslot');if(!sl){sl=document.createElement('div');sl.id='dslot';sl.className='dslot'}const tr=r||D.row0;if(sl.parentElement!==tr)tr.appendChild(sl);
@@ -429,10 +443,10 @@ function initItinDrag(){let D=null;
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
       if(day==null||e.type==='pointercancel'){if(d.chip)render();else settle(d,'translate(0,0)',render);return}const c=cityOnDay(day);
       const d0=dayOfItem(i),dd=d0!=null?day-d0:0,dm=m!=null&&toMin(i.t)!=null?m-toMin(i.t):0,n=tripDays(),many=d.grp&&d.grp.length?(d.grp.length+1)+' stops':'';
-      const go=()=>{change(()=>{i.city=c.id;i.dOff=day-cityStarts()[c.id];if(m!=null&&m>=0)i.t=toHHMM(m);
+      const go=()=>{change(()=>{i.city=c.id;i.dOff=day-cityStarts()[c.id];if(m!=null&&m>=0)i.t=toHHMM(m);else if(!i.t)i.t=freeSlot(day,i.dur,i.id);
         // the rest of the selection moves by the same days and minutes
         for(const g of d.grp||[]){const gi=g.i,gd=dayOfItem(gi);if(gd!=null){const nd=clamp(gd+dd,1,n),gc=cityOnDay(nd);gi.city=gc.id;gi.dOff=nd-cityStarts()[gc.id]}if(toMin(gi.t)!=null)gi.t=toHHMM(clamp(toMin(gi.t)+dm,0,H1-(gi.dur||15)))}},
-        {text:'moved '+(many||i.title)+' to Day '+day+(m!=null?' · '+toHHMM(m):''),ref:i.id});toast((many?many+' moved':'Moved')+' to Day '+day+(m!=null?' · '+toHHMM(m):''),true)};
+        {text:'moved '+(many||i.title)+' to Day '+day+(i.t?' · '+i.t:''),ref:i.id});toast((many?many+' moved':'Moved')+' to '+fmtDay(day,{weekday:'short',day:'numeric'})+(i.t?' · '+i.t:''),true)};
       if(d.chip||d.tx==null)go();else settle(d,`translate(${d.tx}px,${d.ty}px)`,go)}
     else if(d.kind==='rz'){if(d.dur)change(()=>d.i.dur=d.dur,{text:'changed how long '+d.i.title+' takes'})}
     else if(d.kind.startsWith('win')){for(const sw of $$('.swin,.sthumb')){sw.classList.remove('drag');sw.style.left=(UI.win[0]-1)*d.CW+'px';sw.style.width=UI.win[1]*d.CW+'px'}setTimeout(render,230)}
@@ -528,7 +542,8 @@ Object.assign(ACT,{
   cityx:t=>{const c=cityById(t.dataset.id);const s=cityStarts()[c.id];if(cityRemove(c,s,Math.max(1,c.nights))){render();toast('Removed '+c.name.split(' · ')[0]+' · its days are open',true)}},
   rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
-  putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id]},{text:'put '+i.title+' on Day '+d})},
+  dspace:t=>daySpace(+t.dataset.d),
+  putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id];if(!i.t)i.t=freeSlot(d,i.dur,i.id)},{text:'put '+i.title+' on Day '+d})},
   clearday:t=>{const d=+t.dataset.d,its=dayClearable(d);if(!its.length)return;const gone=new Set(its.filter(tplBlank)),kept=its.filter(i=>!gone.has(i));
     change(()=>{T.items=T.items.filter(i=>!gone.has(i));for(const i of kept){i.dOff=null;i.t=null}},{text:'cleared Day '+d});
     toast(kept.length?`Day ${d} cleared · ${kept.length} moved to No date yet`:`Day ${d} cleared`,true)},
