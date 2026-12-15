@@ -1,0 +1,1386 @@
+[
+ {
+  "list": "eat",
+  "rank": 1,
+  "c": "tokyo",
+  "n": "Nakiryu",
+  "local": null,
+  "a": "Otsuka",
+  "ll": [
+   35.72867,
+   139.73036
+  ],
+  "cu": "Dandanmen (Sichuan-style noodles)",
+  "meal": "lunch",
+  "o": "Dandanmen",
+  "pp": 1200,
+  "cur": "JPY",
+  "pl": 1,
+  "bk": "queue",
+  "y": "A one-star ramen counter known for its sesame-and-chilli dandanmen instead of the usual soy or miso broth.",
+  "aw": "Michelin 1 star",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-cheap-michelin-star-restaurant-meals-in-tokyo",
+   "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/must-try-restaurants-tokyo.html"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 2,
+  "c": "tokyo",
+  "n": "Onigiri Asakusa Yadoroku",
+  "local": "おにぎり浅草宿六",
+  "a": "Asakusa",
+  "ll": [
+   35.7169,
+   139.79475
+  ],
+  "cu": "Onigiri",
+  "meal": "breakfast",
+  "o": "Onigiri lunch set",
+  "pp": 814,
+  "cur": "JPY",
+  "pl": 1,
+  "bk": "queue",
+  "y": "A Bib Gourmand rice-ball shop in Asakusa; the lunch set starts around 800 yen.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-cheap-michelin-star-restaurant-meals-in-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 3,
+  "c": "tokyo",
+  "n": "Shunkotei",
+  "local": "旬香亭",
+  "a": "Mejiro",
+  "ll": [
+   35.72153,
+   139.70724
+  ],
+  "cu": "Menchi katsu (minced cutlet)",
+  "meal": "lunch",
+  "o": "Menchi katsu",
+  "pp": 900,
+  "cur": "JPY",
+  "pl": 1,
+  "bk": "queue",
+  "y": "A Bib Gourmand shop serving minced-meat cutlet for about 900 yen.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-cheap-michelin-star-restaurant-meals-in-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 4,
+  "c": "tokyo",
+  "n": "Katsuo Shokudo",
+  "local": "かつお食堂",
+  "a": "Shibuya",
+  "ll": [
+   35.65409,
+   139.70212
+  ],
+  "cu": "Bonito rice bowl",
+  "meal": "lunch",
+  "o": "Katsuo rice bowl with miso soup",
+  "pp": 1100,
+  "cur": "JPY",
+  "pl": 1,
+  "bk": "walk in",
+  "y": "A Bib Gourmand lunch counter built around bonito over rice.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-cheap-michelin-star-restaurant-meals-in-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 5,
+  "c": "tokyo",
+  "n": "Kaneko Hannosuke",
+  "local": null,
+  "a": "Nihonbashi",
+  "ll": [
+   35.68546,
+   139.77554
+  ],
+  "cu": "Tendon (tempura rice bowl)",
+  "meal": "lunch",
+  "o": "Tendon",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "queue",
+  "y": "A Nihonbashi tempura-bowl shop that Time Out tags as recommended and prices in its lowest band.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 6,
+  "c": "tokyo",
+  "n": "Kanda Matsuya",
+  "local": "神田まつや",
+  "a": "Kanda",
+  "ll": [
+   35.69612,
+   139.76878
+  ],
+  "cu": "Soba",
+  "meal": "lunch",
+  "o": "Soba",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "walk in",
+  "y": "An old-style soba shop in Kanda, rated in Time Out's lowest price band.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 7,
+  "c": "tokyo",
+  "n": "Honmura An",
+  "local": null,
+  "a": "Roppongi",
+  "ll": [
+   35.66349,
+   139.731
+  ],
+  "cu": "Soba",
+  "meal": "lunch",
+  "o": "Soba",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "book days ahead",
+  "y": "A long-standing Roppongi soba restaurant listed by Time Out among Tokyo's best.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 8,
+  "c": "tokyo",
+  "n": "Echikatsu",
+  "local": "江知勝",
+  "a": "Yushima",
+  "ll": [
+   35.70719,
+   139.7661
+  ],
+  "cu": "Sukiyaki",
+  "meal": "dinner",
+  "o": "Sukiyaki",
+  "pp": null,
+  "cur": null,
+  "pl": 3,
+  "bk": "book days ahead",
+  "y": "A Yushima sukiyaki house listed by Time Out among Tokyo's best.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 9,
+  "c": "tokyo",
+  "n": "Tsukiji Outer Market",
+  "local": "築地場外市場",
+  "a": "Tsukiji",
+  "ll": [
+   35.66539,
+   139.77047
+  ],
+  "cu": "Market stalls and counters",
+  "meal": "breakfast",
+  "o": "Sushi and seafood bowls",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "Cathay Pacific's Tokyo guide points to this market for some of the city's best-value sushi.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/must-try-restaurants-tokyo.html"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 10,
+  "c": "tokyo",
+  "n": "Ise Sueyoshi",
+  "local": null,
+  "a": "Nishi-Azabu",
+  "ll": [
+   35.65866,
+   139.72353
+  ],
+  "cu": "Kaiseki (kappo)",
+  "meal": "dinner",
+  "o": "Seasonal kaiseki",
+  "pp": null,
+  "cur": null,
+  "pl": 3,
+  "bk": "book weeks ahead",
+  "y": "A kaiseki counter in Nishi-Azabu that Time Out puts first on its Tokyo best-restaurants list.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 11,
+  "c": "tokyo",
+  "n": "Sushi Sho",
+  "local": null,
+  "a": "Yotsuya",
+  "ll": [
+   35.68562,
+   139.7283
+  ],
+  "cu": "Sushi omakase",
+  "meal": "dinner",
+  "o": "Omakase",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A Yotsuya sushi counter that Time Out lists among Tokyo's best, in its top price band.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 12,
+  "c": "tokyo",
+  "n": "Terunari",
+  "local": null,
+  "a": "Yotsuya-Sanchome",
+  "ll": [
+   35.68995,
+   139.72119
+  ],
+  "cu": "Kaiseki, French-influenced",
+  "meal": "dinner",
+  "o": "Kaiseki courses",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A kaiseki restaurant with French touches; its sister restaurant Suzunari holds a Michelin star.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/restaurants/best-restaurants-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 1,
+  "c": "tokyo",
+  "n": "Virtù",
+  "local": null,
+  "a": "Otemachi",
+  "ll": [
+   35.68775,
+   139.7633
+  ],
+  "cu": "Hotel cocktail bar",
+  "meal": "late",
+  "o": "Smoked Ume Fashioned",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book days ahead",
+  "y": "A 39th-floor bar in the Four Seasons with skyline views and a French spirits list.",
+  "aw": "Asia's 50 Best Bars 2026 No. 26",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/tokyo/news/3-tokyo-bars-named-in-asias-50-best-bars-2026-list-072926",
+   "https://timeout.com/tokyo/bars-and-pubs/best-bars-in-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 2,
+  "c": "tokyo",
+  "n": "Bar Benfiddich",
+  "local": null,
+  "a": "Shinjuku",
+  "ll": [
+   35.6895,
+   139.6966
+  ],
+  "cu": "Cocktail bar, no menu",
+  "meal": "late",
+  "o": "Name a spirit and a flavour and the bartender builds a drink",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book days ahead",
+  "y": "A no-menu bar where drinks are made from house-prepared ingredients.",
+  "aw": "World's 50 Best Bars 2025 (per Time Out)",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://timeout.com/tokyo/bars-and-pubs/best-bars-in-tokyo",
+   "https://www.timeout.com/tokyo/news/4-tokyo-bars-named-in-the-worlds-50-best-bars-2025-list-071625"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 3,
+  "c": "tokyo",
+  "n": "The SG Club",
+  "local": null,
+  "a": "Shibuya",
+  "ll": [
+   35.66425,
+   139.69924
+  ],
+  "cu": "Cocktail bar",
+  "meal": "late",
+  "o": "Cocktails at Guzzle (ground floor) or Sip (basement)",
+  "pp": null,
+  "cur": null,
+  "pl": 3,
+  "bk": "walk in",
+  "y": "Two bars in one building: a casual ground floor and a speakeasy basement.",
+  "aw": "Asia's 50 Best Bars 2024 No. 23",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://timeout.com/tokyo/bars-and-pubs/best-bars-in-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 4,
+  "c": "tokyo",
+  "n": "Shibuya Sky",
+  "local": null,
+  "a": "Shibuya",
+  "ll": [
+   35.65829,
+   139.70226
+  ],
+  "cu": "Rooftop observation deck",
+  "meal": "any",
+  "o": "Go before sunset and stay for the lights",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "book days ahead",
+  "y": "An open-air rooftop where the city goes from golden light to neon.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.gotokyo.org/en/story/guide/tokyo-at-night/index.html"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 5,
+  "c": "tokyo",
+  "n": "Golden Gai",
+  "local": "新宿ゴールデン街",
+  "a": "Shinjuku",
+  "ll": [
+   35.69399,
+   139.7047
+  ],
+  "cu": "Tiny bar alley",
+  "meal": "late",
+  "o": "Bar-hop; many bars charge a cover",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "Tiny bars packed into a few alleys, each seating only a handful of people.",
+  "aw": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/2024-10-20_Shinjuku_Golden_Gai_at_night.jpg/500px-2024-10-20_Shinjuku_Golden_Gai_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Alexkom000 / Wikimedia Commons CC BY 4.0",
+  "img_src": "https://commons.wikimedia.org/wiki/File:2024-10-20_Shinjuku_Golden_Gai_at_night.jpg",
+  "src": [
+   "https://www.gotokyo.org/en/story/guide/tokyo-at-night/index.html",
+   "https://timeout.com/tokyo/bars-and-pubs/best-bars-in-tokyo"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 6,
+  "c": "tokyo",
+  "n": "Omoide Yokocho",
+  "local": "思い出横丁",
+  "a": "Shinjuku",
+  "ll": [
+   35.69307,
+   139.6995
+  ],
+  "cu": "Izakaya and yakitori alley",
+  "meal": "dinner",
+  "o": "Yakitori and beer",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A narrow lane of smoky yakitori counters beside the Shinjuku tracks.",
+  "aw": null,
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Entrance_to_Omoide_Yokocho.jpg/500px-Entrance_to_Omoide_Yokocho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ib": "Grendelkhan / Wikimedia Commons CC BY-SA 4.0",
+  "img_src": "https://commons.wikimedia.org/wiki/File:Entrance_to_Omoide_Yokocho.jpg",
+  "src": [
+   "https://www.gotokyo.org/en/story/guide/tokyo-at-night/index.html",
+   "https://www.timeout.com/tokyo/restaurants/tokyo-alleyway-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 1,
+  "c": "kyoto",
+  "n": "Hyotei",
+  "local": "瓢亭",
+  "a": "Nanzenji",
+  "ll": [
+   35.01142,
+   135.78673
+  ],
+  "cu": "Kaiseki",
+  "meal": "dinner",
+  "o": "Kaiseki courses; the soft-boiled Hyotei egg",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A three-star kaiseki restaurant with a centuries-long history near Nanzenji.",
+  "aw": "Michelin 3 stars",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://insidekyoto.com/best-kaiseki-japanese-haute-cuisine-in-kyoto"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 2,
+  "c": "kyoto",
+  "n": "Chao Chao Gyoza",
+  "local": null,
+  "a": "Kawaramachi",
+  "ll": [
+   35.00284,
+   135.76952
+  ],
+  "cu": "Gyoza",
+  "meal": "dinner",
+  "o": "Okigaru set: 16 gyoza, a side dish and a draft beer",
+  "pp": 1200,
+  "cur": "JPY",
+  "pl": 1,
+  "bk": "queue",
+  "y": "A gyoza bar where the 1,200 yen set gets you 16 dumplings, a side and a beer.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.theculturetrip.com/asia/japan/articles/kyoto-cheap-eats-the-best-budget-restaurants"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 3,
+  "c": "kyoto",
+  "n": "Menya Inoichi Hanare",
+  "local": "麺屋 猪一 離れ",
+  "a": "Karasuma",
+  "ll": [
+   35.0,
+   135.76327
+  ],
+  "cu": "Ramen",
+  "meal": "lunch",
+  "o": "Ramen with grilled wagyu",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "queue",
+  "y": "A Bib Gourmand ramen shop known for a bowl topped with grilled wagyu.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide",
+   "https://guide.michelin.com/en/article/travel/affordable-restaurants-kyoto"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 4,
+  "c": "kyoto",
+  "n": "Donguri",
+  "local": null,
+  "a": "Shijo",
+  "ll": [
+   35.00349,
+   135.75
+  ],
+  "cu": "Okonomiyaki",
+  "meal": "any",
+  "o": "Okonomiyaki",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "walk in",
+  "y": "A Kyoto okonomiyaki shop that some guides name as the city's best.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 5,
+  "c": "kyoto",
+  "n": "Nishiki Market",
+  "local": "錦市場",
+  "a": "Nakagyo",
+  "ll": [
+   35.00502,
+   135.76557
+  ],
+  "cu": "Market street food",
+  "meal": "lunch",
+  "o": "Grilled crab stick and matcha soft serve",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "walk in",
+  "y": "A covered market street of food stalls, open 9am to 6pm daily; some visitors find it crowded.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 6,
+  "c": "kyoto",
+  "n": "Musashi Sushi",
+  "local": "寿しのむさし",
+  "a": "Sanjo",
+  "ll": [
+   35.00892,
+   135.76877
+  ],
+  "cu": "Conveyor-belt sushi and oshizushi",
+  "meal": "lunch",
+  "o": "Kaitenzushi plates and pressed sushi",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "walk in",
+  "y": "A conveyor-belt sushi shop near Sanjo that also serves pressed sushi.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 7,
+  "c": "kyoto",
+  "n": "Muromachi Kaji",
+  "local": "むろまち加地",
+  "a": "Shijo-Karasuma",
+  "ll": [
+   34.99878,
+   135.75769
+  ],
+  "cu": "Izakaya",
+  "meal": "dinner",
+  "o": "Izakaya plates",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "book days ahead",
+  "y": "A Bib Gourmand izakaya that Michelin and ByFood both list among Kyoto's good-value tables.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://guide.michelin.com/en/article/travel/affordable-restaurants-kyoto",
+   "https://byfood.com/blog/bib-gourmand-kyoto-p-679"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 8,
+  "c": "kyoto",
+  "n": "Unagi Hirokawa",
+  "local": null,
+  "a": "Arashiyama",
+  "ll": [
+   35.01696,
+   135.67725
+  ],
+  "cu": "Unagi (eel)",
+  "meal": "lunch",
+  "o": "Unagi donburi",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "book days ahead",
+  "y": "An Arashiyama eel restaurant that held a Michelin star in 2018; expect a wait.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 9,
+  "c": "kyoto",
+  "n": "Hiranoya",
+  "local": "平の家",
+  "a": "Arashiyama",
+  "ll": [
+   35.01473,
+   135.67759
+  ],
+  "cu": "Kyoto home cooking",
+  "meal": "lunch",
+  "o": "Set meals",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "An Arashiyama restaurant listed as mid-range to expensive by Inside Kyoto.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://insidekyoto.com/best-kaiseki-japanese-haute-cuisine-in-kyoto"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 10,
+  "c": "kyoto",
+  "n": "Kiyamachi Sakuragawa",
+  "local": "日本料理 櫻川",
+  "a": "Kiyamachi",
+  "ll": [
+   35.01214,
+   135.77067
+  ],
+  "cu": "Japanese cuisine",
+  "meal": "dinner",
+  "o": "Courses",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A kaiseki restaurant on Kiyamachi street, priced in Inside Kyoto's expensive band.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://insidekyoto.com/best-kaiseki-japanese-haute-cuisine-in-kyoto"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 11,
+  "c": "kyoto",
+  "n": "Roan Kikunoi",
+  "local": null,
+  "a": "Gion",
+  "ll": [
+   35.00341,
+   135.77064
+  ],
+  "cu": "Kaiseki",
+  "meal": "dinner",
+  "o": "Kaiseki courses",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A two-star kaiseki restaurant in the heart of Gion.",
+  "aw": "Michelin 2 stars",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://insidekyoto.com/best-kaiseki-japanese-haute-cuisine-in-kyoto"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 12,
+  "c": "kyoto",
+  "n": "Kikunoi",
+  "local": null,
+  "a": "Higashiyama",
+  "ll": [
+   35.00137,
+   135.78226
+  ],
+  "cu": "Kaiseki",
+  "meal": "dinner",
+  "o": "Kaiseki courses",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A kaiseki house in southern Higashiyama, priced in Inside Kyoto's expensive band.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://insidekyoto.com/best-kaiseki-japanese-haute-cuisine-in-kyoto"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 1,
+  "c": "kyoto",
+  "n": "Pontocho Alley",
+  "local": "先斗町",
+  "a": "Pontocho",
+  "ll": [
+   35.00425,
+   135.77121
+  ],
+  "cu": "Lantern-lit dining alley",
+  "meal": "dinner",
+  "o": "Izakaya and bar-hopping",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A narrow alley of roughly 700 m beside the Kamo River, packed with izakaya, restaurants and bars.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 2,
+  "c": "kyoto",
+  "n": "Kiyamachi",
+  "local": "木屋町通",
+  "a": "Kiyamachi",
+  "ll": [
+   34.99464,
+   135.76689
+  ],
+  "cu": "Bar and izakaya street",
+  "meal": "late",
+  "o": "Bar-hopping",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "The closest thing Kyoto has to a consolidated nightlife area, with bars, restaurants and a few clubs.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.nomadotravel.app/en/guides/kyoto-nightlife-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 3,
+  "c": "kyoto",
+  "n": "Atlantis Bar",
+  "local": "バー アトランティス",
+  "a": "Pontocho",
+  "ll": [
+   35.00542,
+   135.77113
+  ],
+  "cu": "Riverside bar",
+  "meal": "late",
+  "o": "A drink on the outdoor platform over the Kamo River",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A bar with an outdoor platform looking over the Kamo River.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.fodors.com/world/asia/japan/kyoto/things-to-do/nightlife"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 4,
+  "c": "kyoto",
+  "n": "Wadachi",
+  "local": null,
+  "a": "Gion",
+  "ll": [
+   35.00399,
+   135.77299
+  ],
+  "cu": "Sake bar",
+  "meal": "late",
+  "o": "Sake with chicken karaage",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A small Gion sake bar open from 4pm to midnight, known for its chicken karaage.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 5,
+  "c": "kyoto",
+  "n": "Gion",
+  "local": "祇園",
+  "a": "Gion",
+  "ll": [
+   35.00469,
+   135.7784
+  ],
+  "cu": "Old geisha district after dark",
+  "meal": "dinner",
+  "o": "Evening walk, then a sake bar or izakaya",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "Quieter and more upscale at night than the rest of Kyoto, with sake bars and old wooden streets.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://willflyforfood.net/kyoto-food-guide",
+   "https://www.nomadotravel.app/en/guides/kyoto-nightlife-guide"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 1,
+  "c": "osaka",
+  "n": "Okonomiyaki Mizuno",
+  "local": null,
+  "a": "Dotonbori",
+  "ll": [
+   34.66845,
+   135.50307
+  ],
+  "cu": "Okonomiyaki",
+  "meal": "any",
+  "o": "Okonomiyaki made with grated mountain yam",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "queue",
+  "y": "A Dotonbori okonomiyaki shop open since 1945 and listed as a Bib Gourmand; expect a queue.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.hotels.com/go/japan/jp-best-osaka-restaurants"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 2,
+  "c": "osaka",
+  "n": "Wanaka Sennichimae Honten",
+  "local": "たこ焼道楽わなか",
+  "a": "Namba",
+  "ll": [
+   34.66521,
+   135.5034
+  ],
+  "cu": "Takoyaki",
+  "meal": "any",
+  "o": "Takoyaki, 8 pieces",
+  "pp": 500,
+  "cur": "JPY",
+  "pl": 1,
+  "bk": "walk in",
+  "y": "A takoyaki stand on the Sennichimae arcade where 8 pieces cost under 500 yen.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://tsunagujapan.com/11-osakas-best-takoyaki-restaurants-honored-by-world-top-gourmands"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 3,
+  "c": "osaka",
+  "n": "Kushikatsu Daruma",
+  "local": "串かつだるま",
+  "a": "Dotonbori",
+  "ll": [
+   34.66885,
+   135.50307
+  ],
+  "cu": "Kushikatsu (fried skewers)",
+  "meal": "dinner",
+  "o": "Kushikatsu skewers",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "queue",
+  "y": "A kushikatsu chain founded in 1920, with a Dotonbori branch.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.hotels.com/go/japan/jp-best-osaka-restaurants"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 4,
+  "c": "osaka",
+  "n": "Mugito Mensuke",
+  "local": null,
+  "a": "Toyosaki",
+  "ll": [
+   34.71021,
+   135.4984
+  ],
+  "cu": "Ramen",
+  "meal": "lunch",
+  "o": "Ramen",
+  "pp": null,
+  "cur": null,
+  "pl": 1,
+  "bk": "queue",
+  "y": "A Bib Gourmand ramen shop in Toyosaki, north of Umeda.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://guide.michelin.com/en/osaka-region/osaka/restaurant/mugito-mensuke"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 5,
+  "c": "osaka",
+  "n": "Tonkatsu Daiki",
+  "local": null,
+  "a": "Higashi-Shinsaibashi",
+  "ll": [
+   34.67251,
+   135.50523
+  ],
+  "cu": "Tonkatsu",
+  "meal": "lunch",
+  "o": "Pork cutlet",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "queue",
+  "y": "A Bib Gourmand tonkatsu restaurant a few minutes from Nagahoribashi Station.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://guide.michelin.com/at/de/osaka-region/osaka/restaurant/tonkatsu-daiki"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 6,
+  "c": "osaka",
+  "n": "Kyomachibori Nakamura",
+  "local": null,
+  "a": "Kyomachibori",
+  "ll": [
+   34.68766,
+   135.495
+  ],
+  "cu": "Tonkatsu",
+  "meal": "lunch",
+  "o": "Pork cutlet",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "queue",
+  "y": "A Bib Gourmand tonkatsu spot in Kyomachibori.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/osaka/restaurants/kyomachibori-nakamura",
+   "https://guide.michelin.com/ch/fr/osaka-region/osaka/restaurant/kyomachibori-nakamura"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 7,
+  "c": "osaka",
+  "n": "Pitak Gohan",
+  "local": null,
+  "a": "Nakazaki",
+  "ll": [
+   34.70887,
+   135.50636
+  ],
+  "cu": "Thai",
+  "meal": "dinner",
+  "o": "Thai dishes",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "book days ahead",
+  "y": "A Thai restaurant in a Nakazakicho backstreet, a new Bib Gourmand in 2026.",
+  "aw": "Michelin Bib Gourmand",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.timeout.com/osaka/news/a-look-at-the-new-osaka-restaurants-that-made-the-2026-michelin-guide-042826",
+   "https://guide.michelin.com/en/osaka-region/osaka/restaurant/pitak-gohan"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 8,
+  "c": "osaka",
+  "n": "Hajime",
+  "local": null,
+  "a": "Edobori",
+  "ll": [
+   34.68993,
+   135.49533
+  ],
+  "cu": "Innovative cuisine",
+  "meal": "dinner",
+  "o": "Tasting menu",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A three-star restaurant in Edobori, ranked in Asia's 50 Best Restaurants.",
+  "aw": "Michelin 3 stars",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://guide.michelin.com/en/osaka-region/osaka/restaurant/hajime",
+   "https://www.theworlds50best.com/asia/en/the-list/Hajime.html"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "eat",
+  "rank": 9,
+  "c": "osaka",
+  "n": "Kashiwaya Osaka Senriyama",
+  "local": null,
+  "a": "Senriyama, Suita",
+  "ll": [
+   34.7703,
+   135.5012
+  ],
+  "cu": "Japanese kaiseki",
+  "meal": "dinner",
+  "o": "Kaiseki",
+  "pp": null,
+  "cur": null,
+  "pl": 4,
+  "bk": "book weeks ahead",
+  "y": "A three-star Japanese restaurant; its chef Hideaki Matsuo received Michelin's 2026 Mentor award.",
+  "aw": "Michelin 3 stars",
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://guide.michelin.com/mo/en/article/features/being-kashiwaya-keeping-its-stars-burning-bright-in-osaka-and-hong-kong"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 1,
+  "c": "osaka",
+  "n": "Dotonbori",
+  "local": "道頓堀",
+  "a": "Namba",
+  "ll": [
+   34.66903,
+   135.50157
+  ],
+  "cu": "Neon canal district",
+  "meal": "dinner",
+  "o": "Walk the canal after 5pm and eat street food",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "The busiest night area in Osaka, with neon signs over the canal and food stalls along it.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.byfood.com/blog/osaka/osaka-nightlife",
+   "https://uk.hotels.com/go/japan/jp-best-osaka-nightlife"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 2,
+  "c": "osaka",
+  "n": "Hozenji Yokocho",
+  "local": null,
+  "a": "Namba",
+  "ll": [
+   34.66797,
+   135.50332
+  ],
+  "cu": "Cobbled bar alley",
+  "meal": "dinner",
+  "o": "Bar and izakaya hopping",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A quieter cobbled alley of about 60 bars and restaurants behind Hozenji Temple.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://travel.rakuten.com/contents/usa/en-us/guide/osaka-drinking-areas/"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 3,
+  "c": "osaka",
+  "n": "Umeda Sky Building Kuchu Teien Observatory",
+  "local": "梅田スカイビル",
+  "a": "Umeda",
+  "ll": [
+   34.70529,
+   135.49053
+  ],
+  "cu": "Night view",
+  "meal": "any",
+  "o": "Sunset into city lights; last entry 22:00",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A 40th-floor open-air observatory with night views of Osaka.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://osaka-info.jp/en/discover-kansai/osaka-night-life/"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 4,
+  "c": "osaka",
+  "n": "Ukiyo Koji",
+  "local": "浮世小路",
+  "a": "Dotonbori",
+  "ll": [
+   34.66845,
+   135.50275
+  ],
+  "cu": "Lantern-lit alley",
+  "meal": "dinner",
+  "o": "Red-lantern alley bars",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A narrow, dim alley of about 20 m marked by red lanterns, off Dotonbori.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://travel.rakuten.com/contents/usa/en-us/guide/osaka-drinking-areas/"
+  ],
+  "seen": "2026-12-14"
+ },
+ {
+  "list": "night",
+  "rank": 5,
+  "c": "osaka",
+  "n": "Bar Nayuta",
+  "local": null,
+  "a": "Shinsaibashi",
+  "ll": [
+   34.67204,
+   135.49835
+  ],
+  "cu": "Bar",
+  "meal": "late",
+  "o": "Guest-bartender and themed nights",
+  "pp": null,
+  "cur": null,
+  "pl": 2,
+  "bk": "walk in",
+  "y": "A bar open until 3am with guest bartenders and themed nights.",
+  "aw": null,
+  "img": null,
+  "ib": null,
+  "img_src": null,
+  "src": [
+   "https://www.byfood.com/blog/osaka/osaka-nightlife"
+  ],
+  "seen": "2026-12-14"
+ }
+]

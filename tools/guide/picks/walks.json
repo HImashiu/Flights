@@ -1,0 +1,5841 @@
+[
+{
+"id": "shanghai-french-concession",
+"c": "shanghai",
+"rank": 1,
+"n": "Former French Concession: Anfu Road and Wukang Road",
+"t": "shop",
+"w": "pm",
+"km": 3.1,
+"h": 3,
+"y": "Plane-tree streets of 1920s villas with small boutiques, independent cafes and bakeries. Anfu Road is the cafe and restaurant strip, and Wukang Road ends at the flatiron-shaped Normandie apartment building.",
+"pts": [
+{
+"n": "Changshu Road station",
+"ll": [
+31.21517,
+121.44648
+],
+"k": "start"
+},
+{
+"n": "Anfu Road",
+"ll": [
+31.21562,
+121.43804
+],
+"k": "shop",
+"y": "Cafes, wine bars and small design shops."
+},
+{
+"n": "Ferguson Lane",
+"ll": [
+31.20836,
+121.43442
+],
+"k": "cafe",
+"y": "Restored villa compound with cafes and galleries."
+},
+{
+"n": "Wukang Mansion (Normandie)",
+"ll": [
+31.20626,
+121.43373
+],
+"k": "sight",
+"y": "1924 apartment block at the head of Wukang Road."
+},
+{
+"n": "Soong Ching-ling former residence",
+"ll": [
+31.20577,
+121.43442
+],
+"k": "sight"
+},
+{
+"n": "Hengshan Road",
+"ll": [
+31.20166,
+121.43828
+],
+"k": "end",
+"y": "Tree-lined road of bars and restaurants."
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Street_View_of_Wukang_Road.JPG/500px-Street_View_of_Wukang_Road.JPG",
+"ib": "Livelikerw",
+"src": [
+"https://en.wikivoyage.org/wiki/Shanghai/Xuhui"
+],
+"seen": "2026-12-14",
+"path": [
+[
+31.21514,
+121.44639
+],
+[
+31.21669,
+121.44563
+],
+[
+31.21617,
+121.44425
+],
+[
+31.21725,
+121.44389
+],
+[
+31.21625,
+121.44105
+],
+[
+31.21495,
+121.43543
+],
+[
+31.21373,
+121.43628
+],
+[
+31.21264,
+121.43643
+],
+[
+31.20907,
+121.43533
+],
+[
+31.20823,
+121.43476
+],
+[
+31.20846,
+121.4346
+],
+[
+31.20823,
+121.43476
+],
+[
+31.20583,
+121.43327
+],
+[
+31.20634,
+121.43412
+],
+[
+31.20585,
+121.4346
+],
+[
+31.20577,
+121.43442
+],
+[
+31.20585,
+121.4346
+],
+[
+31.20634,
+121.43412
+],
+[
+31.2072,
+121.43546
+],
+[
+31.20208,
+121.43842
+],
+[
+31.20178,
+121.43819
+],
+[
+31.20166,
+121.43828
+]
+]
+},
+{
+"id": "shanghai-bund-night",
+"c": "shanghai",
+"rank": 2,
+"n": "The Bund promenade at dusk",
+"t": "night",
+"w": "eve",
+"km": 2.5,
+"h": 2,
+"y": "Walk the river promenade past the 1920s banks and hotels as the lights come on, with the Pudong skyline across the water. Finish over Waibaidu Bridge.",
+"pts": [
+{
+"n": "East Nanjing Road station",
+"ll": [
+31.23972,
+121.47972
+],
+"k": "start",
+"y": "Walk east along Nanjing Road to the river."
+},
+{
+"n": "Bund History Museum and Signal Tower",
+"ll": [
+31.23516,
+121.48778
+],
+"k": "view"
+},
+{
+"n": "Customs House (Bund Bell)",
+"ll": [
+31.23864,
+121.48564
+],
+"k": "sight"
+},
+{
+"n": "Peace Hotel",
+"ll": [
+31.24108,
+121.48508
+],
+"k": "sight"
+},
+{
+"n": "Waibaidu Bridge",
+"ll": [
+31.24531,
+121.48574
+],
+"k": "sight"
+},
+{
+"n": "Astor House Hotel",
+"ll": [
+31.24639,
+121.48663
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/A_night_at_the_Bund_-_Shanghai.jpg/500px-A_night_at_the_Bund_-_Shanghai.jpg",
+"ib": "David Zhang from Canada",
+"src": [
+"https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+],
+"seen": "2026-12-14",
+"path": [
+[
+31.23967,
+121.47974
+],
+[
+31.23977,
+121.48003
+],
+[
+31.23958,
+121.48016
+],
+[
+31.23959,
+121.48045
+],
+[
+31.24056,
+121.48359
+],
+[
+31.24089,
+121.48531
+],
+[
+31.23745,
+121.4859
+],
+[
+31.23492,
+121.48736
+],
+[
+31.23481,
+121.48752
+],
+[
+31.23494,
+121.48771
+],
+[
+31.23481,
+121.48752
+],
+[
+31.23492,
+121.48736
+],
+[
+31.23745,
+121.4859
+],
+[
+31.241,
+121.48529
+],
+[
+31.24097,
+121.48511
+],
+[
+31.241,
+121.48529
+],
+[
+31.24089,
+121.48531
+],
+[
+31.24109,
+121.48537
+],
+[
+31.24296,
+121.48568
+],
+[
+31.24412,
+121.48533
+],
+[
+31.24408,
+121.4855
+],
+[
+31.24447,
+121.48547
+],
+[
+31.24599,
+121.48592
+],
+[
+31.24594,
+121.48678
+],
+[
+31.24636,
+121.48684
+]
+]
+},
+{
+"id": "shanghai-old-city-yu-garden",
+"c": "shanghai",
+"rank": 3,
+"n": "Old City: Confucius Temple, Fangbang Road and Yu Garden",
+"t": "old",
+"w": "am",
+"km": 2.4,
+"h": 3,
+"y": "What is left of the walled Chinese city: narrow lanes, tea houses and craft shops on Fangbang Road, then Yu Garden and the bazaar around it with snack stalls. Go early to beat the crowds.",
+"pts": [
+{
+"n": "Laoximen station",
+"ll": [
+31.22084,
+121.47843
+],
+"k": "start"
+},
+{
+"n": "Shanghai Confucian Temple",
+"ll": [
+31.22015,
+121.48337
+],
+"k": "sight",
+"y": "Quiet Ming-style temple, with a second-hand book market on Sundays."
+},
+{
+"n": "Fangbang Middle Road",
+"ll": [
+31.22508,
+121.48177
+],
+"k": "shop",
+"y": "Antique, craft and tea shops."
+},
+{
+"n": "City God Temple",
+"ll": [
+31.22788,
+121.48819
+],
+"k": "sight"
+},
+{
+"n": "Yu Garden",
+"ll": [
+31.22893,
+121.48798
+],
+"k": "sight"
+},
+{
+"n": "Yuyuan Bazaar",
+"ll": [
+31.22851,
+121.48678
+],
+"k": "end",
+"y": "Xiaolongbao and other snack stalls."
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg/500px-2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg",
+"ib": "Chainwit.",
+"src": [
+"https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+],
+"seen": "2026-12-14",
+"path": [
+[
+31.22085,
+121.47843
+],
+[
+31.22091,
+121.4789
+],
+[
+31.22056,
+121.479
+],
+[
+31.22052,
+121.47889
+],
+[
+31.22081,
+121.47875
+],
+[
+31.22097,
+121.48019
+],
+[
+31.2212,
+121.48079
+],
+[
+31.22097,
+121.48095
+],
+[
+31.22121,
+121.48152
+],
+[
+31.22041,
+121.48211
+],
+[
+31.22046,
+121.48253
+],
+[
+31.22093,
+121.48356
+],
+[
+31.22038,
+121.48387
+],
+[
+31.22093,
+121.48356
+],
+[
+31.22046,
+121.48253
+],
+[
+31.22041,
+121.48211
+],
+[
+31.22121,
+121.48152
+],
+[
+31.22097,
+121.48095
+],
+[
+31.2212,
+121.48079
+],
+[
+31.22107,
+121.48049
+],
+[
+31.22362,
+121.47921
+],
+[
+31.22523,
+121.48214
+],
+[
+31.22566,
+121.48216
+],
+[
+31.22635,
+121.48305
+],
+[
+31.2264,
+121.48438
+],
+[
+31.22714,
+121.48664
+],
+[
+31.22767,
+121.48651
+],
+[
+31.2279,
+121.48792
+],
+[
+31.22781,
+121.48799
+],
+[
+31.22786,
+121.4876
+],
+[
+31.22827,
+121.48749
+],
+[
+31.22849,
+121.48817
+],
+[
+31.22887,
+121.48818
+],
+[
+31.22899,
+121.48804
+],
+[
+31.22869,
+121.4882
+],
+[
+31.22842,
+121.48802
+],
+[
+31.22825,
+121.48646
+],
+[
+31.22834,
+121.48681
+],
+[
+31.22851,
+121.48678
+]
+]
+},
+{
+"id": "shanghai-tianzifang-xintiandi",
+"c": "shanghai",
+"rank": 4,
+"n": "Tianzifang, Sinan Road and Xintiandi",
+"t": "shop",
+"w": "pm",
+"km": 3.2,
+"h": 3,
+"y": "Tianzifang is a maze of narrow shikumen lanes with craft shops, studios and cafes. Sinan Road and Xintiandi are the polished version, with restored stone-gate houses turned into restaurants and shops.",
+"pts": [
+{
+"n": "Dapuqiao station",
+"ll": [
+31.2075,
+121.46389
+],
+"k": "start"
+},
+{
+"n": "Tianzifang",
+"ll": [
+31.21034,
+121.4641
+],
+"k": "shop",
+"y": "Lane houses full of small shops and cafes."
+},
+{
+"n": "Fuxing Park",
+"ll": [
+31.21866,
+121.46465
+],
+"k": "view"
+},
+{
+"n": "Sinan Mansions",
+"ll": [
+31.21606,
+121.46443
+],
+"k": "shop"
+},
+{
+"n": "Xintiandi",
+"ll": [
+31.22183,
+121.47036
+],
+"k": "shop",
+"y": "Stone-gate houses turned into restaurants and shops; the Shikumen Open House Museum is here."
+},
+{
+"n": "South Huangpi Road station",
+"ll": [
+31.2249,
+121.46936
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Passage_in_Tianzifang_Area.jpg/500px-Passage_in_Tianzifang_Area.jpg",
+"ib": "そらみみ",
+"src": [
+"https://en.wikivoyage.org/wiki/Shanghai/Luwan"
+],
+"seen": "2026-12-14",
+"path": [
+[
+31.20759,
+121.46387
+],
+[
+31.20758,
+121.4652
+],
+[
+31.21021,
+121.4641
+],
+[
+31.21024,
+121.46421
+],
+[
+31.21057,
+121.46409
+],
+[
+31.2107,
+121.4644
+],
+[
+31.21127,
+121.46412
+],
+[
+31.21185,
+121.46564
+],
+[
+31.21281,
+121.46507
+],
+[
+31.21476,
+121.46438
+],
+[
+31.21691,
+121.46323
+],
+[
+31.21702,
+121.46386
+],
+[
+31.21723,
+121.46381
+],
+[
+31.21726,
+121.46404
+],
+[
+31.21708,
+121.46408
+],
+[
+31.21712,
+121.46567
+],
+[
+31.21765,
+121.46601
+],
+[
+31.21783,
+121.46584
+],
+[
+31.21788,
+121.46529
+],
+[
+31.21812,
+121.46479
+],
+[
+31.21815,
+121.46492
+],
+[
+31.21867,
+121.46468
+],
+[
+31.21815,
+121.46492
+],
+[
+31.21812,
+121.46479
+],
+[
+31.21788,
+121.46529
+],
+[
+31.21783,
+121.46584
+],
+[
+31.21765,
+121.46601
+],
+[
+31.21743,
+121.46597
+],
+[
+31.2174,
+121.46575
+],
+[
+31.21712,
+121.46567
+],
+[
+31.21708,
+121.46408
+],
+[
+31.21726,
+121.46404
+],
+[
+31.21723,
+121.46381
+],
+[
+31.21702,
+121.46386
+],
+[
+31.21691,
+121.46323
+],
+[
+31.2158,
+121.46381
+],
+[
+31.21691,
+121.46323
+],
+[
+31.21702,
+121.46386
+],
+[
+31.21723,
+121.46381
+],
+[
+31.21726,
+121.46404
+],
+[
+31.21708,
+121.46408
+],
+[
+31.21712,
+121.46567
+],
+[
+31.2174,
+121.46575
+],
+[
+31.21743,
+121.46597
+],
+[
+31.21765,
+121.46601
+],
+[
+31.21783,
+121.46584
+],
+[
+31.21793,
+121.46601
+],
+[
+31.21835,
+121.46607
+],
+[
+31.2183,
+121.46627
+],
+[
+31.22037,
+121.46683
+],
+[
+31.22086,
+121.46683
+],
+[
+31.2218,
+121.47034
+],
+[
+31.22329,
+121.46982
+],
+[
+31.22315,
+121.46953
+],
+[
+31.22467,
+121.46878
+],
+[
+31.22491,
+121.46935
+]
+]
+},
+{
+"id": "shanghai-duolun-hongkou",
+"c": "shanghai",
+"rank": 5,
+"n": "Duolun Road and Lu Xun's Hongkou",
+"t": "old",
+"w": "pm",
+"km": 2.1,
+"h": 2.5,
+"y": "A short pedestrian street of 1920s-30s houses, bookshops and antique stalls tied to Lu Xun and the Left-wing writers, reached through Lu Xun Park. Quieter than central Shanghai.",
+"pts": [
+{
+"n": "Hongkou Football Stadium station",
+"ll": [
+31.2728,
+121.474
+],
+"k": "start"
+},
+{
+"n": "Lu Xun Park",
+"ll": [
+31.27397,
+121.47816
+],
+"k": "nature"
+},
+{
+"n": "Lu Xun former residence",
+"ll": [
+31.26823,
+121.47993
+],
+"k": "sight"
+},
+{
+"n": "Duolun Road",
+"ll": [
+31.26697,
+121.47731
+],
+"k": "shop",
+"y": "Pedestrian street of antique and book stalls."
+},
+{
+"n": "Hongde Church",
+"ll": [
+31.26382,
+121.47798
+],
+"k": "end",
+"y": "1928 church in Chinese palace style."
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/250_Duolun_Road_Shanghai.jpg/500px-250_Duolun_Road_Shanghai.jpg",
+"ib": "Wikimedia Commons contributor",
+"src": [
+"https://en.wikivoyage.org/wiki/Shanghai/Hongkou"
+],
+"seen": "2026-12-14",
+"path": [
+[
+31.2728,
+121.47398
+],
+[
+31.27291,
+121.4742
+],
+[
+31.27312,
+121.47415
+],
+[
+31.27316,
+121.47472
+],
+[
+31.27263,
+121.4748
+],
+[
+31.27279,
+121.47534
+],
+[
+31.27243,
+121.47589
+],
+[
+31.27234,
+121.47661
+],
+[
+31.27268,
+121.47724
+],
+[
+31.27296,
+121.47743
+],
+[
+31.27354,
+121.47747
+],
+[
+31.27364,
+121.47798
+],
+[
+31.27397,
+121.47813
+],
+[
+31.27365,
+121.4781
+],
+[
+31.27366,
+121.4784
+],
+[
+31.27351,
+121.47848
+],
+[
+31.27289,
+121.47832
+],
+[
+31.27138,
+121.47845
+],
+[
+31.2713,
+121.4789
+],
+[
+31.27065,
+121.47854
+],
+[
+31.27042,
+121.4791
+],
+[
+31.27019,
+121.47905
+],
+[
+31.27022,
+121.48055
+],
+[
+31.26789,
+121.4802
+],
+[
+31.26669,
+121.48021
+],
+[
+31.2666,
+121.47892
+],
+[
+31.26678,
+121.4781
+],
+[
+31.26665,
+121.47796
+],
+[
+31.26668,
+121.47723
+],
+[
+31.26697,
+121.47731
+],
+[
+31.26618,
+121.47716
+],
+[
+31.26507,
+121.47733
+],
+[
+31.26424,
+121.4772
+],
+[
+31.2641,
+121.47737
+],
+[
+31.26405,
+121.478
+]
+]
+},
+{
+"id": "tokyo-asakusa-kappabashi",
+"c": "tokyo",
+"rank": 1,
+"n": "Asakusa, Senso-ji and Kappabashi",
+"t": "old",
+"w": "am",
+"km": 2.0,
+"h": 3,
+"y": "Through Kaminarimon gate and the Nakamise shopping street to Senso-ji, then the back lanes of old Asakusa to Kappabashi, the street of kitchen-knife, pottery and plastic-food shops.",
+"pts": [
+{
+"n": "Asakusa Station",
+"ll": [
+35.71194,
+139.79833
+],
+"k": "start"
+},
+{
+"n": "Kaminarimon",
+"ll": [
+35.71113,
+139.79637
+],
+"k": "sight"
+},
+{
+"n": "Nakamise Street",
+"ll": [
+35.71113,
+139.79637
+],
+"k": "snack",
+"y": "Souvenirs and snacks such as ningyo-yaki cakes."
+},
+{
+"n": "Senso-ji",
+"ll": [
+35.7134,
+139.79553
+],
+"k": "sight"
+},
+{
+"n": "Hoppy Street",
+"ll": [
+35.71376,
+139.79422
+],
+"k": "food",
+"y": "Old open-air izakaya lane."
+},
+{
+"n": "Kappabashi Kitchen Town",
+"ll": [
+35.71306,
+139.7885
+],
+"k": "shop",
+"y": "Knives, ceramics and plastic food replicas."
+},
+{
+"n": "Tawaramachi Station",
+"ll": [
+35.7098,
+139.7907
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Asakusa_sensoji07s3200.jpg/500px-Asakusa_sensoji07s3200.jpg",
+"ib": "663highland",
+"src": [],
+"seen": "2026-12-14",
+"path": [
+[
+35.71185,
+139.79849
+],
+[
+35.71111,
+139.79788
+],
+[
+35.71109,
+139.79764
+],
+[
+35.71082,
+139.79757
+],
+[
+35.71097,
+139.79636
+],
+[
+35.71374,
+139.79664
+],
+[
+35.71375,
+139.79648
+],
+[
+35.7144,
+139.79635
+],
+[
+35.71437,
+139.79523
+],
+[
+35.71334,
+139.79495
+],
+[
+35.7133,
+139.79506
+],
+[
+35.71334,
+139.79495
+],
+[
+35.71437,
+139.79523
+],
+[
+35.71402,
+139.79418
+],
+[
+35.71357,
+139.79425
+],
+[
+35.71367,
+139.79246
+],
+[
+35.71439,
+139.78879
+],
+[
+35.71052,
+139.78816
+],
+[
+35.71041,
+139.78844
+],
+[
+35.71016,
+139.7884
+],
+[
+35.70971,
+139.79059
+],
+[
+35.70967,
+139.7909
+],
+[
+35.7098,
+139.7907
+]
+]
+},
+{
+"id": "tokyo-shinjuku-night",
+"c": "tokyo",
+"rank": 2,
+"n": "Omoide Yokocho, Kabukicho and Golden Gai",
+"t": "night",
+"w": "night",
+"km": 1.3,
+"h": 2.5,
+"y": "Smoky yakitori alleys by the tracks, the neon of Kabukicho, then Golden Gai, six lanes of tiny bars seating five to ten people each. Many bars charge a cover, so check the sign.",
+"pts": [
+{
+"n": "Shinjuku Station",
+"ll": [
+35.69083,
+139.70028
+],
+"k": "start"
+},
+{
+"n": "Omoide Yokocho",
+"ll": [
+35.69249,
+139.69962
+],
+"k": "food",
+"y": "Yakitori and motsu-nabe stalls under the rail tracks."
+},
+{
+"n": "Kabukicho gate",
+"ll": [
+35.69714,
+139.70077
+],
+"k": "sight"
+},
+{
+"n": "Golden Gai",
+"ll": [
+35.69399,
+139.7047
+],
+"k": "night"
+},
+{
+"n": "Hanazono Shrine",
+"ll": [
+35.69331,
+139.70576
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/2024-10-20_Shinjuku_Golden_Gai_at_night.jpg/500px-2024-10-20_Shinjuku_Golden_Gai_at_night.jpg",
+"ib": "Alexkom000",
+"src": [
+"https://en.wikivoyage.org/wiki/Tokyo/Shinjuku"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.69083,
+139.70031
+],
+[
+35.6911,
+139.70029
+],
+[
+35.691,
+139.69999
+],
+[
+35.6913,
+139.69999
+],
+[
+35.69133,
+139.69962
+],
+[
+35.6921,
+139.69962
+],
+[
+35.69216,
+139.69979
+],
+[
+35.69225,
+139.69945
+],
+[
+35.6934,
+139.69927
+],
+[
+35.69343,
+139.6994
+],
+[
+35.69381,
+139.69935
+],
+[
+35.69387,
+139.7002
+],
+[
+35.69405,
+139.70028
+],
+[
+35.69518,
+139.70005
+],
+[
+35.69522,
+139.70017
+],
+[
+35.69638,
+139.7002
+],
+[
+35.69629,
+139.70075
+],
+[
+35.69714,
+139.70077
+],
+[
+35.69629,
+139.70075
+],
+[
+35.69608,
+139.70166
+],
+[
+35.69524,
+139.70307
+],
+[
+35.69494,
+139.70417
+],
+[
+35.69484,
+139.70433
+],
+[
+35.69436,
+139.70412
+],
+[
+35.69427,
+139.70441
+],
+[
+35.69387,
+139.70427
+],
+[
+35.69399,
+139.70469
+],
+[
+35.69378,
+139.70458
+],
+[
+35.69367,
+139.70493
+],
+[
+35.69347,
+139.70485
+],
+[
+35.69343,
+139.7058
+]
+]
+},
+{
+"id": "tokyo-harajuku-omotesando",
+"c": "tokyo",
+"rank": 3,
+"n": "Harajuku, Cat Street and Omotesando",
+"t": "shop",
+"w": "pm",
+"km": 2.4,
+"h": 3,
+"y": "Takeshita Street's teen fashion and crepes, then the quieter back streets of Ura-Harajuku and Cat Street with small independent labels, ending on the architect-designed flagship stores of Omotesando.",
+"pts": [
+{
+"n": "Harajuku Station",
+"ll": [
+35.67023,
+139.70268
+],
+"k": "start"
+},
+{
+"n": "Takeshita Street",
+"ll": [
+35.67116,
+139.70496
+],
+"k": "shop",
+"y": "Crowded street of cheap fashion and crepe stands."
+},
+{
+"n": "Cat Street",
+"ll": [
+35.66586,
+139.70515
+],
+"k": "shop",
+"y": "Small independent boutiques."
+},
+{
+"n": "Omotesando Hills",
+"ll": [
+35.6671,
+139.70812
+],
+"k": "shop"
+},
+{
+"n": "Nezu Museum",
+"ll": [
+35.66224,
+139.71726
+],
+"k": "end",
+"y": "Garden and a good cafe, a short walk from Omotesando crossing."
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Cr%C3%AApes_-_Takeshita_street_-_Tokyo_-_DSC07885.JPG/500px-Cr%C3%AApes_-_Takeshita_street_-_Tokyo_-_DSC07885.JPG",
+"ib": "Daderot",
+"src": [
+"https://en.wikivoyage.org/wiki/Tokyo/Harajuku"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.67022,
+139.70279
+],
+[
+35.67029,
+139.70296
+],
+[
+35.67158,
+139.70312
+],
+[
+35.67123,
+139.70482
+],
+[
+35.67104,
+139.70518
+],
+[
+35.67075,
+139.70488
+],
+[
+35.67032,
+139.705
+],
+[
+35.6692,
+139.70581
+],
+[
+35.66874,
+139.70545
+],
+[
+35.66852,
+139.70567
+],
+[
+35.66828,
+139.7055
+],
+[
+35.66819,
+139.7057
+],
+[
+35.66753,
+139.70541
+],
+[
+35.66724,
+139.70563
+],
+[
+35.66678,
+139.70555
+],
+[
+35.66647,
+139.70594
+],
+[
+35.66586,
+139.70515
+],
+[
+35.66646,
+139.70599
+],
+[
+35.66768,
+139.70681
+],
+[
+35.66491,
+139.71254
+],
+[
+35.66497,
+139.71276
+],
+[
+35.66281,
+139.71614
+],
+[
+35.6625,
+139.7171
+],
+[
+35.66213,
+139.71668
+],
+[
+35.66203,
+139.71727
+]
+]
+},
+{
+"id": "tokyo-yanaka-nezu",
+"c": "tokyo",
+"rank": 4,
+"n": "Yanaka old quarter to Nezu",
+"t": "old",
+"w": "am",
+"km": 2.4,
+"h": 3,
+"y": "One of the few districts that kept its prewar wooden houses: a hillside shopping street of croquette and sweet stalls, temples, a large cemetery and cat-themed shops, ending at Nezu Shrine.",
+"pts": [
+{
+"n": "Nippori Station",
+"ll": [
+35.72801,
+139.77138
+],
+"k": "start"
+},
+{
+"n": "Yanaka Cemetery",
+"ll": [
+35.72437,
+139.77114
+],
+"k": "sight"
+},
+{
+"n": "Asakura Museum of Sculpture",
+"ll": [
+35.72685,
+139.76855
+],
+"k": "sight"
+},
+{
+"n": "Yuyake Dandan stairs",
+"ll": [
+35.72765,
+139.76717
+],
+"k": "view"
+},
+{
+"n": "Yanaka Ginza",
+"ll": [
+35.72766,
+139.76697
+],
+"k": "snack",
+"y": "Shopping street of croquettes, senbei and sweets."
+},
+{
+"n": "Nezu Shrine",
+"ll": [
+35.72083,
+139.76091
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Yanaka_Ginza%2C_Yanaka_%2853417016334%29.jpg/500px-Yanaka_Ginza%2C_Yanaka_%2853417016334%29.jpg",
+"ib": "Stephen Kelly from San Francisco, CA, USA",
+"src": [
+"https://en.wikivoyage.org/wiki/Tokyo/Ueno"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.728,
+139.77135
+],
+[
+35.72852,
+139.77075
+],
+[
+35.72804,
+139.7699
+],
+[
+35.72795,
+139.77009
+],
+[
+35.7266,
+139.77038
+],
+[
+35.7265,
+139.7708
+],
+[
+35.72471,
+139.77045
+],
+[
+35.72466,
+139.77097
+],
+[
+35.72439,
+139.77093
+],
+[
+35.72466,
+139.77097
+],
+[
+35.72478,
+139.76972
+],
+[
+35.72521,
+139.76979
+],
+[
+35.72518,
+139.76867
+],
+[
+35.72609,
+139.76832
+],
+[
+35.72762,
+139.76828
+],
+[
+35.72767,
+139.76529
+],
+[
+35.72724,
+139.76379
+],
+[
+35.72188,
+139.76228
+],
+[
+35.72116,
+139.76227
+],
+[
+35.72084,
+139.76095
+]
+]
+},
+{
+"id": "tokyo-shimokitazawa",
+"c": "tokyo",
+"rank": 5,
+"n": "Shimokitazawa second-hand shops and cafes",
+"t": "shop",
+"w": "pm",
+"km": 1.2,
+"h": 2.5,
+"y": "A grid of narrow streets with vintage clothing and record shops, curry cafes and small theatres, around the station. A younger, quieter alternative to Shibuya.",
+"pts": [
+{
+"n": "Shimokitazawa Station",
+"ll": [
+35.66127,
+139.66692
+],
+"k": "start"
+},
+{
+"n": "Shimokita Ichibangai shopping street",
+"ll": [
+35.66316,
+139.66816
+],
+"k": "shop"
+},
+{
+"n": "Honda Theater",
+"ll": [
+35.66171,
+139.66847
+],
+"k": "sight"
+},
+{
+"n": "Shimokita Reload",
+"ll": [
+35.66311,
+139.66966
+],
+"k": "shop"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Cake-shaped_clocks_for_sale_in_Shimokitazawa.jpg/500px-Cake-shaped_clocks_for_sale_in_Shimokitazawa.jpg",
+"ib": "Syced",
+"src": [
+"https://en.wikivoyage.org/wiki/Tokyo/Shimokitazawa"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.66128,
+139.66691
+],
+[
+35.66142,
+139.66715
+],
+[
+35.66131,
+139.66734
+],
+[
+35.66139,
+139.66767
+],
+[
+35.66155,
+139.66772
+],
+[
+35.6619,
+139.66734
+],
+[
+35.66309,
+139.6679
+],
+[
+35.66303,
+139.66809
+],
+[
+35.66316,
+139.66814
+],
+[
+35.66303,
+139.66809
+],
+[
+35.66292,
+139.66849
+],
+[
+35.66241,
+139.6683
+],
+[
+35.66222,
+139.6685
+],
+[
+35.66201,
+139.66825
+],
+[
+35.66185,
+139.66854
+],
+[
+35.66215,
+139.66875
+],
+[
+35.66202,
+139.66916
+],
+[
+35.66307,
+139.6697
+]
+]
+},
+{
+"id": "kyoto-higashiyama",
+"c": "kyoto",
+"rank": 1,
+"n": "Higashiyama: Kiyomizu-dera, Sannenzaka and Gion",
+"t": "old",
+"w": "am",
+"km": 2.7,
+"h": 3.5,
+"y": "Down from Kiyomizu temple along the stone-paved lanes of Sannenzaka and Ninenzaka, lined with pottery, sweets and pickle shops, past Yasaka Pagoda to Gion. Go early; the lanes fill by mid-morning.",
+"pts": [
+{
+"n": "Kiyomizu-Gojo Station",
+"ll": [
+34.99611,
+135.76853
+],
+"k": "start"
+},
+{
+"n": "Kiyomizu-dera",
+"ll": [
+34.99784,
+135.77711
+],
+"k": "sight"
+},
+{
+"n": "Sannenzaka",
+"ll": [
+34.99753,
+135.78106
+],
+"k": "shop",
+"y": "Ceramics, sweets and souvenirs in old wooden shops."
+},
+{
+"n": "Yasaka Pagoda (Hokan-ji)",
+"ll": [
+34.99865,
+135.77933
+],
+"k": "sight"
+},
+{
+"n": "Yasaka Shrine",
+"ll": [
+35.0036,
+135.77826
+],
+"k": "sight"
+},
+{
+"n": "Hanamikoji Street",
+"ll": [
+35.00265,
+135.77487
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Desolation_of_Sannenzaka_by_Covid19_%281%29.jpg/500px-Desolation_of_Sannenzaka_by_Covid19_%281%29.jpg",
+"ib": "京都新観光提言懇談会メンバー",
+"src": [
+"https://en.wikivoyage.org/wiki/Kyoto/Higashiyama"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.99612,
+135.7685
+],
+[
+34.9988,
+135.76967
+],
+[
+34.99849,
+135.77215
+],
+[
+34.99779,
+135.77386
+],
+[
+34.99766,
+135.77693
+],
+[
+34.99784,
+135.77712
+],
+[
+34.99763,
+135.77708
+],
+[
+34.99688,
+135.77971
+],
+[
+34.99712,
+135.77992
+],
+[
+34.99693,
+135.78054
+],
+[
+34.99695,
+135.78103
+],
+[
+34.9979,
+135.78097
+],
+[
+34.99856,
+135.77877
+],
+[
+34.99976,
+135.77882
+],
+[
+35.00332,
+135.77853
+],
+[
+35.00342,
+135.77813
+],
+[
+35.0036,
+135.77825
+],
+[
+35.00344,
+135.77823
+],
+[
+35.00348,
+135.77786
+],
+[
+35.00276,
+135.77756
+],
+[
+35.00268,
+135.7769
+],
+[
+35.00303,
+135.77544
+],
+[
+35.0027,
+135.77539
+],
+[
+35.00276,
+135.77489
+],
+[
+35.00265,
+135.77487
+]
+]
+},
+{
+"id": "kyoto-gion-pontocho-evening",
+"c": "kyoto",
+"rank": 2,
+"n": "Gion, Shirakawa and Pontocho at dusk",
+"t": "night",
+"w": "eve",
+"km": 1.9,
+"h": 2.5,
+"y": "Hanamikoji's teahouses at dusk when geiko and maiko walk to appointments, the willow-lined Shirakawa canal, then Pontocho, a narrow lantern-lit alley of restaurants running beside the Kamo River.",
+"pts": [
+{
+"n": "Gion-Shijo Station",
+"ll": [
+35.00381,
+135.77203
+],
+"k": "start"
+},
+{
+"n": "Hanamikoji Street",
+"ll": [
+35.00265,
+135.77487
+],
+"k": "sight"
+},
+{
+"n": "Kennin-ji",
+"ll": [
+35.00105,
+135.77263
+],
+"k": "sight"
+},
+{
+"n": "Pontocho",
+"ll": [
+35.00425,
+135.77121
+],
+"k": "food",
+"y": "Narrow lane of restaurants and bars; river terraces open in summer."
+},
+{
+"n": "Sanjo Ohashi bridge",
+"ll": [
+35.00904,
+135.77172
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Doorway%2C_Pontocho_Kaburenjo_Theater_-_Kyoto%2C_Japan_-_DSC07318.jpg/500px-Doorway%2C_Pontocho_Kaburenjo_Theater_-_Kyoto%2C_Japan_-_DSC07318.jpg",
+"ib": "Daderot",
+"src": [
+"https://en.wikivoyage.org/wiki/Kyoto/Higashiyama"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.00381,
+135.77203
+],
+[
+35.00383,
+135.77219
+],
+[
+35.00371,
+135.77218
+],
+[
+35.00375,
+135.77502
+],
+[
+35.00211,
+135.77474
+],
+[
+35.00221,
+135.77417
+],
+[
+35.00155,
+135.77401
+],
+[
+35.00162,
+135.77346
+],
+[
+35.0008,
+135.7733
+],
+[
+35.00104,
+135.77253
+],
+[
+35.00182,
+135.77269
+],
+[
+35.00193,
+135.77168
+],
+[
+35.00215,
+135.77133
+],
+[
+35.00373,
+135.77186
+],
+[
+35.00391,
+135.77184
+],
+[
+35.0039,
+135.77114
+],
+[
+35.00395,
+135.77129
+],
+[
+35.00525,
+135.77144
+],
+[
+35.0081,
+135.77154
+],
+[
+35.00864,
+135.77151
+],
+[
+35.00864,
+135.77136
+],
+[
+35.00847,
+135.77133
+],
+[
+35.009,
+135.77126
+],
+[
+35.00904,
+135.77172
+]
+]
+},
+{
+"id": "kyoto-nishiki-teramachi",
+"c": "kyoto",
+"rank": 3,
+"n": "Nishiki Market and Shinkyogoku",
+"t": "food",
+"w": "pm",
+"km": 1.1,
+"h": 2.5,
+"y": "Nishiki Market is a 400 m covered lane of pickles, tofu, seafood skewers and knife shops. Shinkyogoku is the covered shopping arcade next to it, with tea, incense, stationery and record shops.",
+"pts": [
+{
+"n": "Karasuma Station",
+"ll": [
+35.00361,
+135.76028
+],
+"k": "start"
+},
+{
+"n": "Nishiki Market",
+"ll": [
+35.00502,
+135.76557
+],
+"k": "food"
+},
+{
+"n": "Shinkyogoku shopping street",
+"ll": [
+35.00481,
+135.76719
+],
+"k": "shop"
+},
+{
+"n": "Nishiki Tenmangu",
+"ll": [
+35.00503,
+135.76723
+],
+"k": "sight"
+},
+{
+"n": "Kawaramachi Station",
+"ll": [
+35.00375,
+135.76931
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/A_store_at_Nishiki_market%2C_Kyoto%2C_Japan.jpg/500px-A_store_at_Nishiki_market%2C_Kyoto%2C_Japan.jpg",
+"ib": "Joli Rumi",
+"src": [
+"https://en.wikivoyage.org/wiki/Kyoto/Central"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.00358,
+135.76028
+],
+[
+35.00358,
+135.76099
+],
+[
+35.00375,
+135.76099
+],
+[
+35.00377,
+135.76259
+],
+[
+35.005,
+135.76258
+],
+[
+35.00503,
+135.76697
+],
+[
+35.00502,
+135.76719
+],
+[
+35.00481,
+135.76719
+],
+[
+35.00502,
+135.76719
+],
+[
+35.00482,
+135.76719
+],
+[
+35.00489,
+135.76839
+],
+[
+35.00424,
+135.7688
+],
+[
+35.00385,
+135.76882
+],
+[
+35.00375,
+135.76932
+]
+]
+},
+{
+"id": "kyoto-philosophers-path",
+"c": "kyoto",
+"rank": 4,
+"n": "Philosopher's Path from Ginkaku-ji to Nanzen-ji",
+"t": "nature",
+"w": "am",
+"km": 2.6,
+"h": 3,
+"y": "A stone path beside a canal lined with cherry and maple trees, linking Silver Pavilion and Nanzen-ji, with small cafes, craft shops and temples a few steps off the path.",
+"pts": [
+{
+"n": "Ginkaku-ji",
+"ll": [
+35.0269,
+135.79837
+],
+"k": "start"
+},
+{
+"n": "Philosopher's Path",
+"ll": [
+35.02693,
+135.79526
+],
+"k": "nature"
+},
+{
+"n": "Honen-in",
+"ll": [
+35.02365,
+135.79736
+],
+"k": "sight"
+},
+{
+"n": "Eikando",
+"ll": [
+35.01471,
+135.79379
+],
+"k": "sight"
+},
+{
+"n": "Nanzen-ji",
+"ll": [
+35.01153,
+135.79272
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Cherry_blossoms_at_%22Tetsugaku_no_Michi%22.jpg/500px-Cherry_blossoms_at_%22Tetsugaku_no_Michi%22.jpg",
+"ib": "Kirin7739",
+"src": [
+"https://en.wikivoyage.org/wiki/Kyoto/Higashiyama"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.02723,
+135.7976
+],
+[
+35.02717,
+135.79579
+],
+[
+35.02695,
+135.79578
+],
+[
+35.02695,
+135.79528
+],
+[
+35.02581,
+135.79565
+],
+[
+35.02487,
+135.79635
+],
+[
+35.02442,
+135.79647
+],
+[
+35.02392,
+135.79635
+],
+[
+35.02381,
+135.79685
+],
+[
+35.02342,
+135.79677
+],
+[
+35.02321,
+135.79703
+],
+[
+35.02323,
+135.79734
+],
+[
+35.02335,
+135.79737
+],
+[
+35.0226,
+135.79717
+],
+[
+35.0226,
+135.79673
+],
+[
+35.02098,
+135.79561
+],
+[
+35.02035,
+135.79558
+],
+[
+35.02032,
+135.79537
+],
+[
+35.01923,
+135.79544
+],
+[
+35.01847,
+135.7953
+],
+[
+35.01826,
+135.79471
+],
+[
+35.01818,
+135.79334
+],
+[
+35.01306,
+135.79381
+],
+[
+35.01229,
+135.7933
+],
+[
+35.01211,
+135.79269
+],
+[
+35.01153,
+135.79274
+]
+]
+},
+{
+"id": "kyoto-arashiyama",
+"c": "kyoto",
+"rank": 5,
+"n": "Arashiyama bamboo grove and Togetsukyo",
+"t": "nature",
+"w": "am",
+"km": 2.5,
+"h": 3,
+"y": "The Sagano bamboo path beside Tenryu-ji, then the river and Togetsukyo bridge with snack and souvenir shops along the main street. Arrive before 9 to avoid the tour groups.",
+"pts": [
+{
+"n": "Saga-Arashiyama Station",
+"ll": [
+35.01874,
+135.68131
+],
+"k": "start"
+},
+{
+"n": "Tenryu-ji",
+"ll": [
+35.01622,
+135.67294
+],
+"k": "sight"
+},
+{
+"n": "Arashiyama Bamboo Grove",
+"ll": [
+35.01704,
+135.67053
+],
+"k": "nature"
+},
+{
+"n": "Okochi Sanso Garden",
+"ll": [
+35.01652,
+135.67025
+],
+"k": "sight"
+},
+{
+"n": "Togetsukyo Bridge",
+"ll": [
+35.01287,
+135.67776
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Arashiyama-Bamboo-Grove-Sunset.jpg/500px-Arashiyama-Bamboo-Grove-Sunset.jpg",
+"ib": "Bjørn Christian Tørrissen",
+"src": [
+"https://en.wikivoyage.org/wiki/Kyoto/Arashiyama"
+],
+"seen": "2026-12-14",
+"path": [
+[
+35.01875,
+135.68116
+],
+[
+35.01666,
+135.68105
+],
+[
+35.01591,
+135.67718
+],
+[
+35.01592,
+135.67403
+],
+[
+35.01546,
+135.67391
+],
+[
+35.01546,
+135.67357
+],
+[
+35.01585,
+135.67361
+],
+[
+35.01624,
+135.67276
+],
+[
+35.01729,
+135.67215
+],
+[
+35.01684,
+135.67163
+],
+[
+35.01649,
+135.67032
+],
+[
+35.01715,
+135.67004
+],
+[
+35.01742,
+135.67038
+],
+[
+35.01718,
+135.67025
+],
+[
+35.01732,
+135.6704
+],
+[
+35.01745,
+135.67032
+],
+[
+35.01715,
+135.67004
+],
+[
+35.01649,
+135.67032
+],
+[
+35.01684,
+135.67163
+],
+[
+35.01729,
+135.67215
+],
+[
+35.01624,
+135.67276
+],
+[
+35.01585,
+135.67361
+],
+[
+35.01546,
+135.67357
+],
+[
+35.01546,
+135.67391
+],
+[
+35.01592,
+135.67403
+],
+[
+35.01596,
+135.67706
+],
+[
+35.01358,
+135.67785
+],
+[
+35.01287,
+135.67776
+]
+]
+},
+{
+"id": "osaka-dotonbori-shinsaibashi",
+"c": "osaka",
+"rank": 1,
+"n": "Dotonbori, Hozenji Yokocho and Shinsaibashi-suji",
+"t": "food",
+"w": "eve",
+"km": 2.2,
+"h": 3,
+"y": "The neon canal front of Dotonbori for takoyaki and okonomiyaki, the stone lane of Hozenji Yokocho, then the long Shinsaibashi-suji arcade and Amerikamura's streetwear shops.",
+"pts": [
+{
+"n": "Namba Station",
+"ll": [
+34.66341,
+135.50191
+],
+"k": "start"
+},
+{
+"n": "Dotonbori, Ebisu Bridge",
+"ll": [
+34.66872,
+135.50318
+],
+"k": "sight",
+"y": "Glico sign and canal-side stalls."
+},
+{
+"n": "Hozenji Yokocho",
+"ll": [
+34.66818,
+135.50267
+],
+"k": "food"
+},
+{
+"n": "Shinsaibashi-suji",
+"ll": [
+34.66944,
+135.50129
+],
+"k": "shop"
+},
+{
+"n": "Amerikamura",
+"ll": [
+34.67209,
+135.49795
+],
+"k": "shop",
+"y": "Vintage and streetwear shops around Triangle Park."
+},
+{
+"n": "Orange Street",
+"ll": [
+34.67102,
+135.4955
+],
+"k": "end",
+"y": "Boutiques and cafes in Horie."
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg/500px-Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg",
+"ib": "Martin Falbisoner",
+"src": [
+"https://en.wikivoyage.org/wiki/Osaka/Minami"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.66341,
+135.50191
+],
+[
+34.66358,
+135.50178
+],
+[
+34.66349,
+135.50156
+],
+[
+34.66286,
+135.50202
+],
+[
+34.66303,
+135.50293
+],
+[
+34.66324,
+135.50292
+],
+[
+34.66329,
+135.50307
+],
+[
+34.6639,
+135.5027
+],
+[
+34.66427,
+135.50338
+],
+[
+34.6667,
+135.5032
+],
+[
+34.66699,
+135.50331
+],
+[
+34.66727,
+135.50314
+],
+[
+34.66872,
+135.50318
+],
+[
+34.66872,
+135.50274
+],
+[
+34.66819,
+135.50276
+],
+[
+34.66818,
+135.50225
+],
+[
+34.66872,
+135.50223
+],
+[
+34.66873,
+135.5013
+],
+[
+34.6719,
+135.50135
+],
+[
+34.67189,
+135.4983
+],
+[
+34.67237,
+135.49774
+],
+[
+34.67245,
+135.49675
+],
+[
+34.67121,
+135.49656
+],
+[
+34.67122,
+135.49635
+],
+[
+34.67099,
+135.49631
+],
+[
+34.67102,
+135.4955
+]
+]
+},
+{
+"id": "osaka-kuromon-nipponbashi",
+"c": "osaka",
+"rank": 2,
+"n": "Kuromon Market and Sennichimae kitchen street",
+"t": "food",
+"w": "am",
+"km": 2.2,
+"h": 2.5,
+"y": "Eat your way through Kuromon Ichiba's seafood, grilled scallops and fruit, then browse Doguyasuji, the arcade of knife, pan and plastic-food shops.",
+"pts": [
+{
+"n": "Nipponbashi Station",
+"ll": [
+34.66699,
+135.50613
+],
+"k": "start"
+},
+{
+"n": "Kuromon Ichiba Market",
+"ll": [
+34.6667,
+135.50705
+],
+"k": "food"
+},
+{
+"n": "Sennichimae Doguyasuji",
+"ll": [
+34.66393,
+135.50352
+],
+"k": "shop"
+},
+{
+"n": "Hozenji Temple",
+"ll": [
+34.66785,
+135.5026
+],
+"k": "sight"
+},
+{
+"n": "Namba Yasaka Shrine",
+"ll": [
+34.66148,
+135.49673
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Kuromon-ichiba_in_201408.JPG/500px-Kuromon-ichiba_in_201408.JPG",
+"ib": "Mc681",
+"src": [
+"https://en.wikivoyage.org/wiki/Osaka/Minami"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.66699,
+135.50612
+],
+[
+34.66682,
+135.5063
+],
+[
+34.66679,
+135.50706
+],
+[
+34.66628,
+135.50703
+],
+[
+34.66631,
+135.50621
+],
+[
+34.66464,
+135.50593
+],
+[
+34.6647,
+135.50426
+],
+[
+34.66427,
+135.50338
+],
+[
+34.66393,
+135.50352
+],
+[
+34.66463,
+135.50333
+],
+[
+34.66797,
+135.50315
+],
+[
+34.66787,
+135.50188
+],
+[
+34.66744,
+135.50186
+],
+[
+34.66743,
+135.50135
+],
+[
+34.66588,
+135.50145
+],
+[
+34.66579,
+135.50056
+],
+[
+34.66488,
+135.50054
+],
+[
+34.66484,
+135.50022
+],
+[
+34.66455,
+135.50013
+],
+[
+34.6645,
+135.4999
+],
+[
+34.66295,
+135.49834
+],
+[
+34.66257,
+135.49822
+],
+[
+34.66259,
+135.49779
+],
+[
+34.66211,
+135.49776
+],
+[
+34.66214,
+135.49728
+],
+[
+34.66139,
+135.49712
+],
+[
+34.66148,
+135.49671
+]
+]
+},
+{
+"id": "osaka-shinsekai",
+"c": "osaka",
+"rank": 3,
+"n": "Shinsekai and Tsutenkaku in the evening",
+"t": "night",
+"w": "eve",
+"km": 1.7,
+"h": 2,
+"y": "A 1912 entertainment district built to look like Paris and New York, now lanes of kushikatsu restaurants, shogi parlours and old cinemas under the Tsutenkaku tower.",
+"pts": [
+{
+"n": "Ebisucho Station",
+"ll": [
+34.65559,
+135.50566
+],
+"k": "start"
+},
+{
+"n": "Janjan Yokocho",
+"ll": [
+34.64989,
+135.50612
+],
+"k": "food",
+"y": "Kushikatsu restaurants and small bars."
+},
+{
+"n": "Tsutenkaku Tower",
+"ll": [
+34.65254,
+135.50631
+],
+"k": "sight"
+},
+{
+"n": "Shinsekai Ichibangai",
+"ll": [
+34.65324,
+135.50545
+],
+"k": "food"
+},
+{
+"n": "Tennoji Park",
+"ll": [
+34.65085,
+135.50945
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg/500px-Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg",
+"ib": "Mr.ちゅらさん",
+"src": [
+"https://en.wikivoyage.org/wiki/Osaka/Tennoji"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.65559,
+135.50564
+],
+[
+34.65422,
+135.5057
+],
+[
+34.65273,
+135.50618
+],
+[
+34.6527,
+135.50634
+],
+[
+34.65112,
+135.5058
+],
+[
+34.65097,
+135.50644
+],
+[
+34.64989,
+135.50612
+],
+[
+34.65097,
+135.50644
+],
+[
+34.65112,
+135.5058
+],
+[
+34.6527,
+135.50634
+],
+[
+34.65271,
+135.50607
+],
+[
+34.65314,
+135.50593
+],
+[
+34.65324,
+135.50545
+],
+[
+34.65314,
+135.50593
+],
+[
+34.65271,
+135.50607
+],
+[
+34.65263,
+135.50651
+],
+[
+34.65232,
+135.50664
+],
+[
+34.65205,
+135.50744
+],
+[
+34.65084,
+135.50703
+],
+[
+34.65081,
+135.50734
+],
+[
+34.65062,
+135.50748
+],
+[
+34.65072,
+135.50772
+],
+[
+34.65033,
+135.50942
+],
+[
+34.65082,
+135.50959
+]
+]
+},
+{
+"id": "osaka-nakazakicho",
+"c": "osaka",
+"rank": 4,
+"n": "Nakazakicho lanes",
+"t": "shop",
+"w": "pm",
+"km": 2.0,
+"h": 2.5,
+"y": "Prewar wooden row houses, left standing after the war, now small cafes, vintage clothes, ceramics and craft shops on a few narrow streets north of Umeda.",
+"pts": [
+{
+"n": "Nakazakicho Station",
+"ll": [
+34.7068,
+135.5053
+],
+"k": "start"
+},
+{
+"n": "Nakazakicho",
+"ll": [
+34.70721,
+135.50564
+],
+"k": "shop"
+},
+{
+"n": "Hankyu Umeda Station",
+"ll": [
+34.70557,
+135.49858
+],
+"k": "sight"
+},
+{
+"n": "Umeda Sky Building",
+"ll": [
+34.70529,
+135.49053
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Nakazakicho_Station-201106.jpg/500px-Nakazakicho_Station-201106.jpg",
+"ib": "Rsa",
+"src": [
+"https://en.wikivoyage.org/wiki/Osaka/Kita"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.70679,
+135.50531
+],
+[
+34.7073,
+135.50597
+],
+[
+34.70738,
+135.50587
+],
+[
+34.70716,
+135.50559
+],
+[
+34.70728,
+135.50552
+],
+[
+34.70632,
+135.50434
+],
+[
+34.70499,
+135.50173
+],
+[
+34.70532,
+135.50158
+],
+[
+34.70515,
+135.50126
+],
+[
+34.70574,
+135.50075
+],
+[
+34.70551,
+135.49906
+],
+[
+34.70565,
+135.49887
+],
+[
+34.70527,
+135.49711
+],
+[
+34.70485,
+135.49369
+],
+[
+34.70424,
+135.49114
+],
+[
+34.70495,
+135.4912
+],
+[
+34.70495,
+135.4908
+],
+[
+34.70528,
+135.49083
+]
+]
+},
+{
+"id": "osaka-tenjinbashisuji",
+"c": "osaka",
+"rank": 5,
+"n": "Tenjinbashisuji arcade and Osaka Tenmangu",
+"t": "shop",
+"w": "pm",
+"km": 2.6,
+"h": 2.5,
+"y": "Japan's longest covered shopping street, over two kilometres of local shops, bakeries and cheap eateries, starting at the Osaka Tenmangu shrine.",
+"pts": [
+{
+"n": "Osaka Tenmangu Station",
+"ll": [
+34.69733,
+135.51215
+],
+"k": "start"
+},
+{
+"n": "Osaka Tenmangu",
+"ll": [
+34.69609,
+135.51277
+],
+"k": "sight"
+},
+{
+"n": "Tenjinbashisuji arcade, south end",
+"ll": [
+34.6964,
+135.51177
+],
+"k": "shop"
+},
+{
+"n": "Ogimachi Park",
+"ll": [
+34.70421,
+135.5104
+],
+"k": "nature"
+},
+{
+"n": "Tenjinbashisuji 6-chome Station",
+"ll": [
+34.71029,
+135.51085
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Banner_inside_Tenjinbashisuji_Shopping_Street.jpg/500px-Banner_inside_Tenjinbashisuji_Shopping_Street.jpg",
+"ib": "Ethan Doyle White",
+"src": [
+"https://en.wikivoyage.org/wiki/Osaka/Kita"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.6973,
+135.51215
+],
+[
+34.69729,
+135.51241
+],
+[
+34.69629,
+135.51246
+],
+[
+34.6963,
+135.51284
+],
+[
+34.69609,
+135.51285
+],
+[
+34.6963,
+135.51284
+],
+[
+34.69629,
+135.51246
+],
+[
+34.69664,
+135.51242
+],
+[
+34.69664,
+135.51176
+],
+[
+34.6964,
+135.51177
+],
+[
+34.69764,
+135.51171
+],
+[
+34.69778,
+135.51114
+],
+[
+34.70165,
+135.51096
+],
+[
+34.70166,
+135.51072
+],
+[
+34.70256,
+135.51065
+],
+[
+34.70419,
+135.51069
+],
+[
+34.70425,
+135.51041
+],
+[
+34.70426,
+135.5107
+],
+[
+34.70486,
+135.51072
+],
+[
+34.70486,
+135.51096
+],
+[
+34.71029,
+135.51088
+]
+]
+},
+{
+"id": "beijing-nanluoguxiang-houhai",
+"c": "beijing",
+"rank": 1,
+"n": "Nanluoguxiang hutongs to Houhai lake",
+"t": "old",
+"w": "pm",
+"km": 3.0,
+"h": 3,
+"y": "Nanluoguxiang is a crowded north-south lane of snack shops and design stores; the side hutongs are quieter and still residential. Then Drum Tower, and the lakeside lanes and bars of Shichahai.",
+"pts": [
+{
+"n": "Nanluoguxiang station",
+"ll": [
+39.93231,
+116.39769
+],
+"k": "start"
+},
+{
+"n": "Nanluoguxiang",
+"ll": [
+39.93231,
+116.39769
+],
+"k": "shop",
+"y": "Snacks, small design shops and cafes."
+},
+{
+"n": "Mao'er Hutong",
+"ll": [
+39.93493,
+116.3946
+],
+"k": "old",
+"y": "Quieter hutong with courtyard houses."
+},
+{
+"n": "Drum Tower",
+"ll": [
+39.93626,
+116.38997
+],
+"k": "sight"
+},
+{
+"n": "Yandai Xiejie",
+"ll": [
+39.93768,
+116.38861
+],
+"k": "shop"
+},
+{
+"n": "Silver Ingot Bridge, Houhai",
+"ll": [
+39.93761,
+116.38718
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Map_of_NANLUOGUXIANG_Station_Area_20140211.jpg/500px-Map_of_NANLUOGUXIANG_Station_Area_20140211.jpg",
+"ib": "颐园新居",
+"src": [
+"https://en.wikivoyage.org/wiki/Beijing/Dongcheng",
+"https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+],
+"seen": "2026-12-14",
+"path": [
+[
+39.9322,
+116.39769
+],
+[
+39.9322,
+116.39686
+],
+[
+39.93489,
+116.39693
+],
+[
+39.93498,
+116.39227
+],
+[
+39.93535,
+116.38988
+],
+[
+39.93788,
+116.38976
+],
+[
+39.93787,
+116.38924
+],
+[
+39.93767,
+116.38873
+],
+[
+39.93793,
+116.38744
+],
+[
+39.93761,
+116.38718
+]
+]
+},
+{
+"id": "beijing-qianmen-dashilan",
+"c": "beijing",
+"rank": 2,
+"n": "Qianmen Street, Dashilan and Liulichang",
+"t": "shop",
+"w": "pm",
+"km": 3.0,
+"h": 3,
+"y": "The restored pedestrian street south of Tiananmen with old brand-name shops, then Dashilan's narrow lanes of silk, tea and old pharmacies, and Liulichang's calligraphy and antique stores.",
+"pts": [
+{
+"n": "Qianmen station",
+"ll": [
+39.89876,
+116.39164
+],
+"k": "start"
+},
+{
+"n": "Qianmen Street",
+"ll": [
+39.898,
+116.39324
+],
+"k": "shop"
+},
+{
+"n": "Dashilan",
+"ll": [
+39.8945,
+116.39017
+],
+"k": "shop",
+"y": "Old shops including Tongrentang pharmacy and Ruifuxiang silk."
+},
+{
+"n": "Liulichang Culture Street",
+"ll": [
+39.8938,
+116.37784
+],
+"k": "shop"
+},
+{
+"n": "Xinhua Street Liulichang end",
+"ll": [
+39.89384,
+116.38067
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/201902_Qianmen_Street_in_snow.jpg/500px-201902_Qianmen_Street_in_snow.jpg",
+"ib": "Zheng sun",
+"src": [
+"https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+],
+"seen": "2026-12-14",
+"path": [
+[
+39.89874,
+116.39164
+],
+[
+39.89871,
+116.39068
+],
+[
+39.89849,
+116.39069
+],
+[
+39.8984,
+116.39019
+],
+[
+39.89821,
+116.39015
+],
+[
+39.89785,
+116.39046
+],
+[
+39.8975,
+116.39172
+],
+[
+39.89805,
+116.39329
+],
+[
+39.8975,
+116.39172
+],
+[
+39.89466,
+116.39189
+],
+[
+39.89437,
+116.3883
+],
+[
+39.89348,
+116.38623
+],
+[
+39.89418,
+116.38583
+],
+[
+39.89355,
+116.38338
+],
+[
+39.89362,
+116.38293
+],
+[
+39.89378,
+116.38296
+],
+[
+39.89382,
+116.38217
+],
+[
+39.89392,
+116.37889
+],
+[
+39.89374,
+116.37821
+],
+[
+39.8941,
+116.37825
+],
+[
+39.89409,
+116.37766
+],
+[
+39.89379,
+116.37768
+],
+[
+39.89409,
+116.37766
+],
+[
+39.8941,
+116.37825
+],
+[
+39.89374,
+116.37821
+],
+[
+39.89375,
+116.37857
+],
+[
+39.89391,
+116.37852
+],
+[
+39.89384,
+116.38067
+]
+]
+},
+{
+"id": "beijing-wudaoying-guozijian",
+"c": "beijing",
+"rank": 3,
+"n": "Wudaoying Hutong and Guozijian Street",
+"t": "shop",
+"w": "pm",
+"km": 2.0,
+"h": 2.5,
+"y": "Wudaoying is a short hutong of small cafes, craft beer bars and boutiques beside the Lama Temple. Guozijian Street, one block south, is lined with old cypress trees and leads to the Confucius Temple.",
+"pts": [
+{
+"n": "Yonghegong station",
+"ll": [
+39.94793,
+116.41154
+],
+"k": "start"
+},
+{
+"n": "Lama Temple",
+"ll": [
+39.94793,
+116.41154
+],
+"k": "sight"
+},
+{
+"n": "Wudaoying Hutong",
+"ll": [
+39.94699,
+116.40636
+],
+"k": "shop",
+"y": "Small cafes and independent shops."
+},
+{
+"n": "Guozijian Street",
+"ll": [
+39.94405,
+116.40629
+],
+"k": "old"
+},
+{
+"n": "Confucius Temple",
+"ll": [
+39.94512,
+116.40831
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Beijing_hutong_Wudaoying_1.jpg/500px-Beijing_hutong_Wudaoying_1.jpg",
+"ib": "Andrzej Otrębski",
+"src": [],
+"seen": "2026-12-14",
+"path": [
+[
+39.94775,
+116.41155
+],
+[
+39.9477,
+116.41024
+],
+[
+39.94743,
+116.41025
+],
+[
+39.94742,
+116.40941
+],
+[
+39.94696,
+116.4094
+],
+[
+39.947,
+116.4054
+],
+[
+39.94404,
+116.40541
+],
+[
+39.94408,
+116.40906
+],
+[
+39.94512,
+116.40907
+]
+]
+},
+{
+"id": "beijing-guijie-night",
+"c": "beijing",
+"rank": 4,
+"n": "Gui Jie food street at night",
+"t": "night",
+"w": "night",
+"km": 1.5,
+"h": 2,
+"y": "A kilometre of red-lantern restaurants open until the early hours, known for spicy crayfish and hotpot, reached from Dongzhimen and Beixinqiao stations.",
+"pts": [
+{
+"n": "Beixinqiao station",
+"ll": [
+39.93938,
+116.41087
+],
+"k": "start"
+},
+{
+"n": "Gui Jie (Ghost Street)",
+"ll": [
+39.93952,
+116.41507
+],
+"k": "food"
+},
+{
+"n": "Dongzhimen station",
+"ll": [
+39.93989,
+116.4281
+],
+"k": "end"
+}
+],
+"img": null,
+"ib": null,
+"src": [
+"https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+],
+"seen": "2026-12-14",
+"path": [
+[
+39.93944,
+116.41087
+],
+[
+39.93971,
+116.4265
+],
+[
+39.94002,
+116.42726
+],
+[
+39.93997,
+116.42816
+]
+]
+},
+{
+"id": "beijing-798",
+"c": "beijing",
+"rank": 5,
+"n": "798 Art District",
+"t": "shop",
+"w": "pm",
+"km": 2.0,
+"h": 3,
+"y": "Former factory halls turned into galleries, design shops and cafes, with sculpture and Maoist slogans left on the walls. Check exhibitions before going; most galleries close on Mondays.",
+"pts": [
+{
+"n": "798 Art Zone",
+"ll": [
+39.98281,
+116.49048
+],
+"k": "start"
+},
+{
+"n": "UCCA Center for Contemporary Art",
+"ll": [
+39.98276,
+116.48919
+],
+"k": "sight"
+},
+{
+"n": "Dashanzi Art District main street",
+"ll": [
+39.9835,
+116.49025
+],
+"k": "shop"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/798_Art_District_banner.jpg/500px-798_Art_District_banner.jpg",
+"ib": "Codas",
+"src": [
+"https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+],
+"seen": "2026-12-14",
+"path": [
+[
+39.98281,
+116.49039
+],
+[
+39.98302,
+116.49038
+],
+[
+39.98301,
+116.48919
+],
+[
+39.98302,
+116.49038
+],
+[
+39.9835,
+116.49038
+]
+]
+},
+{
+"id": "chongqing-hongyadong-night",
+"c": "chongqing",
+"rank": 1,
+"n": "Jiefangbei and Hongyadong at night",
+"t": "night",
+"w": "night",
+"km": 2.0,
+"h": 2.5,
+"y": "From the Jiefangbei pedestrian centre down the steps to Hongyadong, a stilted riverside complex lit up after dark, then the Jialing river edge. Come after dark; most of the lights go off by about 11.",
+"pts": [
+{
+"n": "Jiefangbei",
+"ll": [
+29.56011,
+106.57337
+],
+"k": "start"
+},
+{
+"n": "Hongyadong",
+"ll": [
+29.56507,
+106.57534
+],
+"k": "sight"
+},
+{
+"n": "Qiansimen Bridge",
+"ll": [
+29.56538,
+106.57638
+],
+"k": "view"
+},
+{
+"n": "Jialing riverside, Chaotianmen",
+"ll": [
+29.5697,
+106.58408
+],
+"k": "end"
+}
+],
+"img": null,
+"ib": null,
+"src": [
+"https://en.wikivoyage.org/wiki/Chongqing"
+],
+"seen": "2026-12-14",
+"path": [
+[
+29.56027,
+106.57332
+],
+[
+29.56032,
+106.57354
+],
+[
+29.56261,
+106.57545
+],
+[
+29.56297,
+106.57554
+],
+[
+29.56335,
+106.5753
+],
+[
+29.56454,
+106.57517
+],
+[
+29.56427,
+106.57461
+],
+[
+29.56484,
+106.57515
+],
+[
+29.56496,
+106.57553
+],
+[
+29.56484,
+106.57515
+],
+[
+29.56447,
+106.57478
+],
+[
+29.56486,
+106.57622
+],
+[
+29.56515,
+106.57647
+],
+[
+29.56538,
+106.57638
+],
+[
+29.56515,
+106.57647
+],
+[
+29.5649,
+106.5763
+],
+[
+29.56447,
+106.57478
+],
+[
+29.56527,
+106.57691
+],
+[
+29.56518,
+106.57735
+],
+[
+29.56462,
+106.57754
+],
+[
+29.56471,
+106.57821
+],
+[
+29.56518,
+106.57824
+],
+[
+29.56525,
+106.57845
+],
+[
+29.56573,
+106.57826
+],
+[
+29.56563,
+106.57868
+],
+[
+29.56595,
+106.57923
+],
+[
+29.56623,
+106.57941
+],
+[
+29.56668,
+106.58055
+],
+[
+29.56738,
+106.58136
+],
+[
+29.56772,
+106.58117
+],
+[
+29.56866,
+106.58245
+],
+[
+29.5688,
+106.58232
+],
+[
+29.56912,
+106.58274
+],
+[
+29.56926,
+106.58323
+],
+[
+29.56917,
+106.58389
+]
+]
+},
+{
+"id": "chongqing-ciqikou",
+"c": "chongqing",
+"rank": 2,
+"n": "Ciqikou Ancient Town",
+"t": "old",
+"w": "am",
+"km": 2.0,
+"h": 3,
+"y": "A Ming-Qing river town of stone lanes, teahouses and snack shops (mahua twists, spicy chicken, glutinous rice cake). Very crowded at weekends, so go early.",
+"pts": [
+{
+"n": "Ciqikou station",
+"ll": [
+29.57934,
+106.44245
+],
+"k": "start"
+},
+{
+"n": "Ciqikou Ancient Town gate",
+"ll": [
+29.58334,
+106.44665
+],
+"k": "sight"
+},
+{
+"n": "Baolun Temple",
+"ll": [
+29.5843,
+106.44779
+],
+"k": "sight"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ciqikou_Cross.jpg",
+"ib": "Unknown authorUnknown author",
+"src": [
+"https://en.wikivoyage.org/wiki/Chongqing"
+],
+"seen": "2026-12-14",
+"path": [
+[
+29.57935,
+106.44252
+],
+[
+29.57985,
+106.44248
+],
+[
+29.5802,
+106.44364
+],
+[
+29.58018,
+106.44399
+],
+[
+29.58084,
+106.44372
+],
+[
+29.581,
+106.44407
+],
+[
+29.58178,
+106.44422
+],
+[
+29.582,
+106.44462
+],
+[
+29.58238,
+106.44431
+],
+[
+29.58281,
+106.44446
+],
+[
+29.58306,
+106.44504
+],
+[
+29.58278,
+106.446
+],
+[
+29.58338,
+106.44658
+],
+[
+29.58278,
+106.446
+],
+[
+29.58304,
+106.44534
+],
+[
+29.58291,
+106.44458
+],
+[
+29.58238,
+106.44431
+],
+[
+29.58207,
+106.44463
+],
+[
+29.58192,
+106.44452
+],
+[
+29.58261,
+106.44362
+],
+[
+29.58323,
+106.44399
+],
+[
+29.5833,
+106.44442
+],
+[
+29.58401,
+106.44555
+],
+[
+29.58478,
+106.44628
+],
+[
+29.58487,
+106.44766
+]
+]
+},
+{
+"id": "chongqing-shibati",
+"c": "chongqing",
+"rank": 3,
+"n": "Shibati old lanes",
+"t": "old",
+"w": "pm",
+"km": 1.5,
+"h": 2,
+"y": "Steep stairs and lanes on the hillside behind Jiefangbei, partly rebuilt as an old-town street of craft shops and snack and hotpot restaurants.",
+"pts": [
+{
+"n": "Linjiangmen station",
+"ll": [
+29.561,
+106.5712
+],
+"k": "start"
+},
+{
+"n": "Shibati",
+"ll": [
+29.55531,
+106.56964
+],
+"k": "old"
+},
+{
+"n": "Hubuxiang",
+"ll": [
+29.56052,
+106.58288
+],
+"k": "sight"
+},
+{
+"n": "Jiefangbei",
+"ll": [
+29.56011,
+106.57337
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/SapbaatTai.jpg/500px-SapbaatTai.jpg",
+"ib": "广州阿沾",
+"src": [],
+"seen": "2026-12-14"
+},
+{
+"id": "chongqing-nanbin-road",
+"c": "chongqing",
+"rank": 4,
+"n": "Nanbin Road riverside",
+"t": "night",
+"w": "eve",
+"km": 3.0,
+"h": 2.5,
+"y": "The south bank of the Yangtze across from the old city, with bars and hotpot restaurants and views of Chongqing's lit-up skyline. Reach it by Chaotianmen bridge or the metro to Nanbin Road.",
+"pts": [
+{
+"n": "Nanbin Road",
+"ll": [
+29.55343,
+106.58754
+],
+"k": "start"
+},
+{
+"n": "Qiansimen view",
+"ll": [
+29.55114,
+106.58632
+],
+"k": "view"
+}
+],
+"img": null,
+"ib": null,
+"src": [
+"https://en.wikivoyage.org/wiki/Chongqing"
+],
+"seen": "2026-12-14",
+"path": [
+[
+29.55343,
+106.58754
+],
+[
+29.5511,
+106.58642
+]
+]
+},
+{
+"id": "chongqing-huangjueping-graffiti",
+"c": "chongqing",
+"rank": 5,
+"n": "Huangjueping Graffiti Street",
+"t": "old",
+"w": "pm",
+"km": 1.5,
+"h": 2,
+"y": "A hillside neighbourhood beside the Sichuan Fine Arts Institute where every wall and staircase of the old residential blocks is painted, with small cafes and studios.",
+"pts": [
+{
+"n": "Sichuan Fine Arts Institute",
+"ll": [
+29.49141,
+106.53757
+],
+"k": "sight"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Grafitti_Street%2C_Tuyajie%2C_Jiulongpo%2C_Huangjueping%2C_Chongqing%2C_People%27s_Republic_of_China.jpg/500px-Grafitti_Street%2C_Tuyajie%2C_Jiulongpo%2C_Huangjueping%2C_Chongqing%2C_People%27s_Republic_of_China.jpg",
+"ib": "Davidmcbride",
+"src": [
+"https://en.wikivoyage.org/wiki/Chongqing"
+],
+"seen": "2026-12-14"
+},
+{
+"id": "hongkong-central-soho-hollywood",
+"c": "hongkong",
+"rank": 1,
+"n": "Central, Soho and Hollywood Road",
+"t": "old",
+"w": "pm",
+"km": 2.5,
+"h": 3,
+"y": "Up the Central-Mid-Levels escalator past Soho's restaurants to Hollywood Road, with its antique and art shops, Man Mo Temple and the PMQ design studios, then down Cat Street's bric-a-brac stalls.",
+"pts": [
+{
+"n": "Central Market",
+"ll": [
+22.28397,
+114.15515
+],
+"k": "sight"
+},
+{
+"n": "Soho, Staunton Street",
+"ll": [
+22.28176,
+114.15307
+],
+"k": "food"
+},
+{
+"n": "PMQ",
+"ll": [
+22.28333,
+114.15184
+],
+"k": "shop",
+"y": "Former police quarters now housing design studios and shops."
+},
+{
+"n": "Man Mo Temple",
+"ll": [
+22.28387,
+114.15016
+],
+"k": "sight"
+},
+{
+"n": "Cat Street (Upper Lascar Row)",
+"ll": [
+22.28486,
+114.14969
+],
+"k": "shop",
+"y": "Bric-a-brac and antique stalls."
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2024-12-27_Buildings_on_Hollywood_Road%2C_Hong_Kong.jpg/500px-2024-12-27_Buildings_on_Hollywood_Road%2C_Hong_Kong.jpg",
+"ib": "Alexkom000",
+"src": [
+"https://en.wikivoyage.org/wiki/Hong_Kong/Central"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.28397,
+114.15515
+],
+[
+22.28265,
+114.15394
+],
+[
+22.28207,
+114.15387
+],
+[
+22.28215,
+114.15349
+],
+[
+22.28175,
+114.15308
+],
+[
+22.28287,
+114.15187
+],
+[
+22.28315,
+114.15211
+],
+[
+22.28336,
+114.15187
+],
+[
+22.28315,
+114.15211
+],
+[
+22.28348,
+114.15244
+],
+[
+22.2836,
+114.15232
+],
+[
+22.28382,
+114.15187
+],
+[
+22.28394,
+114.15063
+],
+[
+22.28414,
+114.15012
+],
+[
+22.2844,
+114.15026
+],
+[
+22.28486,
+114.14969
+]
+]
+},
+{
+"id": "hongkong-mong-kok-markets",
+"c": "hongkong",
+"rank": 2,
+"n": "Mong Kok street markets",
+"t": "shop",
+"w": "pm",
+"km": 2.5,
+"h": 3,
+"y": "One neighbourhood of themed street markets: flowers, birds, goldfish, sneakers and the Ladies' Market, with street snacks like egg waffles and fish balls between them.",
+"pts": [
+{
+"n": "Prince Edward station",
+"ll": [
+22.3245,
+114.1683
+],
+"k": "start"
+},
+{
+"n": "Flower Market Road",
+"ll": [
+22.32511,
+114.17132
+],
+"k": "shop"
+},
+{
+"n": "Yuen Po Street Bird Garden",
+"ll": [
+22.32589,
+114.17381
+],
+"k": "sight"
+},
+{
+"n": "Sneaker Street",
+"ll": [
+22.32431,
+114.17009
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Busy_scene_in_Tung_Choi_Street_on_2005.jpg/500px-Busy_scene_in_Tung_Choi_Street_on_2005.jpg",
+"ib": "PookieFugglestein",
+"src": [
+"https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.32449,
+114.16824
+],
+[
+22.32411,
+114.16832
+],
+[
+22.32411,
+114.16857
+],
+[
+22.32432,
+114.16948
+],
+[
+22.32449,
+114.16945
+],
+[
+22.32451,
+114.16958
+],
+[
+22.32435,
+114.16962
+],
+[
+22.32452,
+114.17055
+],
+[
+22.32501,
+114.17044
+],
+[
+22.32543,
+114.17351
+],
+[
+22.32589,
+114.1738
+],
+[
+22.325,
+114.17334
+],
+[
+22.32444,
+114.17009
+],
+[
+22.32431,
+114.17009
+]
+]
+},
+{
+"id": "hongkong-sham-shui-po",
+"c": "hongkong",
+"rank": 3,
+"n": "Sham Shui Po: fabric, toys and cheap eats",
+"t": "food",
+"w": "pm",
+"km": 2.0,
+"h": 3,
+"y": "Hong Kong's least polished market district: Apliu Street's electronics stalls, Tai Nan Street fabric and button shops, Ki Lung Street beads, and old dai pai dong and dessert shops.",
+"pts": [
+{
+"n": "Sham Shui Po station",
+"ll": [
+22.3307,
+114.1623
+],
+"k": "start"
+},
+{
+"n": "Fuk Wing Street toy street",
+"ll": [
+22.33166,
+114.16315
+],
+"k": "shop"
+},
+{
+"n": "Apliu Street flea market",
+"ll": [
+22.33094,
+114.16103
+],
+"k": "shop"
+},
+{
+"n": "Pei Ho Street Market",
+"ll": [
+22.33069,
+114.16295
+],
+"k": "food"
+},
+{
+"n": "Kung Wo Beancurd Factory",
+"ll": [
+22.33106,
+114.16348
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sham_Shui_Po_District%2C_Welcome_Sign_%28Hong_Kong%29.jpg/500px-Sham_Shui_Po_District%2C_Welcome_Sign_%28Hong_Kong%29.jpg",
+"ib": "Mk2010",
+"src": [
+"https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.33068,
+114.16228
+],
+[
+22.33037,
+114.16268
+],
+[
+22.33019,
+114.16261
+],
+[
+22.33132,
+114.16348
+],
+[
+22.33194,
+114.16279
+],
+[
+22.33151,
+114.16221
+],
+[
+22.33067,
+114.16151
+],
+[
+22.33094,
+114.16103
+],
+[
+22.32999,
+114.16237
+],
+[
+22.33081,
+114.16305
+],
+[
+22.33108,
+114.16346
+]
+]
+},
+{
+"id": "hongkong-temple-street-yau-ma-tei",
+"c": "hongkong",
+"rank": 4,
+"n": "Temple Street night market and Yau Ma Tei",
+"t": "night",
+"w": "night",
+"km": 1.5,
+"h": 2.5,
+"y": "Open from the late afternoon: stalls of clothes and trinkets, fortune tellers and open-air cooking, next to the Tin Hau temple and the Jade Market.",
+"pts": [
+{
+"n": "Tin Hau Temple, Yau Ma Tei",
+"ll": [
+22.30991,
+114.17069
+],
+"k": "sight"
+},
+{
+"n": "Temple Street",
+"ll": [
+22.31108,
+114.17027
+],
+"k": "night"
+},
+{
+"n": "Yau Ma Tei Theatre",
+"ll": [
+22.31244,
+114.16936
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Hong_Kong_Temple_Street_night_market_IMG_4778.JPG/500px-Hong_Kong_Temple_Street_night_market_IMG_4778.JPG",
+"ib": "Deror_avi",
+"src": [
+"https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.30996,
+114.17097
+],
+[
+22.31094,
+114.17092
+],
+[
+22.31084,
+114.17033
+],
+[
+22.31108,
+114.17028
+],
+[
+22.31084,
+114.17029
+],
+[
+22.31183,
+114.17011
+],
+[
+22.31179,
+114.16956
+],
+[
+22.31245,
+114.16943
+]
+]
+},
+{
+"id": "hongkong-tsim-sha-tsui-promenade",
+"c": "hongkong",
+"rank": 5,
+"n": "Tsim Sha Tsui waterfront at night",
+"t": "night",
+"w": "eve",
+"km": 2.5,
+"h": 2,
+"y": "The harbour promenade from the Star Ferry pier to Avenue of Stars, with the Hong Kong island skyline across the water. The Symphony of Lights show runs at 8 pm.",
+"pts": [
+{
+"n": "Star Ferry Pier, Tsim Sha Tsui",
+"ll": [
+22.29354,
+114.16799
+],
+"k": "start"
+},
+{
+"n": "Tsim Sha Tsui Promenade",
+"ll": [
+22.29347,
+114.16985
+],
+"k": "view"
+},
+{
+"n": "Avenue of Stars",
+"ll": [
+22.29342,
+114.17513
+],
+"k": "view"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/The_Avenue_of_the_Stars_And_the_Tsim_Sha_Tsui_Promenade..._%2819424936394%29.jpg/500px-The_Avenue_of_the_Stars_And_the_Tsim_Sha_Tsui_Promenade..._%2819424936394%29.jpg",
+"ib": "Bernard Spragg. NZ from Christchurch, New Zealand",
+"src": [
+"https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.29355,
+114.16798
+],
+[
+22.29403,
+114.1684
+],
+[
+22.29366,
+114.16892
+],
+[
+22.2936,
+114.16962
+],
+[
+22.29309,
+114.17026
+],
+[
+22.29332,
+114.17279
+],
+[
+22.29293,
+114.17328
+],
+[
+22.29305,
+114.17479
+],
+[
+22.29342,
+114.17513
+]
+]
+},
+{
+"id": "chengdu-kuanzhai-peoples-park",
+"c": "chengdu",
+"rank": 1,
+"n": "Kuanzhai Alley and the People's Park teahouse",
+"t": "old",
+"w": "pm",
+"km": 2.0,
+"h": 3,
+"y": "Qing-dynasty lanes rebuilt as a tourist street of snacks and craft shops, then People's Park, where locals sit in bamboo chairs at the Heming teahouse.",
+"pts": [
+{
+"n": "Kuanzhai Alley",
+"ll": [
+30.66777,
+104.04792
+],
+"k": "start"
+},
+{
+"n": "Qingyang Palace",
+"ll": [
+30.6637,
+104.04004
+],
+"k": "sight"
+},
+{
+"n": "People's Park",
+"ll": [
+30.66106,
+104.05313
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Chengdu_Kuanzhai_Alley_Touristic_Spot_Relics_%E6%88%90%E9%83%BD%E5%AE%BD%E7%AA%84%E5%B7%B7%E5%AD%90%E6%96%87%E7%89%A9%E5%8F%91%E6%8E%98%E9%81%97%E4%BA%A7.jpg/500px-Chengdu_Kuanzhai_Alley_Touristic_Spot_Relics_%E6%88%90%E9%83%BD%E5%AE%BD%E7%AA%84%E5%B7%B7%E5%AD%90%E6%96%87%E7%89%A9%E5%8F%91%E6%8E%98%E9%81%97%E4%BA%A7.jpg",
+"ib": "Breaknet2025",
+"src": [
+"https://en.wikivoyage.org/wiki/Chengdu"
+],
+"seen": "2026-12-14",
+"path": [
+[
+30.66775,
+104.04791
+],
+[
+30.66828,
+104.04627
+],
+[
+30.66759,
+104.04539
+],
+[
+30.66565,
+104.04431
+],
+[
+30.66529,
+104.04503
+],
+[
+30.665,
+104.04484
+],
+[
+30.66527,
+104.04428
+],
+[
+30.66282,
+104.0428
+],
+[
+30.66296,
+104.04241
+],
+[
+30.66247,
+104.04198
+],
+[
+30.66242,
+104.04099
+],
+[
+30.66193,
+104.04038
+],
+[
+30.66194,
+104.03982
+],
+[
+30.66152,
+104.0396
+],
+[
+30.66161,
+104.03903
+],
+[
+30.66151,
+104.03878
+],
+[
+30.66191,
+104.03872
+],
+[
+30.66201,
+104.03849
+],
+[
+30.6623,
+104.03854
+],
+[
+30.663,
+104.03907
+],
+[
+30.6629,
+104.03923
+],
+[
+30.66363,
+104.03989
+],
+[
+30.66362,
+104.04003
+],
+[
+30.66356,
+104.03978
+],
+[
+30.6629,
+104.03923
+],
+[
+30.663,
+104.03907
+],
+[
+30.6623,
+104.03854
+],
+[
+30.66201,
+104.03849
+],
+[
+30.66191,
+104.03872
+],
+[
+30.66151,
+104.03878
+],
+[
+30.66161,
+104.03903
+],
+[
+30.66152,
+104.0396
+],
+[
+30.66194,
+104.03982
+],
+[
+30.66193,
+104.04038
+],
+[
+30.66242,
+104.04099
+],
+[
+30.66247,
+104.04198
+],
+[
+30.66296,
+104.04241
+],
+[
+30.66282,
+104.0428
+],
+[
+30.66527,
+104.04428
+],
+[
+30.665,
+104.04484
+],
+[
+30.66511,
+104.04491
+],
+[
+30.664,
+104.04721
+],
+[
+30.66328,
+104.0494
+],
+[
+30.66259,
+104.04909
+],
+[
+30.66106,
+104.05312
+]
+]
+},
+{
+"id": "chengdu-wuhou-jinli",
+"c": "chengdu",
+"rank": 2,
+"n": "Wuhou Shrine, Jinli and the Tibetan quarter",
+"t": "old",
+"w": "pm",
+"km": 1.5,
+"h": 3,
+"y": "The Three Kingdoms shrine and its cypress grounds, then Jinli, a restored street of snack stalls, then Wuhouci Street's Tibetan shops. Jinli is more lively in the evening.",
+"pts": [
+{
+"n": "Wuhou Shrine",
+"ll": [
+30.64784,
+104.04566
+],
+"k": "start"
+},
+{
+"n": "Jinli Ancient Street",
+"ll": [
+30.6488,
+104.04751
+],
+"k": "food"
+},
+{
+"n": "Wuhouci Street (Tibetan quarter)",
+"ll": [
+30.64652,
+104.04519
+],
+"k": "shop"
+},
+{
+"n": "Nanjiao Park",
+"ll": [
+30.64932,
+104.04467
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Chengdu_Jinli-Stra%C3%9Fe_09.jpg/500px-Chengdu_Jinli-Stra%C3%9Fe_09.jpg",
+"ib": "Zairon",
+"src": [
+"https://en.wikivoyage.org/wiki/Chengdu"
+],
+"seen": "2026-12-14",
+"path": [
+[
+30.64784,
+104.04582
+],
+[
+30.64801,
+104.04582
+],
+[
+30.6482,
+104.04619
+],
+[
+30.64888,
+104.0465
+],
+[
+30.64884,
+104.04728
+],
+[
+30.64861,
+104.04751
+],
+[
+30.6488,
+104.04751
+],
+[
+30.64705,
+104.04757
+],
+[
+30.64682,
+104.04703
+],
+[
+30.64672,
+104.04709
+],
+[
+30.6464,
+104.04421
+],
+[
+30.64609,
+104.04316
+],
+[
+30.64645,
+104.04311
+],
+[
+30.64719,
+104.04336
+],
+[
+30.64931,
+104.04468
+]
+]
+},
+{
+"id": "chengdu-daci-taikoo-li",
+"c": "chengdu",
+"rank": 3,
+"n": "Daci Temple and Taikoo Li",
+"t": "shop",
+"w": "pm",
+"km": 1.5,
+"h": 2.5,
+"y": "Sino-Ocean Taikoo Li is an open-air shopping area of low buildings and lanes built around the ancient Daci Temple, with boutiques, tea houses and restaurants. Chunxi Road's pedestrian street is a short walk away.",
+"pts": [
+{
+"n": "Dongmen Bridge",
+"ll": [
+30.65059,
+104.08495
+],
+"k": "start"
+},
+{
+"n": "Daci Temple",
+"ll": [
+30.65648,
+104.08115
+],
+"k": "sight"
+},
+{
+"n": "Chunxi Road",
+"ll": [
+30.65763,
+104.07788
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sino-Ocean_Taikoo_Li_Chengdu.jpg/500px-Sino-Ocean_Taikoo_Li_Chengdu.jpg",
+"ib": "Baycrest",
+"src": [],
+"seen": "2026-12-14",
+"path": [
+[
+30.65054,
+104.08492
+],
+[
+30.65134,
+104.08304
+],
+[
+30.65146,
+104.0831
+],
+[
+30.65161,
+104.0828
+],
+[
+30.65256,
+104.08307
+],
+[
+30.65382,
+104.08384
+],
+[
+30.65428,
+104.08285
+],
+[
+30.65454,
+104.08301
+],
+[
+30.65489,
+104.08221
+],
+[
+30.65509,
+104.08224
+],
+[
+30.65523,
+104.08191
+],
+[
+30.65546,
+104.08193
+],
+[
+30.65549,
+104.0816
+],
+[
+30.65613,
+104.08025
+],
+[
+30.6572,
+104.08081
+],
+[
+30.65713,
+104.08095
+],
+[
+30.65733,
+104.08107
+],
+[
+30.65728,
+104.08118
+],
+[
+30.65782,
+104.08154
+],
+[
+30.6581,
+104.08105
+],
+[
+30.65954,
+104.08206
+],
+[
+30.66053,
+104.07992
+],
+[
+30.66163,
+104.08049
+],
+[
+30.65765,
+104.07785
+]
+]
+},
+{
+"id": "xian-muslim-quarter",
+"c": "xian",
+"rank": 1,
+"n": "Muslim Quarter and Drum Tower",
+"t": "food",
+"w": "eve",
+"km": 2.0,
+"h": 3,
+"y": "A lane of food stalls (roujiamo, lamb skewers, persimmon cakes, biangbiang noodles) behind the Drum Tower, the Great Mosque in Chinese temple style, and the quieter lanes beyond.",
+"pts": [
+{
+"n": "Drum Tower",
+"ll": [
+34.27601,
+108.92093
+],
+"k": "start"
+},
+{
+"n": "Beiyuanmen Street",
+"ll": [
+34.26558,
+108.93909
+],
+"k": "food"
+},
+{
+"n": "Sajinqiao Street",
+"ll": [
+34.26797,
+108.92802
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/1_xian_muslim_quarter_china_2011.JPG/500px-1_xian_muslim_quarter_china_2011.JPG",
+"ib": "chensiyuan",
+"src": [
+"https://en.wikivoyage.org/wiki/Xi'an"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.27599,
+108.92099
+],
+[
+34.27531,
+108.92113
+],
+[
+34.27524,
+108.92288
+],
+[
+34.27297,
+108.92292
+],
+[
+34.27302,
+108.92448
+],
+[
+34.27287,
+108.92596
+],
+[
+34.27141,
+108.92579
+],
+[
+34.27142,
+108.92793
+],
+[
+34.27125,
+108.92805
+],
+[
+34.26944,
+108.92804
+],
+[
+34.26964,
+108.93071
+],
+[
+34.26882,
+108.93084
+],
+[
+34.26877,
+108.93197
+],
+[
+34.26843,
+108.93317
+],
+[
+34.26841,
+108.93427
+],
+[
+34.26608,
+108.93433
+],
+[
+34.26606,
+108.93912
+],
+[
+34.26557,
+108.93919
+],
+[
+34.26473,
+108.939
+],
+[
+34.26469,
+108.92789
+],
+[
+34.26797,
+108.92802
+]
+]
+},
+{
+"id": "xian-shuyuanmen-wall",
+"c": "xian",
+"rank": 2,
+"n": "Shuyuanmen, Forest of Steles and the city wall",
+"t": "old",
+"w": "am",
+"km": 2.5,
+"h": 3,
+"y": "A Qing-style street of calligraphy and brush shops beside the Beilin steles, then up onto the Ming city wall at the South Gate, where you can walk or hire a bike along the top.",
+"pts": [
+{
+"n": "Yongning Gate (South Gate)",
+"ll": [
+34.2531,
+108.94232
+],
+"k": "start"
+},
+{
+"n": "Beilin Museum",
+"ll": [
+34.25505,
+108.94813
+],
+"k": "sight"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Museum_along_Shuyuanmen_Pedestrian_Street.jpg/500px-Museum_along_Shuyuanmen_Pedestrian_Street.jpg",
+"ib": "Renek78",
+"src": [
+"https://en.wikivoyage.org/wiki/Xi'an"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.25326,
+108.94234
+],
+[
+34.25434,
+108.94233
+],
+[
+34.25432,
+108.94276
+],
+[
+34.25451,
+108.94254
+],
+[
+34.25449,
+108.94619
+],
+[
+34.25396,
+108.9462
+],
+[
+34.25394,
+108.94695
+],
+[
+34.2537,
+108.9477
+],
+[
+34.25369,
+108.94864
+],
+[
+34.25383,
+108.94864
+],
+[
+34.25406,
+108.94802
+],
+[
+34.25505,
+108.94813
+]
+]
+},
+{
+"id": "xian-big-wild-goose-pagoda-night",
+"c": "xian",
+"rank": 3,
+"n": "Big Wild Goose Pagoda and Datang Everbright City",
+"t": "night",
+"w": "night",
+"km": 2.5,
+"h": 2.5,
+"y": "The lit-up Tang-style pedestrian avenue south of the pagoda, with statues, lanterns and street performers, and a fountain show in the pagoda's north square in the evening.",
+"pts": [
+{
+"n": "Big Wild Goose Pagoda",
+"ll": [
+34.2198,
+108.95943
+],
+"k": "start"
+},
+{
+"n": "Datang Everbright City",
+"ll": [
+34.2164,
+108.95941
+],
+"k": "sight"
+},
+{
+"n": "Tang Paradise",
+"ll": [
+34.21126,
+108.96634
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Big_Wild_Goose_Pagoda_%283515721587%29.jpg/500px-Big_Wild_Goose_Pagoda_%283515721587%29.jpg",
+"ib": "Kevin Poh from Petaling Jaya, Malaysia",
+"src": [
+"https://en.wikivoyage.org/wiki/Xi'an"
+],
+"seen": "2026-12-14",
+"path": [
+[
+34.2198,
+108.95848
+],
+[
+34.21706,
+108.95854
+],
+[
+34.21695,
+108.95933
+],
+[
+34.2168,
+108.95932
+],
+[
+34.2168,
+108.95914
+],
+[
+34.21625,
+108.95918
+],
+[
+34.21625,
+108.95963
+],
+[
+34.2133,
+108.95967
+],
+[
+34.2133,
+108.96161
+],
+[
+34.21299,
+108.96158
+],
+[
+34.21305,
+108.9648
+],
+[
+34.21124,
+108.96632
+]
+]
+},
+{
+"id": "shenzhen-oct-loft",
+"c": "shenzhen",
+"rank": 1,
+"n": "OCT Loft and He Xiangning Art Museum",
+"t": "shop",
+"w": "pm",
+"km": 1.8,
+"h": 3,
+"y": "Former factory buildings turned into galleries, design shops, cafes and bookstores, next to the He Xiangning Art Museum and the OCT Harbour area.",
+"pts": [
+{
+"n": "Qiaocheng East station",
+"ll": [
+22.53528,
+113.99139
+],
+"k": "start"
+},
+{
+"n": "OCT Loft",
+"ll": [
+22.53984,
+113.98887
+],
+"k": "shop"
+},
+{
+"n": "He Xiangning Art Museum",
+"ll": [
+22.53598,
+113.97677
+],
+"k": "sight"
+},
+{
+"n": "OCT Harbour",
+"ll": [
+22.52595,
+113.983
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/OCT_LOFT%2C_SHENZHEN_%2837%29.jpg/500px-OCT_LOFT%2C_SHENZHEN_%2837%29.jpg",
+"ib": "Dinkun Chen",
+"src": [
+"https://en.wikivoyage.org/wiki/Shenzhen"
+],
+"seen": "2026-12-14"
+},
+{
+"id": "shenzhen-dongmen",
+"c": "shenzhen",
+"rank": 2,
+"n": "Dongmen Pedestrian Street",
+"t": "food",
+"w": "eve",
+"km": 1.5,
+"h": 2.5,
+"y": "Shenzhen's oldest shopping district, with cheap clothes, snack alleys and the Laojie old street's Hakka and Cantonese food stalls.",
+"pts": [
+{
+"n": "Laojie station",
+"ll": [
+22.54689,
+114.11126
+],
+"k": "start"
+},
+{
+"n": "Dongmen Pedestrian Street",
+"ll": [
+22.54985,
+114.11465
+],
+"k": "shop"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/201609_Dongmen%2C_Shenzhen_1.jpg/500px-201609_Dongmen%2C_Shenzhen_1.jpg",
+"ib": "MNXANL",
+"src": [
+"https://en.wikivoyage.org/wiki/Shenzhen"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.5468,
+114.11127
+],
+[
+22.54682,
+114.1114
+],
+[
+22.54777,
+114.11146
+],
+[
+22.54788,
+114.11204
+],
+[
+22.54819,
+114.11226
+],
+[
+22.54839,
+114.11311
+],
+[
+22.54824,
+114.11417
+],
+[
+22.55003,
+114.11451
+],
+[
+22.55,
+114.11468
+]
+]
+},
+{
+"id": "shenzhen-nantou",
+"c": "shenzhen",
+"rank": 3,
+"n": "Nantou Ancient City",
+"t": "old",
+"w": "am",
+"km": 1.5,
+"h": 2,
+"y": "A Ming-era walled town inside the modern city, with a main gate, old lanes and a few teahouses and craft shops between apartment blocks.",
+"pts": [
+{
+"n": "Nantou Ancient City south gate",
+"ll": [
+22.54035,
+113.91943
+],
+"k": "start"
+},
+{
+"n": "Dongmen Tower",
+"ll": [
+22.54645,
+113.91826
+],
+"k": "end"
+}
+],
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Ancient_city_gate_%28Nantou_Ancient_City%29.jpg/500px-Ancient_city_gate_%28Nantou_Ancient_City%29.jpg",
+"ib": "Pauloleong2002",
+"src": [
+"https://en.wikivoyage.org/wiki/Shenzhen"
+],
+"seen": "2026-12-14",
+"path": [
+[
+22.54035,
+113.91943
+],
+[
+22.54324,
+113.91913
+],
+[
+22.54325,
+113.91895
+],
+[
+22.54641,
+113.91858
+],
+[
+22.54645,
+113.91826
+]
+]
+}
+]

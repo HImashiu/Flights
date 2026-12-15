@@ -4,7 +4,8 @@
 let XJ=null;
 function gX(p){if(!EXD||!GD||!p)return null;if(!XJ){XJ={};const L=Object.values(EXD.countries).flat(),byT=new Map(L.map(x=>[x.t.toLowerCase(),x]));
     for(const q of GD.places){let x=(q.wt&&byT.get(q.wt.toLowerCase()))||byT.get(q.n.toLowerCase());
-      if(!x&&q.k!=='hotel'){let bd=.3;for(const y of L){if(Math.abs(y.lat-q.ll[0])>.01)continue;const d=km(gLL(q),y);if(d<bd){bd=d;x=y}}}if(x)XJ[q.id]=x}}
+      // only a sight is the landmark next to it: a restaurant, bar, shop or walk would borrow the wrong photo
+      if(!x&&!/hotel|food|night|shop|walk/.test(q.k)){let bd=.3;for(const y of L){if(Math.abs(y.lat-q.ll[0])>.01)continue;const d=km(gLL(q),y);if(d<bd){bd=d;x=y}}}if(x)XJ[q.id]=x}}
   return XJ[p.id]||null}
 const LENS={arch:'Architecture',view:'Views',night:'Night',market:'Markets',odd:'Odd and fun'};
 // a local favourite: in the top quarter of its own country for local interest (Japanese pages run far higher than Chinese ones)
