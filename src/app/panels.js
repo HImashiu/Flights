@@ -4,7 +4,7 @@ function tkCard(o){return `<div class="tkt ${o.on?'on':''}" ${o.attrs}><div clas
   <div class="tke"><small>${esc(o.fromName)}</small><b>${esc(o.fromCode)}</b><small>${esc(o.fromTime||'—')}</small></div>
   <div class="tkmid"><small>${o.midTop}</small><div class="tkl"><i></i><span>${ic(o.icon,15,2.2)}</span><i></i></div><small>${esc(o.dur||'')}</small></div>
   <div class="tke r"><small>${esc(o.toName)}</small><b>${esc(o.toCode)}</b><small>${o.toTime||'—'}</small></div></div>
-  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.price}<small>/each</small></span></div></div>`}
+  ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.price}${o.price?'<small>/each</small>':''}</span></div></div>`}
 const AP=new Map((typeof AIRPORTS!=='undefined'?AIRPORTS:[]).map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
 const PANEL_INIT={};
 function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${bg};color:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}

@@ -329,14 +329,20 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
-    const HOP=[],HKM=[],HW=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],walk=km(a,b)*1.3<2,rt=hopRoute(a,b,walk?'foot':'car');HW.push(walk);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
+    // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
+    const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
+      if(H.mode==='metro'){const N=H.R.N,xy=i=>scr(N.st[i].lon,N.st[i].lat),pcs=[];let at=P[k-1];
+        for(const r of H.R.rides){const q=r.stops.map(xy);pcs.push({walk:1,pts:[at,q[0]]},{col:N.lines[r.line].col||'#475569',pts:q});at=q[q.length-1]}
+        pcs.push({walk:1,pts:[at,P[k]]});HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
+      const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
     for(const Q of HOP)for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;placed.push([x-5,y-5,x+5,y+5])}}
-    if(P.length>1){for(let k=1;k<P.length;k++){const d=pathD(HOP[k-1]),walk=HW[k-1];
-        svg+=`<path d="${d}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="${dc.color}" stroke-width="${walk?3.2:3.4}" fill="none" stroke-linecap="round" ${walk?'stroke-dasharray="0.1 6.5"':''}/>`}
+    if(P.length>1){const line=(d,col,walk,w)=>`<path d="${d}" stroke="#fff" stroke-width="${w+4}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${walk?'stroke-dasharray="0.1 6.5"':''}/>`;
+      for(let k=1;k<P.length;k++){if(HPC[k-1]){for(const pc of HPC[k-1])svg+=line(pathD(pc.pts),pc.walk?dc.color:pc.col,pc.walk,pc.walk?3.2:4.6);continue}
+        svg+=line(pathD(HOP[k-1]),dc.color,HW[k-1],HW[k-1]?3.2:3.4)}
       for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90)continue;const Q=HOP[k-1],mid=polyAt(Q,.5),mx=mid[0],my=mid[1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<90||!on(mx,my))continue;const r=[mx-46,my-12,mx+46,my+12];if(!free(r))continue;placed.push(r);
-        const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
-        html+=`<span class="rpill" style="left:${mx}px;top:${my}px">${ic(walk?'walk':'taxi',11,2.3)}${durTxt(min)} · ${kk<10?kk.toFixed(1):Math.round(kk)} km</span>`}}
+        const H=HM[k-1],walk=HW[k-1],min=H.mode==='metro'?H.min:walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
+        html+=`<span class="rpill" style="left:${mx}px;top:${my}px">${ic(hopIcon(H.mode),11,2.3)}${durTxt(min)}${H.mode==='metro'?'':' · '+(kk<10?kk.toFixed(1):Math.round(kk))+' km'}</span>`}}
     ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;
       html+=`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${k+1}</i></span>`;
       const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17;

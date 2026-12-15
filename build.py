@@ -39,7 +39,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
 # China, Taiwan and Japan as plain GeoJSON, so the base map can tint every other country at low zoom
@@ -75,6 +75,12 @@ fares = json.load(open(os.path.join(here, 'tools', 'metro_fares.json'), encoding
 sys.path.insert(0, os.path.join(here, 'tools')); import metro_keep
 mj = metro_keep.clean(json.loads(metro)); mj['fares'] = fares
 open(os.path.join(here, 'data', 'metro.json'), 'w', encoding='utf-8').write(json.dumps(mj, ensure_ascii=False, separators=(',', ':')))
+# the Metro tab: each line's stations in order (tools/transit.py), with the fares above and the hours (tools/metro_hours.json)
+transit = open(src('transit.json'), encoding='utf-8').read() if os.path.exists(src('transit.json')) else '{"cities":{}}'
+tj = json.loads(transit); tj['fares'] = fares
+tj['hours'] = json.load(open(os.path.join(here, 'tools', 'metro_hours.json'), encoding='utf-8')) if os.path.exists(os.path.join(here, 'tools', 'metro_hours.json')) else {}
+transit = json.dumps(tj, ensure_ascii=False, separators=(',', ':'))
+open(os.path.join(here, 'data', 'transit.json'), 'w', encoding='utf-8').write(transit)
 explore = open(src('explore.json'), encoding='utf-8').read() if os.path.exists(src('explore.json')) else '{"countries":{}}'
 open(os.path.join(here, 'data', 'explore.json'), 'w', encoding='utf-8').write(explore)
 guide = open(src('guide.json'), encoding='utf-8').read() if os.path.exists(src('guide.json')) else '{"cities":[],"places":[],"days":[],"routes":[]}'
@@ -195,7 +201,7 @@ if os.path.isdir(pk_dir):
     if left: print('picks without coordinates, left out:', len(left))
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
-datav = hashlib.sha1((airports + rail + explore + guide + metro + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]
+datav = hashlib.sha1((airports + rail + explore + guide + metro + transit + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):
     page = page.replace(key, val, 1)
 # a build id: an open page asks for version.json when it comes back to the front and reloads if the site has moved on

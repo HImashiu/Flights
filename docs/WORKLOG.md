@@ -323,3 +323,22 @@ everything pending".
   (Beijing) starts at a dot. Test: `tests/e2e/mapfar.js` (no overlaps at three zooms, PC and phone).
 - Explore: a Routes chip beside Top cities opens every route of the country (the slow scenic ways with their stops);
   a city's "Getting here" tab is now "Routes". Test: `tests/e2e/routes.js`.
+
+## Walk, metro or DiDi on every hop (15 Dec)
+
+- Asked: "Allow planning how to get between places. So I can put DiDis and metros on the plan", "Day plans still
+  going over unrealistic paths"; then "the metro doesn't need its own tab … it should be addable as a transport
+  like DiDi"; "use the day itinerary UI".
+- Each hop between two stops of a day says how the group gets there: walk under about 2 km, the metro when a line
+  runs between them, else DiDi (a taxi in Japan). A tap on the hop opens Walk / Metro / DiDi chips with their
+  minutes; the choice is the next stop's `go`, set through `change()`, so it syncs. A metro hop opens as the app's
+  ticket cards, one per train: stations in English and as on the signs, the times, the line, which way it goes,
+  the stops on the way and the fare. Gaps, "Make room" and the Explore day plans use the same minutes.
+- The map draws a metro hop station to station in the line's colour, with a dotted walk at each end.
+- A city's metro facts are a Metro tab of the city page in Explore: first and last trains, fares, passes, paying,
+  and its lines (the ones the plan uses first, each opens to its stations).
+- Data: `tools/transit.py` reads each line's stations in order from OpenStreetMap route relations for Tokyo, Osaka,
+  Kyoto, Shanghai, Shenzhen, Chongqing, Chengdu, Xi'an and Beijing; hours from travel guides
+  (`tools/metro_hours.json`), fares by distance (`tools/metro_fares.json`). Ride times are estimates (36 km/h, half
+  a minute a stop, 4 min to change, half the headway waiting). Test: `tests/metro.test.js`.
+- City photo cards in the route bar lost their coloured bottom strip.

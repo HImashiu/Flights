@@ -180,8 +180,13 @@ function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const
   const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
     if(prev){if(ride)h+=hop('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'');
-      else{const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90){const walk=d<2;
-        h+=hop(walk?'walk':'taxi',walk?`${Math.round(d/4.5*60)} min walk · ${d.toFixed(1)} km`:`${Math.round(d/25*60+5)} min by car · ${Math.round(d)} km`,i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${walk?'walking':'driving'}" target="_blank" rel="noopener">Directions</a>`:'')}}}}
+      else{const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90){
+        // walk, metro or DiDi: the one chosen for this stop, else the suggestion. A tap on the hop opens the three ways (and the metro ride
+        // as tickets, station to station); picking one changes it for everyone
+        const H=hopPlan(a,{...b,go:i.go,city:i.city},cityById(i.city)||cityById(prev.city)),tm={walk:'walking',metro:'transit',didi:'driving'}[H.mode];
+        const open=!mv(i)&&!mv(prev)&&(UI.hopAll?H.km>=1.2:UI.hopx===i.id),pe=toMin(prev.t),dep=pe!=null?pe+(prev.dur||0):null;
+        h+=`<div class="tlx"><i></i>${mv(i)||mv(prev)?`<span class="tlxp">${ic(hopIcon(H.mode),13,2.3)}${esc(hopTxt(H))}</span>`:`<button class="tlxp" data-act="hopx" data-id="${i.id}" aria-expanded="${open}">${ic(hopIcon(H.mode),13,2.3)}${esc(hopTxt(H))}${ic(open?'up':'down',12,2.4)}</button>`}${i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${tm}" target="_blank" rel="noopener">Directions</a>`:''}</div>`;
+        if(open)h+=`<div class="tlx tlhop"><i></i><div>${hopWays(i,H)}${H.mode==='metro'?hopTickets(H,dep):''}</div></div>`}}}}
     ride=null;const K=KIND[i.kind]||KIND.other;const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');const ec=eachCost(i);
     const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null;let body;
     if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight';

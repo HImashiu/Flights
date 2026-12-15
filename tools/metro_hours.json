@@ -1,0 +1,202 @@
+{
+ "tokyo": {
+  "ops": [
+   {
+    "n": "Tokyo Metro",
+    "first": "05:00",
+    "last": "23:30-00:30",
+    "peak": "2-5",
+    "off": null,
+    "late": null,
+    "u": [
+     "https://www.gotokyo.org/en/plan/getting-around/subways/",
+     "https://en.wikipedia.org/wiki/Tokyo_Metro"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary sources only (Tokyo Metro/Toei official pages were blocked or gave no times). GO TOKYO (Tokyo tourism board): subways run about 05:00-24:00, last train between 23:30 and 00:30 depending on line/station. Wikipedia: peak headway 2-5 min. Off-peak headway not found. Time Out (2020) reported last trains brought forward by up to 16 min from spring 2021. Weekend differences not found."
+   },
+   {
+    "n": "Toei Subway",
+    "first": "05:00",
+    "last": "23:30-00:30",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://www.gotokyo.org/en/plan/getting-around/subways/"
+    ],
+    "seen": "2026-12-15",
+    "note": "Only the combined GO TOKYO figure for Tokyo Metro + Toei (about 05:00 first, last 23:30-00:30). No Toei-specific headways found; peak/off-peak left null."
+   },
+   {
+    "n": "JR East Yamanote Line",
+    "first": null,
+    "last": null,
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://en.wikipedia.org/wiki/Yamanote_Line"
+    ],
+    "seen": "2026-12-15",
+    "note": "Not found in a reliable source I could read. Wikipedia gives only that a full loop takes 59-65 min and all trains stop at every station. JR East timetable pages were not fetched."
+   }
+  ]
+ },
+ "osaka": {
+  "ops": [
+   {
+    "n": "Osaka Metro",
+    "first": "05:00",
+    "last": "23:30-00:30",
+    "peak": "3-5",
+    "off": "5-10",
+    "late": null,
+    "u": [
+     "https://sg.trip.com/guide/transport/osaka-metro.html",
+     "https://www.osakastation.com/the-midosuji-subway-line/",
+     "https://www.osakametro.co.jp/en/"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (Trip.com guide). Midosuji Line specifics from web-search excerpts: first train Esaka 05:03, last full-length train from Esaka about 23:56-23:57; peak 2-3 or 2-4 min and off-peak 4-8 min (two guides disagree). Operator site was reachable but its top page lists no times; per-line pages not read. Weekend differences not found."
+   },
+   {
+    "n": "JR Osaka Loop Line",
+    "first": null,
+    "last": null,
+    "peak": null,
+    "off": 5,
+    "late": null,
+    "u": [
+     "https://en.wikipedia.org/wiki/Osaka_Loop_Line"
+    ],
+    "seen": "2026-12-15",
+    "note": "Wikipedia (secondary): on average two trains leave Tennoji and Osaka stations every 5 min in opposite directions, so off=5 is an average, not a peak/off-peak split. No first/last times found. New Year's Eve 2025-26 special service ran to 03:00 at 10-min intervals (one-off)."
+   }
+  ]
+ },
+ "kyoto": {
+  "ops": [
+   {
+    "n": null,
+    "first": "05:32",
+    "last": "23:55",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://metroeasy.com/japan/kyoto-municipal-subway/",
+     "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/tika/tika_route_info.html"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (MetroEasy), a Karasuma Line schedule entry for Karasuma Oike toward Kyoto: first 05:32, last 23:55. Operator guide pages were readable but contain no times or intervals. No headways found (only 'more frequent at peak'). Tozai Line times not found."
+   }
+  ]
+ },
+ "shanghai": {
+  "ops": [
+   {
+    "n": null,
+    "first": "05:30",
+    "last": "22:30-22:45",
+    "peak": null,
+    "off": null,
+    "late": "15-20 (Fri/Sat extended hours on Lines 13 and 9: 15-20 and 16-18 min)",
+    "u": [
+     "https://www.chinatravel.com/shanghai/metro",
+     "https://english.shanghai.gov.cn/en-Services/20250121/c1d71f41cee5480a8b3c192dedc68ac1.html"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (ChinaTravel table, plus web-search excerpts). That page lists line opening hours, not first/last departures. Most lines first about 05:20-05:50 (Line 17: 06:00; Maglev 06:45-21:40) and weekday close 22:00-22:45. Fri/Sat extended on Lines 1, 7, 8, 9, 10, 13 since 28 Apr 2023: Lines 1, 7, 8, 10 close 23:50, Line 9 23:29, Line 13 00:00. Line 10 example: last from Nanjing East Rd 00:24 Fri/Sat vs 23:04 normal. Weekday hours may be outdated (a Shine item says 6 lines extended). Peak and daytime headways not found, so null."
+   }
+  ]
+ },
+ "shenzhen": {
+  "ops": [
+   {
+    "n": null,
+    "first": "06:30",
+    "last": "23:00",
+    "peak": 2,
+    "off": 4,
+    "late": null,
+    "u": [
+     "https://en.wikipedia.org/wiki/Shenzhen_Metro",
+     "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_11965090.html",
+     "https://www.trip.com/guide/transport/shenzhen-metro.html"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (Wikipedia and travel guides, via search excerpts; the Shenzhen government page fetch returned 404). Government list in the excerpt: first trains 06:18-06:30, last 23:00-23:30 depending on line and segment. Wikipedia: peak 2 min, other times 4 min; a 2020 government notice cited 2 min 35 s peak and Trip.com cites about 4 min 40 s off-peak. Last trains are extended to about midnight on public holidays. No Fri/Sat extension found."
+   }
+  ]
+ },
+ "chongqing": {
+  "ops": [
+   {
+    "n": null,
+    "first": "06:00",
+    "last": "22:30",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://www.trip.com/guide/transport/chongqing-metro.html",
+     "https://travelchinaguide.com/cityguides/chongqing/subway/line3.htm"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (Trip.com): network about 06:00-22:30, varies by line and station; other guides say 06:30 to 22:30, 23:00 or midnight, so it is uncertain. No Line 2 or Line 3 specific hours. Old data for Line 3 (monorail, from an old travelchinaguide page): Yudong-Jiugongli 10 min at weekday peaks, 13 min 20 s midday; Railway Gazette: 8 min at opening, so headway is likely out of date. Wikipedia gives a system-wide 2.5-12 min range. Peak and off-peak left null. Lines 2 and 3 are straddle-beam monorails according to Wikipedia; one guide calls them light rail."
+   }
+  ]
+ },
+ "chengdu": {
+  "ops": [
+   {
+    "n": null,
+    "first": "06:00",
+    "last": "22:50",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://www.trip.com/guide/transport/chengdu-metro.html"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (Trip.com): runs 06:00-23:00 and the FAQ says last trains leave about 22:50; other guides say 22:30-23:30, and the last Line 18 train from Tianfu Airport is about 23:30. Headways not found. No operator page read."
+   }
+  ]
+ },
+ "xian": {
+  "ops": [
+   {
+    "n": null,
+    "first": "06:00",
+    "last": "22:30-23:50",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://www.trip.com/guide/transport/xian-metro-map.html"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (Trip.com). First train 06:00 on main lines. Last service by line: L1 23:30, L2 23:50, L3 and L4 23:00, L5 and L6 23:15, L8 23:30, L9 22:30, L14 (airport) 22:30; a search excerpt says L14 22:20-22:30 by terminal. Headways not found. Not from the operator."
+   }
+  ]
+ },
+ "beijing": {
+  "ops": [
+   {
+    "n": null,
+    "first": "05:00",
+    "last": "23:30",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://uk.trip.com/guide/transport/beijing-subway.html"
+    ],
+    "seen": "2026-12-15",
+    "note": "Secondary (Trip.com), per-line first/last: L1 04:57/23:33, L2 05:03/23:41, L4 04:58/22:48, L5 04:59/23:10, L10 04:35/00:22, L13 05:34/23:54; Capital Airport Express 05:56/22:26; Daxing Airport Express 05:41/23:00. Times vary by direction. The operator site was not reachable, and the beijing.gov.cn pages I read give no hours or headways. Headways not found."
+   }
+  ]
+ }
+}

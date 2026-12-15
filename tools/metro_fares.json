@@ -6,7 +6,29 @@
    "max": 330,
    "how": "By distance. Tokyo Metro regular ticket: 180 (1-6 km), 210 (7-11), 260 (12-19), 300 (20-27), 330 (28-40 km); IC fares are 1 yen lower in the first bands (178, 209, 252). Toei has its own distance table that I could not read (page returned no figures). JR East Yamanote Line starts at 160 yen since the 14 Mar 2026 revision (reported by news sites; JR East fare table blocked automated access).",
    "u": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
-   "note": "Tokyo Metro figures come from a search-engine excerpt of this official page; the page itself returned 403 to automated fetches. Toei max and JR max not verified."
+   "note": "Tokyo Metro figures come from a search-engine excerpt of this official page; the page itself returned 403 to automated fetches. Toei max and JR max not verified.",
+   "bands": [
+    [
+     6,
+     180
+    ],
+    [
+     11,
+     210
+    ],
+    [
+     19,
+     260
+    ],
+    [
+     27,
+     300
+    ],
+    [
+     40,
+     330
+    ]
+   ]
   },
   "eg": [],
   "pass": [
@@ -75,7 +97,29 @@
    "min": 190,
    "max": 390,
    "how": "By distance, 5 zones: 190 (to 3 km), 240 (to 7), 290 (to 13), 340 (to 19), 390 (over 19 km); shortest route counts. Yumeshima (Expo island) section adds 90 yen.",
-   "u": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+   "u": "https://subway.osakametro.co.jp/guide/fare/fare/price.php",
+   "bands": [
+    [
+     3,
+     190
+    ],
+    [
+     7,
+     240
+    ],
+    [
+     13,
+     290
+    ],
+    [
+     19,
+     340
+    ],
+    [
+     999,
+     390
+    ]
+   ]
   },
   "eg": [],
   "pass": [
@@ -159,7 +203,49 @@
    "max": null,
    "how": "By distance. From 1 Dec 2026: 3 yuan for 0-4 km, then +1 yuan per successive band of 4, 4, 4, 7, 7, 10 and 10 km, then +1 per 15 km beyond 50 km. Before that date it was 3 yuan for up to 6 km and +1 per 10 km. Excludes maglev, Jinshan railway and the municipal airport line. Maximum fare not stated in any page I could read.",
    "u": "https://www.news.cn/20261123/a4ce9cbab7054903926812ab28ab3f0f/c.html",
-   "note": "Xinhua report of the Shanghai development and reform commission notice; the official PDF fare table was unreadable. Old rule: https://english.shanghai.gov.cn/en-Transportation/20231214/c727f5e15eff4b8c9340651dd95f3f7c.html"
+   "note": "Xinhua report of the Shanghai development and reform commission notice; the official PDF fare table was unreadable. Old rule: https://english.shanghai.gov.cn/en-Transportation/20231214/c727f5e15eff4b8c9340651dd95f3f7c.html",
+   "bands": [
+    [
+     4,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     23,
+     7
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     40,
+     9
+    ],
+    [
+     50,
+     10
+    ],
+    [
+     65,
+     11
+    ],
+    [
+     80,
+     12
+    ]
+   ]
   },
   "eg": [],
   "pass": [
@@ -217,7 +303,49 @@
    "max": null,
    "how": "By distance: 2 yuan for the first 4 km, then +1 yuan per 4 km (4-12 km), per 6 km (12-24 km) and per 8 km beyond 24 km. Business-class car on Line 11 costs more.",
    "u": "https://www.sz.gov.cn/ztfw/jtly/wyc_184756/ggjtcx/csgdjtcx/",
-   "note": "Rule taken from a 2020 transport bureau page via search excerpt; no current official fare table found, so max fare is not given."
+   "note": "Rule taken from a 2020 transport bureau page via search excerpt; no current official fare table found, so max fare is not given.",
+   "bands": [
+    [
+     4,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     24,
+     6
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     48,
+     9
+    ],
+    [
+     56,
+     10
+    ],
+    [
+     64,
+     11
+    ]
+   ]
   },
   "eg": [],
   "pass": [],
@@ -296,5 +424,228 @@
    }
   ],
   "seen": "2026-12-14"
+ },
+ "chongqing": {
+  "cur": "CNY",
+  "single": {
+   "min": 2,
+   "max": 10,
+   "how": "2 yuan up to 6 km, then +1 yuan per band (6-11, 11-17, 17-24, 24-32, 32-41, 41-51, 51-63 km), 10 yuan beyond 63 km.",
+   "u": "https://www.trip.com/guide/transport/chongqing-metro.html",
+   "note": "Secondary (Trip.com). One other guide says a preferential policy caps fares at 7 yuan and another puts the top near 11, so the upper bands are unconfirmed. No operator fare table found.",
+   "bands": [
+    [
+     6,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     17,
+     4
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     32,
+     6
+    ],
+    [
+     41,
+     7
+    ],
+    [
+     51,
+     8
+    ],
+    [
+     63,
+     9
+    ],
+    [
+     9999,
+     10
+    ]
+   ]
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "1-day pass",
+    "pr": 18,
+    "cov": "Unlimited rides within 24 h, non-refundable",
+    "u": "https://www.trip.com/guide/transport/chongqing-metro.html"
+   }
+  ],
+  "pay": "Trip.com says Alipay/WeChat Pay QR works for foreign visitors via passport-registered China payment apps. It does not mention Visa/Mastercard tap, so that is null.",
+  "pay_u": "https://www.trip.com/guide/transport/chongqing-metro.html",
+  "seen": "2026-12-15"
+ },
+ "chengdu": {
+  "cur": "CNY",
+  "single": {
+   "min": 2,
+   "max": 10,
+   "how": "2 yuan up to 4 km, +1 yuan per band (4-8, 8-12, 12-18, 18-24, 24-32, 32-40, 40-50 km), 10 yuan beyond 50 km; 10% off with the Tianfutong card.",
+   "u": "https://www.travelchinaguide.com/cityguides/sichuan/chengdu/subway.htm",
+   "note": "Secondary (TravelChinaGuide). Trip.com has other pages with different tables (for example 2 yuan up to 6 km) and says only 'up to about 8 yuan', so the bands may be outdated. Line 18 airport trips cost about 10 yuan per one excerpt.",
+   "bands": [
+    [
+     4,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     24,
+     6
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     50,
+     9
+    ],
+    [
+     9999,
+     10
+    ]
+   ]
+  },
+  "eg": [],
+  "pass": [],
+  "pay": "Trip.com: Alipay or WeChat QR at the gates after linking an international card (some users report problems with foreign cards, so carry cash); Tianfutong card for a 20 yuan deposit. Direct tap with a Visa/Mastercard was not confirmed.",
+  "pay_u": "https://www.trip.com/guide/transport/chengdu-metro.html",
+  "seen": "2026-12-15"
+ },
+ "xian": {
+  "cur": "CNY",
+  "single": {
+   "min": 2,
+   "max": null,
+   "how": "2 yuan up to 6 km, +1 yuan per band (6-10, 10-14, 14-20, 20-26 km), then +1 yuan per extra 8 km.",
+   "u": "https://www.travelchinaguide.com/cityguides/xian/transportation/subway.htm",
+   "note": "Secondary (TravelChinaGuide); Trip.com's table matches up to 26 km and puts the longest trips at 8-9 yuan, so max is about 8-9 and not firmly confirmed. 10% off with the Chang'an Tong card.",
+   "bands": [
+    [
+     6,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     14,
+     4
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     26,
+     6
+    ],
+    [
+     34,
+     7
+    ],
+    [
+     42,
+     8
+    ],
+    [
+     50,
+     9
+    ]
+   ]
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "1-day / 3-day pass",
+    "pr": 15,
+    "cov": "15 / 40 yuan; TravelChinaGuide",
+    "u": "https://www.travelchinaguide.com/cityguides/xian/transportation/subway.htm"
+   },
+   {
+    "n": "1-day / 3-day pass (Trip.com)",
+    "pr": 18,
+    "cov": "18 / 45 yuan; Trip.com gives 18 and 45 yuan, sold at station service desks, so prices conflict.",
+    "u": "https://www.trip.com/guide/transport/xian-metro-map.html"
+   }
+  ],
+  "pay": "Trip.com: use Alipay Global or WeChat International to get the Xi'an Metro ride code, and link a Visa or Mastercard. A search excerpt warns ticket machines often reject foreign cards. Direct card tap is not confirmed.",
+  "pay_u": "https://www.trip.com/guide/transport/xian-metro-map.html",
+  "seen": "2026-12-15"
+ },
+ "beijing": {
+  "cur": "CNY",
+  "single": {
+   "min": 3,
+   "max": null,
+   "how": "3 yuan up to 6 km, 4 up to 12 km, 5 up to 22 km, 6 up to 32 km, then +1 yuan per extra 20 km; airport express lines have their own fares (Capital Airport Express 25 yuan, Daxing Airport Express 25-35 yuan).",
+   "u": "https://uk.trip.com/guide/transport/beijing-subway.html",
+   "note": "Secondary (Trip.com). The official beijing.gov.cn pages I read do not state the distance bands.",
+   "bands": [
+    [
+     6,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     22,
+     5
+    ],
+    [
+     32,
+     6
+    ],
+    [
+     52,
+     7
+    ],
+    [
+     72,
+     8
+    ]
+   ]
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "Tourist passes",
+    "pr": 20,
+    "cov": "1d: 20 yuan, 2d: 30 yuan, 3d: 40 yuan, 5d: 70 yuan, 7d: 90 yuan",
+    "u": "https://uk.trip.com/guide/transport/beijing-subway.html"
+   }
+  ],
+  "pay": "Official (Beijing municipal government English site): since 13 Sep 2024 all stations accept foreign bank cards (Visa/Mastercard, via card or NFC phone) for ticket machines and gate entry. Another official page (2022): Tap to Ride on all subway lines and the airport lines; Alipay metro QR code works if a Chinese or international card is linked. Ticket machines take WeChat/Alipay; some machines only take Visa/Mastercard and others only UnionPay. Chinadaily (2025) adds JCB and American Express.",
+  "pay_u": "https://english.beijing.gov.cn/contactus/faqs/list/202602/t20260209_4502729.html",
+  "seen": "2026-12-15"
  }
 }
