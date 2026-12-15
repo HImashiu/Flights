@@ -1209,7 +1209,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 /* between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there */
 .dpgap{position:absolute;top:40px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);font-weight:var(--fw-semibold);line-height:1.25;color:var(--muted);white-space:nowrap;text-align:center}
 .dpgap::before{content:"";position:absolute;inset:0 var(--sp-2);border-radius:var(--r-lg);transition:background-color var(--dur-1) var(--ease)}
-.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}
+.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}.dpft{font-size:var(--fs-11);color:var(--muted);white-space:nowrap}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */
@@ -1430,7 +1430,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .tlx{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 108px;min-height:30px}
 .tlx::before{display:none}
 .tlx>i{position:absolute;left:83px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#CBD0D6 0 3px,transparent 3px 7px)}
-.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);white-space:nowrap}button.tlxp{cursor:pointer}button.tlxp:hover{background:var(--line)}
+.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);white-space:nowrap}button.tlxp{cursor:pointer;border-radius:var(--r-md);height:auto;min-height:28px;min-width:0;padding:4px 11px;white-space:normal;text-align:left;line-height:1.35}button.tlxp>svg{flex:none}.tlx .stdir{flex:none}button.tlxp:hover{background:var(--line)}
 .tlx .stdir{font-size:var(--fs-13);font-weight:var(--fw-semibold);margin:0}
 .tli.done .tln{text-decoration:line-through;color:var(--faint)}
 .tl{align-items:stretch}.tli::before{left:82px}.tlx>i{left:82px}
@@ -3827,7 +3827,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='9abc4d761780';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='cf6d93ebd670';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4322,7 +4322,7 @@ document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('
 const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const H=hopPlan(p,{...q,go:b.go,city:b.city},cityById(b.city)||cityById(a.city));
-  return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H)}}
+  return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H),ft:H.R&&H.mode==='metro'?`${H.R.walkIn.min} + ${H.R.walkOut.min} min walk`:''}}
 // travel that does not fit: a stop that starts before the one before it ends plus the time to get there.
 // Flights, trains and stays keep their times; everything else can move later to make room.
 const dayFixed=i=>i.kind==='flight'||i.kind==='train'||i.kind==='stay'||!!i.dayShift;
@@ -4369,7 +4369,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
     if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span>${PL?'':`<span class="dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="Walk, metro or DiDi">${esc(hp.name)}${ic('down',11,2.6)}</span>`}</button>`;return}
     if(!go&&!fr)return;
-    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
+    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}${cap?' cap':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=Math.max(last?en(last):airEnd?0:9*60,airEnd?Math.ceil((airEnd+60)/5)*5:0);
@@ -6432,11 +6432,13 @@ function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*
     R=HOPC.get(key);if(R===undefined){R=mxRoute(a,b,c);if(!R||R.none)R=null;HOPC.set(key,R)}}}
   const auto=k<2?'walk':R?'metro':'didi',want=b.go||auto,mode=want==='metro'&&!R?(k<2?'walk':'didi'):want;
   return {mode,auto,chosen:!!b.go,noMetro:want==='metro'&&!R&&!!MX,min:mode==='walk'?walkMin:mode==='metro'?Math.round(R.total):carMin,km:k,R,walkMin,carMin,jp:!!(c&&c.country==='Japan'),c}}
+// a metro hop door to door: the walk to the station, the lines, the walk from the last one ("walk 9 min, Line 14, walk 6 min")
+const hopWalks=R=>`walk ${R.walkIn.min} min, ${R.rides.map(r=>R.N.lines[r.line].n).join(', ')}, walk ${R.walkOut.min} min`;
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"
 function hopTxt(H){const kk=H.km<10?H.km.toFixed(1):Math.round(H.km);if(H.mode==='walk')return `${H.min} min walk · ${kk} km`;
-  if(H.mode==='metro')return `Metro ${H.min} min · ${H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', ')}`;return `${hopName('didi',H.jp)} ${H.min} min · ${kk} km`}
+  if(H.mode==='metro')return `Metro ${H.min} min · ${hopWalks(H.R)}`;return `${hopName('didi',H.jp)} ${H.min} min · ${kk} km`}
 // the three ways for one hop as chips, the one in use filled; metro left out when no line runs between the two
 function hopWays(b,H){const ways=[['walk',H.walkMin,H.km<6],['metro',H.R?Math.round(H.R.total):null,!!H.R],['didi',H.carMin,H.km>=.5]].filter(w=>w[2]||H.mode===w[0]);
   return `<div class="hways" role="group" aria-label="How to get to ${esc(b.title)}">${ways.map(([m,min])=>`<button class="chip${H.mode===m?' on':''}" data-act="hopgo" data-id="${b.id}" data-m="${m}" aria-pressed="${H.mode===m}">${ic(hopIcon(m),13,2.3)}${hopName(m,H.jp)}${min!=null?` <em>${min} min</em>`:''}</button>`).join('')}</div>${H.noMetro?'<div class="k">No metro line runs between these two.</div>':''}`}
@@ -6456,9 +6458,8 @@ function hopTickets(H,dep){const R=H.R,N=R.N,Hr=mxHours(N.ids[0]),late=m=>m!=nul
 ACT.hopgo=t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const m=t.dataset.m;if(i.go===m)return;change(()=>{i.go=m},{text:hopName(m,(cityById(i.city)||{}).country==='Japan')+' to '+i.title,ref:i.id})};
 // the hop's ways as the app's choice list (the desktop day track): each with its minutes, the metro with its lines
 ACT.hopmenu=t=>{const b=T.items.find(x=>x.id===t.dataset.id),a=T.items.find(x=>x.id===t.dataset.a);if(!a||!b)return;const H=hopPlan(a,b);
-  const R=H.R||(MX?null:undefined),lines=H.R?H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '):'';
   selMenu(t,[{v:'walk',i:ic('walk',15,2.2),b:'Walk',s:H.walkMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='walk',off:H.km>=6},
-    {v:'metro',i:ic('metro',15,2.2),b:'Metro',s:H.R?Math.round(H.R.total)+' min · '+lines+(H.R.fare?' · ¥'+H.R.fare.p:''):'No line runs between these two',on:H.mode==='metro',off:!H.R},
+    {v:'metro',i:ic('metro',15,2.2),b:'Metro',s:H.R?Math.round(H.R.total)+' min · '+hopWalks(H.R)+(H.R.fare?' · ¥'+H.R.fare.p:''):'No line runs between these two',on:H.mode==='metro',off:!H.R},
     {v:'didi',i:ic('taxi',15,2.2),b:hopName('didi',H.jp),s:H.carMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='didi',off:H.km<.5}],
     m=>ACT.hopgo({dataset:{id:b.id,m}}))};
 ACT.hopx=t=>{UI.hopx=UI.hopx===t.dataset.id?null:t.dataset.id;render()};

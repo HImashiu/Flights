@@ -1195,7 +1195,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 /* between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there */
 .dpgap{position:absolute;top:40px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);font-weight:var(--fw-semibold);line-height:1.25;color:var(--muted);white-space:nowrap;text-align:center}
 .dpgap::before{content:"";position:absolute;inset:0 var(--sp-2);border-radius:var(--r-lg);transition:background-color var(--dur-1) var(--ease)}
-.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}
+.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}.dpft{font-size:var(--fs-11);color:var(--muted);white-space:nowrap}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */
@@ -1416,7 +1416,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .tlx{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 108px;min-height:30px}
 .tlx::before{display:none}
 .tlx>i{position:absolute;left:83px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#CBD0D6 0 3px,transparent 3px 7px)}
-.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);white-space:nowrap}button.tlxp{cursor:pointer}button.tlxp:hover{background:var(--line)}
+.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);white-space:nowrap}button.tlxp{cursor:pointer;border-radius:var(--r-md);height:auto;min-height:28px;min-width:0;padding:4px 11px;white-space:normal;text-align:left;line-height:1.35}button.tlxp>svg{flex:none}.tlx .stdir{flex:none}button.tlxp:hover{background:var(--line)}
 .tlx .stdir{font-size:var(--fs-13);font-weight:var(--fw-semibold);margin:0}
 .tli.done .tln{text-decoration:line-through;color:var(--faint)}
 .tl{align-items:stretch}.tli::before{left:82px}.tlx>i{left:82px}

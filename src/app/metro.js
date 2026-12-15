@@ -69,11 +69,13 @@ function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*
     R=HOPC.get(key);if(R===undefined){R=mxRoute(a,b,c);if(!R||R.none)R=null;HOPC.set(key,R)}}}
   const auto=k<2?'walk':R?'metro':'didi',want=b.go||auto,mode=want==='metro'&&!R?(k<2?'walk':'didi'):want;
   return {mode,auto,chosen:!!b.go,noMetro:want==='metro'&&!R&&!!MX,min:mode==='walk'?walkMin:mode==='metro'?Math.round(R.total):carMin,km:k,R,walkMin,carMin,jp:!!(c&&c.country==='Japan'),c}}
+// a metro hop door to door: the walk to the station, the lines, the walk from the last one ("walk 9 min, Line 14, walk 6 min")
+const hopWalks=R=>`walk ${R.walkIn.min} min, ${R.rides.map(r=>R.N.lines[r.line].n).join(', ')}, walk ${R.walkOut.min} min`;
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"
 function hopTxt(H){const kk=H.km<10?H.km.toFixed(1):Math.round(H.km);if(H.mode==='walk')return `${H.min} min walk · ${kk} km`;
-  if(H.mode==='metro')return `Metro ${H.min} min · ${H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', ')}`;return `${hopName('didi',H.jp)} ${H.min} min · ${kk} km`}
+  if(H.mode==='metro')return `Metro ${H.min} min · ${hopWalks(H.R)}`;return `${hopName('didi',H.jp)} ${H.min} min · ${kk} km`}
 // the three ways for one hop as chips, the one in use filled; metro left out when no line runs between the two
 function hopWays(b,H){const ways=[['walk',H.walkMin,H.km<6],['metro',H.R?Math.round(H.R.total):null,!!H.R],['didi',H.carMin,H.km>=.5]].filter(w=>w[2]||H.mode===w[0]);
   return `<div class="hways" role="group" aria-label="How to get to ${esc(b.title)}">${ways.map(([m,min])=>`<button class="chip${H.mode===m?' on':''}" data-act="hopgo" data-id="${b.id}" data-m="${m}" aria-pressed="${H.mode===m}">${ic(hopIcon(m),13,2.3)}${hopName(m,H.jp)}${min!=null?` <em>${min} min</em>`:''}</button>`).join('')}</div>${H.noMetro?'<div class="k">No metro line runs between these two.</div>':''}`}
@@ -93,9 +95,8 @@ function hopTickets(H,dep){const R=H.R,N=R.N,Hr=mxHours(N.ids[0]),late=m=>m!=nul
 ACT.hopgo=t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const m=t.dataset.m;if(i.go===m)return;change(()=>{i.go=m},{text:hopName(m,(cityById(i.city)||{}).country==='Japan')+' to '+i.title,ref:i.id})};
 // the hop's ways as the app's choice list (the desktop day track): each with its minutes, the metro with its lines
 ACT.hopmenu=t=>{const b=T.items.find(x=>x.id===t.dataset.id),a=T.items.find(x=>x.id===t.dataset.a);if(!a||!b)return;const H=hopPlan(a,b);
-  const R=H.R||(MX?null:undefined),lines=H.R?H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '):'';
   selMenu(t,[{v:'walk',i:ic('walk',15,2.2),b:'Walk',s:H.walkMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='walk',off:H.km>=6},
-    {v:'metro',i:ic('metro',15,2.2),b:'Metro',s:H.R?Math.round(H.R.total)+' min · '+lines+(H.R.fare?' · ¥'+H.R.fare.p:''):'No line runs between these two',on:H.mode==='metro',off:!H.R},
+    {v:'metro',i:ic('metro',15,2.2),b:'Metro',s:H.R?Math.round(H.R.total)+' min · '+hopWalks(H.R)+(H.R.fare?' · ¥'+H.R.fare.p:''):'No line runs between these two',on:H.mode==='metro',off:!H.R},
     {v:'didi',i:ic('taxi',15,2.2),b:hopName('didi',H.jp),s:H.carMin+' min · '+H.km.toFixed(1)+' km',on:H.mode==='didi',off:H.km<.5}],
     m=>ACT.hopgo({dataset:{id:b.id,m}}))};
 ACT.hopx=t=>{UI.hopx=UI.hopx===t.dataset.id?null:t.dataset.id;render()};
