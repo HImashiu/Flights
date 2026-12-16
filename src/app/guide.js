@@ -155,12 +155,12 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
   if(k==='p'){const p=GD.P[id];if(!p)return '';const on=gIn(p),t=exNear(gLL(p))||exNear(gLL(p),400);const cv=dImg(p),ph=dGal([...(cv?[{u:gImg(cv,960)||cv,w:p.iw||4,h:p.ih||3,cv:1,by:cv===p.img?p.ib:'',dish:cv===p.img&&p.io==='dish'}]:[]),...(p.g||[]).filter(g=>!cv||gBase(g.u)!==gBase(cv))]);
     return `<div class="xpl">${back}<h3>${esc(p.n)}</h3>
       ${ph.length?`<div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">${exBy(g.by)||g.jul||g.dish?`<figcaption>${esc([g.dish?'The dish, not this place':'',exBy(g.by),g.jul?'summer photo':''].filter(Boolean).join(' · '))}</figcaption>`:''}${g.cv?'':`<button class="gcov" data-act="dcover" data-g="${p.id}" data-u="${esc(g.u.replace(/\/\d+px-/,'/500px-'))}">Use as cover</button>`}</figure>`).join('')}${p.g||!p.wt?'':'<figure class="xgw" style="--ar:3/4"></figure>'}</div>`:`<div class="gbig">${gPh(p)}</div>`}
-      <p>${esc(p.y)}</p>${p.o?`<p class="dpord"><b>${p.k==='food'?'Order':p.k==='shop'?'Prices':'Do'}</b> ${esc(p.o)}</p>`:''}${gBook(p)}${p.tr?`<p class="dpord"><b>Popular online</b> ${esc(gNoUrl(p.tr))}</p>`:''}${dpWalk(p)}
+      <p>${esc(p.y)}</p>${p.o?`<p class="dpord"><b>${p.k==='food'?'Order':p.k==='shop'?'Prices':'Do'}</b> ${esc(p.o)}</p>`:''}${p.rbk?'':gBook(p)}${gResearch(p)}${p.tr?`<p class="dpord"><b>Popular online</b> ${esc(gNoUrl(p.tr))}</p>`:''}${dpWalk(p)}
       <div class="xtags"><span style="color:${GKC[p.k]}">${ic(GK[p.k][1],12,2.4)} ${esc(GK[p.k][0])}</span>${p.a?`<span>${ic('pin',12,2.2)} ${esc(p.a)}</span>`:''}${p.zh||p.lo?`<span lang="${(GD.C[p.c]||{}).co==='Japan'?'ja':'zh'}">${esc(p.zh||p.lo)}</span>`:''}${p.tier?`<span>${esc(p.tier[0].toUpperCase()+p.tier.slice(1))}</span>`:''}${p.cu?`<span>${esc(p.cu)}</span>`:''}${p.km?`<span>${ic('walk',12,2.2)} ${p.km} km</span>`:''}${p.aw?`<span>${esc(p.aw)}</span>`:''}${p.bk?`<span>${esc(p.bk.charAt(0).toUpperCase()+p.bk.slice(1))}</span>`:''}${p.sub&&p.k==='food'?`<span>Known for ${esc(p.sub)}</span>`:''}${p.w&&p.w!=='any'?`<span>Best: ${GW[p.w].toLowerCase()}</span>`:''}${p.h?`<span>${ic('clock',12,2.2)} ${gHours(p.h)}</span>`:''}${dPriceChip(p)}</div>
       ${p.top?gStay(p,1):''}
       ${p.b&&GD.B[p.b]?`<button class="ghostb gtob" data-act="gopen" data-g="b:${p.b}">${ic('bag',14,2.2)} ${esc(GD.B[p.b].n)}: prices and stores${ic('chev',14,2.4)}</button>`:''}${dDetail(p)}${gUsed(p)}
       <div class="xbtns">${on?`<button class="xdone" data-act="gsave" data-g="${p.id}">${ic('check',14,2.6)} Saved</button>`:`<button class="pri" data-act="gsave" data-g="${p.id}">${ic('plus',14,2.6)} ${t?'Save to '+esc(t.name.split(' · ')[0]):'Save as an idea'}</button>`}
-        ${p.wt?`<a class="sec" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(p.wt.replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${!p.wt&&(p.book||p.src)?`<a class="sec" href="${esc(p.book||p.src)}" target="_blank" rel="noopener">${esc(gHost(p.book||p.src))}</a>`:''}<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Maps</a></div></div>`}
+        ${p.wt?`<a class="sec" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(p.wt.replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${!p.wt&&(p.book||p.src)?`<a class="sec" href="${esc(p.book||p.src)}" target="_blank" rel="noopener">${esc(gHost(p.book||p.src))}</a>`:''}<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Maps</a>${p.am?`<a class="sec" href="${esc(p.am)}" target="_blank" rel="noopener">Amap</a>`:''}</div></div>`}
   if(k==='b')return gBrand(GD.B[id],c,back);
   if(k==='r'){const r=GD.R[id];if(!r)return '';const A=GD.C[r.f],B=GD.C[r.to];
     return `<div class="xpl gdl">${back}<i class="gtag" style="background:#2F64E0">${esc(gMode(r.m))}</i><h3>${esc(r.n)}</h3><p>${esc(r.y)}</p><div class="gchip2"><span>${ic('clock',13,2.2)}${esc(r.d)}</span><span>${r.s.length} stops on the way</span></div>
@@ -168,6 +168,13 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
       ${r.s.map((s,i)=>`<li class="gsp" data-gh="s:${r.id}:${i}"><span class="gt"></span><span class="gph">${s.img?`<img src="${esc(gImg(s.img,250))}" alt="" loading="lazy">`:`<span class="gnone" style="--k:#2F64E0">${ic('pin',22,1.8)}</span>`}<b>${i+1}</b></span><span class="gtx"><b>${esc(s.n)}</b><span>${esc(s.y)}</span>${s.h?`<small>${esc(s.h)}</small>`:''}</span></li>`).join('')}
       <li class="gend"><span class="gt"></span><span class="gdot"></span><span class="gtx"><b>${esc(B?B.n:r.to)}</b></span></li></ol></div>`}
   return ''}
+// what the research found and a second agent checked: status, hours, price, address, station, booking
+function gResearch(p){if(!p.rid)return '';const row=(b,t,u)=>t?`<p class="dpord"><b>${b}</b> ${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(gHost(u))}</a>`:''}</p>`:'';
+  const st={closed:'Closed',moved:'Moved',seasonal:'Seasonal'}[p.rst];
+  return (st||p.rdc?row(st||'Your dates',p.rsn||''):'')+row('Hours',[p.hrs,p.cd&&p.cd.length?'closed '+p.cd.map(w=>WDN[w]).join(', '):''].filter(Boolean).join(' · '))
+    +row('Price',p.pn?p.pn+(p.pseen?' (checked '+new Date(p.pseen+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+')':''):'',p.ps)
+    +(p.rbk&&p.rbk.n?row('Book ahead',[p.rbk.h,p.rbk.d!=null?'opens '+p.rbk.d+' days before':''].filter(Boolean).join(' · ')):'')
+    +row('Address',[p.ad,p.adl].filter(Boolean).join(' · '))+row('Station',p.sta||'')}
 // the ideal days a place is part of, as links
 const gBase=u=>decodeURIComponent(String(u||'').split('/').pop()).replace(/^\d+px-/,'').toLowerCase();
 function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds.length?`<div class="gused"><span>Part of</span>${ds.map(d=>`<button data-act="gopen" data-g="d:${d.id}"><i style="background:${GTC[d.t]}"></i>${esc(d.n)}</button>`).join('')}</div>`:''}
@@ -178,7 +185,7 @@ function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds
 function gPlaceOf(i){if(!GD)return null;const n=(i.title||'').toLowerCase();return GD.P[i.gp]||(i.lat!=null&&GD.places.find(p=>p.n.toLowerCase()===n&&p.ll&&km(gLL(p),i)<5))||null}
 // the weekdays a place is closed (0 = Sunday), as its notes say: "closed Mondays", "closed Sundays and Mondays", "closed Mondays and Fridays"
 const GWD=['sun','mon','tues','wednes','thurs','fri','satur'];
-function gClosed(p){if(!p)return [];if(p._cd)return p._cd;const t=[p.y,p.pn,p.bkn,p.o].filter(Boolean).join(' '),out=new Set();
+function gClosed(p){if(!p)return [];if(p.cd)return p.cd;if(p._cd)return p._cd;const t=[p.y,p.pn,p.bkn,p.o].filter(Boolean).join(' '),out=new Set();
   for(const m of t.matchAll(/closed (?:on )?((?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?(?:,|\s+and|\s+or|\/)?\s*)+)/gi))for(const w of m[1].toLowerCase().matchAll(/(mon|tues|wednes|thurs|fri|satur|sun)day/g))out.add(GWD.indexOf(w[1]));
   if(dCrowd(p).includes('Closed Mondays'))out.add(1);return p._cd=[...out]}
 // when a place's tickets have to be bought, from the editors' booking note: how many days before the visit the sale opens

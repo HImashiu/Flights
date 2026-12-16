@@ -13,7 +13,7 @@ const realTrip=()=>T.cities.filter(c=>!c.travel&&!c.open&&c.lat!=null);
 function plTripOfG(cid){PL.tg=PL.tg||{};if(cid in PL.tg)return PL.tg[cid];const c=GD.C[cid];let best=null,bd=170;
   if(c&&c.ll)for(const t of realTrip()){const d=km(t,gLL(c));if(d<bd){bd=d;best=t}}return PL.tg[cid]=best?best.id:null}
 const plTripOf=p=>p&&plTripOfG(p.c);
-const plDayTrip=p=>{const c=GD.C[p.c],t=cityById(plTripOf(p));return !!(c&&t&&km(t,gLL(c))>40)};
+const plDayTrip=p=>{const t=cityById(plTripOf(p));return !!(t&&p.ll&&km(t,gLL(p))>40)};
 // an item's city: its own, else the trip city its position is in
 function itemCity(i){if(i.city&&cityById(i.city)&&!cityById(i.city).travel)return i.city;if(i.lat==null){const p=GD&&plPlaceOf(i);return p?plTripOf(p):null}const c=exNear({lat:i.lat,lon:i.lon},150);return c?c.id:null}
 const PL={};
@@ -37,12 +37,12 @@ function plZoneOf(i,zs){const p=plPlaceOf(i);if(p&&p.z)return p.z;if(i.lat==null
 function plDays(c){const s=cityStarts()[c.id];return Array.from({length:Math.max(1,c.nights)+1},(_,k)=>s+k).filter(d=>d<=tripDays())}
 function plFit(p,c){const cd=gClosed(p);if(!cd.length)return 1;const ds=PL.wd[c.id+T.start]||(PL.wd[c.id+T.start]=plDays(c).map(d=>dateOf(d).getDay()));const open=ds.filter(w=>!cd.includes(w)).length;return open?open<ds.length?.5:1:0}
 const WDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-function plBadges(p,c){const b=[];if(!p)return b;const f=plFit(p,c);if(f===0)b.push('Closed on your days');else if(f<1)b.push('Closed '+gClosed(p).map(w=>WDN[w]).join(', '));if(plDayTrip(p))b.push('Day trip');return b.slice(0,2)}
+function plBadges(p,c){const b=[];if(!p)return b;if(p.rst==='closed'||p.rst==='moved')return [p.rst==='closed'?'Closed':'Moved'];if(p.rdc)b.push('Not on your dates');const f=plFit(p,c);if(f===0)b.push('Closed on your days');else if(f<1)b.push('Closed '+gClosed(p).map(w=>WDN[w]).join(', '));if(plDayTrip(p))b.push('Day trip');return b.slice(0,2)}
 // the places of a city still to sort: the guide's picks, ranked lists and research, the most worth it on your dates first
-function plInbox(c,ix){const out=[];for(const p of plCat(c.id)){if(p.dm||ix.has(p.id)||skipped(p.id))continue;
+function plInbox(c,ix){const out=[];for(const p of plCat(c.id)){if(p.dm||ix.has(p.id)||skipped(p.id)||p.rst==='closed')continue;
     const tg=p.tg||[];if(!(tg.includes('editor')||tg.includes('ranked')||tg.includes('wiki')||tg.some(t=>/^(sh240|only|photo|new)/.test(t))||p.uq>=3))continue;
     out.push(p)}
-  return out.map(p=>[p,plFit(p,c)*10+p.uq+(p.img?.5:0)-(plDayTrip(p)?1.5:0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+  return out.map(p=>[p,(p.rdc?0:plFit(p,c))*10+p.uq+(p.img?.5:0)+(p.rid?.5:0)-(plDayTrip(p)?1.5:0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 const plZones=c=>{plCat('');return (PL.zs=PL.zs&&PL.zs.gd===GD&&PL.zs.key===PL.key?PL.zs:{gd:GD,key:PL.key})[c.id]||(PL.zs[c.id]=(GD.zones||[]).filter(z=>plTripOfG(z.c)===c.id))};
 const plWhen=c=>{const ds=plDays(c);return fmtSpan(ds[0],ds[ds.length-1])};
 const plShort=(s,n=90)=>{s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=n)return s;const t=s.slice(0,n);const k=Math.max(t.lastIndexOf('. '),t.lastIndexOf('; '));return (k>40?t.slice(0,k+1):t.replace(/\s+\S*$/,'')+'…')};
@@ -108,13 +108,13 @@ function plLibRow(p,c){const t=skipped(p.id)?'skip':'',open=UI.plx==='p:'+p.id,m
 // ---- facts a filter or a view needs, from the research when it has them, else from the guide's own notes ----
 // rain: research says indoor or rain-proof; without it, only the plain cases (a museum, a mall, a restaurant is inside)
 function plRain(p,i){if(p&&p.rn!=null)return !!p.rn;const k=p?p.k:i&&i.kind;return /^(museum|shop|food|tech)$/.test(k)?true:/^(nature|walk|temple)$/.test(k)?false:null}
-function plBook(p){if(!p)return null;if(p.bk)return p.bk.n===false?null:{days:p.bk.d!=null?p.bk.d:null,how:p.bk.h||'',by:p.bk.by||null};const b=gBookBy(p);return b?{days:b.days,how:b.note,at:b.at,mon:b.mon}:null}
+function plBook(p){if(!p)return null;if(p.rbk)return p.rbk.n===false?null:{days:p.rbk.d!=null?p.rbk.d:null,how:p.rbk.h||'',by:p.rbk.by||null};const b=gBookBy(p);return b?{days:b.days,how:b.note,at:b.at,mon:b.mon}:null}
 function plFree(p,i){if(i&&i.price!=null&&i.price!=='')return +i.price===0;return !!p&&(p.pr===0||/^free\b/i.test(p.pn||''))}
 function plTimes(p,i){const w=[p&&p.w,p&&p.meal,...(p&&p.bt||[])].filter(Boolean).join(' ');const out=new Set();
   if(/am|morning|any/.test(w))out.add('am');if(/eve|dinner|late|night|any/.test(w))out.add('eve');if(p&&p.k==='night')out.add('eve');if(i&&i.t){const m=toMin(i.t);out.add(m<12*60?'am':m>=17*60?'eve':'pm')}return out}
 const PLF=[['fit','Fits my dates'],['rain','Rain-proof'],['book','Needs booking'],['free','Free'],['am','Morning'],['eve','Evening']];
 function plPass(p,i,c){const f=UI.plf||{};if(!Object.keys(f).length)return true;
-  if(f.fit&&(p&&(plFit(p,c)===0||p.dc)))return false;if(f.rain&&plRain(p,i)!==true)return false;if(f.book&&!plBook(p))return false;
+  if(f.fit&&(p&&(plFit(p,c)===0||p.rdc)))return false;if(f.rain&&plRain(p,i)!==true)return false;if(f.book&&!plBook(p))return false;
   if(f.free&&!plFree(p,i))return false;if(f.am&&!plTimes(p,i).has('am'))return false;if(f.eve&&!plTimes(p,i).has('eve'))return false;return true}
 
 // ---- Book by: every Must and Want that sells out, across the trip, by the date to book it ----
@@ -144,8 +144,8 @@ function plRainy(c,mine,ix){const short=mine.filter(i=>/must|want/.test(tierOf(i
 // ---- Clashes: a stop on a day it is closed, two stops at the same time, a place that is closed, moved or out of season ----
 function plClashes(c,mine){const out=[];if(!GD)return out;const its=T.items.filter(i=>isPlaceItem(i)&&itemCity(i)===c.id);
   for(const i of its){const p=plPlaceOf(i),d=dayOfItem(i);
-    if(p&&/closed|moved/.test(p.st||''))out.push({i,t:p.st==='moved'?'Moved':'Closed',n:p.stn||''});
-    else if(p&&p.dc&&/must|want/.test(tierOf(i)))out.push({i,t:'Not on while you are there',n:p.stn||''});
+    if(p&&/closed|moved/.test(p.rst||''))out.push({i,t:p.rst==='moved'?'Moved':'Closed',n:p.rsn||''});
+    else if(p&&p.rdc&&/must|want/.test(tierOf(i)))out.push({i,t:'Not on while you are there',n:p.rsn||''});
     if(d&&p){const w=dateOf(d).getDay();if(gClosed(p).includes(w))out.push({i,t:'Closed on '+fmtDay(d,{weekday:'long'}),n:'Move it to another day'})}}
   for(const d of plDays(c)){const L=T.items.filter(i=>dayOfItem(i)===d&&i.t&&!(i.grp&&!isChosen(i))&&!/^(ride)$/.test(i.kind)).sort((a,b)=>toMin(a.t)-toMin(b.t));
     for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];if(toMin(a.t)+(a.dur||60)>toMin(b.t)+5)out.push({i:b,t:'Overlaps '+a.title,n:a.t+'–'+toHHMM((toMin(a.t)+(a.dur||60))%1440)+' and '+b.t})}}

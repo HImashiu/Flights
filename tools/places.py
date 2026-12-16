@@ -9,7 +9,7 @@
 - Each city's places are grouped into zones (g['zones']): clusters you can walk in half a day, named after the best-known
   places in them. A zone is z on the place.
 """
-import math, re, unicodedata
+import glob, json, math, os, re, unicodedata
 
 STOP = {'the', 'a', 'of', 'and', 'in', 'at', 'on', 'de', 'shop', 'store', 'restaurant', 'cafe', 'museum', 'temple', 'park'}
 
@@ -76,7 +76,7 @@ def uniq(p):
     if p.get('img'): s += 0.3
     if p.get('dm'): s -= 0.8
     if 'wiki' in (p.get('tg') or []): s += 0.6
-    return max(1, min(5, int(round(s))))
+    return max(1, min(5, max(int(round(s)), p.get('ru') or 0)))
 
 
 EXK = {'temple': 'temple', 'nature': 'nature', 'museum': 'museum', 'modern': 'sight', 'shop': 'shop', 'food': 'food'}
@@ -227,8 +227,111 @@ def zones(g, radius=1.2, join=2.5):
     g['zones'] = Z
 
 
+CAND = {'tokyo': ['tokyo', 'kamakura', 'yokohama', 'hakone', 'fuji', 'nikko'], 'osaka-kyoto': ['osaka', 'kyoto', 'nara', 'kobe', 'himeji'],
+        'shanghai': ['shanghai', 'suzhou', 'hangzhou'], 'shenzhen': ['shenzhen', 'hongkong', 'macau']}
+RK = {'sight': 'sight', 'food': 'food', 'night': 'night', 'shop': 'shop', 'experience': 'exp', 'photo': 'view', 'day-trip': 'sight', 'nature': 'nature'}
+BT = {'morning': 'am', 'afternoon': 'pm', 'evening': 'eve', 'night': 'night'}
+WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+RESEARCH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'research', 'results')
+
+
+def research_records():
+    """Verified research records only (a batch the verifier has not finished is left out)."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(RESEARCH, '*.verified.json'))):
+        try:
+            out += [r for r in json.load(open(f, encoding='utf-8')) if isinstance(r, dict) and r.get('id')]
+        except Exception as e:
+            print('  research: cannot read', os.path.basename(f), e)
+    return out
+
+
+def add_research(g):
+    """The researched places: fill the facts of a guide place it matches, or add it as a new place. Only what a verifier
+    confirmed or corrected goes in: rejected photos, locations and prices are left out."""
+    recs = research_records()
+    if not recs:
+        return {'research': 0}
+    items = {i['id']: i for i in json.load(open(os.path.join(os.path.dirname(RESEARCH), 'items.json'), encoding='utf-8'))}
+    cities = {c['id']: c for c in g['cities'] if c.get('ll')}
+    P = {p['id']: p for p in g['places']}
+    byname = {}
+    for p in g['places']:
+        for n in (p.get('wt'), p.get('n')):
+            if n: byname.setdefault(nk(n), []).append(p)
+    n_new = n_upd = n_noloc = 0
+    for r in recs:
+        v = r.get('verifier') or {}
+        loc = r.get('location') or {}
+        ll = [round(loc['lat'], 6), round(loc['lng'], 6)] if v.get('location') != 'rejected' and loc.get('lat') is not None and loc.get('lng') is not None else None
+        it = items.get(r['id']) or {}
+        p = P.get((it.get('catalogue') or {}).get('id'))
+        if not p and ll:
+            p = next((q for q in byname.get(nk(r.get('name', '')), []) if q.get('ll') and km(q['ll'], ll) < 1.5), None)
+        new = p is None
+        if new:
+            if not ll:
+                n_noloc += 1
+                continue
+            cand = [cities[c] for c in CAND.get(r.get('city') or it.get('city'), [r.get('city') or it.get('city')]) if c in cities]
+            if not cand:
+                n_noloc += 1
+                continue
+            c = min(cand, key=lambda c: km(ll, c['ll']))
+            p = {'id': 'r-' + r['id'], 'c': c['id'], 'k': RK.get(r.get('type'), 'sight'), 'n': r.get('name'), 'll': ll, 'y': r.get('one_liner') or r.get('why') or ''}
+            g['places'].append(p); P[p['id']] = p
+            n_new += 1
+        else:
+            n_upd += 1
+            if ll and not p.get('ll'): p['ll'] = ll
+            if r.get('one_liner') and not p.get('ed'): p['y'] = r['one_liner']
+        lists = set(r.get('lists') or it.get('lists') or [])
+        p['tg'] = sorted(set(p.get('tg') or []) | {'research'} | {'sh240' if x == 'sh240' else 'only' for x in lists})
+        p['rid'] = r['id']
+        if r.get('name_local') and not (p.get('zh') or p.get('lo')):
+            p['zh' if re.search(r'[\u4e00-\u9fff]', r['name_local']) and (cities.get(p['c']) or {}).get('co') == 'China' else 'lo'] = r['name_local']
+        if r.get('status') in ('closed', 'moved', 'seasonal'): p['rst'] = r['status']
+        if r.get('status_note'): p['rsn'] = r['status_note']
+        if r.get('date_conflict'): p['rdc'] = 1
+        for k, f in (('address_en', 'ad'), ('address_local', 'adl'), ('nearest_station', 'sta'), ('amap_url', 'am')):
+            if loc.get(k) and v.get('location') != 'rejected': p[f] = loc[k]
+        pr = r.get('price') or {}
+        if pr.get('currency') and pr.get('min') is not None and v.get('price') != 'rejected':
+            p['pr'], p['pc'] = pr['min'], pr['currency']
+            rng = 'Free' if pr['min'] == 0 and (pr.get('max') or 0) == 0 else f"{pr['min']:g}" + (f"–{pr['max']:g}" if pr.get('max') not in (None, pr['min']) else '') + ' ' + pr['currency']
+            p['pn'] = '; '.join(x for x in [rng + (' ' + pr['unit'] if pr.get('unit') and rng != 'Free' else ''), pr.get('covers')] if x)
+            if pr.get('source_url'): p['ps'] = pr['source_url']
+            if pr.get('checked_on'): p['pseen'] = pr['checked_on']
+        if r.get('hours'): p['hrs'] = r['hours']
+        cd = [WD.index(d[:3].title()) for d in (r.get('closed_days') or []) if isinstance(d, str) and d[:3].title() in WD]
+        if cd: p['cd'] = sorted(set(cd))
+        b = r.get('booking') or {}
+        if b.get('needed') is not None:
+            p['rbk'] = {k: x for k, x in {'n': bool(b.get('needed')), 'h': b.get('how'), 'd': b.get('opens_days_before'), 'by': b.get('book_by')}.items() if x not in (None, '')}
+        if r.get('rain_ok') is not None: p['rn'] = 1 if r['rain_ok'] else 0
+        if r.get('duration_min') and not p.get('h'): p['h'] = round(r['duration_min'] / 60, 2)
+        bt = [BT[x] for x in (r.get('best_time') or []) if x in BT]
+        if bt:
+            p['bt'] = bt
+            if not p.get('w'): p['w'] = bt[0]
+        if r.get('uniqueness'): p['ru'] = int(r['uniqueness'])
+        ph = [x for x in (r.get('photos') or []) if x.get('verified_shows_place') is True and x.get('url')]
+        cred = lambda x: ' · '.join(y for y in [(x.get('author') or '')[:60], x.get('licence') or ''] if y)
+        if ph:
+            if not p.get('img'):
+                p['img'], p['ib'] = ph[0]['url'], cred(ph[0])
+                ph = ph[1:]
+            have = {p.get('img')}
+            p['g'] = [{'u': x['url'], 'w': 4, 'h': 3, 'by': cred(x), 's': x.get('source_page')} for x in ph if x['url'] not in have][:4]
+            if not p['g']: p.pop('g')
+        src = [x for x in (r.get('sources') or []) if isinstance(x, str)][:6]
+        if src: p['srcs'] = list(dict.fromkeys((p.get('srcs') or []) + src)) if isinstance(p.get('srcs'), list) else src
+    return {'research': len(recs), 'research_new': n_new, 'research_matched': n_upd, 'research_no_location': n_noloc}
+
+
 def unify(g, explore=None):
     added = add_explore(g, explore or {}) if explore else 0
+    rs = add_research(g)
     for p in g['places']:
         p['tg'] = tags(p)
     before = len(g['places'])
@@ -239,4 +342,4 @@ def unify(g, explore=None):
         p.pop('z', None)
     zones(g)
     g['alias'] = alias
-    return {'wiki_added': added, 'places_before': before, 'merged': len(alias), 'places': len(g['places']), 'zones': len(g['zones'])}
+    return {**rs, 'wiki_added': added, 'places_before': before, 'merged': len(alias), 'places': len(g['places']), 'zones': len(g['zones'])}
