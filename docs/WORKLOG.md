@@ -365,3 +365,7 @@ everything pending".
   figure next to a yen sign, so the park read as 300,842 yuan). `pvPrice` in views.js.
 - With a day's route on the map, the city's whole metro network fades and loses its station dots (`metroQuiet` in map.js); the day's
   rides stay in their line colours, with a ring at each station where you get on or off and its name beside it. A ride's pill names its line.
+- Day route, second pass: the rest of the network is hidden (not faded) while a day's route is up; rides are drawn bolder with a soft
+  dark edge, pale grey lines (Hibiya's silver) deepened by `lineInk`; each ride carries a badge with its line and minutes ("Ginza · 5 min"),
+  allowed on its own line (route samples are marked `.rt`, `freeOn` ignores them) or just beside a short one; a station that a stop of the
+  day already names (Akihabara) gets no second label.

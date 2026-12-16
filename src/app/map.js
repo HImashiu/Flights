@@ -297,6 +297,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
   for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu','#xview']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
+  // a badge that belongs on the route may sit on the route's own line (marked .rt), never on a pin or a label
+  const freeOn=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>!b.rt&&hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
@@ -334,22 +336,29 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
       if(H.mode==='metro'){const N=H.R.N,xy=i=>scr(N.st[i].lon,N.st[i].lat),pcs=[];let at=P[k-1];
-        for(const r of H.R.rides){const q=r.stops.map(xy);pcs.push({walk:1,pts:[at,q[0]]},{col:N.lines[r.line].col||'#475569',pts:q,ln:N.lines[r.line].n,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]});at=q[q.length-1]}
+        for(const r of H.R.rides){const q=r.stops.map(xy);pcs.push({walk:1,pts:[at,q[0]]},{col:lineInk(N.lines[r.line].col||'#475569'),pts:q,ln:N.lines[r.line].n,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]});at=q[q.length-1]}
         pcs.push({walk:1,pts:[at,P[k]]});HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
       const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
-    for(const Q of HOP)for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;placed.push([x-5,y-5,x+5,y+5])}}
+    for(const Q of HOP)for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}
     quiet=P.length>1;
     if(P.length>1){const line=(d,col,walk,w)=>`<path d="${d}" stroke="#fff" stroke-width="${w+4}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${walk?'stroke-dasharray="0.1 6.5"':''}/>`;
-      for(let k=1;k<P.length;k++){if(HPC[k-1]){for(const pc of HPC[k-1])svg+=line(pathD(pc.pts),pc.walk?dc.color:pc.col,pc.walk,pc.walk?3.2:4.6);continue}
+      for(let k=1;k<P.length;k++){if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);if(!pc.walk)svg+=`<path d="${d}" stroke="#1E1E24" stroke-opacity=".28" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;svg+=line(d,pc.walk?dc.color:pc.col,pc.walk,pc.walk?3.4:6)}continue}
         svg+=line(pathD(HOP[k-1]),dc.color,HW[k-1],HW[k-1]?3.2:3.4)}
       for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
-        svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;
+        svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#fff" stroke="${pc.col}" stroke-width="3.5"/>`;placed.push([x-8,y-8,x+8,y+8]);
         const n=String(s.n||'').replace(/\s*(Station|駅|站)$/i,''),w=n.length*6.4+20;if(!n||!on(x,y))continue;
+        // the stop itself already says "Akihabara": the station beside it needs no second label
+        if(ds.some((i,k)=>i.title.toLowerCase().includes(n.toLowerCase())&&Math.hypot(P[k][0]-x,P[k][1]-y)<90))continue;
         // beside the ring where there is room (right, left, below, above): the ride's own line usually runs through one side
         const opts=[[x+10+w/2,y,[x+10,y-11,x+10+w,y+11]],[x-10-w/2,y,[x-10-w,y-11,x-10,y+11]],[x,y+20,[x-w/2,y+9,x+w/2,y+31]],[x,y-20,[x-w/2,y-31,x+w/2,y-9]]],o=opts.find(o=>free(o[2])&&o[2][0]>0&&o[2][2]<W);
         if(!o)continue;placed.push(o[2]);html+=`<span class="rpill rst" style="left:${o[0]}px;top:${o[1]}px">${esc(n)}</span>`}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90)continue;const Q=HOP[k-1],mid=polyAt(Q,.5),mx=mid[0],my=mid[1];
-        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<90||!on(mx,my))continue;const r=[mx-46,my-12,mx+46,my+12];if(!free(r))continue;placed.push(r);
+      // each ride carries a badge with its line in its colour and its minutes, as transit apps do; set where the ride has room
+      const lshort=n=>String(n||'').replace(/\s*(Line|Metro Line|線|号线|線路)$/i,'').trim();
+      for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln&&pc.pts.length>1){const t=`${lshort(pc.ln)} · ${durTxt(Math.round(pc.min))}`,w=t.length*6.2+30;
+        for(const [f,dy] of [[.5,0],[.35,0],[.65,0],[.5,-20],[.5,20],[.3,-20],[.7,20],[.3,20],[.7,-20]]){const [mx,my0]=polyAt(pc.pts,f),my=my0+dy,r=[mx-w/2,my-12,mx+w/2,my+12];if(!on(mx,my)||!freeOn(r))continue;placed.push(r);
+          html+=`<span class="rpill" style="left:${mx}px;top:${my}px"><i class="rlc" style="--lc:${pc.col}"></i>${esc(t)}</span>`;break}}
+      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||HM[k-1].mode==='metro')continue;const Q=HOP[k-1],mid=polyAt(Q,.5),mx=mid[0],my=mid[1];
+        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<90||!on(mx,my))continue;const r=[mx-46,my-12,mx+46,my+12];if(!freeOn(r))continue;placed.push(r);
         const H=HM[k-1],walk=HW[k-1],min=H.mode==='metro'?H.min:walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
         const rd=H.mode==='metro'?H.R.rides.map(r=>`<i class="rlc" style="--lc:${H.R.N.lines[r.line].col||'#475569'}"></i>${esc(H.R.N.lines[r.line].n)}`).join(' '):'';
         html+=`<span class="rpill" style="left:${mx}px;top:${my}px">${rd?rd+' · ':ic(hopIcon(H.mode),11,2.3)}${durTxt(min)}${H.mode==='metro'?'':' · '+(kk<10?kk.toFixed(1):Math.round(kk))+' km'}</span>`}}
@@ -526,12 +535,15 @@ function metroInit(){const m=MAP.ml;if(!m||METRO)return;METRO={};
     m.addLayer({id:'metro-st',type:'circle',source:'metrost',minzoom:12.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],12.5,2,16,5],'circle-color':'#fff','circle-stroke-color':'#1E1E24','circle-stroke-width':1.2}},before);
     m.addLayer({id:'metro-st-label',type:'symbol',source:'metrost',minzoom:14,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':10,'text-offset':[0,.9],'text-anchor':'top','text-padding':6,'text-optional':true},paint:{'text-color':'#374151','text-halo-color':'#fff','text-halo-width':1.3}});
     metroShow();drawMap()}).catch(()=>{METRO=null})}
-// while a day's route is on the map the city's whole network steps back, faint and without its stations, so the rides of the day
-// (drawn over it in their own colours) read like a directions view
+// a line's own colour, deepened when it is a pale grey (Tokyo's silver Hibiya line) that on the light map would read as a road;
+// coloured lines keep their colour, the dark edge under every ride keeps the light ones readable
+function lineInk(c){const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return c;const n=parseInt(m[1],16),r=n>>16,g=n>>8&255,b=n&255;
+  if((.2126*r+.7152*g+.0722*b)/255<.55||Math.max(r,g,b)-Math.min(r,g,b)>40)return c;const k=.68,h=v=>Math.round(v*k).toString(16).padStart(2,'0');return '#'+h(r)+h(g)+h(b)}
+// while a day's route is on the map the rest of the city's network is hidden, as in a directions view: only the day's rides show,
+// drawn over the map in their own colours
 const METROP=['interpolate',['linear'],['zoom'],9,.45,12,.9];
 function metroQuiet(q){const m=MAP.ml;if(!m||!m.getLayer('metro')||MAP.mq===q)return;MAP.mq=q;
-  m.setPaintProperty('metro','line-opacity',q?.16:METROP);m.setPaintProperty('metro-case','line-opacity',q?.4:1);
-  ['metro-st','metro-st-label'].forEach(id=>m.setLayoutProperty(id,'visibility',q||LAYERS.metro===false?'none':'visible'))}
+  METROL.forEach(id=>m.setLayoutProperty(id,'visibility',q||LAYERS.metro===false?'none':'visible'))}
 function metroShow(){const m=MAP.ml;if(!m||!m.getLayer('metro'))return;MAP.mq=null;const v=LAYERS.metro===false?'none':'visible';METROL.forEach(id=>m.setLayoutProperty(id,'visibility',v))}
 // near a city with trains: what a ride and a pass cost there, one tap from the details
 const METRON={tokyo:'Tokyo',osaka:'Osaka',kyoto:'Kyoto',shanghai:'Shanghai',shenzhen:'Shenzhen',hongkong:'Hong Kong'};
