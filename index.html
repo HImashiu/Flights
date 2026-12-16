@@ -3655,8 +3655,6 @@ function gameStyle(){const ph=innerWidth<=820;
   L.push({id:'green',type:'fill',source:'o','source-layer':'park',paint:{'fill-color':MS.green}});
   L.push({id:'landcover',type:'fill',source:'o','source-layer':'landcover',filter:['match',['get','class'],['grass','wood','forest','farmland'],true,false],paint:{'fill-color':MS.green,'fill-opacity':['match',['get','class'],'farmland',.45,1]}});
   L.push({id:'landuse-park',type:'fill',source:'o','source-layer':'landuse',filter:['match',['get','class'],['park','cemetery','pitch','stadium','grass','garden','golf_course','playground'],true,false],paint:{'fill-color':MS.green}});
-  L.push({id:'trees',type:'fill',source:'o','source-layer':'park',minzoom:12,paint:{'fill-pattern':'trees'}});
-  L.push({id:'trees-wood',type:'fill',source:'o','source-layer':'landcover',minzoom:12,filter:['match',['get','class'],['wood','forest'],true,false],paint:{'fill-pattern':'trees'}});
   // water: a white beach line drawn first, then the water on top leaves its outer half showing
   L.push({id:'beach',type:'line',source:'o','source-layer':'water',paint:{'line-color':MS.beach,'line-width':['interpolate',['linear'],['zoom'],4,4,10,8,16,14]},layout:{'line-join':'round'}});
   L.push({id:'river-beach',type:'line',source:'o','source-layer':'waterway',minzoom:8,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':MS.beach,'line-width':['interpolate',['exponential',1.5],['zoom'],8,3,14,10,18,40]}});
@@ -3913,7 +3911,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='5dee25455b0c';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='424579464168';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
