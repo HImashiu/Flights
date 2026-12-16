@@ -177,7 +177,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
 // the day as a timeline, after Tripsy and Wanderlog: time on the left, a coloured circle per kind on one line,
 // flights and trains as tickets, stays as a booking, everything else a plain row with its photo; walks and rides sit on the line between
 function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));
-  const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;let h=(d0?dayFixB(d0):'')+'<div class="tl">',prev=null,ride=null;
+  const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;let h=(d0?dayTools(d0):'')+'<div class="tl">',prev=null,ride=null;
   const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
     if(prev){if(ride)h+=hop('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'');

@@ -428,3 +428,9 @@ everything pending".
   7 Jul; "up to 14 days ahead"; "3-5 days ahead" → the earliest; "2-4 weeks" → 28 days; Ghibli's "the 10th for the following
   month"), with the sale hour, and undated otherwise. Notes that say booking is not needed are skipped. Ticking it marks the stop
   booked, like the trains; the calendar file picks them up too (`gBookBy`, `bookTodos`).
+- Day, "Shortest order −N km": the sights between two fixed points of a day (meals, trains, flights, the hotel, and anything
+  from 17:00, which is chosen for the hour) are tried in every order (up to 7) and the shortest wins; each keeps the slot times
+  the day already had, no earlier than the stop before ends plus the way there. Shown only when it saves at least 1 km and a
+  fifth of the way; one tap, undoable (`dayOrder`, `dayReorder`). Test: Senso-ji, Meiji Jingu, Ueno, Shibuya → 26.1 km becomes
+  11.8. It sits on one wrapping row with "Make room to get between stops" (`.dtools`).
+- Phone: the travel line before a train or flight ran off the screen ("…Toei Ōedo Li"); it now wraps like the others.

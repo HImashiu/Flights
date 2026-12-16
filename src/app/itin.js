@@ -235,6 +235,28 @@ function dayShort(d){const L=dayRun(d),out=[];for(let k=1;k<L.length;k++){const 
 function daySpace(d){const L=dayRun(d);let n=0;change(()=>{for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];if(dayFixed(b)||a.kind==='stay')continue;const hp=dtHop(a,b);
   const need=Math.ceil((toMin(a.t)+(a.dur||60)+(hp?hp.min:0))/5)*5;if(toMin(b.t)<need&&(hp||toMin(b.t)<toMin(a.t)+(a.dur||60))){b.t=toHHMM(Math.min(need,H1-(b.dur||15)));n++}}},{text:'spaced Day '+d+' by the time to get between stops'});
   toast(n?n+' stop'+(n>1?'s':'')+' moved later to make room to get there':'Every stop already has time to get there',true)}
+// the shortest order for a day's sights: meals, trains, flights, the hotel and anything from 17:00 stay where they are; the sights between two of
+// them are tried in every order (up to 7) and the shortest walk wins. Each keeps the slot times the day already had, in order,
+// starting no earlier than the stop before it ends plus the way there.
+const dayMov=i=>!dayFixed(i)&&i.kind!=='food'&&i.lat!=null&&toMin(i.t)<17*60;  // evening stops (night views, markets, shows) are chosen for the hour
+function dayPath(L){let s=0;for(let k=1;k<L.length;k++)s+=km(L[k-1],L[k]);return s}
+function dayPerm(a){if(a.length<=1)return [a];const out=[];a.forEach((x,k)=>{for(const r of dayPerm(a.filter((_,j)=>j!==k)))out.push([x,...r])});return out}
+function dayOrder(d){const L=dayRun(d).filter(i=>i.lat!=null||dayFixed(i));const segs=[];let cur=[],prev=null;
+  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:i});cur=[];prev=i.lat!=null?i:prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
+  let was=0,now=0;const plan=[];
+  for(const g of segs){const ends=x=>[g.a,...x,g.b].filter(Boolean),c0=dayPath(ends(g.L));let best=g.L,bc=c0;
+    if(g.L.length>=2&&g.L.length<=7)for(const p of dayPerm(g.L)){const c=dayPath(ends(p));if(c<bc-.05){bc=c;best=p}}
+    was+=c0;now+=bc;if(best!==g.L)plan.push({old:g.L,best})}
+  return {was,now,plan}}
+function dayReorder(d){const o=dayOrder(d);if(!o.plan.length)return;
+  change(()=>{for(const g of o.plan){const slots=g.old.map(i=>toMin(i.t)).sort((a,b)=>a-b);let end=null,prev=null;
+    g.best.forEach((i,k)=>{let t=slots[k];if(end!=null)t=Math.max(t,Math.ceil((end+(prev?gapMin(prev,i):0))/5)*5);i.t=toHHMM(Math.min(t,H1-(i.dur||15)));end=toMin(i.t)+(i.dur||60);prev=i})}},
+    {text:'put Day '+d+' in the shortest order'});
+  toast('Shorter by '+(o.was-o.now).toFixed(1)+' km between stops',true)}
+// shown only when it saves at least a kilometre and a fifth of the way
+const dayOrderB=d=>{const o=dayOrder(d),s=o.was-o.now;return o.plan.length&&s>=1&&s>=o.was*.2?`<button class="ghostb dfix dord" data-act="dorder" data-d="${d}">${ic('route',14,2.2)}Shortest order<small>−${s.toFixed(1)} km</small></button>`:''};
+// the day's two repairs on one row: make room between stops, and the shortest order
+const dayTools=d=>{const h=dayFixB(d)+dayOrderB(d);return h?`<div class="dtools">${h}</div>`:''};
 const dayFixB=d=>{const s=dayShort(d);return s.length?`<button class="ghostb dfix" data-act="dspace" data-d="${d}">${ic('clock',14,2.2)}Make room to get between stops<small>${s.length}</small></button>`:''};
 // when a train or flight gets in, in the local time where it lands
 // When a flight or train arrives, in the local time where it arrives: e counts minutes from midnight of the day it left,
@@ -284,7 +306,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep}
-  return `${PL||d==null?'':dayFixB(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
+  return `${PL||d==null?'':dayTools(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dpw'))UI.dpsx=t.scrollLeft},true);
@@ -542,7 +564,7 @@ Object.assign(ACT,{
   cityx:t=>{const c=cityById(t.dataset.id);const s=cityStarts()[c.id];if(cityRemove(c,s,Math.max(1,c.nights))){render();toast('Removed '+c.name.split(' · ')[0]+' · its days are open',true)}},
   rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
-  dspace:t=>daySpace(+t.dataset.d),
+  dspace:t=>daySpace(+t.dataset.d),dorder:t=>dayReorder(+t.dataset.d),
   putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id];if(!i.t)i.t=freeSlot(d,i.dur,i.id)},{text:'put '+i.title+' on Day '+d})},
   clearday:t=>{const d=+t.dataset.d,its=dayClearable(d);if(!its.length)return;const gone=new Set(its.filter(tplBlank)),kept=its.filter(i=>!gone.has(i));
     change(()=>{T.items=T.items.filter(i=>!gone.has(i));for(const i of kept){i.dOff=null;i.t=null}},{text:'cleared Day '+d});
