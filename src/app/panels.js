@@ -401,8 +401,12 @@ async function placeSearch(q,c){const run=async(g,lim)=>{const j=await wiki({act
   let all=await run(pre,40).catch(()=>null);if(!all||!all.length)all=await run(w,40);
   const seen=new Set();return [...await near,...all].filter(p=>!seen.has(p.pageid)&&seen.add(p.pageid))}
 let wt=0,wn=0;LIVE.place=inp=>{const sv=$('#psaved');if(sv)sv.innerHTML=placeSaved();clearTimeout(wt);wt=setTimeout(async()=>{const f=UI.form,q=f.q||'';if(q.trim().length<2)return;const n=++wn;
-  try{const r=await placeSearch(q,cityById(f.city));if(n!==wn||UI.form!==f)return;f.res=placeFilter(r);f.near=false;f.err=null;f.pick=null;placeFill()}
-  catch(e){if(n!==wn)return;f.err='Wikipedia did not answer. You can still add it by hand below.'}
+  // the city guide's places first (typos, Chinese and Japanese names, "ramen"), with their prices and notes; Wikipedia after
+  const c=cityById(f.city),gm=typeof fSearch==='function'&&GD?fSearch(q).map(x=>x.p).filter(p=>!c||c.lat==null||km(c,gLL(p))<60).slice(0,6):[],
+    gr=gm.map((p,k)=>({pageid:-(k+1),gp:p.id,gk:p.k,title:p.n,description:p.y||'',extract:p.y||'',thumbnail:p.img?{source:gImg(p.img,250)}:null,coordinates:[{lat:p.ll[0],lon:p.ll[1]}]})),
+    seen=new Set(gm.map(p=>fNorm(p.n)));
+  try{const r=await placeSearch(q,c);if(n!==wn||UI.form!==f)return;f.res=[...gr,...placeFilter(r).filter(p=>!seen.has(fNorm(p.title)))];f.near=gr.length?'mix':false;f.err=null;f.pick=null;placeFill()}
+  catch(e){if(n!==wn)return;if(gr.length){f.res=gr;f.near='mix';f.err=null}else f.err='Wikipedia did not answer. You can still add it by hand below.'}
   const el=$('#placeres');if(el)el.innerHTML=placeResults()},450)};
 function placeKind(p){const t=((p.description||'')+' '+(p.extract||'').slice(0,160)+' '+p.title).toLowerCase();return /market|street|shopping|mall|bazaar|road\b/.test(t)?'shop':/restaurant|cuisine|food|dish|tea house/.test(t)?'food':/park|garden|lake|mountain|river|bamboo|walk/.test(t)?'walk':'place'}
 // only places: no disambiguation pages, and when enough results have a spot on the map, only those
@@ -413,11 +417,11 @@ function placeFilter(arr){const [a,b,c,d]=placeBox(),cn=new Set(T.cities.map(x=>
 async function placeFill(){const f=UI.form;const need=(f.res||[]).filter(p=>!p.thumbnail).slice(0,4);for(const p of need){const q={t:p.title,img:''};await exGal(q);if(q.g&&q.g[0])p.thumbnail={source:q.g[0].u}}
   if(need.some(p=>p.thumbnail)&&UI.panel==='place'&&UI.form===f&&!f.pick&&!f.hand){const el=$('#placeres');if(el)el.innerHTML=placeResults()}}
 function placeDist(p,c){if(!p.coordinates||!c||c.lat==null)return '';const k=km(c,{lat:p.coordinates[0].lat,lon:p.coordinates[0].lon});return k<1?Math.round(k*1000)+' m from the centre':k<100?k.toFixed(k<10?1:0)+' km from the centre':Math.round(k)+' km away'}
-function placeTile(p,sz){return p.thumbnail?`<img class="ptile" src="${esc(p.thumbnail.source)}" alt="" loading="lazy" onerror="exRetry(this)">`:(K=>`<span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(K.icon,sz||20,1.8)}</span>`)(KIND[placeKind(p)]||KIND.place)}
+function placeTile(p,sz){return p.thumbnail?`<img class="ptile" src="${esc(p.thumbnail.source)}" alt="" loading="lazy" onerror="exRetry(this)">`:(K=>`<span class="ptile none" style="background:${K.bg};color:${K.fg}">${ic(K.icon,sz||20,1.8)}</span>`)(KIND[p.gk?({food:'food',shop:'shop',hotel:'stay'}[p.gk]||'place'):placeKind(p)]||KIND.place)}
 function placeResults(){const f=UI.form;if(f.err)return `<div class="hint keep">${ic('info',13)}<span>${esc(f.err)}</span></div>`;if(!f.res)return f.loading?'<div class="k"><span class="shim">Looking for places nearby…</span></div>':'<div class="k" style="padding:14px 4px">Type a place in China or Japan.</div>';
   const c=cityById(f.city);const hand=f.q&&f.q.length>1?`<button class="phand" data-act="phand">${ic('pen',13,2.2)} Not here? Add “${esc(f.q)}” by hand</button>`:'';
   if(!f.res.length)return `<div class="empty">${ic('search',22)}<b>No places found</b>Try the English name.</div>`+hand;
-  return (f.near==='guide'?'<div class="sl">The best of '+esc((c||{}).name||'')+' · from the city guide</div>':f.near?'<div class="sl">Near the centre of '+esc((c||{}).name||'')+'</div>':ideasAll().length?'<div class="sl">On Wikipedia</div>':'')+'<div class="plist2">'+f.res.map(p=>{const ok=f.added&&f.added[p.pageid];const dd=placeDist(p,c);
+  return (f.near==='guide'?'<div class="sl">The best of '+esc((c||{}).name||'')+' · from the city guide</div>':f.near==='mix'?'<div class="sl">From the city guide first, then Wikipedia</div>':f.near?'<div class="sl">Near the centre of '+esc((c||{}).name||'')+'</div>':ideasAll().length?'<div class="sl">On Wikipedia</div>':'')+'<div class="plist2">'+f.res.map(p=>{const ok=f.added&&f.added[p.pageid];const dd=placeDist(p,c);
     return `<div class="pres2"><button class="prow" data-act="ppick" data-id="${p.pageid}">${placeTile(p)}<span class="ptx"><b>${esc(p.title)}</b><small>${esc(p.description?p.description.charAt(0).toUpperCase()+p.description.slice(1):(p.extract||'').slice(0,90))}</small>${dd?`<em>${dd}</em>`:''}</span></button><button class="pplus${ok?' ok':''}" data-act="pplus" data-id="${p.pageid}" aria-label="${ok?'Added':'Add '+esc(p.title)}">${ic(ok?'check':'plus',18,2.6)}</button></div>`}).join('')+'</div>'+hand}
 // what the three of us saved for this city and haven't put on a day: found by typing, narrowed by kind, put on the chosen day in one tap
 function placeSaved(){const f=UI.form,c=cityById(f.city),q=(f.q||'').trim().toLowerCase(),day=f.day?+f.day:null;
@@ -446,7 +450,10 @@ PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick
 function addFromWiki(p,o){const f=UI.form;o=o||{};const pr=parseAmt(o.price||'');const dm=String(o.dur||'').match(/(\d+(?:\.\d+)?)\s*h/);const mm=String(o.dur||'').match(/(\d+)\s*m/);
   const name=p?p.title:o.name;const it=newItem({gp:p&&p.gp||undefined,kind:p&&p.gk?({food:'food',shop:'shop',hotel:'stay'}[p.gk]||'place'):p?placeKind(p):/market|street|walk|bund|road/i.test(name)?'walk':'place',title:name,city:f.city,sub:p?(p.description||''):'',hours:o.hours||'',price:typeof pr==='number'?pr:pr&&pr.v,cur:pr&&pr.cur||'COP',dur:dm?Math.round(+dm[1]*60):mm?+mm[1]:120,t:o.t||null,
     lat:p&&p.coordinates?p.coordinates[0].lat:null,lon:p&&p.coordinates?p.coordinates[0].lon:null,wiki:p?(p.gp&&GD&&GD.P[p.gp]&&GD.P[p.gp].wt)||p.title:null,photos:p&&p.thumbnail?[p.thumbnail.source]:[]});
-  if(/free|gratis/i.test(o.price||''))it.price=0;placeOnDay(it,f.day?+f.day:null);if(!f.day)it.city=f.city;
+  if(/free|gratis/i.test(o.price||''))it.price=0;
+  // a place from the city guide brings the price read on its page, as when it is saved from Explore
+  const gg=p&&p.gp&&GD&&GD.P[p.gp];if((it.price==null||it.price==='')&&gg&&gg.pr!=null&&gg.pc&&!gg.pinc){it.price=gg.pr;it.cur=gg.pc;it.per='each'}
+  placeOnDay(it,f.day?+f.day:null);if(!f.day)it.city=f.city;
   change(()=>T.items.push(it),{text:'added '+name,ref:it.id});toast('Added '+name+(f.day?' to Day '+f.day:' to ideas'),true);return it}
 Object.assign(ACT,{psk:t=>{UI.form.sk=t.dataset.k;UI.form.sall=false;const sv=$('#psaved');if(sv)sv.innerHTML=placeSaved()},psall:()=>{UI.form.sall=true;const sv=$('#psaved');if(sv)sv.innerHTML=placeSaved()},
   ppick:t=>{UI.form.pick=t.dataset.id?+t.dataset.id:null;UI.form.hand=false;render();const b=$('#side .pbody');if(b)b.scrollTop=0},

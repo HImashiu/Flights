@@ -38,7 +38,9 @@ function fTok(t,x,last){const cjk=/[぀-ヿ㐀-鿿]/.test(t);if(cjk){if(x.lo.inc
   const syn=FSYN[t];if(syn&&syn.some(w=>x.n.includes(w)||x.cu.includes(w)))s=Math.max(s,6);else if(syn&&syn.some(w=>x.y.includes(w)))s=Math.max(s,3);
   if(!s&&t.length>=3&&x.yw.some(w=>last?w.startsWith(t):w===t))s=2;
   // a typo: one letter off in a word of four or more, two in a long one
-  if(!s&&t.length>=4){const m=t.length>=7?2:1;if(x.nw.some(w=>fLev(t,w,m)<=m||last&&w.length>t.length&&fLev(t,w.slice(0,t.length),m)<=m))s=6;else if(x.cu&&x.cu.split(' ').some(w=>fLev(t,w,m)<=m))s=4;if(s)fTok.fz=1}
+  if(!s&&t.length>=4){const m=t.length>=7?2:1;if(x.nw.some(w=>fLev(t,w,m)<=m))s=6;else if(x.cu&&x.cu.split(' ').some(w=>fLev(t,w,m)<=m))s=5;
+    // a near miss on the start of a longer word ranks last: "ramn" is ramen before it is Rainbow Bridge
+    else if(last&&x.nw.some(w=>w.length>t.length&&fLev(t,w.slice(0,t.length),m)<=m))s=2;if(s)fTok.fz=1}
   return s}
 // the day in view: its stops with a position, for "near" and for a one-tap add
 function fDay(){const d=UI.day,c=d&&cityOnDay(d);if(!c||c.travel)return null;return {d,c,stops:T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind))}}

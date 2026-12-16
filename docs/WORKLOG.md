@@ -471,3 +471,9 @@ everything pending".
   Beijing: Li Qun Roast Duck and Ziguangyuan.
 - Talk: a voice note was stored as "🎙 " plus the words, the one emoji in the app. It is now stored with a `voice` flag and
   drawn with the app's mic icon; older notes lose the emoji when drawn (the stored text is not rewritten).
+- Add → Place: typing searched only Wikipedia ("xiao long bao" in Shanghai offered the Free-Trade Zone and the Yangtze).
+  The city guide's places now come first through the header search's matcher (typos, Chinese and Japanese words, "ramen"),
+  then Wikipedia without repeats; if Wikipedia does not answer, the guide's places still show. A guide place added there
+  takes the kind and the price read on its page (Nanxiang: food, CNY 40 each), as when it is saved from Explore.
+- Search: a typo on the start of a longer word ranks below a typo on a whole word or a dish ("ramn" finds the ramen shops,
+  not Rainbow Bridge first).
