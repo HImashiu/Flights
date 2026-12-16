@@ -482,3 +482,7 @@ everything pending".
   only when its name matches. It placed Kogaryu (Amerikamura) and Gion Corner, both now on the map with a photo for Gion
   Corner. Its two Xi'an hits were other branches of the same roujiamo chains and were not kept. 15 added places stay off the
   map until a position is found: 4 in Chongqing, Omen Ginkakuji, 2 in Xi'an, 8 small restaurants in Zhangjiajie.
+- Photos from the Commons run, each checked: Gion Corner, Dongmen Old Street and COCO Park (Shenzhen), Tsukishima Monja
+  Street, the Muslim Quarter and Yongxingfang (Xi'an), plus Li Qun and Ziguangyuan (Beijing) earlier. Rejected: "南门口.jpg"
+  for Zhangjiajie's Nanmenkou, which is Changsha's. 80 of the 89 picks without a photo still have none: Commons has no
+  photo that clearly shows them (mostly small restaurants and bars).
