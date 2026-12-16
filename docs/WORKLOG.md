@@ -464,3 +464,8 @@ everything pending".
   Steamed Bun Res…", "20:35 HSBC Building, the Bund"); group rows keep their budget bars.
 - Sheet, flat lists ("to price", "to book", search, "Only mine"): rows came in the order they were saved, with a time and no
   day ("10:50 Nanxiang…" before "09:00 Senso-ji"). They are now in trip order and each says its day ("Tue 15 Jun · …").
+- `tools/guide/curate_photos.py`: finds a Wikimedia Commons photo for editors' picks that have none (89, mostly
+  restaurants and bars). A file counts only when its name names the place: the local name, or every distinctive English word
+  plus the city and the branch when the pick names one (a first run took a Pasadena supermarket for "Ralph's Bar" and another
+  mall's Quanjude for the Qianmen one; both dropped). Keeps the author for the credit line; one request every 3 s.
+  Beijing: Li Qun Roast Duck and Ziguangyuan.
