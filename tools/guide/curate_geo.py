@@ -79,5 +79,12 @@ for f in sorted(os.listdir(cur)):
         r = find(e, e.get('c') or d.get('city'))
         if r: e['ll'], e['llsrc'] = r; got += 1; print('  +', e['n'], r[0])
         else: miss += 1; print('  -', e['n'])
-    json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # the file may have been edited while we asked (prices added): read it again and add only the positions found
+    if got:
+        found = {(e.get('n'), e.get('grp')): (e['ll'], e['llsrc']) for e in d['picks'] if e.get('llsrc') and 'openstreetmap' in e['llsrc']}
+        d = json.load(open(p, encoding='utf-8'))
+        for e in d['picks']:
+            k = (e.get('n'), e.get('grp'))
+            if k in found and not e.get('ll'): e['ll'], e['llsrc'] = found[k]
+        json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f[:-5], 'found', got, 'still missing', miss)
