@@ -492,3 +492,5 @@ everything pending".
 - Phone: the calendar file of the plan was only in Trip settings, which phones hide, so the itinerary could not be exported
   there. It is now also in the Who's going sheet under Share the trip ("Calendar file"), and saving it says so.
 - Map: the tree pattern drawn over parks and woods when zoomed in (opaque grey-green circles) is gone; parks are plain green.
+- Map: the trip's own pins while Explore is open were faded, icon-less dots (a washed-out mauve circle); they are now small pins in
+  their full colour with their icon. Photo pins there are a little smaller instead of faded.
