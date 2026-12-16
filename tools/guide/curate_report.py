@@ -70,9 +70,11 @@ for f in sorted(glob.glob(os.path.join(here, 'curate', '*.json'))):
         for w, L in sorted(why.items(), key=lambda kv: -len(kv[1])):
             out.append(f"- {w[0].upper() + w[1:]}: {', '.join(L)}")
         out.append('')
-    fixes = []
+    fixes, seen = [], set()
     for e in d['picks']:
-        if e.get('pr') is None or not e.get('match'): continue
+        # a pick and a later price-only entry may both carry the price: one line a place
+        if e.get('pr') is None or not e.get('match') or e['match'] in seen: continue
+        seen.add(e['match'])
         o = OP.get(e['match'])
         if not o or o.get('pr') is None or (o.get('pr') == e['pr'] and o.get('pc') == e.get('pc')): continue
         fixes.append(f"- {NP.get(e['match'], o)['n']}: {money(o['pr'], o.get('pc'))} → **{money(e['pr'], e.get('pc'))}**"
