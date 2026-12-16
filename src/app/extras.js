@@ -101,7 +101,7 @@ function icsPlan(){const esc2=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).repl
       'LOCATION:'+esc2([i.addr||i.sub&&i.kind==='stay'&&i.sub,c&&c.name].filter(Boolean).join(', ')),...(i.lat!=null?['GEO:'+i.lat+';'+i.lon]:[]),
       'DESCRIPTION:'+esc2([i.sub,e?fmtN(e)+' '+(T.currency||'COP')+' each':'',i.link].filter(Boolean).join('\n')),'END:VEVENT'].join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//trip planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+esc2(T.name||'Trip'),...body,'END:VCALENDAR'].join('\r\n')}
-function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f===icsPlan?'trip-plan.ics':'booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f===icsPlan?'trip-plan.ics':'booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved '+a.download+' · open it to add it to your calendar')}
 
 // ---- my own limit: kept on this phone only; what would take me over it is marked for me ----
 const myMax=()=>+localStorage.getItem('mymax-'+ME)||0;

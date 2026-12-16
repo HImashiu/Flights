@@ -127,7 +127,8 @@ function renderScrub(W){const n=tripDays();if(W!=null&&!(W>0))W=bodyW()-32;const
     L+=`<i class="sln" style="${st}"><span${cut?` style="left:${(oa-d)*CW}px;right:${(e-oz)*CW}px"`:''}>${esc(lb(c,(oz-oa+1)*CW-(cut?6:0)))}</span></i>`;
     Lh+=`<i class="sln" style="${st}"><span${cut?` style="left:${(a-d)*CW}px;right:${(e-z)*CW}px"`:''}>${esc(lb(c,cut?(z-a+1)*CW:(e-d+1)*CW))}</span></i>`;d=e+1}
    h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(5px ${(n-e2)*CW+5}px 5px ${(s-1)*CW+5}px round 10px)">${Lh}</div>`}
-  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div>`;
+  // the whole trip has no window to drag: one covering every day took every touch, so on a phone the strip could not be swiped sideways
+  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div>${UI.scope==='trip'?'':`<div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div>`}</div>`;
   return W?`<div class="svp" data-fw="${W}">${h}</div>`:h}
 function svpFix(){$$('.svp').forEach(vp=>{const k=vp.querySelector('.strk');if(!k)return;const n=tripDays(),CW=k.offsetWidth/n,[s,len]=scrubWin();
   let x=UI.sxl==null?0:UI.sxl;const o=k.offsetLeft-16,a=o+(s-1)*CW,b=o+(s-1+len)*CW+32,vw=vp.clientWidth;if(a<x||b>x+vw)x=len*CW>vw?a:(a+b)/2-vw/2;vp.scrollLeft=x;UI.sxl=vp.scrollLeft})}

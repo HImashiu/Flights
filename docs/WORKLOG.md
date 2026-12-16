@@ -486,3 +486,8 @@ everything pending".
   Street, the Muslim Quarter and Yongxingfang (Xi'an), plus Li Qun and Ziguangyuan (Beijing) earlier. Rejected: "南门口.jpg"
   for Zhangjiajie's Nanmenkou, which is Changsha's. 83 of the 379 editor picks still have none: Commons has no
   photo that clearly shows them (mostly small restaurants and bars).
+- Phone, Plan → Trip: the day strip could not be swiped sideways. In the Trip view its drag window covered every day and took
+  every touch (`touch-action:none`). The whole trip now draws no window, as the desktop strip already did; a tap on a day still
+  opens it.
+- Phone: the calendar file of the plan was only in Trip settings, which phones hide, so the itinerary could not be exported
+  there. It is now also in the Who's going sheet under Share the trip ("Calendar file"), and saving it says so.
