@@ -1258,7 +1258,8 @@
    "pr": 180,
    "pc": "CNY",
    "ps": "https://travelchinaguide.com/attraction/shanghai/financial-center.htm",
-   "pn": "adult combo for the 94th, 97th and 100th floors (94th floor alone is 120)"
+   "pn": "adult combo for the 94th, 97th and 100th floors (94th floor alone is 120)",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1267,7 +1268,8 @@
    "pr": 160,
    "pc": "CNY",
    "ps": "https://www.travelchinaguide.com/attraction/shanghai/ocean-aquarium.htm",
-   "pn": "adult entry"
+   "pn": "adult entry",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1276,7 +1278,8 @@
    "pr": 100,
    "pc": "CNY",
    "ps": "https://travelchinaguide.com/attraction/shanghai/long-museum.htm",
-   "pn": "CNY 50 or 100 depending on the exhibition; some exhibitions are free"
+   "pn": "CNY 50 or 100 depending on the exhibition; some exhibitions are free",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1285,7 +1288,8 @@
    "pr": 0,
    "pc": "CNY",
    "ps": "https://hk.trip.com/guide/en/shanghai+museum.html",
-   "pn": "free permanent galleries, scan ID at turnstile"
+   "pn": "free permanent galleries, scan ID at turnstile",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1294,7 +1298,8 @@
    "pr": 10,
    "pc": "CNY",
    "ps": "https://chinaexplorertour.com/2025/blog/shanghai-longhua-temple-tickets-hours-tips-visitor-guide/",
-   "pn": "main halls; grounds free"
+   "pn": "main halls; grounds free",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1303,7 +1308,8 @@
    "pr": 45,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/shanghai-science-and-technology-museum-guide/",
-   "pn": "adult basic ticket; theatres extra"
+   "pn": "adult basic ticket; theatres extra",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1312,7 +1318,8 @@
    "pr": 60,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/?p=229817",
-   "pn": "full-price adult"
+   "pn": "full-price adult",
+   "c": "shanghai"
   },
   {
    "grp": "price",
@@ -1321,7 +1328,38 @@
    "pr": 0,
    "pc": "CNY",
    "ps": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250826/3a293fbf5c954b349fb1cd3ca790ca44.html",
-   "pn": "free general admission"
+   "pn": "free general admission",
+   "c": "shanghai"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-lost-heaven",
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://www.smartshanghai.com/venue/4594/Lost_Heaven_(Yanan_Lu)_shanghai",
+   "pn": "typical spend CNY 100-200 per person, one main and one drink (SmartShanghai editorial estimate, Yan'an Lu branch)",
+   "c": "shanghai"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-fu-1088",
+   "pr": 400,
+   "pc": "CNY",
+   "ps": "https://wanderlog.com/place/details/393418/fu-1088",
+   "pn": "minimum spend per person, excluding alcohol",
+   "c": "shanghai"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-yong-fu",
+   "pr": 800,
+   "pc": "CNY",
+   "ps": "https://www.thatsmags.com/shanghai/directory/1795177/yong-fu",
+   "pn": "RMB 800 per person (That's Shanghai listing, possibly dated)",
+   "c": "shanghai"
   }
  ],
  "drop": [

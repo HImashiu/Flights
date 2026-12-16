@@ -439,3 +439,10 @@ everything pending".
   Andaz); hotels rank lower unless the search asks for a hotel ("forbiden city": the palace, then the concert hall, then hotels).
 - Talk: "shared an Instagram link" (was "a Instagram"), older lines included; reading a shared link that gives no title no
   longer adds an empty "read the link" line to the feed (there were 15 of them).
+- Prices, second pass: two research passes over the 37 editor's picks still without a price (official pages, Japan Guide,
+  travelchinaguide, SmartShanghai, That's Shanghai, Michelin; no guesses). 15 found and added as price-only entries (Daci Temple
+  ¥30 since 2026, older blogs say free; Zhihua Temple ¥20; Sichuan opera ¥148 cheapest seat; Heming tea ¥20 a pot; Defachang
+  ¥100 the dumpling dinner; Fu 1088 ¥400 minimum spend; Yong Fu ¥800, possibly dated; Minoo Falls, Jiankou, Weiyang Palace,
+  Chengdu Museum, Kuixing Building and Eling Park free). Uobei's ¥105 is per plate and would read "a person", so it was not
+  used. 22 stay blank, mostly restaurants whose pages give only a price tier; `docs/overnight/places.md` lists them. Price
+  entries now carry their city, so the Osaka·Kyoto one is merged too.

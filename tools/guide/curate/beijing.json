@@ -1376,7 +1376,8 @@
    "pr": 40,
    "pc": "CNY",
    "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
-   "pn": "adult, peak Apr-Oct (off-peak 35); book up to 15 days ahead"
+   "pn": "adult, peak Apr-Oct (off-peak 35); book up to 15 days ahead",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1385,7 +1386,8 @@
    "pr": 45,
    "pc": "CNY",
    "ps": "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm",
-   "pn": "Changling, peak Apr-Oct (30 off-peak); Dingling 60 peak; combo 130 peak"
+   "pn": "Changling, peak Apr-Oct (30 off-peak); Dingling 60 peak; combo 130 peak",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1394,7 +1396,8 @@
    "pr": 40,
    "pc": "CNY",
    "ps": "https://www.travelchinaguide.com/attraction/beijing/prince_gong.htm",
-   "pn": "adult, peak (the 20 in the file looks old); closed Mondays; book via official WeChat"
+   "pn": "adult, peak (the 20 in the file looks old); closed Mondays; book via official WeChat",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1403,7 +1406,8 @@
    "pr": 418,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/china-attraction-tickets/beijing/universal-beijing-resort-tickets/",
-   "pn": "standard one-day ticket, lowest tier (tiers run 418 / 528 / 638 / 748 by season); dated calendar prices change"
+   "pn": "standard one-day ticket, lowest tier (tiers run 418 / 528 / 638 / 748 by season); dated calendar prices change",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1412,7 +1416,8 @@
    "pr": 90,
    "pc": "CNY",
    "ps": "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910087.html",
-   "pn": "adult observation deck"
+   "pn": "adult observation deck",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1421,7 +1426,8 @@
    "pr": 220,
    "pc": "CNY",
    "ps": "https://citiesinsider.com/country/china/beijing/cultural-performances/en",
-   "pn": "cheapest zone (zones 220-300; VIP 380-700), daily 19:30"
+   "pn": "cheapest zone (zones 220-300; VIP 380-700), daily 19:30",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1430,7 +1436,8 @@
    "pr": 15,
    "pc": "CNY",
    "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
-   "pn": "park-only entry, peak Apr-Oct (10 off-peak); halls need the 34 combo ticket"
+   "pn": "park-only entry, peak Apr-Oct (10 off-peak); halls need the 34 combo ticket",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1439,7 +1446,8 @@
    "pr": 179,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
-   "pn": "typical meal per person"
+   "pn": "typical meal per person",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1448,7 +1456,8 @@
    "pr": 145,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
-   "pn": "typical meal per person, Forbidden City branch (file says 200)"
+   "pn": "typical meal per person, Forbidden City branch (file says 200)",
+   "c": "beijing"
   },
   {
    "grp": "price",
@@ -1457,7 +1466,28 @@
    "pr": 500,
    "pc": "CNY",
    "ps": "https://www.trip.com/blog/beijing-dining",
-   "pn": "typical meal per person; page gives 300-500"
+   "pn": "typical meal per person; page gives 300-500",
+   "c": "beijing"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-jiankou-great-wall",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/travel-guide/visit-great-wall-cost",
+   "pn": "free, undeveloped (wild) section; round-trip transport CNY 30-60 per the same guide",
+   "c": "beijing"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-zhihua-temple",
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://tour-beijing.com/beijing_temples/zhihua_temple.php",
+   "pn": "ticket price CNY 20 (page does not say adult-only)",
+   "c": "beijing"
   }
  ],
  "drop": [

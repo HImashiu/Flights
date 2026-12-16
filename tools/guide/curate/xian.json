@@ -1309,7 +1309,8 @@
    "pr": 50,
    "pc": "CNY",
    "ps": "https://www.trip.com/blog/xian-travel/",
-   "pn": "Bell + Drum Tower combo; 30 each"
+   "pn": "Bell + Drum Tower combo; 30 each",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1318,7 +1319,8 @@
    "pr": 25,
    "pc": "CNY",
    "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
-   "pn": "adult entry"
+   "pn": "adult entry",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1327,7 +1329,8 @@
    "pr": 65,
    "pc": "CNY",
    "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
-   "pn": "Dec-Feb; 90 Mar-Nov"
+   "pn": "Dec-Feb; 90 Mar-Nov",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1336,7 +1339,8 @@
    "pr": 122,
    "pc": "CNY",
    "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
-   "pn": "Mar-Nov; 82 Dec-Feb"
+   "pn": "Mar-Nov; 82 Dec-Feb",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1345,7 +1349,8 @@
    "pr": 0,
    "pc": "CNY",
    "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
-   "pn": "free with passport reservation; climbing extra"
+   "pn": "free with passport reservation; climbing extra",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1354,7 +1359,8 @@
    "pr": 0,
    "pc": "CNY",
    "ps": "https://www.trip.com/blog/xian-travel/",
-   "pn": "free with reservation (existing 30 was wrong)"
+   "pn": "free with reservation (existing 30 was wrong)",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1363,7 +1369,8 @@
    "pr": 85,
    "pc": "CNY",
    "ps": "https://www.travelchinaguide.com/attraction/shaanxi/xian/stone_stele/",
-   "pn": "existing 60 outdated"
+   "pn": "existing 60 outdated",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1372,7 +1379,8 @@
    "pr": 54,
    "pc": "CNY",
    "ps": "https://www.trip.com/blog/xian-travel/",
-   "pn": "adult entry; bike 45 per 3h"
+   "pn": "adult entry; bike 45 per 3h",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1381,7 +1389,8 @@
    "pr": 120,
    "pc": "CNY",
    "ps": "https://www.trip.com/blog/xian-travel/",
-   "pn": "adult"
+   "pn": "adult",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1390,7 +1399,8 @@
    "pr": 50,
    "pc": "CNY",
    "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
-   "pn": "temple entry; climb extra (existing 30 unclear)"
+   "pn": "temple entry; climb extra (existing 30 unclear)",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1399,7 +1409,8 @@
    "pr": 35,
    "pc": "CNY",
    "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
-   "pn": "paomo 35-50 per bowl"
+   "pn": "paomo 35-50 per bowl",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1408,7 +1419,8 @@
    "pr": 6,
    "pc": "CNY",
    "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
-   "pn": "average spend 6-10"
+   "pn": "average spend 6-10",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1417,7 +1429,8 @@
    "pr": 10,
    "pc": "CNY",
    "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
-   "pn": "average spend 10-20"
+   "pn": "average spend 10-20",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1426,7 +1439,8 @@
    "pr": 20,
    "pc": "CNY",
    "ps": "https://www.trip.com/blog/xian-travel/",
-   "pn": "guan tang bao 20-30 per steamer"
+   "pn": "guan tang bao 20-30 per steamer",
+   "c": "xian"
   },
   {
    "grp": "price",
@@ -1435,7 +1449,28 @@
    "pr": 10,
    "pc": "CNY",
    "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
-   "pn": "zenggao about 10; roujiamo 10-15"
+   "pn": "zenggao about 10; roujiamo 10-15",
+   "c": "xian"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-weiyang-palace",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/shaanxi/xian/weiyang-palace-site.htm",
+   "pn": "free of charge",
+   "c": "xian"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-defachang",
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/cityguides/xian/dumpling-dinner.htm",
+   "pn": "average cost per person CNY 100-120 for the dumpling dinner (other sources report much higher bills for banquet sets)",
+   "c": "xian"
   }
  ],
  "drop": [

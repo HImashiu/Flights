@@ -83,7 +83,8 @@ for f in sorted(glob.glob(os.path.join(here, 'curate', '*.json'))):
     kind = lambda e: NP.get(e.get('match'), {}).get('k') or e.get('k') or ''
     # streets, markets, districts and bar areas have no ticket: what you spend there is up to you, so they are listed apart
     walk = lambda e: e['grp'] in ('shop', 'night') or kind(e) in ('area', 'street', 'walk', 'shop', 'market', 'district') or re.search(r'street|alley|road|market|lane|bars|district|square|park at night', nm(e), re.I)
-    miss = [e for e in picks if e.get('pr') is None and kind(e) != 'hotel']
+    later = {e['match'] for e in d['picks'] if e.get('grp') == 'price' and e.get('pr') is not None}  # priced in a second pass
+    miss = [e for e in picks if e.get('pr') is None and kind(e) != 'hotel' and e.get('match') not in later and (NP.get(e.get('match')) or by_name(e, e.get('c') or city) or {}).get('pr') is None]
     open_ = [nm(e) for e in miss if walk(e)]; miss = [nm(e) for e in miss if not walk(e)]
     if miss:
         out += ['**Still no price** (no reliable ticket or meal price found, left blank)', '', '- ' + ', '.join(miss), '']

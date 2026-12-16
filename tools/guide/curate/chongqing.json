@@ -1311,7 +1311,8 @@
    "pr": 125,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/",
-   "pn": "adult combo with shuttle and elevator, official price"
+   "pn": "adult combo with shuttle and elevator, official price",
+   "c": "chongqing"
   },
   {
    "grp": "price",
@@ -1320,7 +1321,8 @@
    "pr": 50,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fairy-mountain-national-forest-park-tickets/",
-   "pn": "adult 1-day ticket, official price (input said 0)"
+   "pn": "adult 1-day ticket, official price (input said 0)",
+   "c": "chongqing"
   },
   {
    "grp": "price",
@@ -1329,7 +1331,8 @@
    "pr": 200,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-happy-valley-tickets/",
-   "pn": "adult 1-day ticket, official price (Trip.com CNY 190)"
+   "pn": "adult 1-day ticket, official price (Trip.com CNY 190)",
+   "c": "chongqing"
   },
   {
    "grp": "price",
@@ -1338,7 +1341,28 @@
    "pr": 20,
    "pc": "CNY",
    "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-zoo-tickets/",
-   "pn": "adult 1-day ticket, official price (giant pandas)"
+   "pn": "adult 1-day ticket, official price (giant pandas)",
+   "c": "chongqing"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chongqing-kuixing-building",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://intotravelchina.com/en/attractions/chongqing_attraction/kuixing_tower.html",
+   "pn": "free entry, open 24/7 per page",
+   "c": "chongqing"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chongqing-eling-park",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaeducationaltours.com/guide/chongqing-eling-park.htm",
+   "pn": "park entry free; about CNY 10 during special events such as the chrysanthemum show",
+   "c": "chongqing"
   }
  ],
  "drop": [
