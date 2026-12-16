@@ -31,8 +31,6 @@ function gameStyle(){const ph=innerWidth<=820;
   L.push({id:'green',type:'fill',source:'o','source-layer':'park',paint:{'fill-color':MS.green}});
   L.push({id:'landcover',type:'fill',source:'o','source-layer':'landcover',filter:['match',['get','class'],['grass','wood','forest','farmland'],true,false],paint:{'fill-color':MS.green,'fill-opacity':['match',['get','class'],'farmland',.45,1]}});
   L.push({id:'landuse-park',type:'fill',source:'o','source-layer':'landuse',filter:['match',['get','class'],['park','cemetery','pitch','stadium','grass','garden','golf_course','playground'],true,false],paint:{'fill-color':MS.green}});
-  L.push({id:'trees',type:'fill',source:'o','source-layer':'park',minzoom:12,paint:{'fill-pattern':'trees'}});
-  L.push({id:'trees-wood',type:'fill',source:'o','source-layer':'landcover',minzoom:12,filter:['match',['get','class'],['wood','forest'],true,false],paint:{'fill-pattern':'trees'}});
   // water: a white beach line drawn first, then the water on top leaves its outer half showing
   L.push({id:'beach',type:'line',source:'o','source-layer':'water',paint:{'line-color':MS.beach,'line-width':['interpolate',['linear'],['zoom'],4,4,10,8,16,14]},layout:{'line-join':'round'}});
   L.push({id:'river-beach',type:'line',source:'o','source-layer':'waterway',minzoom:8,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':MS.beach,'line-width':['interpolate',['exponential',1.5],['zoom'],8,3,14,10,18,40]}});
