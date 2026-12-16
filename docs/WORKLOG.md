@@ -501,3 +501,4 @@ everything pending".
   10 a city and asks which to make a Want. The Library folds every other place of the city by zone. Saved places keep their
   choice (on a day or voted = Must, else Want). The same place saved twice shows once, "Saved 2 times", with a button to keep
   one. Skips sync id by id (new test). Shared links fold into one line above the places when there are more than two.
+- Map: the tree pattern drawn over parks and woods when zoomed in (opaque grey-green circles) is gone; parks are plain green.
