@@ -434,3 +434,6 @@ everything pending".
   fifth of the way; one tap, undoable (`dayOrder`, `dayReorder`). Test: Senso-ji, Meiji Jingu, Ueno, Shibuya → 26.1 km becomes
   11.8. It sits on one wrapping row with "Make room to get between stops" (`.dtools`).
 - Phone: the travel line before a train or flight ran off the screen ("…Toei Ōedo Li"); it now wraps like the others.
+- Search: a near miss only counts when the words as typed find fewer than three places ("ramen" no longer lists Famen Temple
+  or a hostel called Rumeng); a typo is checked against the whole word as well as its start ("pnda" finds the panda bases, not
+  Andaz); hotels rank lower unless the search asks for a hotel ("forbiden city": the palace, then the concert hall, then hotels).

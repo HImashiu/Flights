@@ -38,18 +38,19 @@ function fTok(t,x,last){const cjk=/[぀-ヿ㐀-鿿]/.test(t);if(cjk){if(x.lo.inc
   const syn=FSYN[t];if(syn&&syn.some(w=>x.n.includes(w)||x.cu.includes(w)))s=Math.max(s,6);else if(syn&&syn.some(w=>x.y.includes(w)))s=Math.max(s,3);
   if(!s&&t.length>=3&&x.yw.some(w=>last?w.startsWith(t):w===t))s=2;
   // a typo: one letter off in a word of four or more, two in a long one
-  if(!s&&t.length>=4){const m=t.length>=7?2:1;if(x.nw.some(w=>fLev(t,last&&w.length>t.length?w.slice(0,t.length):w,m)<=m))s=6;else if(x.cu&&x.cu.split(' ').some(w=>fLev(t,w,m)<=m))s=4}
+  if(!s&&t.length>=4){const m=t.length>=7?2:1;if(x.nw.some(w=>fLev(t,w,m)<=m||last&&w.length>t.length&&fLev(t,w.slice(0,t.length),m)<=m))s=6;else if(x.cu&&x.cu.split(' ').some(w=>fLev(t,w,m)<=m))s=4;if(s)fTok.fz=1}
   return s}
 // the day in view: its stops with a position, for "near" and for a one-tap add
 function fDay(){const d=UI.day,c=d&&cityOnDay(d);if(!c||c.travel)return null;return {d,c,stops:T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind))}}
 function fNear(p,D){if(!D||!D.stops.length)return null;let b=null;for(const i of D.stops){const k=km(gLL(p),i);if(!b||k<b.k)b={k,i}}return b}
 function fSearch(q){if(!GD)return [];const toks=fNorm(q).split(' ').filter(Boolean);if(!toks.length)return [];const D=fDay();const out=[];
-  for(const p of GD.places){if(!p.ll)continue;const x=fIdx(p);let s=0,ok=true;
+  for(const p of GD.places){if(!p.ll)continue;const x=fIdx(p);let s=0,ok=true;fTok.fz=0;
     for(let i=0;i<toks.length;i++){const v=fTok(toks[i],x,i===toks.length-1);if(!v){ok=false;break}s+=v}
     if(!ok)continue;const c=GD.C[p.c],inTrip=c&&T.cities.some(t=>!t.travel&&km(t,gLL(p))<70);
-    s+=(p.ed?8:0)+(p.rk?Math.max(0,5-p.rk*.3):0)-(p.dm?6:0)+(inTrip?6:-12)-(p.k==='hotel'&&!toks.some(t=>FKIND[t]==='hotel')?5:0);const nr=fNear(p,D);if(nr&&nr.k<1.5)s+=4-nr.k*2;
-    out.push({p,s,nr})}
-  return out.sort((a,b)=>b.s-a.s).slice(0,40)}
+    s+=(p.ed?8:0)+(p.rk?Math.max(0,5-p.rk*.3):0)-(p.dm?6:0)+(inTrip?6:-12)-(p.k==='hotel'&&!toks.some(t=>FKIND[t]==='hotel')?9:0);const nr=fNear(p,D);if(nr&&nr.k<1.5)s+=4-nr.k*2;
+    out.push({p,s,nr,fz:fTok.fz})}
+  // a near miss ("famen" for "ramen") only counts when the words as typed find too little
+  const exact=out.filter(r=>!r.fz);return (exact.length>=3?exact:out).sort((a,b)=>b.s-a.s).slice(0,40)}
 // with nothing typed: the editors' best places around the day's stops that are not in the trip yet
 function fAround(){const D=fDay();if(!GD||!D||!D.stops.length)return null;const L=[];
   for(const p of GD.places){if(!p.ll||p.dm||p.k==='hotel'||gIn(p))continue;const nr=fNear(p,D);if(!nr||nr.k>1.2)continue;L.push({p,nr,s:(p.ed?10:0)+(p.rk?Math.max(0,6-p.rk*.4):0)+(p.sw?0:3)-nr.k*3})}
