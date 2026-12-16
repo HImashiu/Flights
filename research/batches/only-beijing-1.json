@@ -1,0 +1,389 @@
+[
+ {
+  "id": "only-beijing-01",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Mutianyu Great Wall toboggan",
+  "area": "Huairou",
+  "why": "Slide down a winding metal-track toboggan from a restored Ming-dynasty stretch of the Great Wall.",
+  "tip": "Chairlift up, toboggan down (combo ~140 yuan); go early on a weekday, wet days slow it",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-mutianyu-great-wall",
+   "name": "Mutianyu Great Wall",
+   "ll": [
+    40.43802,
+    116.5619
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Great_Wall_of_China_July_2006.JPG/500px-Great_Wall_of_China_July_2006.JPG",
+   "price": "wall entry only; chairlift up + toboggan down 140, cable car 100 one way / 140 return, shuttle 15 return",
+   "source": "https://www.trip.com/blog/mutianyu-great-wall"
+  }
+ },
+ {
+  "id": "only-beijing-02",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Lama Temple's sandalwood Maitreya",
+  "area": "Dongcheng (Yonghegong)",
+  "why": "Guinness-listed tallest statue carved from one piece of wood: an 18 m Buddha of Nepalese white sandalwood.",
+  "tip": "Entry ~25 yuan, opens 9am; no photos inside halls; free incense at the gate",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-lama-temple",
+   "name": "Lama Temple",
+   "ll": [
+    39.94694,
+    116.41111
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/65618-Beijing-Lama-Temple_%2828098480603%29.jpg/500px-65618-Beijing-Lama-Temple_%2828098480603%29.jpg",
+   "price": "adult",
+   "source": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en"
+  }
+ },
+ {
+  "id": "only-beijing-03",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Badaling Great Wall Station",
+  "area": "Yanqing",
+  "why": "Ride a bullet train to the world's deepest high-speed rail station, about 102 m under the Great Wall.",
+  "tip": "G trains from Beijing North/Qinghe; allow time for the long escalators up",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-badaling",
+   "name": "Badaling",
+   "ll": [
+    40.35417,
+    116.00694
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/GreatWall_Badaling.jpg/500px-GreatWall_Badaling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult, peak Apr-Oct (off-peak 35); book up to 15 days ahead",
+   "source": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en"
+  }
+ },
+ {
+  "id": "only-beijing-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Daxing Airport starfish terminal",
+  "area": "Daxing",
+  "why": "Zaha Hadid's starfish terminal, widely billed as the world's largest single-building airport terminal.",
+  "tip": "Daxing Airport Express from Caoqiao ~20 min; worth flying in or out this way",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Bird's Nest rooftop skywalk",
+  "area": "Olympic Park, Chaoyang",
+  "why": "Walk a 1 km route along the top rim of the steel-lattice 2008 Olympic stadium.",
+  "tip": "Full-view ticket ~100 yuan includes the roof walk; Line 8 Olympic Park",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Big Air Shougang ramp",
+  "area": "Shougang Park, Shijingshan",
+  "why": "Stand on the 2022 Olympic big-air ski ramp, built among the cooling towers of an old steelworks.",
+  "tip": "Book via 'AI Shang Shougang Park' mini program; park entry itself mostly free",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-shougang-park-and-big-air-shougang",
+   "name": "Shougang Park and Big Air Shougang",
+   "ll": [
+    39.91057,
+    116.14522
+   ],
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Big_Air_Shougang_(20220207093457).jpg?width=500",
+   "price": "park entry free; indoor viewing platform 68",
+   "source": "https://www.chinahighlights.com/beijing/attraction/shougang-park.htm"
+  }
+ },
+ {
+  "id": "only-beijing-07",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Record & thrill",
+  "name": "Shidu karst gorge bungee",
+  "area": "Fangshan",
+  "why": "Bungee from 48-55 m platforms over the Juma River in Beijing's limestone karst gorges.",
+  "tip": "~268-300 yuan incl. video; ~2 h from city; 08:30-16:30, rain can halt jumps",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Forbidden City",
+  "area": "Dongcheng",
+  "why": "UNESCO calls it the world's largest collection of preserved ancient wooden structures.",
+  "tip": "Book 7 days ahead, 8pm Beijing time, with passport; ~60 yuan; closed Mondays",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-forbidden-city",
+   "name": "Forbidden City",
+   "ll": [
+    39.91583,
+    116.39083
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/500px-The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+   "price": "adult, Apr-Oct peak (Nov-Mar 40); Treasure Gallery +10, Clock Gallery +10",
+   "source": "https://www.trip.com/guide/attraction/forbidden-city-tickets.html"
+  }
+ },
+ {
+  "id": "only-beijing-09",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Temple of Heaven park life",
+  "area": "Dongcheng",
+  "why": "Ming emperors prayed for harvests here; now locals do tai chi, sing and play cards at dawn.",
+  "tip": "Through ticket ~34 yuan; arrive 6-7am before heat and tour groups",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-temple-of-heaven",
+   "name": "Temple of Heaven",
+   "ll": [
+    39.8822,
+    116.4066
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/500px-Temple_of_Heaven_20160323_01.jpg",
+   "price": "combination ticket incl. Hall of Prayer, Echo Wall, Circular Mound, peak Apr-Oct (off-peak 28); park-only 15",
+   "source": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en"
+  }
+ },
+ {
+  "id": "only-beijing-10",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Summer Palace & Kunming Lake",
+  "area": "Haidian",
+  "why": "Imperial summer retreat: stroll the painted Long Corridor, then cross Kunming Lake by dragon boat.",
+  "tip": "Through ticket ~60 yuan in summer; enter North Gate, finish with a ferry ride",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-summer-palace",
+   "name": "Summer Palace",
+   "ll": [
+    39.9975,
+    116.2689
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/500px-Longevity_Hill_of_the_Summer_Palace.jpg",
+   "price": "gate ticket, peak Apr-Oct (off-peak 20); inner buildings cost extra",
+   "source": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en"
+  }
+ },
+ {
+  "id": "only-beijing-11",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Tiananmen flag-raising at dawn",
+  "area": "Tiananmen Square",
+  "why": "Watch the honour guard raise the national flag at sunrise on the world-famous square.",
+  "tip": "Book flag slot 1-9 days ahead on official platform, passport; July sunrise ~4:50am",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Chairman Mao Memorial Hall",
+  "area": "Tiananmen Square",
+  "why": "File past Mao Zedong's embalmed body lying in a crystal coffin.",
+  "tip": "Free; reserve ahead with passport; no bags or cameras; mornings only, check days",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-chairman-mao-memorial-hall",
+   "name": "Chairman Mao Memorial Hall",
+   "ll": [
+    39.90102,
+    116.39158
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mausol%C3%A9e_de_Mao.jpg/500px-Mausol%C3%A9e_de_Mao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Beijing/Central_Dongcheng"
+  }
+ },
+ {
+  "id": "only-beijing-13",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Drum Tower drumming",
+  "area": "Gulou, Dongcheng",
+  "why": "Drummers pound replica watch drums atop the tower that once kept time for the UNESCO Central Axis.",
+  "tip": "Shows roughly hourly from 9:30; buy the Bell + Drum Tower combo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Prince Gong's Mansion",
+  "area": "Shichahai, Xicheng",
+  "why": "Lavish Qing princely mansion first built for Heshen, the dynasty's most notoriously corrupt minister.",
+  "tip": "Book online ahead with passport; go at opening to beat tour groups",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-prince-gong-s-mansion-and-garden",
+   "name": "Prince Gong's Mansion and Garden",
+   "ll": [
+    39.93653,
+    116.37931
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/d/db/Gongwangfu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "price": "adult, peak (the 20 in the file looks old); closed Mondays; book via official WeChat",
+   "source": "https://www.travelchinaguide.com/attraction/beijing/prince_gong.htm"
+  }
+ },
+ {
+  "id": "only-beijing-15",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Old Summer Palace ruins",
+  "area": "Yuanmingyuan, Haidian",
+  "why": "Broken European-style marble palaces left after Anglo-French troops looted and burned them in 1860.",
+  "tip": "Lotus ponds peak in July; Xiyang Lou ruins need the through ticket",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-summer-palace",
+   "name": "Summer Palace",
+   "ll": [
+    39.9975,
+    116.2689
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/500px-Longevity_Hill_of_the_Summer_Palace.jpg",
+   "price": "gate ticket, peak Apr-Oct (off-peak 20); inner buildings cost extra",
+   "source": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en"
+  }
+ },
+ {
+  "id": "only-beijing-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Confucius Temple & Imperial Academy",
+  "area": "Guozijian, Dongcheng",
+  "why": "Stone steles carved with names of Ming-Qing imperial-exam graduates at the old imperial college.",
+  "tip": "Line 2/5 Yonghegong; easy pairing with Lama Temple and Wudaoying hutong",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-confucius-temple",
+   "name": "Confucius Temple",
+   "ll": [
+    39.94511,
+    116.40831
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/BeijingConfuciusTemple2.jpg/500px-BeijingConfuciusTemple2.jpg",
+   "price": "combined Confucius Temple + Guozijian ticket",
+   "source": "https://www.travelchinaguide.com/attraction/beijing/confucius.htm"
+  }
+ },
+ {
+  "id": "only-beijing-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Ancient Observatory",
+  "area": "Jianguomen, Dongcheng",
+  "why": "Qing bronze armillary spheres and globes, partly made with Jesuit help, sit atop a Ming city tower.",
+  "tip": "Small and quiet; 45 min is enough; next to Jianguomen subway",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-ancient-observatory",
+   "name": "Ancient Observatory",
+   "ll": [
+    39.9062,
+    116.42859
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Vm-4359-Beijing-Observatory-Guo-Shouking-statue.jpg/500px-Vm-4359-Beijing-Observatory-Guo-Shouking-statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥10",
+   "source": "https://en.wikivoyage.org/wiki/Beijing/Central_Dongcheng"
+  }
+ }
+]

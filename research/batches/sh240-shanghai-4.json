@@ -1,0 +1,456 @@
+[
+ {
+  "id": "sh240-places-060",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Zoo",
+  "area": "Changning",
+  "why": "Big, leafy and cheap; it has pandas.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-shanghai-zoo",
+   "name": "Shanghai Zoo",
+   "ll": [
+    31.1955,
+    121.3588
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Roter_Panda_0530.JPG/960px-Roter_Panda_0530.JPG",
+   "source": "https://en.wikipedia.org/wiki/Shanghai_Zoo"
+  }
+ },
+ {
+  "id": "sh240-places-061",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Happy Valley",
+  "area": "Songjiang",
+  "why": "Roller coasters.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-happy-valley",
+   "name": "Shanghai Happy Valley",
+   "ll": [
+    31.09832,
+    121.21378
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mega-Lite_-_Happy_Valley_Shanghai_1.jpg/500px-Mega-Lite_-_Happy_Valley_Shanghai_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥200",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Songjiang"
+  }
+ },
+ {
+  "id": "sh240-places-062",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Film Park",
+  "area": "Songjiang",
+  "why": "Old-Shanghai street sets and an AI immersive theatre. / Shanghai cinema since the 1900s.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-places-096"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-film-museum",
+   "name": "Shanghai Film Museum",
+   "ll": [
+    31.18821,
+    121.43357
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/201609_Headquater_of_Shanghai_Film_%28Group%29_Corporation.jpg/500px-201609_Headquater_of_Shanghai_Film_%28Group%29_Corporation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-063",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Century Park",
+  "area": "Pudong",
+  "why": "Pudong’s biggest park, with lakes and boats.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-century-park",
+   "name": "Century Park",
+   "ll": [
+    31.218,
+    121.5469
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Century_Park_Shanghai%2C_fishing.jpg/500px-Century_Park_Shanghai%2C_fishing.jpg"
+  }
+ },
+ {
+  "id": "sh240-places-064",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Fuxing Park",
+  "area": "Huangpu",
+  "why": "Tai chi, dancing and card games every morning. / Dawn ballroom dancing, tai chi, mahjong and choirs in a 1909 French-designed park",
+  "tip": "Arrive 6:30-8am; join in, locals are usually happy to teach",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-37"
+  ],
+  "catalogue": {
+   "id": "shanghai-fuxing-park",
+   "name": "Fuxing Park",
+   "ll": [
+    31.21899,
+    121.46416
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Fuxing_Park%2C_Shanghai.JPG/500px-Fuxing_Park%2C_Shanghai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-065",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "People’s Park",
+  "area": "Huangpu",
+  "why": "The weekend “marriage market” happens here.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-066",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Gongqing Forest Park",
+  "area": "Yangpu",
+  "why": "A real forest park by the river.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-gongqing-forest-park",
+   "name": "Gongqing Forest Park",
+   "ll": [
+    31.321,
+    121.546
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/%E5%85%B1%E9%9D%92%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD%EF%BC%8CGongqing_Forest_Park_-_panoramio_%282%29.jpg/500px-%E5%85%B1%E9%9D%92%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD%EF%BC%8CGongqing_Forest_Park_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥15, children under 1.2 metres free when accompanied by an adult. Activities inside the pa",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Yangpu"
+  }
+ },
+ {
+  "id": "sh240-places-067",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Botanical Garden",
+  "area": "Xuhui",
+  "why": "Bonsai garden and glasshouses.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-botanical-garden",
+   "name": "Shanghai Botanical Garden",
+   "ll": [
+    31.14778,
+    121.43806
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Podocarpus_macrophyllus_shbg.JPG/500px-Podocarpus_macrophyllus_shbg.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-068",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Guilin Park",
+  "area": "Xuhui",
+  "why": "A classical garden that smells of osmanthus in autumn.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-guilin-park",
+   "name": "Guilin Park",
+   "ll": [
+    31.16764,
+    121.41329
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Guilin_Gongyuan.jpg/500px-Guilin_Gongyuan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-069",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Chenshan Botanical Garden",
+  "area": "Songjiang",
+  "why": "A vast garden with a dramatic quarry garden.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-chenshan-botanical-garden",
+   "name": "Chenshan Botanical Garden",
+   "ll": [
+    31.079,
+    121.183
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Shanghai_Chenshan_Garden_-20150517-RM-173827.jpg/500px-Shanghai_Chenshan_Garden_-20150517-RM-173827.jpg",
+   "price": "full-price adult",
+   "source": "https://www.eastchinatrip.com/?p=229817"
+  }
+ },
+ {
+  "id": "sh240-places-070",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Expo Culture Park",
+  "area": "Pudong",
+  "why": "The new riverside park around the opera house.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-071",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Houtan Park",
+  "area": "Pudong",
+  "why": "A wetland park built for Expo 2010.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-072",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Gucun Park",
+  "area": "Baoshan",
+  "why": "The city’s top cherry-blossom park (Mar–Apr). / Cherry blossom tunnels (Mar–Apr).",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-27"
+  ],
+  "catalogue": {
+   "id": "shanghai-gucun-park",
+   "name": "Gucun Park",
+   "ll": [
+    31.34306,
+    121.37244
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%E6%9E%97%E6%B0%B4%E9%97%B4.jpg/500px-%E6%9E%97%E6%B0%B4%E9%97%B4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥20 (park entry fee), ¥70 (amusement park)",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Baoshan"
+  }
+ },
+ {
+  "id": "sh240-places-073",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Jing’an Sculpture Park",
+  "area": "Jing’an",
+  "why": "Outdoor sculpture next to the natural history museum.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-074",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "West Bund riverside",
+  "area": "Xuhui",
+  "why": "Kilometres of riverside paths and skateparks.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-west-bund-museum",
+   "name": "West Bund Museum",
+   "ll": [
+    31.173,
+    121.461
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/f9/West_Bund_Museum%2C_Shanghai%2C_Jun_2020.jpg"
+  }
+ },
+ {
+  "id": "sh240-places-075",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Yangpu Riverside",
+  "area": "Yangpu",
+  "why": "Old docks and waterworks turned into parkland. / Rusting cranes over the water.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-23"
+  ]
+ },
+ {
+  "id": "sh240-places-076",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Suzhou Creek waterfront",
+  "area": "Putuo / Jing’an",
+  "why": "A long, landscaped creekside walk.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-077",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "North Bund",
+  "area": "Hongkou",
+  "why": "A quieter riverside with skyline views. / The skyline from the river bend, with fewer people.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-08"
+  ],
+  "catalogue": {
+   "id": "shanghai-north-bund-and-shikumen-houses",
+   "name": "North Bund and Shikumen Houses",
+   "ll": [
+    31.252,
+    121.4939
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/The_North_Bund%2C_Hong_Kou%2C_SHANGHAI.jpg/500px-The_North_Bund%2C_Hong_Kou%2C_SHANGHAI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Hongkou"
+  }
+ },
+ {
+  "id": "sh240-places-078",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Lujiazui Binjiang Avenue",
+  "area": "Pudong",
+  "why": "The Pudong-side promenade, looking back at the Bund.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-lujiazui",
+   "name": "Lujiazui",
+   "ll": [
+    31.23916,
+    121.49804
+   ],
+   "img": "https://ak-d.tripcdn.com/images/100f1d000001enrubAD5E.jpg",
+   "price": "ticket · free, Trip.com",
+   "source": "https://sg.trip.com/travel-guide/attraction/shanghai/lujiazui-24302219/"
+  }
+ }
+]

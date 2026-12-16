@@ -390,8 +390,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44/MS);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}if(!free(r))continue;placed.push(r);html+=quiet?photoPin(its,x,y).replace('class="phm','class="phm dim'):photoPin(its,x,y)}}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
+    // a place's tier shows on its pin: Must ringed, Maybe faint, Skip not drawn
+    const tr=typeof isPlaceItem==='function'&&isPlaceItem(i)?tierOf(i):'';if(tr==='skip')continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5&&!quiet,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!quiet&&!free(r))continue;if(!quiet)placed.push(r);const K=KIND[i.kind]||KIND.other;
-    html+=`<span class="ipin tipx${big?' big':''}${quiet?' dim':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:12,2.4)}</span>`;
+    html+=`<span class="ipin tipx${big?' big':''}${quiet||tr==='maybe'?' dim':''}${tr==='must'?' must':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:12,2.4)}</span>`;
     if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}}

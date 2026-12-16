@@ -55,6 +55,7 @@ function dayExtras(d){return `<div class="dx">${dayExtras0(d)}</div>`}
 function dayExtras0(d){const ck=dayCheck(d),ow=onTheWay(d);let h=dayTiles(d);
   if(ck.length)h+=`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`;
   if(ow.length)h+=`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>wayChip(p,d,k<.15?'next door':Math.max(2,Math.round(k*14))+' min')).join('')}</div>`;
+  if(typeof plNearToday==='function')h+=plNearToday(d);
   return h}
 function wayChip(p,d,note){return `<button data-act="oyw" data-g="${p.id}" data-d="${d}" title="${esc(p.y)}">${dImg(p)?`<em style="background-image:url('${esc(gImg(dImg(p),120))}')"></em>`:`<em class="dwi">${ic((GK[p.k]||[])[1]||'sight',14)}</em>`}${esc(p.n)}${note?`<small>${esc(note)}</small>`:''}${ic('plus',12,2.6)}</button>`}
 // An empty day: what the city is known for, one tap to add, and the ways to find more. Nothing is added by itself.

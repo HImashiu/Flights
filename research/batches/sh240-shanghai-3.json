@@ -1,0 +1,435 @@
+[
+ {
+  "id": "sh240-places-040",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Long Museum West Bund",
+  "area": "Xuhui",
+  "why": "A private art museum built around an old coal hopper. / Runs a long partnership with the Centre Pompidou.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-places-042"
+  ],
+  "catalogue": {
+   "id": "shanghai-west-bund-museum",
+   "name": "West Bund Museum",
+   "ll": [
+    31.173,
+    121.461
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/f9/West_Bund_Museum%2C_Shanghai%2C_Jun_2020.jpg"
+  }
+ },
+ {
+  "id": "sh240-places-041",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Yuz Museum",
+  "area": "Xuhui",
+  "why": "Big-name contemporary shows in an old aircraft hangar.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-043",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Museum of Art Pudong (MAP)",
+  "area": "Pudong",
+  "why": "A Jean Nouvel museum facing the Bund.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-044",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Rockbund Art Museum",
+  "area": "Huangpu",
+  "why": "Contemporary art in an Art Deco building behind the Bund.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-045",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "M50",
+  "area": "Putuo",
+  "why": "A gallery district in old textile mills.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-m50-art-district",
+   "name": "M50 art district",
+   "ll": [
+    31.2475,
+    121.449
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/201703_M50_Creative_Park.jpg/500px-201703_M50_Creative_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Putuo"
+  }
+ },
+ {
+  "id": "sh240-places-046",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "1000 Trees",
+  "area": "Putuo",
+  "why": "Heatherwick’s terraced “hanging gardens” complex on Suzhou Creek. / The planted columns, best at dusk.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-10"
+  ]
+ },
+ {
+  "id": "sh240-places-047",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Urban Planning Exhibition Center",
+  "area": "Huangpu",
+  "why": "The city's planning museum. Its giant scale model was partly removed, so check what is on show.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-urban-planning-exhibition-center",
+   "name": "Shanghai Urban Planning Exhibition Center",
+   "ll": [
+    31.23337,
+    121.47048
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Shanghai_Urban_Planning_Exhibition_Center_at_night_2011-10-11_cropped.jpg/500px-Shanghai_Urban_Planning_Exhibition_Center_at_night_2011-10-11_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥30 for adults, ¥15 for students and children",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+  }
+ },
+ {
+  "id": "sh240-places-048",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Fosun Foundation",
+  "area": "Huangpu",
+  "why": "A gallery with a moving curtain façade near the Bund.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-049",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "1933 Laoyangfang",
+  "area": "Hongkou",
+  "why": "A former slaughterhouse full of concrete ramps. / Concrete stairs and bridges, Escher-style.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-09"
+  ]
+ },
+ {
+  "id": "sh240-places-050",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Library East",
+  "area": "Pudong",
+  "why": "A striking new library by Century Park. / Glass, light and stacked shelves.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-20"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-museum-east",
+   "name": "Shanghai Museum East",
+   "ll": [
+    31.209,
+    121.545
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Shanghai_Museum_East_inside.jpg/500px-Shanghai_Museum_East_inside.jpg",
+   "price": "free permanent galleries, scan ID at turnstile",
+   "source": "https://hk.trip.com/guide/en/shanghai+museum.html"
+  }
+ },
+ {
+  "id": "sh240-places-051",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Grand Opera House",
+  "area": "Pudong",
+  "why": "Snøhetta’s spiral-roofed opera house; opened Oct 2026. / Walk up the spiral roof; opened Oct 2026. / Opera and ballet in the new house.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": true,
+  "also": [
+   "sh240-photo-25",
+   "sh240-tours-07"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-grand-opera-palace",
+   "name": "Shanghai Grand Opera Palace",
+   "ll": [
+    31.232,
+    121.467
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Shanghai_Grand_Theatre_2013.jpg/500px-Shanghai_Grand_Theatre_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+  }
+ },
+ {
+  "id": "sh240-places-052",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Grand Theatre",
+  "area": "Huangpu",
+  "why": "The classic People’s Square venue.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-grand-theatre",
+   "name": "Shanghai Grand Theatre",
+   "ll": [
+    31.232,
+    121.467
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Shanghaigrandtheatre.jpg/500px-Shanghaigrandtheatre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Shanghai_Grand_Theatre"
+  }
+ },
+ {
+  "id": "sh240-places-053",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Symphony Hall",
+  "area": "Xuhui",
+  "why": "The orchestra’s acoustic gem.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-054",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "West Bund Grand Theatre",
+  "area": "Xuhui",
+  "why": "A musical-theatre venue that opened in 2025.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-places-055",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Disneyland",
+  "area": "Pudong",
+  "why": "Celebrating its 10th anniversary through 2026, with a Zootopia land. / World's first Zootopia-themed land; the trackless Hot Pursuit ride exists only here",
+  "tip": "Buy Premier Access for Hot Pursuit or rope-drop it; pack a poncho for June",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-09"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-disneyland",
+   "name": "Shanghai Disneyland",
+   "ll": [
+    31.144,
+    121.657
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/18-03-12_ShanghaiDisney_013.jpg/500px-18-03-12_ShanghaiDisney_013.jpg",
+   "price": "one-day adult, mid-peak summer tier (range 475 to 799 by date)",
+   "source": "https://www.trvlogue.com/en/shanghai-disneyland-ticket-prices-2026"
+  }
+ },
+ {
+  "id": "sh240-places-056",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "LEGOLAND Shanghai",
+  "area": "Jinshan",
+  "why": "China’s first Legoland (July 2025); new Monkie Kid area. / A Nanjing Road East flagship with play zones. / China's first Legoland, the world's largest at its July 2025 opening, built from 85M+ bricks",
+  "tip": "Weekdays are calmer; book online and check the Fengjing shuttle/metro options",
+  "type_hint": "sight",
+  "check": false,
+  "new": true,
+  "also": [
+   "sh240-brands-09",
+   "only-shanghai-10"
+  ]
+ },
+ {
+  "id": "sh240-places-057",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Haichang Ocean Park",
+  "area": "Pudong",
+  "why": "A marine park in Lingang.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-haichang-ocean-park",
+   "name": "Shanghai Haichang Ocean Park",
+   "ll": [
+    30.91543,
+    121.90161
+   ],
+   "img": "https://ak-d.tripcdn.com/images/1lo4w12000oclfr63447B.jpg",
+   "price": "ticket · from US$37 x7.2, Trip.com",
+   "source": "https://us.trip.com/travel-guide/attraction/shanghai/shanghai-haichang-ocean-park-52075446/"
+  }
+ },
+ {
+  "id": "sh240-places-058",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Ocean Aquarium",
+  "area": "Pudong",
+  "why": "Lujiazui’s aquarium, with a long underwater tunnel.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-ocean-aquarium",
+   "name": "Shanghai Ocean Aquarium",
+   "ll": [
+    31.2426,
+    121.4972
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Ducks_in_Shanghai_Ocean_Aquarium.jpg/500px-Ducks_in_Shanghai_Ocean_Aquarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult entry",
+   "source": "https://www.travelchinaguide.com/attraction/shanghai/ocean-aquarium.htm"
+  }
+ },
+ {
+  "id": "sh240-places-059",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Wild Animal Park",
+  "area": "Pudong",
+  "why": "A drive-through safari park.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-wild-animal-park",
+   "name": "Shanghai Wild Animal Park",
+   "ll": [
+    31.0531,
+    121.7112
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Shanghai_Wild_Animal_Park_Main_Entrance.jpg/500px-Shanghai_Wild_Animal_Park_Main_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Pudong"
+  }
+ }
+]

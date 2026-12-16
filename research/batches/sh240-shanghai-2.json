@@ -1,0 +1,491 @@
+[
+ {
+  "id": "sh240-places-021",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Zhangyuan",
+  "area": "Jing’an",
+  "why": "A restored shikumen compound off Nanjing West Road. / Stone-gate (shikumen) doorways and brickwork. / Heritage lanes with luxury flagships.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-16",
+   "sh240-malls-15"
+  ]
+ },
+ {
+  "id": "sh240-places-022",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Columbia Circle",
+  "area": "Changning",
+  "why": "1920s villas and a pool, now shops and cafés. / Spanish-revival villa and pool.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-15"
+  ],
+  "catalogue": {
+   "id": "shanghai-columbia-circle",
+   "name": "Columbia Circle",
+   "ll": [
+    31.203,
+    121.429
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Columbia_Circle_25.jpg/500px-Columbia_Circle_25.jpg"
+  }
+ },
+ {
+  "id": "sh240-places-023",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Duolun Road Culture Street",
+  "area": "Hongkou",
+  "why": "A short historic street of writers’ homes.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-duolun-road",
+   "name": "Duolun Road",
+   "ll": [
+    31.262,
+    121.4823
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Duolun_Famous-Cultural-Person_Street%2CShanghai%E5%A4%9A%E5%80%AB%E8%B7%AF%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E8%A1%97_-_panoramio.jpg/500px-Duolun_Famous-Cultural-Person_Street%2CShanghai%E5%A4%9A%E5%80%AB%E8%B7%AF%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E8%A1%97_-_panoramio.jpg",
+   "price": "free (public street)"
+  }
+ },
+ {
+  "id": "sh240-places-024",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Lu Xun Park & Memorial Hall",
+  "area": "Hongkou",
+  "why": "Lu Xun’s tomb and museum, plus morning park life.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-lu-xun-park",
+   "name": "Lu Xun Park",
+   "ll": [
+    31.2733,
+    121.479
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/LuXunPark_bridge.jpg/500px-LuXunPark_bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free, boats and rides extra",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Hongkou"
+  }
+ },
+ {
+  "id": "sh240-places-025",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Jewish Refugees Museum",
+  "area": "Hongkou",
+  "why": "In the old Ohel Moishe synagogue, Tilanqiao. / Ohel Moshe synagogue telling how ~20,000 Jews escaped the Nazis to Shanghai's ghetto",
+  "tip": "Walk the old Tilanqiao lanes nearby afterwards; bring passport",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-31"
+  ],
+  "catalogue": {
+   "id": "shanghai-jewish-refugees-museum",
+   "name": "Jewish Refugees Museum",
+   "ll": [
+    31.25435,
+    121.5092
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Shanghai_Jewish_Refugees_Museum_courtyard.jpg/500px-Shanghai_Jewish_Refugees_Museum_courtyard.jpg",
+   "price": "general admission",
+   "source": "https://chinaexplorertour.com/2025/blog/shanghai-jewish-refugees-museum-hours-tickets-tips-visit-guide/"
+  }
+ },
+ {
+  "id": "sh240-places-026",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Sun Yat-sen’s Former Residence",
+  "area": "Huangpu",
+  "why": "A quiet villa museum on Xiangshan Road.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-sun-yat-sen-s-former-residence",
+   "name": "Sun Yat-sen's Former Residence",
+   "ll": [
+    31.218,
+    121.4629
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Shanghai_Zhongshan_Guju.JPG/500px-Shanghai_Zhongshan_Guju.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-027",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Soong Ching-ling’s Former Residence",
+  "area": "Xuhui",
+  "why": "Her preserved home on Huaihai Road.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-soong-ching-ling-s-former-residence",
+   "name": "Soong Ching-ling's Former Residence",
+   "ll": [
+    31.203,
+    121.439
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Soong_Ching-ling_house.jpg/500px-Soong_Ching-ling_house.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥20 (adults), ¥10 (students and persons aged between 60 and 70), Children, disabled people",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-028",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Moller Villa",
+  "area": "Jing’an",
+  "why": "A turreted Scandinavian-style fairy-tale mansion, now a hotel.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-029",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "St. Ignatius Cathedral",
+  "area": "Xuhui",
+  "why": "A twin-spired Gothic cathedral in Xujiahui.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-st-ignatius-cathedral",
+   "name": "St. Ignatius Cathedral",
+   "ll": [
+    31.19306,
+    121.43139
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Saint_Ignatus_Shanghai.jpg/500px-Saint_Ignatus_Shanghai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-030",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Bibliotheca Zi-Ka-Wei",
+  "area": "Xuhui",
+  "why": "A historic Jesuit library with an old reading room.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-031",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Fairmont Peace Hotel",
+  "area": "Huangpu",
+  "why": "An Art Deco icon on the Bund, home to the Old Jazz Band.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-the-jazz-bar-fairmont-peace-hotel",
+   "name": "The Jazz Bar, Fairmont Peace Hotel",
+   "ll": [
+    31.24108,
+    121.48508
+   ],
+   "source": "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel/dining/the-jazz-bar.bar.html"
+  }
+ },
+ {
+  "id": "sh240-places-032",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Waibaidu Bridge",
+  "area": "Huangpu",
+  "why": "The steel bridge where Suzhou Creek meets the Huangpu. / Steel trusses with Broadway Mansions behind.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-05"
+  ],
+  "catalogue": {
+   "id": "shanghai-waibaidu-bridge",
+   "name": "Waibaidu Bridge",
+   "ll": [
+    31.24306,
+    121.49
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Waibaidu_Bridge_Shanghai.jpg/500px-Waibaidu_Bridge_Shanghai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Waibaidu_Bridge"
+  }
+ },
+ {
+  "id": "sh240-places-033",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Postal Museum",
+  "area": "Hongkou",
+  "why": "A grand post office with a rooftop garden.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-postal-museum",
+   "name": "Shanghai Postal Museum",
+   "ll": [
+    31.2464,
+    121.48002
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%E7%9C%BA%E6%9C%9B%E4%B8%8A%E6%B5%B7%E5%B8%82%E9%82%AE%E6%94%BF%E5%B1%80.jpg/500px-%E7%9C%BA%E6%9C%9B%E4%B8%8A%E6%B5%B7%E5%B8%82%E9%82%AE%E6%94%BF%E5%B1%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Hongkou"
+  }
+ },
+ {
+  "id": "sh240-places-034",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Literature Museum",
+  "area": "Hongkou",
+  "why": "Opened Aug 2026 at 418 North Jiangxi Rd. Free; closed Mondays. / Jing’an — An acrobatics show at Shanghai Circus World.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": true,
+  "also": [
+   "sh240-tours-04"
+  ]
+ },
+ {
+  "id": "sh240-places-035",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Natural History Museum",
+  "area": "Jing’an",
+  "why": "Dinosaurs in a spiral building in the sculpture park. / In the old racecourse clubhouse.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-places-095"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-history-museum",
+   "name": "Shanghai History Museum",
+   "ll": [
+    31.2326,
+    121.46664
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Whole_View_of_Shanghai_Race_Club.jpg/500px-Whole_View_of_Shanghai_Race_Club.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+  }
+ },
+ {
+  "id": "sh240-places-036",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Science & Technology Museum",
+  "area": "Pudong",
+  "why": "Reopened in 2026 after a three-year renovation.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": true,
+  "catalogue": {
+   "id": "shanghai-shanghai-science-and-technology-museum",
+   "name": "Shanghai Science and Technology Museum",
+   "ll": [
+    31.2203,
+    121.5374
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/20090829_Robot_in_Shanghai_Science_and_Technology_Museum_3985.jpg/500px-20090829_Robot_in_Shanghai_Science_and_Technology_Museum_3985.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult basic ticket; theatres extra",
+   "source": "https://www.eastchinatrip.com/shanghai-science-and-technology-museum-guide/"
+  }
+ },
+ {
+  "id": "sh240-places-037",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Astronomy Museum",
+  "area": "Pudong",
+  "why": "A huge planetarium museum in Lingang; half a day’s trip. / Billed as the world's largest planetarium by building scale, with meteorites and dome shows",
+  "tip": "~30 RMB; book via WeChat mini-program with passport; closed Mondays",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-30"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-astronomy-museum",
+   "name": "Shanghai Astronomy Museum",
+   "ll": [
+    30.91505,
+    121.92268
+   ],
+   "img": "https://ak-d.tripcdn.com/images/01069120009ze52fdA92D.jpg",
+   "price": "ticket · from US$4 x7.2, Trip.com",
+   "source": "https://us.trip.com/travel-guide/attraction/shanghai/shanghai-astronomy-museum-69572753/"
+  }
+ },
+ {
+  "id": "sh240-places-038",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "China Art Museum",
+  "area": "Pudong",
+  "why": "The red Expo 2010 China Pavilion. / The red “crown” against the evening sky.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-24"
+  ],
+  "catalogue": {
+   "id": "shanghai-china-art-museum-shanghai",
+   "name": "China Art Museum Shanghai",
+   "ll": [
+    31.186,
+    121.49
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/China_Art_Museum%2C_Shanghai.jpg/500px-China_Art_Museum%2C_Shanghai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free except for special exihibitions",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Pudong"
+  }
+ },
+ {
+  "id": "sh240-places-039",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Power Station of Art",
+  "area": "Huangpu",
+  "why": "Contemporary art in a former power plant.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-power-station-of-art",
+   "name": "Power Station of Art",
+   "ll": [
+    31.2027,
+    121.4947
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Pavilion_of_the_Future.jpg/500px-Pavilion_of_the_Future.jpg",
+   "price": "free general admission; special exhibitions can cost extra (one listing 60)",
+   "source": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/f3f7d8b68813419ba06863142ffb6bf9.html"
+  }
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "only-shanghai-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Record & thrill",
+  "name": "Jin Mao SkyWalk",
+  "area": "Pudong",
+  "why": "Harnessed walk on a rail-less glass ledge outside Jin Mao Tower's 88th floor, ~340 m up",
+  "tip": "Prices 60-388 RMB by seller; health limits apply (no heart issues, no drinking)",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Record & thrill",
+  "name": "L+SNOW Indoor Ski Resort",
+  "area": "Pudong (Lingang)",
+  "why": "Guinness-certified largest indoor ski facility (98,800 m2): real snow while it's 35C outside",
+  "tip": "~1.5 h from centre; gear rental on site; combine with the Astronomy Museum",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Record & thrill",
+  "name": "TRON Lightcycle Power Run",
+  "area": "Pudong (Disneyland)",
+  "why": "The original TRON lightcycle coaster, opened here in 2016, years before Disney World's copy",
+  "tip": "Ride first thing or late evening; it may pause in heavy rain or lightning",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Record & thrill",
+  "name": "SWFC 100F Sky Walk",
+  "area": "Pudong",
+  "why": "Glass-floored skywalk inside the 'bottle opener' tower's 474 m-high top slot",
+  "tip": "Cheaper and less crowded than Shanghai Tower; buy online for a discount",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "InterContinental Shanghai Wonderland",
+  "area": "Songjiang",
+  "why": "Luxury hotel sunk 88 m into a flooded quarry, with 16 of its 18 floors below ground level",
+  "tip": "Non-guests can book lunch or afternoon tea; ~1 h by taxi from downtown",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "People's Park Marriage Market",
+  "area": "Huangpu",
+  "why": "Parents pin their single kids' CVs to umbrellas every weekend to find them a spouse",
+  "tip": "Weekends only (~noon-5pm), so it misses your Shanghai dates (Mon 21 – Fri 25 Jun); watch respectfully, ask before photos",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-people-s-park",
+   "name": "People's Park",
+   "ll": [
+    31.2345,
+    121.4687
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Peoples_Square_Park.jpg/500px-Peoples_Square_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+  }
+ },
+ {
+  "id": "only-shanghai-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "Bailian ZX anime mall",
+  "area": "Huangpu",
+  "why": "A whole Nanjing Rd mall given over to anime, games, figures and cosplay culture",
+  "tip": "Weekend afternoons bring the most cosplayers; have Alipay ready for gacha",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "Thames Town",
+  "area": "Songjiang",
+  "why": "A mock English market town with Tudor pubs and a Gothic church, now a wedding-photo set",
+  "tip": "Metro Line 9 to Songjiang New Town; combine with Sheshan or Chenshan",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-thames-town",
+   "name": "Thames Town",
+   "ll": [
+    31.036,
+    121.19
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Thames_Town_in_Songjiang.jpg/500px-Thames_Town_in_Songjiang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Songjiang"
+  }
+ },
+ {
+  "id": "only-shanghai-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "South Bund Fabric Market",
+  "area": "Huangpu",
+  "why": "Hundreds of tailor stalls that will make a made-to-measure suit or dress in days",
+  "tip": "Order on day 1 for a fitting on day 3; bargain hard and agree price first",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-south-bund-fabric-market",
+   "name": "South Bund Fabric Market",
+   "ll": [
+    31.21378,
+    121.49519
+   ],
+   "source": "https://www.frommers.com/destinations/shanghai/shopping/south-bund-fabric-market"
+  }
+ },
+ {
+  "id": "only-shanghai-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "BFC moving veil facade",
+  "area": "Huangpu",
+  "why": "Bund Finance Center's kinetic bronze 'veil' slowly rotates around the building",
+  "tip": "Check the BFC rotation schedule; watch from the Bund end of Zhongshan Rd",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Pop culture & quirky",
+  "name": "Shanghai International Film Festival",
+  "area": "Citywide",
+  "why": "Mainland China's only A-category film festival; 2025-26 editions ran mid-June",
+  "tip": "2027 dates not out yet; screenings ran to late June in 2026; tickets on Damai",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Shengjianbao (pan-fried soup buns)",
+  "area": "Citywide",
+  "why": "Shanghai's own crisp-bottomed, sesame-topped soup bun, a breakfast staple born here",
+  "tip": "Yang's Dumplings or Da Hu Chun; bite a hole first, the soup is scalding",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Shanghai cold noodles (lengmian)",
+  "area": "Citywide",
+  "why": "Summer-only Shanghai dish: chilled noodles with peanut sauce, vinegar and toppings",
+  "tip": "June is the season; look for 'Shanghai lengmian' signs at noodle shops",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Crab roe noodles (xiefen mian)",
+  "area": "Citywide",
+  "why": "Shanghai splurge dish: noodles drenched in hand-picked hairy crab roe and lard",
+  "tip": "Hairy crab itself is Oct-Dec only; roe noodles are served year-round, ~100+ RMB",
+  "check": false,
+  "new": false
+ }
+]

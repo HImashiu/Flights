@@ -1,0 +1,355 @@
+[
+ {
+  "id": "only-osaka-kyoto-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Hozenji Yokocho Mizukake Fudo",
+  "area": "Osaka · Namba",
+  "why": "A statue so thick with moss from centuries of luck-splashing that it looks green and furry",
+  "tip": "Free; ladle water on it, then dine in the lantern-lit stone alley",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-hozenji-yokocho",
+   "name": "Hozenji Yokocho",
+   "ll": [
+    34.668,
+    135.503
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/9/99/HouzennjiDVC00213.JPG",
+   "price": "free",
+   "source": "https://www.japan-guide.com/e/e4001.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Shitennoji Temple",
+  "area": "Osaka · Tennoji",
+  "why": "Founded 593 by Prince Shotoku; its builder Kongo Gumi was long the world's oldest company",
+  "tip": "Grounds largely free; flea market on the 21st and 22nd of each month",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Sumiyoshi Taisha",
+  "area": "Osaka · Sumiyoshi",
+  "why": "Head of some 2,300 Sumiyoshi shrines, in an ancient pre-Buddhist style, with a steep arched bridge",
+  "tip": "Free; Otaue rice-planting rite is 14 June, just before your dates",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-sumiyoshi-taisha",
+   "name": "Sumiyoshi Taisha",
+   "ll": [
+    34.6128,
+    135.49294
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Sumiyoshi-taisha%2C_keidai-2.jpg/500px-Sumiyoshi-taisha%2C_keidai-2.jpg",
+   "price": "free; 6:00-17:00",
+   "source": "https://www.japan-guide.com/e/e4007.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Daisen Kofun by balloon",
+  "area": "Osaka · Sakai",
+  "why": "Japan's largest keyhole-shaped burial mound (5th c.), UNESCO, best grasped from a balloon",
+  "tip": "Tethered balloon ~4,200 yen, wind permitting; 8 min walk from JR Mozu",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "National Bunraku Theatre",
+  "area": "Osaka · Nipponbashi",
+  "why": "Home stage of bunraku, the UNESCO-listed puppet theatre that grew up in Osaka",
+  "tip": "June often has a short beginner programme; book via Japan Arts Council",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-national-bunraku-theatre",
+   "name": "National Bunraku Theatre",
+   "ll": [
+    34.6675,
+    135.50861
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/National_Bunraku_Theatre_in_201408.JPG/500px-National_Bunraku_Theatre_in_201408.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.japan-guide.com/e/e4001.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Fushimi Inari Taisha",
+  "area": "Kyoto · Fushimi",
+  "why": "Head shrine of Japan's ~30,000 Inari shrines, with thousands of torii up a sacred mountain",
+  "tip": "Open 24h and free; go before 8am or after dark; summit loop 2-3h",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-fushimi-inari-taisha",
+   "name": "Fushimi Inari Taisha",
+   "ll": [
+    34.96722,
+    135.77278
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/500px-Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
+   "price": "free; always open",
+   "source": "https://www.japan-guide.com/e/e3915.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Kiyomizu-dera",
+  "area": "Kyoto · Higashiyama",
+  "why": "A vast wooden stage jutting 13m over a valley, built without nails",
+  "tip": "Arrive at 6am opening to beat crowds; drink from Otowa falls",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-kiyomizu-dera",
+   "name": "Kiyomizu-dera",
+   "ll": [
+    34.995,
+    135.785
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Kiyomizu.jpg/500px-Kiyomizu.jpg",
+   "price": "adult entry; open 6:00-18:00, to 18:30 in July-August",
+   "source": "https://www.japan-guide.com/e/e3901.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Sanjusangendo",
+  "area": "Kyoto · Higashiyama",
+  "why": "1,001 life-size gilded Kannon statues standing in a 120m-long wooden hall",
+  "tip": "~600 yen; no photos inside; 1 hour is enough",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Kinkakuji",
+  "area": "Kyoto · Kita",
+  "why": "A Zen pavilion whose top two floors are covered in gold leaf, mirrored in a pond",
+  "tip": "Go at 9am opening; rainy days give glossy reflections",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Nijo Castle nightingale floors",
+  "area": "Kyoto · Nakagyo",
+  "why": "The shogun's palace floors 'chirp' when walked on, an alarm against intruders",
+  "tip": "Walk the Ninomaru Palace corridors slowly to hear it",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-nijo-castle",
+   "name": "Nijo Castle",
+   "ll": [
+    35.01417,
+    135.7475
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/NinomaruPalace.jpg/500px-NinomaruPalace.jpg",
+   "price": "grounds 800 + Ninomaru Palace 500; castle opens 8:45-17:00",
+   "source": "https://www.japan-guide.com/e/e3918.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Culture & history",
+  "name": "Gion Corner",
+  "area": "Kyoto · Gion",
+  "why": "One-hour show of traditional arts in one sitting, including a maiko dance",
+  "tip": "About 5,500 yen; walk Hanamikoji after; no photos in Gion private lanes",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-gion-corner",
+   "name": "Gion Corner",
+   "ll": [
+    35.00137,
+    135.77567
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/2014-08-17_Bunraku_demonstration_at_Kyoto_Gion_Corner.jpg/500px-2014-08-17_Bunraku_demonstration_at_Kyoto_Gion_Corner.jpg",
+   "price": "adult admission",
+   "source": "https://www.japan-guide.com/e/e3902.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nature & views",
+  "name": "Saihoji moss temple",
+  "area": "Kyoto · Nishikyo",
+  "why": "Garden carpeted with over 100 kinds of moss; rainy season is its greenest time",
+  "tip": "Book online up to 2 months ahead; ~4,000 yen plus fee; join sutra copying",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nature & views",
+  "name": "Arashiyama bamboo grove & monkey park",
+  "area": "Kyoto · Arashiyama",
+  "why": "Towering bamboo paths, then a hilltop where you feed wild macaques from inside a hut",
+  "tip": "Bamboo at 7am; monkey park climb 20 min, slippery in rain",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-arashiyama-bamboo-grove",
+   "name": "Arashiyama Bamboo Grove",
+   "ll": [
+    35.017,
+    135.6713
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bamboo_Park%2C_Kyoto_Japan%3B_by_Don_Ramey_Logan.jpg/500px-Bamboo_Park%2C_Kyoto_Japan%3B_by_Don_Ramey_Logan.jpg",
+   "price": "free; no fee listed",
+   "source": "https://www.japan-guide.com/e/e3912.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nature & views",
+  "name": "Hozugawa river boat",
+  "area": "Kyoto · Kameoka to Arashiyama",
+  "why": "Boatmen pole wooden boats 16km through rapids on an old timber-rafting route",
+  "tip": "Halted after heavy rain; ride Sagano train out, boat back",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nature & views",
+  "name": "Mimurotoji hydrangeas",
+  "area": "Kyoto · Uji",
+  "why": "A temple garden of thousands of hydrangeas peaking exactly in June rainy season",
+  "tip": "June only; 2027 ticket rules TBC; pair with Uji and Byodoin",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Kibune kawadoko & flowing noodles",
+  "area": "Kyoto · Kibune",
+  "why": "Dine on platforms over a mountain stream; Hirobun serves noodles down a bamboo flume",
+  "tip": "May-Sept only; rain cancels; weekend queues can top 2 hours",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-kibune-kawadoko",
+   "name": "Kibune kawadoko",
+   "ll": [
+    35.12167,
+    135.76278
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Kifune-jinja_haiden.jpg/500px-Kifune-jinja_haiden.jpg",
+   "price": "Kaiseki meal per person, typical (range 3000-20000); Kifune Shrine free",
+   "source": "https://www.japan-guide.com/e/e3967.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Ichiwa aburi-mochi",
+  "area": "Kyoto · Murasakino (Imamiya)",
+  "why": "A shop beside Imamiya Shrine said to have sold grilled mochi since about 1000 AD",
+  "tip": "Usually closed Wednesdays; cheap plate of skewers; rival Kazariya opposite",
+  "check": true,
+  "new": false
+ }
+]

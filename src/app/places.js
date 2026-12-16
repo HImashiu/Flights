@@ -62,7 +62,7 @@ function placesBoard(){if(!GD){gdLoad();return `<div class="plc"><p class="k">Lo
   const head=`<div class="plhd"><span class="plnm"><i style="background:${c.color}"></i><b>${esc(c.name)}</b><small>${esc(plWhen(c))}</small></span>
     <span class="pln"><span><b>${nM}</b> must</span><span><b>${nW}</b> want</span></span>${inbox.length?`<button class="pri sm" data-act="tri" data-c="${c.id}">Sort ${inbox.length} new</button>`:''}</div>`;
   // zones with something on the shortlist, the most Musts first
-  const byZ=new Map();for(const i of short){const z=plZoneOf(i,zs);if(!byZ.has(z))byZ.set(z,[]);byZ.get(z).push(i)}
+  const byZ=new Map();for(const i of short.filter(i=>plPass(plPlaceOf(i),i,c))){const z=plZoneOf(i,zs);if(!byZ.has(z))byZ.set(z,[]);byZ.get(z).push(i)}
   const tw={must:0,want:1};const zOrd=[...byZ.keys()].sort((a,b)=>!a-!b||byZ.get(b).filter(i=>tierOf(i)==='must').length-byZ.get(a).filter(i=>tierOf(i)==='must').length||byZ.get(b).length-byZ.get(a).length);
   const zName=id=>{const z=zs.find(z=>z.id===id);return z?z.n:id==='~'?'No position yet':'Further out'};
   const zones=zOrd.map(zid=>{const L=byZ.get(zid).sort((a,b)=>tw[tierOf(a)]-tw[tierOf(b)]||(dayOfItem(a)||99)-(dayOfItem(b)||99));const m=L.filter(i=>tierOf(i)==='must').length,mins=L.reduce((s,i)=>s+(i.dur||60),0);
@@ -71,7 +71,13 @@ function placesBoard(){if(!GD){gdLoad();return `<div class="plc"><p class="k">Lo
   const nocity=T.items.filter(i=>isPlaceItem(i)&&!itemCity(i)&&i.dOff==null);
   const lib=`<button class="ghostb plib${UI.plib?' on':''}" data-act="plib" aria-expanded="${!!UI.plib}">${ic('list',14,2.2)} Library · ${nLib}</button>${UI.plib?plLibrary(c,zs,ix,mine):''}`;
   const nc=nocity.length?`<section class="igrp plz"><h4>No city yet<small>${nocity.length}</small></h4><ol class="gtl">${nocity.map(i=>plRow(i,null,ix)).join('')}</ol></section>`:'';
-  return `<div class="plc">${chips}${head}<div class="plzs">${zones}</div>${empty}${lib}${nc}</div>`}
+  const v=UI.plv||'zones',cl=plClashes(c,mine);
+  const views=`<div class="segs plv">${[['zones','By zone'],['book','Book by'],['rain','Rainy day'],['clash','Clashes'+(cl.length?' '+cl.length:'')]].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="plv" data-v="${k}">${n}</button>`).join('')}</div>`;
+  if(v==='book')return `<div class="plc">${chips}${head}${views}${plBookBy()}</div>`;
+  if(v==='rain')return `<div class="plc">${chips}${head}${views}${plRainy(c,mine,ix)}</div>`;
+  if(v==='clash')return `<div class="plc">${chips}${head}${views}${plClashView(cl,c)}</div>`;
+  const facets=`<div class="xchips plf">${PLF.map(([k,n])=>`<button class="${(UI.plf||{})[k]?'on':''}" data-act="plf" data-k="${k}">${n}</button>`).join('')}</div>`;
+  return `<div class="plc">${chips}${head}${views}${facets}${zones?`<div class="plzs">${zones}</div>`:short.length?`<div class="empty"><b>Nothing on the list fits these filters</b><button class="ghostb sm" data-act="plf" data-k="">Clear the filters</button></div>`:''}${empty}${lib}${nc}</div>`}
 // one place on the list: photo, name, one line, then kind, price, time and at most two badges; tapped, its actions open below
 function plRow(i,c,ix){const p=i.gp&&GD.P[i.gp],K=KIND[i.kind]||KIND.other,ph=(i.photos||[])[0]||(p&&p.img),t=tierOf(i),d=dayOfItem(i),open=UI.plx===i.id;
   const meta=[K.n||i.kind,plPrice(i,p),plDur(i.dur),d?fmtDay(d,{weekday:'short',day:'numeric'})+(i.t?' '+i.t:''):''].filter(Boolean).join(' · ');
@@ -89,8 +95,8 @@ function plActs(i,c){const t=tierOf(i),cc=c||null,d=UI.pld&&UI.pld.id===i.id?UI.
     <div class="plmore">${((PL.ex&&PL.ex.get(i.id))||[]).length?`<button class="ghostb" data-act="plmerge" data-id="${i.id}">Remove the extra copy</button>`:''}${dayOfItem(i)?`<button class="ghostb" data-act="plslot" data-id="${i.id}" data-d="">Take off the day</button>`:''}<button class="ghostb" data-item="${i.id}">Details</button></div></li>`}
 // the Library: every place of the city, by zone, each zone folded until opened
 function plLibrary(c,zs,ix,mine){const rows=new Map();const add=(z,r)=>{if(!rows.has(z))rows.set(z,[]);rows.get(z).push(r)};
-  for(const i of mine)if(!/must|want/.test(tierOf(i)))add(plZoneOf(i,zs),{i});
-  for(const p of plCat(c.id))if(!ix.has(p.id))add(p.z||'',{p});
+  for(const i of mine)if(!/must|want/.test(tierOf(i))&&plPass(plPlaceOf(i),i,c))add(plZoneOf(i,zs),{i});
+  for(const p of plCat(c.id))if(!ix.has(p.id)&&plPass(p,null,c))add(p.z||'',{p});
   const zn=id=>{const z=zs.find(z=>z.id===id);return z?z.n:id==='~'?'No position yet':'Further out'};
   const ord=[...rows.keys()].sort((a,b)=>rows.get(b).length-rows.get(a).length);
   return `<div class="pllib">${ord.map(z=>{const L=rows.get(z),open=(UI.plzo||'')===z;
@@ -98,6 +104,60 @@ function plLibrary(c,zs,ix,mine){const rows=new Map();const add=(z,r)=>{if(!rows
 function plLibRow(p,c){const t=skipped(p.id)?'skip':'',open=UI.plx==='p:'+p.id,meta=[(GK[p.k]||['Place'])[0],gRowPrice(p),p.h?gHours(p.h):''].filter(Boolean).join(' · '),bd=plBadges(p,c);
   return `<li class="gsp plr${open?' on':''}" data-act="plx" data-id="p:${p.id}"><span class="gt plt ${t}">${t?'Skip':''}</span><span class="gph">${gPh(p,250)}</span><span class="gtx"><b>${esc(p.n)}</b>${p.y?`<span>${esc(plShort(p.y,80))}</span>`:''}<small>${esc(meta)}${bd.map(b=>` <em class="plb">${esc(b)}</em>`).join('')}</small></span></li>
     ${open?`<li class="plact"><div class="segs plt4">${TIERS.map(([k,n])=>`<button class="${t===k?'on':''}" data-act="plset" data-g="${p.id}" data-t="${k}">${n}</button>`).join('')}</div><div class="plmore"><button class="ghostb" data-act="gopen" data-g="p:${p.id}">Details</button></div></li>`:''}`}
+
+// ---- facts a filter or a view needs, from the research when it has them, else from the guide's own notes ----
+// rain: research says indoor or rain-proof; without it, only the plain cases (a museum, a mall, a restaurant is inside)
+function plRain(p,i){if(p&&p.rn!=null)return !!p.rn;const k=p?p.k:i&&i.kind;return /^(museum|shop|food|tech)$/.test(k)?true:/^(nature|walk|temple)$/.test(k)?false:null}
+function plBook(p){if(!p)return null;if(p.bk)return p.bk.n===false?null:{days:p.bk.d!=null?p.bk.d:null,how:p.bk.h||'',by:p.bk.by||null};const b=gBookBy(p);return b?{days:b.days,how:b.note,at:b.at,mon:b.mon}:null}
+function plFree(p,i){if(i&&i.price!=null&&i.price!=='')return +i.price===0;return !!p&&(p.pr===0||/^free\b/i.test(p.pn||''))}
+function plTimes(p,i){const w=[p&&p.w,p&&p.meal,...(p&&p.bt||[])].filter(Boolean).join(' ');const out=new Set();
+  if(/am|morning|any/.test(w))out.add('am');if(/eve|dinner|late|night|any/.test(w))out.add('eve');if(p&&p.k==='night')out.add('eve');if(i&&i.t){const m=toMin(i.t);out.add(m<12*60?'am':m>=17*60?'eve':'pm')}return out}
+const PLF=[['fit','Fits my dates'],['rain','Rain-proof'],['book','Needs booking'],['free','Free'],['am','Morning'],['eve','Evening']];
+function plPass(p,i,c){const f=UI.plf||{};if(!Object.keys(f).length)return true;
+  if(f.fit&&(p&&(plFit(p,c)===0||p.dc)))return false;if(f.rain&&plRain(p,i)!==true)return false;if(f.book&&!plBook(p))return false;
+  if(f.free&&!plFree(p,i))return false;if(f.am&&!plTimes(p,i).has('am'))return false;if(f.eve&&!plTimes(p,i).has('eve'))return false;return true}
+
+// ---- Book by: every Must and Want that sells out, across the trip, by the date to book it ----
+function plDue(i,p,b){const c=cityById(itemCity(i)),d=dayOfItem(i)||(c?cityStarts()[c.id]+(c.nights>0?1:0):null);if(!d)return null;
+  if(b.by)return {due:b.by,d,firm:true};const x=dateOf(d);
+  if(b.mon)return {due:new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()-1,b.mon)).toISOString().slice(0,10),d,firm:true};
+  if(b.days!=null)return {due:new Date(x.getTime()-b.days*864e5).toISOString().slice(0,10),d,firm:true};
+  return {due:x.toISOString().slice(0,10),d,firm:false}}
+function plBookBy(){if(!GD)return '';const rows=[];
+  for(const i of T.items){if(!isPlaceItem(i)||!/must|want/.test(tierOf(i))||['booked','paid'].includes(i.status))continue;const p=plPlaceOf(i),b=plBook(p);if(!b)continue;const due=plDue(i,p,b);if(due)rows.push({i,p,b,...due})}
+  if(!rows.length)return `<div class="empty"><b>Nothing on your list needs booking yet</b><span>Places that sell out show here, by the date to book them, once they are a Must or a Want.</span></div>`;
+  rows.sort((a,b)=>b.firm-a.firm||(a.due<b.due?-1:a.due>b.due?1:a.d-b.d));const today=new Date().toISOString().slice(0,10);const by=new Map();
+  for(const r of rows){const m=r.firm?new Date(r.due+'T00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):'No sale date known';if(!by.has(m))by.set(m,[]);by.get(m).push(r)}
+  return `<p class="k">Book each by the date on the left. Booked ones leave this list when marked Booked.</p>`+[...by].map(([m,L])=>`<section class="igrp plz"><h4>${esc(m)}<small>${L.length}</small></h4><ol class="gtl">${L.map(r=>{const c=cityById(itemCity(r.i)),dt=new Date(r.due+'T00:00Z');
+    const when=r.firm?dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'—',late=r.firm&&r.due<today;
+    const meta=[c&&c.name.split(' · ')[0],(dayOfItem(r.i)?'':'around ')+fmtDay(r.d,{weekday:'short',day:'numeric',month:'short'}),r.b.days!=null?'opens '+r.b.days+' days before':''].filter(Boolean).join(' · ');
+    return `<li class="gsp plr" data-item="${r.i.id}"><span class="gt plt pldt">${esc(when)}</span><span class="gph">${(r.i.photos||[])[0]||r.p&&r.p.img?`<img src="${esc(gImg((r.i.photos||[])[0]||r.p.img,250))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:''}</span>
+      <span class="gtx"><b>${esc(r.i.title)}</b>${r.b.how?`<span>${esc(plShort(gNoUrl(r.b.how),90))}</span>`:''}<small>${esc(meta)}${late?' <em class="plb">Book now</em>':''}</small></span></li>`}).join('')}</ol></section>`).join('')}
+
+// ---- Rainy day: for each day here, what on it is outdoors and what on your list (or nearby) stays dry ----
+function plRainy(c,mine,ix){const short=mine.filter(i=>/must|want/.test(tierOf(i))),dry=short.filter(i=>plRain(plPlaceOf(i),i)===true&&dayOfItem(i)==null);
+  const days=plDays(c).map(d=>{const its=T.items.filter(i=>isPlaceItem(i)&&dayOfItem(i)===d),wet=its.filter(i=>plRain(plPlaceOf(i),i)===false);if(!wet.length)return '';
+    const near=[...dry,...plCat(c.id).filter(p=>!ix.has(p.id)&&!skipped(p.id)&&plRain(p)===true&&p.uq>=3&&p.k!=='food')].map(x=>{const ll=x.kind?x:{lat:gLL(x).lat,lon:gLL(x).lon};return [x,Math.min(...wet.filter(w=>w.lat!=null).map(w=>km(w,ll)))]}).filter(([,k])=>k<3).sort((a,b)=>(a[0].kind?0:1)-(b[0].kind?0:1)||a[1]-b[1]).slice(0,4);
+    return `<section class="igrp plz"><h4>If it rains on ${esc(fmtDay(d,{weekday:'short',day:'numeric'}))}<small>${wet.length} outdoors: ${esc(wet.map(i=>i.title).join(', '))}</small></h4>${near.length?`<ol class="gtl">${near.map(([x])=>x.kind?plRow(x,c,ix):plLibRow(x,c)).join('')}</ol>`:`<p class="k">Nothing dry on your list within 3 km.</p>`}</section>`}).join('');
+  return (days||`<div class="empty"><b>No outdoor stops on your ${esc(c.name.split(' · ')[0])} days yet</b></div>`)+(dry.length?`<section class="igrp plz"><h4>Dry places on your list, no day yet<small>${dry.length}</small></h4><ol class="gtl">${dry.map(i=>plRow(i,c,ix)).join('')}</ol></section>`:'')}
+
+// ---- Clashes: a stop on a day it is closed, two stops at the same time, a place that is closed, moved or out of season ----
+function plClashes(c,mine){const out=[];if(!GD)return out;const its=T.items.filter(i=>isPlaceItem(i)&&itemCity(i)===c.id);
+  for(const i of its){const p=plPlaceOf(i),d=dayOfItem(i);
+    if(p&&/closed|moved/.test(p.st||''))out.push({i,t:p.st==='moved'?'Moved':'Closed',n:p.stn||''});
+    else if(p&&p.dc&&/must|want/.test(tierOf(i)))out.push({i,t:'Not on while you are there',n:p.stn||''});
+    if(d&&p){const w=dateOf(d).getDay();if(gClosed(p).includes(w))out.push({i,t:'Closed on '+fmtDay(d,{weekday:'long'}),n:'Move it to another day'})}}
+  for(const d of plDays(c)){const L=T.items.filter(i=>dayOfItem(i)===d&&i.t&&!(i.grp&&!isChosen(i))&&!/^(ride)$/.test(i.kind)).sort((a,b)=>toMin(a.t)-toMin(b.t));
+    for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];if(toMin(a.t)+(a.dur||60)>toMin(b.t)+5)out.push({i:b,t:'Overlaps '+a.title,n:a.t+'–'+toHHMM((toMin(a.t)+(a.dur||60))%1440)+' and '+b.t})}}
+  return out}
+function plClashView(cl,c){if(!cl.length)return `<div class="empty"><b>No clashes in ${esc(c.name.split(' · ')[0])}</b><span>Closed days, overlapping times and closed places show here.</span></div>`;
+  return `<ol class="gtl">${cl.map(x=>{const d=dayOfItem(x.i);return `<li class="gsp plr" data-item="${x.i.id}"><span class="gt plt">${d?esc(fmtDay(d,{weekday:'short',day:'numeric'})):''}</span><span class="gph">${(x.i.photos||[])[0]?`<img src="${esc(gImg(x.i.photos[0],250))}" alt="" loading="lazy" onerror="exRetry(this)">`:''}</span>
+    <span class="gtx"><b>${esc(x.i.title)}</b><span>${esc(plShort(x.n,90))}</span><small><em class="plb">${esc(x.t)}</em></small></span></li>`}).join('')}</ol>`}
+
+// ---- Today: places on your list close to the day's stops, that are not on a day yet ----
+function plNearToday(d){if(!GD)return '';const its=T.items.filter(i=>dayOfItem(i)===d&&i.lat!=null&&!/^(train|flight|ride|stay)$/.test(i.kind));if(!its.length)return '';
+  const L=T.items.filter(i=>isPlaceItem(i)&&i.dOff==null&&i.lat!=null&&/must|want/.test(tierOf(i))).map(i=>[i,Math.min(...its.map(s=>km(s,i)))]).filter(([,k])=>k<1.5).sort((a,b)=>(tierOf(a[0])==='must'?0:1)-(tierOf(b[0])==='must'?0:1)||a[1]-b[1]).slice(0,4);
+  if(!L.length)return '';return `<div class="sl dsl">On your list, close to today's stops</div><ol class="gtl pltd">${L.map(([i,k])=>`<li class="gsp plr" data-item="${i.id}"><span class="gt plt ${tierOf(i)}">${TIERN[tierOf(i)]}</span><span class="gph">${(i.photos||[])[0]?`<img src="${esc(gImg(i.photos[0],250))}" alt="" loading="lazy" onerror="exRetry(this)">`:''}</span><span class="gtx"><b>${esc(i.title)}</b><small>${k<.15?'next door':Math.max(2,Math.round(k*14))+' min walk'}</small></span></li>`).join('')}</ol>`}
 
 // ---- setting a tier: a saved place changes its tier, a catalogue place becomes an item (or a skip); Must is capped ----
 function plMustCount(cid,except){return T.items.filter(i=>isPlaceItem(i)&&i.id!==except&&itemCity(i)===cid&&tierOf(i)==='must').length}
@@ -135,6 +195,8 @@ document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.
 
 Object.assign(ACT,{
   plcity:t=>{UI.plc=t.dataset.c;UI.plx=null;UI.plib=0;UI.plzo='';render()},
+  plv:t=>{UI.plv=t.dataset.v;UI.plx=null;render()},
+  plf:t=>{const k=t.dataset.k;if(!k)UI.plf={};else{UI.plf={...(UI.plf||{})};if(UI.plf[k])delete UI.plf[k];else UI.plf[k]=1}render()},
   plib:()=>{UI.plib=!UI.plib;render()},
   plzo:t=>{UI.plzo=UI.plzo===t.dataset.z?'':t.dataset.z;render()},
   plx:(t,e)=>{if(e&&e.target.closest('[data-act]:not(.plr)'))return;UI.plx=UI.plx===t.dataset.id?null:t.dataset.id;UI.pld=null;render()},

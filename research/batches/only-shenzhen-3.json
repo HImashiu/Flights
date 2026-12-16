@@ -1,0 +1,275 @@
+[
+ {
+  "id": "only-shenzhen-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Nantou Ancient City",
+  "area": "Nanshan",
+  "why": "Walled former county seat for the region, now cafes and exhibits in old lanes",
+  "tip": "Free; Metro Line 12 Nantou Ancient City; go late afternoon",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-nantou-ancient-city",
+   "name": "Nantou Ancient City",
+   "ll": [
+    22.54035,
+    113.91943
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Ancient_city_gate_%28Nantou_Ancient_City%29.jpg/500px-Ancient_city_gate_%28Nantou_Ancient_City%29.jpg",
+   "price": "free, including the museum and historic buildings",
+   "source": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+  }
+ },
+ {
+  "id": "only-shenzhen-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Fenghuang Ancient Village",
+  "area": "Bao'an",
+  "why": "Lingnan village of grey-brick houses linked to Song patriot Wen Tianxiang",
+  "tip": "Free; combine with a Bao'an airport run",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Lianhuashan Park and Deng Xiaoping statue",
+  "area": "Futian",
+  "why": "Hilltop statue of the man who created the SEZ, overlooking Futian CBD",
+  "tip": "Climb 30 min at sunset for the CBD view; free",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Shenzhen Natural History Museum",
+  "area": "Pingshan",
+  "why": "New 105,300 sq m museum (opened July 2026) with dinosaur and meteorite halls",
+  "tip": "Book free tickets on WeChat; long ride to Pingshan, allow a half day",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Qianhai Museum",
+  "area": "Nanshan",
+  "why": "New waterfront museum, opened Oct 2026, with 3,000+ cultural relics",
+  "tip": "Book on WeChat; pair with the Bay Glory wheel at sunset",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nature & views",
+  "name": "Hongfa Temple and Fossil Forest",
+  "area": "Luohu",
+  "why": "Big Buddhist temple inside a botanic garden with 500+ Mesozoic fossil trees",
+  "tip": "15 yuan; Metro Xianhu Road; take the 3-yuan garden shuttle",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nature & views",
+  "name": "Futian Mangrove Nature Reserve",
+  "area": "Futian",
+  "why": "Billed as China's only national nature reserve inside a city center",
+  "tip": "Book free slots on WeChat; ecological park next door is easier",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nature & views",
+  "name": "Wutong Mountain",
+  "area": "Luohu",
+  "why": "Shenzhen's highest peak, about 944 m, with views over the Hong Kong border",
+  "tip": "Start before 7:00 to beat heat; carry 2 L water; avoid storms",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-wutong-mountain-national-park",
+   "name": "Wutong Mountain National Park",
+   "ll": [
+    22.58228,
+    114.21464
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Wutong_sunset.jpg/500px-Wutong_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "free",
+   "source": "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+  }
+ },
+ {
+  "id": "only-shenzhen-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nature & views",
+  "name": "Dongchong to Xichong coastal hike",
+  "area": "Dapeng",
+  "why": "Rugged rock-hopping coast hike, often called Shenzhen's most beautiful trail",
+  "tip": "Only start before 8:00; skip if a typhoon is near; go with a group",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nature & views",
+  "name": "Jiaochangwei and Xichong beaches",
+  "area": "Dapeng",
+  "why": "Colorful seaside B&B village and Shenzhen's cleanest-looking surf beach",
+  "tip": "Weekdays; swim only at flagged areas; watch typhoon warnings",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Day trip",
+  "name": "Chaozhou old town",
+  "area": "Chaozhou",
+  "why": "Song dynasty Guangji Bridge, the earliest known open-close pontoon bridge",
+  "tip": "2 hrs by HSR from Shenzhen North; bus K1 or K2 from Chaoshan station",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Day trip",
+  "name": "Shenzhen-Zhongshan Link to Zhongshan",
+  "area": "Bao'an",
+  "why": "24 km sea crossing of bridges, artificial islands and an undersea tunnel",
+  "tip": "Intercity bus from Bao'an Airport or Qianhai; avoid holiday jams",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Day trip",
+  "name": "Canton Tower bubble tram",
+  "area": "Guangzhou",
+  "why": "Ride glass pods circling the top of Guangzhou's 600 m tower",
+  "tip": "30 min HSR to Guangzhou; book the tram for sunset",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Day trip",
+  "name": "Humen Opium War Museum",
+  "area": "Dongguan",
+  "why": "Site where Lin Zexu destroyed opium in 1839, sparking the First Opium War",
+  "tip": "About 1 hr by car; combine with the Humen fort ruins",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Shenzhen International Museum of Art",
+  "area": "Guangming",
+  "why": "New 2026 art museum in twin ark-like buildings beside the Science Museum",
+  "tip": "Do it the same day as the Science Museum; book on WeChat",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-shenzhen-art-museum",
+   "name": "Shenzhen Art Museum",
+   "ll": [
+    22.57388,
+    114.14224
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%BE%E4%B9%A6%E9%A6%86%E7%BE%8E%E6%9C%AF%E9%A6%86%E9%BE%99%E5%8D%8E.jpg/500px-%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%BE%E4%B9%A6%E9%A6%86%E7%BE%8E%E6%9C%AF%E9%A6%86%E9%BE%99%E5%8D%8E.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+  }
+ },
+ {
+  "id": "only-shenzhen-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Day trip",
+  "name": "Shuangyue Bay (Double Moon Bay)",
+  "area": "Huizhou",
+  "why": "Two crescent bays meeting at one headland, seen from a lookout above",
+  "tip": "About 2 hrs by car from Shenzhen; go early, check typhoon warnings",
+  "check": true,
+  "new": false
+ }
+]

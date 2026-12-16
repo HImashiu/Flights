@@ -1,0 +1,333 @@
+[
+ {
+  "id": "only-chongqing-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Suanla fen",
+  "area": "Citywide",
+  "why": "Hot-and-sour sweet potato glass noodles, the city's signature street snack.",
+  "tip": "About 10 yuan; Bayi Road food street has many stalls.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Laziji (chilli chicken)",
+  "area": "Gele Mountain, Shapingba",
+  "why": "Fried chicken bits hidden in a mountain of dried chillies, from Gele Mountain.",
+  "tip": "Pair with a visit to Zhazidong; share a plate, it's huge.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Mao xue wang",
+  "area": "Ciqikou",
+  "why": "Spicy offal and duck-blood stew that Ciqikou claims as its birthplace.",
+  "tip": "Order in Ciqikou; share as a group with rice and cold beer.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Wanzhou grilled fish",
+  "area": "Wanzhou origin, citywide",
+  "why": "Whole fish grilled then stewed in chilli oil on a tray, a Wanzhou specialty.",
+  "tip": "Order 'mala' or 'garlic' flavour; ~2 people per fish.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Qianjiang chicken offal",
+  "area": "Qianjiang origin, citywide",
+  "why": "Stir-fried pickled chicken giblets from Qianjiang, a local cult dish.",
+  "tip": "Look for 'Qianjiang jiza' signs; spicy and sour.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Bingfen (ice jelly)",
+  "area": "Citywide",
+  "why": "Chilled jelly with brown-sugar syrup, the furnace city's summer cure.",
+  "tip": "3-10 yuan; perfect after hotpot in July heat.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Chen Mahua twisted dough",
+  "area": "Ciqikou",
+  "why": "Crispy fried dough twists in spicy and sweet flavours, Ciqikou's edible souvenir.",
+  "tip": "Many copycats; buy small bags fresh, they travel well.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Ciqikou Ancient Town",
+  "area": "Shapingba",
+  "why": "Former porcelain port with Ming and Qing lanes on the Jialing River.",
+  "tip": "Line 1 Ciqikou; go early morning to dodge crowds and heat.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-ciqikou-ancient-town",
+   "name": "Ciqikou Ancient Town",
+   "ll": [
+    29.57934,
+    106.44245
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ciqikou_Cross.jpg",
+   "source": "https://en.wikivoyage.org/wiki/Chongqing"
+  }
+ },
+ {
+  "id": "only-chongqing-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Three Gorges Museum",
+  "area": "Yuzhong",
+  "why": "Tells the story of the Three Gorges and the towns drowned by the dam.",
+  "tip": "Free with ID/passport booking; closed Mondays; AC haven.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-three-gorges-museum",
+   "name": "Three Gorges Museum",
+   "ll": [
+    29.56197,
+    106.55047
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/%E9%87%8D%E5%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E5%B3%A1%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg/500px-%E9%87%8D%E5%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E5%B3%A1%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg",
+   "price": "free; closed Mondays",
+   "source": "https://www.travelchinaguide.com/attraction/chongqing/museum.htm"
+  }
+ },
+ {
+  "id": "only-chongqing-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Stilwell Museum",
+  "area": "Yuzhong",
+  "why": "WWII HQ of US Gen. Stilwell, with Flying Tigers exhibits from China's wartime capital.",
+  "tip": "Small and quick; combine with Eling Park nearby.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Zhazidong and Bai Gongguan prisons",
+  "area": "Gele Mountain, Shapingba",
+  "why": "Wartime prisons that anchor Chongqing's 'Red Crag' history.",
+  "tip": "Free; go early, it's a hilly, hot walk.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-zhazidong",
+   "name": "Zhazidong",
+   "ll": [
+    29.58849,
+    106.42859
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/ChongqingBaigongguan.jpg/500px-ChongqingBaigongguan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Chongqing/Shapingba"
+  }
+ },
+ {
+  "id": "only-chongqing-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Shibati old steps",
+  "area": "Yuzhong",
+  "why": "Restored 18-step neighbourhood linking the upper and lower old city.",
+  "tip": "Free; evening lights and snack stalls; lots of stairs.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-shibati",
+   "name": "Shibati",
+   "ll": [
+    29.554,
+    106.576
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/%E5%8D%81%E5%85%AB%E6%A2%AF%E8%80%81%E8%A1%97_-_Old_Street_in_Shibati_Area_-_2015.04_-_panoramio.jpg/500px-%E5%8D%81%E5%85%AB%E6%A2%AF%E8%80%81%E8%A1%97_-_Old_Street_in_Shibati_Area_-_2015.04_-_panoramio.jpg",
+   "price": "free entry",
+   "source": "https://ca.trip.com/moments/poi-chongqing-shibati-traditional-landscape-area-130846449"
+  }
+ },
+ {
+  "id": "only-chongqing-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Shancheng Alley",
+  "area": "Yuzhong",
+  "why": "Cliff-hugging walkway with old houses and a 1900s French mission building.",
+  "tip": "Free; walk it downhill from Lianglukou; sunset is best.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-shancheng-alley",
+   "name": "Shancheng Alley",
+   "ll": [
+    29.5529,
+    106.56534
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Shancheng_Alley%2C_Chongqing.jpg/500px-Shancheng_Alley%2C_Chongqing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "free, open all day",
+   "source": "https://sg.trip.com/travel-guide/attraction/chongqing/shancheng-lane-historical-and-cultural-area-65963918/"
+  }
+ },
+ {
+  "id": "only-chongqing-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Jiaotong Teahouse",
+  "area": "Huangjueping, Jiulongpo",
+  "why": "Unchanged 1980s teahouse where retirees play cards over cheap tuo tea.",
+  "tip": "~8-10 yuan a cup; mornings are liveliest.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Chongqing 1949 show",
+  "area": "Ciqikou, Shapingba",
+  "why": "Immersive wartime drama in a purpose-built theatre with moving stages and wirework.",
+  "tip": "~75 min; book Trip.com; listed shows 14:00/16:00/19:30.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-chongqing-1949",
+   "name": "Chongqing 1949",
+   "ll": [
+    29.58395,
+    106.44308
+   ],
+   "img": "https://ak-d.tripcdn.com/images/1lo6412000sp40uve82CC.jpg",
+   "price": "section D standard seat, official price (C is CNY 249, B VIP CNY 289)",
+   "source": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-1949-show-tickets/"
+  }
+ },
+ {
+  "id": "only-chongqing-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Impression Wulong",
+  "area": "Wulong District",
+  "why": "Outdoor night show in a gorge built around Yangtze boat-haulers' work chants.",
+  "tip": "Summer show ~20:30; book with Wulong trip, stay overnight.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Culture & history",
+  "name": "Jiefangbei Monument",
+  "area": "Jiefangbei, Yuzhong",
+  "why": "1940s WWII victory monument now ringed by Chongqing's busiest shopping streets.",
+  "tip": "Free; go at night; Bayi Road snack street is next door.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-jiefangbei",
+   "name": "Jiefangbei",
+   "ll": [
+    29.56045,
+    106.5734
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Jiefangbei_night.jpg/500px-Jiefangbei_night.jpg",
+   "price": "free; open all day",
+   "source": "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm"
+  }
+ }
+]

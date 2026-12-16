@@ -1,0 +1,337 @@
+[
+ {
+  "id": "only-tokyo-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Toyosu Market tuna auction",
+  "area": "Toyosu, Koto",
+  "why": "Watch the famous pre-dawn tuna auction at Tokyo's giant wholesale fish market.",
+  "tip": "Enter the deck lottery a month ahead; the upper gallery is free. Closed Sundays.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-toyosu-market",
+   "name": "Toyosu Market",
+   "ll": [
+    35.64417,
+    139.78361
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Toyosu_Market_Tokyo_2.jpg/500px-Toyosu_Market_Tokyo_2.jpg"
+  }
+ },
+ {
+  "id": "only-tokyo-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Tsukiji Outer Market",
+  "area": "Tsukiji, Chuo",
+  "why": "Hundreds of old stalls survived the inner market's move: tamagoyaki, uni, knives.",
+  "tip": "Go 8-11am; many stalls close Sundays and some Wednesdays; eat at the stall.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-tsukiji-outer-market",
+   "name": "Tsukiji Outer Market",
+   "ll": [
+    35.66139,
+    139.76972
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/2018_Tsukiji_fish_market.jpg/500px-2018_Tsukiji_fish_market.jpg",
+   "price": "free to enter; budget about 2,000-4,000 per person for snacks (estimate not priced)",
+   "source": "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/must-try-restaurants-tokyo.html"
+  }
+ },
+ {
+  "id": "only-tokyo-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Monjayaki on Monja Street",
+  "area": "Tsukishima, Chuo",
+  "why": "Monjayaki, Tokyo's own runny griddle dish, cooked at your table in some 70 shops.",
+  "tip": "Try mentaiko-mochi-cheese; staff will show you how; evenings get queues.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Higashi-Ikebukuro Taishoken tsukemen",
+  "area": "Higashi-Ikebukuro",
+  "why": "Founded by Kazuo Yamagishi, credited with inventing tsukemen dipping noodles.",
+  "tip": "Expect a lunch queue; buy your ticket from the machine; cash.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Sembikiya fruit parlour",
+  "area": "Nihonbashi",
+  "why": "Fruit shop since 1834, famous for gift melons costing over 10,000 yen.",
+  "tip": "The fruit parlour serves parfaits for far less than a whole melon.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Kimuraya anpan",
+  "area": "Ginza",
+  "why": "The bakery that invented anpan, the sweet bean-paste bun, in 1874; still in Ginza.",
+  "tip": "Sakura anpan is the classic; buy a mix of small buns at the ground-floor shop.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Food & drink",
+  "name": "Chanko nabe in sumo town",
+  "area": "Ryogoku, Sumida",
+  "why": "Eat chanko nabe, the hotpot sumo wrestlers bulk up on, in sumo's home district.",
+  "tip": "Several spots are run by ex-wrestlers near Ryogoku Station; lunch is cheaper.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Senso-ji",
+  "area": "Asakusa",
+  "why": "Tokyo's oldest temple, said to date from 628, reached via the Nakamise shopping street.",
+  "tip": "Go before 8am or after dark when it's lit and quiet; omikuji fortune 100 yen.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-senso-ji",
+   "name": "Senso-ji",
+   "ll": [
+    35.71472,
+    139.79675
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Sensoji_2023.jpg/500px-Sensoji_2023.jpg",
+   "price": "free (temple grounds)",
+   "source": "https://www.japan-guide.com/e/e3001.html"
+  }
+ },
+ {
+  "id": "only-tokyo-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Meiji Jingu and its iris garden",
+  "area": "Harajuku",
+  "why": "Forest shrine to Emperor Meiji; its inner garden's iris beds peak in mid-June.",
+  "tip": "Inner garden has a small fee; weekend mornings may bring a Shinto wedding.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-meiji-jingu",
+   "name": "Meiji Jingu",
+   "ll": [
+    35.67611,
+    139.69917
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Meiji_Jingu_2023-3.jpg/500px-Meiji_Jingu_2023-3.jpg",
+   "price": "shrine free (Inner Garden has a separate fee)"
+  }
+ },
+ {
+  "id": "only-tokyo-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Kabuki-za single-act ticket",
+  "area": "Ginza",
+  "why": "Kabuki's flagship theatre; a single-act ticket gives a cheap taste of 400-year-old drama.",
+  "tip": "Single-act (hitomakumi) seats on the top floor; rent the English guide.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Sumo stable morning practice",
+  "area": "Ryogoku / Sumida",
+  "why": "Watch wrestlers train at dawn inside a real sumo stable, a world few outsiders see.",
+  "tip": "No Tokyo tournament in June, but guided tours run; total silence required.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-sumo-morning-practice",
+   "name": "Sumo morning practice",
+   "ll": [
+    35.6969,
+    139.7934
+   ],
+   "img": "https://live.staticflickr.com/4055/4712476498_e0ddcd3e46_z.jpg"
+  }
+ },
+ {
+  "id": "only-tokyo-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Edo-Tokyo Museum",
+  "area": "Ryogoku, Sumida",
+  "why": "Reopened March 2026 after 4 years, with a full-size Nihonbashi bridge replica and Edo models.",
+  "tip": "Permanent exhibit 800 yen; next to the Kokugikan sumo hall; check closing days.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-edo-tokyo-museum",
+   "name": "Edo-Tokyo Museum",
+   "ll": [
+    35.6964,
+    139.7961
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Edo-Tokyo_Museum.jpg/500px-Edo-Tokyo_Museum.jpg",
+   "price": "adult, permanent exhibition (special exhibitions about 1,300)",
+   "source": "https://www.japan-guide.com/blog/thomas/260325.html"
+  }
+ },
+ {
+  "id": "only-tokyo-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Tokyo National Museum",
+  "area": "Ueno",
+  "why": "Japan's oldest museum (1872), with samurai armour, swords and many national treasures.",
+  "tip": "Honkan galleries rotate often; closed most Mondays.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-tokyo-national-museum",
+   "name": "Tokyo National Museum",
+   "ll": [
+    35.7189,
+    139.7764
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg/500px-Tokyo_National_Museum%2C_Honkan_2010.jpg"
+  }
+ },
+ {
+  "id": "only-tokyo-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Yanaka old town",
+  "area": "Yanaka, Taito",
+  "why": "Old-Tokyo neighbourhood that escaped wartime bombing: temples, cats, wooden shops.",
+  "tip": "Walk from Nippori to Yanaka Ginza; sunset from the Yuyake Dandan steps.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Gotokuji temple",
+  "area": "Setagaya",
+  "why": "Temple claiming to be the birthplace of the maneki-neko, with thousands of cat figurines.",
+  "tip": "Buy a small cat at the office; Odakyu line to Gotokuji station.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-gotokuji",
+   "name": "Gotokuji",
+   "ll": [
+    35.64878,
+    139.64742
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Gotokuji.jpg/500px-Gotokuji.jpg",
+   "price": "free (grounds)"
+  }
+ },
+ {
+  "id": "only-tokyo-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Culture & history",
+  "name": "Sento with a Mt Fuji mural",
+  "area": "Citywide",
+  "why": "Neighbourhood bathhouses with huge painted Mt Fuji murals, a Tokyo-born bathing tradition.",
+  "tip": "Entry around 550 yen; bring a towel; tattoos are usually fine at public sento.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nature & views",
+  "name": "Bunkyo Hydrangea Festival at Hakusan Shrine",
+  "area": "Hakusan, Bunkyo",
+  "why": "About 3,000 hydrangeas, and a tiny Fuji mound opened only during the festival.",
+  "tip": "Seasonal: usually early to mid-June; 2027 dates not yet announced.",
+  "check": true,
+  "new": false
+ }
+]

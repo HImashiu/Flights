@@ -1,0 +1,341 @@
+[
+ {
+  "id": "sh240-gems-02",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Old China Hand Reading Room",
+  "area": "Huangpu",
+  "why": "A bookshop-teahouse on Shaoxing Road.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-03",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Propaganda Poster Art Centre",
+  "area": "Changning",
+  "why": "It has moved to 7F, 726 Yan'an West Road. Confirm the hours before you go. / Private hoard of Mao-era propaganda posters tucked inside an ordinary office block",
+  "tip": "Moved to 7F, 726 Yan'an W Rd (Jiangsu Rd metro); ~25 RMB; confirm hours",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-15"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-propaganda-poster-art-centre-ppac",
+   "name": "Shanghai Propaganda Poster Art Centre (PPAC)",
+   "ll": [
+    31.21531,
+    121.43427
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/China-Shanghai_-_Propaganda_Poster_Art_Centre_%282024%29_-_img_05.jpg/500px-China-Shanghai_-_Propaganda_Poster_Art_Centre_%282024%29_-_img_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult entry",
+   "source": "https://uk.trip.com/guide/china/shanghai-propaganda-poster-art-centre.html"
+  }
+ },
+ {
+  "id": "sh240-gems-04",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Tushanwan Museum",
+  "area": "Xuhui",
+  "why": "The old Jesuit orphanage art workshops.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-05",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Guangqi Park",
+  "area": "Xuhui",
+  "why": "The tomb of Xu Guangqi, the scholar who gave Xujiahui its name.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-guangqi-park-and-memorial-hall",
+   "name": "Guangqi Park and Memorial Hall",
+   "ll": [
+    31.1912,
+    121.42957
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Xu_Guangqi_artillery_supervision.jpeg/500px-Xu_Guangqi_artillery_supervision.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-gems-06",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Shanghai Arts & Crafts Museum",
+  "area": "Xuhui",
+  "why": "A French villa full of carving and embroidery.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-museum-of-arts-and-crafts",
+   "name": "Shanghai Museum of Arts and Crafts",
+   "ll": [
+    31.2113,
+    121.4474
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/%E4%B8%8A%E6%B5%B7%E5%B7%A5%E8%89%BA%E7%BE%8E%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86.jpg/500px-%E4%B8%8A%E6%B5%B7%E5%B7%A5%E8%89%BA%E7%BE%8E%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-gems-07",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Sinan Mansions",
+  "area": "Huangpu",
+  "why": "Restored garden villas on Sinan Road.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-08",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Hongde Tang",
+  "area": "Hongkou",
+  "why": "A Chinese-style church on Duolun Road.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-09",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Dajing Pavilion",
+  "area": "Huangpu",
+  "why": "The last piece of the old city wall.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-10",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Wenmiao (Confucius Temple)",
+  "area": "Huangpu",
+  "why": "A calm old-city temple with a second-hand book market.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-wenmiao-temple",
+   "name": "Wenmiao Temple",
+   "ll": [
+    31.2197,
+    121.483
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Confucius_Temple_of_Shanghai1.jpg/500px-Confucius_Temple_of_Shanghai1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Old_City"
+  }
+ },
+ {
+  "id": "sh240-gems-11",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Chenxiang Pavilion",
+  "area": "Huangpu",
+  "why": "A tiny nunnery near Yu Garden.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-13",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Guyi Garden, Nanxiang",
+  "area": "Jiading",
+  "why": "A classical garden in the town where xiaolongbao began.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-guyi-garden",
+   "name": "Guyi Garden",
+   "ll": [
+    31.2926,
+    121.312
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Buqueting.jpg/500px-Buqueting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥12",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Jiading"
+  }
+ },
+ {
+  "id": "sh240-gems-14",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Qushui Garden",
+  "area": "Qingpu",
+  "why": "One of Shanghai’s five classical gardens.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-15",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Zuibaichi Park",
+  "area": "Songjiang",
+  "why": "A classical pond garden.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-16",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Square Pagoda Park",
+  "area": "Songjiang",
+  "why": "A Song-dynasty pagoda.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-17",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Yuyintang",
+  "area": "Changning",
+  "why": "A long-running indie live-music venue.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-18",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Jing’an Villa",
+  "area": "Jing’an",
+  "why": "A 1930s lilong lane off Nanjing West Road.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-19",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Shanghai Exhibition Centre",
+  "area": "Jing’an",
+  "why": "Soviet-era grandeur with a gold spire.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-exhibition-centre",
+   "name": "Shanghai Exhibition Centre",
+   "ll": [
+    31.22667,
+    121.44805
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/%E4%B8%8A%E6%B5%B7%E5%B1%95%E8%A7%88%E4%B8%AD%E5%BF%83%C2%B7%E4%B8%8A%E6%B5%B7%E9%9D%99%E5%AE%892.jpg/500px-%E4%B8%8A%E6%B5%B7%E5%B1%95%E8%A7%88%E4%B8%AD%E5%BF%83%C2%B7%E4%B8%8A%E6%B5%B7%E9%9D%99%E5%AE%892.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Jing%27an"
+  }
+ }
+]

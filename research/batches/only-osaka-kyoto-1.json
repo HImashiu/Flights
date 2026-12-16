@@ -1,0 +1,340 @@
+[
+ {
+  "id": "only-osaka-kyoto-01",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Record & thrill",
+  "name": "Super Nintendo World & Donkey Kong Country",
+  "area": "Osaka · Universal City (USJ)",
+  "why": "Mario Kart in AR plus Donkey Kong Country, a land that debuted here in Dec 2024",
+  "tip": "Timed entry via USJ app or Express Pass; Conan anime rides run to 30 Jun 2027",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-02",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Record & thrill",
+  "name": "Edge the Harukas",
+  "area": "Osaka · Tennoji / Abeno",
+  "why": "Harnessed walk along the open roof edge of 300m Abeno Harukas, Osaka's tallest tower",
+  "tip": "Sign up at the 60F counter; pick the 6pm slot for night views",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-03",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Record & thrill",
+  "name": "Tsutenkaku Tower Slider",
+  "area": "Osaka · Shinsekai",
+  "why": "A 60m tube slide spiralling down the outside of a retro 1956 tower",
+  "tip": "About 1,000-1,100 yen on top of tower entry; rub Billiken's feet up top",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-tsutenkaku",
+   "name": "Tsutenkaku",
+   "ll": [
+    34.65222,
+    135.50611
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku%2C_Osaka.jpg/500px-New_Tsutenkaku%2C_Osaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "observation and open-air decks; slide +1,100",
+   "source": "https://www.japan-guide.com/e/e4012.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Record & thrill",
+  "name": "Redhorse Osaka Wheel",
+  "area": "Osaka · Suita (Expocity)",
+  "why": "Japan's tallest Ferris wheel at 123m, and every gondola has a see-through floor",
+  "tip": "Reopened 15 Dec 2026 after lightning damage; ride at sunset",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Tower of the Sun interior",
+  "area": "Osaka · Suita (Expo '70 Park)",
+  "why": "Taro Okamoto's Expo '70 icon; inside rises a 41m 'Tree of Life' of evolving creatures",
+  "tip": "Book interior tour online in advance; park closed Wednesdays",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Cupnoodles Museum Osaka Ikeda",
+  "area": "Osaka · Ikeda",
+  "why": "Design your own Cup Noodle in the town where Momofuku Ando invented instant ramen in 1958",
+  "tip": "Free entry; My Cupnoodles Factory needs no booking, ~500 yen; 5 min from Hankyu",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-07",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Gate Tower Building",
+  "area": "Osaka · Fukushima",
+  "why": "An office tower with the Hanshin Expressway running straight through its 5th-7th floors",
+  "tip": "Free to view from the street by the Dojima River; 10 min walk from Umeda",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-gate-tower-building",
+   "name": "Gate Tower Building",
+   "ll": [
+    34.69806,
+    135.48944
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Building_penetrated_by_an_expressway_001_OSAKA_JPN.jpg/500px-Building_penetrated_by_an_expressway_001_OSAKA_JPN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-osaka"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Namba Yasaka Shrine",
+  "area": "Osaka · Namba",
+  "why": "Its stage is a 12m lion head with gaping jaws said to swallow bad luck",
+  "tip": "Free; 10 min walk from Namba, rarely crowded early morning",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-yasaka-shrine",
+   "name": "Yasaka Shrine",
+   "ll": [
+    35.0036,
+    135.7786
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/YasakaShrine3.jpg/960px-YasakaShrine3.jpg",
+   "source": "https://en.wikipedia.org/wiki/Yasaka_Shrine"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-09",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Spa World",
+  "area": "Osaka · Shinsekai",
+  "why": "Huge bath complex with themed Europe and Asia onsen floors plus a rooftop water park",
+  "tip": "Baths ~1,500 yen; pool extra; strictly no tattoos",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-10",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Takoyaki at Aizuya",
+  "area": "Osaka · Namba / Tamade",
+  "why": "Aizuya says it invented takoyaki in 1935; try the original no-sauce style",
+  "tip": "Namba branch is easiest; cheap snack, eat it hot but carefully",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-11",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Kushikatsu in Shinsekai",
+  "area": "Osaka · Shinsekai",
+  "why": "Shinsekai is the home of deep-fried kushikatsu skewers and the 'no double-dipping' rule",
+  "tip": "Daruma is the classic; dip once only, scoop extra sauce with cabbage",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-shinsekai",
+   "name": "Shinsekai",
+   "ll": [
+    34.65222,
+    135.50611
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg/500px-Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg",
+   "price": "free to walk",
+   "source": "https://www.japan-guide.com/e/e4012.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Momiji tempura at Minoo Falls",
+  "area": "Osaka · Minoo",
+  "why": "Maple leaves pickled a year then fried in sweet batter, a snack sold along the Minoo trail",
+  "tip": "30 min from Umeda by Hankyu; 45 min forest walk to the 33m waterfall",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-minoo-falls",
+   "name": "Minoo Falls",
+   "ll": [
+    34.85763,
+    135.47873
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mino_Otaki.jpg/500px-Mino_Otaki.jpg",
+   "price": "free entry, no gates; only the Insectarium inside charges (JPY 280)",
+   "source": "https://explore.osaka/things-to-do/minoo-park/"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-13",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Tenjinbashisuji shopping street",
+  "area": "Osaka · Kita (Tenma)",
+  "why": "Often called Japan's longest shopping street, about 2.6km of covered arcade",
+  "tip": "Graze street food and cheap izakaya around Tenma station at night",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nightlife",
+  "name": "Dotonbori after dark",
+  "area": "Osaka · Dotonbori",
+  "why": "Glico Running Man and neon canal: the stage of Osaka's 'eat till you drop' kuidaore culture",
+  "tip": "Go after 7pm; a 20 min Tombori river cruise shows it from the water",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-dotonbori-2",
+   "name": "Dotonbori",
+   "ll": [
+    34.66903,
+    135.50157
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Osaka_Dotonbori_Ebisu_Bridge.jpg/500px-Osaka_Dotonbori_Ebisu_Bridge.jpg",
+   "price": "free",
+   "source": "https://www.japan-guide.com/e/e4001.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-15",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nightlife",
+  "name": "Ura-Namba standing bars",
+  "area": "Osaka · Ura-Namba",
+  "why": "Back alleys behind Namba packed with tiny tachinomi standing bars, Osaka's cheap-drink culture",
+  "tip": "Bar-hop with 500-yen drinks; cash helps; busiest Fri-Sat from 8pm",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-ura-namba",
+   "name": "Ura-Namba",
+   "ll": [
+    34.665,
+    135.503
+   ]
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nature & views",
+  "name": "Umeda Sky Building Floating Garden",
+  "area": "Osaka · Umeda",
+  "why": "Two towers joined at the top by an open-air ring deck 173m up",
+  "tip": "Go at dusk; then see the retro Showa food alley Takimi-koji in the basement",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "osaka-umeda-sky-building",
+   "name": "Umeda Sky Building",
+   "ll": [
+    34.70528,
+    135.48972
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/2018_Umeda_Sky_Building.jpg/500px-2018_Umeda_Sky_Building.jpg",
+   "price": "Floating Garden Observatory, adult; 9:30-22:30",
+   "source": "https://www.japan-guide.com/e/e4002.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nature & views",
+  "name": "teamLab Botanical Garden Osaka",
+  "area": "Osaka · Nagai Park",
+  "why": "teamLab's night artworks set inside a living botanical garden, reacting to people and weather",
+  "tip": "Opens after dark, works in light rain; Midosuji Line to Nagai",
+  "check": false,
+  "new": false
+ }
+]

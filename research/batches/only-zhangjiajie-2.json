@@ -1,0 +1,322 @@
+[
+ {
+  "id": "only-zhangjiajie-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Ten-Mile Gallery tram",
+  "area": "Wulingyuan",
+  "why": "Mini sightseeing train through a valley lined with oddly shaped stone pillars.",
+  "tip": "~CNY 38 one way; walking it (~3 km return) is free and quieter",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-ten-mile-gallery-shili-huahang",
+   "name": "Ten-mile Gallery (Shili Huahang)",
+   "ll": [
+    29.36698,
+    110.48275
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%E6%A1%82%E6%9E%97%E9%98%B3%E6%9C%94%E5%8D%81%E9%87%8C%E7%94%BB%E5%BB%8A%E5%B0%8F%E7%81%AB%E8%BD%A6.jpg/500px-%E6%A1%82%E6%9E%97%E9%98%B3%E6%9C%94%E5%8D%81%E9%87%8C%E7%94%BB%E5%BB%8A%E5%B0%8F%E7%81%AB%E8%BD%A6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Ten-mile Gallery train, one way (19 reduced); walking is covered by the park pass",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Yangjiajie 'Natural Great Wall'",
+  "area": "Wulingyuan",
+  "why": "Ridge of stacked rock that looks like a natural Great Wall, with a cliff-edge hike.",
+  "tip": "Less crowded corner of the park; reach via its own cableway, confirm it's open",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-yangjiajie",
+   "name": "Yangjiajie",
+   "ll": [
+    29.35612,
+    110.39162
+   ],
+   "price": "included in the 4-day park pass; Yangjiajie cable car 76 one way extra",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Huangshi Village viewpoint",
+  "area": "Zhangjiajie National Forest Park",
+  "why": "Flat-topped mesa with 360-degree views over the pillar forest, classic sunrise spot.",
+  "tip": "Cableway up saves ~1 hr of stairs; go early before afternoon thunderstorms",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Mihuntai sea of clouds",
+  "area": "Wulingyuan (Yuanjiajie)",
+  "why": "Lookout where fog pours between hundreds of pillars, best on misty June mornings.",
+  "tip": "Foggy days are a bonus here; go right after rain clears for the cloud sea",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "First Bridge Under Heaven",
+  "area": "Wulingyuan (Yuanjiajie)",
+  "why": "A natural stone arch linking two pillar tops hundreds of metres above the valley.",
+  "tip": "Short walk from the Bailong Elevator top; combine with Hallelujah Mountain",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Tianbo Mansion lookout",
+  "area": "Wulingyuan (Yuanjiajie)",
+  "why": "Pavilion perched on top of a lone pillar, reached by steep iron ladders.",
+  "tip": "Not for vertigo; skip in thunderstorms, rails get slippery",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Baofeng Lake boat ride",
+  "area": "Wulingyuan",
+  "why": "Boat across an emerald gorge lake where Tujia singers serenade you from the shore.",
+  "tip": "Ride is ~20-50 min; commentary is Chinese only, enjoy the songs",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-baofeng-lake",
+   "name": "Baofeng Lake",
+   "ll": [
+    29.33039,
+    110.54517
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg/500px-%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult; covers entry, boat and round-trip eco-bus; not in the park pass",
+   "source": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/baofeng-lake.htm"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Grand Canyon waterfalls and canyon boat",
+  "area": "Zhangjiajie Grand Canyon",
+  "why": "Descend into the canyon below the glass bridge past waterfalls, then exit by boat.",
+  "tip": "Included in fuller canyon combos; June rain makes the falls stronger",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Pop culture & quirky",
+  "name": "Yellow Dragon Cave and its 'insured' stalagmite",
+  "area": "Wulingyuan",
+  "why": "Huge cave with an underground river boat; its 19 m needle stalagmite was insured for 100m yuan.",
+  "tip": "Cave stays cool; perfect on a hot or rainy June day",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Culture & history",
+  "name": "Tujia Folk Customs Park",
+  "area": "Zhangjiajie city",
+  "why": "Tujia stilted halls with demos of Xilankapu brocade weaving and folk singing.",
+  "tip": "Quick visit near downtown; ask about weaving demos on arrival",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-tujia-folk-customs-park",
+   "name": "Tujia Folk Customs Park",
+   "ll": [
+    29.12749,
+    110.45818
+   ],
+   "img": "https://ak-d.tripcdn.com/images/0102h12000f6ns7gl1CC9.jpg",
+   "price": "From, Trip.com Dec 2026",
+   "source": "https://uk.trip.com/travel-guide/destination/zhangjiajie-23?curr=CNY"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Culture & history",
+  "name": "Baishou (hand-waving) dance",
+  "area": "Zhangjiajie area",
+  "why": "Join the circle for a ~500-year-old Tujia group dance still performed at festivals and shows.",
+  "tip": "Often included at evening shows and scenic areas; visitors are invited in",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Culture & history",
+  "name": "He Long's former residence",
+  "area": "Sangzhi County",
+  "why": "Birthplace and memorial of Marshal He Long, a founding Red Army commander.",
+  "tip": "About 2 hrs by road; pair with Jiutian Cave in Sangzhi",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Tianmen Fox Fairy show",
+  "area": "Tianmen Mountain",
+  "why": "Huge outdoor musical staged in a real mountain gorge, about a fox spirit and a woodcutter.",
+  "tip": "CNY 178-398, starts ~20:20; refunded if heavy rain cancels it",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-tianmen-fox-fairy-show",
+   "name": "Tianmen Fox Fairy Show",
+   "ll": [
+    27.86389,
+    111.00861
+   ],
+   "img": "https://www.travelchinaguide.com/images/zhangjiajie/tianmen-fox-fairy-show-stage.jpg",
+   "price": "cheapest seats (A and B); VIP 198, 288, 398",
+   "source": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/tianmen-fox-fairy-show.htm"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Charming Xiangxi show",
+  "area": "Wulingyuan",
+  "why": "Evening show of Tujia and Miao songs, dances and folk rituals of western Hunan.",
+  "tip": "~CNY 168-308; summer show ~20:20 near Wulingyuan entrance",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-zhangjiajie-charming-xiangxi-show",
+   "name": "Zhangjiajie Charming Xiangxi Show",
+   "ll": [
+    29.34735,
+    110.53757
+   ],
+   "img": "https://ak-d.tripcdn.com/images/35061b000001azi3p1115.png",
+   "price": "cheapest standard seat; VIP 198, 228",
+   "source": "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Zhangjiajie Qianguqing (Eternal Love) show",
+  "area": "Wulingyuan",
+  "why": "Theme park plus big indoor show retelling Zhangjiajie legends and Tujia history.",
+  "tip": "Park opens ~15:00, show ~19:00-20:00; confirm 2027 schedule",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Pop culture & quirky",
+  "name": "72 Qilou at night",
+  "area": "Zhangjiajie city",
+  "why": "109.9 m tower built as a giant Tujia stilted house, lit up with projections after dark.",
+  "tip": "~CNY 48; enter before 16:30, stay for the light show ~19:30-19:50",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Suoxi River light and drone show",
+  "area": "Wulingyuan",
+  "why": "Water, light and drone show over the river through Wulingyuan town.",
+  "tip": "Held in late 2025; check if it runs in June 2027",
+  "check": true,
+  "new": false
+ }
+]

@@ -2127,6 +2127,11 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .plmore{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .plib{align-self:flex-start}.plib.on{border-color:var(--line-strong)}
 .pllib{display:flex;flex-direction:column;gap:var(--sp-1)}
+.plv{align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}.plv button{white-space:nowrap}
+.plr .plt.pldt{color:var(--ink);font-size:var(--fs-12)}
+.plc>.k{margin:0}
+.ipin.tipx.must{outline:2px solid var(--ink);outline-offset:2px}
+.pltd{margin-bottom:var(--sp-3)}
 @media (max-width:820px){.plzs{grid-template-columns:1fr}.gsp.plr{grid-template-columns:38px 52px 1fr;gap:var(--sp-2)}.plr .gph{height:52px}.plact{padding-left:0}}
 /* sorting a city's new places, one card at a time */
 .modal.trim{gap:var(--sp-3)}

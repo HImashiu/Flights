@@ -1,0 +1,423 @@
+[
+ {
+  "id": "sh240-places-079",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Qibao Old Town",
+  "area": "Minhang",
+  "why": "A canal town on Metro Line 9.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-080",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Zhujiajiao",
+  "area": "Qingpu",
+  "why": "The best-known water town, with stone bridges. / A five-arch stone bridge at sunrise. / Take a wooden boat through a canal water town. (This replaces Sleep No More, which ended on 30 Aug 2026.) / Ming-Qing canal town with stone bridges, reachable by metro from downtown",
+  "tip": "Metro Line 17; go on a weekday morning and take a short boat ride",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-26",
+   "sh240-tours-05",
+   "only-shanghai-47"
+  ],
+  "catalogue": {
+   "id": "shanghai-zhujiajiao-water-town",
+   "name": "Zhujiajiao Water Town",
+   "ll": [
+    31.11278,
+    121.05028
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/1_zhujiajiao_2023_aerial.jpg/500px-1_zhujiajiao_2023_aerial.jpg",
+   "price": "free town entry; boats, food and some sights cost extra",
+   "source": "https://au.trip.com/guide/attraction/zhujiajiao.html"
+  }
+ },
+ {
+  "id": "sh240-places-081",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Fengjing Ancient Town",
+  "area": "Jinshan",
+  "why": "A quieter water town.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-fengjing-ancient-town",
+   "name": "Fengjing Ancient Town",
+   "ll": [
+    30.8882,
+    121.0094
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/A_picture_from_China_every_day_075.jpg/500px-A_picture_from_China_every_day_075.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Jinshan"
+  }
+ },
+ {
+  "id": "sh240-places-082",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Xinchang Ancient Town",
+  "area": "Pudong",
+  "why": "Less-visited Qing-dynasty lanes.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-083",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Sheshan",
+  "area": "Songjiang",
+  "why": "A hilltop basilica and an old observatory. / Hilltop Catholic basilica plus a 1900 Jesuit observatory on Shanghai's only real hills",
+  "tip": "Metro Line 9 to Sheshan; climb the stepped Way of the Cross to the top",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-33"
+  ],
+  "catalogue": {
+   "id": "shanghai-sheshan",
+   "name": "Sheshan",
+   "ll": [
+    31.09679,
+    121.19181
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Stairs_She_Shan_Basilica_20050410.jpg/500px-Stairs_She_Shan_Basilica_20050410.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Songjiang"
+  }
+ },
+ {
+  "id": "sh240-places-084",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Guangfulin Relics Park",
+  "area": "Songjiang",
+  "why": "An archaeological park with a floating museum.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-guangfulin-cultural-relics-park",
+   "name": "Guangfulin Cultural Relics Park",
+   "ll": [
+    31.06385,
+    121.19384
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Guangfulin_Site.JPG/500px-Guangfulin_Site.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥30 (archaeological museum); ¥5 (ancient pottery museum); ¥5 (art museum); ¥30 (Guangfulin",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Songjiang"
+  }
+ },
+ {
+  "id": "sh240-places-085",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Chongming Dongtan Wetland",
+  "area": "Chongming",
+  "why": "A migratory-bird reserve. / Protected Yangtze-mouth wetland on Chongming island, a major migratory bird stop",
+  "tip": "~1.5-2 h by bus/car via the tunnel-bridge; bring bug spray in June",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-50"
+  ]
+ },
+ {
+  "id": "sh240-places-086",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Dishui Lake",
+  "area": "Pudong",
+  "why": "A huge round lake in Lingang.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-087",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Panlong Tiandi",
+  "area": "Qingpu",
+  "why": "A water-town quarter rebuilt for shopping and dining. / Water-town lanes with shops.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-malls-23"
+  ]
+ },
+ {
+  "id": "sh240-places-088",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Circus World",
+  "area": "Jing’an",
+  "why": "The home of the ERA acrobatics show.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-circus-world",
+   "name": "Shanghai Circus World",
+   "ll": [
+    31.2798,
+    121.44709
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Shanghai_Circus_World%2C_exterior.jpg/500px-Shanghai_Circus_World%2C_exterior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Zhabei"
+  }
+ },
+ {
+  "id": "sh240-places-089",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Yifu Theatre",
+  "area": "Huangpu",
+  "why": "The home of Peking and Kunqu opera. / UNESCO-listed Kunqu, the 600-year-old 'mother of Chinese operas', by Shanghai's own troupe",
+  "tip": "Check the Yifu schedule; some shows have English surtitles",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-35"
+  ]
+ },
+ {
+  "id": "sh240-places-090",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Mercedes-Benz Arena",
+  "area": "Pudong",
+  "why": "Big concerts in the old Expo arena.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-091",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai International Circuit",
+  "area": "Jiading",
+  "why": "The F1 Chinese Grand Prix track.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-international-circuit",
+   "name": "Shanghai International Circuit",
+   "ll": [
+    31.34,
+    121.222
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Shanghai_F1_Circui_01.jpg/500px-Shanghai_F1_Circui_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Jiading"
+  }
+ },
+ {
+  "id": "sh240-places-092",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Jiading Confucian Temple",
+  "area": "Jiading",
+  "why": "A Confucian temple and old examination halls.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-093",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Auto Museum",
+  "area": "Jiading",
+  "why": "Classic cars, next to the circuit.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-auto-museum",
+   "name": "Shanghai Auto Museum",
+   "ll": [
+    31.28044,
+    121.1658
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Shanghai_Automobile_Museum.jpg/500px-Shanghai_Automobile_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Adult tickets are ¥60, free entry is given to children who are either less than 1.3 meters",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Jiading"
+  }
+ },
+ {
+  "id": "sh240-places-094",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Maglev",
+  "area": "Pudong",
+  "why": "The 300 km/h train to Pudong Airport. / World's first commercial high-speed maglev: airport to Longyang Rd at up to 300 km/h in ~8 min",
+  "tip": "~50 RMB one way (40 with same-day boarding pass); runs about 06:45-21:40",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-01"
+  ],
+  "catalogue": {
+   "id": "x-shanghai-maglev-train",
+   "name": "Shanghai maglev train",
+   "ll": [
+    31.2039,
+    121.5539
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/A_maglev_train_coming_out%2C_Pudong_International_Airport%2C_Shanghai.jpg/960px-A_maglev_train_coming_out%2C_Pudong_International_Airport%2C_Shanghai.jpg",
+   "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+  }
+ },
+ {
+  "id": "sh240-places-097",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shikumen Open House Museum",
+  "area": "Huangpu",
+  "why": "A furnished 1920s lane house in Xintiandi. / Furnished shikumen lane house showing how 1920s Shanghai families lived",
+  "tip": "Small, ~20 RMB; visit before exploring Xintiandi's restored lanes",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-34"
+  ]
+ },
+ {
+  "id": "sh240-places-098",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Bund Sightseeing Tunnel",
+  "area": "Huangpu",
+  "why": "A kitschy light-show ride under the river. / Gloriously kitsch tram ride under the Huangpu River through psychedelic light tunnels",
+  "tip": "Takes ~5 min; buy one-way and pop out in Lujiazui for the towers",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-13"
+  ]
+ },
+ {
+  "id": "sh240-places-099",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "China Maritime Museum",
+  "area": "Pudong",
+  "why": "Model ships and a full-size replica in Lingang.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ }
+]

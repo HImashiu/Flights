@@ -1,0 +1,329 @@
+[
+ {
+  "id": "only-osaka-kyoto-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Fushimi sake district",
+  "area": "Kyoto · Fushimi",
+  "why": "Soft spring water feeds Fushimi's many breweries; Gekkeikan has brewed here since 1637",
+  "tip": "Gekkeikan Okura museum ~600 yen with tasting; walk the canals",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-fushimi-sake-district",
+   "name": "Fushimi sake district",
+   "ll": [
+    34.93611,
+    135.76139
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Fushimi_momoyaja_jyou_04.jpg/500px-Fushimi_momoyaja_jyou_04.jpg"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Uji matcha & Byodoin",
+  "area": "Kyoto · Uji",
+  "why": "The temple on Japan's 10-yen coin, in the town whose tea made matcha famous",
+  "tip": "Matcha parfait at Nakamura Tokichi; 25 min from Kyoto on JR",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Nightlife",
+  "name": "Pontocho & Kamogawa yuka",
+  "area": "Kyoto · Pontocho",
+  "why": "A lantern-lit alley whose bars open summer decks over the Kamo River",
+  "tip": "Yuka season May-Sept; book dinner, or drink on the riverbank cheaply",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-pontocho",
+   "name": "Pontocho",
+   "ll": [
+    35.00797,
+    135.77111
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pontocho_by_Wolfiewolf_in_Nabeyacho%2C_Kyoto.jpg/500px-Pontocho_by_Wolfiewolf_in_Nabeyacho%2C_Kyoto.jpg"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Nintendo Museum",
+  "area": "Kyoto · Uji (Ogura)",
+  "why": "Nintendo's own museum in its hometown, on its old playing-card factory site",
+  "tip": "Lottery only: enter in March for June visits; adult ~3,300 yen",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Kyoto International Manga Museum",
+  "area": "Kyoto · Karasuma-Oike",
+  "why": "Some 300,000 manga items in a former school; read freely from the 'wall of manga'",
+  "tip": "Closed Weds; shut 15-19 Jun 2026 for upkeep, so check June 2027",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "kyoto-kyoto-international-manga-museum",
+   "name": "Kyoto International Manga Museum",
+   "ll": [
+    35.01165,
+    135.75924
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E4%BA%AC%E9%83%BD%E5%9B%BD%E9%9A%9B%E3%83%9E%E3%83%B3%E3%82%AC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0.jpg/500px-%E4%BA%AC%E9%83%BD%E5%9B%BD%E9%9A%9B%E3%83%9E%E3%83%B3%E3%82%AC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult ticket, special exhibitions extra",
+   "source": "https://www.japan-guide.com/e/e3962.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Uzumasa Kyoto Village",
+  "area": "Kyoto · Uzumasa",
+  "why": "A working samurai-film studio lot, relaunched in 2026 as an immersive Edo-town park",
+  "tip": "Ex-Toei Kyoto Studio Park; new nightlife zone planned spring 2027",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Otagi Nenbutsu-ji",
+  "area": "Kyoto · Saga-Toriimoto",
+  "why": "1,200 moss-covered stone disciples with goofy faces, carved by amateur visitors",
+  "tip": "~500 yen; 20 min walk past Arashiyama; quiet and great in drizzle",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-otagi-nenbutsu-ji",
+   "name": "Otagi Nenbutsu-ji",
+   "ll": [
+    35.0314,
+    135.6611
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Otagi_nenbutsuji09s3200.jpg/960px-Otagi_nenbutsuji09s3200.jpg",
+   "source": "https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Yasui Konpiragu",
+  "area": "Kyoto · Gion",
+  "why": "Crawl through a paper-covered 'breakup stone' to cut bad ties and bind good ones",
+  "tip": "Free; write a wish slip, crawl through front then back",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Day trip",
+  "name": "Nara Park & Todaiji",
+  "area": "Nara · Nara Park",
+  "why": "Bowing wild deer, and one of the world's largest wooden halls around a 15m bronze Buddha",
+  "tip": "45 min from Osaka-Namba on Kintetsu; deer crackers ~200 yen",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Nakatanidou mochi pounding",
+  "area": "Nara · Higashimuki",
+  "why": "Lightning-fast mochi pounding show, then warm mugwort mochi straight from the mortar",
+  "tip": "5 min from Kintetsu Nara; shows run at random times, follow the crowd",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "nara-nakatanidou-mochi",
+   "name": "Nakatanidou mochi",
+   "ll": [
+    34.682,
+    135.829
+   ]
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Day trip",
+  "name": "Horyuji Temple",
+  "area": "Nara · Ikaruga",
+  "why": "Its 7th-century halls are among the world's oldest surviving wooden buildings",
+  "tip": "JR to Horyuji station, then bus or 20 min walk; ~1,500 yen",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-osaka-kyoto-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Day trip",
+  "name": "Himeji Castle",
+  "area": "Hyogo · Himeji",
+  "why": "Japan's largest original castle, UNESCO-listed, still standing since the early 1600s",
+  "tip": "Shinkansen from Shin-Osaka ~30 min; entry price is higher for foreign visitors",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "himeji-himeji-castle",
+   "name": "Himeji Castle",
+   "ll": [
+    34.83944,
+    134.69389
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/500px-Himeji_castle_in_may_2015.jpg"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Food & drink",
+  "name": "Kobe beef in Kobe",
+  "area": "Hyogo · Kobe (Sannomiya)",
+  "why": "Taste certified Kobe beef teppanyaki in the city that gives it its name",
+  "tip": "Lunch sets are far cheaper than dinner; 20 min from Osaka",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kobe-kobe-beef-at-steakland",
+   "name": "Kobe beef at Steakland",
+   "ll": [
+    34.693,
+    135.194
+   ],
+   "price": "Per person, typical (Tabelog reviews 3000-7999)",
+   "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000604/"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Day trip",
+  "name": "Arima Onsen",
+  "area": "Hyogo · Kobe (Arima)",
+  "why": "One of Japan's oldest hot springs, with rusty-red 'gold' and clear 'silver' waters",
+  "tip": "Day-use baths Kin no Yu and Gin no Yu; ~1h from Osaka by bus",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kobe-arima-onsen",
+   "name": "Arima Onsen",
+   "ll": [
+    34.79806,
+    135.2475
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/170811_Rokko-Arima_Ropeway_Kobe_Japan00n.jpg/500px-170811_Rokko-Arima_Ropeway_Kobe_Japan00n.jpg",
+   "price": "Kin no Yu bath; 600 on regular weekdays",
+   "source": "https://www.japan-guide.com/e/e3558.html"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Record & thrill",
+  "name": "Akashi Kaikyo Bridge tower climb",
+  "area": "Hyogo · Kobe (Maiko)",
+  "why": "Climb a 300m tower of the bridge that held the world's longest suspension span until 2022",
+  "tip": "Bridge World tours ran Apr-Nov 2026; book early, 2027 dates TBC",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "x-akashi-kaikyo-bridge",
+   "name": "Akashi Kaikyo Bridge",
+   "ll": [
+    34.6162,
+    135.0205
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/%E6%98%8E%E7%9F%B3%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B_-_panoramio_%281%29_%28cropped%29.jpg/960px-%E6%98%8E%E7%9F%B3%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B_-_panoramio_%281%29_%28cropped%29.jpg",
+   "source": "https://en.wikipedia.org/wiki/Akashi_Kaikyo_Bridge"
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Osaka · Kyoto",
+  "city": "osaka-kyoto",
+  "subsection": "Day trip",
+  "name": "Koyasan temple stay",
+  "area": "Wakayama · Koyasan",
+  "why": "Sleep at a monk's temple on a sacred mountain and walk Okunoin's lantern-lit cemetery",
+  "tip": "About 2h from Namba; book shukubo early; vegan dinner and dawn prayers",
+  "check": false,
+  "new": false
+ }
+]

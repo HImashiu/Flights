@@ -1,0 +1,297 @@
+[
+ {
+  "id": "only-xian-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Qinqiang opera at Yisushe theatre",
+  "area": "Xiyi Road, Beilin",
+  "why": "Shaanxi's loud, raw local opera at a troupe founded in 1912.",
+  "tip": "Evening or weekend show; check schedule on WeChat; ~2 h.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Bell Tower and Drum Tower",
+  "area": "City centre",
+  "why": "Ming towers at the heart of the walled city; the Drum Tower holds drum performances.",
+  "tip": "1 h; climb both; best lit up after dark; check drum show times.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "xian-bell-tower",
+   "name": "Bell Tower",
+   "ll": [
+    34.26096,
+    108.94233
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Xi%27an_Bell_Tower_2024.10.jpg/500px-Xi%27an_Bell_Tower_2024.10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Bell + Drum Tower combo; 30 each",
+   "source": "https://www.trip.com/blog/xian-travel/"
+  }
+ },
+ {
+  "id": "only-xian-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Pop culture & quirky",
+  "name": "Chang'an Twelve Hours themed block",
+  "area": "Qujiang, Yanta",
+  "why": "Immersive Tang street based on the drama The Longest Day in Chang'an, actors everywhere.",
+  "tip": "2-3 h; open ~10:00-21:30; costumes welcome; go late afternoon into evening.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-chang-an",
+   "name": "Chang'an",
+   "ll": [
+    34.30833,
+    108.85833
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Prince_Yide%27s_tomb%2C_towers.jpg/500px-Prince_Yide%27s_tomb%2C_towers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Chang%27an"
+  }
+ },
+ {
+  "id": "only-xian-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Pop culture & quirky",
+  "name": "Tang-dynasty hanfu dress-up and photoshoot",
+  "area": "Big Wild Goose Pagoda / Grand Tang",
+  "why": "Get styled as a Tang noble with hair, makeup and robes, then shoot at Tang landmarks.",
+  "tip": "2-3 h; book a studio a day ahead; robes are hot, shoot after 6pm.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Pop culture & quirky",
+  "name": "Smash a wine bowl (shuai wan jiu)",
+  "area": "Yongxingfang food street",
+  "why": "Down a cup of local liquor, then smash the clay bowl on a pile for good luck.",
+  "tip": "15 min; Yongxingfang near the east wall; cashless, use Alipay/WeChat Pay.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Pop culture & quirky",
+  "name": "Evening square dancing with locals",
+  "area": "Big Wild Goose Pagoda squares",
+  "why": "Hundreds of residents dance in formation under the pagoda; anyone can join in.",
+  "tip": "Evening, free; fits before or after the fountain show.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Pop culture & quirky",
+  "name": "Spot the 'Eight Oddities of Shaanxi'",
+  "area": "Citywide",
+  "why": "A local rhyme lists quirks like belt-wide noodles and basin-sized bowls; tick them off.",
+  "tip": "Ongoing; ask locals or a food-tour guide to explain each one.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Pop culture & quirky",
+  "name": "White Deer Plain film town (Bailuyuan)",
+  "area": "Lantian/Bailuyuan",
+  "why": "Village sets from the classic Shaanxi novel and TV series White Deer Plain.",
+  "tip": "Half day; ~1 h from centre; check opening before going.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Biangbiang noodles",
+  "area": "Citywide / Muslim Quarter",
+  "why": "Belt-wide hand-pulled noodles named with one of the most complex Chinese characters.",
+  "tip": "Any meal; ask for 'you po' (hot oil) style; cheap and filling.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-biangbiang-noodles-nanyuanmen",
+   "name": "Biangbiang Noodles (Nanyuanmen)",
+   "ll": [
+    34.25711,
+    108.93596
+   ],
+   "source": "https://www.chinahighlights.com/xian/attraction/muslim-street.htm"
+  }
+ },
+ {
+  "id": "only-xian-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Roujiamo",
+  "area": "Muslim Quarter / citywide",
+  "why": "Stewed meat stuffed in a crisp flatbread, often called the 'Chinese hamburger'.",
+  "tip": "Snack, 10 min; Muslim Quarter versions use beef or lamb.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-wangkui-lazhi-roujiamo",
+   "name": "WangKui Lazhi Roujiamo",
+   "ll": [
+    34.26385,
+    108.93914
+   ],
+   "price": "average spend 6-10",
+   "source": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm"
+  }
+ },
+ {
+  "id": "only-xian-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Yangrou paomo",
+  "area": "Muslim Quarter / citywide",
+  "why": "You tear flatbread into tiny bits yourself before it is simmered in mutton soup.",
+  "tip": "1 h meal; tear pieces pea-small; eat with pickled garlic.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Liangpi cold noodles",
+  "area": "Citywide",
+  "why": "Chewy cold wheat or rice-skin noodles in chilli, vinegar and sesame, a Shaanxi staple.",
+  "tip": "Quick lunch; ideal in July heat; pair with a roujiamo.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Huanggui chou jiu",
+  "area": "Muslim Quarter / citywide",
+  "why": "A thick, sweet osmanthus-scented rice wine served chilled, a Xi'an specialty.",
+  "tip": "Low alcohol; try a bottle with dinner; often sold beside food stalls.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Bingfeng orange soda",
+  "area": "Citywide",
+  "why": "Xi'an's own retro orange soda in glass bottles, the local partner to every noodle meal.",
+  "tip": "Grab one with any meal; return the glass bottle at the stall.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Persimmon cakes (huanggui shibing)",
+  "area": "Muslim Quarter",
+  "why": "Fried persimmon-dough cakes stuffed with sugar, osmanthus and nuts.",
+  "tip": "Street snack, eat hot; filling is molten, bite carefully.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Jinggao 'mirror cakes'",
+  "area": "Muslim Quarter",
+  "why": "Tiny steamed rice cakes on a stick, topped with colourful sweet powders.",
+  "tip": "Street snack; a few yuan; good dessert on the food crawl.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Food & drink",
+  "name": "Dumpling banquet",
+  "area": "Bell Tower area",
+  "why": "A Xi'an tradition of dozens of dumplings shaped like animals and fruits.",
+  "tip": "Dinner ~1.5 h; confirm the restaurant is still serving the set.",
+  "check": true,
+  "new": false
+ }
+]

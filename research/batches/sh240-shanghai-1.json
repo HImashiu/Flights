@@ -1,0 +1,514 @@
+[
+ {
+  "id": "sh240-places-001",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "The Bund",
+  "area": "Huangpu",
+  "why": "The 1920s–30s waterfront. Come at dusk, when both banks light up. / The classic Pudong skyline shot; blue hour is best.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-01"
+  ],
+  "catalogue": {
+   "id": "shanghai-the-bund",
+   "name": "The Bund",
+   "ll": [
+    31.23803,
+    121.48614
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Bund_2.jpg/500px-The_Bund_2.jpg",
+   "price": "free (public promenade)"
+  }
+ },
+ {
+  "id": "sh240-places-002",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Tower",
+  "area": "Pudong",
+  "why": "China’s tallest building; the observation deck is on floor 118. / Looking down on Jin Mao and the bottle opener. / Deck ~546 m up China's tallest building, reached by ultra-fast lifts in about 55 seconds / 120th-floor restaurant holding Guinness's 'highest restaurant in a building' title",
+  "tip": "~180 RMB; book a timed slot online and go right after a rain shower for clear views / Book days ahead; afternoon tea is the cheapest way to eat at the top",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-03",
+   "only-shanghai-02",
+   "only-shanghai-03"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-tower",
+   "name": "Shanghai Tower",
+   "ll": [
+    31.2355,
+    121.501
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/20191114_Shanghai_Tower_%282%29.jpg/500px-20191114_Shanghai_Tower_%282%29.jpg",
+   "price": "adult standard ticket on site; resellers range about 166-217",
+   "source": "https://uk.trip.com/guide/attraction/shanghai-tower-tickets.html"
+  }
+ },
+ {
+  "id": "sh240-places-003",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Oriental Pearl Tower",
+  "area": "Pudong",
+  "why": "The pink-sphered TV tower, with a glass-floor level. / Walk a see-through floor ringing the 1990s space-age tower that defined Shanghai's skyline",
+  "tip": "Go near sunset; combo tickets with the Shanghai history museum inside are cheap",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-07"
+  ],
+  "catalogue": {
+   "id": "shanghai-oriental-pearl-tower",
+   "name": "Oriental Pearl Tower",
+   "ll": [
+    31.24167,
+    121.49472
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Oriental_Pearl_Tower_20251126.jpg/500px-Oriental_Pearl_Tower_20251126.jpg",
+   "price": "standard sightseeing ticket (three-sphere combo is about 299, higher in summer holidays); sources vary",
+   "source": "https://www.wanderinchina.com/nl/destinations/shanghai/skyline-views/"
+  }
+ },
+ {
+  "id": "sh240-places-004",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai World Financial Center",
+  "area": "Pudong",
+  "why": "The “bottle opener”; its skywalk is on floor 100.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-world-financial-center",
+   "name": "Shanghai World Financial Center",
+   "ll": [
+    31.23667,
+    121.50278
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Shanghai_World_Financial_Center_%28March_9th_2024%29_%28cropped2%29.jpg/500px-Shanghai_World_Financial_Center_%28March_9th_2024%29_%28cropped2%29.jpg",
+   "price": "adult combo for the 94th, 97th and 100th floors (94th floor alone is 120)",
+   "source": "https://travelchinaguide.com/attraction/shanghai/financial-center.htm"
+  }
+ },
+ {
+  "id": "sh240-places-005",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Jin Mao Tower",
+  "area": "Pudong",
+  "why": "A pagoda-shaped skyscraper; its hotel atrium is worth a look.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-jin-mao-tower-observation-deck",
+   "name": "Jin Mao Tower Observation Deck",
+   "ll": [
+    31.2367,
+    121.50059
+   ],
+   "img": "https://ak-d.tripcdn.com/images/1lo4612000cr7czoa045A.jpg",
+   "source": "https://hk.trip.com/travel-guide/attraction/shanghai/jinmao-tower-observation-deck-24313002"
+  }
+ },
+ {
+  "id": "sh240-places-006",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Yu Garden",
+  "area": "Huangpu",
+  "why": "A Ming-dynasty garden of rockeries, ponds and pavilions.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-yu-garden",
+   "name": "Yu Garden",
+   "ll": [
+    31.22917,
+    121.4875
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shanghai_-_Yu_Garden_-_0035.jpg/500px-Shanghai_-_Yu_Garden_-_0035.jpg",
+   "price": "adult entry, April to November (30 CNY December to March; one guide lists 30 for July-August, check on the day)",
+   "source": "https://www.trvlogue.com/en/yu-garden-shanghai-tickets"
+  }
+ },
+ {
+  "id": "sh240-places-007",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "City God Temple & Yuyuan Bazaar",
+  "area": "Huangpu",
+  "why": "A busy temple and snack-street maze next to Yu Garden.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-008",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Nanjing Road East",
+  "area": "Huangpu",
+  "why": "The neon pedestrian street, lined with flagship stores. / A canyon of neon signs.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-12"
+  ],
+  "catalogue": {
+   "id": "shanghai-nanjing-road",
+   "name": "Nanjing Road",
+   "ll": [
+    31.23472,
+    121.47444
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/East_Nanjing_Road_2020_%2850361842166%29.jpg/500px-East_Nanjing_Road_2020_%2850361842166%29.jpg",
+   "price": "free"
+  }
+ },
+ {
+  "id": "sh240-places-009",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Nanjing Road West",
+  "area": "Jing’an",
+  "why": "The luxury-mall strip, also home to the LV ship. / Gold roofs against glass towers.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-19"
+  ],
+  "catalogue": {
+   "id": "shanghai-nanjing-road",
+   "name": "Nanjing Road",
+   "ll": [
+    31.23472,
+    121.47444
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/East_Nanjing_Road_2020_%2850361842166%29.jpg/500px-East_Nanjing_Road_2020_%2850361842166%29.jpg",
+   "price": "free"
+  }
+ },
+ {
+  "id": "sh240-places-010",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "People’s Square",
+  "area": "Huangpu",
+  "why": "The civic heart, with museums, the Grand Theatre and People’s Park. / Central and easy to reach.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-malls-11"
+  ]
+ },
+ {
+  "id": "sh240-places-011",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Museum (People’s Square)",
+  "area": "Huangpu",
+  "why": "Bronzes, ceramics and calligraphy. Book ahead. / The large newer branch (opened 2024), with the biggest gift shop. / Reproductions and stationery; the East branch shop is biggest. / A glass museum in an old glassworks. / Traditional Chinese medicine history.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-places-012",
+   "sh240-brands-30",
+   "sh240-gems-12",
+   "sh240-gems-20"
+  ],
+  "catalogue": {
+   "id": "shanghai-shanghai-museum-east",
+   "name": "Shanghai Museum East",
+   "ll": [
+    31.209,
+    121.545
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Shanghai_Museum_East_inside.jpg/500px-Shanghai_Museum_East_inside.jpg",
+   "price": "free permanent galleries, scan ID at turnstile",
+   "source": "https://hk.trip.com/guide/en/shanghai+museum.html"
+  }
+ },
+ {
+  "id": "sh240-places-013",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Jing’an Temple",
+  "area": "Jing’an",
+  "why": "Golden roofs among the skyscrapers.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-places-014",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Jade Buddha Temple",
+  "area": "Putuo",
+  "why": "Home to two Burmese white-jade Buddhas.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-jade-buddha-temple",
+   "name": "Jade Buddha Temple",
+   "ll": [
+    31.24319,
+    121.44053
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%282024%29_Mahavira_Hall%2C_Jade_Buddha_Temple%2C_Shanghai_-_img_04.jpg/500px-%282024%29_Mahavira_Hall%2C_Jade_Buddha_Temple%2C_Shanghai_-_img_04.jpg",
+   "price": "temple entry per one guide; another says gate is free and only the Jade Buddha hall costs 10; sources conflict",
+   "source": "https://travelchinaguide.com/attraction/shanghai/jade_temple.htm"
+  }
+ },
+ {
+  "id": "sh240-places-015",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Longhua Temple & Pagoda",
+  "area": "Xuhui",
+  "why": "The city’s oldest temple complex. / Shanghai's largest temple, with a pagoda first rebuilt in the Song dynasty (977 AD)",
+  "tip": "~10 RMB; go on a weekday morning to hear the monks' chanting",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-32"
+  ],
+  "catalogue": {
+   "id": "shanghai-longhua-temple",
+   "name": "Longhua Temple",
+   "ll": [
+    31.17695,
+    121.44656
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/LonghuaTemple02.jpg/500px-LonghuaTemple02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "main halls; grounds free",
+   "source": "https://chinaexplorertour.com/2025/blog/shanghai-longhua-temple-tickets-hours-tips-visitor-guide/"
+  }
+ },
+ {
+  "id": "sh240-places-016",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Xintiandi",
+  "area": "Huangpu",
+  "why": "Restored shikumen lanes full of restaurants and bars. / Boutiques and designer stores in shikumen lanes.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-malls-08"
+  ],
+  "catalogue": {
+   "id": "shanghai-xintiandi",
+   "name": "Xintiandi",
+   "ll": [
+    31.2226,
+    121.4701
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Xintiandi5.jpg/500px-Xintiandi5.jpg",
+   "price": "free (open lanes)"
+  }
+ },
+ {
+  "id": "sh240-places-017",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Memorial of the First CPC National Congress",
+  "area": "Huangpu",
+  "why": "The house where the Communist Party was founded, in 1921.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-site-of-the-first-national-congress-of-the-cpc",
+   "name": "Site of the First National Congress of the CPC",
+   "ll": [
+    31.22237,
+    121.47049
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Site_of_the_First_National_Congress_of_the_CPC_-_2025.jpg/500px-Site_of_the_First_National_Congress_of_the_CPC_-_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-places-018",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Tianzifang",
+  "area": "Huangpu",
+  "why": "Alley lanes packed with small shops and cafés. / Busy alleys hung with lanterns.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-17"
+  ],
+  "catalogue": {
+   "id": "shanghai-tianzifang",
+   "name": "Tianzifang",
+   "ll": [
+    31.21001,
+    121.46467
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Shanghai_Tianzifang_%E4%B8%8A%E6%B5%B7%E7%94%B0%E5%AD%90%E5%9D%8A_-_panoramio.jpg/500px-Shanghai_Tianzifang_%E4%B8%8A%E6%B5%B7%E7%94%B0%E5%AD%90%E5%9D%8A_-_panoramio.jpg",
+   "price": "free to enter the lanes"
+  }
+ },
+ {
+  "id": "sh240-places-019",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Wukang Road & Wukang Mansion",
+  "area": "Xuhui",
+  "why": "The French Concession’s most famous corner. / The flatiron view; go early to beat the crowds.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "also": [
+   "sh240-photo-04"
+  ],
+  "catalogue": {
+   "id": "shanghai-wukang-mansion",
+   "name": "Wukang Mansion",
+   "ll": [
+    31.2056,
+    121.4371
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Normandie_Apartments_%28Omaha%29_from_E.jpg/500px-Normandie_Apartments_%28Omaha%29_from_E.jpg"
+  }
+ },
+ {
+  "id": "sh240-places-020",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Former French Concession (Hengfu)",
+  "area": "Xuhui",
+  "why": "Plane-tree streets: Anfu, Fuxing West and Hunan roads.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-former-french-concession",
+   "name": "Former French Concession",
+   "ll": [
+    31.21,
+    121.45
+   ],
+   "img": "https://live.staticflickr.com/8388/8480575927_dae16baccc_z.jpg",
+   "price": "free (public streets)"
+  }
+ }
+]

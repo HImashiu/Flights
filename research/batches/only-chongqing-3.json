@@ -1,0 +1,312 @@
+[
+ {
+  "id": "only-chongqing-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nature & views",
+  "name": "Chaotianmen confluence",
+  "area": "Yuzhong",
+  "why": "Point where the green Jialing meets the brown Yangtze in a visible line.",
+  "tip": "Colour contrast is weaker in July floods; best Oct-Apr.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nature & views",
+  "name": "Yikeshu viewing deck",
+  "area": "Nanshan, Nan'an",
+  "why": "Classic night panorama of the whole peninsula lit up between two rivers.",
+  "tip": "Small entry fee; taxi up after 8pm when it's cooler.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nature & views",
+  "name": "Dongshuimen Bridge walk",
+  "area": "Yuzhong / Nan'an",
+  "why": "Walk the bridge's pedestrian lane for head-on views of Hongyadong and the skyline.",
+  "tip": "Free; go at blue hour; pair with Hongyadong after.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-dongshuimen",
+   "name": "Dongshuimen",
+   "ll": [
+    29.56139,
+    106.58417
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Chongqing_Dongshuimen_Chengqiang_2014.04.21_12-51-38.jpg/500px-Chongqing_Dongshuimen_Chengqiang_2014.04.21_12-51-38.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.wikidata.org/entity/Q17403031"
+  }
+ },
+ {
+  "id": "only-chongqing-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nature & views",
+  "name": "Jinfo Mountain",
+  "area": "Nanchuan District",
+  "why": "Karst plateau around 2,000 m in the South China Karst World Heritage site.",
+  "tip": "Escape the heat; cable car up; ~3 h from the city.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-jinfo-mountain-north-slope-scenic-area",
+   "name": "Jinfo Mountain North Slope Scenic Area",
+   "ll": [
+    29.04381,
+    107.18461
+   ],
+   "img": "https://ak-d.tripcdn.com/images/010081200087e48ln8B49.jpg",
+   "source": "https://www.trip.com/travel-guide/attraction/chongqing/jinfo-mountain-north-slope-scenic-area-30767040/"
+  }
+ },
+ {
+  "id": "only-chongqing-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nature & views",
+  "name": "Xiannu (Fairy) Mountain",
+  "area": "Wulong District",
+  "why": "High alpine meadows near 2,000 m that stay cool when the city hits 40C.",
+  "tip": "Combine with Wulong bridges; bring a light layer.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nightlife",
+  "name": "Hongyadong at night",
+  "area": "Yuzhong",
+  "why": "Stilt-house complex stacked 11 floors up a cliff, lit up like a film set.",
+  "tip": "View from Qiansimen Bridge; arrive by 9pm, very crowded.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-hongyadong-at-night",
+   "name": "Hongyadong at night",
+   "ll": [
+    29.56507,
+    106.57534
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hongyadong"
+  }
+ },
+ {
+  "id": "only-chongqing-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nightlife",
+  "name": "Two Rivers night cruise",
+  "area": "Chaotianmen, Yuzhong",
+  "why": "Boat loop at the river junction with the neon skyline on both banks.",
+  "tip": "~1 h; book a timed slot; upper deck for photos.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-two-rivers-night-cruise",
+   "name": "Two Rivers night cruise",
+   "ll": [
+    29.562,
+    106.58
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Chongqing_-_Chaotianmen.jpg/500px-Chongqing_-_Chaotianmen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult ticket, official price (Klook CNY 128)",
+   "source": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/"
+  }
+ },
+ {
+  "id": "only-chongqing-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nightlife",
+  "name": "Jiujie bar street",
+  "area": "Guanyinqiao, Jiangbei",
+  "why": "Chongqing's main clubbing street, busy into the early hours.",
+  "tip": "Weekends liveliest; taxis easy; bars change often.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Nightlife",
+  "name": "Longmenhao old street and Nanbin Road",
+  "area": "Nan'an",
+  "why": "Riverside old street and bar strip facing the lit-up Yuzhong peninsula.",
+  "tip": "Grab a riverside drink after 9pm when the heat drops.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-nanbin-road",
+   "name": "Nanbin Road",
+   "ll": [
+    29.552,
+    106.588
+   ]
+  }
+ },
+ {
+  "id": "only-chongqing-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Wulong Three Natural Bridges",
+  "area": "Wulong District",
+  "why": "Giant karst arches; set of Curse of the Golden Flower and Transformers 4.",
+  "tip": "Add Longshuixia gorge; full day, start early.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-three-natural-bridges",
+   "name": "Three Natural Bridges",
+   "ll": [
+    29.4385,
+    107.7984
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Wulongtianshengsanqiao.JPG/500px-Wulongtianshengsanqiao.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult combo with shuttle and elevator, official price",
+   "source": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/"
+  }
+ },
+ {
+  "id": "only-chongqing-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Dazu Rock Carvings",
+  "area": "Dazu District",
+  "why": "UNESCO-listed Buddhist cliff carvings, mostly Song dynasty, still vivid with paint.",
+  "tip": "Do Baodingshan first; ~1.5-2 h each way; hire an audio guide.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-dazu-rock-carvings",
+   "name": "Dazu Rock Carvings",
+   "ll": [
+    29.756,
+    105.703
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Dazu_2007_685_full_view.jpg/500px-Dazu_2007_685_full_view.jpg",
+   "price": "Baodingshan adult, official price; Baodingshan plus Beishan is CNY 120. Shuttle sold separately",
+   "source": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/baodingshan-scenic-area-tickets/"
+  }
+ },
+ {
+  "id": "only-chongqing-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Fengdu Ghost City",
+  "area": "Fengdu County",
+  "why": "Temple complex devoted to the Chinese afterlife and its underworld trials.",
+  "tip": "Often a cruise stop; ~2 h by road; hot hill climb.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Baiheliang Underwater Museum",
+  "area": "Fuling District",
+  "why": "See ancient low-water inscriptions through portholes deep under the Yangtze.",
+  "tip": "Book a day ahead; 9:00-17:00, last entry 16:30.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Diaoyu Fortress",
+  "area": "Hechuan District",
+  "why": "Song-era fortress where Mongol Khan Mongke died in the 1259 siege.",
+  "tip": "~1.5 h north; quiet, few foreigners; bring water.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Zhongshan Ancient Town",
+  "area": "Jiangjin District",
+  "why": "Long riverside street of wooden stilt houses on a jade-green creek.",
+  "tip": "Cooler than downtown; eat river fish by the water.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Day trip",
+  "name": "Three Gorges cruise and Kui Gate",
+  "area": "Chongqing to Yichang",
+  "why": "Sail the gorges to Kui Gate, the scene on the back of the 10-yuan note.",
+  "tip": "3-4 nights downstream; book months ahead; July is flood season.",
+  "check": true,
+  "new": false
+ }
+]

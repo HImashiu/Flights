@@ -1,0 +1,309 @@
+[
+ {
+  "id": "only-chengdu-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Long-spout kettle tea performance",
+  "area": "Teahouses citywide",
+  "why": "Tea masters pour from metre-long kettle spouts in kung-fu style spins",
+  "tip": "Often part of opera shows or Kuanzhai teahouses; ask before filming",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Culture & history",
+  "name": "Pengzhen Guanyin Pavilion old teahouse",
+  "area": "Pengzhen, Shuangliu",
+  "why": "Smoky century-old teahouse, given a UNESCO heritage award in 2024, a photographers' favourite",
+  "tip": "Go 6-9am for old-timers; tea ~10 CNY; ~1 h by taxi from centre",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Culture & history",
+  "name": "Wenshu Monastery",
+  "area": "Qingyang",
+  "why": "Chengdu's leading Zen monastery, with a busy temple teahouse and vegetarian canteen",
+  "tip": "Free/cheap entry; eat the vegetarian lunch; dress modestly",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-wenshu-monastery",
+   "name": "Wenshu Monastery",
+   "ll": [
+    30.675,
+    104.073
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Wenshu_Monastery_-_55394382114.jpg/500px-Wenshu_Monastery_-_55394382114.jpg",
+   "price": "free; incense provided",
+   "source": "https://travelchinaguide.com/attraction/sichuan/chengdu/wenshu_monastery.htm"
+  }
+ },
+ {
+  "id": "only-chengdu-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Culture & history",
+  "name": "Du Fu Thatched Cottage",
+  "area": "Qingyang",
+  "why": "Garden museum on the site where Tang poet Du Fu lived and wrote hundreds of poems",
+  "tip": "Go early when bamboo groves are cool and quiet; allow 2 h",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-du-fu-s-thatched-cottage",
+   "name": "Du Fu's Thatched Cottage",
+   "ll": [
+    30.66272,
+    104.02603
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Du_Fu_cao_tang.jpg/500px-Du_Fu_cao_tang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult",
+   "source": "https://au.trip.com/things-to-do/detail/15959653"
+  }
+ },
+ {
+  "id": "only-chengdu-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Culture & history",
+  "name": "Tibetan Quarter",
+  "area": "Wuhou (Wuhouci Hengjie)",
+  "why": "Chengdu's Tibetan district: monks, prayer flags, yak-butter shops and Tibetan cafes",
+  "tip": "Walk from Wuhou Shrine; try yak yogurt and butter tea",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-wuhou-shrine-jinli-and-the-tibetan-quarter",
+   "name": "Wuhou Shrine, Jinli and the Tibetan quarter",
+   "ll": [
+    30.64784,
+    104.04566
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Chengdu_Jinli-Stra%C3%9Fe_09.jpg/500px-Chengdu_Jinli-Stra%C3%9Fe_09.jpg",
+   "source": "https://en.wikivoyage.org/wiki/Chengdu"
+  }
+ },
+ {
+  "id": "only-chengdu-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Shuijingfang baijiu museum",
+  "area": "Jinjiang",
+  "why": "Still-working baijiu distillery built over excavated ancient workshops, ending in a tasting",
+  "tip": "Guided tours only, check times ahead; ~1 h; go weekday mornings",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Sichuan Cuisine Museum",
+  "area": "Pixian, Pidu",
+  "why": "Hundreds of sun-fermenting vats of Pixian bean paste, the 'soul of Sichuan food', plus cooking",
+  "tip": "Book cooking class ahead (9:00 or 14:00); ~1 h from centre",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Mapo tofu at Chen Mapo Tofu",
+  "area": "Qingyang and branches",
+  "why": "Eat mapo tofu at the restaurant named after the Qing-era woman credited with inventing it",
+  "tip": "Order with rice; ask 'wei la' for milder; cheap, no booking needed",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-chen-mapo-tofu",
+   "name": "Chen Mapo Tofu",
+   "ll": [
+    30.675,
+    104.06
+   ],
+   "price": "mapo tofu dish about 50-70 at the Michelin flagship sites (shared)",
+   "source": "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en"
+  }
+ },
+ {
+  "id": "only-chengdu-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Spicy rabbit heads",
+  "area": "Citywide (Shuangliu style)",
+  "why": "Crack open a braised rabbit head, a Chengdu beer-snack obsession rarely found elsewhere",
+  "tip": "Wear the plastic gloves; choose wu xiang (five-spice) if mala is too hot",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Chuan chuan xiang skewers",
+  "area": "Citywide",
+  "why": "Pick skewers from the fridge, cook them in a bubbling communal mala broth, pay per stick",
+  "tip": "Count sticks at the end; go late evening, locals eat this past midnight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Sichuan hotpot with brain flower",
+  "area": "Citywide",
+  "why": "Dip pig brain, tripe and duck intestine into numbing beef-tallow mala broth",
+  "tip": "Ask for a yuanyang (split) pot; drink soy milk or herbal tea to cool",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Mao cai",
+  "area": "Citywide",
+  "why": "Chengdu's 'one-person hotpot': pick ingredients, they're boiled and served in spicy broth",
+  "tip": "Cheap solo lunch ~25-40 CNY; point at what you want",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Zhong dumplings & Long chaoshou",
+  "area": "Chunxi Road area",
+  "why": "Sweet-spicy Zhong shuijiao and Long chaoshou wontons, long-running Chengdu snack names",
+  "tip": "Order a snack set to taste several small Chengdu xiaochi at once",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Sweet water noodles & fei chang fen",
+  "area": "Citywide",
+  "why": "Thick sugary-spicy tian shui mian and sour-spicy pork-intestine glass noodles",
+  "tip": "Breakfast/lunch at small shops; ~10-20 CNY a bowl",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Bing fen ice jelly",
+  "area": "Citywide street stalls",
+  "why": "Wobbly Sichuan ice jelly in brown sugar syrup: the local fix for July heat and chili burn",
+  "tip": "~5-10 CNY; add hawthorn or glutinous rice balls",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Food & drink",
+  "name": "Leshan bobo chicken & Qiaojiao beef",
+  "area": "Leshan",
+  "why": "Cold skewers soaked in chili oil and offal-rich Qiaojiao beef soup, Leshan's own specialties",
+  "tip": "Eat in Leshan old town after seeing the Buddha",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Panda climbing IFS mall",
+  "area": "Chunxi Road, Jinjiang",
+  "why": "Giant panda sculpture 'I Am Here' clambering up the wall of a luxury mall",
+  "tip": "Free; view from the IFS rooftop garden; combine with Taikoo Li",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-ifs-climbing-panda",
+   "name": "IFS Climbing Panda",
+   "ll": [
+    30.6572,
+    104.0785
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Night_View_of_IFS_Chengdu_Mall_Entrance_and_Tower.jpg/500px-Night_View_of_IFS_Chengdu_Mall_Entrance_and_Tower.jpg",
+   "source": "https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html"
+  }
+ }
+]

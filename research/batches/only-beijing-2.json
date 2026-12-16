@@ -1,0 +1,361 @@
+[
+ {
+  "id": "only-beijing-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Lugou (Marco Polo) Bridge",
+  "area": "Wanping, Fengtai",
+  "why": "Count the hundreds of carved stone lions on the bridge Marco Polo praised, where 1937's war began.",
+  "tip": "Pair with Wanping fortress walls and the War of Resistance museum nearby",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-lugou-bridge",
+   "name": "Lugou Bridge",
+   "ll": [
+    39.84904,
+    116.21289
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%E5%8D%A2%E6%B2%9F%E6%A1%A5%E7%8B%AE%E5%AD%901.JPG/500px-%E5%8D%A2%E6%B2%9F%E6%A1%A5%E7%8B%AE%E5%AD%901.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Beijing/Fengtai"
+  }
+ },
+ {
+  "id": "only-beijing-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Peking opera at Liyuan Theatre",
+  "area": "Qianmen, Xicheng",
+  "why": "Painted faces, falsetto arias and stage combat in the art form's home city.",
+  "tip": "Nightly ~7:30pm with English subtitles; ~180-680 yuan; arrive early to see make-up",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-zhengyici-peking-opera-theatre",
+   "name": "Zhengyici Peking Opera Theatre",
+   "ll": [
+    39.8974,
+    116.37985
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/%E6%A2%85%E5%85%B0%E8%8A%B3%E5%8D%8E%EF%BC%8C%E5%8C%97%E4%BA%AC%E6%AD%A3%E4%B9%99%E7%A5%A0.jpg/500px-%E6%A2%85%E5%85%B0%E8%8A%B3%E5%8D%8E%EF%BC%8C%E5%8C%97%E4%BA%AC%E6%AD%A3%E4%B9%99%E7%A5%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Zhengyici_Peking_Opera_Theatre"
+  }
+ },
+ {
+  "id": "only-beijing-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Huguang Guild Hall opera",
+  "area": "Hufangqiao, Xicheng",
+  "why": "Opera on an 1807 wooden stage in the guild hall where the Kuomintang was founded in 1912.",
+  "tip": "Evening shows ~6:30pm; tea-table seats; English surtitles only partial",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-peking-opera-at-huguang-guild-hall",
+   "name": "Peking opera at Huguang Guild Hall",
+   "ll": [
+    39.8875,
+    116.3777
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/4/4f/HuguangHall1.jpg",
+   "price": "cheapest zone, box-office price (zones 200 / 280 / 380); price from one source, check",
+   "source": "https://www.aaa.com/tripcanvas/attraction/huguang-guild-hall-VA175"
+  }
+ },
+ {
+  "id": "only-beijing-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Acrobatics at Chaoyang Theatre",
+  "area": "Chaoyang",
+  "why": "Chinese acrobats stack chairs, spin plates and cram motorbikes into a steel globe.",
+  "tip": "Book a day ahead; middle-section seats are best value",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Legend of Kung Fu show",
+  "area": "Red Theatre, Dongcheng",
+  "why": "A Shaolin-style martial arts stage show with monks breaking boards and bending spears.",
+  "tip": "Listed nightly 19:30 in 2026 guides; venue/times reported inconsistently, confirm",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-the-legend-of-kung-fu-show",
+   "name": "The Legend of Kung Fu show",
+   "ll": [
+    39.893,
+    116.422
+   ],
+   "price": "cheapest zone (zones 220-300; VIP 380-700), daily 19:30",
+   "source": "https://citiesinsider.com/country/china/beijing/cultural-performances/en"
+  }
+ },
+ {
+  "id": "only-beijing-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Culture & history",
+  "name": "Hutong rickshaw & courtyard stay",
+  "area": "Shichahai / Dongcheng",
+  "why": "Pedal through Beijing's alley maze and sleep in a siheyuan courtyard house.",
+  "tip": "Agree rickshaw price before boarding; book courtyard hotels near Gulou or Dongsi",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "Universal Beijing: Kung Fu Panda",
+  "area": "Tongzhou",
+  "why": "Home of Universal's first Kung Fu Panda land, an indoor zone with a dragon-warrior flume ride.",
+  "tip": "Weekday + Express pass in July; go early, afternoons hit 35C and rain",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-universal-beijing",
+   "name": "Universal Beijing",
+   "ll": [
+    39.85632,
+    116.67886
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Universal_Studios_Beijing_globe_square_%2820210907121340%29.jpg/500px-Universal_Studios_Beijing_globe_square_%2820210907121340%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥418 (low season) / ¥528 (mid season) / ¥638 (high season) / ¥748 (special season)",
+   "source": "https://en.wikivoyage.org/wiki/Beijing/Tongzhou"
+  }
+ },
+ {
+  "id": "only-beijing-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "798 Art Zone",
+  "area": "Jiuxianqiao, Chaoyang",
+  "why": "Galleries and cafes in Bauhaus-style factories built with East German help in the 1950s.",
+  "tip": "Most galleries close Mondays; UCCA is the anchor; free to wander",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "Panjiayuan Antique Market",
+  "area": "Chaoyang",
+  "why": "Haggle for Mao memorabilia, jade, propaganda posters and curios across acres of stalls.",
+  "tip": "Weekend early mornings are busiest; most 'antiques' are reproductions",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-panjiayuan-antique-market",
+   "name": "Panjiayuan Antique Market",
+   "ll": [
+    39.874,
+    116.452
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Panjiayuan_Market_20230409.jpg/500px-Panjiayuan_Market_20230409.jpg",
+   "price": "free entry",
+   "source": "https://www.travelchinaguide.com/cityguides/beijing/shopping/panjiayuan-market.htm"
+  }
+ },
+ {
+  "id": "only-beijing-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "Water Cube / Ice Cube",
+  "area": "Olympic Park, Chaoyang",
+  "why": "The 2008 Olympic swimming venue, converted to host curling at the 2022 Winter Games.",
+  "tip": "Swim/ice sessions bookable via its WeChat account; 2027 hours unconfirmed",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-water-cube",
+   "name": "Water Cube",
+   "ll": [
+    39.9917,
+    116.3842
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/%E5%9B%BD%E5%AE%B6%E6%B8%B8%E6%B3%B3%E4%B8%AD%E5%BF%83%E5%A4%9C%E6%99%AF.jpg/500px-%E5%9B%BD%E5%AE%B6%E6%B8%B8%E6%B3%B3%E4%B8%AD%E5%BF%83%E5%A4%9C%E6%99%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Water_Cube"
+  }
+ },
+ {
+  "id": "only-beijing-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "NCPA 'The Egg'",
+  "area": "Xicheng",
+  "why": "Catch a show inside the titanium-and-glass dome that seems to float on a lake by Tiananmen.",
+  "tip": "Check program weeks ahead; cheap tickets sell fast; ID needed",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "Laoshe Teahouse",
+  "area": "Qianmen",
+  "why": "Sip tea while crosstalk, opera snippets and shadow puppetry run in a teahouse named for Lao She.",
+  "tip": "Evening show packages include tea and snacks; book ahead",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-beijing-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Pop culture & quirky",
+  "name": "Dashilar & Liulichang old shops",
+  "area": "Qianmen, Xicheng",
+  "why": "Centuries-old brands: Neiliansheng cloth shoes, Tongrentang medicine, calligraphy brushes.",
+  "tip": "Walk from Qianmen west to Liulichang; shops open ~9am-9pm",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Bianyifang closed-oven duck",
+  "area": "Chongwenmen / Qianmen",
+  "why": "Peking duck roasted in a closed oven, from a brand claiming roots back to 1416.",
+  "tip": "Order whole duck (~300 yuan); book dinner tables on weekends",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-bianyifang",
+   "name": "Bianyifang",
+   "ll": [
+    39.88768,
+    116.26595
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Peking_Duck%2C_2014_%2802%29.jpg/500px-Peking_Duck%2C_2014_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "typical meal per person (Hademen branch)",
+   "source": "https://www.eastchinatrip.com/peking-duck-beijing-guide/"
+  }
+ },
+ {
+  "id": "only-beijing-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Quanjude Qianmen flagship",
+  "area": "Qianmen",
+  "why": "Hung-oven Peking duck at the 1864 flagship, with a duck-history museum upstairs.",
+  "tip": "Touristy but iconic; go for lunch to skip the queue; you get a numbered duck card",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-quanjude-qianmen",
+   "name": "Quanjude (Qianmen)",
+   "ll": [
+    39.89529,
+    116.39211
+   ],
+   "price": "typical meal per person (Hepingmen branch; Qianmen similar)",
+   "source": "https://www.eastchinatrip.com/peking-duck-beijing-guide/"
+  }
+ },
+ {
+  "id": "only-beijing-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Douzhi & jiaoquan breakfast",
+  "area": "Huguosi, Xicheng",
+  "why": "Drink douzhi, sour fermented mung-bean milk loved almost only by Beijingers, with fried rings.",
+  "tip": "Huguosi Snacks branches ~15 yuan; add pickles; brace for the smell",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Zhajiangmian noodles",
+  "area": "Citywide",
+  "why": "Hand-pulled noodles with fermented soybean-pork sauce and fresh veg, Beijing's signature bowl.",
+  "tip": "Old-style chains like Haiwanju; ~30 yuan; mix all toppings in yourself",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-noodles",
+   "name": "Noodles",
+   "ll": [
+    39.9256,
+    116.41119
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Billyzhajiang1.jpg/500px-Billyzhajiang1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.openstreetmap.org/node/4109376190"
+  }
+ }
+]

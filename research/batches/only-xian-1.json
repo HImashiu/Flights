@@ -1,0 +1,344 @@
+[
+ {
+  "id": "only-xian-01",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Record & thrill",
+  "name": "Mount Hua Plank Walk (Changkong Zhandao)",
+  "area": "Huashan, Huayin",
+  "why": "Wooden planks bolted to a sheer granite cliff, walked clipped into a safety harness.",
+  "tip": "Full day; extra ticket and harness; height/age limits reported; queue early.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-mount-hua",
+   "name": "Mount Hua",
+   "ll": [
+    34.48333,
+    110.08333
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hua_Shan.jpg/500px-Hua_Shan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "peak-season entry (100 off-season); cable car extra",
+   "source": "https://www.trip.com/blog/xian-travel/"
+  }
+ },
+ {
+  "id": "only-xian-02",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Record & thrill",
+  "name": "Night hike up Huashan for East Peak sunrise",
+  "area": "Huashan, Huayin",
+  "why": "Locals climb one of China's five sacred peaks by headlamp to catch dawn above the clouds.",
+  "tip": "Uses your one night; start ~11pm, cooler than daytime; bring layers and water.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-03",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Record & thrill",
+  "name": "Cycle the full Ming city wall loop",
+  "area": "City Wall, Beilin",
+  "why": "Ride the 13.74 km top of one of China's best-preserved ancient city walls in about 2 hours.",
+  "tip": "2-3 h; rent at South Gate (~CNY45/3h, plus wall ticket); go at sunset in July.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nature & views",
+  "name": "Huashan West Peak cable car",
+  "area": "Huashan, Huayin",
+  "why": "A long ride over Huashan's granite ridges and gorges to the West Peak summit.",
+  "tip": "Shuttle bus from visitor centre required; ride up, hike down; half to full day.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Terracotta Army",
+  "area": "Lintong",
+  "why": "Pits holding an estimated 8,000 life-size clay soldiers guarding China's first emperor.",
+  "tip": "Half day; arrive at opening to beat heat and crowds; bring passport for ticket.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Hanyangling glass-floored underground museum",
+  "area": "Hanyangling, Xianyang",
+  "why": "Walk on glass above Han burial pits packed with thousands of miniature figurines.",
+  "tip": "1.5-2 h; near Xi'an airport, ideal on arrival or departure day.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-07",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Shaanxi History Museum",
+  "area": "Yanta District",
+  "why": "Treasures of 13 dynasties, incl. Tang gold and silver from the Hejiacun hoard.",
+  "tip": "Half day; free but book via WeChat days ahead with passport; usually shut Mon.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-shaanxi-history-museum",
+   "name": "Shaanxi History Museum",
+   "ll": [
+    34.22577,
+    108.95041
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Shaanxi_History_Museum.jpg/500px-Shaanxi_History_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "free with reservation (existing 30 was wrong)",
+   "source": "https://www.trip.com/blog/xian-travel/"
+  }
+ },
+ {
+  "id": "only-xian-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Qin-Han Civilization Museum",
+  "area": "Xixian New Area",
+  "why": "Opened 2024 by the ancient Qin capital; seven halls laid out like the Big Dipper.",
+  "tip": "Half day; free; passport entry; far west of centre, take a taxi/DiDi.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-09",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Forest of Steles (Beilin Museum)",
+  "area": "Beilin, near South Gate",
+  "why": "Thousands of carved stone tablets, incl. the 781 AD Nestorian Christian stele.",
+  "tip": "1.5-2 h; pair with South Gate and the wall ride; indoor, good for midday heat.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-shuyuanmen-forest-of-steles-and-the-city-wall",
+   "name": "Shuyuanmen, Forest of Steles and the city wall",
+   "ll": [
+    34.2531,
+    108.94232
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Museum_along_Shuyuanmen_Pedestrian_Street.jpg/500px-Museum_along_Shuyuanmen_Pedestrian_Street.jpg",
+   "source": "https://en.wikivoyage.org/wiki/Xi'an"
+  }
+ },
+ {
+  "id": "only-xian-10",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Great Mosque of Xi'an",
+  "area": "Huajue Lane, Muslim Quarter",
+  "why": "A historic mosque built like a Chinese temple, with a pagoda-style minaret.",
+  "tip": "45 min; dress modestly (cover shoulders/knees); go mid-morning.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-great-mosque",
+   "name": "Great Mosque",
+   "ll": [
+    34.2634,
+    108.93661
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Xian_Great_Mosque_12_%285459243082%29.jpg/500px-Xian_Great_Mosque_12_%285459243082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult entry",
+   "source": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+  }
+ },
+ {
+  "id": "only-xian-11",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Climb the Big Wild Goose Pagoda",
+  "area": "Da Ci'en Temple, Yanta",
+  "why": "Tang pagoda built to house sutras the monk Xuanzang brought back from India.",
+  "tip": "1 h; small extra fee to climb; combine with the fountain and Grand Tang at night.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-big-wild-goose-pagoda",
+   "name": "Big (Wild) Goose Pagoda",
+   "ll": [
+    34.21825,
+    108.96196
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Giant_Wild_Goose_Pagoda.jpg/500px-Giant_Wild_Goose_Pagoda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "temple entry; climb extra (existing 30 unclear)",
+   "source": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+  }
+ },
+ {
+  "id": "only-xian-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Small Wild Goose Pagoda & Xi'an Museum",
+  "area": "Beilin/Yanta",
+  "why": "A 1,300-year-old Tang pagoda that has survived major earthquakes, beside a free museum.",
+  "tip": "1.5 h; quieter than the big pagoda; book museum slot online.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-xi-an-museum",
+   "name": "Xi'an Museum",
+   "ll": [
+    34.23894,
+    108.93554
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Xi%27an_Museum.jpg/500px-Xi%27an_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Xi%27an"
+  }
+ },
+ {
+  "id": "only-xian-13",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Daming Palace National Heritage Park",
+  "area": "Xincheng District",
+  "why": "The vast footprint of the Tang emperors' main palace, now a park with ruins and models.",
+  "tip": "1.5-2 h; very exposed, go early morning or late afternoon; e-carts inside.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-daming-palace-national-heritage-park",
+   "name": "Daming Palace National Heritage Park",
+   "ll": [
+    34.2895,
+    108.9601
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg/500px-Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "The standard ticket price is ¥60. Children aged 7 to 18 pay half-price. Children aged 6 or",
+   "source": "https://en.wikivoyage.org/wiki/Xi%27an"
+  }
+ },
+ {
+  "id": "only-xian-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Banpo Neolithic Village Museum",
+  "area": "Baqiao District",
+  "why": "An excavated 6,000-year-old Yangshao farming village under a roof, with pottery.",
+  "tip": "1-1.5 h; on the way to Terracotta Army road; good add-on.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-15",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Huaqing Palace and Xi'an Incident site",
+  "area": "Lintong",
+  "why": "Tang imperial hot-spring baths and the hillside where Chiang Kai-shek was seized in 1936.",
+  "tip": "1.5 h; same area as Terracotta Army, do both in one day.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-huaqing-palace",
+   "name": "Huaqing Palace",
+   "ll": [
+    34.36579,
+    109.20608
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Huaqingchi_1.JPG/500px-Huaqingchi_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult",
+   "source": "https://www.trip.com/blog/xian-travel/"
+  }
+ },
+ {
+  "id": "only-xian-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Shaanxi Archaeology Museum",
+  "area": "Chang'an District",
+  "why": "Museum devoted to how Shaanxi's finds were dug up, with 5,000+ excavated relics.",
+  "tip": "2 h; book via WeChat ahead; check current hours and Monday closure.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Shadow puppet show at Gao Family Courtyard",
+  "area": "Beiyuanmen, Muslim Quarter",
+  "why": "Ming-era courtyard mansion where Shaanxi shadow puppets perform behind a lit screen.",
+  "tip": "45 min; late afternoon before the Muslim Quarter food crawl; confirm show times.",
+  "check": true,
+  "new": false
+ }
+]

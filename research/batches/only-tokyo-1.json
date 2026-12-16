@@ -1,0 +1,322 @@
+[
+ {
+  "id": "only-tokyo-01",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Record & thrill",
+  "name": "Tokyo Skytree",
+  "area": "Oshiage, Sumida",
+  "why": "At 634 m it's the world's tallest tower (Guinness), with a glass-floored deck at 450 m.",
+  "tip": "Buy timed tickets online; go at dusk for day-to-night views. Cloud is common in June.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-tokyo-skytree",
+   "name": "Tokyo Skytree",
+   "ll": [
+    35.7101,
+    139.8107
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Tokyo_Skytree_2014_%E2%85%A2.jpg/500px-Tokyo_Skytree_2014_%E2%85%A2.jpg",
+   "price": "adult, Tembo Deck 350 m, weekday, advance ticket (weekend 2,300; Galleria combo 3,100)",
+   "source": "https://tokyocheapo.com/entertainment/sightseeing/tokyo-skytree/"
+  }
+ },
+ {
+  "id": "only-tokyo-02",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Record & thrill",
+  "name": "Shinjuku Station at rush hour",
+  "area": "Shinjuku",
+  "why": "Guinness lists it as the world's busiest railway station, with millions passing through daily.",
+  "tip": "Watch the JR concourses 8-9am; avoid riding with big luggage at peak times.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-03",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Record & thrill",
+  "name": "Tokyo Metropolitan Govt Building projection mapping",
+  "area": "Nishi-Shinjuku",
+  "why": "Guinness record for the largest permanent projection-mapped building facade; free nightly shows.",
+  "tip": "Shows run evenings from about 7:30pm; check the timetable. Free observatory upstairs.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Record & thrill",
+  "name": "Street go-kart tour",
+  "area": "Shibuya / Akihabara / Tokyo Bay",
+  "why": "Drive a street-legal go-kart in costume through real Tokyo traffic and over Rainbow Bridge.",
+  "tip": "Needs a 1949 Geneva IDP; a Colombian permit may not qualify, so confirm first.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Record & thrill",
+  "name": "Shibuya Scramble Crossing and Shibuya Sky",
+  "area": "Shibuya",
+  "why": "Crowds surge from every direction at each light; watch it from Shibuya Sky's open-air rooftop.",
+  "tip": "Book a sunset slot weeks ahead; the rooftop closes in heavy rain or wind.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-shibuya-sky",
+   "name": "Shibuya Sky",
+   "ll": [
+    35.65806,
+    139.70139
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/SHIBUYA_SCRAMBLE_SQUARE_East_Tower.jpg/500px-SHIBUYA_SCRAMBLE_SQUARE_East_Tower.jpg",
+   "price": "adult, online, entry before 15:00 (3,400 from 15:00; 3,000 at the counter)",
+   "source": "https://www.gotokyo.org/en/spot/1749/index.html"
+  }
+ },
+ {
+  "id": "only-tokyo-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Record & thrill",
+  "name": "Bandai Namco Cross Store Tokyo gashapon floor",
+  "area": "Ikebukuro (Sunshine City)",
+  "why": "Guinness record (June 2026): 4,096 capsule-toy machines in a single venue.",
+  "tip": "Bring 100-yen coins or use the change machines; most capsules cost 300-500 yen.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-07",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Tokyo DisneySea",
+  "area": "Maihama (Urayasu, Chiba)",
+  "why": "The only DisneySea park in the world, incl. Fantasy Springs with Frozen and Peter Pan rides.",
+  "tip": "Buy dated tickets online; June weekdays are quieter; pack a poncho.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Warner Bros. Studio Tour Tokyo - Making of Harry Potter",
+  "area": "Toshimaen, Nerima",
+  "why": "One of only two Making of Harry Potter studio tours in the world, with real sets and props.",
+  "tip": "Timed tickets online only; allow about 4 hours; Seibu line to Toshimaen.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-09",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "teamLab Borderless",
+  "area": "Azabudai Hills, Minato",
+  "why": "Digital artworks drift between rooms with no borders; moved here from Odaiba in 2024.",
+  "tip": "Book online (prices vary by date); weekday mornings are calmest.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-teamlab-borderless",
+   "name": "teamLab Borderless",
+   "ll": [
+    35.6604,
+    139.74
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/TeamLab_Borderless_Azabudai_Hills.jpg/500px-TeamLab_Borderless_Azabudai_Hills.jpg",
+   "price": "adult, from price; varies by date and time slot",
+   "source": "https://www.teamlab.art/en/faq/tokyo/"
+  }
+ },
+ {
+  "id": "only-tokyo-10",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "teamLab Planets",
+  "area": "Toyosu, Koto",
+  "why": "Barefoot art museum where you wade knee-deep through water; slated to run to end of 2027.",
+  "tip": "Wear shorts you can roll up; book online; check for one-off closure days.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-teamlab-planets",
+   "name": "teamLab Planets",
+   "ll": [
+    35.6492,
+    139.7897
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Teamlab_toyosu.jpg/500px-Teamlab_toyosu.jpg",
+   "price": "adult, from price; varies by date and time slot",
+   "source": "https://www.teamlab.art/nl/faq/planets/"
+  }
+ },
+ {
+  "id": "only-tokyo-11",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Ghibli Museum",
+  "area": "Mitaka",
+  "why": "Miyazaki-designed museum screening Ghibli short films you can only see in its tiny cinema.",
+  "tip": "No on-site sales: buy online from the 10th of the month before; sells out fast.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-ghibli-museum",
+   "name": "Ghibli Museum",
+   "ll": [
+    35.69623,
+    139.57043
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ghibli_Museum_2024.JPG/500px-Ghibli_Museum_2024.JPG",
+   "price": "adult",
+   "source": "https://en.japantravel.com/tokyo/ghibli-museum-how-to-get-tickets-2026-guide/71834"
+  }
+ },
+ {
+  "id": "only-tokyo-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Nakano Broadway",
+  "area": "Nakano",
+  "why": "1960s arcade crammed with Mandarake shops for vintage anime, manga and collectible toys.",
+  "tip": "Most shops open around noon; 5 min from Shinjuku on the JR Chuo line.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-nakano-broadway",
+   "name": "Nakano Broadway",
+   "ll": [
+    35.70917,
+    139.66556
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nakano_broadway_entrance.JPG/500px-Nakano_broadway_entrance.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "free to enter"
+  }
+ },
+ {
+  "id": "only-tokyo-13",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Super Potato retro games",
+  "area": "Akihabara",
+  "why": "Multi-floor retro game shop with a top-floor arcade of 1980s-90s machines in otaku central.",
+  "tip": "Pair with a maid cafe on Chuo-dori; tax-free with passport over 5,000 yen.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Godzilla head at Hotel Gracery",
+  "area": "Kabukicho, Shinjuku",
+  "why": "A life-size Godzilla head looms over the hotel and roars with light and smoke on the hour.",
+  "tip": "Best seen from Kabukicho's Central Road; close-up terrace is mainly for guests.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-15",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Shinjuku 3D cat billboard",
+  "area": "Shinjuku East Exit",
+  "why": "Giant 3D calico cat that seems to climb out of a curved billboard above the street.",
+  "tip": "Free; plays at intervals from morning to late night opposite the East Exit.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Pokemon Cafe",
+  "area": "Nihonbashi",
+  "why": "Official Pokemon cafe with Pikachu latte art and a live Pikachu mascot appearance.",
+  "tip": "Reservations open 31 days ahead at 6pm JST and go in minutes.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Make your own fake food sample",
+  "area": "Kappabashi, Taito",
+  "why": "Japan's plastic food models are made on Kappabashi; craft your own tempura or lettuce.",
+  "tip": "Workshops (e.g. Ganso Shokuhin Sample-ya) need advance booking.",
+  "check": true,
+  "new": false
+ }
+]

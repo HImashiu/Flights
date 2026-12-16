@@ -1,0 +1,325 @@
+[
+ {
+  "id": "only-tokyo-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nature & views",
+  "name": "Horikiri Shobuen iris garden",
+  "area": "Horikiri, Katsushika",
+  "why": "Edo-era iris garden of some 6,000 plants, painted by Hiroshige; peaks in June.",
+  "tip": "Seasonal: peak early-mid June; free; Keisei line to Horikiri-shobuen.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nature & views",
+  "name": "Firefly evenings at Hotel Chinzanso",
+  "area": "Mejiro, Bunkyo",
+  "why": "Fireflies glow along the stream of a historic hotel garden, a tradition dating to the 1950s.",
+  "tip": "Seasonal: mid-May to end of June; go 7:30-9pm on humid nights; 2027 dates TBC.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nature & views",
+  "name": "Todoroki Valley",
+  "area": "Todoroki, Setagaya",
+  "why": "A wooded ravine inside the 23 wards, reopened in March 2026 after three years shut.",
+  "tip": "1 km riverside trail from Todoroki station; teahouse near the waterfall shrine.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-todoroki-valley",
+   "name": "Todoroki Valley",
+   "ll": [
+    35.6074,
+    139.6488
+   ],
+   "img": "https://live.staticflickr.com/65535/52558050492_9c1111ba58_z.jpg",
+   "price": "Free entry",
+   "source": "https://www.japan-guide.com/e/e3034.html"
+  }
+ },
+ {
+  "id": "only-tokyo-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nature & views",
+  "name": "Hama-rikyu Gardens",
+  "area": "Shiodome, Chuo",
+  "why": "Former shogun's garden whose pond rises and falls with Tokyo Bay tides under skyscrapers.",
+  "tip": "Matcha at the island teahouse, then take the water bus up to Asakusa.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-hama-rikyu-gardens",
+   "name": "Hama-rikyu Gardens",
+   "ll": [
+    35.66,
+    139.762
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Hamarikyu_Garden_as_seen_from_Shiodome.jpg/500px-Hamarikyu_Garden_as_seen_from_Shiodome.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.japan-guide.com/e/e3007.html"
+  }
+ },
+ {
+  "id": "only-tokyo-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nightlife",
+  "name": "Golden Gai",
+  "area": "Kabukicho, Shinjuku",
+  "why": "Six tiny alleys packing about 200 bars, many seating only 5-8 people.",
+  "tip": "Look for English welcome signs; cover charges 500-1,500 yen; go after 9pm.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-golden-gai",
+   "name": "Golden Gai",
+   "ll": [
+    35.69389,
+    139.70472
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/G2_Street_20090626_2.jpg/500px-G2_Street_20090626_2.jpg",
+   "price": "cover charge typically 500-1,000 plus drinks 600-1,200",
+   "source": "https://nippon.com/en/guide-to-japan/gu900051"
+  }
+ },
+ {
+  "id": "only-tokyo-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nightlife",
+  "name": "Omoide Yokocho",
+  "area": "Nishi-Shinjuku",
+  "why": "Smoky postwar 'Memory Lane' of tiny yakitori counters squeezed beside the train tracks.",
+  "tip": "Order beer and skewers; most places seat under 10; bring cash.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "tokyo-omoide-yokocho",
+   "name": "Omoide Yokocho",
+   "ll": [
+    35.69305,
+    139.69969
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Omoide_Yokocho_%2853146846607%29.jpg/500px-Omoide_Yokocho_%2853146846607%29.jpg",
+   "source": "https://www.gotokyo.org/en/story/guide/tokyo-at-night/index.html"
+  }
+ },
+ {
+  "id": "only-tokyo-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nightlife",
+  "name": "Vinyl listening bar",
+  "area": "Shibuya",
+  "why": "Japan's jazz-kissa tradition: hushed bars playing vinyl on audiophile sound, e.g. JBS.",
+  "tip": "Keep conversation low; order a drink and let the owner pick the records.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Nightlife",
+  "name": "Swallows baseball at Jingu Stadium",
+  "area": "Gaienmae, Shinjuku",
+  "why": "Fans wave tiny umbrellas after every run while vendors pour beer from backpack kegs.",
+  "tip": "Cheap outfield seats at the gate; check the 2027 home schedule.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Kamakura: Great Buddha and hydrangeas",
+  "area": "Kamakura, Kanagawa",
+  "why": "13th-century 13 m bronze Great Buddha, plus Meigetsu-in's blue hydrangeas peaking in June.",
+  "tip": "1 hr on the JR Yokosuka line; reach Meigetsu-in early to beat the queues.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "kamakura-great-buddha-of-kamakura",
+   "name": "Great Buddha of Kamakura",
+   "ll": [
+    35.31686,
+    139.53572
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Templo_K%C5%8Dtoku-in%2C_Kamakura_-_2026_-_05.jpg/500px-Templo_K%C5%8Dtoku-in%2C_Kamakura_-_2026_-_05.jpg",
+   "price": "Grounds; +50 to enter the statue",
+   "source": "https://www.kotoku-in.jp/en"
+  }
+ },
+ {
+  "id": "only-tokyo-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Hakone and Owakudani",
+  "area": "Hakone, Kanagawa",
+  "why": "Ropeway over a steaming volcanic valley where black eggs are said to add 7 years to your life.",
+  "tip": "Hakone Free Pass from Shinjuku; Fuji views are rare in June cloud.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "hakone-owakudani",
+   "name": "Owakudani",
+   "ll": [
+    35.24192,
+    139.02067
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Owakudani_-_Hakone_%2827369344357%29.jpg/500px-Owakudani_-_Hakone_%2827369344357%29.jpg",
+   "price": "Nature trail to the steam vents, advance reservation",
+   "source": "https://www.japan-guide.com/e/e5203.html"
+  }
+ },
+ {
+  "id": "only-tokyo-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Nikko Toshogu",
+  "area": "Nikko, Tochigi",
+  "why": "UNESCO-listed shrine to shogun Ieyasu, lavishly carved, home of the 'see no evil' monkeys.",
+  "tip": "About 2 hr by Tobu express from Asakusa; add Kegon Falls, full in rainy season.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "nikko-nikko-toshogu",
+   "name": "Nikko Toshogu",
+   "ll": [
+    36.75806,
+    139.59896
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg/500px-200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg"
+  }
+ },
+ {
+  "id": "only-tokyo-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Kawagoe 'Little Edo'",
+  "area": "Kawagoe, Saitama",
+  "why": "Street of Edo-style clay warehouses with a wooden bell tower that still rings 4 times a day.",
+  "tip": "About 30 min from Ikebukuro on the Tobu Tojo line; try sweet-potato snacks.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Fuji-Q Highland's Takabisha",
+  "area": "Fujiyoshida, Yamanashi",
+  "why": "Takabisha's 121-degree beyond-vertical drop was once the world's steepest, under Mt Fuji.",
+  "tip": "Highway bus from Shinjuku about 2 hr; rides pause in heavy rain or wind.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "G-Cans 'Underground Temple'",
+  "area": "Kasukabe, Saitama",
+  "why": "Tour a huge flood-control tank 22 m underground, held up by 59 giant concrete pillars.",
+  "tip": "Book on the official site; Japanese-only tours; about 1,200 yen from May 2026.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-tokyo-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Shin-Yokohama Ramen Museum",
+  "area": "Shin-Yokohama, Kanagawa",
+  "why": "Food theme park recreating 1958 streets, with regional ramen shops serving mini bowls.",
+  "tip": "Entry about 450 yen; order mini bowls to try 3-4 shops; near the shinkansen stop.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-shin-yokohama-ramen-museum",
+   "name": "Shin-Yokohama Ramen Museum",
+   "ll": [
+    35.5099,
+    139.6145
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Shinyokohama_ramen_museum.jpg/960px-Shinyokohama_ramen_museum.jpg",
+   "source": "https://en.wikipedia.org/wiki/Shin-Yokohama_Ramen_Museum"
+  }
+ },
+ {
+  "id": "only-tokyo-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Tokyo",
+  "city": "tokyo",
+  "subsection": "Day trip",
+  "name": "Mt Takao and Beer Mount",
+  "area": "Hachioji",
+  "why": "Sacred tengu mountain with a cable car and a mountainside all-you-can-drink beer garden.",
+  "tip": "Keio line from Shinjuku about 50 min; Beer Mount ran May-Nov 2026, 2027 TBC.",
+  "check": false,
+  "new": false
+ }
+]

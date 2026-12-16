@@ -1,0 +1,307 @@
+[
+ {
+  "id": "only-beijing-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Copper-pot mutton hotpot",
+  "area": "Wangfujing / Dongcheng",
+  "why": "Paper-thin mutton dipped in plain broth in a charcoal copper pot, old Beijing style.",
+  "tip": "Donglaishun is the classic name (since 1903); dip in sesame sauce",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-jubaoyuan-copper-pot-hotpot",
+   "name": "Jubaoyuan copper-pot hotpot",
+   "ll": [
+    39.931,
+    116.377
+   ],
+   "price": "per person, typical (Niujie branch)",
+   "source": "https://www.travelchinaguide.com/cityguides/beijing/dinning/muslim.htm"
+  }
+ },
+ {
+  "id": "only-beijing-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Luzhu huoshao",
+  "area": "Xiaochang Chen / citywide",
+  "why": "Pork offal and bread stewed in a soy broth, a gritty old Beijing street dish.",
+  "tip": "Try Xiaochang Chen branches; ~30 yuan bowl; strictly for brave eaters",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Beijing yogurt & Arctic Ocean soda",
+  "area": "Citywide",
+  "why": "Drink sweet set yogurt from a ceramic pot and Beijing's retro Arctic Ocean orange soda.",
+  "tip": "Drink yogurt at the shop counter and return the pot; ~5-10 yuan each",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Food & drink",
+  "name": "Imperial snacks at Fangshan",
+  "area": "Beihai Park, Xicheng",
+  "why": "Qing palace pastries like pea-flour cake made by a restaurant founded by ex-imperial chefs.",
+  "tip": "Lakeside location inside Beihai Park; confirm it's open before going",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-beijing-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nature & views",
+  "name": "Jingshan Park sunset",
+  "area": "Dongcheng",
+  "why": "Climb the hill made from moat soil for a view straight down over the Forbidden City's gold roofs.",
+  "tip": "2 yuan entry; summer sunset ~7:45pm; Wanchun Pavilion fills up early",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-jingshan-park",
+   "name": "Jingshan Park",
+   "ll": [
+    39.92361,
+    116.39056
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Jingshan_park.jpg/500px-Jingshan_park.jpg",
+   "price": "adult standard ticket (rises to 10 during peony/festival periods)",
+   "source": "https://www.travelchinaguide.com/beijing-jingshan-park-tickets-booking.htm"
+  }
+ },
+ {
+  "id": "only-beijing-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nature & views",
+  "name": "Beihai Park boating",
+  "area": "Xicheng",
+  "why": "Row past the White Dagoba on a former imperial lake garden next to the Forbidden City.",
+  "tip": "Pedal and electric boats ~120 yuan/h; lotus bloom in July",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-beihai-park",
+   "name": "Beihai Park",
+   "ll": [
+    39.92444,
+    116.38306
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Beihai_Park_65414.jpg/500px-Beihai_Park_65414.jpg",
+   "price": "entrance, Apr-Oct (Nov-Mar 5); through ticket with the island buildings 20",
+   "source": "https://www.travelchinaguide.com/attraction/beijing/beihai.htm"
+  }
+ },
+ {
+  "id": "only-beijing-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nature & views",
+  "name": "Longqing Gorge boat ride",
+  "area": "Yanqing",
+  "why": "Boat through cliff-lined gorge reached by an escalator built inside a dragon-shaped tube.",
+  "tip": "July = boat season (ice festival is winter only); ~1.5 h drive north",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-beijing-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nightlife",
+  "name": "Ghost Street (Guijie) crayfish",
+  "area": "Dongzhimen, Dongcheng",
+  "why": "A red-lantern strip of late-night restaurants famous for mala spicy crayfish.",
+  "tip": "Hu Da is the famous name; take a queue number, it's busy past 9pm",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-ghost-street-guijie",
+   "name": "Ghost Street (Guijie)",
+   "ll": [
+    39.9405,
+    116.43
+   ],
+   "img": "https://live.staticflickr.com/7313/27084609184_537f9203fe_z.jpg",
+   "price": "typical spend per person, page gives 50-100, upper end shown",
+   "source": "https://www.trip.com/blog/beijing-dining"
+  }
+ },
+ {
+  "id": "only-beijing-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nightlife",
+  "name": "Houhai lakeside bars",
+  "area": "Shichahai, Xicheng",
+  "why": "Lakeside bar strip on old imperial lakes, with live cover bands and rooftop terraces.",
+  "tip": "Walk to Yinding Bridge at dusk; avoid touts, check drink prices first",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nightlife",
+  "name": "Great Leap Brewing in a hutong",
+  "area": "Dongcheng",
+  "why": "Pioneer Beijing craft brewery with beers using Chinese ingredients like Sichuan pepper.",
+  "tip": "Hutong No. 6 is the original; one flagship closed, confirm opening",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-beijing-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Nightlife",
+  "name": "Gulou hutong live music",
+  "area": "Gulou, Dongcheng",
+  "why": "Beijing punk and indie bands play tiny hutong livehouses around the Drum Tower.",
+  "tip": "School Bar is a long-time venue; Yugong Yishan has closed; check schedules",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-beijing-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Day trip",
+  "name": "Simatai at night & Gubei Water Town",
+  "area": "Miyun",
+  "why": "A rare Great Wall section open after dark, lit up above a canal town.",
+  "tip": "Book Simatai night slot in advance; passport needed; ~2 h from city",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-simatai-at-night",
+   "name": "Simatai at night",
+   "ll": [
+    40.64917,
+    117.4119
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/20090529_Great_Wall_Simatai_8327.jpg/500px-20090529_Great_Wall_Simatai_8327.jpg",
+   "price": "package: Gubei Water Town + Simatai + round-trip cable car, adult",
+   "source": "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm"
+  }
+ },
+ {
+  "id": "only-beijing-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Day trip",
+  "name": "Jinshanling Great Wall hike",
+  "area": "Luanping, Hebei",
+  "why": "Watchtower-studded Ming wall, part restored and part crumbling, far from the crowds.",
+  "tip": "Start early; steep and slippery after summer rain; ~2.5 h from Beijing",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "beijing-jinshanling-great-wall",
+   "name": "Jinshanling Great Wall",
+   "ll": [
+    40.67639,
+    117.24444
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Jinshangling2.jpg/500px-Jinshangling2.jpg",
+   "price": "adult peak (cable car 60 return, shuttle 10)",
+   "source": "https://www.chinatravel.com/beijing/attraction/jinshanling-great-wall"
+  }
+ },
+ {
+  "id": "only-beijing-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Day trip",
+  "name": "Huanghuacheng lakeside wall",
+  "area": "Huairou",
+  "why": "A Great Wall stretch running down into a reservoir, with sections standing in the water.",
+  "tip": "Summer high water is best; ~1.5 h north; combine with Mutianyu",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-beijing-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Day trip",
+  "name": "Ming Tombs & Dingling vault",
+  "area": "Changping",
+  "why": "Walk the Sacred Way of stone beasts, then descend into Dingling, the only Ming tomb excavated.",
+  "tip": "Often bundled with Badaling; ~1 h north; Dingling is cool on hot days",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-beijing-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Beijing",
+  "city": "beijing",
+  "subsection": "Day trip",
+  "name": "Chengde Mountain Resort",
+  "area": "Chengde, Hebei",
+  "why": "Qing emperors' summer palace with a Potala-style Tibetan temple, an hour away by bullet train.",
+  "tip": "G trains Beijing Chaoyang-Chengde South ~1 h, from ~106 yuan; go early",
+  "check": false,
+  "new": false
+ }
+]

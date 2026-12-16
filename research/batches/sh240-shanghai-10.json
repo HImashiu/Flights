@@ -1,0 +1,328 @@
+[
+ {
+  "id": "sh240-tours-13",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Breakfast crawl",
+  "area": "Citywide",
+  "why": "Shengjianbao, ci fan tuan and soy milk.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-14",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Xiaolongbao tasting",
+  "area": "Citywide",
+  "why": "Soup dumplings, e.g. at Jia Jia Tang Bao.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-15",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Wet-market tour & cooking class",
+  "area": "Citywide",
+  "why": "Learn to cook Shanghainese home dishes.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-16",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Hairy crab dinner",
+  "area": "Citywide",
+  "why": "The season runs Oct–Dec.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-17",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Benbang dinner",
+  "area": "Citywide",
+  "why": "Red-braised pork, smoked fish; e.g. Old Jesse.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-18",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Speakeasy crawl",
+  "area": "Xuhui",
+  "why": "Start at Speak Low.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-19",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Bund rooftop bars",
+  "area": "Huangpu",
+  "why": "Bar Rouge and others.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-20",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Crayfish and beer night",
+  "area": "Citywide",
+  "why": "Spicy xiaolongxia with cold beer, a Shanghai summer ritual. (This replaces Ultraviolet, which closed in Mar 2025.)",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-21",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Tea tasting",
+  "area": "Citywide",
+  "why": "In a traditional teahouse.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-22",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Morning tai chi",
+  "area": "Huangpu",
+  "why": "Join in at Fuxing Park.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-23",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Cycle the West Bund",
+  "area": "Xuhui",
+  "why": "Bike-share bikes and riverside paths.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-west-bund-museum",
+   "name": "West Bund Museum",
+   "ll": [
+    31.173,
+    121.461
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/f9/West_Bund_Museum%2C_Shanghai%2C_Jun_2020.jpg"
+  }
+ },
+ {
+  "id": "sh240-tours-24",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Vintage sidecar tour",
+  "area": "Citywide",
+  "why": "The city from a sidecar.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-25",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Get clothes tailored",
+  "area": "Huangpu",
+  "why": "South Bund Fabric Market; allow a few days.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-26",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Foot massage & KTV night",
+  "area": "Citywide",
+  "why": "The local way to end the day.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-27",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Day trip: Suzhou gardens",
+  "area": "Jiangsu",
+  "why": "About 30 minutes by high-speed train.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-28",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Day trip: Hangzhou West Lake",
+  "area": "Zhejiang",
+  "why": "About an hour by high-speed train. / UNESCO-listed West Lake and Longjing tea villages, about 1 h by bullet train",
+  "tip": "Rent a bike around the lake; try fresh Longjing tea in Meijiawu village",
+  "type_hint": "experience",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-49"
+  ],
+  "catalogue": {
+   "id": "hangzhou-west-lake",
+   "name": "West Lake",
+   "ll": [
+    30.24694,
+    120.14417
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/West_Lake%2C_Hangzhou_2025.jpg/500px-West_Lake%2C_Hangzhou_2025.jpg"
+  }
+ },
+ {
+  "id": "sh240-tours-29",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Water-town trip",
+  "area": "Jiangsu / Zhejiang",
+  "why": "Zhouzhuang, Tongli, Wuzhen or Xitang.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-30",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Big events",
+  "area": "Jiading / Minhang",
+  "why": "F1 in spring; Shanghai Masters tennis in October.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-gems-01",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Hidden gems",
+  "name": "Ye Garden",
+  "area": "Yangpu",
+  "why": "A century-old garden behind a hospital; usually empty.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ }
+]

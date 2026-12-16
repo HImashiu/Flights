@@ -1,0 +1,321 @@
+[
+ {
+  "id": "only-chongqing-01",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "Wushan Goddess Escalator",
+  "area": "Wushan County",
+  "why": "Opened Feb 2026; ~905 m chain of 21 escalators, reported as the world's longest outdoor escalator.",
+  "tip": "~21 min ride up; Wushan is ~2-3 h away, pair it with a Three Gorges trip.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-02",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "Huangguan (Crown) Escalator",
+  "area": "Lianglukou, Yuzhong",
+  "why": "A 112 m single-run commuter escalator dropping 52 m down a hillside; locals ride it daily.",
+  "tip": "Line 1/3 Lianglukou station; about 2 yuan one way; ~2.5 min ride.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-huangguan-escalator",
+   "name": "Huangguan Escalator",
+   "ll": [
+    29.55474,
+    106.54613
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/201908_Inside_the_Huangguan_Escalator.jpg/500px-201908_Inside_the_Huangguan_Escalator.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥2",
+   "source": "https://en.wikivoyage.org/wiki/Chongqing/Yuzhong"
+  }
+ },
+ {
+  "id": "only-chongqing-03",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "Yangtze River Cableway",
+  "area": "Yuzhong to Nan'an",
+  "why": "Commuter cable car since 1987 gliding across the Yangtze between skyscrapers.",
+  "tip": "~20 yuan one way; weekend evening queues 90-120 min, go weekday morning.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-yangtze-river-cableway",
+   "name": "Yangtze River Cableway",
+   "ll": [
+    29.556,
+    106.588
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Chongqing_Changjiang_Cableway.jpg/500px-Chongqing_Changjiang_Cableway.jpg",
+   "price": "adult ticket at both stations, official price; the page does not say one-way or return",
+   "source": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/yangtze-river-cableway-tickets/"
+  }
+ },
+ {
+  "id": "only-chongqing-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "The Crystal skybridge, Raffles City",
+  "area": "Chaotianmen, Yuzhong",
+  "why": "Horizontal 'skyscraper' lying across four towers 250 m up, with a glass-floor deck.",
+  "tip": "Book on Trip.com; Cloud Walk add-on is the scary bit; go at sunset.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-raffles-city-crystal",
+   "name": "Raffles City Crystal",
+   "ll": [
+    29.56818,
+    106.58377
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Raffles_City_Chongqing_2019-9.jpg/500px-Raffles_City_Chongqing_2019-9.jpg",
+   "price": "observation deck adult, official price; deck plus Sky Walk is CNY 198",
+   "source": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/exploration-deck-viewing-gallery-tickets/"
+  }
+ },
+ {
+  "id": "only-chongqing-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "Xiaozhai Tiankeng sinkhole",
+  "area": "Fengjie County",
+  "why": "A 662 m-deep karst sinkhole, widely cited as the world's deepest.",
+  "tip": "Far east of the city; check it's open on Ctrip before going.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "Longgang Cloud Bridge skywalk",
+  "area": "Yunyang County",
+  "why": "Glass walkway jutting ~27 m off a cliff about 700 m above the valley.",
+  "tip": "4+ h from Chongqing; older guides quote ~120 yuan entry.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-07",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Record & thrill",
+  "name": "Jiuchongtian via ferrata",
+  "area": "Fengdu County",
+  "why": "Clip-in cliff climbing route about 280 m long above the Yangtze valley.",
+  "tip": "Combine with Fengdu Ghost City; confirm summer slots by phone.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Liziba monorail station",
+  "area": "Yuzhong",
+  "why": "Line 2 monorail trains run straight through floors 6-8 of a 19-storey apartment block.",
+  "tip": "Free viewing platform across the road; trains every few minutes.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-liziba-monorail-station",
+   "name": "Liziba monorail station",
+   "ll": [
+    29.55083,
+    106.53528
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png/500px-%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png",
+   "price": "free to view; a metro ride costs a normal fare",
+   "source": "https://sg.trip.com/guide/attraction/liziba-station.html"
+  }
+ },
+ {
+  "id": "only-chongqing-09",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Kuixing Building",
+  "area": "Linjiangmen, Yuzhong",
+  "why": "Enter on floor 1, ride the lift to floor 22 and walk out onto a street-level plaza.",
+  "tip": "Start from Binjiang Rd side; free; peak 'what?!' moment.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-kuixing-building",
+   "name": "Kuixing Building",
+   "ll": [
+    29.559,
+    106.573
+   ],
+   "price": "free entry, open 24/7 per page",
+   "source": "https://intotravelchina.com/en/attractions/chongqing_attraction/kuixing_tower.html"
+  }
+ },
+ {
+  "id": "only-chongqing-10",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Huangjuewan Interchange",
+  "area": "Nan'an",
+  "why": "Multi-layer spaghetti junction so tangled it became the symbol of '8D' Chongqing.",
+  "tip": "Best seen from a taxi or drone videos; no viewing area.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-11",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Line 2 riverside monorail ride",
+  "area": "Jiaochangkou to Fotuguan",
+  "why": "China's first monorail line skims the Jialing River cliffs and threads through buildings.",
+  "tip": "Sit on the right heading north; ride Jiaochangkou to Liziba.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Kaixuan Road public elevator",
+  "area": "Jiefangbei, Yuzhong",
+  "why": "A 1980s lift tower used as a public street, linking upper and lower city levels.",
+  "tip": "Costs pocket change; locals use it like a bus.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-13",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Huangjueping Graffiti Street",
+  "area": "Jiulongpo",
+  "why": "Whole blocks of buildings painted by art students near the Sichuan Fine Arts Institute.",
+  "tip": "Free; go late afternoon and pair with Jiaotong Teahouse.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chongqing-huangjueping-graffiti-street",
+   "name": "Huangjueping Graffiti Street",
+   "ll": [
+    29.499,
+    106.524
+   ],
+   "img": "https://live.staticflickr.com/7023/6613021773_4896f52946_z.jpg",
+   "source": "https://en.wikivoyage.org/wiki/Chongqing"
+  }
+ },
+ {
+  "id": "only-chongqing-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Pop culture & quirky",
+  "name": "Eling Erchang",
+  "area": "Eling, Yuzhong",
+  "why": "Old banknote-printing factory turned into stacked terraces facing the skyline.",
+  "tip": "Go at dusk; cafes on the rooftops; free entry.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-15",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Old-school Chongqing hotpot",
+  "area": "Citywide",
+  "why": "Beef-tallow broth in a nine-grid pot, born on the city's Yangtze docks.",
+  "tip": "Ask for 'wei la' (mild) and a sesame oil-garlic dip.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Air-raid shelter hotpot",
+  "area": "Yuzhong / Liangjiang",
+  "why": "WWII bomb shelters turned into cool, cavernous hotpot halls.",
+  "tip": "Try Dongting (Zhongshan 3rd Rd) or Underground City; nice escape from heat.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chongqing-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chongqing",
+  "city": "chongqing",
+  "subsection": "Food & drink",
+  "name": "Chongqing xiaomian breakfast",
+  "area": "Citywide",
+  "why": "Chilli-numbing wheat noodles the city eats for breakfast at tiny stalls.",
+  "tip": "5-15 yuan a bowl; go 7-9am, point at what locals order.",
+  "check": false,
+  "new": false
+ }
+]

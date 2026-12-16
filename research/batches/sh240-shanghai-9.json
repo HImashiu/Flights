@@ -1,0 +1,338 @@
+[
+ {
+  "id": "sh240-brands-20",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Massimo Dutti (coming)",
+  "area": "Huangpu",
+  "why": "Flagship announced for Hong Kong Plaza.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-21",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Shanghai Gifts",
+  "area": "Xuhui",
+  "why": "Certified local design; themed store at West Bund Central (May 2026).",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-brands-22",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Shanghai No.1 Food Store",
+  "area": "Huangpu",
+  "why": "White Rabbit candy and local snacks, on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-23",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Shanghai Lady (Shuangmei / Shanghai Nüren)",
+  "area": "Huangpu",
+  "why": "Vintage-style vanishing cream from its Nanjing Road store.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-24",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Shen Dacheng",
+  "area": "Huangpu",
+  "why": "Traditional rice cakes and pastries on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-25",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Guangming Cun",
+  "area": "Huangpu",
+  "why": "Fresh-meat mooncakes on Huaihai Road; expect a queue. / Shanghai-style flaky pork mooncakes pulled hot from the oven all year, not just at festival",
+  "tip": "Huaihai Middle Rd; expect a queue, buy 4-6 and eat them warm on the street",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-23"
+  ]
+ },
+ {
+  "id": "sh240-brands-26",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Manner Coffee",
+  "area": "Everywhere",
+  "why": "A Shanghai-born coffee chain that began as a tiny Nanjing West Road window.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-27",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Huili (Warrior)",
+  "area": "Huangpu",
+  "why": "Classic Shanghai canvas sneakers.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-28",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Lao Feng Xiang",
+  "area": "Huangpu",
+  "why": "A jeweller founded in 1848, with its flagship on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-lao-feng-xiang-bailian-zhonghuan-shopping-plaza",
+   "name": "Lao Feng Xiang Bailian Zhonghuan",
+   "ll": [
+    31.24741,
+    121.37913
+   ],
+   "source": "https://www.cngold.org/jdwd_c2119.htm"
+  }
+ },
+ {
+  "id": "sh240-brands-29",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Duoyun Books",
+  "area": "Pudong",
+  "why": "A bookshop high up in Shanghai Tower. / Shanghai's highest bookstore, 239 m up on Shanghai Tower's 52nd floor, with skyline windows",
+  "tip": "Free entry via Shanghai Tower entrance 2; open about 10am-9pm",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-11"
+  ]
+ },
+ {
+  "id": "sh240-tours-01",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Huangpu River night cruise",
+  "area": "Huangpu",
+  "why": "Board from the Bund or Lujiazui piers. / See the Bund's colonial facades and Lujiazui's towers lit up from the water",
+  "tip": "Board by ~8:30pm; lights on the Lujiazui towers usually switch off ~10pm",
+  "type_hint": "experience",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-45"
+  ],
+  "catalogue": {
+   "id": "shanghai-huangpu-night-cruise",
+   "name": "Huangpu night cruise",
+   "ll": [
+    31.242,
+    121.491
+   ],
+   "img": "https://live.staticflickr.com/6010/5909514972_7de25f521f_z.jpg",
+   "price": "basic night sailing from Shiliupu, adult (listed 110-135 by date); dinner-buffet versions cost more",
+   "source": "https://www.247tickets.com/t/huangpu-river-cruise"
+  }
+ },
+ {
+  "id": "sh240-tours-02",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Ride the public ferry",
+  "area": "Huangpu",
+  "why": "From Jinling Road to Dongchang Road: the cheapest river view.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-03",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Ride the maglev",
+  "area": "Pudong",
+  "why": "Longyang Road to Pudong Airport in about 8 minutes.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-06",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Peking or Kunqu opera",
+  "area": "Huangpu",
+  "why": "At the Yifu Theatre.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-08",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Musicals at 12th Floor Musical Town",
+  "area": "Huangpu",
+  "why": "Eight small theatres on Nanjing Road (Jan 2026).",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-tours-09",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Live jazz",
+  "area": "Huangpu",
+  "why": "The Peace Hotel’s Old Jazz Band, or JZ Club.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-10",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "French Concession walk or bike tour",
+  "area": "Xuhui",
+  "why": "Villas, lanes and cafés.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-11",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Art Deco architecture walk",
+  "area": "Huangpu",
+  "why": "The Bund and Hongkou buildings.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-tours-12",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tours & activities",
+  "name": "Jewish heritage walk",
+  "area": "Hongkou",
+  "why": "The Tilanqiao refugee quarter.",
+  "tip": "",
+  "type_hint": "experience",
+  "check": false,
+  "new": false
+ }
+]

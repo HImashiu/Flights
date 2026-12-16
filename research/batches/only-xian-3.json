@@ -1,0 +1,335 @@
+[
+ {
+  "id": "only-xian-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Big Wild Goose Pagoda musical fountain",
+  "area": "North Square, Yanta",
+  "why": "A huge free fountain show set to music in front of a 7th-century Tang pagoda.",
+  "tip": "Summer shows ~12:00 & 21:00; Tue often evening only; check times.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "xian-big-wild-goose-pagoda-fountain-show",
+   "name": "Big Wild Goose Pagoda fountain show",
+   "ll": [
+    34.22256,
+    108.95956
+   ],
+   "img": "https://ak-d.tripcdn.com/images/0102y1200087d5mzy6D50.jpg",
+   "price": "free",
+   "source": "https://www.xianprivatetour.com/attractions/show/dayan_pagoda_northern_square.htm"
+  }
+ },
+ {
+  "id": "only-xian-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Grand Tang Dynasty Ever-Bright City",
+  "area": "Qujiang, Yanta",
+  "why": "A long pedestrian avenue of lit Tang-style facades, street performers and parades.",
+  "tip": "Evening 2-3 h; best after 8pm; very crowded weekends; start at pagoda end.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Song of Everlasting Sorrow show",
+  "area": "Huaqing Palace, Lintong",
+  "why": "Open-air Tang dance drama staged on the lake with Mount Li as the backdrop.",
+  "tip": "Evening; 2026 shows 20:10/21:35; book ahead; pair with Terracotta Army.",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-xian-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Tang Paradise night water show",
+  "area": "Tang Paradise, Qujiang",
+  "why": "A recreated Tang royal garden with a night water-screen and light show on the lake.",
+  "tip": "Evening 2-3 h; show times vary, confirm on arrival; some shows extra fee.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-tang-paradise",
+   "name": "Tang Paradise",
+   "ll": [
+    34.2147,
+    108.9703
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tang_Paradise_2.jpg/500px-Tang_Paradise_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Xi%27an"
+  }
+ },
+ {
+  "id": "only-xian-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Tang Dynasty Palace dinner show",
+  "area": "North Chang'an Road",
+  "why": "Tang music-and-dance revue running since 1988, with dumpling or imperial dinner.",
+  "tip": "Evening 2-3 h; dinner ~18:00, show ~19:30; book a day ahead.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-tang-dynasty-palace-dinner-and-show",
+   "name": "Tang Dynasty Palace Dinner and Show",
+   "ll": [
+    34.23177,
+    108.94204
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou%2C_Taiwan_Caotun_dumplings.jpg/500px-%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou%2C_Taiwan_Caotun_dumplings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "CNY 150-250, ChinaTravel",
+   "source": "https://www.chinatravel.com/xian/where-to-eat"
+  }
+ },
+ {
+  "id": "only-xian-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Muslim Quarter night food crawl",
+  "area": "Huimin Street, Drum Tower",
+  "why": "Lantern-lit lanes of Hui food stalls grilling lamb, noodles and sweets until late.",
+  "tip": "Evening 2 h; skip main drag, try side lanes like Sajinqiao.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-muslim-quarter-at-night",
+   "name": "Muslim Quarter at night",
+   "ll": [
+    34.26337,
+    108.93893
+   ],
+   "price": "grazing about 50-80 per person",
+   "source": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/"
+  }
+ },
+ {
+  "id": "only-xian-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nightlife",
+  "name": "Defu Lane bar street",
+  "area": "Beilin, inside wall",
+  "why": "A quiet old lane inside the city wall lined with bars and teahouses.",
+  "tip": "Late evening; walk from the South Gate after your wall ride.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "xian-defu-lane-bar-street",
+   "name": "Defu Lane bar street",
+   "ll": [
+    34.25533,
+    108.9393
+   ],
+   "source": "https://www.chinahighlights.com/xian/nightlife.htm"
+  }
+ },
+ {
+  "id": "only-xian-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nature & views",
+  "name": "Mount Cuihua landslide geopark",
+  "area": "Chang'an, Qinling",
+  "why": "Qinling valleys and a lake formed by ancient landslides, cooler than the city.",
+  "tip": "Half to full day; ~1.5 h south; good escape from July heat.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nature & views",
+  "name": "Mount Taibai",
+  "area": "Mei County, Baoji",
+  "why": "The highest peak of the Qinling range, with alpine lakes and cool summer air.",
+  "tip": "Full day+, ~2.5 h each way; best only if skipping Huashan.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Nature & views",
+  "name": "Qinling Wildlife Park",
+  "area": "Chang'an District",
+  "why": "Qinling native species incl. giant pandas and golden snub-nosed monkeys.",
+  "tip": "Half day; ~30 km south; go at opening when animals are active.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "xian-qinling-wildlife-park",
+   "name": "Qinling Wildlife Park",
+   "ll": [
+    34.04883,
+    108.86511
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/%E6%9C%A8%E9%9B%95%E3%80%8A%E7%8B%BC%E5%AD%A9%E3%80%8B_-_panoramio.jpg/500px-%E6%9C%A8%E9%9B%95%E3%80%8A%E7%8B%BC%E5%AD%A9%E3%80%8B_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://expedia.co.th/en/Xian-Qinling-Widlife-Park.d553248621532751412.Attraction"
+  }
+ },
+ {
+  "id": "only-xian-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Day trip",
+  "name": "Famen Temple",
+  "area": "Fufeng County",
+  "why": "Temple housing a Buddha finger-bone relic found in a sealed Tang crypt in 1987.",
+  "tip": "Full day with Qianling; ~2 h west; go with a driver or tour.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-famen-temple",
+   "name": "Famen Temple",
+   "ll": [
+    34.4399,
+    107.90455
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Famensi.jpg/500px-Famensi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Famen_Temple"
+  }
+ },
+ {
+  "id": "only-xian-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Day trip",
+  "name": "Qianling Mausoleum",
+  "area": "Qian County",
+  "why": "Joint tomb of Emperor Gaozong and Wu Zetian, China's only female emperor.",
+  "tip": "Combine with Famen Temple; ~1.5 h; hot open avenue, bring hat.",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "xian-qianling-mausoleum",
+   "name": "Qianling Mausoleum",
+   "ll": [
+    34.57444,
+    108.21417
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Naitou-topparna.JPG/500px-Naitou-topparna.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Mar-Nov; 82 Dec-Feb",
+   "source": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+  }
+ },
+ {
+  "id": "only-xian-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Day trip",
+  "name": "Louguantai & Qinling Four Treasures Park",
+  "area": "Zhouzhi County",
+  "why": "Where Laozi is said to have written the Tao Te Ching, next to a park with rare brown panda Qizai.",
+  "tip": "Full day; ~1.5 h; confirm Qizai's viewing hours.",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "xian-louguantai",
+   "name": "Louguantai",
+   "ll": [
+    34.0729,
+    108.3232
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Xi%27an_HTTC2019%2C_Oct-2019_%2849030981253%29.jpg/500px-Xi%27an_HTTC2019%2C_Oct-2019_%2849030981253%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥30-45 (off/peak season)",
+   "source": "https://en.wikivoyage.org/wiki/Xi%27an"
+  }
+ },
+ {
+  "id": "only-xian-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Day trip",
+  "name": "Yuanjia Village folk food street",
+  "area": "Liquan County",
+  "why": "A once-poor farm village reborn as a busy folk-snack street of Guanzhong food.",
+  "tip": "Half day; ~1.5 h; combine with Zhaoling or Famen route.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Day trip",
+  "name": "Huayin Laoqiang folk performance",
+  "area": "Huayin, near Huashan",
+  "why": "A raw, bench-banging folk singing style from Huayin, sometimes called China's rock.",
+  "tip": "Pair with Huashan; check performance times locally.",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-xian-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Xi'an",
+  "city": "xian",
+  "subsection": "Culture & history",
+  "name": "Hanguangmen Ruins Museum",
+  "area": "West wall, Beilin",
+  "why": "Tang-era city gate foundations preserved inside the later Ming wall.",
+  "tip": "30-45 min; enter from the wall near South Gate; indoor and cool.",
+  "check": true,
+  "new": false
+ }
+]

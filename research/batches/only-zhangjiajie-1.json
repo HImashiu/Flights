@@ -1,0 +1,356 @@
+[
+ {
+  "id": "only-zhangjiajie-01",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Zhangjiajie Grand Canyon Glass Bridge",
+  "area": "Zhangjiajie Grand Canyon",
+  "why": "430 m glass-bottomed span ~300 m up; the world's longest and highest such bridge when it opened in 2016.",
+  "tip": "Bridge ticket ~CNY 178, 8:00-16:00; closes in storms, so go early on a dry day",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-zhangjiajie-grand-canyon",
+   "name": "Zhangjiajie Grand Canyon",
+   "ll": [
+    29.43117,
+    110.68867
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg/500px-1_tianzishan_wulingyuan_zhangjiajie_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥259 for \"B\" tickets, including shoe covers and cruise ships",
+   "source": "https://en.wikivoyage.org/wiki/Wulingyuan"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-02",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Bungee jump from the Glass Bridge",
+  "area": "Zhangjiajie Grand Canyon",
+  "why": "Leap from a platform mid-span of a glass bridge hanging ~260 m over a canyon.",
+  "tip": "Paid separately on top of the bridge ticket; confirm it is running before you go",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-03",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Grand Canyon zipline and Sky Strip slide",
+  "area": "Zhangjiajie Grand Canyon",
+  "why": "Zip across the gorge, then ride a long chute slide down the canyon wall instead of walking.",
+  "tip": "Sold as add-ons in the canyon combo tickets; budget ~CNY 260 for a full combo",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-04",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Bailong (Hundred Dragons) Elevator",
+  "area": "Wulingyuan",
+  "why": "Guinness-listed tallest outdoor elevator: 326 m up a sheer sandstone cliff in about a minute.",
+  "tip": "Ride up in the morning before tour groups; one-way ticket is separate from park pass",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-bailong-elevator",
+   "name": "Bailong Elevator",
+   "ll": [
+    29.35124,
+    110.46124
+   ],
+   "img": "https://ak-d.tripcdn.com/images/1lo1s12000lyrt09y8CB4.jpg",
+   "price": "adult, one way (33 for ages 14-17 and 60+); not in the park pass",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-05",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Qixing Mountain 'Sky Ladder' via ferrata",
+  "area": "Qixing Mountain",
+  "why": "Clip-in climbing route on a sheer cliff, billed by state media as China's highest via ferrata.",
+  "tip": "~CNY 580 for the 3-hour climb; last admission ~13:00; book ahead, cancels in rain",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-qixing-mountain-via-ferrata",
+   "name": "Qixing Mountain Via Ferrata",
+   "ll": [
+    29.02486,
+    110.46171
+   ],
+   "img": "https://ak-d.tripcdn.com/images/1lo6112000hb850ryD508.jpg",
+   "source": "https://uk.trip.com/toplist/tripbest/zhangjiajie-best-things-to-do-100001412809"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-06",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Tianmen Mountain Cableway",
+  "area": "Tianmen Mountain",
+  "why": "7.5 km cableway that lifts you ~1,280 m from Zhangjiajie city centre straight onto the summit. / Buddhist temple rebuilt on the summit plateau, surrounded by cloud forest.",
+  "tip": "Station is downtown; ride up early, combo ticket ~CNY 288 incl. escalators / Take the short summit chairlift (~CNY 25) to save walking",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-zhangjiajie-27"
+  ],
+  "catalogue": {
+   "id": "zhangjiajie-tianmen-mountain",
+   "name": "Tianmen Mountain",
+   "ll": [
+    29.11146,
+    110.48336
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Zhangjiajie_from_Tianmen_Mountain_01.jpg/500px-Zhangjiajie_from_Tianmen_Mountain_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult, Route C combo: park entry, express cable car and escalators return; cave escalator 32 and forest cable car 25 extra",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-07",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Tianmen Cave escalators",
+  "area": "Tianmen Mountain",
+  "why": "A chain of escalators bored through the rock inside the mountain up to Heaven's Gate.",
+  "tip": "~CNY 32 extra if not in your combo; saves the 999-step climb on a hot June day",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-tianmen-cave-heaven-s-gate",
+   "name": "Tianmen Cave (Heaven's Gate)",
+   "ll": [
+    29.05136,
+    110.48274
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%E5%8D%97%E5%A4%A9%E9%97%A8%E6%B4%9E_-_South_Heaven_Gate_Cave_-_2011.07_-_panoramio.jpg/500px-%E5%8D%97%E5%A4%A9%E9%97%A8%E6%B4%9E_-_South_Heaven_Gate_Cave_-_2011.07_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "included in the Tianmen Mountain Route C ticket; cave escalator 32 extra",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-08",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Tianmen glass skywalks (Coiling Dragon Cliff)",
+  "area": "Tianmen Mountain",
+  "why": "Three glass-floored walkways bolted to cliffs ~1,400 m up; Coiling Dragon Cliff is the most dramatic.",
+  "tip": "Shoe covers ~CNY 5; on foggy days you walk inside a cloud",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-09",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Ghost Valley cliff plank road",
+  "area": "Tianmen Mountain",
+  "why": "Narrow plank path pinned to the vertical cliff face on Tianmen's summit loop.",
+  "tip": "Do it on the west-line summit loop; slippery after rain, wear grippy shoes",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-10",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Maoyan River rafting",
+  "area": "Cili County",
+  "why": "Summer drift through a forested limestone gorge, one of the area's classic warm-weather trips.",
+  "tip": "Season roughly Apr-Oct, so late June works; can close after heavy rain",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-11",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Record & thrill",
+  "name": "Mengdong River rafting",
+  "area": "Yongshun (near Furong Town)",
+  "why": "Rowdy summer rafting where boats splash each other in a 'water battle' down a green canyon.",
+  "tip": "Wear quick-dry clothes; tours run from Zhangjiajie; check river levels in rainy June",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-12",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Heaven's Gate and the 999 steps",
+  "area": "Tianmen Mountain",
+  "why": "A 131 m-high natural arch through the mountain, reached by 999 steep stone steps.",
+  "tip": "Climb up, take the escalators down; go before 10:00 to beat crowds and heat",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-13",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "99 bends of Tongtian Avenue",
+  "area": "Tianmen Mountain",
+  "why": "Shuttle bus ride up a road with 99 hairpin turns climbing to Heaven's Gate.",
+  "tip": "Included in Tianmen ticket; sit on the window side, take motion-sickness pills",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-14",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Pop culture & quirky",
+  "name": "Hallelujah Mountain (Avatar pillar)",
+  "area": "Wulingyuan (Yuanjiajie)",
+  "why": "The sandstone pillar renamed after 'Avatar' floating mountains it is said to have inspired.",
+  "tip": "Reach Yuanjiajie via Bailong Elevator; fog may hide it, so check webcams",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-avatar-hallelujah-mountain",
+   "name": "Avatar Hallelujah Mountain",
+   "ll": [
+    29.34519,
+    110.43722
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Wulingyuan_3.jpg/500px-Wulingyuan_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.wikidata.org/entity/Q15925953"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-15",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Wulingyuan's sandstone pillar forest",
+  "area": "Wulingyuan",
+  "why": "Guinness lists Wulingyuan as the largest concentration of sandstone pillars on Earth.",
+  "tip": "Park ticket is valid several days; base yourself in Wulingyuan town",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-wulingyuan",
+   "name": "Wulingyuan",
+   "ll": [
+    29.35668,
+    110.46459
+   ],
+   "img": "https://ak-d.tripcdn.com/images/0103q120009h4fu0eDEA5.jpg",
+   "source": "https://www.trip.com/travel-guide/attraction/zhangjiajie/wulingyuan-91732"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-16",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Tianzi Mountain peaks",
+  "area": "Wulingyuan",
+  "why": "Viewpoints over 'Imperial Brush' peaks, the classic Chinese-painting stone forest.",
+  "tip": "Use the Tianzi cableway to save a steep climb; check it isn't closed for rain",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-tianzi-mountain",
+   "name": "Tianzi Mountain",
+   "ll": [
+    29.39414,
+    110.49476
+   ],
+   "img": "https://ak-d.tripcdn.com/images/0105r12000aq5j7t4D8DC.jpg",
+   "price": "included in the 4-day park pass; Tianzi cable car 72 one way extra",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-17",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Golden Whip Stream walk",
+  "area": "Wulingyuan",
+  "why": "Flat 7 km creekside path beneath towering quartz-sandstone pillars, with wild macaques.",
+  "tip": "Easiest hike in the park; keep food hidden from the monkeys",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-golden-whip-stream",
+   "name": "Golden Whip Stream",
+   "ll": [
+    29.33387,
+    110.4389
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/%E9%87%91%E9%9E%AD%E6%BA%AA%E9%A3%8E%E5%85%89_-_panoramio_%281%29.jpg/500px-%E9%87%91%E9%9E%AD%E6%BA%AA%E9%A3%8E%E5%85%89_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "included in the 4-day park pass",
+   "source": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+  }
+ }
+]

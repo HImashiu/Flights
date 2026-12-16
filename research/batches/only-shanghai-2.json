@@ -1,0 +1,271 @@
+[
+ {
+  "id": "only-shanghai-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Huxinting Teahouse",
+  "area": "Huangpu",
+  "why": "19th-century teahouse on a lake island reached by a zig-zag bridge beside Yu Garden",
+  "tip": "Go early morning before tour groups; tea sets are pricey but include snacks",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Lao Zheng Xing",
+  "area": "Huangpu",
+  "why": "Benbang (old Shanghai) cooking at a restaurant dating from the 1860s",
+  "tip": "Order red-braised pork and river shrimp; book ahead for dinner",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-lao-zheng-xing",
+   "name": "Lao Zheng Xing",
+   "ll": [
+    31.235,
+    121.479
+   ],
+   "price": "typical spend per person per Michelin listing",
+   "source": "https://guide.michelin.com/hk/en/shanghai-municipality/shanghai/restaurant/lao-zheng-xing-huangpu"
+  }
+ },
+ {
+  "id": "only-shanghai-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Scallion oil noodles (cong you ban mian)",
+  "area": "Citywide",
+  "why": "Shanghai's iconic cheap noodle: tossed in slow-fried scallion oil and dark soy",
+  "tip": "~15-25 RMB at any old-school noodle shop; add a pork chop or braised egg",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Food & drink",
+  "name": "Shouning Road crayfish street",
+  "area": "Huangpu",
+  "why": "Late-night street of crayfish joints, at its peak in the June-July summer season",
+  "tip": "Go after 9pm; order 13-spice crayfish and wear the plastic gloves",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Culture & history",
+  "name": "1933 Old Millfun",
+  "area": "Hongkou",
+  "why": "Art Deco former slaughterhouse with a maze of concrete cattle ramps and sky bridges",
+  "tip": "Free to wander; best for photos in soft late-afternoon light",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-1933-old-millfun",
+   "name": "1933 Old Millfun",
+   "ll": [
+    31.25663,
+    121.48785
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/1933_Old_Millfun_20251127.jpg/500px-1933_Old_Millfun_20251127.jpg"
+  }
+ },
+ {
+  "id": "only-shanghai-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nature & views",
+  "name": "Huangpu River commuter ferry",
+  "area": "Huangpu/Pudong",
+  "why": "Same Bund-Lujiazui skyline as a cruise for a couple of yuan on a working ferry",
+  "tip": "Dongchang Rd to Jinling Rd East route; pay with transit card or QR code",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-huangpu-river-ferry",
+   "name": "Huangpu River ferry",
+   "ll": [
+    31.2346,
+    121.48866
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%E4%B8%9C%E5%A4%8D%E7%BA%BF%E6%B8%A1%E8%BD%AE.jpg/500px-%E4%B8%9C%E5%A4%8D%E7%BA%BF%E6%B8%A1%E8%BD%AE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Huangpu"
+  }
+ },
+ {
+  "id": "only-shanghai-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nature & views",
+  "name": "Chenshan Quarry Garden",
+  "area": "Songjiang",
+  "why": "A garden built into an old quarry pit, with a lake, waterfall and floating walkway",
+  "tip": "Part of Chenshan Botanical Garden; Metro Line 9 to Dongjing then taxi",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nature & views",
+  "name": "Lujiazui Skyline Ring",
+  "area": "Pudong",
+  "why": "Huge circular elevated walkway linking the towers, framing the Pearl Tower overhead",
+  "tip": "Free; go at dusk when the towers light up",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-lujiazui",
+   "name": "Lujiazui",
+   "ll": [
+    31.23916,
+    121.49804
+   ],
+   "img": "https://ak-d.tripcdn.com/images/100f1d000001enrubAD5E.jpg",
+   "price": "ticket · free, Trip.com",
+   "source": "https://sg.trip.com/travel-guide/attraction/shanghai/lujiazui-24302219/"
+  }
+ },
+ {
+  "id": "only-shanghai-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nature & views",
+  "name": "Huangpu riverside path",
+  "area": "Huangpu/Xuhui/Pudong",
+  "why": "About 45 km of continuous riverside promenades on both banks of the Huangpu",
+  "tip": "Rent a shared bike at West Bund and ride to the old docks at dusk",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nightlife",
+  "name": "Peace Hotel Old Jazz Band",
+  "area": "Huangpu",
+  "why": "Octogenarian band playing 1930s Shanghai jazz nightly since 1980 in an Art Deco hotel",
+  "tip": "Book a table; minimum spend applies (~150-600 RMB); shows start ~7pm",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nightlife",
+  "name": "Speak Low",
+  "area": "Huangpu",
+  "why": "Award-winning speakeasy hidden behind a bar-tools shop, with different bars on each floor",
+  "tip": "Find the hidden door in the shop; arrive before 9pm to skip the queue",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-speak-low",
+   "name": "Speak Low",
+   "ll": [
+    31.212,
+    121.458
+   ],
+   "source": "https://uk.trip.com/toplist/tripbest/shanghai-best-bars-100900005304"
+  }
+ },
+ {
+  "id": "only-shanghai-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Nightlife",
+  "name": "ERA: Intersection of Time",
+  "area": "Jing'an",
+  "why": "Shanghai's long-running acrobatics spectacle (since 2005), with a water stage and motorbike globe",
+  "tip": "Book via Trip.com and check dates; 2026 run was confirmed only by resellers",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Day trip",
+  "name": "Nanxiang Ancient Town",
+  "area": "Jiading",
+  "why": "Birthplace of the xiaolongbao soup dumpling, next to the Ming-era Guyi Garden",
+  "tip": "Metro Line 11; eat at Nanxiang Mantou Dian on site, ~45 min from centre",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shanghai-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Day trip",
+  "name": "Suzhou classical gardens",
+  "area": "Suzhou (Jiangsu)",
+  "why": "UNESCO-listed classical gardens like the Humble Administrator's, ~25 min by bullet train",
+  "tip": "Book train and garden tickets ahead; gardens look best in light rain",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-classical-gardens-of-suzhou",
+   "name": "Classical Gardens of Suzhou",
+   "ll": [
+    31.3167,
+    120.45
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/France_Loiret_La_Bussiere_Potager_05.jpg/960px-France_Loiret_La_Bussiere_Potager_05.jpg",
+   "source": "https://en.wikipedia.org/wiki/Classical_Gardens_of_Suzhou"
+  }
+ }
+]

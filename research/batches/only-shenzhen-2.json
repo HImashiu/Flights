@@ -1,0 +1,311 @@
+[
+ {
+  "id": "only-shenzhen-18",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Dafen Oil Painting Village",
+  "area": "Longgang",
+  "why": "Village of painters turning out hand-painted copies and originals, plus a museum",
+  "tip": "Metro Line 3 Dafen; free; skip Mondays; order a custom portrait",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-dafen-oil-painting-village",
+   "name": "Dafen Oil Painting Village",
+   "ll": [
+    22.61236,
+    114.1316
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/SZ_%E6%B7%B1%E5%9C%B3_%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%95%AB%E6%9D%91_Da_Fen_Oil_Painting_Village_entrance_sign_Aug-2010.JPG/500px-SZ_%E6%B7%B1%E5%9C%B3_%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%95%AB%E6%9D%91_Da_Fen_Oil_Painting_Village_entrance_sign_Aug-2010.JPG",
+   "price": "entry to the lanes is free per travel guides; special exhibitions may charge",
+   "source": "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm"
+  }
+ },
+ {
+  "id": "only-shenzhen-19",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "OCT Loft creative park",
+  "area": "Nanshan",
+  "why": "Converted factory district of galleries, cafes and live music",
+  "tip": "Weekend markets; B10 Live for gigs; Metro Qiaocheng East",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-oct-loft",
+   "name": "OCT Loft",
+   "ll": [
+    22.54,
+    113.987
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/OCT_LOFT%2C_SHENZHEN_%2815%29.jpg/500px-OCT_LOFT%2C_SHENZHEN_%2815%29.jpg",
+   "price": "free entry to the park",
+   "source": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+  }
+ },
+ {
+  "id": "only-shenzhen-20",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nightlife",
+  "name": "Futian CBD skyscraper light show",
+  "area": "Futian",
+  "why": "Dozens of towers around Civic Center sync into one giant light show",
+  "tip": "Paused for upgrade in 2026; check WeChat 福田中心区夜景灯光预约 for 2027 dates",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-21",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nightlife",
+  "name": "Immersive theatre on the Ancerville ship",
+  "area": "Nanshan",
+  "why": "1962 French liner beached at Shekou, now hosting the immersive show The Deal",
+  "tip": "Book The Deal in advance; arrive early for Sea World bars",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-22",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nightlife",
+  "name": "Sea World Shekou fountain and bars",
+  "area": "Nanshan",
+  "why": "Expat-heavy bar strip around a land-locked liner with a musical fountain show",
+  "tip": "Fountain shows are evenings; Metro Sea World station",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-shekou-sea-world-2",
+   "name": "Shekou Sea World",
+   "ll": [
+    22.48501,
+    113.91265
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sea_World_in_Shekou_Shenzhen2021.jpg/500px-Sea_World_in_Shekou_Shenzhen2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.cathaypacific.com/cx/en_ZA/inspiration/dining/best-shenzhen-bars.html"
+  }
+ },
+ {
+  "id": "only-shenzhen-23",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Nightlife",
+  "name": "Bionic Brew",
+  "area": "Nanshan",
+  "why": "Shenzhen's first craft brewery taproom, with China-wide guest taps",
+  "tip": "Check it is still open before going; taproom in the Baishizhou area",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-24",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Guangming roast pigeon",
+  "area": "Guangming",
+  "why": "Crispy young squab, reportedly first made in Guangming in 1983",
+  "tip": "Eat at Guangming Farm-area restaurants; order with pigeon congee",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-25",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Gongming roast goose",
+  "area": "Guangming",
+  "why": "Local lacquered roast goose, said to be roasted over lychee wood",
+  "tip": "Order half a goose for two; pair with plum sauce",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-26",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Shajing oysters",
+  "area": "Bao'an",
+  "why": "Oyster farming dating to the Song dynasty; plump oysters known as milk of the sea",
+  "tip": "Fresh season is Nov-Mar; in June try dried oysters or grilled",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-27",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Nanshan lychee picking",
+  "area": "Nanshan",
+  "why": "GI-protected Nanshan lychees; your dates hit the late-June peak",
+  "tip": "Check which orchards are open; about 15-80 yuan entry; go early, heat",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-28",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Chaoshan beef hotpot",
+  "area": "Futian",
+  "why": "Hand-cut fresh beef dipped by cut and second, with hand-beaten beef balls",
+  "tip": "Go at lunch for freshest beef; order by cut (diaolong, xiongkou)",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-29",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Nan'ao dried seafood street",
+  "area": "Dapeng",
+  "why": "500 m street with 40+ years of dried seafood stalls in a fishing town",
+  "tip": "Sea urchin season ends around Dragon Boat Festival, so late June is unlikely",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-30",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Food & drink",
+  "name": "Dongmen Old Street night food",
+  "area": "Luohu",
+  "why": "Shenzhen's oldest market district, rebuilt as a busy food and shopping street",
+  "tip": "Go after 19:00; Metro Laojie; carry a phone with Alipay",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-dongmen-old-street-food-district",
+   "name": "Dongmen Old Street food district",
+   "ll": [
+    22.54704,
+    114.11585
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/%E6%B7%B1%E5%9C%B3%E4%B8%9C%E9%97%A8%E8%80%81%E8%A1%97_-_panoramio.jpg/500px-%E6%B7%B1%E5%9C%B3%E4%B8%9C%E9%97%A8%E8%80%81%E8%A1%97_-_panoramio.jpg",
+   "price": "street snacks are about 20-50 yuan; 50 is the top of that range",
+   "source": "https://www.chinahighlights.com/shenzhen/food-restaurant.htm"
+  }
+ },
+ {
+  "id": "only-shenzhen-31",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Dapeng Fortress",
+  "area": "Dapeng",
+  "why": "Ming coastal garrison town built 1394, still lived in, a national heritage site",
+  "tip": "Allow 2-2.5 hrs; far from metro, taxi or bus; go early",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-32",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Hehu Xinju Hakka walled village",
+  "area": "Longgang",
+  "why": "25,000 sq m Hakka walled village with 179 rooms, now a museum",
+  "tip": "Free or 10 yuan; 8:30-17:30; check hours on holidays",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-shenzhen-33",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Gankeng Hakka Town",
+  "area": "Longgang",
+  "why": "Century-old Hakka mansions and a free museum in a restored village",
+  "tip": "Bus M417; half a day; try Hakka dishes in the lanes",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "shenzhen-gankeng-hakka-small-town",
+   "name": "Gankeng Hakka Small Town",
+   "ll": [
+    22.65753,
+    114.10033
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/%E7%94%98%E5%9D%91%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%95%87_1.jpg/500px-%E7%94%98%E5%9D%91%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%95%87_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "free, including the museums",
+   "source": "https://en.wikivoyage.org/wiki/Shenzhen/East"
+  }
+ },
+ {
+  "id": "only-shenzhen-34",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Shenzhen",
+  "city": "shenzhen",
+  "subsection": "Culture & history",
+  "name": "Guanlan Ancient Market and Print Village",
+  "area": "Longhua",
+  "why": "Qing Hakka market street plus a Hakka village turned printmaking base",
+  "tip": "Stay until dusk for the market light show; Metro Line 4 or 10",
+  "check": true,
+  "new": false
+ }
+]

@@ -1,0 +1,248 @@
+[
+ {
+  "id": "only-zhangjiajie-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Xibu Street night snacks",
+  "area": "Zhangjiajie city",
+  "why": "Pedestrian street for Tujia snacks and spicy Hunan bites after dark.",
+  "tip": "Go after 19:00; easy walk from downtown hotels",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-xibu-street-food",
+   "name": "Xibu Street (food)",
+   "ll": [
+    29.34724,
+    110.55251
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Stinkender_Tofu_1.JPG/500px-Stinkender_Tofu_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Furong Town night show and lit waterfall",
+  "area": "Furong Town",
+  "why": "Tujia song-and-dance at night beside a waterfall-town lit up after dark.",
+  "tip": "Falls lit ~19:30-22:30; stay overnight to see it",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Tujia three-pot (san xia guo)",
+  "area": "Zhangjiajie city",
+  "why": "Zhangjiajie's signature dry hotpot of cured meat, tofu, radish and offal.",
+  "tip": "Pick restaurants naming 'san xia guo' on the sign; city beats park canteens",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Tujia vinegared sour fish",
+  "area": "Zhangjiajie area",
+  "why": "Fermented sour fish, a Tujia and Miao specialty of this region.",
+  "tip": "Order it at Tujia restaurants; ask for medium spice",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "La rou (smoked cured pork)",
+  "area": "Zhangjiajie area",
+  "why": "Tujia wood-smoked bacon, the core ingredient of local cooking.",
+  "tip": "Try it stir-fried with garlic shoots; vacuum packs make good gifts",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Xue doufu (blood tofu)",
+  "area": "Zhangjiajie area",
+  "why": "Smoked cakes of tofu and pork blood, a Tujia pantry staple.",
+  "tip": "Often tucked into san xia guo; order a side plate to try it",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Furong Town rice tofu",
+  "area": "Furong Town",
+  "why": "Rice tofu made famous by the 1986 film 'Hibiscus Town' shot here.",
+  "tip": "Eat at a busy stall; skip pre-packed versions",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Tujia oil tea soup",
+  "area": "Zhangjiajie area",
+  "why": "Savoury fried tea broth topped with puffed rice and peanuts, a Tujia breakfast.",
+  "tip": "Ask at local breakfast stalls or Tujia restaurants",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Zhangjiajie vine tea (meicha)",
+  "area": "Zhangjiajie area",
+  "why": "Herbal tea from a wild mountain vine, a regional product of Zhangjiajie.",
+  "tip": "Buy loose leaf in town shops; cheaper than at scenic areas",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Fenghuang Ancient Town",
+  "area": "Fenghuang (Xiangxi)",
+  "why": "Riverside Miao/Tujia town of stilted houses lining the Tuo River.",
+  "tip": "~1 hr by high-speed train from Zhangjiajie West, ~CNY 65-93; stay for night lights",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "zhangjiajie-fenghuang-ancient-town",
+   "name": "Fenghuang Ancient Town",
+   "ll": [
+    28.02051,
+    109.59919
+   ],
+   "img": "https://www.travelchinaguide.com/images/zhangjiajie/phoenix-ancient-city.jpg",
+   "price": "combo ticket for the town's heritage sites, 2 days (128-148); train 75-93 each way",
+   "source": "https://www.babagoeschina.com/fenghuang-ancient-town/"
+  }
+ },
+ {
+  "id": "only-zhangjiajie-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Aizhai Bridge and cliff glass walkway",
+  "area": "Jishou (Xiangxi)",
+  "why": "Suspension bridge ~330 m above a canyon, with a 1.6 km cliff walkway and glass section.",
+  "tip": "Visitors capped in peak season; check the glass sections are open that day",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Dehang Miao village",
+  "area": "Jishou (Xiangxi)",
+  "why": "Miao village in a karst canyon with a long ribbon-like waterfall.",
+  "tip": "Pair with Aizhai Bridge in one day tour; June rain boosts the waterfall",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Laosicheng Tusi site",
+  "area": "Yongshun",
+  "why": "UNESCO World Heritage ruins of a Tujia chieftain capital.",
+  "tip": "Bus to Yongshun, then local transfer; combine with Furong Town",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Furong Town waterfall village",
+  "area": "Furong Town",
+  "why": "Tujia town built on cliffs over a waterfall you can walk behind.",
+  "tip": "On the high-speed line towards Fenghuang; ticket was ~CNY 108",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-zhangjiajie-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Zhangjiajie",
+  "city": "zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Jiutian Cave",
+  "area": "Sangzhi County",
+  "why": "Vast karst cave system in a remote county west of Zhangjiajie.",
+  "tip": "Long drive; check it's open before you go",
+  "check": true,
+  "new": false
+ }
+]

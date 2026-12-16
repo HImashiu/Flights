@@ -1,0 +1,327 @@
+[
+ {
+  "id": "only-chengdu-35",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Nightlife",
+  "name": "Eastern Suburb Memory",
+  "area": "Chenghua",
+  "why": "1950s electronics factory turned music and arts park with livehouses and graffiti",
+  "tip": "Check livehouse gig listings; evenings are liveliest",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-36",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Nightlife",
+  "name": "Jiuyanqiao bar street",
+  "area": "Jinjiang",
+  "why": "Riverside bar strip by a lit-up arched bridge, Chengdu's classic night-out zone",
+  "tip": "Prices vary a lot; go after 21:00; combine with a river walk",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-jiuyanqiao-bar-street",
+   "name": "Jiuyanqiao Bar Street",
+   "ll": [
+    30.64216,
+    104.08606
+   ],
+   "img": "https://ak-d.tripcdn.com/images/0103412000t3jxt50ACE2.jpg",
+   "source": "https://nz.trip.com/travel-guide/attraction/chengdu/jiuyan-bridge-22866059"
+  }
+ },
+ {
+  "id": "only-chengdu-37",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Nightlife",
+  "name": "Yulin Road & Little Bar",
+  "area": "Wuhou",
+  "why": "Street made famous by Zhao Lei's folk song 'Chengdu'; indie gigs at Little Bar livehouse",
+  "tip": "Check gig listings on Little Bar's social media; grab late skewers after",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-yulin-road-bar-street",
+   "name": "Yulin Road bar street",
+   "ll": [
+    30.62953,
+    104.05578
+   ],
+   "price": "Yulin night market meal, low end of 20-50",
+   "source": "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+  }
+ },
+ {
+  "id": "only-chengdu-38",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Nightlife",
+  "name": "Jinjiang River night cruise",
+  "area": "Dongmen Wharf, Jinjiang",
+  "why": "30-min boat ride under the lit Anshun and Jiuyan bridges through the city at night",
+  "tip": "19:00-21:50 departures; book online for a set date; bring passport",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-39",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Chengdu Science Fiction Museum",
+  "area": "Jingrong Lake, Pidu",
+  "why": "Zaha Hadid nebula-shaped museum built for the 2023 Worldcon, the first held in China",
+  "tip": "Check opening and exhibitions before going; ~1 h from centre",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-40",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Culture & history",
+  "name": "Chengdu Natural History Museum",
+  "area": "Chenghua (CDUT)",
+  "why": "Dinosaur hall of 30+ mounted skeletons incl. a long-necked Mamenchisaurus from the region",
+  "tip": "Book free/cheap tickets online; good rainy-day option",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-chengdu-natural-history-museum",
+   "name": "Chengdu Natural History Museum",
+   "ll": [
+    30.68085,
+    104.14183
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Chengdu_Natural_History_Museum_01.jpg/500px-Chengdu_Natural_History_Museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "¥20",
+   "source": "https://en.wikivoyage.org/wiki/Chengdu"
+  }
+ },
+ {
+  "id": "only-chengdu-41",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Day trip",
+  "name": "Dujiangyan Irrigation System",
+  "area": "Dujiangyan",
+  "why": "Built c.256 BC and still watering the Chengdu Plain without a dam; UNESCO-listed",
+  "tip": "~1 h by train; pair with Mount Qingcheng the same day",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-dujiangyan-irrigation-system",
+   "name": "Dujiangyan irrigation system",
+   "ll": [
+    31.00013,
+    103.61141
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Dujiang_Weir.jpg/500px-Dujiang_Weir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "adult; sightseeing bus extra",
+   "source": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dujiangyan.htm"
+  }
+ },
+ {
+  "id": "only-chengdu-42",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Day trip",
+  "name": "Mount Qingcheng",
+  "area": "Dujiangyan",
+  "why": "Misty forested mountain revered as a birthplace of Taoism, UNESCO-listed with Dujiangyan",
+  "tip": "Front mountain for temples; cable car saves the steep climb",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-mount-qingcheng",
+   "name": "Mount Qingcheng",
+   "ll": [
+    30.9105,
+    103.55778
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/%E5%9B%9B%E5%B7%9D_%E9%9D%92%E5%9F%8E%E5%B1%B1-%E7%B4%A2%E9%81%93%E4%B8%8B%E5%8F%A3%E7%AB%99_-_panoramio.jpg/500px-%E5%9B%9B%E5%B7%9D_%E9%9D%92%E5%9F%8E%E5%B1%B1-%E7%B4%A2%E9%81%93%E4%B8%8B%E5%8F%A3%E7%AB%99_-_panoramio.jpg",
+   "price": "front mountain entry; cable car 35 one way/60 return extra",
+   "source": "https://chinafortravelers.com/guides/mount-qingcheng-daoism/"
+  }
+ },
+ {
+  "id": "only-chengdu-43",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Day trip",
+  "name": "Mount Emei",
+  "area": "Emeishan",
+  "why": "Sacred Buddhist peak (3,099 m) with a gilded Golden Summit, cloud seas and bold macaques",
+  "tip": "Best as an overnight; July is rainy, bring poncho; hide food from monkeys",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-mount-emei",
+   "name": "Mount Emei",
+   "ll": [
+    29.51972,
+    103.3325
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg/500px-%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Mount_Emei"
+  }
+ },
+ {
+  "id": "only-chengdu-44",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Day trip",
+  "name": "Zigong Dinosaur Museum",
+  "area": "Dashanpu, Zigong",
+  "why": "Built over a major Jurassic fossil dig, with dinosaur bones still left in the ground",
+  "tip": "~1.5 h by high-speed train; pair with Zigong's salt museum",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-45",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Day trip",
+  "name": "Zigong Lantern Festival (SEASONAL)",
+  "area": "Zigong",
+  "why": "Giant illuminated lantern sculptures in 'China's lantern city', a tradition centuries old",
+  "tip": "SEASONAL: Jan-Mar around Lunar New Year; NOT on in early July",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-46",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Day trip",
+  "name": "Huanglongxi Ancient Town",
+  "area": "Shuangliu",
+  "why": "Riverside old town of wooden stilt houses and giant banyans, used as a film set",
+  "tip": "~1 h south; weekday visits avoid crowds; pair with Leshan trip",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-huanglongxi-ancient-town",
+   "name": "Huanglongxi Ancient Town",
+   "ll": [
+    30.31769,
+    103.97084
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Shuangliu%2C_Chengdu%2C_Sichuan%2C_China_-_panoramio_%283%29.jpg/500px-Shuangliu%2C_Chengdu%2C_Sichuan%2C_China_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "price": "Free",
+   "source": "https://en.wikivoyage.org/wiki/Chengdu"
+  }
+ },
+ {
+  "id": "only-chengdu-47",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Daoming Bamboo Art Village",
+  "area": "Daoming, Chongzhou",
+  "why": "Home of Daoming bamboo weaving; watch artisans and try weaving in a designer village",
+  "tip": "~1 h by car; check if workshops/restaurants need reservation",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-48",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Nature & views",
+  "name": "Xiling Snow Mountain",
+  "area": "Dayi County",
+  "why": "Snow peak named in a Du Fu poem; in summer a cool alpine meadow escape (ski only in winter)",
+  "tip": "~2.5 h drive; summer is cool and green; no skiing in July",
+  "check": true,
+  "new": false
+ },
+ {
+  "id": "only-chengdu-49",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Sichuan opera face-changing class",
+  "area": "Culture Park area",
+  "why": "Learn how bian lian performers swap masks in a hands-on intro session",
+  "tip": "Ask Shufeng Yayun or tour operators for workshop slots",
+  "check": true,
+  "new": false,
+  "catalogue": {
+   "id": "chengdu-sichuan-opera-face-changing",
+   "name": "Sichuan opera face changing",
+   "ll": [
+    30.67,
+    104.056
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Sichuan_opera_%283772221980%29.jpg/500px-Sichuan_opera_%283772221980%29.jpg",
+   "price": "cheapest ticket (Type 4), includes tea, sunflower seeds and a small free activity; page does not say adult-only",
+   "source": "https://www.sichuantravelguide.com/chengdu/sichuan-opera-ticket-booking.html"
+  }
+ },
+ {
+  "id": "only-chengdu-50",
+  "lists": [
+   "only-here"
+  ],
+  "section": "Chengdu",
+  "city": "chengdu",
+  "subsection": "Culture & history",
+  "name": "Qingyang Palace",
+  "area": "Qingyang",
+  "why": "Major Taoist temple with a bronze goat said to heal the ailment matching the part you rub",
+  "tip": "Next to Culture Park; go before the opera show",
+  "check": true,
+  "new": false
+ }
+]

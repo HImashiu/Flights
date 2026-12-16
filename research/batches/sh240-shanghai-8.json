@@ -1,0 +1,347 @@
+[
+ {
+  "id": "sh240-malls-30",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Yuyuan Tourist Mart",
+  "area": "Huangpu",
+  "why": "Souvenirs, silk and trinkets by Yu Garden.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-01",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Apple Jing’an & Apple Pudong",
+  "area": "Jing’an / Pudong",
+  "why": "A Nanjing West Road flagship and the IFC glass cylinder.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-02",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Louis Vuitton: The Louis",
+  "area": "Jing’an",
+  "why": "A ship-shaped store at HKRI Taikoo Hui (June 2025).",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-brands-03",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Gentle Monster: Haus Nowhere",
+  "area": "Huangpu",
+  "why": "Four-floor installation store at 798–812 Huaihai Middle Rd.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-04",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Uniqlo global flagship",
+  "area": "Huangpu",
+  "why": "Moved to 755 Huaihai Middle Rd; reopened Oct 30, 2026.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-brands-05",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Zara",
+  "area": "Huangpu",
+  "why": "A five-floor store on Huaihai Road (June 2026), plus its Nanjing Road flagship.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-brands-06",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "MUJI global flagship (coming)",
+  "area": "Huangpu",
+  "why": "Six floors plus MUJI Hotel at 887 Huaihai Middle Rd; announced Nov 2026.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-07",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Nike House of Innovation 001",
+  "area": "Huangpu",
+  "why": "Nike’s first House of Innovation, on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-nike-nanjing-east-road",
+   "name": "Nike House of Innovation 001",
+   "ll": [
+    31.23639,
+    121.47058
+   ],
+   "source": "https://www.openstreetmap.org/node/6352342866"
+  }
+ },
+ {
+  "id": "sh240-brands-08",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Pop Mart",
+  "area": "Huangpu",
+  "why": "A Nanjing Road East flagship with daily queues for drops.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-popmart-hkri-taikoo-hui-plaza-hongyi-plaza-nanji",
+   "name": "Pop Mart Global Flagship Store",
+   "ll": [
+    31.24004,
+    121.48183
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/PopMart_Vending_Machine.jpg/500px-PopMart_Vending_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.trip.com/guide/shopping/shanghai-popmart.html"
+  }
+ },
+ {
+  "id": "sh240-brands-10",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Huawei",
+  "area": "Huangpu",
+  "why": "A Nanjing Road East flagship.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-huawei-nanjing-road",
+   "name": "Huawei Huangpu",
+   "ll": [
+    31.23047,
+    121.45795
+   ],
+   "source": "https://consumer.huawei.com/cn/retail/nanjingdonglu"
+  }
+ },
+ {
+  "id": "sh240-brands-11",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "M&M’s World",
+  "area": "Huangpu",
+  "why": "A candy flagship on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-12",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "MINISO Land",
+  "area": "Huangpu",
+  "why": "A 2,000 m² flagship on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-13",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "TOPTOY",
+  "area": "Huangpu",
+  "why": "A collectible-toy global flagship on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-14",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Fila",
+  "area": "Huangpu",
+  "why": "A relaunched Nanjing Road East flagship.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-15",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Starbucks Reserve Roastery",
+  "area": "Jing’an",
+  "why": "A giant roastery at HKRI Taikoo Hui. / Starbucks' first Asian Reserve Roastery, roasting beans under a two-storey copper cask",
+  "tip": "Open ~8am-11pm; go at opening to avoid 5,000-a-day crowds",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "also": [
+   "only-shanghai-25"
+  ],
+  "catalogue": {
+   "id": "shanghai-starbucks-reserve-roastery",
+   "name": "Starbucks Reserve Roastery",
+   "ll": [
+    31.2287,
+    121.4498
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Starbucks_Reserve_Roastery_Shanghai_02.jpg/500px-Starbucks_Reserve_Roastery_Shanghai_02.jpg"
+  }
+ },
+ {
+  "id": "sh240-brands-16",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Disney flagship store",
+  "area": "Pudong",
+  "why": "The huge Disney store in Lujiazui.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-17",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Sandriver",
+  "area": "Jing’an",
+  "why": "Global flagship of the Chinese cashmere brand, at Zhangyuan (Jan 2026).",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-brands-18",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Maison Hermès",
+  "area": "Huangpu",
+  "why": "A Huaihai Road maison with gallery space.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-brands-19",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Brand stores",
+  "name": "Girard-Perregaux",
+  "area": "Jing’an",
+  "why": "The brand’s first Asian concept store, at 1155 Nanjing West Rd.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ }
+]

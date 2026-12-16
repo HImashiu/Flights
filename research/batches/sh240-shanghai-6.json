@@ -1,0 +1,347 @@
+[
+ {
+  "id": "sh240-places-100",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Tourist places",
+  "name": "Wusong Paotaiwan Wetland Park",
+  "area": "Baoshan",
+  "why": "Old forts and boardwalks where the river meets the Yangtze.",
+  "tip": "",
+  "type_hint": "sight",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-02",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Lujiazui circular pedestrian bridge",
+  "area": "Pudong",
+  "why": "The three supertowers rising straight above you.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-lujiazui",
+   "name": "Lujiazui",
+   "ll": [
+    31.23916,
+    121.49804
+   ],
+   "img": "https://ak-d.tripcdn.com/images/100f1d000001enrubAD5E.jpg",
+   "price": "ticket · free, Trip.com",
+   "source": "https://sg.trip.com/travel-guide/attraction/shanghai/lujiazui-24302219/"
+  }
+ },
+ {
+  "id": "sh240-photo-06",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Postal Museum roof garden",
+  "area": "Hongkou",
+  "why": "Suzhou Creek and Pudong together in one frame.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-07",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Zhapu Road Bridge",
+  "area": "Hongkou",
+  "why": "Over Suzhou Creek, with the Postal Museum dome.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-11",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Huxinting and the Nine-Turn Bridge",
+  "area": "Huangpu",
+  "why": "The teahouse lit up at night.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-13",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Hengshan Road plane trees",
+  "area": "Xuhui",
+  "why": "A golden tunnel in late autumn.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-14",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Anfu Road terraces",
+  "area": "Xuhui",
+  "why": "Street-style shots and café life.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-18",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "St. Ignatius twin spires",
+  "area": "Xuhui",
+  "why": "Shoot from Caoxi North Road.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-21",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "MAP terrace",
+  "area": "Pudong",
+  "why": "The Bund seen from across the river.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-22",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "West Bund coal hopper & The Seed",
+  "area": "Xuhui",
+  "why": "Industrial relic beside the new 2026 pavilion.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-28",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Disney castle fireworks",
+  "area": "Pudong",
+  "why": "The Enchanted Storybook Castle lit up at night.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-photo-29",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "The Louis, LV’s ship",
+  "area": "Jing’an",
+  "why": "A cruise-ship building on Nanjing West Road.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-photo-30",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Photo spots",
+  "name": "Mid-river on the Jinling Road ferry",
+  "area": "Huangpu",
+  "why": "Both skylines from the water, for about 2 yuan.",
+  "tip": "",
+  "type_hint": "photo",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-01",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "IFC Mall",
+  "area": "Pudong",
+  "why": "Luxury mall in Lujiazui, home to the glass-cylinder Apple store.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-ifc-mall",
+   "name": "IFC Mall",
+   "ll": [
+    31.2385,
+    121.497
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Shanghai_IFC_with_Shanghai_Tower_at_background_20260418_%282%29.jpg/500px-Shanghai_IFC_with_Shanghai_Tower_at_background_20260418_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Pudong"
+  }
+ },
+ {
+  "id": "sh240-malls-02",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Plaza 66",
+  "area": "Jing’an",
+  "why": "The luxury anchor of Nanjing West Road.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-plaza-66",
+   "name": "Plaza 66",
+   "ll": [
+    31.23,
+    121.449
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Plaza_66_2008.jpg/500px-Plaza_66_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikipedia.org/wiki/Plaza_66"
+  }
+ },
+ {
+  "id": "sh240-malls-03",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "HKRI Taikoo Hui",
+  "area": "Jing’an",
+  "why": "Starbucks Roastery, plus the LV ship out front.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-hkri-taikoo-hui",
+   "name": "HKRI Taikoo Hui",
+   "ll": [
+    31.2306,
+    121.4606
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/HKRI_Taikoo_Hui_from_above.jpg/960px-HKRI_Taikoo_Hui_from_above.jpg",
+   "source": "https://en.wikipedia.org/wiki/HKRI_Taikoo_Hui"
+  }
+ },
+ {
+  "id": "sh240-malls-04",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Jing’an Kerry Centre",
+  "area": "Jing’an",
+  "why": "Premium brands, plus a historic villa in the grounds.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-05",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Bund Finance Center (BFC)",
+  "area": "Huangpu",
+  "why": "Fosun Foundation and riverside dining.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-06",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "K11 Art Mall",
+  "area": "Huangpu",
+  "why": "An art-and-retail mall on Huaihai Road.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ }
+]

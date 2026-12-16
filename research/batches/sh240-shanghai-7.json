@@ -1,0 +1,363 @@
+[
+ {
+  "id": "sh240-malls-07",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "iapm",
+  "area": "Huangpu",
+  "why": "Huaihai Road’s late-opening fashion mall.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-iapm-mall",
+   "name": "IAPM Mall",
+   "ll": [
+    31.21796,
+    121.45287
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/CNY_at_IAPM_Shanghai.jpg/500px-CNY_at_IAPM_Shanghai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession"
+  }
+ },
+ {
+  "id": "sh240-malls-09",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Taikoo Li Qiantan",
+  "area": "Pudong",
+  "why": "An open-air mall with rooftop walkways.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-10",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Super Brand Mall",
+  "area": "Pudong",
+  "why": "A big mid-range mall at Lujiazui.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-super-brand-mall",
+   "name": "Super Brand Mall",
+   "ll": [
+    31.2385,
+    121.494
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Super_Brand_Mall_Shanghai_20130617_IMG_1187_by_Emha.jpg/500px-Super_Brand_Mall_Shanghai_20130617_IMG_1187_by_Emha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://en.wikivoyage.org/wiki/Shanghai/Pudong"
+  }
+ },
+ {
+  "id": "sh240-malls-12",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Grand Gateway 66",
+  "area": "Xuhui",
+  "why": "The big mall at Xujiahui.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-13",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Global Harbor",
+  "area": "Putuo",
+  "why": "A huge palace-themed mall.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-bosideng-global-harbor",
+   "name": "Bosideng Global Harbor",
+   "ll": [
+    31.23512,
+    121.40783
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bosideng_in_Changsha_20211210.jpg/500px-Bosideng_in_Changsha_20211210.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "https://www.maigoo.com/shop/818165.html"
+  }
+ },
+ {
+  "id": "sh240-malls-14",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Joy City",
+  "area": "Jing’an",
+  "why": "Has a Ferris wheel on the roof.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-16",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "TX Huaihai",
+  "area": "Huangpu",
+  "why": "Youth culture, pop-ups and trendy brands.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-tx-huaihai",
+   "name": "TX Huaihai",
+   "ll": [
+    31.219,
+    121.473
+   ]
+  }
+ },
+ {
+  "id": "sh240-malls-17",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Westbund Central",
+  "area": "Xuhui",
+  "why": "Phase II opened April 2026, with an industrial design.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-malls-18",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Qianwan Incity Mega",
+  "area": "Minhang",
+  "why": "A 260,000 m² mall near Hongqiao (Dec 2025).",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": true
+ },
+ {
+  "id": "sh240-malls-19",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "L+Mall",
+  "area": "Pudong",
+  "why": "Lujiazui mall next to Shanghai Tower.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-20",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "New World Daimaru",
+  "area": "Huangpu",
+  "why": "A department store on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-21",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Shanghai No.1 Department Store",
+  "area": "Huangpu",
+  "why": "A historic store on Nanjing Road East.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "shanghai-shanghai-no-1-department-store",
+   "name": "Shanghai No.1 Department Store",
+   "ll": [
+    31.23705,
+    121.47027
+   ],
+   "source": "https://www.travelofchina.com/?p=12088"
+  }
+ },
+ {
+  "id": "sh240-malls-22",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Hopson One",
+  "area": "Yangpu",
+  "why": "A big mall at Wujiaochang.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-24",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Florentia Village",
+  "area": "Qingpu",
+  "why": "An Italian-themed luxury outlet.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-25",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Shanghai Village",
+  "area": "Pudong",
+  "why": "Outlet village next to Disneyland.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-26",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Bailian Qingpu Outlets",
+  "area": "Qingpu",
+  "why": "A long-running outlet centre.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-27",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Changning Raffles City",
+  "area": "Changning",
+  "why": "A mall built over Zhongshan Park station.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-28",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Hong Kong Plaza",
+  "area": "Huangpu",
+  "why": "On Huaihai Road; Massimo Dutti is coming.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false
+ },
+ {
+  "id": "sh240-malls-29",
+  "lists": [
+   "sh240"
+  ],
+  "section": "Shanghai",
+  "city": "shanghai",
+  "subsection": "Shopping centres",
+  "name": "Disneytown",
+  "area": "Pudong",
+  "why": "Free to enter, with a huge Disney store.",
+  "tip": "",
+  "type_hint": "shop",
+  "check": false,
+  "new": false,
+  "catalogue": {
+   "id": "x-disneytown",
+   "name": "Disneytown",
+   "ll": [
+    31.142,
+    121.6578
+   ],
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Shanghai_Disney_Resort_Disney_Town.jpg/960px-Shanghai_Disney_Resort_Disney_Town.jpg",
+   "source": "https://en.wikipedia.org/wiki/Disneytown"
+  }
+ }
+]
