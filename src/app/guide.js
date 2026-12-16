@@ -172,6 +172,18 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
 const gBase=u=>decodeURIComponent(String(u||'').split('/').pop()).replace(/^\d+px-/,'').toLowerCase();
 function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds.length?`<div class="gused"><span>Part of</span>${ds.map(d=>`<button data-act="gopen" data-g="d:${d.id}"><i style="background:${GTC[d.t]}"></i>${esc(d.n)}</button>`).join('')}</div>`:''}
 
+// ---- prices the guide knows for things in the trip that have none ----
+// the guide place an item came from, else the same name within 5 km; only a price read on a page, never a level or a park's ticket
+function gPriceFor(i){if(!GD||i.price!=null&&i.price!==''||i.kind==='stay'||i.kind==='flight'||i.kind==='train'||i.kind==='ride')return null;
+  const n=(i.title||'').toLowerCase(),p=GD.P[i.gp]||(i.lat!=null&&GD.places.find(p=>p.n.toLowerCase()===n&&p.ll&&km(gLL(p),i)<5));
+  // a night ticket is no price for a morning visit
+  if(p&&/\bnight\b/i.test(p.pn||'')&&i.t&&toMin(i.t)<17*60)return null;
+  return p&&p.pr!=null&&p.pc&&!p.pinc?p:null}
+function gFillRow(its){if(!GD){gdLoad();return ''}const M=its.map(i=>[i,gPriceFor(i)]).filter(x=>x[1]);if(!M.length)return '';
+  return `<div class="pres fres gfill">${ic('wallet',18,2.2)}<span class="ftx"><b>${M.length} ${M.length===1?'has':'have'} a price in the guide</b>${M.map(([i,p])=>`<small>${esc(i.title)}: <b>${esc(dPriceTxt({v:p.pr,cur:p.pc}))}</b>${p.pn&&!(p.pr===0&&/^free\b/i.test(p.pn))?' · '+esc(p.pn):''}</small>`).join('')}</span><button class="pri sm" data-act="gfill">Use them</button></div>`}
+ACT.gfill=()=>{const M=T.items.filter(i=>inPlan(i)).map(i=>[i,gPriceFor(i)]).filter(x=>x[1]);if(!M.length)return;
+  change(()=>{for(const [i,p] of M){i.price=p.pr;i.cur=p.pc;i.per='each'}},{text:'took '+M.length+' prices from the guide'});toast(M.length+' prices from the guide',true)};
+
 // ---- into the trip, only when asked ----
 function gItem(p,o={}){const t=exNear(gLL(p))||exNear(gLL(p),400);
   const pr=p.k!=='hotel'&&!p.pinc&&p.pr!=null&&p.pc?{price:p.pr,cur:p.pc,per:'each'}:{};

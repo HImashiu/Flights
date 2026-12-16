@@ -586,6 +586,7 @@ svg{display:block}
 .fres .fadd{width:40px;height:40px;border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink);transition:transform var(--dur-1) var(--ease),background var(--dur-2) var(--ease)}
 .fres .fadd:active{transform:scale(.92)}
 .fres .fadd.on{background:var(--ok-soft);color:var(--ok-ink)}
+.gfill{align-items:flex-start;margin:var(--sp-2) var(--sp-4);background:var(--bg-subtle)}.gfill>svg{flex:none;margin-top:2px;color:var(--ink-3)}.gfill small{display:block}.gfill .ftx small b{display:inline;font-size:inherit;color:var(--ink-2)}.gfill .ftx small{-webkit-line-clamp:3}
 .phero{position:relative;height:124px}
 .pst2{position:absolute;top:8px;width:124px;height:104px;border-radius:var(--r-md);background:var(--line-strong);border:3px solid var(--bg);box-shadow:var(--sh-2);object-fit:cover;transition:transform .2s}
 .pst2.a{left:8px;transform:rotate(-5deg)}.pst2.b{left:122px;transform:rotate(3deg);z-index:1}.pst2.c{left:236px;transform:rotate(-2deg)}

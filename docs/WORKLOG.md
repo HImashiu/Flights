@@ -406,3 +406,7 @@ everything pending".
   description, like "Order" and "Do" (they were a box and a three-line tag); no "Book ahead" when booking is not needed.
   The editors' notes on where a pin sits ("Coordinates are the hotel") no longer show in the description; price notes start
   with a capital; the card's buttons wrap on a phone instead of running off the edge ("Maps" was cut).
+- Sheet, "to price": when the guide has a price for some of them (the guide place the item came from, or the same name within
+  5 km), a row lists each with its price and what it covers and fills them all in one tap, in their own money, "each", through
+  `change()` (undoable). A night ticket is not offered for a daytime visit; hotels, flights and trains are left alone.
+  On the live trip that is 9 of the 17 (Tokyo Tower ¥1,200, Nanxiang ¥20, and seven free places).
