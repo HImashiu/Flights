@@ -91,7 +91,17 @@ function icsDates(){const ev=autoTodos().map(t=>({t:t.title,s:t.sub,d:t.due}));
   const body=ev.filter(e=>e.d).map((e,k)=>{const d=e.d.replace(/-/g,''),n=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)+1)).toISOString().slice(0,10).replace(/-/g,'');
     return ['BEGIN:VEVENT','UID:trip-'+k+'-'+d+'@himashiu.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+n,'SUMMARY:'+esc2(e.t),'DESCRIPTION:'+esc2(e.s),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc2(e.t),'END:VALARM','END:VEVENT'].join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//trip planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+esc2(T.name||'Trip')+' · booking dates',...body,'END:VCALENDAR'].join('\r\n')}
-function icsSave(){const b=new Blob([icsDates()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+// ---- the plan itself, for the phone's calendar: each stop at its local time (floating, so 09:00 in Tokyo reads 09:00 there),
+// with its place and a stable id, so importing again updates instead of doubling; a flight ends at the local time it lands ----
+function icsPlan(){const esc2=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',p2=n=>String(n).padStart(2,'0');
+  const at=(d,m)=>{const x=dateOf(d);x.setUTCMinutes(x.getUTCMinutes()+m);return x.getUTCFullYear()+p2(x.getUTCMonth()+1)+p2(x.getUTCDate())+'T'+p2(x.getUTCHours())+p2(x.getUTCMinutes())+'00'};
+  const L=T.items.filter(i=>inPlan(i)&&(!i.grp||isChosen(i))&&i.kind!=='ride'&&dayOfItem(i)&&toMin(i.t)!=null);
+  const body=L.map(i=>{const d=dayOfItem(i),m=toMin(i.t),c=cityById(i.city),e=eachCost(i);
+    return ['BEGIN:VEVENT','UID:'+i.id+'@trip-planner','DTSTAMP:'+stamp,'DTSTART:'+at(d,m),'DTEND:'+at(d,(i.kind==='flight'||i.kind==='train')&&mvArr(i)?mvArr(i).e:m+Math.max(15,i.dur||60)),'SUMMARY:'+esc2(i.title),
+      'LOCATION:'+esc2([i.addr||i.sub&&i.kind==='stay'&&i.sub,c&&c.name].filter(Boolean).join(', ')),...(i.lat!=null?['GEO:'+i.lat+';'+i.lon]:[]),
+      'DESCRIPTION:'+esc2([i.sub,e?fmtN(e)+' '+(T.currency||'COP')+' each':'',i.link].filter(Boolean).join('\n')),'END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//trip planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+esc2(T.name||'Trip'),...body,'END:VCALENDAR'].join('\r\n')}
+function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f===icsPlan?'trip-plan.ics':'booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 // ---- my own limit: kept on this phone only; what would take me over it is marked for me ----
 const myMax=()=>+localStorage.getItem('mymax-'+ME)||0;
@@ -112,7 +122,7 @@ function openDriver(id){const i=T.items.find(x=>x.id===id);if(!i)return;const c=
 
 Object.assign(ACT,{
   oyw:t=>{const p=GD&&GD.P[t.dataset.g],d=+t.dataset.d;if(!p)return;const c=cityOnDay(d);const it=gItem(p,{city:c?c.id:null});change(()=>{T.items.push(it);placeOnDay(it,d)},{text:'added '+p.n+' on the way, day '+d,ref:it.id});toast(p.n+' · '+fmtDay(d)+(it.t?' · '+it.t:''),true)},
-  icssave:()=>icsSave(),
+  icssave:()=>icsSave(),icsplan:()=>icsSave(icsPlan),
   setmymax:()=>{const v=prompt('Your own limit for the whole trip (COP). Only this phone knows it.',fmtN(myMax()||T.budget));if(v==null)return;const n=parseAmt(v);if(typeof n==='number'&&n>=0){localStorage.setItem('mymax-'+ME,n);render()}},
   skipme:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const who=sharers(i).filter(w=>w!==ME);if(!who.length)return;change(()=>{i.who=who},{text:'sits out '+i.title,ref:i.id});toast(pname(ME)+' sits out '+i.title,true)},
   driver:t=>openDriver(t.dataset.id)});

@@ -410,3 +410,8 @@ everything pending".
   5 km), a row lists each with its price and what it covers and fills them all in one tap, in their own money, "each", through
   `change()` (undoable). A night ticket is not offered for a daytime visit; hotels, flights and trains are left alone.
   On the live trip that is 9 of the 17 (Tokyo Tower ¥1,200, Nanxiang ¥20, and seven free places).
+- Trip settings → Calendar → "The plan": every planned stop as a calendar event at its local time (floating, so 09:00 in Tokyo
+  reads 09:00 there), with its city, coordinates, note, price each and link; a flight ends at the local time it lands. Each
+  event keeps the item's id, so importing again after changes updates the stops instead of doubling them (TripIt-style).
+- Trip settings on the phone: "Typical stay a night, each" squeezed ten cities into one row ("Chin", "Japa"); it now wraps
+  into two even columns (`.frow.fwrap`).

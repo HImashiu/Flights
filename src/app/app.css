@@ -177,6 +177,8 @@ svg{display:block}
 .selo.on{background:var(--accent-soft)}.selo.on:hover,.selo.on:focus-visible{background:var(--accent-tint)}
 .selo:disabled{color:var(--faint);cursor:default;background:none}
 .frow{display:flex;gap:6px;align-items:stretch}
+/* a row of many short fields (a rate per city) wraps into even columns instead of shrinking each to a stub */
+.frow.fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .hint{display:flex;gap:8px;font-size:var(--fs-12);color:var(--muted);line-height:1.45;background:var(--bg-subtle);border-radius:var(--r-md);padding:9px 12px}.hint svg{flex:none;margin-top:2px}
 .hint a{color:var(--link);font-weight:var(--fw-semibold);text-decoration:none}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 16px;color:var(--muted);font-size:var(--fs-13);line-height:1.5}
