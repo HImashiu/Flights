@@ -446,3 +446,6 @@ everything pending".
   Chengdu Museum, Kuixing Building and Eling Park free). Uobei's ¥105 is per plate and would read "a person", so it was not
   used. 22 stay blank, mostly restaurants whose pages give only a price tier; `docs/overnight/places.md` lists them. Price
   entries now carry their city, so the Osaka·Kyoto one is merged too.
+- Ideas, "Shared with the trip": a shared link with no picture showed a tall empty grey box (on the phone a rule for photo
+  cards made it 16:8, so 20 links filled 20 screens). It is now a slim "Open on TikTok" bar that opens the link; about three
+  cards fit on a phone screen instead of one.
