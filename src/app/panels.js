@@ -466,7 +466,8 @@ function bookTodos(){if(typeof GD==='undefined'||!GD){gdLoad();return []}const o
     const p=gPlaceOf(i),b=p&&gBookBy(p);if(!b)continue;let due='';
     if(b.mon){const x=dateOf(d);due=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()-1,b.mon)).toISOString().slice(0,10)}
     else if(b.days!=null)due=new Date(dateOf(d).getTime()-b.days*864e5).toISOString().slice(0,10);
-    out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Book '+i.title,sub:b.note+(b.at&&!b.note.includes(b.at)?' · sale opens '+b.at+' local time':'')+' · for '+fmtDay(d),who:[i.by],done:{},due,auto:true})}
+    const by=!due;if(by)due=dateOf(d).toISOString().slice(0,10);  // no sale date in the note: the visit itself is the last day to book
+    out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Book '+i.title,sub:b.note+(b.at&&!b.note.includes(b.at)?' · sale opens '+b.at+' local time':'')+' · for '+fmtDay(d),who:[i.by],done:{},due,auto:true,by})}
   return out}
 function autoTodos(){const out=bookTodos();for(const i of T.items){if(!inPlan(i)||i.kind!=='train'||['booked','paid'].includes(i.status))continue;const d=dayOfItem(i);if(!d)continue;
   const jp=i.cur==='JPY';const open=new Date(dateOf(d).getTime()-(jp?30:15)*864e5);out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Buy '+i.title,sub:(jp?'Seats open 1 month before':'Sale opens 15 days before')+' · ticks itself when marked Booked',who:[i.by],done:{},due:open.toISOString().slice(0,10),auto:true})}return out}
@@ -478,7 +479,7 @@ PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTo
     // the title and note get the full width; who and when sit on a second line; delete is inside the to-do (tap its title)
     const open=!t.auto&&UI.form.topen===t.id;
     return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"${t.auto?'':` data-act="topen" data-id="${t.id}" role="button" aria-expanded="${open}"`}><b>${esc(t.title)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}
-      <span class="tdmeta"><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,22,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span></span>
+      <span class="tdmeta"><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,22,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto&&!t.by?'opens ':'by ')+dueS:'any time'}</span></span>
       ${open?`<span class="tdopen"><button class="sec sm" data-act="tdx" data-id="${t.id}">${ic('trash',13,2.2)} Delete</button></span>`:''}</div></div>`};
   return phd('check','#ECFDF5','#047857','Before the trip',`${done} of ${all.length} done · you leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`)+`<div class="pbody">
   <div class="tprog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>
