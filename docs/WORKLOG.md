@@ -469,3 +469,5 @@ everything pending".
   plus the city and the branch when the pick names one (a first run took a Pasadena supermarket for "Ralph's Bar" and another
   mall's Quanjude for the Qianmen one; both dropped). Keeps the author for the credit line; one request every 3 s.
   Beijing: Li Qun Roast Duck and Ziguangyuan.
+- Talk: a voice note was stored as "🎙 " plus the words, the one emoji in the app. It is now stored with a `voice` flag and
+  drawn with the app's mic icon; older notes lose the emoji when drawn (the stored text is not rewritten).

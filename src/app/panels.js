@@ -506,7 +506,7 @@ function talkFeed(show){const out=[];for(const x of show){const g=out[out.length
       const span=when(t1)===when(t0)?when(t1):when(t1)+' – '+when(t0);
       return `<div class="aev">${av(x.by,26)}<div class="abody"><div class="aline"><b>${esc(pname(x.by))}</b>${x.its.length>1?` · ${x.its.length} changes`:''}<small>${span}</small></div>${shown.map(l=>`<div class="achg">${l.h}${l.n>1?`<em>×${l.n}</em>`:''}</div>`).join('')}${L.length>3?`<button class="lnk amore" data-act="agopen" data-k="${k}">${open?'Show less':(L.length-3)+' more'}</button>`:''}</div></div>`}
     const mine=x.by===ME&&x.msg;
-    return `<div class="aev${mine?' me':''}">${mine?'':av(x.by,26)}<div class="abody">${mine?'':`<div class="aline"><b>${esc(pname(x.by))}</b> ${x.h}<small>${when(x.at)}</small></div>`}${x.q?`<div class="aq">${esc(x.q)}</div>`:''}${mine?`<small class="atime">${when(x.at)}</small>`:''}</div></div>`}).join('')}
+    return `<div class="aev${mine?' me':''}">${mine?'':av(x.by,26)}<div class="abody">${mine?'':`<div class="aline"><b>${esc(pname(x.by))}</b> ${x.h}<small>${when(x.at)}</small></div>`}${x.q?`<div class="aq">${x.voice?ic('mic',13,2.2)+' ':''}${esc(x.q)}</div>`:''}${mine?`<small class="atime">${when(x.at)}</small>`:''}</div></div>`}).join('')}
 PANELS.talk=()=>{const mode=UI.form.am||'all';const groups=[...new Set(T.items.filter(i=>i.grp).map(i=>i.grp))];
   let nOpen=0,nDone=0;const votes0=groups.map(g=>{const alts=altsOf(g);if(alts.length<2)return '';const its=groupItems(g);const t=its[0];const max=Math.max(1,...alts.map(a=>new Set(its.filter(i=>i.alt===a).flatMap(i=>i.votes||[])).size));const voted=new Set(its.flatMap(i=>i.votes||[]));const left=T.people.filter(p=>!voted.has(p.id));
     if(!left.length&&!UI.form.vall){nDone++;return ''}if(left.length)nOpen++;
@@ -514,7 +514,7 @@ PANELS.talk=()=>{const mode=UI.form.am||'all';const groups=[...new Set(T.items.f
       alts.map(a=>{const ai=its.filter(i=>i.alt===a);const vs=[...new Set(ai.flatMap(i=>i.votes||[]))];return `<button class="vopt ${T.choice[g]===a?'on':''} ${vs.includes(ME)?'mine':''}" data-act="avote" data-g="${g}" data-a="${a}"><span class="wol">${a}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ai.map(i=>i.title).join(' + '))} · ${fmtN(altCost(g,a))}</span><span class="vbar"><i style="width:${vs.length/max*100}%"></i></span>${vs.map(v=>av(v,18)).join('')}</button>`}).join('')+'</div>'}).join('');
   const votes=votes0+(nDone?`<button class="vfold" data-act="vall">${ic('check',13,2.6)} ${nDone} decided · everyone voted<span style="margin-left:auto">Show</span></button>`:UI.form.vall?`<button class="vfold" data-act="vall">Hide the decided votes</button>`:'');
   const feed=[];T.activity.forEach(a=>/^read the link\s*$/.test(a.text||'')||feed.push({at:a.at,by:a.by,h:esc(String(a.text||'').replace(/\bshared a (?=[AEIOU])/,'shared an ')),ref:a.ref,type:'change'}));
-  T.items.forEach(i=>(i.comments||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'commented on '+kc(i),q:c.text,type:'comment'})));(T.chat||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'',q:c.text,type:'comment',msg:1}));
+  T.items.forEach(i=>(i.comments||[]).forEach(c=>feed.push({at:c.at,by:c.by,h:'commented on '+kc(i),q:c.text,type:'comment'})));(T.chat||[]).forEach(c=>{const v=c.voice||/^\u{1F399}\uFE0F? /u.test(c.text||'');feed.push({at:c.at,by:c.by,h:'',q:v?String(c.text).replace(/^\u{1F399}\uFE0F? /u,''):c.text,voice:v,type:'comment',msg:1})});
   feed.sort((a,b)=>b.at-a.at);const show=feed.filter(x=>mode==='all'||(mode==='comments'&&x.type==='comment')||(mode==='changes'&&x.type==='change')).slice(0,80);
   return phd('chat','#EFF6FF','#1D4ED8','Talk and changes','')+`<div class="pbody">
   <div class="segs">${[['all','All'],['votes','Votes'],['comments','Comments'],['changes','Changes']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="amode" data-m="${k}">${n}${k==='votes'&&nOpen?`<span class="sbadge">${nOpen}</span>`:''}</button>`).join('')}</div>
@@ -557,7 +557,7 @@ Object.assign(ACT,{
   vtog:t=>{const x=VO.items[+t.dataset.k];x.on=!x.on;render()},
   vadd:()=>{const its=VO.items.filter(x=>x.on).map(x=>{const it=newItem({kind:x.kind,title:x.title,t:x.t,price:x.price,cur:x.cur,note:'From a voice note: '+VO.text});placeOnDay(it,x.day||null);if(!x.day){const c=cityOnDay(UI.day);if(c&&!c.travel)it.city=c.id}return it});
     change(()=>T.items.push(...its),{text:'added '+its.length+' items from a voice note'});VO.items=[];VO.text='';UI.panel=null;render();toast('Added '+its.length+' items',true)},
-  vnote:()=>{if(!VO.text)return;change(()=>{T.chat=T.chat||[];T.chat.push({by:ME,at:Date.now(),text:'🎙 '+VO.text})},{text:'left a voice note'});VO.text='';VO.items=[];openPanel('talk')}});
+  vnote:()=>{if(!VO.text)return;change(()=>{T.chat=T.chat||[];T.chat.push({by:ME,at:Date.now(),text:VO.text,voice:1})},{text:'left a voice note'});VO.text='';VO.items=[];openPanel('talk')}});
 
 // ---------- PHOTOS ----------
 PANELS.photo=()=>{const c=cityOnDay(UI.day);return phd('cam','#FDF2F8','#BE185D','Add photos','')+`<div class="pbody">
