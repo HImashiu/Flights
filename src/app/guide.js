@@ -2,8 +2,8 @@
 // data/guide.json comes from tools/guide.py (the lists in tools/guide/*.txt, with Wikipedia's photos and coordinates)
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
-  for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;
-  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender()}).catch(()=>{gdLoad.on=0})}
+  for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;for(const [a,k] of Object.entries(d.alias||{}))if(GD.P[k])GD.P[a]=GD.P[k];
+  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender();if(UI.scope==='ideas')render()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],tech:['Tech','chip'],food:['Food','food'],hotel:['Stay','bed'],walk:['Walk','walk']};
 const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',tech:'#0891B2',food:'#DC2626',hotel:'#334155',walk:'#0E7490'};

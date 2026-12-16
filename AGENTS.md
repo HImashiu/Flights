@@ -69,6 +69,13 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
   `dOff` = day in that city or null). A synced list of its own (merged stop by stop) so nothing else counts them; putting the plan on
   the trip turns them into `T.items` on the real days with times, under new ids.
 - `T.todos`, `T.drawings`, `T.notes`, `T.food`, `T.stayRate`, `T.activity`.
+- Places (`src/app/places.js`, branch `places/one-record`): the guide is the one catalogue. `tools/places.py` (run by `build.py`)
+  merges duplicates into `alias` (old id → kept id, so `GD.P[old]` still works), joins Explore's Wikipedia places (tag `wiki`),
+  and gives each place `tg` (where it came from), `uq` (1–5) and `z`, a zone from `zones` (`{id,c,n,ll,r,np}`).
+  A saved place is an item with `tier` `must|want|maybe|skip` (none: on a day or voted = must, else want; `tierOf`); a catalogue
+  place skipped without being saved is `T.skip[id]` = time (negative: taken back), merged id by id in `share.js`. Must is capped
+  at 10 a city. The Places view (the old Ideas board) shows one city's Must and Want by zone, "Sort N new" opens the one-card
+  triage, and the Library holds everything else.
 
 Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeOnDay`, `dayOfItem`, `cityStarts`, `cityOnDay`, `eachCost`,
 `groupItems`, `altsOf`, `fmtN`/`fmtK`, `fmtDay`, `toMin`/`toHHMM`, `durTxt`, `fTz(code,day)`, `apCity`, `fPlan`, `tkCard`, `toast`, `ic`.

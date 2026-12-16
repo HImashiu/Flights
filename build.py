@@ -39,7 +39,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'find', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'places', 'find', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
 # China, Taiwan and Japan as plain GeoJSON, so the base map can tint every other country at low zoom
@@ -262,6 +262,10 @@ if os.path.isdir(cu_dir):
         stats.append(f"{f[:-5]} +{added} ~{upd} -{dropped} ${priced}")
     if stats: print('curated:', ', '.join(stats))
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
+# one place, one record (tools/places.py): duplicates merged into aliases, Wikipedia places joined, tags, uniqueness and zones
+sys.path.insert(0, os.path.join(here, 'tools'))
+import places as _places
+g = json.loads(guide); print('places:', _places.unify(g, json.loads(explore))); guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
 datav = hashlib.sha1((airports + rail + explore + guide + metro + transit + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]
 for key, val in (('__CSS__', app('app.css')), ('__HOME__', home_land()), ('__DATAV__', datav), ('__PRICES__', prices.replace('</', '<\\/')), ('__JS__', js)):

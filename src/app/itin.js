@@ -146,9 +146,9 @@ function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSy
   if(UI.rp&&rpCur()){it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.remove('dayv');it.innerHTML=rpEditor();return}if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.toggle('dayv',UI.scope==='day'&&!UI.mins&&innerWidth>820);it.classList.toggle('wkv',(UI.scope==='week'||UI.scope==='city')&&innerWidth>820);
   // the switch is for how far you look (Day, Week, Trip); City is a filter inside Week; Ideas, with the Inbox folded in, is a button of its own
   if(UI.scope==='inbox')UI.scope='ideas';
-  const wk=UI.scope==='week'||UI.scope==='city',nIdeas=ideasAll().length+inboxAll().length;
+  const wk=UI.scope==='week'||UI.scope==='city',nIdeas=inboxAll().length;
   const scopes=[['day','Day'],['week','Week'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k||k==='week'&&wk?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
-  const ideasB=`<button class="ghostb ideasb${UI.scope==='ideas'?' on':''}" data-act="scope" data-s="ideas" aria-pressed="${UI.scope==='ideas'}">Ideas${nIdeas?`<em>${nIdeas}</em>`:''}</button>`;
+  const ideasB=`<button class="ghostb ideasb${UI.scope==='ideas'?' on':''}" data-act="scope" data-s="ideas" aria-pressed="${UI.scope==='ideas'}">Places${nIdeas?`<em>${nIdeas}</em>`:''}</button>`;
   const days=winDays();const rng=UI.scope==='trip'?`${fmtSpan(1,n)} · ${n} days`:fmtSpan(days[0],days[days.length-1])+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:var(--fs-20)">Itinerary</b><div class="wleg">${wk?`<span><i style="background:#E8590C"></i>The plan</span><span><i style="background:var(--line-soft)"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span>`:`<span>${routeSum()}</span>`}</div></div>
@@ -670,21 +670,7 @@ function freeSlot(day,dur=60,skip,from=9*60){const busy=T.items.filter(i=>i.id!=
   t=Math.ceil(t/15)*15;return toHHMM(t)}
 // ---------- Ideas: everything saved without a day, as a board of cards by city ----------
 const ideasAll=()=>T.items.filter(i=>!i.inbox&&i.dOff==null&&!isMove(i)&&i.kind!=='ride'&&!(i.grp&&!isChosen(i))&&i.city!=='out'&&i.city!=='home');
-function ideasBoard(){const L=ideasAll(),top=inboxHead()+inboxSection();if(!L.length)return `<div class="iboard">${top}<div class="iempty">${ic('idea',22)}<b>No ideas yet</b><span>Save places from Explore, or add one with +</span><button class="pri sm" data-act="explore">Open Explore</button></div></div>`;
-  const st=cityStarts(),groups=new Map();for(const i of L){const k=i.city||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)}
-  const order=[...groups.keys()].sort((a,b)=>(st[a]??999)-(st[b]??999));
-  // an idea without a photo of its own takes the place's photo, as Explore shows it
-  loadThumbs(L.filter(i=>!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
-  return `<div class="iboard">${top}${order.map(k=>{const c=cityById(k),s=c?st[c.id]:null,n=c?Math.max(1,c.nights):0;
-    return `<section class="igrp"><h4>${c?`<i style="background:${c.color}"></i>${esc(c.name)}<small>${esc(cityWhen(c))}</small>`:'No city yet'}<em>${groups.get(k).length}</em></h4>
-    <div class="icards" style="--n:${Math.min(4,groups.get(k).length)}">${groups.get(k).map(i=>{const K=KIND[i.kind]||KIND.other,ph=i.photos&&i.photos[0]||THUMB[wkT(i.title)];
-      return `<div class="icard" data-hov="${i.id}"><button class="icph${ph?'':' none'}" data-item="${i.id}" aria-label="Open ${esc(i.title)}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span style="background:${K.bg};color:${K.fg}">${ic(K.icon,26,1.8)}</span>`}</button>
-        <div class="ictx"><b data-item="${i.id}">${esc(i.title)}</b>${ideaWhere(i)?`<small>${esc(ideaWhere(i))}</small>`:''}</div>
-        <div class="icput">${c?Array.from({length:n},(_,j)=>`<button data-act="iput" data-id="${i.id}" data-d="${s+j}" title="${esc(fmtDay(s+j,{weekday:'long',day:'numeric',month:'short'}))}">${esc(fmtDay(s+j,{weekday:'short',day:'numeric'}))}</button>`).join(''):''}</div></div>`}).join('')}</div></section>`}).join('')}</div>`}
-// where an idea is and who saved it ("Yunnan, China · Juan"): its city, else the place named at the end of its Wikipedia line
-function ideaWhere(i){const c=cityById(i.city);let w=c&&realCity(c)?[c.name.split(' · ')[0],c.country].filter(Boolean).join(', '):'';
-  if(!w&&i.sub){const m=String(i.sub).match(/\bin ([^()]+)$/);if(m)w=m[1].replace(/People's Republic of China/,'China').trim().split(/,\s*/).slice(-2).join(', ')}
-  return [w,i.by&&i.by!=='guide'?pname(i.by):''].filter(Boolean).join(' · ')}
+function ideasBoard(){return `<div class="iboard">${inboxHead()+inboxSection()}${placesBoard()}</div>`}
 Object.assign(ACT,{
   iput:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const d=+t.dataset.d;change(()=>placeOnDay(i,d),{text:'put '+i.title+' on day '+d,ref:i.id});toast(i.title+' · '+fmtDay(d)+' · '+i.t,true)},
   idel:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{T.items=T.items.filter(x=>x!==i)},{text:'removed '+i.title});toast('Removed',true)}});

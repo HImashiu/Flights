@@ -67,4 +67,11 @@ ok(!A.T.routes.P2&&!B.T.routes.P2&&A.T.routes.P1.cs[0].k===2,'a deleted plan sta
   ok(A.newerHere(stale)&&A.T.items.find(i=>i.id===X).title==='A, after B','a phone sees when the server lost its newer edit, and keeps it');
   srv=JSON.parse(JSON.stringify(A.lean(A.T)));B.syncMerge(srv);
   ok(!A.newerHere(srv)&&!B.newerHere(srv)&&B.T.items.find(i=>i.id===X).title==='A, after B','after sending, the edit is on both phones and neither is ahead');}
+// places skipped on two phones: each skip stays, and taking one back later wins over the older skip
+{let srv=JSON.parse(JSON.stringify(A.lean(A.T)));B.syncMerge(srv);
+  A.change(()=>{A.T.skip={...(A.T.skip||{}),'p-one':Date.now()}});wait(3);B.change(()=>{B.T.skip={...(B.T.skip||{}),'p-two':Date.now()}});
+  srv=JSON.parse(JSON.stringify(A.lean(A.T)));B.syncMerge(srv);srv=JSON.parse(JSON.stringify(B.lean(B.T)));A.syncMerge(srv);
+  ok(A.T.skip['p-one']>0&&A.T.skip['p-two']>0&&B.T.skip['p-one']>0,'two people skipping different places keep both skips');
+  wait(3);B.change(()=>{B.T.skip['p-one']=-Date.now()});ok(B.newerHere(srv),'taking a skip back is an edit the server lacks');
+  srv=JSON.parse(JSON.stringify(B.lean(B.T)));A.syncMerge(srv);ok(A.T.skip['p-one']<0&&A.T.skip['p-two']>0,'the later take-back wins over the older skip');}
 process.exit(fails?1:0);

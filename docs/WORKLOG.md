@@ -491,3 +491,13 @@ everything pending".
   opens it.
 - Phone: the calendar file of the plan was only in Trip settings, which phones hide, so the itinerary could not be exported
   there. It is now also in the Who's going sheet under Share the trip ("Calendar file"), and saving it says so.
+
+- Places, phase 1 (branch `places/one-record`): one record a place, sorted by Must / Want / Maybe / Skip and shown by zone.
+  `tools/places.py` merges 30 duplicate guide places (aliases keep old ids working), adds 156 Wikipedia places, tags each
+  place with where it came from, scores uniqueness and groups each city into zones named after their neighbourhood or best
+  known places (377). Ideas became Places: one city at a time, its Must and Want grouped by zone with counts and hours, a row
+  opens to change the tier or put the place on a day in a part of the day; "Sort N new" shows one card at a time (buttons or
+  swipe: right Want, left Skip), most worth it on your dates first, with closed-on-your-days and day-trip badges; Must stops at
+  10 a city and asks which to make a Want. The Library folds every other place of the city by zone. Saved places keep their
+  choice (on a day or voted = Must, else Want). The same place saved twice shows once, "Saved 2 times", with a button to keep
+  one. Skips sync id by id (new test). Shared links fold into one line above the places when there are more than two.

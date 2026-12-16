@@ -37,7 +37,9 @@ function inboxSection(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));cons
       ${F.length?`<div class="ibfound"><div class="sl">Places in this ${ytId(i.link)||/tiktok|douyin|bilibili/.test(i.link||'')?'video':'post'}</div>${F.map((f,k)=>`<div class="ibf"><span class="ibat">${f.at?esc(f.at):''}</span><span class="ibfn"><b>${esc(f.n)}</b>${f.c?`<small>${esc(f.c)}</small>`:''}</span><button class="chip" data-act="ibfadd" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">${ic('plus',12,2.6)} Add</button><button class="chip" data-act="ibfskip" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">Skip</button></div>`).join('')}</div>`:
         (i.link&&!guest&&!i.read?`<div class="ibfound"><small class="ibwait">Places in it are read on the next run of the video reader</small></div>`:'')}
       <div class="icput">${(()=>{const g=ibCity(i,cs);return g?`<button data-act="ibkeep" data-id="${i.id}" data-c="${g.id}"><i style="background:${g.color}"></i>Keep for ${esc(g.name.split(' · ')[0])}</button><button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button>`:`<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep in Ideas</button>`})()}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
-  return `<section class="igrp"><h4>Shared with the trip<em>${L.length}</em></h4><div class="icards ibcards">${L.map(card).join('')}</div></section>`}
+  // more than two links fold into one line, so the places below stay in view
+  const fold=L.length>2&&!UI.ibo;
+  return `<section class="igrp"><h4${L.length>2?` data-act="ibo" role="button" aria-expanded="${!fold}"`:''}>Shared with the trip<em>${L.length}</em>${L.length>2?ic('chev',14,2.4):''}</h4>${fold?'':`<div class="icards ibcards">${L.map(card).join('')}</div>`}</section>`}
 
 // ---- tips from someone who knows the place: ?guest opens a small form instead of the planner ----
 function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('guest'))return false;document.body.classList.add('guestm');
@@ -93,3 +95,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ibin'
 window.addEventListener('DOMContentLoaded',()=>{if(guestTip())return;const q=new URLSearchParams(location.search);const raw=[q.get('url'),q.get('text'),q.get('share'),q.get('title')].filter(Boolean).join(' ');
   const m=raw.match(URLRX);if(!m)return;history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>{addLink(m[0],{src:'share',text:(q.get('text')||'').replace(m[0],'').trim().slice(0,240)});openInbox()},300)});
 ACT.openinbox=()=>openInbox();
+ACT.ibo=()=>{UI.ibo=!UI.ibo;render()};

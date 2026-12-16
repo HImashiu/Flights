@@ -54,7 +54,8 @@ function syncSig(k,x){return k==='items'?[x.kind,x.title,x.city,x.dOff,x.t].join
 function newerHere(o){if(!o||!Array.isArray(o.items))return false;const g=o.gone||{};
   for(const k of SYNC_LISTS){const by=new Map((o[k]||[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
     for(const x of T[k]||[]){if(!x||!x.id)continue;const m=by.get(x.id);if(m?(x.u||0)>(m.u||0):!(g[x.id]>0))return true}}
-  for(const k of STAMP_KEYS)if(((T.fu||{})[k]||0)>((o.fu||{})[k]||0))return true;return false}
+  for(const k of STAMP_KEYS)if(((T.fu||{})[k]||0)>((o.fu||{})[k]||0))return true;
+  for(const [id,v] of Object.entries(T.skip||{}))if(Math.abs(v)>Math.abs((o.skip||{})[id]||0))return true;return false}
 const winsU=(x,m,newer)=>(x.u||m.u)?(x.u||0)>(m.u||0):newer;
 const winsK=(o,k,newer)=>{const a=(o.fu||{})[k],b=(T.fu||{})[k];return (a||b)?(a||0)>(b||0):newer};
 function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
@@ -64,6 +65,8 @@ function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
   const newer=(o.updated||0)>(T.updated||0);
   const gone={...(o.gone||{})};for(const [id,v] of Object.entries(T.gone||{}))if(!(id in gone)||Math.abs(v)>Math.abs(gone[id]))gone[id]=v;T.gone=gone;
   const dead=id=>gone[id]>0;
+  // places skipped (a time) or taken back (minus the time), id by id: the later of the two phones wins
+  {const s={...(o.skip||{})};for(const [id,v] of Object.entries(T.skip||{}))if(!(id in s)||Math.abs(v)>Math.abs(s[id]))s[id]=v;if(Object.keys(s).length)T.skip=s}
   for(const k of SYNC_LISTS){const mine=T[k]||[],by=new Map(mine.map(x=>[x.id,x]));
     // twins: the same thing typed on two phones before either had synced (only older, unstamped copies)
     const rid=new Set((o[k]||[]).map(x=>x&&x.id));const sigs=new Map(mine.filter(x=>!x.u&&!rid.has(x.id)&&syncSig(k,x)).map(x=>[syncSig(k,x),x]));
