@@ -1,6 +1,6 @@
 """Fill in the coordinates the editors could not find (tools/guide/curate/<city>.json, picks with "ll": null).
 
-Asks OpenStreetMap through Overpass, at most one query a second: first the local name (OSM is mapped in Chinese and
+Asks OpenStreetMap through Overpass (three public servers in turn), one query every 1.5 s: the exact local or English name, then the local name (OSM is mapped in Chinese and
 Japanese), then the English name (name:en). Only places within reach of the city count (40 km; 70 for Zhangjiajie, whose
 park and Tianmen Mountain are far apart). Each filled place keeps the OSM object it came from (llsrc). Run again: it only fills gaps.
 """
@@ -22,12 +22,19 @@ def ask(q):
     if wait > 0: time.sleep(wait)
     last[0] = time.time()
     data = urllib.parse.urlencode({'data': q}).encode()
-    for k in range(3):
+    for k in range(len(EP) * 2):
+        ep = EP[(ask.n + k) % len(EP)]
         try:
-            with urllib.request.urlopen(urllib.request.Request('https://overpass-api.de/api/interpreter', data=data, headers=UA), timeout=40) as r: return json.load(r).get('elements', [])
+            with urllib.request.urlopen(urllib.request.Request(ep, data=data, headers=UA), timeout=45) as r:
+                ask.n += 1; return json.load(r).get('elements', [])
         except Exception as e:
-            print('  ! ', e); time.sleep(5 * (k + 1))
+            print('  ! ', ep.split('/')[2], e); time.sleep(3)
     return []
+
+
+# the public Overpass servers, taken in turn: the main one is often overloaded at night
+EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+ask.n = 0
 
 
 def esc(s): return re.sub(r'([.\\^$|?*+()\[\]{}"])', r'\\\1', s)
@@ -49,6 +56,9 @@ def find(e, cid):
     lo = re.split(r'[（(·]', e.get('local') or '')[0].strip()
     n = re.sub(r'\s*\(.*?\)', '', e['n']).strip()
     tries = []
+    # an exact name is answered from the index in a second; the pattern search scans the area, so it comes after
+    if len(lo) >= 2: tries.append(f'[out:json][timeout:25];nwr{at}["name"="{lo}"];out center 5;')
+    if len(n) >= 4: tries.append(f'[out:json][timeout:25];nwr{at}["name:en"="{n}"];out center 5;')
     if len(lo) >= 2: tries.append(f'[out:json][timeout:30];nwr{at}["name"~"{esc(lo)}"];out center 5;')
     if len(n) >= 4: tries.append(f'[out:json][timeout:30];nwr{at}["name:en"~"^{esc(n)}",i];out center 5;')
     for q in tries:

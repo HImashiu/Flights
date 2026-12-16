@@ -419,3 +419,7 @@ everything pending".
   from the editors' notes (15 places name their closing days: Sushi Dai Sundays, Imperial Palace East Gardens Mondays and
   Fridays, Shanghai Railway Museum Sundays and Mondays…) as well as the old Monday guess for museums. Items saved without a link
   to the guide are matched by name within 5 km (`gPlaceOf`), the same match the price fill uses.
+- Editors' lists as a report: `tools/guide/curate_report.py [old guide.json]` writes `docs/overnight/places.md`, per city
+  the places added, the editor's picks by list, the places removed with the reason, prices corrected (old → new, what the new
+  one covers, source), the picks still without a price, and walk-in streets and markets apart (no ticket, so not "missing").
+- Build: the editors' notes on where a pin sits are also stripped from price notes ("…; coordinates are the Donghuamen branch").
