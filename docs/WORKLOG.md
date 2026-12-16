@@ -415,3 +415,7 @@ everything pending".
   event keeps the item's id, so importing again after changes updates the stops instead of doubling them (TripIt-style).
 - Trip settings on the phone: "Typical stay a night, each" squeezed ten cities into one row ("Chin", "Japa"); it now wraps
   into two even columns (`.frow.fwrap`).
+- Day check: a stop planned on a weekday it is closed is flagged with that weekday ("Nijo Castle is closed on Tuesdays"), read
+  from the editors' notes (15 places name their closing days: Sushi Dai Sundays, Imperial Palace East Gardens Mondays and
+  Fridays, Shanghai Railway Museum Sundays and Mondays…) as well as the old Monday guess for museums. Items saved without a link
+  to the guide are matched by name within 5 km (`gPlaceOf`), the same match the price fill uses.

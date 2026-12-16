@@ -38,7 +38,7 @@ function dayCheck(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isCh
   const ld=landOn(d).find(x=>x.last);if(ld){const air=its.filter(i=>!isMove(i)&&i.kind!=='stay'&&toMin(i.t)<ld.end);if(air.length)out.push(`${air.length===1?esc(air[0].title)+' is':esc(air[0].title)+' and '+(air.length-1)+' more are'} before you land at ${toHHMM(ld.end)}`)}
   for(let k=1;k<its.length;k++){const a=its[k-1],b=its[k];if(a.lat==null||b.lat==null||isMove(a)||isMove(b)||a.kind==='ride'||b.kind==='ride')continue;
     const gap=toMin(b.t)-(toMin(a.t)+(a.dur||60)),need=gapMin(a,b);if(need>15&&gap<need)out.push(`${esc(a.title)} to ${esc(b.title)} takes about ${durTxt(need)}, and there ${gap<=0?'is no time':'are '+durTxt(gap)} between them`)}
-  for(const i of its){const p=i.gp&&GD&&GD.P[i.gp];if(wd===1&&p&&dCrowd(p).includes('Closed Mondays'))out.push(`${esc(i.title)} is closed on Mondays`);
+  for(const i of its){const p=gPlaceOf(i);if(p&&gClosed(p).includes(wd))out.push(`${esc(i.title)} is closed on ${['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][wd]}`);
     if(/place|sight/.test(i.kind)&&p&&/museum|temple|sight/.test(p.k)&&toMin(i.t)>=17*60)out.push(`${esc(i.title)} at ${i.t}: most sights close by 17:00`)}
   const lag=jetLag(d);if(lag){const night=its.filter(i=>!isMove(i)&&i.kind!=='stay'&&i.kind!=='ride'&&felt(toMin(i.t),lag)<5);if(night.length)out.push(night.length===1?`${esc(night[0].title)} at ${night[0].t} is ${felt(toMin(night[0].t),lag)}:00 by your body clock`:`${esc(night[0].title)} and ${night.length-1} more are before 05:00 by your body clock`)}
   return out}

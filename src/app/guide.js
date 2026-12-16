@@ -174,8 +174,15 @@ function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds
 
 // ---- prices the guide knows for things in the trip that have none ----
 // the guide place an item came from, else the same name within 5 km; only a price read on a page, never a level or a park's ticket
+// the guide place a trip item is: the one it was saved from, else the same name within 5 km
+function gPlaceOf(i){if(!GD)return null;const n=(i.title||'').toLowerCase();return GD.P[i.gp]||(i.lat!=null&&GD.places.find(p=>p.n.toLowerCase()===n&&p.ll&&km(gLL(p),i)<5))||null}
+// the weekdays a place is closed (0 = Sunday), as its notes say: "closed Mondays", "closed Sundays and Mondays", "closed Mondays and Fridays"
+const GWD=['sun','mon','tues','wednes','thurs','fri','satur'];
+function gClosed(p){if(!p)return [];if(p._cd)return p._cd;const t=[p.y,p.pn,p.bkn,p.o].filter(Boolean).join(' '),out=new Set();
+  for(const m of t.matchAll(/closed (?:on )?((?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?(?:,|\s+and|\s+or|\/)?\s*)+)/gi))for(const w of m[1].toLowerCase().matchAll(/(mon|tues|wednes|thurs|fri|satur|sun)day/g))out.add(GWD.indexOf(w[1]));
+  if(dCrowd(p).includes('Closed Mondays'))out.add(1);return p._cd=[...out]}
 function gPriceFor(i){if(!GD||i.price!=null&&i.price!==''||i.kind==='stay'||i.kind==='flight'||i.kind==='train'||i.kind==='ride')return null;
-  const n=(i.title||'').toLowerCase(),p=GD.P[i.gp]||(i.lat!=null&&GD.places.find(p=>p.n.toLowerCase()===n&&p.ll&&km(gLL(p),i)<5));
+  const p=gPlaceOf(i);
   // a night ticket is no price for a morning visit
   if(p&&/\bnight\b/i.test(p.pn||'')&&i.t&&toMin(i.t)<17*60)return null;
   return p&&p.pr!=null&&p.pc&&!p.pinc?p:null}
