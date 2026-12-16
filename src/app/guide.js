@@ -3,7 +3,7 @@
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
   for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;
-  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np'))render();if(UI.modal==='plan'&&typeof planRender==='function')planRender()}).catch(()=>{gdLoad.on=0})}
+  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],tech:['Tech','chip'],food:['Food','food'],hotel:['Stay','bed'],walk:['Walk','walk']};
 const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',tech:'#0891B2',food:'#DC2626',hotel:'#334155',walk:'#0E7490'};
@@ -181,6 +181,16 @@ const GWD=['sun','mon','tues','wednes','thurs','fri','satur'];
 function gClosed(p){if(!p)return [];if(p._cd)return p._cd;const t=[p.y,p.pn,p.bkn,p.o].filter(Boolean).join(' '),out=new Set();
   for(const m of t.matchAll(/closed (?:on )?((?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?(?:,|\s+and|\s+or|\/)?\s*)+)/gi))for(const w of m[1].toLowerCase().matchAll(/(mon|tues|wednes|thurs|fri|satur|sun)day/g))out.add(GWD.indexOf(w[1]));
   if(dCrowd(p).includes('Closed Mondays'))out.add(1);return p._cd=[...out]}
+// when a place's tickets have to be bought, from the editors' booking note: how many days before the visit the sale opens
+// ("exactly 7 days ahead", "up to 14 days ahead", "3-5 days ahead" -> the earliest, "2-4 weeks ahead"), the hour it opens, and
+// Ghibli's "on the 10th for the following month". No number in the note, no date: the to-do says only what the note says.
+const GNUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,fourteen:14,a:1};
+function gBookBy(p){const b=gNoUrl(p&&p.bkn||'').trim();if(!b||/^(not required|no |optional|buy (entry )?on site|same-day|pagoda climb)/i.test(b)||/no advance booking|on site only/i.test(b))return null;
+  const t=b.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|fourteen|a)\b(?=[\s-]+(days?|weeks?)\b)/g,m=>GNUM[m]);let days=null;
+  for(const m of t.matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?\s*(day|week)s?\s+(ahead|before|out)/g)){const n=+(m[2]||m[1])*(m[3]==='week'?7:1);if(days==null||n>days)days=n}
+  if(days==null&&/a week or more ahead/.test(t))days=7;
+  const at=(t.match(/(?:sale|release[sd]?)[^.;]*?\b(\d{1,2}:\d{2})\b/)||[])[1]||null,ghibli=/on the (\d+)(?:st|nd|rd|th) for the following month/.exec(t);
+  return {days,at,mon:ghibli?+ghibli[1]:null,note:b.split(/[.;]\s/)[0].replace(/[;:,.]\s*$/,'')}}
 function gPriceFor(i){if(!GD||i.price!=null&&i.price!==''||i.kind==='stay'||i.kind==='flight'||i.kind==='train'||i.kind==='ride')return null;
   const p=gPlaceOf(i);
   // a night ticket is no price for a morning visit

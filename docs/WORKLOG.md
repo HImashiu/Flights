@@ -423,3 +423,8 @@ everything pending".
   the places added, the editor's picks by list, the places removed with the reason, prices corrected (old → new, what the new
   one covers, source), the picks still without a price, and walk-in streets and markets apart (no ticket, so not "missing").
 - Build: the editors' notes on where a pin sits are also stripped from price notes ("…; coordinates are the Donghuamen branch").
+- To-dos, "Tickets · sale dates": every planned stop whose guide entry says tickets must be bought ahead gets a to-do, dated
+  the day the sale opens when the editors' note says so ("exactly 7 days ahead at 20:00" → Forbidden City opens 30 Jun for
+  7 Jul; "up to 14 days ahead"; "3-5 days ahead" → the earliest; "2-4 weeks" → 28 days; Ghibli's "the 10th for the following
+  month"), with the sale hour, and undated otherwise. Notes that say booking is not needed are skipped. Ticking it marks the stop
+  booked, like the trains; the calendar file picks them up too (`gBookBy`, `bookTodos`).

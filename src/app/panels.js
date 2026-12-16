@@ -460,7 +460,15 @@ Object.assign(ACT,{psk:t=>{UI.form.sk=t.dataset.k;UI.form.sall=false;const sv=$(
 
 
 // ---------- TO-DOS ----------
-function autoTodos(){const out=[];for(const i of T.items){if(!inPlan(i)||i.kind!=='train'||['booked','paid'].includes(i.status))continue;const d=dayOfItem(i);if(!d)continue;
+// the stops whose tickets must be bought ahead (the guide's booking notes), each on the day its sale opens when the note says
+function bookTodos(){if(typeof GD==='undefined'||!GD){gdLoad();return []}const out=[];
+  for(const i of T.items){if(!inPlan(i)||(i.grp&&!isChosen(i))||['booked','paid'].includes(i.status)||/^(train|flight|stay|ride)$/.test(i.kind))continue;const d=dayOfItem(i);if(!d)continue;
+    const p=gPlaceOf(i),b=p&&gBookBy(p);if(!b)continue;let due='';
+    if(b.mon){const x=dateOf(d);due=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()-1,b.mon)).toISOString().slice(0,10)}
+    else if(b.days!=null)due=new Date(dateOf(d).getTime()-b.days*864e5).toISOString().slice(0,10);
+    out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Book '+i.title,sub:b.note+(b.at&&!b.note.includes(b.at)?' · sale opens '+b.at+' local time':'')+' · for '+fmtDay(d),who:[i.by],done:{},due,auto:true})}
+  return out}
+function autoTodos(){const out=bookTodos();for(const i of T.items){if(!inPlan(i)||i.kind!=='train'||['booked','paid'].includes(i.status))continue;const d=dayOfItem(i);if(!d)continue;
   const jp=i.cur==='JPY';const open=new Date(dateOf(d).getTime()-(jp?30:15)*864e5);out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Buy '+i.title,sub:(jp?'Seats open 1 month before':'Sale opens 15 days before')+' · ticks itself when marked Booked',who:[i.by],done:{},due:open.toISOString().slice(0,10),auto:true})}return out}
 PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTodos()];const done=all.filter(t=>t.who.every(w=>t.done[w])).length;const f=UI.form;const mode=f.tm||'all';
   let list=all;if(mode==='mine')list=all.filter(t=>t.who.includes(ME));if(mode==='done')list=all.filter(t=>t.who.every(w=>t.done[w]));else if(mode!=='date')list=list.filter(t=>mode==='mine'||true);
