@@ -39,7 +39,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'find', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
 js = '\n'.join(f'// ===== {n}.js =====\n' + app(n + '.js') for n in ORDER) + '\nboot();\n'
 js = js.replace('</script', '<\\/script')
 # China, Taiwan and Japan as plain GeoJSON, so the base map can tint every other country at low zoom
@@ -199,6 +199,60 @@ if os.path.isdir(pk_dir):
             while pid in have: pid = base + '-' + str(n); n += 1
             have.add(pid); q['id'] = pid; g['places'].append(q); byn[(e['c'], e['n'].lower())] = q
     if left: print('picks without coordinates, left out:', len(left))
+    guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
+# the editor's lists (tools/guide/curate/<city>.json, one per trip city): per city a ranked list of what to see, eat, do at night,
+# the lesser-known places and where to shop, each with why, best time, how long, a price read on its source page (with the
+# page and the date) and a photo; a place already in the guide takes the rank and the facts and keeps its photo, a new one is
+# added; "drop" marks the sweep's filler (dm) so the lists leave it out while search still finds it; "price" fills a price only
+cu_dir = os.path.join(here, 'tools', 'guide', 'curate')
+if os.path.isdir(cu_dir):
+    import re as _re
+    g = json.loads(guide); cids = {c['id'] for c in g['cities']}; have = {p['id'] for p in g['places']}; byid = {p['id']: p for p in g['places']}
+    def _nk(n): return _re.sub(r'[^a-z0-9]+', ' ', (n or '').lower()).strip()
+    byn = {(p['c'], _nk(p['n'])): p for p in g['places'] if not p.get('b')}
+    GRPK = {'eat': 'food', 'night': 'night', 'gem': 'gem'}
+    stats = []
+    for f in sorted(os.listdir(cu_dir)):
+        if not f.endswith('.json'): continue
+        try: d = json.load(open(os.path.join(cu_dir, f), encoding='utf-8'))
+        except Exception as e: print('curate: cannot read', f, e); continue
+        seen = d.get('checked'); added = upd = dropped = priced = 0
+        for x in d.get('drop') or []:
+            q = byid.get(x.get('id') if isinstance(x, dict) else x)
+            if q and not q.get('ed'): q['dm'] = 1; dropped += 1
+        for e in d.get('picks') or []:
+            c = e.get('c') or d.get('city')
+            if c not in cids: continue
+            q = byid.get(e.get('match')) if e.get('match') else None
+            if not q: q = byn.get((c, _nk(e.get('n'))))
+            if not q and e.get('ll'):  # the same name within about 200 m
+                for p2 in g['places']:
+                    if p2.get('c') == c and p2.get('ll') and abs(p2['ll'][0]-e['ll'][0]) < .002 and abs(p2['ll'][1]-e['ll'][1]) < .0024 and (_nk(e['n']) in _nk(p2['n']) or _nk(p2['n']) in _nk(e['n'])): q = p2; break
+            price = {'pr': e.get('pr'), 'pc': e.get('pc'), 'ps': e.get('ps'), 'pn': e.get('pn'), 'pseen': seen} if e.get('pr') is not None and e.get('pc') else {}
+            if e.get('grp') == 'price':
+                if q and price: q.update(price); priced += 1
+                continue
+            grp = e.get('grp'); k = GRPK.get(grp) or e.get('k') or 'sight'
+            if grp == 'shop': k = 'shop'
+            info = {'y': e.get('y'), 'w': e.get('w'), 'h': e.get('h'), 'cu': e.get('cu'), 'lo': e.get('local'), 'tr': e.get('trend'), 'bkn': e.get('book'),
+                    'srcs': [u for u in (e.get('src') or []) if u] or None, 'ed': 1, 'eg': grp, 'rk': e.get('rank')}
+            if grp == 'shop': info['rl'] = 'best'
+            info.update(price); info = {kk: v for kk, v in info.items() if v is not None}
+            if q:
+                q.update(info); q.pop('dm', None); upd += 1
+                if grp in ('eat', 'night', 'gem', 'shop') and q.get('k') not in ('walk', 'hotel'): q['k'] = k
+                if e.get('img') and not q.get('img'): q['img'], q['ib'] = e['img'], e.get('ib')
+                if e.get('wt') and not q.get('wt'): q['wt'] = e['wt']
+                continue
+            if not e.get('ll'): continue
+            base = c + '-' + _re.sub(r'[^a-z0-9]+', '-', e['n'].lower()).strip('-'); pid = base; n = 2
+            while pid in have: pid = base + '-' + str(n); n += 1
+            q = {'id': pid, 'c': c, 'k': k, 'n': e['n'], 'a': e.get('a'), 'll': [round(e['ll'][0], 5), round(e['ll'][1], 5)], 'wt': e.get('wt'),
+                 'img': e.get('img'), 'ib': e.get('ib'), 'src': (e.get('src') or [None])[0]}
+            q.update(info); q = {kk: v for kk, v in q.items() if v is not None}; q.setdefault('w', 'any'); q.setdefault('h', 1.0)
+            have.add(pid); byid[pid] = q; byn[(c, _nk(e['n']))] = q; g['places'].append(q); added += 1
+        stats.append(f"{f[:-5]} +{added} ~{upd} -{dropped} ${priced}")
+    if stats: print('curated:', ', '.join(stats))
     guide = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(here, 'data', 'guide.json'), 'w', encoding='utf-8').write(guide)
 datav = hashlib.sha1((airports + rail + explore + guide + metro + transit + json.dumps(fares)).encode('utf-8')).hexdigest()[:8]

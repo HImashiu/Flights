@@ -30,7 +30,7 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
 }
 function renderHeader(){const n=tripDays();
   $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span data-act="when" title="Change when you leave and fly home">${tripSpan(n)} · ${n} days</span>`;
-  $('#pMin').textContent='Search '+T.items.length+' things in the trip';
+  $('#pMin').textContent='Search places and the trip';
   const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
   $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
   const unseen=T.activity.filter(a=>a.by!==ME&&a.at>(T.seen[ME]||0)).length;

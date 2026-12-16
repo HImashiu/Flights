@@ -573,6 +573,18 @@ svg{display:block}
 .plist{display:flex;flex-direction:column;gap:2px}
 .pres{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--r-md);cursor:pointer}.pres:hover{background:var(--bg-subtle)}.pres.on{background:var(--bg-muted)}
 .pres b{display:block;font-size:var(--fs-13)}.pres small{font-size:var(--fs-11);color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* search: a found place, its photo, what and where it is, and one tap to add it */
+.fsrch{flex:none;height:44px;font-size:var(--fs-15)}
+.fres{gap:var(--sp-3);padding:var(--sp-2)}
+.fres>img,.fres .fnone{width:48px;height:48px;border-radius:var(--r-md);object-fit:cover;flex:none;background:var(--bg-muted)}
+.fres .fnone{display:grid;place-items:center;color:var(--muted)}
+.fres .ftx{flex:1;min-width:0}
+.fres .ftx b{display:flex;align-items:baseline;gap:var(--sp-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fres .ftx em{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--accent-ink)}
+.fres .ftx small{-webkit-line-clamp:2}
+.fres .fadd{width:40px;height:40px;border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink);transition:transform var(--dur-1) var(--ease),background var(--dur-2) var(--ease)}
+.fres .fadd:active{transform:scale(.92)}
+.fres .fadd.on{background:var(--ok-soft);color:var(--ok-ink)}
 .phero{position:relative;height:124px}
 .pst2{position:absolute;top:8px;width:124px;height:104px;border-radius:var(--r-md);background:var(--line-strong);border:3px solid var(--bg);box-shadow:var(--sh-2);object-fit:cover;transition:transform .2s}
 .pst2.a{left:8px;transform:rotate(-5deg)}.pst2.b{left:122px;transform:rotate(3deg);z-index:1}.pst2.c{left:236px;transform:rotate(-2deg)}

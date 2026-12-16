@@ -374,3 +374,16 @@ everything pending".
   letter or number in its colour (G, H, 2…; dark text on pale lines) and its minutes; walks to and from stations carry theirs.
   Station names sit in small pills beside white rings. Under a route the base map's street outlines and railways soften
   (`metroQuiet`). A newly opened day draws its rides in (`.droute.rin`, start time kept in `MAP.rt0` so redraws carry on).
+
+## Overnight: search that finds places, editors' lists, prices that travel (16 Dec)
+- Asked: "Searching for a place is hard right now. Make search fast and forgiving… Adding a found place to a day should take one tap."
+- The header search (`src/app/find.js`) now finds every place in the guide as well as what is in the trip: by name with typos
+  (one letter off, two in long words), by local name or a Chinese/Japanese dish word (拉面, 小笼包, 火锅, ラーメン), by kind or dish
+  ("ramen", "rooftop bar", "night market", "hotpot chongqing") and by area. The trip's own cities rank first, the editors' picks
+  next, places near the day's stops get a lift. With nothing typed it shows the best places within ~1 km of the day's stops.
+  Each row has one round add button: onto the day in view at the place's own time of day (a bar from 20:30, lunch from 13:00, the
+  first free slot from then), or into its city's ideas. A row opens the place in Explore. Typing redraws only the results.
+- A place saved from the guide brings its price, currency and "each" into the trip (`gItem`), so the sheet counts it at once.
+- build.py merges `tools/guide/curate/<city>.json`: per trip city a ranked editors' list (must see, eat, night, gems, shop), each
+  with why, best time, how long, a price with the page it was read on and the date, a booking note and a social-media note; the
+  sweep's filler is marked `dm` and leaves the lists (search still finds it). Editors' picks lead every list and the Best tab.

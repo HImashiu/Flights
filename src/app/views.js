@@ -86,15 +86,15 @@ function renderModal(){const k=UI.modal;let h='';
     <div class="sl">LifeMiles</div><div class="frow">${fd('COP for 1,000 miles',`<input data-s="milesK" value="${fmtN(T.milesK||53548.33)}">`)}</div>
     <div class="hint">${ic('info',13)}<span>Rates update by themselves every day; type one to use your own. Prices typed in yuan or yen stay in that currency and convert with these. The old planner is still at <a href="classic.html">classic.html</a>.</span></div>
     <button class="sec sm dang" data-act="reset" style="align-self:flex-start">Start over with the example trip</button>`}
-  else if(k==='search'){const q=(UI.gq||'').toLowerCase();const res=q?T.items.filter(i=>(i.title+' '+(i.sub||'')+' '+(i.note||'')).toLowerCase().includes(q)).slice(0,30):[];
-    h=`<label class="srch" style="height:44px;font-size:14px">${ic('search',16)}<input id="gq" placeholder="Search everything in the trip" value="${esc(UI.gq||'')}" autofocus></label>
-    ${res.map(i=>`<div class="pres" data-item="${i.id}">${kc(i)}<small style="margin-left:auto">${dayOfItem(i)?'Day '+dayOfItem(i):'No date'} · ${esc((cityById(i.city)||{name:''}).name)}</small></div>`).join('')||(q?'<div class="empty"><b>Nothing found</b></div>':'<div class="k">Type a place, a person’s idea or a price.</div>')}
+  else if(k==='search'){
+    h=`<label class="srch fsrch">${ic('search',16)}<input id="gq" placeholder="Places, dishes, areas, 拉面" value="${esc(UI.gq||'')}" autocomplete="off" autofocus></label>
+    <div id="fres">${fBody()}</div>
     <div class="sl">Cities</div><div style="display:flex;gap:6px;flex-wrap:wrap">${T.cities.filter(c=>!c.travel).map(c=>`<button class="chip" data-act="mcity" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`}
   if(k==='cityday')h=cityDayModal();
   if(k==='citycard')h=cityCardModal();
   if(k==='plan')h=planModal();
   $('#modal').innerHTML=`<div class="scrim" data-act="mclose"></div><div class="modal${k==='plan'?' mwide':''}" role="dialog">${h}</div>`;if(k==='search')setTimeout(()=>{const g=$('#gq');g.focus();g.setSelectionRange(g.value.length,g.value.length)})}
-document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.value;renderModal()}});
+document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.value;clearTimeout(fBody.t);fBody.t=setTimeout(()=>{const r=$('#fres');if(r)r.innerHTML=fBody()},60)}});
 document.addEventListener('change',e=>{const d=e.target.dataset||{};
   if(d.pn)change(()=>T.people.find(p=>p.id===d.pn).name=e.target.value||d.pn);
   if(d.s){const v=d.s==='start'?e.target.value:parseAmt(e.target.value);if(v!=null&&v!=='')change(()=>T[d.s]=v,{text:'changed the trip '+d.s});renderModal()}

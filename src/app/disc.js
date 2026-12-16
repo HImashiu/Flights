@@ -16,6 +16,8 @@ const dRise=x=>!!x&&x.tr!=null&&x.tr>=1.1;
 // (the guide's own checked price comes first: it is for this very place, with its source and a note; then Explore's)
 function dPrice(p){if(p&&p.pr!=null)return {v:p.pr,cur:p.pc||'CNY',src:p.ps,note:p.pn,meal:p.k==='food',night:p.k==='hotel'};const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
 const CURS={CNY:'¥',JPY:'¥',HKD:'HK$',MOP:'MOP '};
+// when a guide price was read: the editors' date, else the December 2026 sweep
+const dSeen=p=>{const d=p&&p.pseen&&new Date(p.pseen);return d&&!isNaN(d)?d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'Dec 2026'};
 const dPriceTxt=q=>q.v===0?'Free':(CURS[q.cur]||q.cur+' ')+fmtN(q.v)+(q.meal?' a person':q.night?' a night':'');
 // the photo the group picked, else the guide's own; places without one borrow Explore's best cover
 const dImg=p=>(T.covers&&T.covers[p.id])||p.img||((gX(p)||{}).cov)||'';
@@ -90,6 +92,7 @@ function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===
 function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
   if(dLoc(x))tags.push(`<span class="gem">Locals love it · read ${x.loc>=10?Math.round(x.loc):x.loc.toFixed(1)}× more in ${(GD.C[p.c]||{}).co==='Japan'?'Japanese':'Chinese'} than English</span>`);
   if(dRise(x))tags.push(`<span>Rising · ${Math.round((x.tr-1)*100)}% more readers than a year ago</span>`);
+  if(p&&p.tr)tags.push(`<span>Popular online · ${esc(String(p.tr).replace(/\s*https?:\/\/\S+/g,'').replace(/[.;,\s]+$/,''))}</span>`);
   if(x&&x.arch_by)tags.push(`<span>${ic('home',12,2.2)} By ${esc(x.arch_by)}</span>`);
   for(const l of (x&&x.lens)||[])if(LENS[l]&&l!=='arch')tags.push(`<span>${esc(LENS[l])}</span>`);
   const crowd=cr.length?`<div class="gcrowd">${ic('users',13,2.2)}<span>${cr.map(esc).join(' · ')}</span><small>estimate</small></div>`:'';
@@ -97,10 +100,12 @@ function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
     <button class="${a.said==='yes'?'pri':'sec'}" data-act="dyes" data-id="${a.i.id}">${ic('check',13,2.6)} I'm in</button><button class="${a.said==='no'?'pri':'sec'}" data-act="dno" data-id="${a.i.id}">Not for me</button></div>`:'';
   const vids=x&&x.yt&&x.yt.length?`<div class="sl">Videos</div><div class="gvid">${x.yt.slice(0,3).map(id=>`<button data-act="dvid" data-v="${esc(id)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy">${ic('play',18,2.4)}</button>`).join('')}</div>`:'';
   // where the price comes from: its note (season, which ticket) and the page it was read on
-  const src=q&&q.src?`<div class="gsrc">${q.note?`<span>${esc(q.note)}</span>`:''}<a href="${esc(q.src)}" target="_blank" rel="noopener">Price from ${esc(q.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} · checked Dec 2026</a></div>`:'';
+  const src=q&&q.src?`<div class="gsrc">${q.note?`<span>${esc(q.note)}</span>`:''}<a href="${esc(q.src)}" target="_blank" rel="noopener">Price from ${esc(q.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} · checked ${esc(dSeen(p))}</a></div>`:'';
+  // a place that sells out says how far ahead to book, and where
+  const book=p&&p.bkn?`<div class="gsrc"><b>${ic('ticket',13,2.4)} Book ahead</b><span>${esc(String(p.bkn).replace(/\s*\(?https?:\/\/\S+\)?/g,'').trim())}</span>${(String(p.bkn).match(/https?:\/\/[^\s)]+/)||[])[0]?`<a href="${esc(String(p.bkn).match(/https?:\/\/[^\s)]+/)[0])}" target="_blank" rel="noopener">Official page</a>`:''}</div>`:'';
   // a place closed while we are there says so first, with the page that says so
   const shut=p&&p.cl?`<div class="gsrc shut"><b>${ic('info',13,2.4)} ${esc(p.cl)}</b>${p.cs?`<a href="${esc(p.cs)}" target="_blank" rel="noopener">${esc(p.cs.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:''}</div>`:'';
-  return `${shut}${src}${tags.length?`<div class="xtags">${tags.join('')}</div>`:''}${crowd}${ask}${vids}`}
+  return `${shut}${book}${src}${tags.length?`<div class="xtags">${tags.join('')}</div>`:''}${crowd}${ask}${vids}`}
 // gallery order: summer photos first, so a July visit is judged by a July photo; the group's cover first of all
 function dGal(ph){return ph.map((g,i)=>[g,i]).sort((a,b)=>(b[0].jul?1:0)-(a[0].jul?1:0)||a[1]-b[1]).map(([g])=>g)}
 

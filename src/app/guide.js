@@ -28,8 +28,10 @@ const gCover=id=>{const p=GD.places.find(p=>p.c===id&&p.img&&/sight|temple|view/
 const gIn=p=>T.items.some(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());
 // '@routes' is the country's own page of routes: every way between its cities, the slow scenic ones with their stops
 const gRoutes=id=>id==='@routes'?GD.routes.filter(r=>[r.f,r.to].some(c=>(GD.C[c]||{}).co===UI.xc)):GD.routes.filter(r=>r.f===id||r.to===id);
-const gByRank=L=>L.map((p,i)=>[p,i]).sort((a,b)=>(a[0].rk||99)-(b[0].rk||99)||a[1]-b[1]).map(x=>x[0]);
-function gLists(id){const P=GD.places.filter(p=>p.c===id),st=P.filter(p=>p.b&&GD.B[p.b]),c=GD.C[id];return {plan:c&&dpOn()&&UI.xg===id?dpStops(c):GD.days.filter(d=>d.c===id),days:GD.days.filter(d=>d.c===id),walks:gByRank(P.filter(p=>p.k==='walk')),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&p.k!=='walk'&&!p.b&&!(p.k==='shop'&&p.rl)),eat:gByRank(P.filter(p=>p.k==='food')),rstores:gByRank(P.filter(p=>p.k==='shop'&&p.rl)),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:gStayList(P),routes:gRoutes(id)}}
+// the editor's picks (tools/guide/curate) lead, in their rank; then the guides' own ranks; then the order they came in
+const gEd=p=>p.ed?0:1;
+const gByRank=L=>L.map((p,i)=>[p,i]).sort((a,b)=>gEd(a[0])-gEd(b[0])||(a[0].rk||99)-(b[0].rk||99)||a[1]-b[1]).map(x=>x[0]);
+function gLists(id){const P=GD.places.filter(p=>p.c===id&&!p.dm),st=P.filter(p=>p.b&&GD.B[p.b]),c=GD.C[id];return {plan:c&&dpOn()&&UI.xg===id?dpStops(c):GD.days.filter(d=>d.c===id),days:GD.days.filter(d=>d.c===id),walks:gByRank(P.filter(p=>p.k==='walk')),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&p.k!=='walk'&&!p.b&&!(p.k==='shop'&&p.rl)),eat:gByRank(P.filter(p=>p.k==='food')),rstores:gByRank(P.filter(p=>p.k==='shop'&&p.rl)),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:gStayList(P),routes:gRoutes(id)}}
 // a brand's stores in a city, the flagship first
 const gStores=(b,cid)=>GD.places.filter(p=>p.b===b.id&&p.c===cid).sort((x,y)=>(y.fl?1:0)-(x.fl?1:0));
 
@@ -60,7 +62,7 @@ function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNea
 // ---- Best: what to do first in a city, a short ranked list per kind (the guide's own order, hand picks before the wider sweep;
 // restaurants, walks, stores and hotels by their rank), each row the day plan's own row: photo, name, why, what it costs ----
 const BESTN=5;
-function gBest(c,L){const hand=p=>p.sw?1:0,top=(ps,n)=>ps.map((p,i)=>[p,i]).sort((a,b)=>(a[0].rk||99)-(b[0].rk||99)||hand(a[0])-hand(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,n||BESTN);
+function gBest(c,L){const hand=p=>p.sw?1:0,top=(ps,n)=>ps.map((p,i)=>[p,i]).sort((a,b)=>gEd(a[0])-gEd(b[0])||(a[0].rk||99)-(b[0].rk||99)||hand(a[0])-hand(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,n||BESTN);
   const pl=L.places,S=[
     ['places','Must see',top(pl.filter(p=>!['gem','night','shop','tech'].includes(p.k))),pl.length],
     ['eat','Where to eat',top(L.eat),L.eat.length],
@@ -165,7 +167,8 @@ function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds
 
 // ---- into the trip, only when asked ----
 function gItem(p,o={}){const t=exNear(gLL(p))||exNear(gLL(p),400);
-  return newItem(Object.assign({kind:p.k==='food'?'food':p.k==='hotel'?'stay':'place',title:p.n,sub:p.y,city:t?t.id:null,lat:p.ll[0],lon:p.ll[1],photos:p.img?[p.img]:[],gp:p.id,wiki:p.wt||undefined,dur:Math.round((p.h||1)*60)},o))}
+  const pr=p.k!=='hotel'&&p.pr!=null&&p.pc?{price:p.pr,cur:p.pc,per:'each'}:{};
+  return newItem(Object.assign({kind:p.k==='food'?'food':p.k==='hotel'?'stay':'place',title:p.n,sub:p.y,city:t?t.id:null,lat:p.ll[0],lon:p.ll[1],photos:p.img?[p.img]:[],gp:p.id,wiki:p.wt||undefined,dur:Math.round((p.h||1)*60)},pr,o))}
 function gSave(p){if(gIn(p)){const gone=T.items.filter(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());change(()=>{T.items=T.items.filter(i=>!gone.includes(i))},{text:'took '+p.n+' out of the ideas'});toast('Taken out',true);return}
   const it=gItem(p);change(()=>T.items.push(it),{text:'saved '+p.n+' from Explore',ref:it.id});const c=T.cities.find(x=>x.id===it.city);toast(c?'Saved to No date yet in '+c.name.split(' · ')[0]:'Saved to ideas',true)}
 function gSaveAll(d){const S=d.s.map(s=>GD.P[s[1]]).filter(p=>!gIn(p));if(!S.length)return;const its=S.map(p=>gItem(p));change(()=>T.items.push(...its),{text:'saved the stops of '+d.n});toast(its.length+' stops saved as ideas',true)}

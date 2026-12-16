@@ -627,8 +627,8 @@ function tripDateSet(t){if(!t.dataset||!t.dataset.trip||!t.value)return;
     for(const i of T.items){const c=i.city==null?null:cityById(i.city);if(gone.has(i.city)||(c&&c.open&&i.dOff!=null&&i.dOff>=c.nights)){i.dOff=null;if(gone.has(i.city))i.city=null}}},{text:'the trip now ends on '+t.value});if(UI.modal&&typeof renderModal==='function')renderModal();toast('Back in Bogotá '+fmtDay(want,{weekday:'short',day:'numeric',month:'short'}),true)}
 
 // ---------- a free time on a day: the first gap between 09:00 and 22:00 long enough, so an added idea joins the day's lane ----------
-function freeSlot(day,dur=60,skip){const busy=T.items.filter(i=>i.id!==skip&&dayOfItem(i)===day&&i.t&&(!i.grp||isChosen(i))).map(i=>[toMin(i.t),toMin(i.t)+(i.dur||60)]).sort((a,b)=>a[0]-b[0]);
-  let t=9*60;const need=Math.max(30,dur||60);for(const [a,b] of busy){if(a-t>=need)break;t=Math.max(t,b)}if(t+need>23*60)t=busy.length?Math.min(22*60,busy[busy.length-1][1]):9*60;
+function freeSlot(day,dur=60,skip,from=9*60){const busy=T.items.filter(i=>i.id!==skip&&dayOfItem(i)===day&&i.t&&(!i.grp||isChosen(i))).map(i=>[toMin(i.t),toMin(i.t)+(i.dur||60)]).sort((a,b)=>a[0]-b[0]);
+  let t=from;const need=Math.max(30,dur||60);for(const [a,b] of busy){if(a-t>=need)break;t=Math.max(t,b)}if(t+need>23*60)t=busy.length?Math.min(22*60,busy[busy.length-1][1]):9*60;
   t=Math.ceil(t/15)*15;return toHHMM(t)}
 // ---------- Ideas: everything saved without a day, as a board of cards by city ----------
 const ideasAll=()=>T.items.filter(i=>!i.inbox&&i.dOff==null&&!isMove(i)&&i.kind!=='ride'&&!(i.grp&&!isChosen(i))&&i.city!=='out'&&i.city!=='home');
