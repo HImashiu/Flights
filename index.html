@@ -1234,7 +1234,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */
 .dpgap.short .dpgo{color:var(--warn-ink)}
-.dfix{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3);color:var(--warn-ink)}.dfix small{font-size:var(--fs-12);font-weight:var(--fw-bold);background:var(--warn-soft);border-radius:var(--r-pill);padding:1px 7px}
+.dfix{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3);color:var(--warn-ink)}.dtools{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0 0 var(--sp-3)}.dtools .dfix{margin:0}.dfix.dord{color:var(--accent-ink)}.dfix.dord small{background:var(--bg-muted)}.dfix small{font-size:var(--fs-12);font-weight:var(--fw-bold);background:var(--warn-soft);border-radius:var(--r-pill);padding:1px 7px}
 button.dpgap{cursor:pointer}button.dpgap:hover{color:var(--accent-ink)}button.dpgap:hover .dpgo{color:inherit}button.dpgap:hover::before{background:var(--bg-muted)}
 .dpin.moving .dpfr{opacity:0}.dpin.moving .dpgap{pointer-events:none}
 /* a card without a photo: a train or flight shows its ticket, anything else is words */
@@ -1464,7 +1464,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .tlx{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 108px;min-height:30px}
 .tlx::before{display:none}
 .tlx>i{position:absolute;left:83px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#CBD0D6 0 3px,transparent 3px 7px)}
-.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);white-space:nowrap}button.tlxp{cursor:pointer;border-radius:var(--r-md);height:auto;min-height:28px;min-width:0;padding:4px 11px;white-space:normal;text-align:left;line-height:1.35}button.tlxp>svg{flex:none}.tlx .stdir{flex:none}button.tlxp:hover{background:var(--line)}
+.tlxp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-semibold) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);white-space:nowrap}button.tlxp{cursor:pointer}.tlxp{border-radius:var(--r-md);height:auto;min-height:28px;min-width:0;padding:4px 11px;white-space:normal;text-align:left;line-height:1.35}.tlxp>svg{flex:none}.tlx .stdir{flex:none}button.tlxp:hover{background:var(--line)}
 .tlx .stdir{font-size:var(--fs-13);font-weight:var(--fw-semibold);margin:0}
 .tli.done .tln{text-decoration:line-through;color:var(--faint)}
 .tl{align-items:stretch}.tli::before{left:82px}.tlx>i{left:82px}
@@ -3909,7 +3909,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='46f63e282a50';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='96543083bfee';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4415,6 +4415,28 @@ function dayShort(d){const L=dayRun(d),out=[];for(let k=1;k<L.length;k++){const 
 function daySpace(d){const L=dayRun(d);let n=0;change(()=>{for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];if(dayFixed(b)||a.kind==='stay')continue;const hp=dtHop(a,b);
   const need=Math.ceil((toMin(a.t)+(a.dur||60)+(hp?hp.min:0))/5)*5;if(toMin(b.t)<need&&(hp||toMin(b.t)<toMin(a.t)+(a.dur||60))){b.t=toHHMM(Math.min(need,H1-(b.dur||15)));n++}}},{text:'spaced Day '+d+' by the time to get between stops'});
   toast(n?n+' stop'+(n>1?'s':'')+' moved later to make room to get there':'Every stop already has time to get there',true)}
+// the shortest order for a day's sights: meals, trains, flights, the hotel and anything from 17:00 stay where they are; the sights between two of
+// them are tried in every order (up to 7) and the shortest walk wins. Each keeps the slot times the day already had, in order,
+// starting no earlier than the stop before it ends plus the way there.
+const dayMov=i=>!dayFixed(i)&&i.kind!=='food'&&i.lat!=null&&toMin(i.t)<17*60;  // evening stops (night views, markets, shows) are chosen for the hour
+function dayPath(L){let s=0;for(let k=1;k<L.length;k++)s+=km(L[k-1],L[k]);return s}
+function dayPerm(a){if(a.length<=1)return [a];const out=[];a.forEach((x,k)=>{for(const r of dayPerm(a.filter((_,j)=>j!==k)))out.push([x,...r])});return out}
+function dayOrder(d){const L=dayRun(d).filter(i=>i.lat!=null||dayFixed(i));const segs=[];let cur=[],prev=null;
+  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:i});cur=[];prev=i.lat!=null?i:prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
+  let was=0,now=0;const plan=[];
+  for(const g of segs){const ends=x=>[g.a,...x,g.b].filter(Boolean),c0=dayPath(ends(g.L));let best=g.L,bc=c0;
+    if(g.L.length>=2&&g.L.length<=7)for(const p of dayPerm(g.L)){const c=dayPath(ends(p));if(c<bc-.05){bc=c;best=p}}
+    was+=c0;now+=bc;if(best!==g.L)plan.push({old:g.L,best})}
+  return {was,now,plan}}
+function dayReorder(d){const o=dayOrder(d);if(!o.plan.length)return;
+  change(()=>{for(const g of o.plan){const slots=g.old.map(i=>toMin(i.t)).sort((a,b)=>a-b);let end=null,prev=null;
+    g.best.forEach((i,k)=>{let t=slots[k];if(end!=null)t=Math.max(t,Math.ceil((end+(prev?gapMin(prev,i):0))/5)*5);i.t=toHHMM(Math.min(t,H1-(i.dur||15)));end=toMin(i.t)+(i.dur||60);prev=i})}},
+    {text:'put Day '+d+' in the shortest order'});
+  toast('Shorter by '+(o.was-o.now).toFixed(1)+' km between stops',true)}
+// shown only when it saves at least a kilometre and a fifth of the way
+const dayOrderB=d=>{const o=dayOrder(d),s=o.was-o.now;return o.plan.length&&s>=1&&s>=o.was*.2?`<button class="ghostb dfix dord" data-act="dorder" data-d="${d}">${ic('route',14,2.2)}Shortest order<small>−${s.toFixed(1)} km</small></button>`:''};
+// the day's two repairs on one row: make room between stops, and the shortest order
+const dayTools=d=>{const h=dayFixB(d)+dayOrderB(d);return h?`<div class="dtools">${h}</div>`:''};
 const dayFixB=d=>{const s=dayShort(d);return s.length?`<button class="ghostb dfix" data-act="dspace" data-d="${d}">${ic('clock',14,2.2)}Make room to get between stops<small>${s.length}</small></button>`:''};
 // when a train or flight gets in, in the local time where it lands
 // When a flight or train arrives, in the local time where it arrives: e counts minutes from midnight of the day it left,
@@ -4464,7 +4486,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep}
-  return `${PL||d==null?'':dayFixB(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
+  return `${PL||d==null?'':dayTools(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dpw'))UI.dpsx=t.scrollLeft},true);
@@ -4722,7 +4744,7 @@ Object.assign(ACT,{
   cityx:t=>{const c=cityById(t.dataset.id);const s=cityStarts()[c.id];if(cityRemove(c,s,Math.max(1,c.nights))){render();toast('Removed '+c.name.split(' · ')[0]+' · its days are open',true)}},
   rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
-  dspace:t=>daySpace(+t.dataset.d),
+  dspace:t=>daySpace(+t.dataset.d),dorder:t=>dayReorder(+t.dataset.d),
   putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id];if(!i.t)i.t=freeSlot(d,i.dur,i.id)},{text:'put '+i.title+' on Day '+d})},
   clearday:t=>{const d=+t.dataset.d,its=dayClearable(d);if(!its.length)return;const gone=new Set(its.filter(tplBlank)),kept=its.filter(i=>!gone.has(i));
     change(()=>{T.items=T.items.filter(i=>!gone.has(i));for(const i of kept){i.dOff=null;i.t=null}},{text:'cleared Day '+d});
@@ -5336,7 +5358,16 @@ Object.assign(ACT,{psk:t=>{UI.form.sk=t.dataset.k;UI.form.sall=false;const sv=$(
 
 
 // ---------- TO-DOS ----------
-function autoTodos(){const out=[];for(const i of T.items){if(!inPlan(i)||i.kind!=='train'||['booked','paid'].includes(i.status))continue;const d=dayOfItem(i);if(!d)continue;
+// the stops whose tickets must be bought ahead (the guide's booking notes), each on the day its sale opens when the note says
+function bookTodos(){if(typeof GD==='undefined'||!GD){gdLoad();return []}const out=[];
+  for(const i of T.items){if(!inPlan(i)||(i.grp&&!isChosen(i))||['booked','paid'].includes(i.status)||/^(train|flight|stay|ride)$/.test(i.kind))continue;const d=dayOfItem(i);if(!d)continue;
+    const p=gPlaceOf(i),b=p&&gBookBy(p);if(!b)continue;let due='';
+    if(b.mon){const x=dateOf(d);due=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()-1,b.mon)).toISOString().slice(0,10)}
+    else if(b.days!=null)due=new Date(dateOf(d).getTime()-b.days*864e5).toISOString().slice(0,10);
+    const by=!due;if(by)due=dateOf(d).toISOString().slice(0,10);  // no sale date in the note: the visit itself is the last day to book
+    out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Book '+i.title,sub:b.note+(b.at&&!b.note.includes(b.at)?' · sale opens '+b.at+' local time':'')+' · for '+fmtDay(d),who:[i.by],done:{},due,auto:true,by})}
+  return out}
+function autoTodos(){const out=bookTodos();for(const i of T.items){if(!inPlan(i)||i.kind!=='train'||['booked','paid'].includes(i.status))continue;const d=dayOfItem(i);if(!d)continue;
   const jp=i.cur==='JPY';const open=new Date(dateOf(d).getTime()-(jp?30:15)*864e5);out.push({id:'auto-'+i.id,g:'Tickets · sale dates',title:'Buy '+i.title,sub:(jp?'Seats open 1 month before':'Sale opens 15 days before')+' · ticks itself when marked Booked',who:[i.by],done:{},due:open.toISOString().slice(0,10),auto:true})}return out}
 PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTodos()];const done=all.filter(t=>t.who.every(w=>t.done[w])).length;const f=UI.form;const mode=f.tm||'all';
   let list=all;if(mode==='mine')list=all.filter(t=>t.who.includes(ME));if(mode==='done')list=all.filter(t=>t.who.every(w=>t.done[w]));else if(mode!=='date')list=list.filter(t=>mode==='mine'||true);
@@ -5346,7 +5377,7 @@ PANELS.todo=()=>{const all=[...T.todos.filter(t=>t.due!=='auto:train'),...autoTo
     // the title and note get the full width; who and when sit on a second line; delete is inside the to-do (tap its title)
     const open=!t.auto&&UI.form.topen===t.id;
     return `<div class="todo ${all?'on':''}"><button class="cbx ${all?'on':''}" data-act="tdone" data-id="${t.id}" aria-label="Done for me">${all?ic('check',11,3):''}</button><div class="tdt"${t.auto?'':` data-act="topen" data-id="${t.id}" role="button" aria-expanded="${open}"`}><b>${esc(t.title)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}
-      <span class="tdmeta"><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,22,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto?'opens ':'by ')+dueS:'any time'}</span></span>
+      <span class="tdmeta"><span class="tdw">${t.who.map(w=>`<span data-act="tdw" data-id="${t.id}" data-w="${w}" title="${esc(pname(w))}${t.done[w]?' · done':''}">${av(w,22,t.done[w]?'box-shadow:0 0 0 2px #16A34A':'')}</span>`).join('')}</span>${!all&&t.who.length>1&&t.who.some(w=>t.done[w])?`<span class="tdn">${t.who.filter(w=>t.done[w]).length} of ${t.who.length}</span>`:''}<span class="tdc ${soon?'warn':''}">${all?'done':dueS?(t.auto&&!t.by?'opens ':'by ')+dueS:'any time'}</span></span>
       ${open?`<span class="tdopen"><button class="sec sm" data-act="tdx" data-id="${t.id}">${ic('trash',13,2.2)} Delete</button></span>`:''}</div></div>`};
   return phd('check','#ECFDF5','#047857','Before the trip',`${done} of ${all.length} done · you leave ${fmtDay(1,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`)+`<div class="pbody">
   <div class="tprog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>
@@ -5644,7 +5675,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
 // the day as a timeline, after Tripsy and Wanderlog: time on the left, a coloured circle per kind on one line,
 // flights and trains as tickets, stays as a booking, everything else a plain row with its photo; walks and rides sit on the line between
 function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;const main=its.filter(i=>!i.grp||isChosen(i)).sort((a,b)=>sk(a)-sk(b));
-  const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;let h=(d0?dayFixB(d0):'')+'<div class="tl">',prev=null,ride=null;
+  const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;let h=(d0?dayTools(d0):'')+'<div class="tl">',prev=null,ride=null;
   const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
     if(prev){if(ride)h+=hop('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'');
@@ -5944,7 +5975,7 @@ addEventListener('resize',()=>{if(exOn())exPlace(false)});
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
   for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;
-  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np'))render();if(UI.modal==='plan'&&typeof planRender==='function')planRender()}).catch(()=>{gdLoad.on=0})}
+  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],tech:['Tech','chip'],food:['Food','food'],hotel:['Stay','bed'],walk:['Walk','walk']};
 const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',tech:'#0891B2',food:'#DC2626',hotel:'#334155',walk:'#0E7490'};
@@ -6122,6 +6153,16 @@ const GWD=['sun','mon','tues','wednes','thurs','fri','satur'];
 function gClosed(p){if(!p)return [];if(p._cd)return p._cd;const t=[p.y,p.pn,p.bkn,p.o].filter(Boolean).join(' '),out=new Set();
   for(const m of t.matchAll(/closed (?:on )?((?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?(?:,|\s+and|\s+or|\/)?\s*)+)/gi))for(const w of m[1].toLowerCase().matchAll(/(mon|tues|wednes|thurs|fri|satur|sun)day/g))out.add(GWD.indexOf(w[1]));
   if(dCrowd(p).includes('Closed Mondays'))out.add(1);return p._cd=[...out]}
+// when a place's tickets have to be bought, from the editors' booking note: how many days before the visit the sale opens
+// ("exactly 7 days ahead", "up to 14 days ahead", "3-5 days ahead" -> the earliest, "2-4 weeks ahead"), the hour it opens, and
+// Ghibli's "on the 10th for the following month". No number in the note, no date: the to-do says only what the note says.
+const GNUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,fourteen:14,a:1};
+function gBookBy(p){const b=gNoUrl(p&&p.bkn||'').trim();if(!b||/^(not required|no |optional|buy (entry )?on site|same-day|pagoda climb)/i.test(b)||/no advance booking|on site only/i.test(b))return null;
+  const t=b.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|fourteen|a)\b(?=[\s-]+(days?|weeks?)\b)/g,m=>GNUM[m]);let days=null;
+  for(const m of t.matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?\s*(day|week)s?\s+(ahead|before|out)/g)){const n=+(m[2]||m[1])*(m[3]==='week'?7:1);if(days==null||n>days)days=n}
+  if(days==null&&/a week or more ahead/.test(t))days=7;
+  const at=(t.match(/(?:sale|release[sd]?)[^.;]*?\b(\d{1,2}:\d{2})\b/)||[])[1]||null,ghibli=/on the (\d+)(?:st|nd|rd|th) for the following month/.exec(t);
+  return {days,at,mon:ghibli?+ghibli[1]:null,note:b.split(/[.;]\s/)[0].replace(/[;:,.]\s*$/,'')}}
 function gPriceFor(i){if(!GD||i.price!=null&&i.price!==''||i.kind==='stay'||i.kind==='flight'||i.kind==='train'||i.kind==='ride')return null;
   const p=gPlaceOf(i);
   // a night ticket is no price for a morning visit
@@ -6531,18 +6572,19 @@ function fTok(t,x,last){const cjk=/[぀-ヿ㐀-鿿]/.test(t);if(cjk){if(x.lo.inc
   const syn=FSYN[t];if(syn&&syn.some(w=>x.n.includes(w)||x.cu.includes(w)))s=Math.max(s,6);else if(syn&&syn.some(w=>x.y.includes(w)))s=Math.max(s,3);
   if(!s&&t.length>=3&&x.yw.some(w=>last?w.startsWith(t):w===t))s=2;
   // a typo: one letter off in a word of four or more, two in a long one
-  if(!s&&t.length>=4){const m=t.length>=7?2:1;if(x.nw.some(w=>fLev(t,last&&w.length>t.length?w.slice(0,t.length):w,m)<=m))s=6;else if(x.cu&&x.cu.split(' ').some(w=>fLev(t,w,m)<=m))s=4}
+  if(!s&&t.length>=4){const m=t.length>=7?2:1;if(x.nw.some(w=>fLev(t,w,m)<=m||last&&w.length>t.length&&fLev(t,w.slice(0,t.length),m)<=m))s=6;else if(x.cu&&x.cu.split(' ').some(w=>fLev(t,w,m)<=m))s=4;if(s)fTok.fz=1}
   return s}
 // the day in view: its stops with a position, for "near" and for a one-tap add
 function fDay(){const d=UI.day,c=d&&cityOnDay(d);if(!c||c.travel)return null;return {d,c,stops:T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind))}}
 function fNear(p,D){if(!D||!D.stops.length)return null;let b=null;for(const i of D.stops){const k=km(gLL(p),i);if(!b||k<b.k)b={k,i}}return b}
 function fSearch(q){if(!GD)return [];const toks=fNorm(q).split(' ').filter(Boolean);if(!toks.length)return [];const D=fDay();const out=[];
-  for(const p of GD.places){if(!p.ll)continue;const x=fIdx(p);let s=0,ok=true;
+  for(const p of GD.places){if(!p.ll)continue;const x=fIdx(p);let s=0,ok=true;fTok.fz=0;
     for(let i=0;i<toks.length;i++){const v=fTok(toks[i],x,i===toks.length-1);if(!v){ok=false;break}s+=v}
     if(!ok)continue;const c=GD.C[p.c],inTrip=c&&T.cities.some(t=>!t.travel&&km(t,gLL(p))<70);
-    s+=(p.ed?8:0)+(p.rk?Math.max(0,5-p.rk*.3):0)-(p.dm?6:0)+(inTrip?6:-12)-(p.k==='hotel'&&!toks.some(t=>FKIND[t]==='hotel')?5:0);const nr=fNear(p,D);if(nr&&nr.k<1.5)s+=4-nr.k*2;
-    out.push({p,s,nr})}
-  return out.sort((a,b)=>b.s-a.s).slice(0,40)}
+    s+=(p.ed?8:0)+(p.rk?Math.max(0,5-p.rk*.3):0)-(p.dm?6:0)+(inTrip?6:-12)-(p.k==='hotel'&&!toks.some(t=>FKIND[t]==='hotel')?9:0);const nr=fNear(p,D);if(nr&&nr.k<1.5)s+=4-nr.k*2;
+    out.push({p,s,nr,fz:fTok.fz})}
+  // a near miss ("famen" for "ramen") only counts when the words as typed find too little
+  const exact=out.filter(r=>!r.fz);return (exact.length>=3?exact:out).sort((a,b)=>b.s-a.s).slice(0,40)}
 // with nothing typed: the editors' best places around the day's stops that are not in the trip yet
 function fAround(){const D=fDay();if(!GD||!D||!D.stops.length)return null;const L=[];
   for(const p of GD.places){if(!p.ll||p.dm||p.k==='hotel'||gIn(p))continue;const nr=fNear(p,D);if(!nr||nr.k>1.2)continue;L.push({p,nr,s:(p.ed?10:0)+(p.rk?Math.max(0,6-p.rk*.4):0)+(p.sw?0:3)-nr.k*3})}
