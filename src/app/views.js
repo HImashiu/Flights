@@ -260,10 +260,14 @@ function shellInit(){$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML
 // ---------- a place opens as itself: photos, what it is, what to do, when; editing is one tap away ----------
 const PVIEW=['place','food','walk','stay','idea','shop','night'];
 const pvBig=u=>u?u.replace(/\/\d+px-/,'/500px-'):u;
+// a price says what was typed, in its own money, then what it comes to for each of us in pesos: "577 yuan each · 302,878 COP"
+const CURN={CNY:'yuan',JPY:'yen',USD:'US$',COP:'COP',EUR:'€'};
+function pvPrice(i,e){const own=+i.price,c=i.cur||'COP',n=CURN[c]||c,per=i.per==='night'?' a night':i.per==='total'?' in all':' each';
+  return c==='COP'?fmtN(e)+' each':fmtN(own)+' '+n+per+' · '+fmtN(e)+' COP'+(i.per==='each'||!i.per?'':' each')}
 function placeView(i){const K=KIND[i.kind]||KIND.other,d=dayOfItem(i),c=cityById(i.city),g=i.gp&&typeof GD!=='undefined'&&GD&&GD.P[i.gp],e=eachCost(i);
   const ph=[...new Set([...(i.photos||[]).map(pvBig),...(g&&g.img?[g.img]:[]),...(PVC[i.id]&&PVC[i.id].lead?[PVC[i.id].lead]:[]),...((PVC[i.id]&&PVC[i.id].g||[]).map(x=>x.u))])].filter(Boolean);
   const why=g?g.y:((PVC[i.id]&&PVC[i.id].ext)||i.sub||'');const tip=[i.note,i.sub].filter(x=>x&&x!==why).join(' · ');const W={am:'morning',pm:'afternoon',eve:'evening',night:'night'};
-  const facts=[[K.icon,K.n],g&&g.a?['pin',g.a]:c&&!c.travel?['pin',c.name.split(' · ')[0]]:null,g&&g.w&&W[g.w]?['sun','Best in the '+W[g.w]]:null,['clock',i.dur?(i.dur>=60?(i.dur/60).toFixed(i.dur%60?1:0)+' h':i.dur+' min'):''],i.hours?['clock',i.hours]:null,e!=null?['yen',e===0?'Free':fmtN(e)+' each']:g&&g.p?['yen','¥'.repeat(g.p)]:null].filter(f=>f&&f[1]);
+  const facts=[[K.icon,K.n],g&&g.a?['pin',g.a]:c&&!c.travel?['pin',c.name.split(' · ')[0]]:null,g&&g.w&&W[g.w]?['sun','Best in the '+W[g.w]]:null,['clock',i.dur?(i.dur>=60?(i.dur/60).toFixed(i.dur%60?1:0)+' h':i.dur+' min'):''],i.hours?['clock',i.hours]:null,e!=null?[/^(CNY|JPY)$/.test(i.cur)?'yen':'wallet',e===0?'Free':pvPrice(i,e)]:g&&g.p?['yen','¥'.repeat(g.p)]:null].filter(f=>f&&f[1]);
   const days=c&&!c.travel?Array.from({length:Math.max(1,c.nights)},(_,j)=>cityStarts()[c.id]+j):[];
   const used=g&&GD.days.filter(x=>x.s.some(s=>s[1]===g.id));
   return `<div class="pvh"><b>${esc(i.title)}</b>${i.local?`<small>${esc(i.local)}</small>`:''}<button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>

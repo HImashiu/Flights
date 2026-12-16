@@ -359,3 +359,9 @@ everything pending".
 - Map: a hovered photo grows away from the tool column and the sheet, and a fanned stack slides over, so its card is never cut off.
 - Explore day plans draw each hop the way it is travelled (`hopSvg` in metro.js): metro along the line, walks and DiDi along the streets.
 - The Shanghai → Shenzhen line "gap" was checked again: the train line is now continuous.
+
+## Prices in their own money; the day map as a directions view (15 Dec)
+- A place's price chip says what was saved, in its own money, then pesos: "577 yuan each · 302,878 COP" (it showed the peso
+  figure next to a yen sign, so the park read as 300,842 yuan). `pvPrice` in views.js.
+- With a day's route on the map, the city's whole metro network fades and loses its station dots (`metroQuiet` in map.js); the day's
+  rides stay in their line colours, with a ring at each station where you get on or off and its name beside it. A ride's pill names its line.

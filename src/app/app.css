@@ -1258,6 +1258,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .tear:hover{scale:1.1}.tear:active{scale:.94}
 .rpill{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:var(--r-pill);padding:3px 9px 3px 7px;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--ink-2);box-shadow:var(--sh-1);white-space:nowrap;z-index:3;pointer-events:none}
 /* the way in from the airport: the pill on its line opens the choice */
+.rpill .rlc{flex:none;width:8px;height:8px;border-radius:var(--r-pill);background:var(--lc)}.rpill.rst{color:var(--ink);padding:2px 8px;font-weight:var(--fw-semibold)}
 .rpill.gipill{pointer-events:auto;cursor:pointer;color:var(--accent-ink)}.rpill.gipill:hover{background:var(--bg-muted)}
 .ipin.tipx{border-radius:50%;border:0;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 1px 5px rgba(16,24,40,.28)}
 /* sights around, when zoomed into a city */

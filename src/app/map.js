@@ -325,7 +325,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // the chosen leg's fare
   for(const rb of RBS)html+=rb.h;
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
-  const dayIds=new Set();
+  const dayIds=new Set();let quiet=false;
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===UI.day&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
@@ -334,22 +334,31 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
       if(H.mode==='metro'){const N=H.R.N,xy=i=>scr(N.st[i].lon,N.st[i].lat),pcs=[];let at=P[k-1];
-        for(const r of H.R.rides){const q=r.stops.map(xy);pcs.push({walk:1,pts:[at,q[0]]},{col:N.lines[r.line].col||'#475569',pts:q});at=q[q.length-1]}
+        for(const r of H.R.rides){const q=r.stops.map(xy);pcs.push({walk:1,pts:[at,q[0]]},{col:N.lines[r.line].col||'#475569',pts:q,ln:N.lines[r.line].n,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]});at=q[q.length-1]}
         pcs.push({walk:1,pts:[at,P[k]]});HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
       const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
     for(const Q of HOP)for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;placed.push([x-5,y-5,x+5,y+5])}}
+    quiet=P.length>1;
     if(P.length>1){const line=(d,col,walk,w)=>`<path d="${d}" stroke="#fff" stroke-width="${w+4}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${walk?'stroke-dasharray="0.1 6.5"':''}/>`;
       for(let k=1;k<P.length;k++){if(HPC[k-1]){for(const pc of HPC[k-1])svg+=line(pathD(pc.pts),pc.walk?dc.color:pc.col,pc.walk,pc.walk?3.2:4.6);continue}
         svg+=line(pathD(HOP[k-1]),dc.color,HW[k-1],HW[k-1]?3.2:3.4)}
+      for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
+        svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;
+        const n=String(s.n||'').replace(/\s*(Station|駅|站)$/i,''),w=n.length*6.4+20;if(!n||!on(x,y))continue;
+        // beside the ring where there is room (right, left, below, above): the ride's own line usually runs through one side
+        const opts=[[x+10+w/2,y,[x+10,y-11,x+10+w,y+11]],[x-10-w/2,y,[x-10-w,y-11,x-10,y+11]],[x,y+20,[x-w/2,y+9,x+w/2,y+31]],[x,y-20,[x-w/2,y-31,x+w/2,y-9]]],o=opts.find(o=>free(o[2])&&o[2][0]>0&&o[2][2]<W);
+        if(!o)continue;placed.push(o[2]);html+=`<span class="rpill rst" style="left:${o[0]}px;top:${o[1]}px">${esc(n)}</span>`}
       for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90)continue;const Q=HOP[k-1],mid=polyAt(Q,.5),mx=mid[0],my=mid[1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<90||!on(mx,my))continue;const r=[mx-46,my-12,mx+46,my+12];if(!free(r))continue;placed.push(r);
         const H=HM[k-1],walk=HW[k-1],min=H.mode==='metro'?H.min:walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
-        html+=`<span class="rpill" style="left:${mx}px;top:${my}px">${ic(hopIcon(H.mode),11,2.3)}${durTxt(min)}${H.mode==='metro'?'':' · '+(kk<10?kk.toFixed(1):Math.round(kk))+' km'}</span>`}}
+        const rd=H.mode==='metro'?H.R.rides.map(r=>`<i class="rlc" style="--lc:${H.R.N.lines[r.line].col||'#475569'}"></i>${esc(H.R.N.lines[r.line].n)}`).join(' '):'';
+        html+=`<span class="rpill" style="left:${mx}px;top:${my}px">${rd?rd+' · ':ic(hopIcon(H.mode),11,2.3)}${durTxt(min)}${H.mode==='metro'?'':' · '+(kk<10?kk.toFixed(1):Math.round(kk))+' km'}</span>`}}
     ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;
       html+=`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${k+1}</i></span>`;
       const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
+  metroQuiet(quiet);
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
   if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;// the room a photo can grow into: between the tool column on the left and the sheet or panel on the right
@@ -513,11 +522,17 @@ function metroInit(){const m=MAP.ml;if(!m||METRO)return;METRO={};
     const before=m.getLayer('road-label')?'road-label':undefined,W=(a,b,c)=>['interpolate',['linear'],['zoom'],9,a,13,b,16,c];
     m.addSource('metro',{type:'geojson',data:{type:'FeatureCollection',features:F}});m.addSource('metrost',{type:'geojson',data:{type:'FeatureCollection',features:S}});
     m.addLayer({id:'metro-case',type:'line',source:'metro',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':W(1.6,4.6,8)}},before);
-    m.addLayer({id:'metro',type:'line',source:'metro',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','col'],'line-width':W(.8,2.6,5),'line-opacity':['interpolate',['linear'],['zoom'],9,.45,12,.9]}},before);
+    m.addLayer({id:'metro',type:'line',source:'metro',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','col'],'line-width':W(.8,2.6,5),'line-opacity':METROP}},before);
     m.addLayer({id:'metro-st',type:'circle',source:'metrost',minzoom:12.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],12.5,2,16,5],'circle-color':'#fff','circle-stroke-color':'#1E1E24','circle-stroke-width':1.2}},before);
     m.addLayer({id:'metro-st-label',type:'symbol',source:'metrost',minzoom:14,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':10,'text-offset':[0,.9],'text-anchor':'top','text-padding':6,'text-optional':true},paint:{'text-color':'#374151','text-halo-color':'#fff','text-halo-width':1.3}});
     metroShow();drawMap()}).catch(()=>{METRO=null})}
-function metroShow(){const m=MAP.ml;if(!m||!m.getLayer('metro'))return;const v=LAYERS.metro===false?'none':'visible';METROL.forEach(id=>m.setLayoutProperty(id,'visibility',v))}
+// while a day's route is on the map the city's whole network steps back, faint and without its stations, so the rides of the day
+// (drawn over it in their own colours) read like a directions view
+const METROP=['interpolate',['linear'],['zoom'],9,.45,12,.9];
+function metroQuiet(q){const m=MAP.ml;if(!m||!m.getLayer('metro')||MAP.mq===q)return;MAP.mq=q;
+  m.setPaintProperty('metro','line-opacity',q?.16:METROP);m.setPaintProperty('metro-case','line-opacity',q?.4:1);
+  ['metro-st','metro-st-label'].forEach(id=>m.setLayoutProperty(id,'visibility',q||LAYERS.metro===false?'none':'visible'))}
+function metroShow(){const m=MAP.ml;if(!m||!m.getLayer('metro'))return;MAP.mq=null;const v=LAYERS.metro===false?'none':'visible';METROL.forEach(id=>m.setLayoutProperty(id,'visibility',v))}
 // near a city with trains: what a ride and a pass cost there, one tap from the details
 const METRON={tokyo:'Tokyo',osaka:'Osaka',kyoto:'Kyoto',shanghai:'Shanghai',shenzhen:'Shenzhen',hongkong:'Hong Kong'};
 function metroCity(){if(!METRO||!METRO.ctr||MAP.z<10.5||LAYERS.metro===false)return null;const r=MAP.el.getBoundingClientRect(),[lon,lat]=unscr(r.width/2,r.height/2);
