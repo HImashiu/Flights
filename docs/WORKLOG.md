@@ -454,3 +454,6 @@ everything pending".
   select-and-copy as a fallback where the clipboard is refused). The copy toast no longer offers Undo: nothing changed.
 - Day timeline: a stop with no price said "free" (Tokyo Tower, Akihabara). It now says "no price yet"; "free" only when the
   price is 0.
+- Day timeline, train ticket on a phone: "Choose the t…" and "Shinkansen · reserve…" were cut. The placeholder is now
+  "Pick a train" and the ticket's status line may take two lines in the timeline.
+- Checked, not a problem: the phone header buttons draw at 36 px but already take a 44 px touch area (`pointer:coarse` rule).

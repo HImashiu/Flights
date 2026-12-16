@@ -842,6 +842,7 @@ a.chip{text-decoration:none;color:var(--ink)}
 .tkt.on .tkf{border-top:2px dashed rgba(255,255,255,.55);margin:0 14px;padding:11px 2px 13px}
 .tkt.on .tkf::before{left:-23px}.tkt.on .tkf::after{right:-23px}
 .tks{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:var(--fw-semibold)}
+.tlb .tks{white-space:normal;line-height:1.25}
 .tkp{margin-left:auto;font-size:var(--fs-15);font-weight:var(--fw-heavy);color:var(--tk);white-space:nowrap}.tkp small{font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);margin-left:2px}
 .tkt.on .tke small,.tkt.on .tkmid small,.tkt.on .tke b,.tkt.on .tkp,.tkt.on .tkp small,.tkt.on .tks{color:var(--bg)}
 .tkt.on .tkl i{background:linear-gradient(90deg,rgba(255,255,255,.8) 4px,transparent 4px) 0 0/8px 2px}
