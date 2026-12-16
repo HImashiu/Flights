@@ -3913,7 +3913,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='47bccf7c0fbe';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='5dee25455b0c';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4314,7 +4314,8 @@ function renderScrub(W){const n=tripDays();if(W!=null&&!(W>0))W=bodyW()-32;const
     L+=`<i class="sln" style="${st}"><span${cut?` style="left:${(oa-d)*CW}px;right:${(e-oz)*CW}px"`:''}>${esc(lb(c,(oz-oa+1)*CW-(cut?6:0)))}</span></i>`;
     Lh+=`<i class="sln" style="${st}"><span${cut?` style="left:${(a-d)*CW}px;right:${(e-z)*CW}px"`:''}>${esc(lb(c,cut?(z-a+1)*CW:(e-d+1)*CW))}</span></i>`;d=e+1}
    h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(5px ${(n-e2)*CW+5}px 5px ${(s-1)*CW+5}px round 10px)">${Lh}</div>`}
-  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div><div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div></div>`;
+  // the whole trip has no window to drag: one covering every day took every touch, so on a phone the strip could not be swiped sideways
+  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div>${UI.scope==='trip'?'':`<div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div>`}</div>`;
   return W?`<div class="svp" data-fw="${W}">${h}</div>`:h}
 function svpFix(){$$('.svp').forEach(vp=>{const k=vp.querySelector('.strk');if(!k)return;const n=tripDays(),CW=k.offsetWidth/n,[s,len]=scrubWin();
   let x=UI.sxl==null?0:UI.sxl;const o=k.offsetLeft-16,a=o+(s-1)*CW,b=o+(s-1+len)*CW+32,vw=vp.clientWidth;if(a<x||b>x+vw)x=len*CW>vw?a:(a+b)/2-vw/2;vp.scrollLeft=x;UI.sxl=vp.scrollLeft})}
@@ -5603,6 +5604,7 @@ function renderModal(){const k=UI.modal;let h='';
     <div class="sl">Share the trip</div>
     <div class="ilink">${ic('link',14)}<span>A link with the whole plan inside it</span><button class="sec sm" data-act="sharelink">Copy link</button></div>
     <div class="ilink">${ic('download',14)}<span>A file with everything, photos too</span><button class="sec sm" data-act="export">Save file</button><label class="sec sm" style="display:inline-flex;align-items:center;cursor:pointer">Open file<input type="file" accept=".json,application/json" class="hide" id="impf"></label></div>
+    <div class="ilink">${ic('cal',14)}<span>Each planned stop, for your calendar</span><button class="sec sm" data-act="icsplan">Calendar file</button></div>
     <div class="hint">${ic('info',13)}<span>${typeof SYNC!=='undefined'&&SYNC.on?(SYNC.ok===false?'Live sync is on, but the server can’t be reached right now: your changes are kept on this phone and sent when it’s back.':'Live sync is on: everyone’s changes reach the others within about 15 seconds. The link and the file still work as a backup.'):'Live sync between phones is ready but switched off until the backend is set up (see BACKEND.md in the repository). Until then, share with the link or the file: opening it merges the changes, newest edit wins.'}</span></div>`}
   else if(k==='install'){h=`<div style="display:flex;align-items:center;gap:var(--sp-3)"><span class="mi" style="background:var(--accent-soft);color:var(--accent-ink)">${ic('download',16)}</span><b style="font-size:var(--fs-15)">Install on this ${INST.ios?'iPhone':'phone'}</b><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
     <ol class="isteps">${INST.ios?`<li>Tap Share <span class="iglyph">${ic('share',15,2.2)}</span> in Safari’s bar at the bottom, or beside the address in Chrome.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>`:`<li>Opened from another app? Tap <b>⋮</b> at the top and choose <b>Open in Chrome</b>.</li><li>In Chrome, tap <b>⋮</b> at the top right, then <b>Install app</b> or <b>Add to home screen</b>.</li>`}<li>Open Trip from its icon: full screen, and it works offline.</li></ol>`}
@@ -7250,7 +7252,7 @@ function icsPlan(){const esc2=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).repl
       'LOCATION:'+esc2([i.addr||i.sub&&i.kind==='stay'&&i.sub,c&&c.name].filter(Boolean).join(', ')),...(i.lat!=null?['GEO:'+i.lat+';'+i.lon]:[]),
       'DESCRIPTION:'+esc2([i.sub,e?fmtN(e)+' '+(T.currency||'COP')+' each':'',i.link].filter(Boolean).join('\n')),'END:VEVENT'].join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//trip planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+esc2(T.name||'Trip'),...body,'END:VCALENDAR'].join('\r\n')}
-function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f===icsPlan?'trip-plan.ics':'booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f===icsPlan?'trip-plan.ics':'booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved '+a.download+' · open it to add it to your calendar')}
 
 // ---- my own limit: kept on this phone only; what would take me over it is marked for me ----
 const myMax=()=>+localStorage.getItem('mymax-'+ME)||0;
