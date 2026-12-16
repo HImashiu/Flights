@@ -459,3 +459,6 @@ everything pending".
 - Checked, not a problem: the phone header buttons draw at 36 px but already take a 44 px touch area (`pointer:coarse` rule).
 - Siji Minfu's note is about queues ("Branches queue 1-2 h at peak…"), not booking: the place card heads it "Queues" instead
   of "Book ahead", and it no longer makes a "Book …" to-do.
+- Sheet rows on a phone: an item's name stopped at about 12 letters ("Nanxiang S…", "HSBC Build…") because the budget
+  column beside it, empty on item rows, kept its 86 px. When that cell is empty the name now takes it ("10:50 Nanxiang
+  Steamed Bun Res…", "20:35 HSBC Building, the Bund"); group rows keep their budget bars.

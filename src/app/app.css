@@ -203,6 +203,7 @@ svg{display:block}
 .thd{display:grid;grid-template-columns:1fr 104px 88px;gap:8px;padding:8px 18px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);letter-spacing:.03em}
 .thd span:last-child{text-align:right}
 .tr{display:grid;grid-template-columns:1fr 104px 88px;gap:8px;align-items:center;padding:6px 18px;border-bottom:1px solid var(--bg-subtle);font-size:var(--fs-13);cursor:pointer}
+.tr>span:empty{display:none}.tr>.tn:has(+span:empty){grid-column:1/3}
 .tr:hover{background:#F9FAFB}
 .tn{display:flex;align-items:center;gap:6px;min-width:0}
 .tcar{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted);border:0;background:none;padding:0;cursor:pointer}
