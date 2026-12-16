@@ -477,3 +477,8 @@ everything pending".
   takes the kind and the price read on its page (Nanxiang: food, CNY 40 each), as when it is saved from Explore.
 - Search: a typo on the start of a longer word ranks below a typo on a whole word or a dish ("ramn" finds the ramen shops,
   not Rainbow Bridge first).
+- Positions for the added places: the Overpass run gave up (its three public servers answered 502 or nothing for an hour), so
+  `tools/guide/curate_nominatim.py` tries OpenStreetMap's Nominatim instead, inside a box around the city, keeping a result
+  only when its name matches. It placed Kogaryu (Amerikamura) and Gion Corner, both now on the map with a photo for Gion
+  Corner. Its two Xi'an hits were other branches of the same roujiamo chains and were not kept. 15 added places stay off the
+  map until a position is found: 4 in Chongqing, Omen Ginkakuji, 2 in Xi'an, 8 small restaurants in Zhangjiajie.

@@ -1041,8 +1041,11 @@
    "local": "甲賀流 本店",
    "k": "food",
    "a": "Amerikamura",
-   "ll": null,
-   "llsrc": null,
+   "ll": [
+    34.672254,
+    135.497702
+   ],
+   "llsrc": "https://www.openstreetmap.org/node/4618080892",
    "y": "Takoyaki shop in Amerikamura that Time Out lists among Osaka's best. A pack of ten with mayo and sauce is the standard order. Eat it hot at the stand.",
    "w": "any",
    "h": 0.5,
@@ -1418,8 +1421,11 @@
    "local": "ギオンコーナー",
    "k": "night",
    "a": "Gion",
-   "ll": null,
-   "llsrc": null,
+   "ll": [
+    35.001374,
+    135.775671
+   ],
+   "llsrc": "https://www.openstreetmap.org/node/11294530103",
    "y": "Hour-long sampler of tea ceremony, ikebana, bunraku, kyogen and maiko dance at the end of Hanamikoji. Shows at 18:00 and 19:00; closed on July 16.",
    "w": "eve",
    "h": 1,
@@ -1434,8 +1440,8 @@
    "trend": null,
    "book": null,
    "wt": null,
-   "img": null,
-   "ib": null
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/2014-08-17_Bunraku_demonstration_at_Kyoto_Gion_Corner.jpg/500px-2014-08-17_Bunraku_demonstration_at_Kyoto_Gion_Corner.jpg",
+   "ib": "tjabeljan"
   },
   {
    "grp": "night",
