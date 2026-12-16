@@ -137,7 +137,7 @@ each are in places.md.
 
 1. **On a phone, the Plan sheet covers the header**, so search can't be reached from Plan without closing it. Fixing it
    means changing the sheet's height or layout, which you asked me not to touch.
-2. **About PHOTOS_LEFT picks still have no photo**, mostly small restaurants and bars. Wikimedia Commons has nothing that
+2. **83 of the 379 picks still have no photo**, mostly small restaurants and bars. Wikimedia Commons has nothing that
    clearly shows them, and other photo sources would need a key. They show the kind's colour and icon.
 3. **The second gallery photo is sometimes blank** for a moment while it loads, with no placeholder.
 4. The phone header buttons are 36 px. That is not a problem: they already take a 44 px touch area.
