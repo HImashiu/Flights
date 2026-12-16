@@ -1294,8 +1294,9 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .ipin.tipx{border-radius:50%;border:0;background:var(--kc);color:var(--bg);width:24px;height:24px;margin:-12px 0 0 -12px;box-shadow:0 0 0 2px var(--bg),0 1px 5px rgba(16,24,40,.28)}
 .ipin.tipx.big{width:30px;height:30px;margin:-15px 0 0 -15px}
 /* with a day's route up, what is not on the day steps back */
-.ipin.dim,.phm.dim,.wpin.dim{opacity:.38;filter:saturate(.4)}.ipin.dim{width:16px;height:16px;margin:-8px 0 0 -8px}.ipin.dim svg{display:none}
-.ipin.dim:hover,.phm.dim:hover,.wpin.dim:hover{opacity:1;filter:none}
+/* the trip's own pins while Explore is open: smaller, in their full colour with their icon, never a faded dot */
+.ipin.dim{width:20px;height:20px;margin:-10px 0 0 -10px}.ipin.dim svg{width:11px;height:11px}
+.phm.dim,.wpin.dim{scale:.82}
 /* sights around, when zoomed into a city */
 .wpin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--bg);color:#0F766E;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px var(--bg),0 1px 5px rgba(16,24,40,.3);pointer-events:auto;cursor:pointer;z-index:2;transition:scale .16s}
 .wpin img{width:100%;height:100%;object-fit:cover;display:block}

@@ -502,3 +502,5 @@ everything pending".
   choice (on a day or voted = Must, else Want). The same place saved twice shows once, "Saved 2 times", with a button to keep
   one. Skips sync id by id (new test). Shared links fold into one line above the places when there are more than two.
 - Map: the tree pattern drawn over parks and woods when zoomed in (opaque grey-green circles) is gone; parks are plain green.
+- Map: the trip's own pins while Explore is open were faded, icon-less dots (a washed-out mauve circle); they are now small pins in
+  their full colour with their icon. Photo pins there are a little smaller instead of faded.
