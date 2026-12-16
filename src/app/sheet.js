@@ -10,7 +10,9 @@ function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,stat
 function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
   const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='night'?' a night':i.per==='total'?' total':''):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
-  return srow(level,{name:tm+i.title,sub:esc([sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
+  // a flat list across the trip (search, to price, to book, only mine) says which day each row is on
+  const dd=level===1&&dayOfItem(i),day=dd?fmtDay(dd,{weekday:'short',day:'numeric',month:'short'}):'';
+  return srow(level,{name:tm+i.title,sub:esc([day,sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
   {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
@@ -34,6 +36,7 @@ ${v==='T'?'<div class="thd tg"><span>TIME</span><span>WHAT</span><span>EACH</spa
 <div><div class="k">To price</div><b>${unpriced} item${unpriced===1?'':'s'}</b></div></div></div>`}
 function sheetFiltered(){const q=(UI.sq||'').toLowerCase();let its=T.items.filter(i=>!q||(i.title+' '+(i.sub||'')+' '+(cityById(i.city)||{name:''}).name).toLowerCase().includes(q));
   if(UI.sf==='un')its=its.filter(i=>inPlan(i)&&(i.price==null||i.price===''));if(UI.sf==='bk')its=its.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status));
+  const dk=i=>(dayOfItem(i)||999)*H1+(toMin(i.t)??H1);its=its.slice().sort((a,b)=>dk(a)-dk(b));
   return (UI.sf==='un'?gFillRow(its):'')+(its.length?its.map(i=>itemRow(i,1)).join(''):`<div class="empty">${ic('search',22)}<b>Nothing found</b>Try another word, or clear the filter.</div>`)}
 function wholeTripRow(){const te=tripEach();return srow(0,{name:'Whole trip',sub:(te.total>T.budget?fmtN(te.total-T.budget)+' over':fmtN(T.budget-te.total)+' left'),bar:tbar(te.total/T.budget*100,fmtK(T.budget),te.total>T.budget),each:fmtN(te.total),cls:'trip'})}
 // Place: the budget on top, then the route. A dot per city on one line, the flight or train between two cities as a chip with

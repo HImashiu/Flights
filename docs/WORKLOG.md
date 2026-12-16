@@ -462,3 +462,5 @@ everything pending".
 - Sheet rows on a phone: an item's name stopped at about 12 letters ("Nanxiang S…", "HSBC Build…") because the budget
   column beside it, empty on item rows, kept its 86 px. When that cell is empty the name now takes it ("10:50 Nanxiang
   Steamed Bun Res…", "20:35 HSBC Building, the Bund"); group rows keep their budget bars.
+- Sheet, flat lists ("to price", "to book", search, "Only mine"): rows came in the order they were saved, with a time and no
+  day ("10:50 Nanxiang…" before "09:00 Senso-ji"). They are now in trip order and each says its day ("Tue 15 Jun · …").
