@@ -449,3 +449,8 @@ everything pending".
 - Ideas, "Shared with the trip": a shared link with no picture showed a tall empty grey box (on the phone a rule for photo
   cards made it 16:8, so 20 links filled 20 screens). It is now a slim "Open on TikTok" bar that opens the link; about three
   cards fit on a phone screen instead of one.
+- Day, "Send this day": beside "Clear this day", the day as plain text for the group chat (each stop's time, name, length, its
+  price where it is paid, a Google Maps link), through the phone's share sheet, or copied on a computer (with the old
+  select-and-copy as a fallback where the clipboard is refused). The copy toast no longer offers Undo: nothing changed.
+- Day timeline: a stop with no price said "free" (Tokyo Tower, Akihabara). It now says "no price yet"; "free" only when the
+  price is 0.

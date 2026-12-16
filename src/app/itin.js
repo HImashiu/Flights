@@ -322,7 +322,22 @@ function dayHead(d,c){const ph=c&&!c.travel&&!c.open?cityPhoto(c):'',lbl=esc(day
 const TPLT=new Set(['Breakfast','One big sight','Coffee and a walk','Dinner','Morning sight','Lunch','Afternoon sight','Market or street','Night view']);
 const dayClearable=d=>T.items.filter(i=>dayOfItem(i)===d&&!isMove(i)&&i.kind!=='stay'&&i.kind!=='ride'&&!i.fixed);
 const tplBlank=i=>TPLT.has(i.title)&&i.lat==null&&!i.link&&i.price==null&&!i.note&&!(i.photos||[]).length&&!(i.comments||[]).length&&!i.grp;
-function clearB(d){return dayClearable(d).length?`<button class="ghostb dclr" data-act="clearday" data-d="${d}">${ic('x',13,2.4)}Clear this day</button>`:''}
+function clearB(d){const send=dayRunText(d).length?`<button class="ghostb" data-act="dsend" data-d="${d}">${ic('share',13,2.4)}Send this day</button>`:'',
+  clr=dayClearable(d).length?`<button class="ghostb" data-act="clearday" data-d="${d}">${ic('x',13,2.4)}Clear this day</button>`:'';
+  return send||clr?`<div class="dtools dclr">${send}${clr}</div>`:''}
+// a day as plain text for the group chat: each stop's time, name, length, price where it is paid, and a map link
+function dayRunText(d){return T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.kind!=='ride'&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t))}
+function dayText(d){const c=cityOnDay(d),L=dayRunText(d),out=[fmtDay(d,{weekday:'long',day:'numeric',month:'long'})+(c?' · '+c.name:'')];
+  for(const i of L){const pr=i.price!=null&&i.price!==''&&i.cur?dPriceTxt({v:+i.price,cur:i.cur})+(i.per==='night'?' a night':i.per==='total'?' in all':''):'';
+    out.push(i.t+'  '+i.title+(i.dur&&i.kind!=='stay'?' ('+durTxt(i.dur)+')':'')+(pr?' · '+pr:''));
+    if(i.lat!=null&&i.kind!=='flight'&&i.kind!=='train')out.push('      https://maps.google.com/?q='+(+i.lat).toFixed(5)+','+(+i.lon).toFixed(5))}
+  return out.join('\n')}
+async function daySend(d){const text=dayText(d);
+  try{if(navigator.share&&innerWidth<=820){await navigator.share({title:fmtDay(d),text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+  // where the clipboard API is refused (an embedded browser, an older phone), the old way: select a hidden text box and copy
+  if(!ok){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+  toast(ok?'Day copied: paste it in the chat':'Could not copy the day')}
 function agendaView(days){let h='<div class="agenda2">';
   for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const opts=its.filter(i=>i.grp&&!isChosen(i));
     const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const dt=new Date(D0().getTime()+(d-1)*864e5);
@@ -564,7 +579,7 @@ Object.assign(ACT,{
   cityx:t=>{const c=cityById(t.dataset.id);const s=cityStarts()[c.id];if(cityRemove(c,s,Math.max(1,c.nights))){render();toast('Removed '+c.name.split(' · ')[0]+' · its days are open',true)}},
   rjump:t=>{const r=$(`.rswp[data-rc="${t.dataset.id}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});r&&(r.classList.add('flash'),setTimeout(()=>r.classList.remove('flash'),900))},
   opencity:t=>{UI.day=cityStarts()[t.dataset.id];UI.scope='city';render()},
-  dspace:t=>daySpace(+t.dataset.d),dorder:t=>dayReorder(+t.dataset.d),
+  dspace:t=>daySpace(+t.dataset.d),dsend:t=>daySend(+t.dataset.d),dorder:t=>dayReorder(+t.dataset.d),
   putday:t=>{const i=T.items.find(x=>x.id===t.dataset.id);const d=+t.dataset.d;const c=cityOnDay(d);change(()=>{i.city=c.id;i.dOff=d-cityStarts()[c.id];if(!i.t)i.t=freeSlot(d,i.dur,i.id)},{text:'put '+i.title+' on Day '+d})},
   clearday:t=>{const d=+t.dataset.d,its=dayClearable(d);if(!its.length)return;const gone=new Set(its.filter(tplBlank)),kept=its.filter(i=>!gone.has(i));
     change(()=>{T.items=T.items.filter(i=>!gone.has(i));for(const i of kept){i.dOff=null;i.t=null}},{text:'cleared Day '+d});
