@@ -1,0 +1,1187 @@
+{
+ "city": "zhangjiajie",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "zhangjiajie-zhangjiajie-national-forest-park",
+   "c": "zhangjiajie",
+   "n": "Zhangjiajie National Forest Park",
+   "local": "张家界国家森林公园",
+   "k": "nature",
+   "a": "Wulingyuan",
+   "ll": [
+    29.3499204,
+    110.435151
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates|pageimages&pithumbsize=500&titles=Zhangjiajie National Forest Park",
+   "y": "The sandstone-pillar park behind the Avatar images, with Yuanjiajie, Golden Whip Stream, Huangshizhai and Tianzi Mountain. One 4-day pass covers all of them and the eco-buses; lifts are extra.",
+   "w": "am",
+   "h": 8,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "adult 4-day pass incl. eco-bus and insurance (other 2026 sources list 224-240); Bailong Elevator, cable cars and Ten-mile Gallery train are extra",
+   "cu": null,
+   "src": [
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm",
+    "https://chinasurvivalkit.com/blog/zhangjiajie-national-forest-park-tickets"
+   ],
+   "trend": null,
+   "book": "Real-name ticket: enter each traveller's passport details when booking; time-slot reservation needed for each entry (see https://chinasurvivalkit.com/blog/zhangjiajie-national-forest-park-tickets)",
+   "wt": "Zhangjiajie National Forest Park",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg/500px-1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+   "ib": "chensiyuan"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "zhangjiajie-yuanjiajie",
+   "c": "zhangjiajie",
+   "n": "Yuanjiajie and Hallelujah Mountain",
+   "local": "袁家界",
+   "k": "view",
+   "a": "Zhangjiajie National Forest Park",
+   "ll": [
+    29.3499204,
+    110.4351514
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Yuanjiajie Zhangjiajie",
+   "y": "Walk the viewing platforms to Nantian Yizhu, the pillar that inspired the floating mountains in Avatar, and the First Bridge Under Heaven, a natural stone arch over 300 m up.",
+   "w": "am",
+   "h": 3,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "included in the 4-day park pass; Bailong Elevator to reach it costs 65 extra",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm",
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg/500px-1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+   "ib": "chensiyuan"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "zhangjiajie-tianmen-mountain",
+   "c": "zhangjiajie",
+   "n": "Tianmen Mountain",
+   "local": "天门山",
+   "k": "nature",
+   "a": "Yongding, edge of city",
+   "ll": [
+    29.04988056,
+    110.47888889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates|pageimages&pithumbsize=500&titles=Tianmen Mountain",
+   "y": "Mountain above the city with the Tianmen Cave arch, the glass walkway on Coiling Dragon Cliff and a long escalator through the rock. Only Route C (express cable car) runs at the moment. Go early to beat the queues.",
+   "w": "am",
+   "h": 6,
+   "pr": 288,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html",
+   "pn": "adult, Route C combo: park entry, express cable car and escalators return; cave escalator 32 and forest cable car 25 extra",
+   "cu": null,
+   "src": [
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html",
+    "https://www.babagoeschina.com/tianmen-mountain-zhangjiajie/"
+   ],
+   "trend": null,
+   "book": "Real-name timed tickets; peak slots sell out a week or more ahead (https://www.babagoeschina.com/tianmen-mountain-zhangjiajie/)",
+   "wt": "Tianmen Mountain",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg/500px-Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "zhangjiajie-bailong-elevator",
+   "c": "zhangjiajie",
+   "n": "Bailong Elevator",
+   "local": "百龙天梯",
+   "k": "exp",
+   "a": "Zhangjiajie National Forest Park",
+   "ll": [
+    29.3515,
+    110.4615
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates|pageimages&pithumbsize=500&titles=Bailong Elevator",
+   "y": "Glass-sided lift bolted to a cliff that climbs about 330 m to Yuanjiajie in under two minutes. It saves the long climb; queues at midday can be an hour.",
+   "w": "am",
+   "h": 1,
+   "pr": 65,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "adult, one way (33 for ages 14-17 and 60+); not in the park pass",
+   "cu": null,
+   "src": [
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+    "https://chinasurvivalkit.com/blog/zhangjiajie-national-forest-park-tickets"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Bailong Elevator",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%E6%B9%96%E5%8D%97_%E5%BC%A0%E5%AE%B6%E7%95%8C_%E7%99%BE%E9%BE%99%E5%A4%A9%E6%A2%AF_-_panoramio.jpg/500px-%E6%B9%96%E5%8D%97_%E5%BC%A0%E5%AE%B6%E7%95%8C_%E7%99%BE%E9%BE%99%E5%A4%A9%E6%A2%AF_-_panoramio.jpg",
+   "ib": "Nyx Ning"
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "zhangjiajie-golden-whip-stream",
+   "c": "zhangjiajie",
+   "n": "Golden Whip Stream",
+   "local": "金鞭溪",
+   "k": "nature",
+   "a": "Zhangjiajie National Forest Park",
+   "ll": [
+    29.3338673,
+    110.4389038
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=金鞭溪 张家界",
+   "y": "Flat 7.5 km valley path between pillars, with streams and monkeys. A good way down from Yuanjiajie after the elevator ride up.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "included in the 4-day park pass",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg/500px-1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+   "ib": "chensiyuan"
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "zhangjiajie-tianzi-mountain",
+   "c": "zhangjiajie",
+   "n": "Tianzi Mountain",
+   "local": "天子山",
+   "k": "view",
+   "a": "Zhangjiajie National Forest Park",
+   "ll": [
+    29.3861983,
+    110.5007828
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=天子山索道 武陵源",
+   "y": "Highest point of the park at 1,262 m, with wide views over dense peak forest from the Yubi Peaks and Dianjiang Tai. Ride the cable car up and walk the ridge. Coordinates are the cable-car base.",
+   "w": "am",
+   "h": 3,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "included in the 4-day park pass; Tianzi cable car 72 one way extra",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm",
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tianzi Mountain",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/China_Tianzi_Gebirge.JPG/500px-China_Tianzi_Gebirge.JPG",
+   "ib": "Jörg Radestock"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "zhangjiajie-zhangjiajie-grand-canyon-glass-bridge",
+   "c": "zhangjiajie",
+   "n": "Grand Canyon Glass Bridge",
+   "local": "张家界大峡谷玻璃桥",
+   "k": "exp",
+   "a": "Cili County",
+   "ll": [
+    29.3990486,
+    110.6979883
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=张家界大峡谷玻璃桥",
+   "y": "A 430 m glass-floored bridge about 300 m above the gorge, with the canyon walk below it. Shoe covers are free in the park. Plan a half day; it is 1-1.5 h from Wulingyuan.",
+   "w": "am",
+   "h": 4,
+   "pr": 178,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/grand-canyon.htm",
+   "pn": "adult Line B: canyon plus glass bridge (canyon only is 53)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/grand-canyon.htm"
+   ],
+   "trend": null,
+   "book": "Book online about 3 days ahead April to October; open 08:00-16:00",
+   "wt": "Zhangjiajie Glass Bridge",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/ZhangjiajieGlassByHighestBridges.jpg/500px-ZhangjiajieGlassByHighestBridges.jpg",
+   "ib": "HighestBridges"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "zhangjiajie-tianmen-cave-heaven-s-gate",
+   "c": "zhangjiajie",
+   "n": "Tianmen Cave (Heaven's Gate)",
+   "local": "天门洞",
+   "k": "sight",
+   "a": "Tianmen Mountain",
+   "ll": [
+    29.0513631,
+    110.4827374
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=天门洞 张家界",
+   "y": "Natural arch 131 m high. Climb the 999 steps up to it (free) or take the escalator beside them (32). Reached by the Route C express cable car.",
+   "w": "am",
+   "h": 1,
+   "pr": 288,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html",
+   "pn": "included in the Tianmen Mountain Route C ticket; cave escalator 32 extra",
+   "cu": null,
+   "src": [
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg/500px-Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "zhangjiajie-yellow-stone-village-huangshizhai",
+   "c": "zhangjiajie",
+   "n": "Yellow Stone Village (Huangshizhai)",
+   "local": "黄石寨",
+   "k": "view",
+   "a": "Zhangjiajie National Forest Park",
+   "ll": [
+    29.3327396,
+    110.4256285
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=黄石寨 张家界",
+   "y": "Flat-topped plateau with a circular path and one of the broadest views in the park. Quieter than Yuanjiajie. Go up by cable car (65 one way) and walk down the 3,800 steps, or reverse.",
+   "w": "am",
+   "h": 3,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "included in the 4-day park pass; Huangshizhai cable car 65 one way extra",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm",
+    "https://chinasurvivalkit.com/blog/zhangjiajie-national-forest-park-tickets"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "zhangjiajie-tianmen-mountain-glass-skywalk",
+   "c": "zhangjiajie",
+   "n": "Tianmen Mountain Glass Skywalk",
+   "local": "天门山玻璃栈道",
+   "k": "exp",
+   "a": "Tianmen Mountain",
+   "ll": [
+    29.04988056,
+    110.47888889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates|pageimages&pithumbsize=500&titles=Tianmen Mountain",
+   "y": "Glass-floored path on Coiling Dragon Cliff along the summit loop. The glass sections are short and a solid path runs beside them. Fabric shoe covers cost 5 at the entrance. Coordinates are the mountain.",
+   "w": "am",
+   "h": 1,
+   "pr": 288,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/tianmen-mountain/visiting-routes.html",
+   "pn": "included in the Tianmen Mountain Route C ticket; shoe covers 5-10 extra",
+   "cu": null,
+   "src": [
+    "https://www.babagoeschina.com/tianmen-mountain-zhangjiajie/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg/500px-Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "zhangjiajie-ten-mile-gallery-shili-huahang",
+   "c": "zhangjiajie",
+   "n": "Ten-mile Gallery",
+   "local": "十里画廊",
+   "k": "nature",
+   "a": "Suoxi Valley",
+   "ll": [
+    29.3669801,
+    110.482754
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=十里画廊 张家界",
+   "y": "Easy valley with rows of pillars shaped like figures. Walk it or take the small train (38 one way); good for an easy day after the climbs.",
+   "w": "pm",
+   "h": 2,
+   "pr": 38,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "Ten-mile Gallery train, one way (19 reduced); walking is covered by the park pass",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm",
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "zhangjiajie-baofeng-lake",
+   "c": "zhangjiajie",
+   "n": "Baofeng Lake",
+   "local": "宝峰湖",
+   "k": "nature",
+   "a": "Suoxi Valley",
+   "ll": [
+    29.32252778,
+    110.55280556
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates|pageimages&pithumbsize=500&titles=Baofeng Lake",
+   "y": "Reservoir under steep pillars with a 30-minute boat ride and a waterfall that runs hardest around 10:00 and 14:00. Separate ticket from the park pass.",
+   "w": "am",
+   "h": 2,
+   "pr": 110,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/baofeng-lake.htm",
+   "pn": "adult; covers entry, boat and round-trip eco-bus; not in the park pass",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/baofeng-lake.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Baofeng Lake",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg/500px-%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg",
+   "ib": "欧治"
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Yangjiajie",
+   "local": "杨家界",
+   "k": "nature",
+   "a": "Zhangjiajie National Forest Park",
+   "ll": [
+    29.3561168,
+    110.3916198
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=杨家界 武陵源",
+   "y": "Northwest corner of the park with fewer visitors. Take the cable car up (76) for the Tianbo Mansion and the long ridge path, and add a half day if you have the time.",
+   "w": "am",
+   "h": 3,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "included in the 4-day park pass; Yangjiajie cable car 76 one way extra",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm",
+    "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "zhangjiajie-dianjiang-tai",
+   "c": "zhangjiajie",
+   "n": "Dianjiang Tai",
+   "local": "点将台",
+   "k": "view",
+   "a": "Tianzi Mountain",
+   "ll": null,
+   "llsrc": null,
+   "y": "Viewing platform on Tianzi Mountain over a packed field of pillars. Reached on the ridge walk from the Tianzi cable car, so it adds little time.",
+   "w": "am",
+   "h": 1,
+   "pr": 239,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "included in the 4-day park pass",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "zhangjiajie-helong-park",
+   "c": "zhangjiajie",
+   "n": "Helong Park",
+   "local": "贺龙公园",
+   "k": "sight",
+   "a": "Tianzi Mountain base",
+   "ll": [
+    29.3837863,
+    110.4898337
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=贺龙公园 武陵源",
+   "y": "Bronze statue of Marshal He Long below Tianzi Mountain with a small museum. Short stop on the way to or from the Tianzi cable car.",
+   "w": "any",
+   "h": 0.75,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/hunan/zhangjiajie/wulingyuan.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "zhangjiajie-xibu-street-food",
+   "c": "zhangjiajie",
+   "n": "Xibu Street",
+   "local": "溪布街",
+   "k": "food",
+   "a": "Wulingyuan",
+   "ll": [
+    29.3472446,
+    110.5525113
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=溪布街 张家界",
+   "y": "Wulingyuan's pedestrian street, the usual base for dinner after a park day. Try Changsha stinky tofu and Wugang sauced duck at stalls, or sit down for sanxiaguo. Sit-down meals cost more than elsewhere.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Hunan snacks and Tujia dishes",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Tangshifu Xiangxi Specialty Restaurant",
+   "local": "唐师傅湘西名菜馆",
+   "k": "food",
+   "a": "Wulingyuan, Wuling Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Dependable sit-down place for sanxiaguo (the three-in-one spicy pot), Tujia bacon and Xiangxi stewed duck in Wulingyuan.",
+   "w": "eve",
+   "h": 1.25,
+   "pr": 70,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "pn": "per person, typical",
+   "cu": "Xiangxi / Tujia",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Suoxi Mountain Village",
+   "local": "索溪山寨",
+   "k": "food",
+   "a": "Wulingyuan, Jundi Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Large Xiangxi folk restaurant and food-culture museum: waxed meat rice, stewed chicken with black fungus and fresh stone-mill tofu.",
+   "w": "eve",
+   "h": 1.25,
+   "pr": 73,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "pn": "per person, typical (other guide: 70-90)",
+   "cu": "Xiangxi / Tujia",
+   "src": [
+    "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "zhangjiajie-gongpopo-tujia-kitchen",
+   "c": "zhangjiajie",
+   "n": "Gongpopo Tujia Kitchen",
+   "local": "龚婆婆土厨",
+   "k": "food",
+   "a": "Yongding, near Tianmen cable car",
+   "ll": null,
+   "llsrc": null,
+   "y": "Home-style Tujia dishes: sanxiaguo, stewed pig's feet and egg scrambled with pickled vegetables. Handy before or after Tianmen Mountain.",
+   "w": "any",
+   "h": 1.25,
+   "pr": 51,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "pn": "per person, typical",
+   "cu": "Tujia home cooking",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Zhaisao Dangjia",
+   "local": "寨嫂当家",
+   "k": "food",
+   "a": "Yongding, Xingmin Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Downtown Tujia restaurant for stir-fried pork, sanxiaguo and crock chicken, useful on the Tianmen / city side.",
+   "w": "eve",
+   "h": 1.25,
+   "pr": 49,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "pn": "per person, typical",
+   "cu": "Tujia home cooking",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Nanmenkou Food Street",
+   "local": "南门口",
+   "k": "food",
+   "a": "Yongding, Huilong Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Downtown street for Changsha- and Yueyang-style barbecue, Xinjiang skewers and Hunan snacks, busiest in the evening.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Hunan street food, barbecue",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Liulongzi Noodle Shop",
+   "local": "刘聋子粉馆",
+   "k": "food",
+   "a": "Yongding, pedestrian street",
+   "ll": null,
+   "llsrc": null,
+   "y": "Local rice-noodle shop on the downtown pedestrian street; a cheap breakfast bowl before heading out.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "pn": "per person, typical 10-20",
+   "cu": "Rice noodles",
+   "src": [
+    "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "zhangjiajie-yipinxiang-rice-noodles-guanli-road",
+   "c": "zhangjiajie",
+   "n": "Yipinxiang Rice Noodles",
+   "local": "一品香米粉",
+   "k": "food",
+   "a": "Guanli Road, Tianmen cable car road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Rice-noodle shop on the road to the Tianmen cable car, easy before an early start on the mountain.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 13,
+   "pc": "CNY",
+   "ps": null,
+   "pn": null,
+   "cu": "Rice noodles",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Zhunaoke Cold Noodles",
+   "local": "猪脑壳凉面",
+   "k": "food",
+   "a": "Wulingyuan, Wuling Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Cold noodles in chilli oil, a quick cheap lunch in Wulingyuan.",
+   "w": "any",
+   "h": 0.5,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "pn": "per person, typical 15-25",
+   "cu": "Cold noodles",
+   "src": [
+    "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": "zhangjiajie-rong-er-jia-xiaochao-guan",
+   "c": "zhangjiajie",
+   "n": "Rong'er Jia Xiaochao Guan",
+   "local": "容儿家小炒馆",
+   "k": "food",
+   "a": "Yongding, Nanzhuang Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Downtown Hunan stir-fry restaurant for plain home dishes at low prices.",
+   "w": "eve",
+   "h": 1,
+   "pr": 35,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "pn": "per person, typical 30-40",
+   "cu": "Hunan stir-fry",
+   "src": [
+    "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Zhaizili Bobo Cai",
+   "local": "寨子里的钵钵菜",
+   "k": "food",
+   "a": "Wulingyuan, Jundi Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Wulingyuan restaurant serving local dishes cooked and served in clay pots.",
+   "w": "eve",
+   "h": 1,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "pn": "per person, typical 40-60",
+   "cu": "Tujia / clay-pot dishes",
+   "src": [
+    "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Maoshi Specialty Restaurant",
+   "local": "毛氏小馆·特色菜",
+   "k": "food",
+   "a": "Wulingyuan, Weiyang Road",
+   "ll": null,
+   "llsrc": null,
+   "y": "Hunan restaurant known for braised pork belly and Xiangxi grilled fish.",
+   "w": "eve",
+   "h": 1,
+   "pr": 59,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "pn": "per person, typical",
+   "cu": "Hunan",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "zhangjiajie-tianmen-fox-fairy-show",
+   "c": "zhangjiajie",
+   "n": "Tianmen Fox Fairy Show",
+   "local": "天门狐仙秀",
+   "k": "night",
+   "a": "Below Tianmen Mountain",
+   "ll": [
+    29.0689899,
+    110.4714078
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Tianmen Fox Fairy Show Zhangjiajie",
+   "y": "Outdoor musical, about 80 minutes, with the cliffs as backdrop; runs mid-March to mid-December. A free shuttle leaves the cable-car lower station at 19:30; a taxi from the city costs 20-30.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 178,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/tianmen-fox-fairy-show.htm",
+   "pn": "cheapest seats (A and B); VIP 198, 288, 398",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/tianmen-fox-fairy-show.htm"
+   ],
+   "trend": null,
+   "book": "Official WeChat account in April-October; sells out on weekends and holidays (see the travelchinaguide page)",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "zhangjiajie-zhangjiajie-charming-xiangxi-show",
+   "c": "zhangjiajie",
+   "n": "Charming Xiangxi Show",
+   "local": "魅力湘西",
+   "k": "night",
+   "a": "Wulingyuan",
+   "ll": null,
+   "llsrc": null,
+   "y": "Indoor-outdoor show of Xiangxi Tujia and Miao songs and customs. Runs year-round at 19:30 and the only evening show open outside the Fox Fairy season.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 168,
+   "pc": "CNY",
+   "ps": "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/",
+   "pn": "cheapest standard seat; VIP 198, 228",
+   "cu": null,
+   "src": [
+    "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Fenghuang night boat",
+   "local": "凤凰古城夜游",
+   "k": "night",
+   "a": "Fenghuang Ancient Town",
+   "ll": [
+    27.9508643,
+    109.5997834
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=凤凰古城",
+   "y": "Boat along the Tuo River past the lit stilt houses. Needs an evening in Fenghuang; the last train to Zhangjiajie West leaves at 21:22, which is tight after dusk.",
+   "w": "night",
+   "h": 1,
+   "pr": 60,
+   "pc": "CNY",
+   "ps": "https://www.babagoeschina.com/fenghuang-ancient-town/",
+   "pn": "boat on its own, 60-85 depending on operator",
+   "cu": null,
+   "src": [
+    "https://www.babagoeschina.com/fenghuang-ancient-town/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "zhangjiajie-hourong-street",
+   "c": "zhangjiajie",
+   "n": "Hourong Street night market",
+   "local": "后溶街",
+   "k": "night",
+   "a": "Yongding",
+   "ll": [
+    29.1337855,
+    110.4721856
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=后溶街 张家界",
+   "y": "Downtown night market with over 100 vendors: roujiamo, Sichuan bingfen and northeastern sauced meat. The easy option in the city if you are not in Wulingyuan.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "zhangjiajie-dayong-ancient-city",
+   "c": "zhangjiajie",
+   "n": "Dayong Ancient City",
+   "local": "大庸古城",
+   "k": "night",
+   "a": "Yongding",
+   "ll": [
+    29.1227164,
+    110.4805799
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=大庸古城 张家界",
+   "y": "Rebuilt old town by the river, reopened 10 July 2026. The Encounter Dayong show closed in 2024 and no return has been announced; treat it as an evening stroll.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": null,
+   "c": "zhangjiajie",
+   "n": "Xibu Street evening",
+   "local": "溪布街夜晚",
+   "k": "night",
+   "a": "Wulingyuan",
+   "ll": [
+    29.3472446,
+    110.5525113
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=溪布街 张家界",
+   "y": "After dark the pedestrian street fills with bars, snack stalls and live music, within walking distance of most Wulingyuan hotels.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "zhangjiajie-huanglong-cave",
+   "c": "zhangjiajie",
+   "n": "Huanglong Cave (Yellow Dragon Cave)",
+   "local": "黄龙洞",
+   "k": "nature",
+   "a": "Wulingyuan, Suoxi Valley",
+   "ll": [
+    29.26666667,
+    110.36666667
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates|pageimages&pithumbsize=500&titles=Huanglong Cave",
+   "y": "Large limestone cave with an underground river boat, lit formations and a big stalagmite chamber at a constant 16 C. Budget 2-2.5 hours. Separate ticket from the park pass.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 121,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/yellow-dragon-cave-zhangjiajie/",
+   "pn": "adult bundle: cave 60, boat 36, audio guide 25",
+   "cu": null,
+   "src": [
+    "https://chinafortravelers.com/guides/yellow-dragon-cave-zhangjiajie/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Huanglong Cave",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Huanglongdong.JPG/500px-Huanglongdong.JPG",
+   "ib": "Brookqi"
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "zhangjiajie-fenghuang-ancient-town",
+   "c": "zhangjiajie",
+   "n": "Fenghuang Ancient Town",
+   "local": "凤凰古城",
+   "k": "gem",
+   "a": "Fenghuang, western Hunan",
+   "ll": [
+    27.9508643,
+    109.5997834
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=凤凰古城",
+   "y": "Stilt-house river town about an hour by high-speed train from Zhangjiajie West. A day trip works but you see it before the lights; one night there is better. Walking the town is free.",
+   "w": "any",
+   "h": 6,
+   "pr": 128,
+   "pc": "CNY",
+   "ps": "https://www.babagoeschina.com/fenghuang-ancient-town/",
+   "pn": "combo ticket for the town's heritage sites, 2 days (128-148); train 75-93 each way",
+   "cu": null,
+   "src": [
+    "https://www.babagoeschina.com/fenghuang-ancient-town/",
+    "https://www.travelchinaguide.com/cityguides/zhangjiajie-to-fenghuang.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Fenghuang County",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Fenghuang_hunan.jpg/500px-Fenghuang_hunan.jpg",
+   "ib": "Vera & Jean-Christophe"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "zhangjiajie-tianzi-mountain-cableway",
+   "pr": 72,
+   "pc": "CNY",
+   "ps": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "pn": "adult, one way (36 for ages 14-17 and 60+); round trip 144; not in the park pass"
+  }
+ ],
+ "drop": [
+  {
+   "id": "zhangjiajie-east-gate-tower",
+   "why": "minor gate tower in the old town, low value for a short stay"
+  },
+  {
+   "id": "zhangjiajie-former-home-of-shen-congwen",
+   "why": "belongs to the writer's home town Fenghuang, not the city; covered by the Fenghuang combo ticket"
+  },
+  {
+   "id": "zhangjiajie-wanshou-temple",
+   "why": "minor temple"
+  },
+  {
+   "id": "zhangjiajie-gucheng-museum",
+   "why": "minor local museum"
+  },
+  {
+   "id": "zhangjiajie-queen-of-heaven-temple",
+   "why": "minor temple, no reason to detour"
+  },
+  {
+   "id": "zhangjiajie-puguang-chan-temple",
+   "why": "obscure city temple"
+  },
+  {
+   "id": "zhangjiajie-tujia-folk-customs-park",
+   "why": "small city park, weak against the park and shows"
+  },
+  {
+   "id": "zhangjiajie-zhangjiajie-museum",
+   "why": "minor museum"
+  },
+  {
+   "id": "zhangjiajie-zhangjiajie-world-geopark-museum",
+   "why": "minor museum; the landscape itself is the lesson"
+  },
+  {
+   "id": "zhangjiajie-zhangjiajie-romance-park",
+   "why": "theme park show, redundant with Charming Xiangxi and Fox Fairy"
+  },
+  {
+   "id": "zhangjiajie-red-stone-forest-national-geopark",
+   "why": "far from the city; poor use of a 3-night stay"
+  },
+  {
+   "id": "zhangjiajie-the-garden-grille-bar",
+   "why": "hotel grill, not a local food stop"
+  },
+  {
+   "id": "zhangjiajie-shuyi-shaoxiancao-railway-station-branch",
+   "why": "chain dessert shop"
+  },
+  {
+   "id": "zhangjiajie-zui-xiangqin-private-kitchen-wulingyuan",
+   "why": "no price or source; Tangshifu and Suoxi cover Wulingyuan"
+  },
+  {
+   "id": "zhangjiajie-zhengxin-chicken-steak",
+   "why": "generic fast food"
+  },
+  {
+   "id": "zhangjiajie-72-wonder-tower",
+   "why": "no reliable current information"
+  },
+  {
+   "id": "zhangjiajie-wulingyuan",
+   "why": "duplicate of Zhangjiajie National Forest Park"
+  },
+  {
+   "id": "zhangjiajie-avatar-hallelujah-mountain",
+   "why": "duplicate of Yuanjiajie"
+  },
+  {
+   "id": "zhangjiajie-yuhuangdong-grottoes",
+   "why": "outside the city and obscure"
+  },
+  {
+   "id": "zhangjiajie-tianmenshan-temple",
+   "why": "minor temple"
+  },
+  {
+   "id": "zhangjiajie-zhangjiajie-unesco-global-geopark",
+   "why": "generic area, not a place"
+  },
+  {
+   "id": "zhangjiajie-tianmen-mountain-cable-car",
+   "why": "duplicate; main cable car is closed for rebuilding, only Route C runs"
+  },
+  {
+   "id": "zhangjiajie-tianzi-mountain-cableway",
+   "why": "lift, covered under Tianzi Mountain (price kept as a price fix)"
+  },
+  {
+   "id": "zhangjiajie-qixing-mountain-via-ferrata",
+   "why": "niche, no price or source"
+  },
+  {
+   "id": "zhangjiajie-sky-farmland",
+   "why": "secondary spot with no information"
+  },
+  {
+   "id": "zhangjiajie-zhangjiajie-grand-canyon",
+   "why": "duplicate of Grand Canyon Glass Bridge; its 259 CNY price looked wrong"
+  }
+ ],
+ "notes": [
+  "PARK TICKET: the Zhangjiajie National Forest Park (Wulingyuan) adult pass is 239 CNY on chinadiscovery (240 on chinasurvivalkit, 227 on Klook, 224 on travelchinaguide; guides disagree by a few yuan). It is valid 4 consecutive days from the first scan, allows multiple entries, and includes the eco-buses and insurance. Entrance-only without the bus is 165-168. Re-entry needs a time slot and station reservation each time. It does NOT cover Baofeng Lake (110) or Huanglong Cave (121), which are sold separately.",
+  "EXTRAS (adult, one way): Bailong Elevator 65, Tianzi cable car 72, Yangjiajie cable car 76, Huangshizhai cable car 65 (round trips are double), Ten-mile Gallery train 38. Resellers sell a 'one ride on each of 3 cable cars plus elevator' bundle at 238 and an unlimited-ride version at 298. Those are separate from the 239 pass.",
+  "577 CNY ON TRIP.COM: I could not open that listing. It matches a bundle titled '4-day ticket + unlimited rides on the cableway and ladder within 4 days + eco-friendly car + insurance'. 239 (pass) + 298 (unlimited lifts) = 537, so 577 is most likely that bundle plus a reseller markup of about 40. If you only ride each lift once the 238 bundle (239 + 238 = 477) or buying the lifts one by one is cheaper. Check what is included before paying: a Klook package is described as '4-day ticket + four rides on the three cable cars and Bailong Elevator'.",
+  "TIANMEN MOUNTAIN IS DISRUPTED: the main cable car (upper section closed since November 2025, lower section stopped 13 October 2026) is out of service and only Route C (express cable car plus escalators) is sold, at 288 CNY. No reopening date was published; a lower-station rebuild is scheduled for the second half of 2027. June-July 2027 may still be Route C only. The old 278 CNY in the list is out of date.",
+  "WRONG PRICES IN THE LIST: 'Tianzi Mountain' 72 is the cable car, not entry (entry is the park pass). 'Zhangjiajie Grand Canyon' 259 looks wrong; real tickets are 53 (canyon only) or 178 (canyon plus glass bridge). 'Baofeng Lake' 48 is old; it is 110 now (includes boat and bus). 'Tianmen Mountain' 278 is now 288. National Forest Park 227 is 239 on most current pages.",
+  "FENGHUANG DAY TRIP: realistic but not ideal. Trains run Zhangjiajie West to Fenghuang Gucheng, 51-71 minutes, 75-93 CNY second class, first train 07:12, last back at 21:22 (about 20 trains a day); then a 7 CNY bus into town (20 min). You see the town before the lights come on; staying one night is better. It would cost one of your 3 nights' days.",
+  "Restaurant coordinates were not found in OpenStreetMap, so the restaurants have ll null and will not appear on the map; only Xibu Street and Hourong Street have coordinates (Hourong is the neighbourhood centre). Charming Xiangxi and Dianjiang Tai also have no coordinates. Tianzi Mountain's point is the cable-car base (Wikipedia's own point for the mountain looked wrong).",
+  "Prices for Helong Park, Dayong Ancient City and Hourong Street were not verified on a page, so they are left empty (the list shows 0 for the first two). The Tianmen Fox Fairy and Charming Xiangxi are the evening shows; Fox Fairy runs mid-March to mid-December. Sit-down meals on Xibu Street run higher than the downtown places.",
+  "Only 2 gems and 3 shops are ranked: I could not source more lesser-known places with prices, and did not pad the list. Shop picks are not included because no reliable page for any shopping place in Zhangjiajie was found.",
+  "FOOD to look for: sanxiaguo (三下锅, mixed spicy pot, from about 60), Tujia cured pork (腊肉, from 38), yan'er stewed chicken (岩耳炖鸡), blood tofu (血豆腐, from 28), sour fried fish (酸酢鱼). Dish prices from https://chinadiscovery.com/hunan/zhangjiajie/food.html; they may not be per person."
+ ]
+}

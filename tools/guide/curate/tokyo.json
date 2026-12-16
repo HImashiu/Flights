@@ -1,0 +1,1443 @@
+{
+ "city": "tokyo",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "tokyo-senso-ji",
+   "c": "tokyo",
+   "n": "Senso-ji",
+   "local": "浅草寺",
+   "k": "temple",
+   "a": "Asakusa",
+   "ll": [
+    35.71472,
+    139.79675
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Sensō-ji",
+   "y": "Tokyo's oldest temple, reached through the Kaminarimon gate and the Nakamise snack street. The grounds are free at all hours; go before 8 am or after dark to avoid the crowds.",
+   "w": "am",
+   "h": 2,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free (temple grounds)",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Sensō-ji",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sensoji_2023.jpg/500px-Sensoji_2023.jpg",
+   "ib": "Akonnchiroll"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "tokyo-shibuya-sky",
+   "c": "tokyo",
+   "n": "Shibuya Sky",
+   "local": "渋谷スカイ",
+   "k": "view",
+   "a": "Shibuya",
+   "ll": [
+    35.65806,
+    139.70139
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Shibuya_Scramble_Square",
+   "y": "Open-air rooftop deck about 230 m up with a 360-degree view and the Shibuya scramble below. Book the sunset slot ahead; afternoon tickets after 15:00 cost more.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 2700,
+   "pc": "JPY",
+   "ps": "https://www.gotokyo.org/en/spot/1749/index.html",
+   "pn": "adult, online, entry before 15:00 (3,400 from 15:00; 3,000 at the counter)",
+   "cu": null,
+   "src": [
+    "https://tokyocheapo.com/place/shibuya-sky",
+    "https://www.gotokyo.org/en/spot/1749/index.html"
+   ],
+   "trend": "Often named among Tokyo's best photo views: https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html",
+   "book": "Book online days to weeks ahead for sunset slots: https://www.shibuya-scramble-square.com/sky/",
+   "wt": "Shibuya Scramble Square",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/SHIBUYA_SCRAMBLE_SQUARE_East_Tower.jpg/500px-SHIBUYA_SCRAMBLE_SQUARE_East_Tower.jpg",
+   "ib": "Sakura Torch"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "tokyo-shibuya-crossing",
+   "c": "tokyo",
+   "n": "Shibuya Crossing",
+   "local": "渋谷スクランブル交差点",
+   "k": "sight",
+   "a": "Shibuya",
+   "ll": [
+    35.6595,
+    139.70056
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Shibuya_Crossing",
+   "y": "The scramble where several hundred people cross at once. Watch from the Starbucks above the station, Shibuya Sky or Shibuya Hikarie, then walk through it once at night.",
+   "w": "eve",
+   "h": 0.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": "Listed as a default Instagram backdrop: https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html",
+   "book": null,
+   "wt": "Shibuya Crossing",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/500px-Shibuya_Crossing%2C_Aerial.jpg",
+   "ib": "David Kernan"
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "tokyo-meiji-jingu",
+   "c": "tokyo",
+   "n": "Meiji Jingu",
+   "local": "明治神宮",
+   "k": "temple",
+   "a": "Harajuku",
+   "ll": [
+    35.67611,
+    139.69917
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Meiji_Shrine",
+   "y": "Shinto shrine inside a planted forest of about 100,000 trees, a ten-minute walk from Harajuku. Go in the morning when the gravel avenues are quiet; weddings often pass through.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "shrine free (Inner Garden has a separate fee)",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Meiji Shrine",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Meiji_Jingu_2023-3.jpg/500px-Meiji_Jingu_2023-3.jpg",
+   "ib": "Akonnchiroll"
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "tokyo-teamlab-planets",
+   "c": "tokyo",
+   "n": "teamLab Planets",
+   "local": "チームラボプラネッツ",
+   "k": "exp",
+   "a": "Toyosu",
+   "ll": [
+    35.6492,
+    139.7897
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/TeamLab_Planets_TOKYO_DMM.com",
+   "y": "Walk barefoot through knee-deep water, mirrored rooms and a floating flower garden. Wear shorts you can roll up and book the earliest slots; it takes about two hours.",
+   "w": "am",
+   "h": 2,
+   "pr": 3600,
+   "pc": "JPY",
+   "ps": "https://www.teamlab.art/nl/faq/planets/",
+   "pn": "adult, from price; varies by date and time slot",
+   "cu": null,
+   "src": [
+    "https://www.teamlab.art/en/e/planets/"
+   ],
+   "trend": "Recommended as a photo spot in: https://www.timeout.com/tokyo/things-to-do/the-top-10-places-to-instagram-in-tokyo",
+   "book": "Timed tickets sell out; book 2-4 weeks ahead for peak days: https://www.teamlab.art/en/e/planets/",
+   "wt": "TeamLab Planets TOKYO DMM.com",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "tokyo-teamlab-borderless",
+   "c": "tokyo",
+   "n": "teamLab Borderless",
+   "local": "チームラボボーダレス",
+   "k": "exp",
+   "a": "Azabudai Hills",
+   "ll": [
+    35.66056,
+    139.74028
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Azabudai_Hills",
+   "y": "Rooms of projected art that move between walls and visitors, in Azabudai Hills. Plan about two to three hours with no fixed route, and wear dark clothes.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 3600,
+   "pc": "JPY",
+   "ps": "https://www.teamlab.art/en/faq/tokyo/",
+   "pn": "adult, from price; varies by date and time slot",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/spot/1693/"
+   ],
+   "trend": null,
+   "book": "Book timed tickets ahead: https://www.teamlab.art/en/e/borderless/",
+   "wt": "Azabudai Hills",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Azabudai_Hills_%28Garden_Plaza_B%2C_towers%2C_and_sign%3B_2025-11-06%29.jpg/500px-Azabudai_Hills_%28Garden_Plaza_B%2C_towers%2C_and_sign%3B_2025-11-06%29.jpg",
+   "ib": "William L. McGough"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "tokyo-tokyo-skytree",
+   "c": "tokyo",
+   "n": "Tokyo Skytree",
+   "local": "東京スカイツリー",
+   "k": "view",
+   "a": "Oshiage",
+   "ll": [
+    35.7101,
+    139.8107
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
+   "y": "634 m tower with decks at 350 m and 450 m. Go for sunset to see the city turn from daylight to lights; the Tembo Galleria ramp adds the top section.",
+   "w": "eve",
+   "h": 2,
+   "pr": 2100,
+   "pc": "JPY",
+   "ps": "https://tokyocheapo.com/entertainment/sightseeing/tokyo-skytree/",
+   "pn": "adult, Tembo Deck 350 m, weekday, advance ticket (weekend 2,300; Galleria combo 3,100)",
+   "cu": null,
+   "src": [
+    "https://tokyocheapo.com/place/tokyo-skytree/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tokyo Skytree",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Tokyo_Skytree_2014_%E2%85%A2.jpg/500px-Tokyo_Skytree_2014_%E2%85%A2.jpg",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "tokyo-tokyo-tower",
+   "c": "tokyo",
+   "n": "Tokyo Tower",
+   "local": "東京タワー",
+   "k": "view",
+   "a": "Shiba",
+   "ll": [
+    35.65861,
+    139.74556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+   "y": "The red 1958 tower with a main deck at 150 m. The view is closer to street level than Skytree; best seen from Zojo-ji or Azabudai Hills.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 1200,
+   "pc": "JPY",
+   "ps": "https://www.ana.co.jp/en/ca/japan-travel-planner/tokyo/0000003.html",
+   "pn": "adult, Main Deck 150 m (Top Deck is extra, about 2,800-3,000)",
+   "cu": null,
+   "src": [
+    "https://www.ana.co.jp/en/ca/japan-travel-planner/tokyo/0000003.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tokyo Tower",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tokyo_Tower_2023.jpg/500px-Tokyo_Tower_2023.jpg",
+   "ib": "Akonnchiroll"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "tokyo-ghibli-museum",
+   "c": "tokyo",
+   "n": "Ghibli Museum",
+   "local": "三鷹の森ジブリ美術館",
+   "k": "museum",
+   "a": "Mitaka",
+   "ll": [
+    35.69623,
+    139.57043
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Ghibli_Museum",
+   "y": "Studio Ghibli's own museum in Inokashira Park: original drawings, a short film shown only here and a rooftop Totoro-style robot. Entry is by timed ticket only.",
+   "w": "am",
+   "h": 3,
+   "pr": 1000,
+   "pc": "JPY",
+   "ps": "https://en.japantravel.com/tokyo/ghibli-museum-how-to-get-tickets-2026-guide/71834",
+   "pn": "adult",
+   "cu": null,
+   "src": [
+    "https://tokyocheapo.com/entertainment/lose-your-way-at-the-ghibli-museum"
+   ],
+   "trend": null,
+   "book": "Tickets go on sale at 10:00 JST on the 10th for the following month, via Lawson: https://www.ghibli-museum.jp/en/tickets/",
+   "wt": "Ghibli Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ghibli_Museum_2024.JPG/500px-Ghibli_Museum_2024.JPG",
+   "ib": "Fotointheworld"
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "tokyo-akihabara",
+   "c": "tokyo",
+   "n": "Akihabara",
+   "local": "秋葉原",
+   "k": "sight",
+   "a": "Akihabara",
+   "ll": [
+    35.69833,
+    139.77306
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Akihabara",
+   "y": "Electronics, anime, figures, retro games and multi-storey arcades along Chuo-dori. Go in the late afternoon and stay after dark when the signs are lit.",
+   "w": "pm",
+   "h": 3,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Akihabara",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sotokanda%2C_Akihabara_Electric_Town_at_night_20231114.png/500px-Sotokanda%2C_Akihabara_Electric_Town_at_night_20231114.png",
+   "ib": "Phineyes"
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "tokyo-tsukiji-outer-market",
+   "c": "tokyo",
+   "n": "Tsukiji Outer Market",
+   "local": "築地場外市場",
+   "k": "food",
+   "a": "Tsukiji",
+   "ll": [
+    35.66819,
+    139.7739
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tsukiji",
+   "y": "The food stalls and small restaurants left after the wholesale market moved. Eat tamagoyaki, grilled seafood and sushi standing; arrive by 9 am, as many stalls shut by early afternoon.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to enter; budget about 2,000-4,000 per person for snacks (estimate not priced)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Tsukiji",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Tsukiji_2015.jpg/500px-Tsukiji_2015.jpg",
+   "ib": "Wpcpey"
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "tokyo-takeshita-street",
+   "c": "tokyo",
+   "n": "Takeshita Street, Harajuku",
+   "local": "竹下通り",
+   "k": "shop",
+   "a": "Harajuku",
+   "ll": [
+    35.6685,
+    139.7054
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Harajuku",
+   "y": "A short, packed lane of crepes, kawaii fashion and character shops; it is shoulder to shoulder at weekends. Pair it with the quieter Cat Street and Meiji Jingu.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": "Called the neighbourhood's best-known attraction and a default Instagram backdrop: https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html",
+   "book": null,
+   "wt": "Harajuku",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "tokyo-shinjuku-gyoen",
+   "c": "tokyo",
+   "n": "Shinjuku Gyoen",
+   "local": "新宿御苑",
+   "k": "nature",
+   "a": "Shinjuku",
+   "ll": [
+    35.685,
+    139.71
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Shinjuku_Gyo-en",
+   "y": "Japanese, French and English gardens plus a greenhouse in one park, 15 minutes from the Shinjuku towers. Closed Mondays; bring a picnic.",
+   "w": "am",
+   "h": 2,
+   "pr": 500,
+   "pc": "JPY",
+   "ps": "https://www.env.go.jp/garden/shinjukugyoen/english/2_guide/guide.html",
+   "pn": "adult",
+   "cu": null,
+   "src": [
+    "https://tokyocheapo.com/place/shinjuku-gyoen"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shinjuku Gyo-en",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG/500px-Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "tokyo-imperial-palace-east-gardens",
+   "c": "tokyo",
+   "n": "Imperial Palace East Gardens",
+   "local": "皇居東御苑",
+   "k": "sight",
+   "a": "Marunouchi",
+   "ll": [
+    35.6824,
+    139.7527
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace",
+   "y": "The former Edo Castle grounds: stone walls, moats and the base of the keep. Free; closed Mondays and Fridays; allow an hour and pair with Tokyo Station.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tokyo Imperial Palace",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Seimon_Ishibashi.JPG/500px-Seimon_Ishibashi.JPG",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "tokyo-tokyo-metropolitan-government-building",
+   "c": "tokyo",
+   "n": "Tokyo Metropolitan Government Building",
+   "local": "東京都庁",
+   "k": "view",
+   "a": "Shinjuku",
+   "ll": [
+    35.68972,
+    139.69222
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tokyo_Metropolitan_Government_Building",
+   "y": "Free observatories on the 45th floor with views to Mount Fuji on clear days. The north deck stays open to 23:00; check closure days first.",
+   "w": "eve",
+   "h": 1,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": "https://www.english.metro.tokyo.lg.jp/w/000-101-000542",
+   "pn": "free (north and south observatories)",
+   "cu": null,
+   "src": [
+    "https://www.timeout.com/tokyo/museums/tokyo-metropolitan-government-building-observatories"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tokyo Metropolitan Government Building",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tokyo_Metropolitan_Government_Building_2024.jpg/500px-Tokyo_Metropolitan_Government_Building_2024.jpg",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "tokyo-nakiryu",
+   "c": "tokyo",
+   "n": "Nakiryu",
+   "local": "創作麺工房 鳴龍",
+   "k": "food",
+   "a": "Otsuka",
+   "ll": null,
+   "llsrc": null,
+   "y": "Michelin-listed ramen counter famous for dandanmen: sesame and chilli broth with a numbing Sichuan edge. Expect a queue; buy a ticket from the machine.",
+   "w": "any",
+   "h": 1,
+   "pr": 1000,
+   "pc": "JPY",
+   "ps": "https://gurunavi.com/en/gf8f400/rev/rst/",
+   "pn": "typical meal; listed average 900 lunch, 1,000 dinner",
+   "cu": "dandanmen ramen",
+   "src": [
+    "https://www.timeout.com/tokyo/restaurants/nakiryu",
+    "https://tokyocheapo.com/food-and-drink/michelin-star-ramen-nakiryu/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "tokyo-sushi-dai-at-toyosu",
+   "c": "tokyo",
+   "n": "Sushi Dai",
+   "local": "寿司大",
+   "k": "food",
+   "a": "Toyosu Market",
+   "ll": [
+    35.644167,
+    139.783611
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Toyosu_Market",
+   "y": "Omakase sushi at breakfast time inside Toyosu Market. Queues run one to two hours; closed Sundays and market holidays. Coordinates are the market's.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 4500,
+   "pc": "JPY",
+   "ps": "https://gurunavi.com/en/ge3w100/rev/rst/",
+   "pn": "omakase set per person; a 2026 guide quotes 4,800",
+   "cu": "sushi",
+   "src": [
+    "https://byfood.com/restaurant/sushi-dai-1022"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Toyosu Market",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Toyosu_Market_Tokyo_2.jpg/500px-Toyosu_Market_Tokyo_2.jpg",
+   "ib": "Arne Müseler"
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "tokyo-fuunji",
+   "c": "tokyo",
+   "n": "Fuunji",
+   "local": "風雲児",
+   "k": "food",
+   "a": "Shinjuku",
+   "ll": null,
+   "llsrc": null,
+   "y": "Thick dipping noodles in a fish-and-chicken broth, finished with a citrus-and-broth splash. A queue forms at lunch, but it moves quickly.",
+   "w": "any",
+   "h": 1,
+   "pr": 1000,
+   "pc": "JPY",
+   "ps": "https://ph.trip.com/moments/poi-omoide-yokocho-memory-lane-22846904",
+   "pn": "basic tsukemen (special 1,200)",
+   "cu": "tsukemen",
+   "src": [
+    "https://www.timeout.com/tokyo/restaurants/fu-unji"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "tokyo-ichiran-shibuya",
+   "c": "tokyo",
+   "n": "Ichiran Shibuya",
+   "local": "一蘭 渋谷店",
+   "k": "food",
+   "a": "Shibuya",
+   "ll": null,
+   "llsrc": null,
+   "y": "Tonkotsu ramen eaten in solo booths with a custom order sheet for richness, spice and noodle firmness. Open late; a 10% surcharge applies 22:00-06:00.",
+   "w": "night",
+   "h": 1,
+   "pr": 1080,
+   "pc": "JPY",
+   "ps": "https://mydyney-github-io.pages.dev/posts/shibuya-ichiran-ramen-location-wait-time",
+   "pn": "basic bowl; third-party guide, check on site",
+   "cu": "tonkotsu ramen",
+   "src": [
+    "https://en.ichiran.com/shop/tokyo/shibuya"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "tokyo-onigiri-asakusa-yadoroku",
+   "c": "tokyo",
+   "n": "Onigiri Asakusa Yadoroku",
+   "local": "おにぎり浅草 宿六",
+   "k": "food",
+   "a": "Asakusa",
+   "ll": null,
+   "llsrc": null,
+   "y": "Bib Gourmand rice-ball counter near Senso-ji, with fillings like salmon and pickled plum made to order. Good for a cheap lunch on the Asakusa walk.",
+   "w": "pm",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "onigiri",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": "tokyo-tonkatsu-maisen",
+   "c": "tokyo",
+   "n": "Tonkatsu Maisen",
+   "local": "とんかつ まい泉 青山本店",
+   "k": "food",
+   "a": "Omotesando",
+   "ll": null,
+   "llsrc": null,
+   "y": "Breaded pork cutlet served in a converted bathhouse, soft inside and crisp outside. A standard lunch set is far cheaper than the kurobuta cuts.",
+   "w": "any",
+   "h": 1,
+   "pr": 1880,
+   "pc": "JPY",
+   "ps": "https://tabelog.com/en/tokyo/A1306/A130602/13001850/",
+   "pn": "chami buta tenderloin set (kurobuta sets about 3,100)",
+   "cu": "tonkatsu",
+   "src": [
+    "https://www.timeout.com/tokyo/restaurants/maisen"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": "tokyo-kaneko-hannosuke",
+   "c": "tokyo",
+   "n": "Kaneko Hannosuke",
+   "local": "金子半之助 日本橋本店",
+   "k": "food",
+   "a": "Nihonbashi",
+   "ll": null,
+   "llsrc": null,
+   "y": "Tempura rice bowl topped with a soft egg, prawn and conger eel; the Nihonbashi shop is the original. Lines at lunch, so go off-peak.",
+   "w": "any",
+   "h": 1,
+   "pr": 980,
+   "pc": "JPY",
+   "ps": "https://tabelog.com/en/tokyo/A1302/A130202/13118694/",
+   "pn": "Edo-mae ten-don at the Nihonbashi shop",
+   "cu": "tendon",
+   "src": [
+    "https://www.timeout.com/tokyo/restaurants/kaneko-hannosuke"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "tokyo-kanda-matsuya",
+   "c": "tokyo",
+   "n": "Kanda Matsuya",
+   "local": "神田まつや",
+   "k": "food",
+   "a": "Kanda",
+   "ll": null,
+   "llsrc": null,
+   "y": "Soba shop open since 1884 in a 1924 building. Order cold zaru soba or a hot bowl; an easy stop after Akihabara.",
+   "w": "any",
+   "h": 1,
+   "pr": 1000,
+   "pc": "JPY",
+   "ps": "https://gurunavi.com/en/g450700/rst",
+   "pn": "average lunch (dinner about 1,500)",
+   "cu": "soba",
+   "src": [
+    "https://www.timeout.com/tokyo/restaurants/kanda-matsuya"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": null,
+   "c": "tokyo",
+   "n": "Tsukishima Monja Street",
+   "local": "月島もんじゃストリート",
+   "k": "food",
+   "a": "Tsukishima",
+   "ll": [
+    35.662849,
+    139.782658
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tsukishima",
+   "y": "Street of about 80 shops cooking monjayaki, a runny griddle pancake of cabbage and toppings. Cook it yourself on the table grill and scrape it with a small spatula.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 1200,
+   "pc": "JPY",
+   "ps": "https://www.kanpai-japan.com/tokyo/tsukishima-monja-street",
+   "pn": "monjayaki 900-1,200 per person, drinks excluded",
+   "cu": "monjayaki",
+   "src": [
+    "https://www.timeout.com/tokyo/restaurants/tsukishima-monja-street"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": "tokyo-uobei-shibuya",
+   "c": "tokyo",
+   "n": "Uobei Shibuya",
+   "local": "魚べい 渋谷道玄坂店",
+   "k": "food",
+   "a": "Shibuya",
+   "ll": null,
+   "llsrc": null,
+   "y": "Conveyor-belt sushi ordered by touchscreen, with plates arriving on a fast lane. Cheap and quick, fun for a first meal.",
+   "w": "any",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "sushi",
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": "tokyo-afuri-ebisu",
+   "c": "tokyo",
+   "n": "Afuri Ebisu",
+   "local": "阿夫利 恵比寿店",
+   "k": "food",
+   "a": "Ebisu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Light yuzu shio ramen with a clear chicken broth; the citrus makes it easier in summer heat than heavy tonkotsu.",
+   "w": "any",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "yuzu shio ramen",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": "tokyo-isetan-shinjuku-food-hall",
+   "c": "tokyo",
+   "n": "Isetan Shinjuku food hall",
+   "local": "伊勢丹新宿店 地下食品売場",
+   "k": "food",
+   "a": "Shinjuku",
+   "ll": null,
+   "llsrc": null,
+   "y": "Basement food hall with bento, wagashi, fruit and sweets. Buy picnic food for Shinjuku Gyoen, or eat at the counters.",
+   "w": "pm",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "depachika",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "tokyo-golden-gai",
+   "c": "tokyo",
+   "n": "Golden Gai",
+   "local": "新宿ゴールデン街",
+   "k": "night",
+   "a": "Shinjuku",
+   "ll": [
+    35.69389,
+    139.70472
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Shinjuku_Golden_Gai",
+   "y": "Six lanes of tiny bars seating five to ten people each. Pick one that posts its cover charge and welcomes visitors, and keep voices down in the alleys.",
+   "w": "night",
+   "h": 2,
+   "pr": 1000,
+   "pc": "JPY",
+   "ps": "https://nippon.com/en/guide-to-japan/gu900051",
+   "pn": "cover charge typically 500-1,000 plus drinks 600-1,200",
+   "cu": null,
+   "src": [
+    "https://tokyocheapo.com/food-and-drink/quick-guide-golden-gai"
+   ],
+   "trend": "Described as strongest after dark in: https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html",
+   "book": null,
+   "wt": "Shinjuku Golden Gai",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/G2_Street_20090626_2.jpg/500px-G2_Street_20090626_2.jpg",
+   "ib": "urbz"
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "tokyo-omoide-yokocho",
+   "c": "tokyo",
+   "n": "Omoide Yokocho",
+   "local": "思い出横丁",
+   "k": "night",
+   "a": "Shinjuku",
+   "ll": [
+    35.69305,
+    139.69969
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Memory_Lane_(West_Shinjuku)",
+   "y": "Narrow lane of yakitori and motsu-nabe counters beside the tracks, thick with smoke at dinner time. Order skewers by the stick and beer.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Memory Lane (West Shinjuku)",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Omoide_Yokocho_%2853146846607%29.jpg/500px-Omoide_Yokocho_%2853146846607%29.jpg",
+   "ib": "Dick Thomas Johnson from Tokyo, Japan"
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "tokyo-bar-benfiddich",
+   "c": "tokyo",
+   "n": "Bar BenFiddich",
+   "local": "バー ベンフィディック",
+   "k": "night",
+   "a": "Shinjuku",
+   "ll": null,
+   "llsrc": null,
+   "y": "No-menu bar on the ninth floor where the owner makes drinks from herbs and spirits he prepares himself. On the World's 50 Best Bars list; book ahead.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 2000,
+   "pc": "JPY",
+   "ps": "https://www.marcotogni.it/benfiddich/",
+   "pn": "one cocktail, about 2,000 (guides quote 1,800-2,500)",
+   "cu": null,
+   "src": [
+    "https://www.theworlds50best.com/bars/the-list/bar-benfiddich.html",
+    "https://www.timeout.com/tokyo/bars-and-pubs/bar-benfiddich"
+   ],
+   "trend": null,
+   "book": "Reserve through TableCheck: https://www.tablecheck.com/benfiddich-tokyo",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "tokyo-the-sg-club",
+   "c": "tokyo",
+   "n": "The SG Club",
+   "local": "ザ・エスジークラブ",
+   "k": "night",
+   "a": "Shibuya",
+   "ll": null,
+   "llsrc": null,
+   "y": "Two bars in one building by Shingo Gokan: a casual ground-floor room and a basement speakeasy. Cocktails lean on Japanese ingredients.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "tokyo-kabukicho",
+   "c": "tokyo",
+   "n": "Kabukicho",
+   "local": "歌舞伎町",
+   "k": "night",
+   "a": "Shinjuku",
+   "ll": [
+    35.695,
+    139.705
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Kabukichō",
+   "y": "Shinjuku's neon entertainment district, with the red entrance gate, the Godzilla head and lit-up side streets. Stay on the main lanes and avoid touts.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Kabukichō",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kabukicho_red_gate_and_colorful_neon_street_signs_at_night%2C_Shinjuku%2C_Tokyo%2C_Japan.jpg/500px-Kabukicho_red_gate_and_colorful_neon_street_signs_at_night%2C_Shinjuku%2C_Tokyo%2C_Japan.jpg",
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": "tokyo-rainbow-bridge",
+   "c": "tokyo",
+   "n": "Rainbow Bridge and Odaiba bay",
+   "local": "レインボーブリッジ",
+   "k": "night",
+   "a": "Odaiba",
+   "ll": [
+    35.63639,
+    139.76361
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)",
+   "y": "Suspension bridge lit white and with coloured lights after dark, seen from Odaiba Seaside Park with the Gundam statue and the bay. Free; sunset to 21:00 is best.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free (bridge walkway and seaside park)",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Rainbow Bridge (Tokyo)",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Rainbow_Bridge_%28Tokyo%29_at_night_8.jpg/500px-Rainbow_Bridge_%28Tokyo%29_at_night_8.jpg",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "tokyo-yanaka",
+   "c": "tokyo",
+   "n": "Yanaka",
+   "local": "谷中",
+   "k": "gem",
+   "a": "Yanaka",
+   "ll": [
+    35.72379,
+    139.76842
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Yanaka,_Tokyo",
+   "y": "Old Tokyo that survived the war: wooden houses, temples, cats and the Yanaka Ginza shopping street. Come in the morning and eat croquettes on the street.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Yanaka, Tokyo",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Tokyo_-_Yanaka_143.jpg/500px-Tokyo_-_Yanaka_143.jpg",
+   "ib": "Joe Mabel"
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "tokyo-nezu-museum",
+   "c": "tokyo",
+   "n": "Nezu Museum",
+   "local": "根津美術館",
+   "k": "museum",
+   "a": "Aoyama",
+   "ll": [
+    35.66215,
+    139.71703
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Nezu_Museum",
+   "y": "Kengo Kuma's museum of Japanese and East Asian art, with a strolling garden and tea houses behind it. Quiet and close to Omotesando; closed Mondays.",
+   "w": "am",
+   "h": 2,
+   "pr": 1400,
+   "pc": "JPY",
+   "ps": "https://www.gltjp.com/en/directory/item/12909/",
+   "pn": "adult, collection exhibition, online timed entry (special exhibitions about 1,500)",
+   "cu": null,
+   "src": [
+    "https://trulytokyo.com/nezu-museum/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Nezu Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/2018_Nezu_Museum_1.jpg/500px-2018_Nezu_Museum_1.jpg",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": "tokyo-shimokitazawa",
+   "c": "tokyo",
+   "n": "Shimokitazawa",
+   "local": "下北沢",
+   "k": "gem",
+   "a": "Setagaya",
+   "ll": [
+    35.66161,
+    139.66656
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Shimokitazawa",
+   "y": "Vintage clothes, record shops, curry cafes and small theatres in a grid of lanes west of Shibuya. Shops open late morning; best on weekday afternoons.",
+   "w": "pm",
+   "h": 3,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Shimokitazawa",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Shimokitazawa_Street_2015.jpg/500px-Shimokitazawa_Street_2015.jpg",
+   "ib": "Aw1805"
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": "tokyo-gotokuji",
+   "c": "tokyo",
+   "n": "Gotokuji",
+   "local": "豪徳寺",
+   "k": "temple",
+   "a": "Setagaya",
+   "ll": [
+    35.64878,
+    139.64742
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Gōtoku-ji",
+   "y": "Temple said to be the origin of the maneki-neko, with hundreds of small white beckoning cats stacked in one corner. Quiet, free and reached by the Odakyu or Tokyu Setagaya line.",
+   "w": "am",
+   "h": 1,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free (grounds)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Gōtoku-ji",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Gotokuji.jpg/500px-Gotokuji.jpg",
+   "ib": "Akonnchiroll"
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": "tokyo-nakameguro",
+   "c": "tokyo",
+   "n": "Nakameguro",
+   "local": "中目黒",
+   "k": "gem",
+   "a": "Meguro",
+   "ll": [
+    35.64431,
+    139.69919
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Naka-Meguro_Station",
+   "y": "Canal-side cafes, small shops and the Starbucks Reserve Roastery along the Meguro River. Best in the afternoon; coordinates are the station's.",
+   "w": "pm",
+   "h": 2,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": "tokyo-kiyosumi-gardens",
+   "c": "tokyo",
+   "n": "Kiyosumi Gardens",
+   "local": "清澄庭園",
+   "k": "nature",
+   "a": "Kiyosumi",
+   "ll": [
+    35.68,
+    139.79778
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Kiyosumi_Garden",
+   "y": "Edo-era pond garden with stepping stones, plus nearby roasters and coffee shops. Quiet on weekday mornings.",
+   "w": "am",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/spot/25/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Kiyosumi Garden",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": "tokyo-nakano-broadway",
+   "c": "tokyo",
+   "n": "Nakano Broadway",
+   "local": "中野ブロードウェイ",
+   "k": "shop",
+   "a": "Nakano",
+   "ll": [
+    35.70917,
+    139.66556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Nakano_Broadway",
+   "y": "Mall of collectibles, anime goods, vintage toys and second-hand watches, packed with small stalls. The upper floors are quieter.",
+   "w": "pm",
+   "h": 2,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to enter",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Nakano Broadway",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nakano_broadway_entrance.JPG/500px-Nakano_broadway_entrance.JPG",
+   "ib": "User:Kentin"
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": "tokyo-ginza",
+   "c": "tokyo",
+   "n": "Ginza",
+   "local": "銀座",
+   "k": "shop",
+   "a": "Ginza",
+   "ll": [
+    35.67122,
+    139.76501
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Ginza",
+   "y": "Department stores, the Uniqlo and Itoya stationery flagships and Ginza Six. The main street is closed to cars on weekend afternoons.",
+   "w": "pm",
+   "h": 2,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.gotokyo.org/en/story/guide/tokyos-top-instagram-worthy-spots/index.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Ginza",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ginza-WAKO_at_night.jpg/500px-Ginza-WAKO_at_night.jpg",
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "tokyo-omotesando",
+   "c": "tokyo",
+   "n": "Omotesando",
+   "local": "表参道",
+   "k": "shop",
+   "a": "Omotesando",
+   "ll": [
+    35.66513,
+    139.71248
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Omotesandō",
+   "y": "Zelkova-lined boulevard of flagship architecture: Tod's, Dior, Prada and Omotesando Hills. Walk it from Harajuku down to Aoyama.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.timeout.com/tokyo/things-to-do/the-top-10-places-to-instagram-in-tokyo"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Omotesandō",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Omotesando_Tokyo_spring_2012.JPG/500px-Omotesando_Tokyo_spring_2012.JPG",
+   "ib": "Kakidai"
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": "tokyo-akihabara-radio-kaikan",
+   "c": "tokyo",
+   "n": "Akihabara Radio Kaikan",
+   "local": "秋葉原ラジオ会館",
+   "k": "shop",
+   "a": "Akihabara",
+   "ll": [
+    35.69778,
+    139.77167
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Akihabara_Radio_Kaikan",
+   "y": "Ten floors of anime figures, trading cards, games and gadgets. A good first stop in Akihabara for figure shopping.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "JPY",
+   "ps": null,
+   "pn": "free to enter",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Akihabara Radio Kaikan",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "tokyo-edo-tokyo-museum",
+   "pr": 800,
+   "pc": "JPY",
+   "ps": "https://www.japan-guide.com/blog/thomas/260325.html",
+   "pn": "adult, permanent exhibition (special exhibitions about 1,300)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "tokyo-roppongi-hills-sky-deck",
+   "pr": 2400,
+   "pc": "JPY",
+   "ps": "https://art-view.roppongihills.com/en/info/",
+   "pn": "adult, Tokyo City View indoor deck, weekday, listed for 13 Nov 2026-14 Feb 2027; rooftop Sky Deck not priced there"
+  }
+ ],
+ "drop": [
+  {
+   "id": "tokyo-kaminarimon",
+   "why": "gate is part of the Senso-ji visit, not a separate stop"
+  },
+  {
+   "id": "tokyo-tokyo-international-forum",
+   "why": "architecture stop with little to do"
+  },
+  {
+   "id": "tokyo-asakusa-shrine",
+   "why": "small shrine beside Senso-ji, folded into that visit"
+  },
+  {
+   "id": "tokyo-sengaku-ji-temple",
+   "why": "minor temple off the usual routes"
+  },
+  {
+   "id": "tokyo-nezu-shrine",
+   "why": "minor shrine; Yanaka walk covers the area"
+  },
+  {
+   "id": "tokyo-yasukuni-shrine",
+   "why": "contested war shrine, not a first-timer priority"
+  },
+  {
+   "id": "tokyo-hie-shrine",
+   "why": "minor shrine"
+  },
+  {
+   "id": "tokyo-kanda-myojin",
+   "why": "minor shrine"
+  },
+  {
+   "id": "tokyo-hanazono-shrine",
+   "why": "small shrine next to Golden Gai"
+  },
+  {
+   "id": "tokyo-tokyo-cathedral-st-mary-s",
+   "why": "architecture stop, little for visitors"
+  },
+  {
+   "id": "tokyo-gokoku-ji",
+   "why": "obscure temple"
+  },
+  {
+   "id": "tokyo-tomioka-hachimangu",
+   "why": "minor shrine, festival only"
+  },
+  {
+   "id": "tokyo-national-museum-of-nature-and-science",
+   "why": "minor museum for a short trip"
+  },
+  {
+   "id": "tokyo-national-art-center-tokyo",
+   "why": "rotating exhibitions only, no permanent collection"
+  },
+  {
+   "id": "tokyo-suntory-museum-of-art",
+   "why": "minor museum"
+  },
+  {
+   "id": "tokyo-tokyo-metropolitan-teien-art-museum",
+   "why": "minor museum"
+  },
+  {
+   "id": "tokyo-edo-tokyo-open-air-architectural-museum",
+   "why": "far west, minor for a short trip"
+  },
+  {
+   "id": "tokyo-sunshine-60-observatory",
+   "why": "covered by better decks"
+  },
+  {
+   "id": "tokyo-sumida-park",
+   "why": "generic riverside park"
+  },
+  {
+   "id": "tokyo-kyu-furukawa-gardens",
+   "why": "minor garden"
+  },
+  {
+   "id": "tokyo-showa-kinen-park",
+   "why": "far out, not worth the trip"
+  },
+  {
+   "id": "tokyo-tokyo-joypolis",
+   "why": "generic amusement arcade"
+  },
+  {
+   "id": "tokyo-madame-tussauds-tokyo",
+   "why": "generic attraction"
+  },
+  {
+   "id": "tokyo-shibuya-center-gai",
+   "why": "generic street, covered by Shibuya Crossing"
+  },
+  {
+   "id": "tokyo-roppongi-nightlife-area",
+   "why": "generic district"
+  },
+  {
+   "id": "tokyo-ebisu-garden-place-illumination",
+   "why": "winter-only illumination"
+  },
+  {
+   "id": "tokyo-don-quijote-akihabara",
+   "why": "generic discount store"
+  },
+  {
+   "id": "tokyo-museum-of-maritime-science",
+   "why": "minor museum"
+  },
+  {
+   "id": "tokyo-tokyo-big-sight",
+   "why": "convention centre"
+  },
+  {
+   "id": "tokyo-hara-model-railway-museum",
+   "why": "in Yokohama, outside the city"
+  },
+  {
+   "id": "tokyo-mitsubishi-minatomirai-industrial-museum",
+   "why": "in Yokohama, outside the city"
+  },
+  {
+   "id": "tokyo-sg-club",
+   "why": "duplicate of tokyo-the-sg-club"
+  }
+ ],
+ "notes": [
+  "Existing price checks: teamLab Planets listed 4,000 but the official FAQ says adult tickets start from 3,600 and vary by slot (a reseller page listed 12,000 for a premium option). Sushi Dai listed 5,500 but a listing shows 4,500 and a 2026 guide 4,800. Tonkatsu Maisen listed 2,500; a standard set is about 1,880 and kurobuta sets about 3,100. Fuunji listed 1,500; tsukemen is about 1,000 (special 1,200).",
+  "Kiyosumi Gardens: the existing 150 JPY could not be confirmed on an official page, so no price was set. Hama-rikyu is shown at 300 general in a Tokyo government table but the column reading was inferred, so it was not entered.",
+  "Miraikan: existing 630 JPY entry is listed but the museum is closed for refurbishment until April 2027; it is kept, check it reopens before the trip.",
+  "Coordinates came only from Wikipedia. Individual restaurants and bars (Nakiryu, Fuunji, Ichiran, Yadoroku, Maisen, Hannosuke, Matsuya, Uobei, Afuri, Isetan, BenFiddich, SG Club) have ll null because Nominatim and Overpass returned nothing through the available fetch tool; add them from the official pages if wanted. Sushi Dai uses the Toyosu Market coordinates; Nakameguro uses the station; Takeshita Street uses the Harajuku point.",
+  "Photo authors are from Wikimedia Commons; Takeshita (Harajuku), Kabukicho, Ginza, Kiyosumi, Akihabara Radio Kaikan, teamLab Planets have no author read, so img is null for those.",
+  "Social-trend lines cite a gotokyo.org Instagram guide and Time Out; no TikTok-specific data was found. Tokyo's July sumo tournament is in Nagoya, as the existing sumo entry says; no sumo price was verified.",
+  "Shibuya Sky: gotokyo.org and Tokyo Cheapo show 2,700 online before 15:00; one page showed 2,500, unresolved. Skytree: advance weekday 2,100; some sources show an older 1,800."
+ ]
+}

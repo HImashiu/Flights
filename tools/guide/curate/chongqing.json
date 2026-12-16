@@ -1,0 +1,2015 @@
+{
+ "city": "chongqing",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "chongqing-liziba-monorail-station",
+   "c": "chongqing",
+   "n": "Liziba Station (monorail through a building)",
+   "local": "李子坝站轻轨穿楼",
+   "k": "gem",
+   "a": "Liziba, Yuzhong",
+   "ll": [
+    29.55083333,
+    106.53527778
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Liziba_station",
+   "y": "Line 2 trains run through floors 6-8 of a residential block. Watch from the free platform across the road, or ride in the front car; mornings 9-11 are quieter than the late afternoon.",
+   "w": "any",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/guide/attraction/liziba-station.html",
+   "pn": "free to view; a metro ride costs a normal fare",
+   "cu": null,
+   "src": [
+    "https://sg.trip.com/guide/attraction/liziba-station.html",
+    "https://chinafortravelers.com/guides/liziba-monorail-station/"
+   ],
+   "trend": "The train-through-a-building clip is Chongqing's best-known viral image: https://www.chinadaily.com.cn/a/202606/15/WS6a2bef4aa310986e2b45fac5.html",
+   "book": null,
+   "wt": "Liziba station",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png/500px-%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png",
+   "ib": "David290"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "chongqing-hongya-cave",
+   "c": "chongqing",
+   "n": "Hongyadong",
+   "local": "洪崖洞",
+   "k": "night",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": [
+    29.5650738,
+    106.5753425
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E6%B4%AA%E5%B4%96%E6%B4%9E%20%E9%87%8D%E5%BA%86",
+   "y": "Eleven floors of stilted buildings lit gold over the Jialing River, with restaurants and tea rooms inside. Enter at the top (level 11) and walk down; the lights run roughly 19:30-22:30.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/guide/attraction/hongyadong.html",
+   "pn": "free entry; shops and food inside charge separately",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/hongya-cave.htm",
+    "https://www.trip.com/guide/attraction/hongyadong.html"
+   ],
+   "trend": "Chongqing's 8D, cyberpunk look went global on social media, with Hongyadong as its backdrop: https://www.bastillepost.com/global/article/6308011-shattering-western-tropes-inside-chongqing-the-8d-cyberpunk-metropolis-captivating-global-influencers",
+   "book": null,
+   "wt": "Hongya Cave",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg/500px-202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg",
+   "ib": "Jonashtand"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "chongqing-yangtze-river-cableway",
+   "c": "chongqing",
+   "n": "Yangtze River Cableway",
+   "local": "长江索道",
+   "k": "exp",
+   "a": "Yuzhong",
+   "ll": [
+    29.5580403,
+    106.5844384
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%20%E9%87%8D%E5%BA%86",
+   "y": "The 1987 cable car glides across the Yangtze between the Jiefangbei side and Shangxin Street. Go late afternoon to dusk for the river and skyline; queues build in the evening.",
+   "w": "pm",
+   "h": 0.75,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/yangtze-river-cableway-tickets/",
+   "pn": "adult ticket at both stations, official price; the page does not say one-way or return",
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Yangtze_River_Cableway",
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/yangtze-river-cableway-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Yangtze River Cableway",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chongqing_Changjiang_Cableway.jpg/500px-Chongqing_Changjiang_Cableway.jpg",
+   "ib": "慕尼黑啤酒"
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "chongqing-two-rivers-night-cruise",
+   "c": "chongqing",
+   "n": "Two Rivers Night Cruise",
+   "local": "两江夜游",
+   "k": "exp",
+   "a": "Hongyadong Pier, Yuzhong",
+   "ll": [
+    29.5650738,
+    106.5753425
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E6%B4%AA%E5%B4%96%E6%B4%9E%20%E9%87%8D%E5%BA%86",
+   "y": "A boat loop past the lit peninsula where the Yangtze meets the Jialing, leaving from Hongyadong Pier between 19:30 and 22:00. Sit on the upper deck.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 138,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/",
+   "pn": "adult ticket, official price (Klook CNY 128)",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "chongqing-kuixing-building",
+   "c": "chongqing",
+   "n": "Kuixing Building (22nd floor is the ground)",
+   "local": "魁星楼",
+   "k": "gem",
+   "a": "Linjiangmen, Yuzhong",
+   "ll": [
+    29.563255,
+    106.5699015
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%A4%A7%E5%94%90%E5%B9%BF%E5%9C%BA%20%E9%87%8D%E5%BA%86",
+   "y": "The Datang Plaza street level is the 22nd floor of the tower below it, with an iron-chain footbridge. Late afternoon into the evening works best; summer midday is hot.",
+   "w": "eve",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.topchinatravel.com/china-attractions/kuixing-building.htm"
+   ],
+   "trend": "The 8D \"ground floor on the 22nd floor\" building is a staple of Chongqing viral coverage: https://www.scmp.com/lifestyle/travel-leisure/article/3344328/how-chongqing-china-offers-enthralling-8d-experience-nothing-else",
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "chongqing-raffles-city-crystal",
+   "c": "chongqing",
+   "n": "Raffles City Crystal and Exploration Deck",
+   "local": "来福士水晶连廊",
+   "k": "view",
+   "a": "Chaotianmen, Yuzhong",
+   "ll": [
+    29.56818,
+    106.583766
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Raffles_City_Chongqing",
+   "y": "A 300 m horizontal glass tower across the top of four skyscrapers, with a deck over the river meeting point. A separate ticket adds the glass-floor Sky Walk. Go near sunset.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 128,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/exploration-deck-viewing-gallery-tickets/",
+   "pn": "observation deck adult, official price; deck plus Sky Walk is CNY 198",
+   "cu": null,
+   "src": [
+    "https://www.timeout.com/news/china-has-a-brand-new-horizontal-skyscraper-and-its-open-to-the-public-061820",
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/exploration-deck-viewing-gallery-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Raffles City Chongqing",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Raffles_City_Chongqing_2019-9.jpg/500px-Raffles_City_Chongqing_2019-9.jpg",
+   "ib": "Junyi Lou"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "chongqing-nanshan-one-tree-viewpoint",
+   "c": "chongqing",
+   "n": "Nanshan One Tree Viewpoint",
+   "local": "一棵树观景台",
+   "k": "view",
+   "a": "Nanshan, Nan'an",
+   "ll": [
+    29.5479478,
+    106.5988349
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E4%B8%80%E6%A3%B5%E6%A0%91%E8%A7%82%E6%99%AF%E5%8F%B0%20%E9%87%8D%E5%BA%86",
+   "y": "The classic night panorama of the whole Yuzhong peninsula from the south bank hills. Open until 22:30; arrive before sunset to hold a spot, and expect crowds at weekends.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/nanshan-one-tree-observation-deck-tickets/",
+   "pn": "adult ticket on the official channel (Trip.com CNY 14.5); older guides say CNY 30",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/nanshan-one-tree-observation-deck-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "chongqing-jiefangbei",
+   "c": "chongqing",
+   "n": "Jiefangbei and the Liberation Monument",
+   "local": "解放碑",
+   "k": "sight",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": [
+    29.560454,
+    106.5734
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Jiefangbei_CBD",
+   "y": "Downtown's pedestrian core around the 1940s monument, ringed by malls and neon. Walk down to Bayi Road snack street and on to Hongyadong, about 10 minutes away.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm",
+   "pn": "free; open all day",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Jiefangbei CBD",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Jiefangbei_night.jpg/500px-Jiefangbei_night.jpg",
+   "ib": "Baycrest"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "chongqing-ciqikou-old-town",
+   "c": "chongqing",
+   "n": "Ciqikou Ancient Town",
+   "local": "磁器口古镇",
+   "k": "sight",
+   "a": "Shapingba",
+   "ll": [
+    29.5833399,
+    106.4466489
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E7%A3%81%E5%99%A8%E5%8F%A3%E5%8F%A4%E9%95%87%20%E9%87%8D%E5%BA%86",
+   "y": "Flagstone lanes of Ming and Qing houses on the Jialing River, with tea houses and snack stalls (mahua twists, mao xue wang). Go on a weekday morning; weekends are packed.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/chongqing/ciqikou.htm",
+   "pn": "free entry; a few sites inside charge CNY 5 (Baolun Temple, Zhong's Compound)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/ciqikou.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Ciqikou",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "chongqing-shibati",
+   "c": "chongqing",
+   "n": "Shibati",
+   "local": "十八梯",
+   "k": "sight",
+   "a": "Yuzhong",
+   "ll": [
+    29.5541255,
+    106.568959
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%8D%81%E5%85%AB%E6%A2%AF%20%E9%87%8D%E5%BA%86",
+   "y": "The rebuilt Eighteen Steps quarter drops from the hilltop to the river through lanes of craft shops, cafes and viewpoints. Walk down from Qixinggang rather than up.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://ca.trip.com/moments/poi-chongqing-shibati-traditional-landscape-area-130846449",
+   "pn": "free entry",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/chongqing/city-walk.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "chongqing-chaotianmen-square",
+   "c": "chongqing",
+   "n": "Chaotianmen Square (river confluence)",
+   "local": "朝天门广场",
+   "k": "view",
+   "a": "Chaotianmen, Yuzhong",
+   "ll": [
+    29.5696961,
+    106.5840783
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E6%9C%9D%E5%A4%A9%E9%97%A8%E5%B9%BF%E5%9C%BA",
+   "y": "The prow of the peninsula where the muddy Jialing and the greener Yangtze meet; ships and two bridges frame the skyline. Sunset to dusk is best, and Saturday drone shows start here.",
+   "w": "eve",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/chaotianmen-dock.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "chongqing-people-s-assembly-hall",
+   "c": "chongqing",
+   "n": "People's Assembly Hall",
+   "local": "重庆人民大礼堂",
+   "k": "sight",
+   "a": "Yuzhong",
+   "ll": [
+    29.561555,
+    106.553841
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Chongqing_People's_Auditorium",
+   "y": "A 1950s Temple-of-Heaven-style hall with red pillars and a blue-tile dome, facing a big square and the Three Gorges Museum. The inside tour is short; the exterior is the point.",
+   "w": "am",
+   "h": 1,
+   "pr": 8,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/the-peoples-great-hall-of-chongqing-tickets/",
+   "pn": "adult ticket, official price",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/the-peoples-great-hall-of-chongqing-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Chongqing People's Auditorium",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%E9%87%8D%E5%BA%86%E5%B8%82%E4%BA%BA%E6%B0%91%E5%A4%A7%E7%A4%BC%E5%A0%82%E6%AD%A3%E9%97%A8.jpg/500px-%E9%87%8D%E5%BA%86%E5%B8%82%E4%BA%BA%E6%B0%91%E5%A4%A7%E7%A4%BC%E5%A0%82%E6%AD%A3%E9%97%A8.jpg",
+   "ib": "Iswzo"
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "chongqing-three-gorges-museum",
+   "c": "chongqing",
+   "n": "Three Gorges Museum",
+   "local": "中国三峡博物馆",
+   "k": "museum",
+   "a": "Yuzhong",
+   "ll": [
+    29.561973,
+    106.550474
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Three_Gorges_Museum",
+   "y": "Free museum with a 180-degree panorama of wartime Chongqing, Ba-Yu relics and a 360-degree film of the gorges before the dam. Closed Mondays; daily visitors are capped at 5,000.",
+   "w": "am",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/chongqing/museum.htm",
+   "pn": "free; closed Mondays",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/museum.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Three Gorges Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/%E9%87%8D%E5%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E5%B3%A1%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg/500px-%E9%87%8D%E5%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E5%B3%A1%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg",
+   "ib": "Nyx Ning"
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "chongqing-dazu-rock-carvings",
+   "c": "chongqing",
+   "n": "Dazu Rock Carvings (Baodingshan)",
+   "local": "大足石刻 宝顶山",
+   "k": "temple",
+   "a": "Dazu",
+   "ll": [
+    29.7533334,
+    105.7926517
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Baodingshan%20Dazu",
+   "y": "UNESCO Buddhist cliff carvings, painted and enormous, including the reclining Nirvana scene. About two hours each way from the city, so a full day; open until 18:00.",
+   "w": "am",
+   "h": 4,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/baodingshan-scenic-area-tickets/",
+   "pn": "Baodingshan adult, official price; Baodingshan plus Beishan is CNY 120. Shuttle sold separately",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/baodingshan-scenic-area-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Dazu Rock Carvings",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Dazu_2007_685_full_view.jpg/500px-Dazu_2007_685_full_view.jpg",
+   "ib": "G41rn8"
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "chongqing-wulong-karst",
+   "c": "chongqing",
+   "n": "Wulong Three Natural Bridges (day trip)",
+   "local": "武隆天生三桥",
+   "k": "nature",
+   "a": "Wulong",
+   "ll": [
+    29.433863,
+    107.80128
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Three_Natural_Bridges",
+   "y": "Three huge limestone arches in a sinkhole, a Transformers 4 filming location. Long day trip (about 2.5 h each way), better as an overnight; pair with Furong Cave or Longshuixia Gorge.",
+   "w": "am",
+   "h": 5,
+   "pr": 125,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/",
+   "pn": "adult combo ticket with shuttle and elevator, official price (Klook CNY 134); Furong Cave is separate at CNY 135 with return cableway",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/",
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/furong-cave-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Three Natural Bridges",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Wulongtianshengsanqiao.JPG/500px-Wulongtianshengsanqiao.JPG",
+   "ib": "Brookqi"
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "chongqing-yang-ji-long-fu-jiefangbei",
+   "c": "chongqing",
+   "n": "Yang Ji Long Fu",
+   "local": "杨记隆府",
+   "k": "food",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Jianghu cuisine, the home-style Chongqing dishes of the river docks. Order the spicy chicken in dried chilli; the Linjiang Road branch is the main one near Jiefangbei.",
+   "w": "eve",
+   "h": 1.25,
+   "pr": 80,
+   "pc": "CNY",
+   "ps": "https://us.trip.com/blog/chongqing-food/",
+   "pn": "typical spend per person, low end of CNY 80-120",
+   "cu": "Chongqing jianghu cuisine",
+   "src": [
+    "https://us.trip.com/blog/chongqing-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "chongqing-pei-jie-hot-pot",
+   "c": "chongqing",
+   "n": "Sister Pei Hot Pot (Hongyadong branch)",
+   "local": "珮姐老火锅",
+   "k": "food",
+   "a": "Hongyadong, Yuzhong",
+   "ll": [
+    29.5652775,
+    106.57713
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E7%8F%AE%E5%A7%90%20%E6%B4%AA%E5%B4%96%E6%B4%9E",
+   "y": "Beef-tallow hotpot on the 11th floor of Hongyadong with the river view. Rainbow beef and cherry blossom beef are the cuts to order; expect a queue, so book through an app.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/chongqing/top-hotpot-restaurants.htm",
+   "pn": "typical spend per person (other guides quote CNY 120-160)",
+   "cu": "Chongqing hotpot",
+   "src": [
+    "https://www.chinahighlights.com/chongqing/top-hotpot-restaurants.htm",
+    "https://us.trip.com/blog/chongqing-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "chongqing-pipayuan-hotpot",
+   "c": "chongqing",
+   "n": "Pipayuan Shiweixian Hot Pot",
+   "local": "枇杷园食为鲜火锅",
+   "k": "food",
+   "a": "Nanshan, Nan'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "Hotpot hall on Nanshan with floor-to-ceiling views of the peninsula. Ask for the 2nd or 3rd floor of the curved building for the view; go at dusk.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/chongqing/top-hotpot-restaurants.htm",
+   "pn": "typical spend per person",
+   "cu": "Chongqing hotpot",
+   "src": [
+    "https://www.chinahighlights.com/chongqing/top-hotpot-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "chongqing-zhoushixiong-hot-pot-jiefangbei",
+   "c": "chongqing",
+   "n": "Zhou Shixiong Hot Pot",
+   "local": "周师兄火锅",
+   "k": "food",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Hotpot near Jiefangbei that Trip.com recommends for beef, fish roe and shrimp paste. A good first hotpot in the centre.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 110,
+   "pc": "CNY",
+   "ps": "https://us.trip.com/blog/chongqing-food/",
+   "pn": "typical spend per person, low end of CNY 110-150",
+   "cu": "Chongqing hotpot",
+   "src": [
+    "https://us.trip.com/blog/chongqing-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "chongqing-qin-ma-hotpot",
+   "c": "chongqing",
+   "n": "Qin Ma Hot Pot",
+   "local": "秦妈火锅",
+   "k": "food",
+   "a": "Nan'an",
+   "ll": [
+    29.5446364,
+    106.5771302
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E7%A7%A6%E5%A6%88%E7%81%AB%E9%94%85%20%E9%87%8D%E5%BA%86",
+   "y": "Classic beef-tallow hotpot, long-established; order yuanyang (split pot) if the group is unsure about the spice. Coordinates are for the Haitangxi branch.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 90,
+   "pc": "CNY",
+   "ps": "https://us.trip.com/blog/chongqing-food/",
+   "pn": "typical spend per person, low end of CNY 90-130",
+   "cu": "Chongqing hotpot",
+   "src": [
+    "https://us.trip.com/blog/chongqing-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": "chongqing-underground-city-old-hot-pot",
+   "c": "chongqing",
+   "n": "Underground City Old Hot Pot",
+   "local": "地下之城老火锅",
+   "k": "food",
+   "a": "Yubei",
+   "ll": [
+    29.5879707,
+    106.5488563
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%9C%B0%E4%B8%8B%E4%B9%8B%E5%9F%8E%E8%80%81%E7%81%AB%E9%94%85",
+   "y": "Hotpot served in a former wartime air-raid tunnel; open 24 hours, which suits a late meal. Sit near the restrooms, since the tunnel runs about 540 m.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/chongqing/top-hotpot-restaurants.htm",
+   "pn": "typical spend per person",
+   "cu": "Chongqing hotpot",
+   "src": [
+    "https://www.chinahighlights.com/chongqing/top-hotpot-restaurants.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": "chongqing-gaopangmei-xiaomian",
+   "c": "chongqing",
+   "n": "Gaopangmei Xiaomian",
+   "local": "高胖妹小面",
+   "k": "food",
+   "a": "Lianglukou, Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Chongqing small noodles (xiaomian): a peppery bowl with peas and minced pork, the standard local breakfast. Cheap and fast.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 12,
+   "pc": "CNY",
+   "ps": "https://us.trip.com/blog/chongqing-food/",
+   "pn": "a bowl; range CNY 12-20",
+   "cu": "Chongqing xiaomian",
+   "src": [
+    "https://us.trip.com/blog/chongqing-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": null,
+   "c": "chongqing",
+   "n": "Haoyoulai Suan La Fen",
+   "local": "好又来酸辣粉",
+   "k": "food",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Hot-and-sour sweet-potato noodles in a chilli, vinegar and peanut broth, a Chongqing street staple. Jiefangbei Pedestrian Street branch.",
+   "w": "any",
+   "h": 0.5,
+   "pr": 12,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/",
+   "pn": "a bowl, average spend",
+   "cu": "suan la fen",
+   "src": [
+    "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/",
+    "https://www.cathaypacific.com/cx/en_HK/inspiration/dining/best-restaurants-chongqing.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": "chongqing-bayi-road-snack-street",
+   "c": "chongqing",
+   "n": "Bayi Road Haochi Street",
+   "local": "八一路好吃街",
+   "k": "food",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": [
+    29.5589234,
+    106.5740739
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%85%AB%E4%B8%80%E8%B7%AF%E5%A5%BD%E5%90%83%E8%A1%97",
+   "y": "Open-air snack street behind Jiefangbei: tangyuan, suan la fen, dan dan noodles, skewers. Queue-heavy at night. Graze here rather than sit down.",
+   "w": "eve",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Chongqing street snacks",
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": null,
+   "c": "chongqing",
+   "n": "Chen Jianping Mahua (Bayi Road)",
+   "local": "陈建平麻花",
+   "k": "food",
+   "a": "Bayi Road, Yuzhong",
+   "ll": [
+    29.5589234,
+    106.5740739
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%85%AB%E4%B8%80%E8%B7%AF%E5%A5%BD%E5%90%83%E8%A1%97",
+   "y": "Chongqing's fried dough twists, crisp and either sweet or spiced; buy a bag for the walk. Coordinates are for Bayi Road, where this branch sits.",
+   "w": "any",
+   "h": 0.25,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/",
+   "pn": "average spend per person",
+   "cu": "mahua, fried dough twists",
+   "src": [
+    "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": null,
+   "c": "chongqing",
+   "n": "Wang Er Mian (xiaomian)",
+   "local": "王二面",
+   "k": "food",
+   "a": "Jiaochangkou, Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "A small-noodle counter near Jiaochangkou station for the peppery morning bowl; cheap and quick.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 12,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/guide/food/what-to-eat-in-chongqing.html",
+   "pn": "a bowl, about",
+   "cu": "Chongqing xiaomian",
+   "src": [
+    "https://sg.trip.com/guide/food/what-to-eat-in-chongqing.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": null,
+   "c": "chongqing",
+   "n": "Laoma Chaoshou (Jiefangbei)",
+   "local": "老妈抄手",
+   "k": "food",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Chao shou, wontons in a red chilli oil sauce, a quick Chongqing lunch near the monument.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 14,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/",
+   "pn": "average spend per person",
+   "cu": "chao shou wontons",
+   "src": [
+    "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "chongqing-nanbin-road-riverside",
+   "c": "chongqing",
+   "n": "Nanbin Road riverside",
+   "local": "南滨路",
+   "k": "night",
+   "a": "Nan'an",
+   "ll": [
+    29.553434,
+    106.5875389
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%8D%97%E6%BB%A8%E8%B7%AF%20%E9%87%8D%E5%BA%86",
+   "y": "The south-bank Yangtze promenade facing the lit peninsula and Hongyadong, with bars and hotpot spots. A long walk with the whole skyline across the water.",
+   "w": "night",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://ca.trip.com/moments/poi-nanbin-rd-94859",
+   "pn": "free, open 24 hours",
+   "cu": null,
+   "src": [
+    "https://ca.trip.com/moments/poi-nanbin-rd-94859"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "chongqing-chongqing-1949",
+   "c": "chongqing",
+   "n": "Chongqing 1949 show",
+   "local": "重庆1949",
+   "k": "night",
+   "a": "Ciqikou, Shapingba",
+   "ll": [
+    29.5837741,
+    106.4432107
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E9%87%8D%E5%BA%861949%E5%A4%A7%E5%89%A7%E9%99%A2",
+   "y": "A 360-degree rotating-stage show set in wartime Chongqing, in the Ciqikou area. Tickets run in three seat tiers; the standard seat is the cheapest.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 209,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-1949-show-tickets/",
+   "pn": "section D standard seat, official price (C is CNY 249, B VIP CNY 289)",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-1949-show-tickets/"
+   ],
+   "trend": null,
+   "book": "Book through the official WeChat mini program, Trip.com, Klook or KKday: https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-1949-show-tickets/",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "chongqing-red-star-pavilion",
+   "c": "chongqing",
+   "n": "Red Star Pavilion (Pipa Mountain)",
+   "local": "红星亭",
+   "k": "view",
+   "a": "Pipa Mountain, Yuzhong",
+   "ll": [
+    29.5561847,
+    106.552858
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E7%BA%A2%E6%98%9F%E4%BA%AD%20%E6%9E%87%E6%9D%B7%E5%B1%B1%20%E9%87%8D%E5%BA%86",
+   "y": "A hilltop pavilion in Pipa Mountain Park with a wide view over the skyline and the rivers, without a ticket queue. Go at dusk.",
+   "w": "night",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/chongqing/city-walk.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "chongqing-drone-show-glamorous-chongqing",
+   "c": "chongqing",
+   "n": "Drone show over the rivers",
+   "local": "魅力重庆无人机表演",
+   "k": "night",
+   "a": "Chaotianmen, Yuzhong",
+   "ll": [
+    29.5696961,
+    106.5840783
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E6%9C%9D%E5%A4%A9%E9%97%A8%E5%B9%BF%E5%9C%BA",
+   "y": "A Saturday-night (and holiday) drone show above the river meeting point, best watched from Chaotianmen Square. Check that it runs on your date.",
+   "w": "night",
+   "h": 0.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "chongqing-chongqing-world-financial-centre",
+   "c": "chongqing",
+   "n": "WFC Skyview 75th floor",
+   "local": "环球金融中心观景台",
+   "k": "view",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": [
+    29.5608,
+    106.5709
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Chongqing_World_Financial_Center",
+   "y": "A 339 m tower with a 360-degree deck over the Yuzhong peninsula; open until 22:00. Pick sunset to see day turn into night.",
+   "w": "eve",
+   "h": 1,
+   "pr": 118,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/wfc-skyview-tickets/",
+   "pn": "adult ticket, official price",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/wfc-skyview-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Chongqing World Financial Center",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Chongqing_World_Financial_Center%2C_July2019%28edit%29.jpg/500px-Chongqing_World_Financial_Center%2C_July2019%28edit%29.jpg",
+   "ib": "夏枫水月"
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": null,
+   "c": "chongqing",
+   "n": "Chongqing Eye Observatory",
+   "local": "重庆之眼",
+   "k": "view",
+   "a": "Yuzhong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Indoor and open-air viewing floors in the United International building, over the rivers and bridges; open until 22:30. A cheaper alternative to the big towers.",
+   "w": "night",
+   "h": 1,
+   "pr": 68,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-eye-observatory-tickets/",
+   "pn": "adult 1-day ticket, official price (Klook CNY 60)",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-eye-observatory-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "chongqing-huangjueping-graffiti-street",
+   "c": "chongqing",
+   "n": "Huangjueping Graffiti Street",
+   "local": "黄桷坪涂鸦街",
+   "k": "gem",
+   "a": "Jiulongpo",
+   "ll": [
+    29.4989842,
+    106.5329914
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E9%BB%84%E6%A1%B7%E5%9D%AA%20%E4%B9%9D%E9%BE%99%E5%9D%A1%E5%8C%BA",
+   "y": "A hillside neighbourhood beside the Sichuan Fine Arts Institute where walls, stairs and old factory blocks are covered in murals. Go in the morning; take Line 2 to Shiqiaopu.",
+   "w": "am",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.babagoeschina.com/huangjueping-graffiti-street-chongqing",
+    "https://news.cgtn.com/news/2024-12-12/A-colorful-trip-down-Chongqing-s-famous-graffiti-art-street-1zgNF1EXn9K/share_amp.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "chongqing-shancheng-alley",
+   "c": "chongqing",
+   "n": "Shancheng Alley",
+   "local": "山城巷",
+   "k": "gem",
+   "a": "Yuzhong",
+   "ll": [
+    29.5534108,
+    106.5629178
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E5%B1%B1%E5%9F%8E%E5%B7%B7%20%E9%87%8D%E5%BA%86",
+   "y": "Stone steps and wartime-era houses on the cliff above Shibati, with cafes and lookout points. Walk down from Qixinggang; the climb up is steep.",
+   "w": "pm",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/travel-guide/attraction/chongqing/shancheng-lane-historical-and-cultural-area-65963918/",
+   "pn": "free, open all day",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/chongqing/city-walk.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": "chongqing-longmenhao-old-street",
+   "c": "chongqing",
+   "n": "Longmenhao Old Street",
+   "local": "龙门浩老街",
+   "k": "gem",
+   "a": "Nan'an",
+   "ll": [
+    29.5588249,
+    106.5912051
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E9%BE%99%E9%97%A8%E6%B5%A9%E8%80%81%E8%A1%97",
+   "y": "An old river street on the south bank with stone lanes and old foreign-trade buildings, under the cableway. Quiet by day; the lit skyline across the water at night.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": "chongqing-huguang-guild-hall",
+   "c": "chongqing",
+   "n": "Huguang Guild Hall",
+   "local": "湖广会馆",
+   "k": "sight",
+   "a": "Chaotianmen, Yuzhong",
+   "ll": [
+    29.5605201,
+    106.5828822
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E6%B9%96%E5%B9%BF%E4%BC%9A%E9%A6%86%20%E6%B8%9D%E4%B8%AD%E5%8C%BA",
+   "y": "A restored 18th-century migrants' guild hall with carved wooden gates and courtyards, tucked among the high-rises near Hongyadong. Quiet and shaded.",
+   "w": "am",
+   "h": 1,
+   "pr": 32,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/huguang-guild-hall-tickets/",
+   "pn": "adult 1-day ticket, official price",
+   "cu": null,
+   "src": [
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/huguang-guild-hall-tickets/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": null,
+   "c": "chongqing",
+   "n": "Luohan Temple",
+   "local": "罗汉寺",
+   "k": "temple",
+   "a": "Yuzhong",
+   "ll": [
+    29.566135,
+    106.5879
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Luohan_Temple_(Chongqing)",
+   "y": "A Song-dynasty Buddhist temple with 500 arhat statues, a calm patch between the towers of Yuzhong. A short stop on the way to Chaotianmen.",
+   "w": "am",
+   "h": 0.75,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Luohan Temple (Chongqing)",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Yu_Zhong_Arhat_Temple.jpg/500px-Yu_Zhong_Arhat_Temple.jpg",
+   "ib": "广州阿沾"
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": "chongqing-eling-park",
+   "c": "chongqing",
+   "n": "Eling Park",
+   "local": "鹅岭公园",
+   "k": "nature",
+   "a": "Yuzhong",
+   "ll": [
+    29.5524602,
+    106.5320399
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD%20%E9%87%8D%E5%BA%86",
+   "y": "A hilltop park above Liziba with old villas, a tower and a 360-degree view; walkable from the Liziba monorail stop. Quiet outside holidays.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Eling Park",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": "chongqing-jiefangbei-pedestrian-streets",
+   "c": "chongqing",
+   "n": "Jiefangbei pedestrian streets",
+   "local": "解放碑步行街",
+   "k": "shop",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": [
+    29.560454,
+    106.5734
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Jiefangbei_CBD",
+   "y": "The shopping core around the monument: Times Square and Metropolitan Plaza for luxury, New Century and Chongqing Department Store for bargains. Open late.",
+   "w": "eve",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm",
+   "pn": "free to walk; shops mostly open 9:00-22:00",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": "chongqing-guanyinqiao",
+   "c": "chongqing",
+   "n": "Guanyinqiao pedestrian area",
+   "local": "观音桥步行街",
+   "k": "shop",
+   "a": "Jiangbei",
+   "ll": [
+    29.5766065,
+    106.5288179
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E8%A7%82%E9%9F%B3%E6%A1%A5%E6%AD%A5%E8%A1%8C%E8%A1%97%20%E9%87%8D%E5%BA%86",
+   "y": "Large shopping plaza north of the river, a local alternative to Jiefangbei with more restaurants and fewer tourists. Several hotpot spots nearby.",
+   "w": "eve",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "chongqing-chongqing-times-square",
+   "c": "chongqing",
+   "n": "Chongqing Times Square",
+   "local": "重庆时代广场",
+   "k": "shop",
+   "a": "Jiefangbei, Yuzhong",
+   "ll": [
+    29.5611738,
+    106.5734637
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=%E9%87%8D%E5%BA%86%E6%97%B6%E4%BB%A3%E5%B9%BF%E5%9C%BA",
+   "y": "Upscale mall in the Jiefangbei commercial area for fashion and lifestyle brands, with an air-conditioned break between sights.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/chongqing/jiefangbei-cbd.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": "chongqing-nanping-pedestrian-street",
+   "c": "chongqing",
+   "n": "Nanping Pedestrian Street",
+   "local": "南坪步行街",
+   "k": "shop",
+   "a": "Nan'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "A free pedestrian shopping street on the south bank, with malls and local food; useful for an evening after Nanshan.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chongqing-three-natural-bridges",
+   "pr": 125,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/",
+   "pn": "adult combo with shuttle and elevator, official price"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chongqing-hiking-on-fairy-mountain",
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fairy-mountain-national-forest-park-tickets/",
+   "pn": "adult 1-day ticket, official price (input said 0)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chongqing-happy-valley-chongqing",
+   "pr": 200,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-happy-valley-tickets/",
+   "pn": "adult 1-day ticket, official price (Trip.com CNY 190)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chongqing-chongqing-zoo",
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-zoo-tickets/",
+   "pn": "adult 1-day ticket, official price (giant pandas)"
+  }
+ ],
+ "drop": [
+  {
+   "id": "chongqing-nanbin-road",
+   "why": "duplicate of Nanbin Road riverside"
+  },
+  {
+   "id": "chongqing-dazu-rock-carvings-visitor-center",
+   "why": "part of Dazu Rock Carvings"
+  },
+  {
+   "id": "chongqing-dazu-rock-carvings-museum",
+   "why": "part of Dazu Rock Carvings"
+  },
+  {
+   "id": "chongqing-baodingshan-rock-carvings",
+   "why": "duplicate of Dazu Rock Carvings"
+  },
+  {
+   "id": "chongqing-shengshou-temple",
+   "why": "minor part of the Dazu complex"
+  },
+  {
+   "id": "chongqing-nanshan-rock-carvings",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-shimenshan-rock-carvings",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-people-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-nanshan-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-riverside-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-tongxin-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-shuangqiao-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-xiangguo-park",
+   "why": "minor viewpoint"
+  },
+  {
+   "id": "chongqing-great-hall-of-the-people",
+   "why": "duplicate of People's Assembly Hall"
+  },
+  {
+   "id": "chongqing-jiefangbei-pedestrian-street",
+   "why": "duplicate of Jiefangbei pedestrian streets"
+  },
+  {
+   "id": "chongqing-datang-plaza",
+   "why": "duplicate of Kuixing Building"
+  },
+  {
+   "id": "chongqing-chongqing-art-museum",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-luohan-temple",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-democratic-parties-history-museum-of-china",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-former-site-of-the-provisional-government-of-the",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-former-site-of-us-embassy-in-chongqing",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-site-of-former-headquarter-of-china-defense-leag",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-zhou-enlai-s-old-residence",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-former-roosevelt-library",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-metropolitan-oriental-plaza",
+   "why": "generic mall or street"
+  },
+  {
+   "id": "chongqing-zhazidong",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-chongqing-science-and-technology-museum",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqing-central-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-chongqing-garden-expo-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-laojun-cave-taoist-temple",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-nanshan-botanical-gardens",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-old-french-naval-barracks-site",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-one-tree",
+   "why": "duplicate of Nanshan One Tree viewpoint"
+  },
+  {
+   "id": "chongqing-chongqing-planning-exhibition-gallery",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-chongqing-industrial-museum",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-jialing-river",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-datianwan-stadium",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqing-world-trade-center",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqing-tall-tower",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqing-olympic-sports-center",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-egongyan-bridge",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-love-land-china",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-porcelain-palace",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-lijiatuo-yangtze-river-bridge",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-tastien-china-burger",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-luckin-coffee",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-heytea",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-bu-daoweng-music-tavern",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-craft-beer-dadukou-mixc",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-be-for-time-tea-house-shapingba",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-longmenhao",
+   "why": "duplicate of Longmenhao Old Street"
+  },
+  {
+   "id": "chongqing-harbin-dumplins",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-haidilao-hot-pot",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-yuwei-hot-pot",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-chao-shang-gian-xian",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-acoc",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-air-raid-shelter-beilou-community-dining-hall",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-super-li-bandeng-mian",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-susu-fufu-vegetarian-hotpot",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-pipayuan",
+   "why": "duplicate of Pipayuan Hotpot"
+  },
+  {
+   "id": "chongqing-country-style-cooking",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-zhou-jun-ji-hotpot-food-industry-park",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-century-chongqing-teahouse",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-1941-teahouse-theater",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-chongqing-bonski",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-chongqing-city-tour-bus",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-wenfeng-old-street",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqing-historic-sites-museum-of-the-war-of-re",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-chongqing-contemporary-art-museum",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-the-museum-of-chongqing-historical-celebrities",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-chongqing-haichang-aquarium",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-chongqing-jiangbeizui-central-business-district-",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-chongqing-opening-port-heritage-park",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqingcehui-culture-park",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-luzu-temple",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-ciyun-temple",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-temple-of-guan-yu-and-yue-fei",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-jingshui-temple",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-wu-river-red-cliff-viewing-platform",
+   "why": "minor viewpoint"
+  },
+  {
+   "id": "chongqing-hongya-cave-folk-culture-scenic-area-viewing-pla",
+   "why": "minor viewpoint"
+  },
+  {
+   "id": "chongqing-windmill-observation-deck",
+   "why": "minor viewpoint"
+  },
+  {
+   "id": "chongqing-chongqing-grand-theater",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-chongqing-municipal-opera-theater",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-chongqing-sky-theater",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-chongqingshi-chuan-juyuan-jintang-jie-xiao-theat",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-jinfo-mountain-north-slope-scenic-area",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-yungui-mountain-sceneic-area",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-black-valley-scenic-area",
+   "why": "ordinary park or minor site far from the core"
+  },
+  {
+   "id": "chongqing-baixiang-street",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-st-therese-of-lisieux-church-chongqing",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-hongyan-soul-exhibition-hall",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-zenggongguan",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-marshal-nie-rongzhen-exhibition-hall",
+   "why": "minor or political-history museum"
+  },
+  {
+   "id": "chongqing-former-site-of-the-chinese-inner-studies-college",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-ruiling-mausoleum",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-former-national-political-council",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-site-of-political-department-of-the-military-aff",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-our-lady-of-mercy-church",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-jiang-quan-tai",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-former-world-buddist-center-tibetan-han-buddhist",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-laojun-cave-chongqing",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-site-of-3rd-division-of-political-department-of-",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-former-residence-of-feng-yuxiang-in-chongqing",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-yangtze-river-ropeway",
+   "why": "duplicate of Yangtze River Cableway"
+  },
+  {
+   "id": "chongqing-dongshuimen",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-foreigners-street",
+   "why": "generic theatre, theme park or tour product"
+  },
+  {
+   "id": "chongqing-former-site-of-juxingcheng-bank",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-sites-of-chongqing-negotiations",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-countryside-constructions-of-jialing-river-three",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-sites-of-the-war-of-resistance-at-huangshan-chon",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-former-sites-of-the-diplomatic-institutions-of-t",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-tanzishi-cliffside-sculptures",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-former-sino-uk-liaison-office-in-chongqing",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-honglou-beibei-district",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-chongqing-guomin-zhengfu-lifayuan-sifayuan-mengz",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-baolun-temple",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-st-joseph-s-cathedral-chongqing",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-financial-institutions-during-the-war-of-resista",
+   "why": "administrative, heritage-list or generic entry"
+  },
+  {
+   "id": "chongqing-sacred-heart-of-jesus-church-longfeng",
+   "why": "minor temple, church or heritage-list entry"
+  },
+  {
+   "id": "chongqing-65",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-66",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-67",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-68",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-69",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-70",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-71",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-72",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-zhao-er-huo-guo-zong-dian",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-74",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-75",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-76",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-fuye-hot-pot",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-78",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-chen-s-noodle",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-80",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-81",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-82",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-83",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-84",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-85",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-86",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-87",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-88",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-89",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-90",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-91",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-92",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-93",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-94",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-shiweixian-hot-pot",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-96",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-97",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-98",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-99",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-shu-jia-da-yuan-old-hot-pot",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-101",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-102",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-103",
+   "why": "anonymous chain or untested restaurant, not a first-visit recommendation"
+  },
+  {
+   "id": "chongqing-hongyadong-at-night",
+   "why": "duplicate of Hongyadong"
+  },
+  {
+   "id": "chongqing-yikeshu-viewing-platform",
+   "why": "duplicate of Nanshan One Tree Viewpoint"
+  },
+  {
+   "id": "chongqing-jiefangbei-at-night",
+   "why": "duplicate of Jiefangbei"
+  },
+  {
+   "id": "chongqing-jiefangbei-and-hongyadong-at-night",
+   "why": "duplicate walk of Jiefangbei and Hongyadong"
+  },
+  {
+   "id": "chongqing-ciqikou-ancient-town",
+   "why": "duplicate of Ciqikou old town"
+  },
+  {
+   "id": "chongqing-shibati-old-lanes",
+   "why": "duplicate of Shibati"
+  }
+ ],
+ "notes": [
+  "Wulong: input said 70 CNY. Official Three Natural Bridges is CNY 125 (adult combo with shuttle bus and elevator); Furong Cave is a separate CNY 135 with return cableway; Longshuixia Gorge price could not be confirmed (input says 105). All from the eastchinatrip.com ticket pages, which show official-channel prices.",
+  "Dazu: input said 115 for Baodingshan. Official adult ticket is CNY 100; Baodingshan plus Beishan is CNY 120. Dazu is about two hours each way, so plan a full day.",
+  "Yangtze River Cableway: input said 10 CNY; the ticket pages say CNY 30 at both stations. The page does not state one-way or return, so confirm at the booth.",
+  "Nanshan One Tree: the sweep entry said 30 CNY; the ticket page shows CNY 15 on the official channel (14.5 on Trip.com). Several older guides say 30, so it may differ at the gate.",
+  "People's Assembly Hall is CNY 8 (input 10); Huguang Guild Hall CNY 32 (input 30); Happy Valley CNY 200 official (input 220); Fairy Mountain CNY 50 (input 0).",
+  "Restaurant prices are typical spend per person from Trip.com, China Highlights and eastchinatrip food guides, not menu prices. Where a range is given in pn, the low end is stored.",
+  "Coordinates are missing (the app will leave these out) for Yang Ji Long Fu, Pipayuan Shiweixian, Zhou Shixiong, Gaopangmei, Haoyoulai, Wang Er Mian, Laoma Chaoshou, Chongqing Eye and Nanping: OpenStreetMap had no entry for them. Qin Ma coordinates are for the Haitangxi branch, not the Longxi branch a guide names.",
+  "Kuixing Building, Huangjueping, Chaotianmen Square, Red Star Pavilion, Longmenhao, Eling Park and the drone show have no price recorded: pages read did not state an entry fee, so left null rather than guessed.",
+  "The cruise leaves from Hongyadong Pier and uses the Hongyadong coordinates. The Saturday drone show comes from the sweep description and was not verified on an official page.",
+  "Trend lines for Liziba, Hongyadong and Kuixing cite articles found in search results by title; the article bodies were not opened.",
+  "Search rate limits stopped further price checks: Jianchuan Museum Cluster, Long Museum, Longshuixia Gorge, Luohan Temple (sweep says 10) and Eling Park remain unpriced or unverified."
+ ]
+}

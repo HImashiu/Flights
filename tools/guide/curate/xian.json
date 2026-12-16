@@ -1,0 +1,1698 @@
+{
+ "city": "xian",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "xian-army-of-terracotta-warriors-and-horses",
+   "c": "xian",
+   "n": "Terracotta Army",
+   "local": "秦始皇帝陵博物院（兵马俑）",
+   "k": "sight",
+   "a": "Lintong, 40 km east of Xi'an",
+   "ll": [
+    34.385,
+    109.273056
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Terracotta_Army",
+   "y": "Three pits of life-size soldiers; Pit 1 is the big one. Arrive at 08:30 or after 14:00, allow about 3 hours, and carry the passport for every checkpoint.",
+   "w": "am",
+   "h": 3.5,
+   "pr": 120,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-blog/new-ticket-purchasing-policy-of-terracotta-warriors-and-horses.html",
+   "pn": "adult ticket (Pits 1-3, Lishan Garden and shuttle); cart from the checkpoint 5 and garden shuttle 15 extra. An older price page lists 150 for Mar-Nov.",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/",
+    "https://www.chinaxiantour.com/xian-travel-blog/new-ticket-purchasing-policy-of-terracotta-warriors-and-horses.html"
+   ],
+   "trend": null,
+   "book": "Book 3-5 days ahead (window opens about 7 days out; earlier in holidays) on WeChat 秦始皇帝陵博物院 / 兵马俑票务在线 or https://bmy.albatrip.cn/pc/index.html (English site https://www.bmy.com.cn/jingtai/bmyweb/index.html). Real-name; passport scan at gate. No standalone guide price found: hire a guide via a tour operator.",
+   "wt": "Terracotta Army",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/500px-51714-Terracota-Army.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "xian-xi-an-city-wall",
+   "c": "xian",
+   "n": "Xi'an City Wall (bike the top)",
+   "local": "西安城墙",
+   "k": "sight",
+   "a": "Old city, South Gate (Yongning Gate)",
+   "ll": [
+    34.2534295,
+    108.9423371
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Fortifications_of_Xi%27an",
+   "y": "Ride the 13.7 km Ming wall loop in 2-3 hours; late afternoon into dusk is best, when the lanterns come on. Rent at a station near the South Gate; passport and 100 deposit.",
+   "w": "eve",
+   "h": 3,
+   "pr": 54,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "adult entry; bike extra: 45 per single bike for 3 hours, 90 tandem, 100 deposit (travelchinaguide.com city-wall-bicycle-riding page)",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/",
+    "https://www.travelchinaguide.com/attraction/shaanxi/xian/city-wall-bicycle-riding.htm"
+   ],
+   "trend": null,
+   "book": "Not required: buy on site or in the official city wall mini-program (passport/ID). Bike stations 08:00-22:00, no new rentals after 21:00.",
+   "wt": "Fortifications of Xi'an",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/City_wall_of_Xi%27an_51550-Xian_%2827959363326%29.jpg/500px-City_wall_of_Xi%27an_51550-Xian_%2827959363326%29.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "xian-huimin-street-food-street",
+   "c": "xian",
+   "n": "Muslim Quarter (Huimin Street)",
+   "local": "回民街",
+   "k": "food",
+   "a": "Behind the Drum Tower, Lianhu",
+   "ll": [
+    34.2633712,
+    108.9389287
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=回民街 西安",
+   "y": "The famous food lanes: lamb paomo, roujiamo, persimmon cakes, skewers. The main Beiyuanmen strip is pricier and packed 18:00-19:30; side lanes (Dapiyuan, Sajinqiao) are cheaper.",
+   "w": "eve",
+   "h": 2,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "grazing on the side lanes about 50-80 per person; main strip 30-50% higher; free to enter",
+   "cu": "Hui / Shaanxi street food",
+   "src": [
+    "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+    "https://www.chinaxiantour.com/xian-attractions/muslim-quarter"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "xian-datang-everbright-city",
+   "c": "xian",
+   "n": "Datang Everbright City",
+   "local": "大唐不夜城",
+   "k": "night",
+   "a": "Yanta, south of the Big Wild Goose Pagoda",
+   "ll": [
+    34.1984662,
+    108.9592933
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Datang+Everbright+City+Xi'an",
+   "y": "Lit Tang-style avenue with statues and free evening shows; the 'Tumbler Girl' act is the most filmed. Walk north to south. Peak 19:00-21:00, thinner after 21:30. Ignore paid 'VIP viewing spots'.",
+   "w": "eve",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/datang-everbright-city-xian/",
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://chinafortravelers.com/guides/datang-everbright-city-xian/",
+    "https://news.cgtn.com/news/2023-08-12/Datang-Everbright-City-immersed-in-Tang-Dynasty-splendor-1mcLGvh1gn6/index.html"
+   ],
+   "trend": "The 'Tumbler Girl' street performance went viral online and fed the Xi'an hanfu photo trend: https://www.ourchinastory.com/en/16830",
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "xian-big-wild-goose-pagoda",
+   "c": "xian",
+   "n": "Big Wild Goose Pagoda (Da Ci'en Temple)",
+   "local": "大雁塔（大慈恩寺）",
+   "k": "temple",
+   "a": "Yanta",
+   "ll": [
+    34.219842,
+    108.959354
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Giant_Wild_Goose_Pagoda",
+   "y": "Seven-storey Tang pagoda built to hold sutras Xuanzang brought from India. See the temple in the morning, then come back at dusk for the square, fountain and lit street.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "temple entry (page dated June 2025); Trip.com lists 10 temple + 25 to climb, climb sold on site only. Check on the day.",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": "Pagoda climb tickets sold on site only; bring passport.",
+   "wt": "Giant Wild Goose Pagoda",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Giant_Wild_Goose_Pagoda.jpg/500px-Giant_Wild_Goose_Pagoda.jpg",
+   "ib": "Alex Kwok"
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "xian-shaanxi-history-museum",
+   "c": "xian",
+   "n": "Shaanxi History Museum",
+   "local": "陕西历史博物馆",
+   "k": "museum",
+   "a": "Yanta, Xiaozhai Rd",
+   "ll": [
+    34.22527778,
+    108.95138889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Shaanxi_History_Museum",
+   "y": "The best single museum for Zhou, Qin, Han and Tang objects, including Tang gold and silver. Free but slots go fast; allow 2-3 hours.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "free with real-name reservation (the existing 30 is not the entry fee); special exhibitions may cost extra",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": "Reserve 3-5 days ahead on the museum's WeChat account (slots release around 17:00); passport scan at gate. Check Monday opening on the official account.",
+   "wt": "Shaanxi History Museum",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shaanxi_History_Museum.jpg/500px-Shaanxi_History_Museum.jpg",
+   "ib": "Wang Zhongyin"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "xian-bell-tower",
+   "c": "xian",
+   "n": "Bell Tower and Drum Tower",
+   "local": "钟楼·鼓楼",
+   "k": "sight",
+   "a": "Centre of the walled city",
+   "ll": [
+    34.261,
+    108.942
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Bell_Tower_of_Xi%27an",
+   "y": "Two Ming towers facing each other; the Drum Tower has drum shows through the day, the Bell Tower looks best lit at night. Right beside the Muslim Quarter.",
+   "w": "eve",
+   "h": 1,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "combined ticket for both (30 each); an older page lists 35 each",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": "Optional: tickets online with passport.",
+   "wt": "Bell Tower of Xi'an",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Xi%27an_Bell_Tower_2024.10.jpg/500px-Xi%27an_Bell_Tower_2024.10.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "xian-beilin-or-stele-museum",
+   "c": "xian",
+   "n": "Beilin Museum (Forest of Steles)",
+   "local": "西安碑林博物馆",
+   "k": "museum",
+   "a": "South Gate, Beilin",
+   "ll": [
+    34.252459,
+    108.952809
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Stele_Forest",
+   "y": "About 4,000 carved tablets of classics and calligraphy, up to a thousand years old. Go in the first hour or the last two; Shuyuanmen street and the wall are next door.",
+   "w": "am",
+   "h": 2,
+   "pr": 85,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/shaanxi/xian/stone_stele/",
+   "pn": "adult ticket; combo with City Wall 120. The existing 60 is outdated.",
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-xian-forest-of-stone-steles.html"
+   ],
+   "trend": null,
+   "book": "Buy on site with passport; no advance booking needed per Chinaxiantour.",
+   "wt": "Stele Forest",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/%E7%A2%91%E6%9E%9710%E5%8F%B7.JPG/500px-%E7%A2%91%E6%9E%9710%E5%8F%B7.JPG",
+   "ib": "蒋亦炯"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "xian-great-mosque",
+   "c": "xian",
+   "n": "Great Mosque",
+   "local": "西安大清真寺",
+   "k": "temple",
+   "a": "Muslim Quarter",
+   "ll": [
+    34.26333333,
+    108.93638889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Great_Mosque_of_Xi%27an",
+   "y": "A mosque built like a Chinese temple, with courtyards; the prayer hall is closed to non-Muslims. Enter before 16:00, dress modestly, avoid Friday morning.",
+   "w": "pm",
+   "h": 1,
+   "pr": 25,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "adult entry",
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-attractions/muslim-quarter"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Great Mosque of Xi'an",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Xian_Great_Mosque_12_%285459243082%29.jpg/500px-Xian_Great_Mosque_12_%285459243082%29.jpg",
+   "ib": "Ronnie Macdonald"
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "xian-little-wild-goose-pagoda",
+   "c": "xian",
+   "n": "Small Wild Goose Pagoda and Xi'an Museum",
+   "local": "小雁塔（西安博物院）",
+   "k": "temple",
+   "a": "South of the old city",
+   "ll": [
+    34.24080556,
+    108.93738889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Small_Wild_Goose_Pagoda",
+   "y": "Quieter Tang pagoda in a garden beside the Xi'an Museum. Closed Tuesdays; climbing may be shut for reinforcement, so check first.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "entry free with passport reservation; climbing is a separate fee (about 30 reported, unconfirmed)",
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-small-wild-goose-pagoda.html"
+   ],
+   "trend": null,
+   "book": "Reserve 5-7 days ahead (released 18:00) on the Xi'an Museum WeChat account; exchange passport for a paper ticket at the counter.",
+   "wt": "Small Wild Goose Pagoda",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Xi%27anwildgoosepagoda2.JPG/500px-Xi%27anwildgoosepagoda2.JPG",
+   "ib": "Guucancat"
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "xian-huaqing-palace",
+   "c": "xian",
+   "n": "Huaqing Palace (Huaqing Pool)",
+   "local": "华清宫（华清池）",
+   "k": "sight",
+   "a": "Lintong, near the Terracotta Army",
+   "ll": [
+    34.365,
+    109.20722222
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Huaqing_Pool",
+   "y": "Hot-spring palace of Emperor Xuanzong and Yang Guifei at the foot of Mount Li; easy to pair with the Terracotta Army. Skip it if time is tight.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 120,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "adult ticket (60 students); an older page gives 150 for Mar-Nov",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Huaqing Pool",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Huaqingchi_1.JPG/500px-Huaqingchi_1.JPG",
+   "ib": "Yyk (Chinese Wikipedia)"
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "xian-daming-palace-national-heritage-park",
+   "c": "xian",
+   "n": "Daming Palace National Heritage Park",
+   "local": "大明宫国家遗址公园",
+   "k": "sight",
+   "a": "North of the old city",
+   "ll": [
+    34.29138889,
+    108.95944444
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Daming_Palace",
+   "y": "Ruins of the Tang imperial palace laid out as a huge open park with a museum. Mostly foundations; go for history and space, bring water in summer.",
+   "w": "am",
+   "h": 2.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Daming Palace",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg/500px-Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "xian-qin-shihuang-s-mausoleum",
+   "c": "xian",
+   "n": "Mausoleum of Qin Shi Huang (burial mound)",
+   "local": "秦始皇陵",
+   "k": "sight",
+   "a": "Lintong",
+   "ll": [
+    34.38166667,
+    109.25388889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Mausoleum_of_Qin_Shi_Huang",
+   "y": "The mound itself is unexcavated and looks like a grassy hill. Lishan Garden comes with the Terracotta Army ticket, so add it only if time remains.",
+   "w": "am",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-blog/new-ticket-purchasing-policy-of-terracotta-warriors-and-horses.html",
+   "pn": "covered by the 120 Terracotta Army ticket (Lishan Garden); no separate fee found",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Mausoleum of Qin Shi Huang",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Tomb_of_the_First_Emperor_Qin_Shi_Huang_Di%2C_Xi%27an%2C_China_-_panoramio.jpg/500px-Tomb_of_the_First_Emperor_Qin_Shi_Huang_Di%2C_Xi%27an%2C_China_-_panoramio.jpg",
+   "ib": "Aaron Zhu"
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "xian-hanyangling-museum",
+   "c": "xian",
+   "n": "Hanyangling Museum (Han Yangling)",
+   "local": "汉阳陵博物院",
+   "k": "museum",
+   "a": "North of Xi'an, Han Yangling",
+   "ll": [
+    34.44379722,
+    108.94071111
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Yangling_Mausoleum_of_Han",
+   "y": "Han emperor Jing's tomb with underground glass-floor galleries and small figures. Far fewer people than the Terracotta Army.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 65,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "off-season (Dec-Feb) adult 65; Mar-Nov 90 (page dated June 2025)",
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Yangling Mausoleum of Han",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Yangling_Mausoleum_of_Han_%28reconstruction%29.jpg/500px-Yangling_Mausoleum_of_Han_%28reconstruction%29.jpg",
+   "ib": "Dorisyong"
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "xian-mount-hua",
+   "c": "xian",
+   "n": "Mount Hua (day trip)",
+   "local": "华山",
+   "k": "nature",
+   "a": "Huayin, 120 km east",
+   "ll": [
+    34.48333333,
+    110.08333333
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Mount_Hua",
+   "y": "Steep granite peaks with plank walks; a full day by high-speed train. Not possible in 1.5 days, only if you add a day.",
+   "w": "am",
+   "h": 8,
+   "pr": 160,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "peak-season entry (100 off-season); cable car extra",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": "Book online with passport (Trip.com blog).",
+   "wt": "Mount Hua",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Hua_Shan.jpg/500px-Hua_Shan.jpg",
+   "ib": "Ondřej Živáček"
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "xian-tongshengxiang",
+   "c": "xian",
+   "n": "Tongshengxiang",
+   "local": "同盛祥",
+   "k": "food",
+   "a": "West Street, Bell Tower",
+   "ll": [
+    34.261859,
+    108.9405276
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=同盛祥 钟楼 西安",
+   "y": "Founded 1920; you tear the flatbread yourself and it is cooked in mutton broth (yangrou paomo). Avoid 18:00-19:30, when the wait runs 30-45 minutes.",
+   "w": "any",
+   "h": 1,
+   "pr": 35,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "paomo 35-50 per bowl",
+   "cu": "Shaanxi paomo (mutton and flatbread soup)",
+   "src": [
+    "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+    "https://chinafortravelers.com/guides/datang-everbright-city-xian/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "xian-jia-san-guantang-bao",
+   "c": "xian",
+   "n": "Jia San Guantang Bao",
+   "local": "贾三灌汤包子馆",
+   "k": "food",
+   "a": "Beiyuanmen, Muslim Quarter",
+   "ll": [
+    34.2638516,
+    108.9391448
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=贾三灌汤包 西安",
+   "y": "Large halal soup dumplings, the Muslim Quarter's best-known steamer. Pierce and sip the broth first; it is very hot.",
+   "w": "any",
+   "h": 1,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "guan tang bao 20-30 per steamer (general Xi'an range)",
+   "cu": "halal soup dumplings",
+   "src": [
+    "https://www.chinaxiantour.com/xian-attractions/muslim-quarter"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "xian-lao-sun-jia",
+   "c": "xian",
+   "n": "Lao Sun Jia (Damaishi)",
+   "local": "老孙家饭庄",
+   "k": "food",
+   "a": "Damaishi, Muslim Quarter",
+   "ll": null,
+   "llsrc": null,
+   "y": "Long-running paomo hall that guides pair with Tongshengxiang. Order paomo; sit-down halls are the priciest food in the quarter.",
+   "w": "any",
+   "h": 1,
+   "pr": 35,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "paomo 35-50 per bowl",
+   "cu": "Shaanxi paomo",
+   "src": [
+    "https://chinafortravelers.com/guides/muslim-quarter-xian-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "xian-sajinqiao-market",
+   "c": "xian",
+   "n": "Sajinqiao morning market",
+   "local": "洒金桥",
+   "k": "food",
+   "a": "Lianhu, west edge of the Muslim Quarter",
+   "ll": [
+    34.2711933,
+    108.9293752
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=洒金桥 西安",
+   "y": "Local breakfast: hulatang spicy soup, zenggao sticky rice cake, egg-and-veg roujiamo. Much of it is gone by about 09:00, so be there by 07:30.",
+   "w": "am",
+   "h": 1,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "zenggao about 10; roujiamo 10-15",
+   "cu": "Hui breakfast snacks",
+   "src": [
+    "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+    "https://www.chinaxiantour.com/xian-attractions/muslim-quarter"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "xian-yongxingfang-food-street",
+   "c": "xian",
+   "n": "Yongxingfang food street",
+   "local": "永兴坊",
+   "k": "food",
+   "a": "Inside Zhongshan Gate, Xincheng",
+   "ll": [
+    34.2664678,
+    108.965429
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=永兴坊 西安",
+   "y": "Restored Shaanxi food lane with 50+ stalls (biangbiang, roujiamo, Qishan noodles), folk shows and a bowl-smashing wine ritual at night. Calmer than the Muslim Quarter; five minutes from the wall.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": "free to enter; no meal price found (one reviewer spent about 31 on three snacks)",
+   "cu": "Shaanxi regional snacks",
+   "src": [
+    "https://chinatripedia.com/?p=3037",
+    "https://www.chinaxiantour.com/xian-attractions/yongxingfang-food-street"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": "xian-wangkui-lazhi-roujiamo",
+   "c": "xian",
+   "n": "WangKui Lazhi Roujiamo",
+   "local": "王魁腊汁肉夹馍",
+   "k": "food",
+   "a": "Changle Fang, Beilin",
+   "ll": null,
+   "llsrc": null,
+   "y": "Roujiamo stand open since 1982: braised pork in a crisp flatbread for a few yuan. Branches differ, so check which is open.",
+   "w": "any",
+   "h": 0.5,
+   "pr": 6,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
+   "pn": "average spend 6-10 per person",
+   "cu": "roujiamo",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": "xian-fan-s-roujiamo-zhubashi",
+   "c": "xian",
+   "n": "Fan's Roujiamo (Zhubashi)",
+   "local": "樊记腊汁肉夹馍",
+   "k": "food",
+   "a": "Zhubashi, Beilin",
+   "ll": null,
+   "llsrc": null,
+   "y": "Old roujiamo brand (60+ years) outside the tourist lanes; one roujiamo and a bowl of soup.",
+   "w": "any",
+   "h": 0.5,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
+   "pn": "average spend 10-20 per person",
+   "cu": "roujiamo",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "xian-defachang",
+   "c": "xian",
+   "n": "Defachang",
+   "local": "德发长",
+   "k": "food",
+   "a": "Datang Everbright City",
+   "ll": [
+    34.2153362,
+    108.9600067
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=德发长 西安",
+   "y": "Dumpling banquet house with dozens of fillings; a sit-down dinner near Everbright City. Ask for a window seat.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "dumpling banquet",
+   "src": [
+    "https://chinafortravelers.com/guides/datang-everbright-city-xian/",
+    "https://www.chinahighlights.com/xian/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": null,
+   "c": "xian",
+   "n": "Zhangji Roujiamo (Cuihua Road)",
+   "local": "子午路张记肉夹馍",
+   "k": "food",
+   "a": "Yanta",
+   "ll": null,
+   "llsrc": null,
+   "y": "A roujiamo shop that appears repeatedly in Trip.com's 2025 local rankings; cheap and quick, on the Big Wild Goose Pagoda side of town.",
+   "w": "any",
+   "h": 0.5,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
+   "pn": "average spend 10-20 per person",
+   "cu": "roujiamo",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": null,
+   "c": "xian",
+   "n": "Lao Tong Guan Roujiamo (Dayanta)",
+   "local": "老潼关肉夹馍",
+   "k": "food",
+   "a": "Ci'en food street, Yanta",
+   "ll": null,
+   "llsrc": null,
+   "y": "Old roujiamo brand with a branch in the Ci'en food street beside the pagoda; an easy cheap bite before the fountain.",
+   "w": "any",
+   "h": 0.5,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
+   "pn": "average spend 10-15 per person",
+   "cu": "roujiamo",
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": "xian-ai-hua-ku-dai-noodle-house",
+   "c": "xian",
+   "n": "Ai Hua Ku Dai Noodle House (Bell Tower)",
+   "local": "爱骅裤带面馆",
+   "k": "food",
+   "a": "Bell Tower, Duanlvmen",
+   "ll": null,
+   "llsrc": null,
+   "y": "Belt-wide biangbiang noodles with chili oil and vinegar, the dish Xi'an is known for; lunch near the towers.",
+   "w": "pm",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "biangbiang noodles",
+   "src": [
+    "https://www.chinahighlights.com/xian/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": "xian-chang-an-club",
+   "c": "xian",
+   "n": "Chang An Club",
+   "local": null,
+   "k": "food",
+   "a": "Xi'an Film Studio, Yanta",
+   "ll": [
+    34.2242806,
+    108.966894
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=西安电影制片厂",
+   "y": "Shaanxi restaurant in a brick row house at the old film studio, listed with a Black Pearl diamond. Coordinates are the studio park, not the restaurant door.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Shaanxi cuisine",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "xian-big-wild-goose-pagoda-fountain-show",
+   "c": "xian",
+   "n": "Big Wild Goose Pagoda North Square fountain show",
+   "local": "大雁塔北广场音乐喷泉",
+   "k": "night",
+   "a": "Big Wild Goose Pagoda North Square",
+   "ll": [
+    34.2225623,
+    108.9595638
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=大雁塔北广场 西安",
+   "y": "One of Asia's largest music fountains, in front of the lit pagoda. Stand mid-to-north on the central axis. Free; cancelled in heavy rain or wind. Summer show is usually around 21:00; confirm times.",
+   "w": "eve",
+   "h": 0.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.xianprivatetour.com/attractions/show/dayan_pagoda_northern_square.htm",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://www.xianprivatetour.com/attractions/show/dayan_pagoda_northern_square.htm",
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "xian-tang-paradise-night-show",
+   "c": "xian",
+   "n": "Tang Paradise (Datang Furong Garden) night show",
+   "local": "大唐芙蓉园",
+   "k": "view",
+   "a": "Qujiang",
+   "ll": [
+    34.2149,
+    108.9691
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Tang_Paradise",
+   "y": "Tang garden park by a lake, lit from about 18:00; the outdoor boat show is the night draw. Arrive 16:00-17:30; about 1.3 km from Everbright City, so you can do both.",
+   "w": "eve",
+   "h": 3,
+   "pr": 120,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/tang-paradise-xian/",
+   "pn": "park admission; boat show 198-398 and indoor dance show 298-398 by seat (both include entry)",
+   "cu": null,
+   "src": [
+    "https://chinafortravelers.com/guides/tang-paradise-xian/"
+   ],
+   "trend": null,
+   "book": "Book 1-3 days ahead in holidays via the park's WeChat account; real-name, passport.",
+   "wt": "Tang Paradise",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/XiAn_qujiang.jpg/500px-XiAn_qujiang.jpg",
+   "ib": "Charlie fong / 冯成"
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "xian-defu-lane-bar-street",
+   "c": "xian",
+   "n": "Defu Lane bar street",
+   "local": "德福巷",
+   "k": "night",
+   "a": "Under the south city wall, Beilin",
+   "ll": [
+    34.2553334,
+    108.9393004
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=德福巷 西安",
+   "y": "Short lane of 20+ bars, cafes and live-music rooms just inside the South Gate; popular with students, so check prices before sitting. A good finish after the wall ride.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/shaanxi/xian/defu-lane.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "xian-bell-tower-and-drum-tower-square",
+   "c": "xian",
+   "n": "Bell and Drum Tower square at night",
+   "local": "钟鼓楼广场",
+   "k": "view",
+   "a": "Centre of the walled city",
+   "ll": [
+    34.26166667,
+    108.93861111
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Drum_Tower_of_Xi%27an",
+   "y": "Both towers lit up, with the Muslim Quarter entrance beside them. A short stop after dinner; the Bell Tower is the better photo.",
+   "w": "night",
+   "h": 0.75,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "square free; towers ticketed separately",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/xian-travel/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Drum Tower of Xi'an",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/The_Drum_Tower_of_Xi%27an.JPG/500px-The_Drum_Tower_of_Xi%27an.JPG",
+   "ib": "Wang Zhongyin"
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "xian-muslim-quarter-at-night",
+   "c": "xian",
+   "n": "Muslim Quarter after 8 pm",
+   "local": "回民街夜市",
+   "k": "night",
+   "a": "Beiyuanmen",
+   "ll": [
+    34.2633712,
+    108.9389287
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=回民街 西安",
+   "y": "Crowds ease after the dinner rush; late skewers and snacks around Daxuexi Lane. Stalls run to about 22:00 and later in summer.",
+   "w": "night",
+   "h": 1.5,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "grazing about 50-80 per person",
+   "cu": "street food",
+   "src": [
+    "https://chinafortravelers.com/guides/muslim-quarter-xian-food/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": null,
+   "c": "xian",
+   "n": "The Song of Everlasting Sorrow show (Huaqing Palace)",
+   "local": "长恨歌",
+   "k": "night",
+   "a": "Lintong, Huaqing Palace",
+   "ll": [
+    34.365,
+    109.20722222
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Huaqing_Pool",
+   "y": "Open-air lake show on the Tang emperor and Yang Guifei, staged April to October, about 70 minutes. A long evening out of town.",
+   "w": "night",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": "ticket price not read on a verified page; resellers vary widely",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/huaqing-palace-tickets-booking.htm"
+   ],
+   "trend": null,
+   "book": "Book through Huaqing Palace ticketing; seats are limited.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": null,
+   "c": "xian",
+   "n": "Shuyuanmen Cultural Street",
+   "local": "书院门文化街",
+   "k": "gem",
+   "a": "Next to the Beilin Museum and South Gate",
+   "ll": [
+    34.2544997,
+    108.9448006
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=书院门 西安",
+   "y": "Qing-style lane of calligraphy brushes, ink, seals and stele rubbings, five minutes from the Beilin Museum and the wall.",
+   "w": "pm",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-xian-forest-of-stone-steles.html",
+   "pn": "free to walk",
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-xian-forest-of-stone-steles.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "xian-guangren-temple",
+   "c": "xian",
+   "n": "Guangren Temple",
+   "local": "广仁寺",
+   "k": "temple",
+   "a": "Northwest of the Muslim Quarter",
+   "ll": [
+    34.280488,
+    108.932383
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Guangren_Temple",
+   "y": "The only Tibetan Buddhist temple in Xi'an, built in 1705; quiet courtyards and few tourists.",
+   "w": "pm",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Guangren Temple",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": "xian-daxingshan-temple",
+   "c": "xian",
+   "n": "Daxingshan Temple",
+   "local": "大兴善寺",
+   "k": "temple",
+   "a": "South of the old city",
+   "ll": [
+    34.233207,
+    108.9499
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Daxingshan_Temple",
+   "y": "A Sui-Tang temple with a working monastic community and a calm garden.",
+   "w": "pm",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Daxingshan Temple",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": "xian-xingjiao-temple",
+   "c": "xian",
+   "n": "Xingjiao Temple",
+   "local": "兴教寺",
+   "k": "temple",
+   "a": "Fanchuan, south of the city",
+   "ll": [
+    34.09138889,
+    109.03388889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Xingjiao_Temple",
+   "y": "Temple with three pagodas, including Xuanzang's, in the hills south of Xi'an; quiet and out of the way.",
+   "w": "am",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Xingjiao Temple",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": "xian-weiyang-palace",
+   "c": "xian",
+   "n": "Weiyang Palace ruins",
+   "local": "未央宫遗址",
+   "k": "sight",
+   "a": "Northwest of the old city",
+   "ll": [
+    34.30444444,
+    108.85722222
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Weiyang_Palace",
+   "y": "Huge Han imperial palace site, mostly low earth platforms; for history readers who want open space.",
+   "w": "am",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Weiyang Palace",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/WeiYang_Palace_-_54082774583.jpg/500px-WeiYang_Palace_-_54082774583.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": "xian-qianling-mausoleum",
+   "c": "xian",
+   "n": "Qianling Mausoleum",
+   "local": "乾陵",
+   "k": "sight",
+   "a": "Qianxian County, 85 km northwest",
+   "ll": [
+    34.57444444,
+    108.21416667
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Qianling_Mausoleum",
+   "y": "Joint tomb of Emperor Gaozong and Wu Zetian, reached along a spirit way of stone animals; a half-day trip.",
+   "w": "am",
+   "h": 4,
+   "pr": 122,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "Mar-Nov adult; 82 Dec-Feb (June 2025 page)",
+   "cu": null,
+   "src": [
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Qianling Mausoleum",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": null,
+   "c": "xian",
+   "n": "Shuyuanmen calligraphy shops",
+   "local": "书院门",
+   "k": "shop",
+   "a": "Beilin",
+   "ll": [
+    34.2544997,
+    108.9448006
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=书院门 西安",
+   "y": "Brushes, ink stones, seals and rubbings; bargain gently.",
+   "w": "pm",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-xian-forest-of-stone-steles.html",
+   "pn": "free to browse",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": null,
+   "c": "xian",
+   "n": "Sajinqiao and Dapiyuan side lanes (souvenirs)",
+   "local": "洒金桥 / 大皮院",
+   "k": "shop",
+   "a": "Muslim Quarter side lanes",
+   "ll": [
+    34.2711933,
+    108.9293752
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=洒金桥 西安",
+   "y": "Cheaper than the main strip for dates, tea, mung-bean cakes and sauces. Avoid 'jade', 'antiques' and bulk saffron.",
+   "w": "pm",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "free to browse",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "xian-kangfu-road",
+   "c": "xian",
+   "n": "Kangfu Road",
+   "local": "康复路",
+   "k": "shop",
+   "a": "Xincheng",
+   "ll": null,
+   "llsrc": null,
+   "y": "Clothes market where the first price is meant to be bargained down hard.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": "xian-east-street",
+   "c": "xian",
+   "n": "East Street and Luomashi",
+   "local": "东大街 / 骡马市",
+   "k": "shop",
+   "a": "Old city east",
+   "ll": null,
+   "llsrc": null,
+   "y": "Regular fashion shops plus the Luomashi underground mall.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-bell-tower",
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "Bell + Drum Tower combo; 30 each"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-great-mosque",
+   "pr": 25,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "adult entry"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-hanyangling-museum",
+   "pr": 65,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "Dec-Feb; 90 Mar-Nov"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-qianling-mausoleum",
+   "pr": 122,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "Mar-Nov; 82 Dec-Feb"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-little-wild-goose-pagoda",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "free with passport reservation; climbing extra"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-shaanxi-history-museum",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "free with reservation (existing 30 was wrong)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-beilin-or-stele-museum",
+   "pr": 85,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/shaanxi/xian/stone_stele/",
+   "pn": "existing 60 outdated"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-xi-an-city-wall",
+   "pr": 54,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "adult entry; bike 45 per 3h"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-huaqing-palace",
+   "pr": 120,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "adult"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-big-wild-goose-pagoda",
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "pn": "temple entry; climb extra (existing 30 unclear)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-lao-sun-jia",
+   "pr": 35,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "paomo 35-50 per bowl"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-wangkui-lazhi-roujiamo",
+   "pr": 6,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
+   "pn": "average spend 6-10"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-fan-s-roujiamo-zhubashi",
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/xian/rou-jia-mo.htm",
+   "pn": "average spend 10-20"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-jia-san-guantang-bao",
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/xian-travel/",
+   "pn": "guan tang bao 20-30 per steamer"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "xian-sajinqiao-market",
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "pn": "zenggao about 10; roujiamo 10-15"
+  }
+ ],
+ "drop": [
+  {
+   "id": "xian-south-peak",
+   "why": "hiking spot, not a city sight"
+  },
+  {
+   "id": "xian-shaanxi-art-museum",
+   "why": "minor"
+  },
+  {
+   "id": "xian-shaanxi-nature-museum",
+   "why": "minor"
+  },
+  {
+   "id": "xian-xi-an-art-museum",
+   "why": "minor"
+  },
+  {
+   "id": "xian-xi-an-museum",
+   "why": "merged with Small Wild Goose Pagoda"
+  },
+  {
+   "id": "xian-drum-tower",
+   "why": "merged into Bell and Drum Towers pick"
+  },
+  {
+   "id": "xian-general-yang-hucheng-s-zhiyuan-villa",
+   "why": "minor"
+  },
+  {
+   "id": "xian-general-zhang-xueliang-s-official-residence",
+   "why": "minor"
+  },
+  {
+   "id": "xian-tang-west-market-museum",
+   "why": "minor"
+  },
+  {
+   "id": "xian-daxuexi-alley-mosque",
+   "why": "minor, next to Great Mosque"
+  },
+  {
+   "id": "xian-shaanxi-archaeological-museum",
+   "why": "minor"
+  },
+  {
+   "id": "xian-banpo-village-ruins",
+   "why": "low priority for a first visit"
+  },
+  {
+   "id": "xian-lantian-man-site",
+   "why": "obscure"
+  },
+  {
+   "id": "xian-louguantai",
+   "why": "far and minor"
+  },
+  {
+   "id": "xian-shuilu-nunnery",
+   "why": "obscure"
+  },
+  {
+   "id": "xian-taiping-national-park",
+   "why": "outside city, not worth the trip"
+  },
+  {
+   "id": "xian-tang-paradise",
+   "why": "duplicate of Tang Paradise night pick"
+  },
+  {
+   "id": "xian-xiangyu-forest-park",
+   "why": "minor park"
+  },
+  {
+   "id": "xian-zhongnan-mountains",
+   "why": "vague region"
+  },
+  {
+   "id": "xian-walk-the-city-walls",
+   "why": "duplicate of City Wall"
+  },
+  {
+   "id": "xian-qujiang-sightseeing-monorail",
+   "why": "minor"
+  },
+  {
+   "id": "xian-huimin-street-huiminjie",
+   "why": "duplicate of Muslim Quarter"
+  },
+  {
+   "id": "xian-south-street",
+   "why": "luxury shops, generic"
+  },
+  {
+   "id": "xian-jiahui-hantang-book-city",
+   "why": "bookstore"
+  },
+  {
+   "id": "xian-bell-tower-xinhua-bookstore",
+   "why": "bookstore"
+  },
+  {
+   "id": "xian-chang-an",
+   "why": "generic Wikipedia entry"
+  },
+  {
+   "id": "xian-shaanxi-provincial-tv-tower",
+   "why": "minor"
+  },
+  {
+   "id": "xian-mount-li",
+   "why": "covered by Huaqing Palace"
+  },
+  {
+   "id": "xian-famen-temple",
+   "why": "too far for a short visit"
+  },
+  {
+   "id": "xian-yong-xing-fang-night-market",
+   "why": "duplicate of Yongxingfang"
+  },
+  {
+   "id": "xian-yongxingfang",
+   "why": "duplicate of Yongxingfang"
+  },
+  {
+   "id": "xian-small-world-cafe",
+   "why": "western cafe"
+  },
+  {
+   "id": "xian-delhi-darbar",
+   "why": "Indian restaurant"
+  },
+  {
+   "id": "xian-de-fa-chang-bell-tower",
+   "why": "duplicate of Defachang"
+  },
+  {
+   "id": "xian-tongshengxiang-bell-tower",
+   "why": "duplicate of Tongshengxiang"
+  },
+  {
+   "id": "xian-haidilao-hot-pot-minle-new-city",
+   "why": "chain"
+  },
+  {
+   "id": "xian-tang-dynasty-palace-dinner-and-show",
+   "why": "tourist dinner show"
+  },
+  {
+   "id": "xian-three-sisters-dumplings",
+   "why": "minor"
+  },
+  {
+   "id": "xian-lao-mi-jia-dayu-paomo-xiyangshi",
+   "why": "duplicate paomo; Tongshengxiang and Lao Sun Jia cover it"
+  },
+  {
+   "id": "xian-dongxin-street-night-market",
+   "why": "weekend market, minor"
+  },
+  {
+   "id": "xian-boshulin-night-market",
+   "why": "minor"
+  },
+  {
+   "id": "xian-beiyuanmen-night-market",
+   "why": "covered by Muslim Quarter"
+  },
+  {
+   "id": "xian-ma-zhen-noodles",
+   "why": "minor"
+  },
+  {
+   "id": "xian-zheng-family-buns",
+   "why": "minor"
+  },
+  {
+   "id": "xian-xifu-noodle-house",
+   "why": "no information"
+  },
+  {
+   "id": "xian-big-filling-dumplings",
+   "why": "no information"
+  },
+  {
+   "id": "xian-fabou",
+   "why": "no information"
+  },
+  {
+   "id": "xian-best-spinach-noodles-cheap",
+   "why": "no information"
+  },
+  {
+   "id": "xian-nan-hu-yi-hao",
+   "why": "no information"
+  },
+  {
+   "id": "xian-the-great-qin",
+   "why": "show far from centre"
+  },
+  {
+   "id": "xian-xi-an-expo-park",
+   "why": "minor"
+  },
+  {
+   "id": "xian-qinling-wildlife-park",
+   "why": "far, not for a short visit"
+  },
+  {
+   "id": "xian-xi-an-jiaotong-university",
+   "why": "campus, spring blossoms only"
+  },
+  {
+   "id": "xian-maoling-mausoleum",
+   "why": "far"
+  },
+  {
+   "id": "xian-wolong-temple",
+   "why": "minor temple"
+  },
+  {
+   "id": "xian-big-wild-goose-pagoda-north-square-fountain-show",
+   "why": "duplicate of fountain show night pick"
+  },
+  {
+   "id": "xian-chang-an-dapaidang",
+   "why": "expensive tourist spot"
+  },
+  {
+   "id": "xian-beilin-district",
+   "why": "vague district; Shuyuanmen covers it"
+  },
+  {
+   "id": "xian-first-noodle-under-the-sun",
+   "why": "chain-style noodle shop"
+  },
+  {
+   "id": "xian-wei-jia-liangpi-nanyuanmen",
+   "why": "minor"
+  }
+ ],
+ "notes": [
+  "Terracotta Army: 120 CNY adult per the Chinaxiantour booking page and Trip.com; an older June 2025 price page still shows 150 for Mar-Nov.",
+  "Beilin Museum: existing 60 is out of date; adult ticket is 85 (combo with City Wall 120).",
+  "Shaanxi History Museum: existing 30 is wrong; entry is free with a real-name reservation. Sources conflict on Monday closing and the booking window (3 to 5 days), check the WeChat account.",
+  "Big Wild Goose Pagoda: existing 30 does not match any source. Chinaxiantour (June 2025) lists 50 for the temple; Trip.com lists 10 temple + 25 pagoda climb. Confirm on the day.",
+  "Bell and Drum Towers: 30 each, 50 combined (Trip.com); an older page says 35 each.",
+  "Huaqing Palace: 120 per Trip.com (older page 150 Mar-Nov). The evening Song of Everlasting Sorrow is extra and no verified price was found.",
+  "Small Wild Goose Pagoda needs a free reservation on the Xi'an Museum WeChat account and is closed Tuesdays; climbing may be suspended.",
+  "Nominatim rate-limited during the run, so Lao Sun Jia, Wangkui, Fan's, Zhangji, Lao Tong Guan, Ai Hua noodles, Kangfu Road and East Street have ll null and will not show on the map until coordinates are added.",
+  "Yongxingfang: free entry, no fixed meal price found; the Opera Museum inside is 50 CNY. Bowl-smashing wine (摔碗酒) is offered there but I found no article calling it viral, so trend is null.",
+  "Fountain show times are not confirmed by an official page: guides give a summer 21:00 show, and some also a 12:00 one.",
+  "Datang Everbright City is free; Tumbler Girl act about 19:30, 20:15 and 21:00 per Chinafortravelers; summer lights come on about 19:20-19:40.",
+  "Datang Everbright City, Muslim Quarter and Tang Paradise 'trend' lines rest on one article each; no Instagram/TikTok data was read.",
+  "Plan for about 1.5 days: Day 1 Terracotta Army at opening, Huaqing Palace or back for Muslim Quarter dinner; Day 2 morning Beilin Museum + Shuyuanmen, wall bike ride late afternoon, then Big Wild Goose Pagoda fountain and Everbright City at night."
+ ]
+}

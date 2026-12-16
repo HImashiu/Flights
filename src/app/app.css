@@ -711,6 +711,8 @@ svg{display:block}
 @media (max-width:820px){#city{top:104px;bottom:64px}}
 .ccard{position:absolute;width:340px;background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--sh-3);padding:14px;display:flex;flex-direction:column;gap:8px;z-index:18}
 .hbtn em{font-style:normal}
+/* the phone has no search pill: the same search behind a header button */
+.hsrch{display:none}
 .gr>div:last-child{flex:none}
 .gax .gt span{position:absolute;top:8px;text-align:center;font-size:var(--fs-11);color:var(--muted);font-weight:var(--fw-semibold)}
 .gax>div:last-child span{position:static}
@@ -873,7 +875,7 @@ a.chip{text-decoration:none;color:var(--ink)}
   /* the trip's name, small, as a pill at the top left */
   .tleft{display:flex;flex:0 1 auto;min-width:0}.tleft .ttl{flex:0 1 auto;height:36px;justify-content:center;padding:0 var(--sp-3);border-radius:var(--r-pill);background:var(--bg);box-shadow:var(--sh-2)}.tleft .ttl b{max-width:140px;font-size:var(--fs-13)}
   .tright>*:not(.avs){background:var(--bg)!important;box-shadow:var(--sh-2)}.tright .avs .av{box-shadow:0 0 0 2.5px var(--bg),0 3px 10px rgba(16,24,40,.12)}
-  .tright{flex:1;display:flex;align-items:center;gap:7px}.tright .avs{order:-1;margin-right:auto}
+  .tright{flex:1;display:flex;align-items:center;gap:7px}.tright .avs{order:-1;margin-right:auto}.hsrch{display:flex;border-radius:var(--r-pill)}#hInstall span{display:none}
   .map,#city{top:0;bottom:0}
   /* the map's controls make one column on the right, under the to-dos: +, then the map style */
   .tools{top:64px;right:12px;left:auto}.tcol{display:none}.lpop{left:auto;right:66px}

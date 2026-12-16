@@ -1,0 +1,1596 @@
+{
+ "city": "shenzhen",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "shenzhen-ping-an-finance-center",
+   "c": "shenzhen",
+   "n": "Ping An Finance Centre Free Sky 116",
+   "local": "平安金融中心 云际观光层",
+   "k": "view",
+   "a": "Futian CBD",
+   "ll": [
+    22.5367,
+    114.0503
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Ping_An_Finance_Centre",
+   "y": "Observation floors at 562 m in one of the tallest towers in the world, with a glass-floored deck. Go around 16:00-18:00 to see sunset and the lights come on. Book a slot first.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 200,
+   "pc": "CNY",
+   "ps": "https://www.wanderinchina.com/destinations/shenzhen/ping-an-finance-centre/",
+   "pn": "adult ticket, 2026 (Free Sky is not free)",
+   "cu": null,
+   "src": [
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html",
+    "https://www.wanderinchina.com/destinations/shenzhen/ping-an-finance-centre/"
+   ],
+   "trend": null,
+   "book": "Book a time slot via the 'Ping An Yun Ji' WeChat mini-program or Trip.com; non-refundable within 24 h of the slot. https://www.wanderinchina.com/destinations/shenzhen/ping-an-finance-centre/",
+   "wt": "Ping An Finance Centre",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pingan_International_Finance_Center2020.jpg?width=500",
+   "ib": "Charlie fong"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "shenzhen-shenzhen-bay-park",
+   "c": "shenzhen",
+   "n": "Shenzhen Bay Park",
+   "local": "深圳湾公园",
+   "k": "nature",
+   "a": "Nanshan",
+   "ll": [
+    22.524511,
+    113.9879908
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Shenzhen Bay Park, Shenzhen",
+   "y": "Long waterfront park on the bay with Hong Kong on the far shore. Walk or rent a bike toward sunset; Talent Park is the busiest stretch, and migrating birds pass from January to March.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+    "https://theculturetrip.com/articles/the-top-10-things-to-see-and-do-in-shenzhen"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shenzhen Bay Park",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shenzhen_Bay_Park_-_2019-12-09_-_2.jpg?width=500",
+   "ib": "Mx. Granger"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "shenzhen-oct-loft",
+   "c": "shenzhen",
+   "n": "OCT-LOFT Creative Culture Park",
+   "local": "华侨城创意文化园",
+   "k": "gem",
+   "a": "OCT, Nanshan",
+   "ll": [
+    22.5398276,
+    113.9886968
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=OCT-LOFT 华侨城创意文化园 南山",
+   "y": "Former factory blocks turned into galleries, design shops, bookshops and cafes. Easy afternoon of wandering, with the He Xiangning Art Museum next door; take Line 1 to Qiaocheng East.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "pn": "free entry to the park",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+    "https://timeout.com/shenzhen/overseas-chinese-town-oct-huaqiaocheng-shenzhen-guide"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "shenzhen-huaqiangbei-electronics-market",
+   "c": "shenzhen",
+   "n": "Huaqiangbei Electronics Market",
+   "local": "华强北",
+   "k": "shop",
+   "a": "Futian",
+   "ll": [
+    22.54565,
+    114.087
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Huaqiangbei",
+   "y": "The world's largest electronics district: floor after floor of stalls selling parts, drones, phones and gadgets. Even if you buy nothing, it explains why Shenzhen is called the hardware capital. Stalls mostly close by 18:30.",
+   "w": "am",
+   "h": 2.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/guangdong/shenzhen/huaqiangbei-electronics-market.htm",
+    "https://www.cathaypacific.com/cx/en_BH/inspiration/shopping/shenzhen-guide-huaqiangbei-electronics-market.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Huaqiangbei",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Huaqiangbei%26Shennan_Cross2021.jpg?width=500",
+   "ib": "Charlie fong"
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "shenzhen-window-of-the-world",
+   "c": "shenzhen",
+   "n": "Window of the World",
+   "local": "世界之窗",
+   "k": "exp",
+   "a": "OCT, Nanshan",
+   "ll": [
+    22.53751389,
+    113.96975556
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Window_of_the_World",
+   "y": "Theme park of scale models of world landmarks, from the Eiffel Tower to Machu Picchu. Come in the afternoon, stay for the 20:30-21:00 fireworks. Evening-only tickets are cheaper.",
+   "w": "pm",
+   "h": 4,
+   "pr": 220,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/shenzhen/theme-parks",
+   "pn": "full-day adult ticket (Wikivoyage Nanshan also gives 220)",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+    "https://www.trip.com/guide/destination/window-of-the-world.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Window of the World",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/WINDOWS_OF_THE_WORLD_SHENZHEN_(13).jpg?width=500",
+   "ib": "Dinkun Chen"
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "shenzhen-shenzhen-museum-of-contemporary-art-urban-planni",
+   "c": "shenzhen",
+   "n": "Museum of Contemporary Art & Planning Exhibition (MOCAUP)",
+   "local": "深圳市当代艺术与城市规划馆",
+   "k": "museum",
+   "a": "Futian",
+   "ll": [
+    22.5485263,
+    114.0566989
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=深圳市当代艺术与城市规划馆",
+   "y": "Sleek building by Coop Himmelb(l)au with a scale model of the city and the story of how a fishing town became a metropolis. Free, and close to the Library and Civic Center.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "MOCAUP",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "shenzhen-shenzhen-library",
+   "c": "shenzhen",
+   "n": "Shenzhen Library",
+   "local": "深圳图书馆",
+   "k": "sight",
+   "a": "Futian",
+   "ll": [
+    22.5486031,
+    114.0520527
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Shenzhen Library, Futian",
+   "y": "Modernist library by Arata Isozaki facing the concert hall, with big reading rooms you can walk into. Combine with MOCAUP and the Civic Center.",
+   "w": "am",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.rexby.com/Kevinkitho/ttd/architecture-as-impressive-as-any-gallery-free-to-enter",
+   "pn": "free to enter per visitor guide; confirm hours",
+   "cu": null,
+   "src": [
+    "https://www.rexby.com/Kevinkitho/ttd/architecture-as-impressive-as-any-gallery-free-to-enter"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shenzhen Library",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shenzhen_Library_Overview.jpg?width=500",
+   "ib": "WiNG"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "shenzhen-shenzhen-museum",
+   "c": "shenzhen",
+   "n": "Shenzhen Museum (History and Folk Culture)",
+   "local": "深圳博物馆",
+   "k": "museum",
+   "a": "Futian",
+   "ll": [
+    22.5462992,
+    114.0566279
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Shenzhen Museum, Futian",
+   "y": "History of the city from Neolithic finds to the 1980 special economic zone, in the Civic Center wing. Free, good for a rainy hour.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shenzhen Museum",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Building_of_Shenzhen_Museum1.jpg?width=500",
+   "ib": "Huangdan2060"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "shenzhen-nantou-ancient-city",
+   "c": "shenzhen",
+   "n": "Nantou Ancient City",
+   "local": "南头古城",
+   "k": "sight",
+   "a": "Nanshan",
+   "ll": [
+    22.546307,
+    113.916456
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Nantou_(historic_town)",
+   "y": "Ming-era walled town inside the modern city, restored with lanes, a gate, a small museum, craft shops and cafes. Free; most signs are in Chinese.",
+   "w": "pm",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "pn": "free, including the museum and historic buildings",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Nantou (historic town)",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg?width=500",
+   "ib": "Iswzo"
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "shenzhen-dapeng-ancient-fort",
+   "c": "shenzhen",
+   "n": "Dapeng Fortress",
+   "local": "大鹏所城",
+   "k": "sight",
+   "a": "Dapeng",
+   "ll": [
+    22.5978742,
+    114.507692
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=大鹏所城",
+   "y": "Well-preserved Ming coastal fort in the east of the city, with lanes and souvenir shops; a beach and Dongshan Temple are nearby. Allow a half day for the trip out.",
+   "w": "am",
+   "h": 3,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/East",
+   "pn": "free; open Mon-Fri 09:30-18:00 per Wikivoyage",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/East",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Dapeng Fortress",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%A4%A7%E9%B9%8F%E6%89%80%E5%9F%8E%E5%8D%97%E9%97%A8%E4%B8%9C%E8%B7%AF.jpg?width=500",
+   "ib": "Iswzo"
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "shenzhen-lianhua-mountain-park",
+   "c": "shenzhen",
+   "n": "Lianhua Mountain Park",
+   "local": "莲花山公园",
+   "k": "view",
+   "a": "Futian",
+   "ll": [
+    22.5566275,
+    114.0532386
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=莲花山公园 深圳",
+   "y": "Central hill park with the Deng Xiaoping statue and the best free view down the axis to the Civic Center and CBD skyline. Go at dusk.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg?width=500",
+   "ib": "Sparktour"
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "shenzhen-tencent-seafront-towers",
+   "c": "shenzhen",
+   "n": "Tencent Binhai Building",
+   "local": "腾讯滨海大厦",
+   "k": "sight",
+   "a": "Houhai, Nanshan",
+   "ll": [
+    22.5258747,
+    113.9304075
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=腾讯滨海大厦",
+   "y": "Tencent's twin-tower headquarters joined by sky bridges; exterior only, a photo stop on the way to Shenzhen Bay Park and Spring Cocoon.",
+   "w": "pm",
+   "h": 0.75,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/CitywalkRoutes/CyberSZ/content/post_11893874.html",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tencent Binhai Mansion",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tencent_binghai_building202012.jpg?width=500",
+   "ib": "Charlie fong"
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "shenzhen-hong-fa-buddhist-temple",
+   "c": "shenzhen",
+   "n": "Hong Fa Temple and Fairy Lake Botanical Garden",
+   "local": "弘法寺 / 仙湖植物园",
+   "k": "temple",
+   "a": "Luohu",
+   "ll": [
+    22.5801848,
+    114.1772913
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=弘法寺 深圳",
+   "y": "Active Buddhist temple on the slope of Fairy Lake Botanical Garden, with incense, pilgrims and a vegetarian canteen. The garden entry is the cost; a shuttle goes up to the temple.",
+   "w": "am",
+   "h": 3,
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "Fairy Lake garden entry 08:00-18:00 per Wikivoyage (other guides say 20)",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Hong Fa Temple",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "shenzhen-wutong-mountain-national-park",
+   "c": "shenzhen",
+   "n": "Wutong Mountain",
+   "local": "梧桐山",
+   "k": "nature",
+   "a": "Luohu / Yantian",
+   "ll": [
+    22.58227778,
+    114.21463889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Wutong_Mountain",
+   "y": "Second-highest peak in the Pearl River Delta, with hiking trails and city and bay views from the top. Free; start early and avoid midday heat in summer.",
+   "w": "am",
+   "h": 4,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Wutong Mountain",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shenzhen_TV_Tower_with_Wu_Tong_mountain_in_background.jpg?width=500",
+   "ib": "Wu.tong"
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "shenzhen-dameisha-coastal-park",
+   "c": "shenzhen",
+   "n": "Dameisha Coastal Park",
+   "local": "大梅沙海滨公园",
+   "k": "nature",
+   "a": "Yantian",
+   "ll": [
+    22.5943462,
+    114.3020948
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=大梅沙海滨公园",
+   "y": "Free seaside park and the city's best-known beach, an hour from downtown. Busy at weekends and in July-August, and the water is not clear.",
+   "w": "am",
+   "h": 3,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/East",
+   "pn": "free; Wikivoyage warns about crowds and water",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/East",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Dameisha Beach",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "shenzhen-xiao-fu-rong",
+   "c": "shenzhen",
+   "n": "Xiao Fu Rong",
+   "local": "小芙蓉",
+   "k": "food",
+   "a": "Luohu",
+   "ll": [
+    22.5411041,
+    114.1158138
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=友谊路, 罗湖区, 深圳",
+   "y": "Hunan restaurant on Michelin's first Shenzhen Bib Gourmand list. Order the chopped-chilli and smoked dishes with rice. Coordinates are Youyi Road, not the door.",
+   "w": "any",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Hunan",
+   "src": [
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "shenzhen-jieyang-lao-er-kway-teow-soup",
+   "c": "shenzhen",
+   "n": "Jieyang Lao Er Kway Teow Soup",
+   "local": "揭阳老二粿条汤",
+   "k": "food",
+   "a": "Luohu, Hongling South Road",
+   "ll": [
+    22.5423222,
+    114.0998324
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=红岭南路, 罗湖区, 深圳",
+   "y": "Chaoshan rice-noodle soup shop, nearly 30 years old, a Bib Gourmand in the 2026 selection. Cheap and quick. Coordinates are Hongling South Road, not the door.",
+   "w": "any",
+   "h": 1,
+   "pr": 55,
+   "pc": "CNY",
+   "ps": "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+   "pn": "about 55 yuan a head per article",
+   "cu": "Chaoshan noodle soup",
+   "src": [
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland",
+    "https://thebay.mo/eat-drink/restaurants/michelin-guangzhou-shenzhen-guide-2026/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "shenzhen-yuan-sheng-tai",
+   "c": "shenzhen",
+   "n": "Yuan Sheng Tai",
+   "local": "元生态",
+   "k": "food",
+   "a": "Ecology Square, OCT, Nanshan",
+   "ll": [
+    22.5414675,
+    113.9793275
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=生态广场, 南山区, 深圳",
+   "y": "Yunnan restaurant with generous plates and hand-painted murals, listed by Michelin (Bib Gourmand); at Ecology Square beside OCT, so it pairs with OCT-LOFT.",
+   "w": "any",
+   "h": 1.25,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Yunnan",
+   "src": [
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "shenzhen-dongmen-old-street-food-district",
+   "c": "shenzhen",
+   "n": "Dongmen Old Street food district",
+   "local": "东门老街",
+   "k": "food",
+   "a": "Dongmen, Luohu",
+   "ll": [
+    22.5470489,
+    114.1158592
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=东门步行街 深圳",
+   "y": "Pedestrian streets packed with snack stalls and casual restaurants, good for grazing on duck neck, skewers and sweets. Busy in the evening.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/shenzhen/food-restaurant.htm",
+   "pn": "street snacks are about 20-50 yuan; 50 is the top of that range",
+   "cu": "street snacks",
+   "src": [
+    "https://www.chinahighlights.com/shenzhen/food-restaurant.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "shenzhen-xiao-long-beef-noodles-futian",
+   "c": "shenzhen",
+   "n": "Xiao Long Beef Noodles (Futian)",
+   "local": "小龙牛肉面",
+   "k": "food",
+   "a": "Meihua Road, Futian",
+   "ll": null,
+   "llsrc": null,
+   "y": "Chongqing-style beef noodle shop on the Bib Gourmand list; Michelin marks it at the lowest price tier.",
+   "w": "any",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Beef noodles",
+   "src": [
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland",
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": "shenzhen-fat-kee",
+   "c": "shenzhen",
+   "n": "Fat Kee",
+   "local": "肥记",
+   "k": "food",
+   "a": "Yijing Road, Luohu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Cantonese Bib Gourmand restaurant in Luohu; one listing says cash only.",
+   "w": "any",
+   "h": 1.25,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Cantonese",
+   "src": [
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland",
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": "shenzhen-dongwan-the-bay-by-chef-fei",
+   "c": "shenzhen",
+   "n": "Dongwan (The Bay by Chef Fei)",
+   "local": "东湾",
+   "k": "food",
+   "a": "Mandarin Oriental, UpperHills, Futian",
+   "ll": [
+    22.5602154,
+    114.0667411
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=深圳文华东方酒店",
+   "y": "Two-Michelin-star Cantonese restaurant in the Mandarin Oriental; lunch is the cheaper way in. Coordinates are the hotel.",
+   "w": "any",
+   "h": 1.5,
+   "pr": 676,
+   "pc": "CNY",
+   "ps": "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+   "pn": "lunch, low end of about 676-950 yuan a head",
+   "cu": "Cantonese",
+   "src": [
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026"
+   ],
+   "trend": null,
+   "book": "Reserve ahead through the hotel.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "shenzhen-yunjing",
+   "c": "shenzhen",
+   "n": "Yunjing",
+   "local": "云璟",
+   "k": "food",
+   "a": "Shenzhen Bay, Nanshan",
+   "ll": null,
+   "llsrc": null,
+   "y": "Two-star contemporary Cantonese on the 70th floor of a Shenzhen Bay hotel, with bay views. Lunch is the cheaper way in.",
+   "w": "any",
+   "h": 1.5,
+   "pr": 676,
+   "pc": "CNY",
+   "ps": "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+   "pn": "lunch, grouped with Dongwan at about 676-950 yuan a head per article",
+   "cu": "Cantonese",
+   "src": [
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland"
+   ],
+   "trend": null,
+   "book": "Reserve ahead.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": "shenzhen-opus-388",
+   "c": "shenzhen",
+   "n": "OPUS 388",
+   "local": null,
+   "k": "food",
+   "a": "Ping An Finance Centre, Futian",
+   "ll": [
+    22.5367,
+    114.0503
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Ping_An_Finance_Centre",
+   "y": "One-star modern French restaurant on the 77th floor of the Ping An tower, so the view comes with dinner. Coordinates are the tower.",
+   "w": "eve",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Modern French",
+   "src": [
+    "https://hkszlife.com/en/article/shenzhen-michelin-guide-2026",
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland"
+   ],
+   "trend": null,
+   "book": "Reserve ahead.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": "shenzhen-yantian-seafood-street",
+   "c": "shenzhen",
+   "n": "Yantian Seafood Street (Pier 3)",
+   "local": "盐田海鲜街",
+   "k": "food",
+   "a": "Yantian",
+   "ll": null,
+   "llsrc": null,
+   "y": "Hong Kong-style seafood street by the container port; Pier 3 on it is a Bib Gourmand. Pick fish from the tanks; confirm prices before cooking.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Seafood",
+   "src": [
+    "https://notjustfancy.com/michelin-restaurants/shenzhen-chinese-mainland",
+    "https://en.wikivoyage.org/wiki/Shenzhen/East"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": "shenzhen-haigang-road",
+   "c": "shenzhen",
+   "n": "Haigang Road seafood",
+   "local": "海港路",
+   "k": "food",
+   "a": "Dapeng Peninsula",
+   "ll": null,
+   "llsrc": null,
+   "y": "Seafood strip on Dapeng Peninsula, known for sea urchin; combine with Dapeng Fortress.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/East",
+   "pn": "Wikivoyage: 'upwards of 50 yuan per person'",
+   "cu": "Seafood",
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/East"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": "shenzhen-wosan-yauso",
+   "c": "shenzhen",
+   "n": "Wosan Yauso",
+   "local": null,
+   "k": "food",
+   "a": "Xin'an Park, Bao'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "Vegetarian restaurant overlooking Xin'an Park; useful if you want a quiet meal away from the centre.",
+   "w": "any",
+   "h": 1,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/West",
+   "pn": "50-120 yuan per person per Wikivoyage; 50 is the low end",
+   "cu": "Vegetarian",
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/West"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "shenzhen-mo-bar-shenzhen",
+   "c": "shenzhen",
+   "n": "MO Bar Shenzhen",
+   "local": null,
+   "k": "night",
+   "a": "Mandarin Oriental, Futian",
+   "ll": [
+    22.5602154,
+    114.0667411
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=深圳文华东方酒店",
+   "y": "Hotel bar ranked 5th on Asia's 50 Best Bars 2026, the highest in Shenzhen. Coordinates are the hotel.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.theworlds50best.com/bars/best-in-asia/the-list/mo-bar-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "shenzhen-obsidian-bar",
+   "c": "shenzhen",
+   "n": "Obsidian Bar",
+   "local": null,
+   "k": "night",
+   "a": "Ping An Finance Centre, Futian",
+   "ll": [
+    22.5367,
+    114.0503
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Ping_An_Finance_Centre",
+   "y": "Cocktail bar on level 4 of the Ping An South Tower, on Asia's 50 Best Bars list (top ten in 2026). Coordinates are the tower.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.theworlds50best.com/bars/best-in-asia/the-list/obsidian.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "shenzhen-shekou-sea-world-2",
+   "c": "shenzhen",
+   "n": "Shekou Sea World",
+   "local": "海上世界",
+   "k": "night",
+   "a": "Shekou, Nanshan",
+   "ll": [
+    22.4848358,
+    113.9127688
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=海上世界 蛇口 深圳",
+   "y": "Waterfront dining and bar area with the Ming Hua ship and live music in the bars, such as The Terrace on Sea World Square.",
+   "w": "night",
+   "h": 2.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "shenzhen-shenzhen-bay-park-night-walk",
+   "c": "shenzhen",
+   "n": "Shenzhen Bay Park night walk",
+   "local": "深圳湾公园",
+   "k": "night",
+   "a": "Nanshan",
+   "ll": [
+    22.524511,
+    113.9879908
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Shenzhen Bay Park, Shenzhen",
+   "y": "Evening walk on the bay promenade with the lit skyline behind you and Hong Kong's lights across the water.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": null,
+   "c": "shenzhen",
+   "n": "Window of the World night session",
+   "local": "世界之窗 夜场",
+   "k": "exp",
+   "a": "OCT, Nanshan",
+   "ll": [
+    22.53751389,
+    113.96975556
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Window_of_the_World",
+   "y": "Evening entry after about 18:00 for the lit-up landmarks, dance show and nightly fireworks; cheaper than the day ticket.",
+   "w": "night",
+   "h": 3,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/shenzhen/theme-parks",
+   "pn": "night ticket 100-120 yuan depending on the season (low end shown)",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/guide/destination/window-of-the-world.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": null,
+   "c": "shenzhen",
+   "n": "Spring Cocoon (Shenzhen Bay Sports Center) at night",
+   "local": "春茧体育中心",
+   "k": "view",
+   "a": "Shenzhen Bay, Nanshan",
+   "ll": [
+    22.52083333,
+    113.94583333
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=Shenzhen_Bay_Sports_Center",
+   "y": "Sports arena whose white lattice shell is lit after dark; a popular photo spot on the bay walk, best when the lights are on.",
+   "w": "eve",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://airial.travel/attractions/china/shen-zhen-shi/shenzhen-bay-sports-center-spring-cocoon-AOaCOtym"
+   ],
+   "trend": "Photographed widely as a Shenzhen landmark; evening lighting is the draw (airial.travel)",
+   "book": "",
+   "wt": "Shenzhen Bay Sports Center",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/ShenzhenBaySports_Center202012east.jpg?width=500",
+   "ib": "Charlie fong"
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "shenzhen-dafen-oil-painting-village",
+   "c": "shenzhen",
+   "n": "Dafen Oil Painting Village",
+   "local": "大芬油画村",
+   "k": "gem",
+   "a": "Longgang",
+   "ll": [
+    22.6126355,
+    114.1312679
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Dafen Oil Painting Village, Shenzhen",
+   "y": "Village of hundreds of studios where painters copy masterpieces or paint to commission. Walk the lanes, then see the Dafen Art Museum (closed Mondays). Line 3 to Dafen.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm",
+   "pn": "entry to the lanes is free per travel guides; special exhibitions may charge",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm",
+    "https://theculturetrip.com/articles/the-top-10-things-to-see-and-do-in-shenzhen"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "shenzhen-i-factory",
+   "c": "shenzhen",
+   "n": "I-Factory (Nanhai E-Cool)",
+   "local": "南海意库",
+   "k": "gem",
+   "a": "Shekou, Nanshan",
+   "ll": [
+    22.4897345,
+    113.912876
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=南海意库",
+   "y": "Disused industrial site in Shekou used for art shows, with graffiti in corners. Walk over from Sea World.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": "shenzhen-gankeng-hakka-small-town",
+   "c": "shenzhen",
+   "n": "Gankeng Hakka Small Town",
+   "local": "甘坑客家小镇",
+   "k": "gem",
+   "a": "Longgang",
+   "ll": [
+    22.6589693,
+    114.0995854
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=甘坑客家小镇",
+   "y": "Restored Hakka town with narrow alleys, small museums of household tools, a round house on the hill and Hakka food.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/East",
+   "pn": "free, including the museums",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/East"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": null,
+   "c": "shenzhen",
+   "n": "Futian Mangrove Ecological Park",
+   "local": "福田红树林生态公园",
+   "k": "nature",
+   "a": "Futian",
+   "ll": [
+    22.5118181,
+    114.0347317
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=深圳市福田区 福田红树林生态公园",
+   "y": "Free boardwalks through mangroves in the middle of the city, good for birds in the cooler months. Cool and shaded early in the day.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": "shenzhen-bao-an-west-bay-mangrove-forest-park",
+   "c": "shenzhen",
+   "n": "Bao'an West Bay Mangrove Forest Park",
+   "local": "宝安西湾红树林公园",
+   "k": "nature",
+   "a": "Bao'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "Boardwalks and paved paths through mangrove forest by the water, quieter than the downtown parks; good on the way to or from the airport.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/West",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/West"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": "shenzhen-dongshan-temple",
+   "c": "shenzhen",
+   "n": "Dongshan Temple",
+   "local": "东山寺",
+   "k": "temple",
+   "a": "Dapeng",
+   "ll": null,
+   "llsrc": null,
+   "y": "Ming-era Zen temple above Daya Bay near Dapeng Fortress, still in use; combine with the fort.",
+   "w": "am",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikivoyage.org/wiki/Shenzhen/East"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": "shenzhen-dongmen-old-street-pedestrian-street",
+   "c": "shenzhen",
+   "n": "Dongmen Old Street",
+   "local": "东门步行街",
+   "k": "shop",
+   "a": "Luohu",
+   "ll": [
+    22.5470489,
+    114.1158592
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=东门步行街 深圳",
+   "y": "Shenzhen's oldest shopping district: cheap clothes, shoes and accessories in small shops, plus snack alleys. Busiest after 18:00.",
+   "w": "eve",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/shenzhen/food-restaurant.htm",
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": "shenzhen-seg-plaza",
+   "c": "shenzhen",
+   "n": "SEG Plaza electronics market",
+   "local": "赛格广场",
+   "k": "shop",
+   "a": "Huaqiangbei, Futian",
+   "ll": [
+    22.54361111,
+    114.08111111
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=coordinates&titles=SEG_Plaza",
+   "y": "Ten floors of stalls selling electronics, parts and accessories, the best-known building in Huaqiangbei. Compare prices, bargain, and check goods before paying.",
+   "w": "am",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/guangdong/shenzhen/huaqiangbei-electronics-market.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "SEG Plaza",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/SEG_Plaza_in_Shenzhen2021.jpg?width=500",
+   "ib": "Charlie fong"
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "shenzhen-luohu-commercial-city",
+   "c": "shenzhen",
+   "n": "Luohu Commercial City",
+   "local": "罗湖商业城",
+   "k": "shop",
+   "a": "Luohu border",
+   "ll": [
+    22.5328139,
+    114.1139336
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=罗湖商业城 深圳",
+   "y": "Border-side mall known for made-to-measure suits and qipao on the fifth floor (allow 2-3 days) and bargaining.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": "shenzhen-coco-park-2",
+   "c": "shenzhen",
+   "n": "COCO Park",
+   "local": null,
+   "k": "shop",
+   "a": "Futian CBD",
+   "ll": null,
+   "llsrc": null,
+   "y": "Mall of young international brands and fast fashion, with cafes and restaurants; central, easy after the Library and Civic Center.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://uk.trip.com/guide/things-to-do/things-to-do-in-shenzhen.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shenzhen-fairy-lake-botanical-garden",
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "pn": "garden entry 08:00-18:00 (free before 08:00 or after 18:00 per Wikivoyage; other guides say 20)"
+  }
+ ],
+ "drop": [
+  {
+   "id": "shenzhen-shenzhen-art-museum",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-shenzhen-paleontological-museum",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-ping-an-finance-centre",
+   "why": "duplicate of Ping An Finance Center (hand)"
+  },
+  {
+   "id": "shenzhen-grand-theatre",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-shenzhen-concert-hall",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-bijia-mountain-park",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-dongmen-pedestrian-street",
+   "why": "duplicate of Dongmen Old Street"
+  },
+  {
+   "id": "shenzhen-coco-park",
+   "why": "duplicate of COCO Park, wrong category"
+  },
+  {
+   "id": "shenzhen-central-walk",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-fashion-time",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-king-glory-plaza",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-huaqiang-electronics-world",
+   "why": "duplicate market in Huaqiangbei, SEG Plaza covers it"
+  },
+  {
+   "id": "shenzhen-yuanwang-digital-mall",
+   "why": "phone mall, covered by Huaqiangbei"
+  },
+  {
+   "id": "shenzhen-nanshan-museum",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-tianhou-temple",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-tomb-of-the-young-song-emperor-zhaobing",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-xin-an-nantou-ancient-city",
+   "why": "duplicate of Nantou Ancient City"
+  },
+  {
+   "id": "shenzhen-chiwan-left-fort",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-portofino",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-shekou-sea-world",
+   "why": "duplicate of Shekou Sea World (night)"
+  },
+  {
+   "id": "shenzhen-splendid-china-chinese-folk-culture-village",
+   "why": "dated theme park, Window of the World is the better one"
+  },
+  {
+   "id": "shenzhen-safari-park-shenzhen",
+   "why": "guide says dirty and disorganised"
+  },
+  {
+   "id": "shenzhen-nanshan-park",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-tanglang-mountain",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-coastal-city",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-shenzhen-bao-an-labor-museum",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-fenghuang-mountain",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-yangtai-mountain-forest-park",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-lixin-lake",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-waterlands-resort",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-honghua-mountain",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-uniwalk-shopping-mall",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-haiya-mega-mall",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-longgang-museum-of-hakka-culture",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-dawanshiju-hakka-fortified-village",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-oct-east",
+   "why": "far theme park, not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-xiaomeisha-beach",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-new-world-center-shenzhen",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-shenzhen-cultural-center",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-kk100",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-happy-valley-shenzhen",
+   "why": "generic amusement park"
+  },
+  {
+   "id": "shenzhen-shenzhen-universiade-sports-centre",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-renmin-south-road",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-miandao",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-10-gong-guan",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-fenghuang-taiwan-street",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-fanshen-road-eat-street",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-hakka-ecru",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-xiaomeisha-sea-world",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-shenzhen-science-technology-museum",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-karoo-ice-snow",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-oh-bay",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-window-of-the-world-alpine-snow-world-ski-resort",
+   "why": "minor or generic for a 2-night visit"
+  },
+  {
+   "id": "shenzhen-bay-glory-shenzhen-bay-ferris-wheel",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-tea-stream-valley",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-yun-jing",
+   "why": "duplicate of Yunjing"
+  },
+  {
+   "id": "shenzhen-lao-guke-claypot-rice-shekou",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-tao-tao-ju-shenzhen-bay-mixc",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-meridian-view-centre-at-diwang-building",
+   "why": "not a first-visit priority"
+  },
+  {
+   "id": "shenzhen-oct-loft-2",
+   "why": "duplicate of OCT Loft"
+  },
+  {
+   "id": "shenzhen-oct-loft-and-he-xiangning-art-museum",
+   "why": "duplicate of OCT Loft"
+  }
+ ],
+ "notes": [
+  "Michelin Guangzhou & Shenzhen 2026 is the first Shenzhen guide; Bib Gourmand per-person prices are not published on pages I could read. Only Jieyang Lao Er (55 yuan) and Dongwan/Yunjing lunch (676-950 yuan) have a CNY figure (hkszlife.com).",
+  "Existing prices not re-verified and left unpicked: Miandao 20 CNY, Lao Guke claypot rice 22 CNY (no page found), Xiaomeisha Sea World 252, Karoo/Window ski 216, Safari Park 160, Waterlands 60, OCT East 200. Treat as unchecked.",
+  "Hong Fa Temple is inside Fairy Lake Botanical Garden: Wikivoyage says 15 CNY, another guide 20 CNY; 15 used with that source. Fairy Lake price-only fix added.",
+  "Huaqiangbei, Tencent and Spring Cocoon: no admission price found; left null (outdoor/market areas, probably free but not confirmed).",
+  "Coordinates for Xiao Fu Rong, Jieyang Lao Er are street-level (OSM street), not the door. Dongwan/MO Bar use the Mandarin Oriental, OPUS 388/Obsidian use Ping An tower. Xiao Long, Fat Kee, Yunjing, Yantian, Haigang, Wosan, COCO Park, Bao'an mangrove, Dongshan Temple have no coordinates (ll null) so the app will omit them.",
+  "Hong Kong is a separate city; Dameisha, Wutong and Dapeng are half-day trips; Dapeng Fortress hours per Wikivoyage are Mon-Fri 09:30-18:00.",
+  "Library and Civic Center area: a 2024 city notice says reservations for attractions ended, but confirm library hours before going.",
+  "Photos with null author or no Wikipedia page are left null (MOCAUP, Hong Fa uses no image because its page image was a different place, Dameisha author not read)."
+ ]
+}

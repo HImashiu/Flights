@@ -1,0 +1,2281 @@
+{
+ "city": "beijing",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "beijing-forbidden-city",
+   "c": "beijing",
+   "n": "Forbidden City",
+   "local": "故宫",
+   "k": "sight",
+   "a": "Dongcheng",
+   "ll": [
+    39.91583333,
+    116.39083333
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Forbidden_City",
+   "y": "Enter at the Meridian Gate, walk the north-south axis and leave by the north gate, then climb Jingshan. Tickets are real-name and sell out; passport is scanned at the gate.",
+   "w": "am",
+   "h": 4,
+   "pr": 60,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/guide/attraction/forbidden-city-tickets.html",
+   "pn": "adult, Apr-Oct peak (Nov-Mar 40); Treasure Gallery +10, Clock Gallery +10",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/guide/attraction/forbidden-city-tickets.html",
+    "https://theculturetrip.com/asia/china/articles/the-most-scenic-spots-in-beijing"
+   ],
+   "trend": null,
+   "book": "Tickets go on sale 20:00 Beijing time exactly 7 days ahead, via the Palace Museum official site/WeChat mini-program; no walk-up sales, passport required, closed Mondays except holidays, daily cap about 40,000.",
+   "wt": "Forbidden City",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Forbidden_City_-_View_from_Coal_Hill.jpg?width=500",
+   "ib": "Pixelflake"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "beijing-mutianyu-great-wall",
+   "c": "beijing",
+   "n": "Mutianyu Great Wall",
+   "local": "慕田峪长城",
+   "k": "sight",
+   "a": "Huairou",
+   "ll": [
+    40.43801667,
+    116.5619
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Mutianyu",
+   "y": "The best first Great Wall: restored, forested, far less crowded than Badaling. Chairlift or cable car up, 1,580 m toboggan down. About 1.5-2 h from the city.",
+   "w": "am",
+   "h": 4.5,
+   "pr": 45,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/mutianyu-great-wall",
+   "pn": "wall entry only; chairlift up + toboggan down 140, cable car 100 one way / 140 return, shuttle 15 return",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/mutianyu-great-wall",
+    "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm",
+    "https://chinasurvivalkit.com/blog/great-wall-sections-comparison-beijing-guide"
+   ],
+   "trend": "The toboggan descent is the Great Wall clip people share; see the Trip.com Mutianyu guide.",
+   "book": "Not required for the wall; buy entry and lifts on the day, or on the scenic area's official channels. Go on a weekday to avoid cable car waits of about an hour.",
+   "wt": "Mutianyu",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wall_of_China_July_2006.JPG?width=500",
+   "ib": "Velatrix"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "beijing-temple-of-heaven",
+   "c": "beijing",
+   "n": "Temple of Heaven",
+   "local": "天坛",
+   "k": "temple",
+   "a": "Dongcheng",
+   "ll": [
+    39.8822,
+    116.4066
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Temple_of_Heaven",
+   "y": "Ming altar complex for harvest prayers: Hall of Prayer, Echo Wall, Circular Mound. Buy the combination ticket for the halls. The park outside is full of locals singing and playing cards.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 34,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+   "pn": "combination ticket incl. Hall of Prayer, Echo Wall, Circular Mound, peak Apr-Oct (off-peak 28); park-only 15",
+   "cu": null,
+   "src": [
+    "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+    "https://english.beijing.gov.cn/12345hotline/faqs/all/202603/t20260324_4564821.html"
+   ],
+   "trend": null,
+   "book": "Book via the park's WeChat account or the Changyou Park platform; buy a day or more ahead in peak months.",
+   "wt": "Temple of Heaven",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Heaven_20160323_01.jpg?width=500",
+   "ib": "Shujianyang"
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "beijing-summer-palace",
+   "c": "beijing",
+   "n": "Summer Palace",
+   "local": "颐和园",
+   "k": "sight",
+   "a": "Haidian",
+   "ll": [
+    39.9975,
+    116.2689
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Summer_Palace",
+   "y": "Imperial lake garden: the painted Long Corridor, Longevity Hill with its views, the Marble Boat. Allow half a day; take the boat back across Kunming Lake.",
+   "w": "am",
+   "h": 4,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+   "pn": "gate ticket, peak Apr-Oct (off-peak 20); inner buildings cost extra",
+   "cu": null,
+   "src": [
+    "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+    "https://english.beijing.gov.cn/specials/parktours/guidevisitors/summerpalace/overview/202301/t20230111_2896518.html"
+   ],
+   "trend": null,
+   "book": "Book up to 7 days ahead on the Summer Palace WeChat account or Changyou Park platform; passport needed at the gate.",
+   "wt": "Summer Palace",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Longevity_Hill_of_the_Summer_Palace.jpg?width=500",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "beijing-jingshan-park",
+   "c": "beijing",
+   "n": "Jingshan Park (sunset over the Forbidden City)",
+   "local": "景山公园",
+   "k": "view",
+   "a": "Dongcheng",
+   "ll": [
+    39.92361111,
+    116.39055556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Jingshan_Park",
+   "y": "Climb to Wanchun Pavilion for the whole roofscape of the Forbidden City, with the CBD towers behind. Arrive about an hour before sunset; the top fills quickly.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 2,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/beijing-jingshan-park-tickets-booking.htm",
+   "pn": "adult standard ticket (rises to 10 during peony/festival periods)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/beijing-jingshan-park-tickets-booking.htm",
+    "https://www.chinahighlights.com/beijing/attraction/jingshan-park.htm",
+    "https://theculturetrip.com/asia/china/articles/the-most-scenic-spots-in-beijing"
+   ],
+   "trend": "Named the classic skyline and sunset photo spot in Beijing guides; arrive 45-60 min before sunset (Culture Trip).",
+   "book": null,
+   "wt": "Jingshan Park",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jingshan_park.jpg?width=500",
+   "ib": "Charlie fong / 冯成"
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "beijing-tiananmen-square",
+   "c": "beijing",
+   "n": "Tiananmen Square",
+   "local": "天安门广场",
+   "k": "sight",
+   "a": "Dongcheng",
+   "ll": [
+    39.90333333,
+    116.39166667
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tiananmen_Square",
+   "y": "The square with Mao's portrait on the gate, the Monument to the People's Heroes and the Great Hall. Free, but you need a reservation and your passport; the flag-raising at sunrise needs its own slot.",
+   "w": "am",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+   "pn": "free (reservation required)",
+   "cu": null,
+   "src": [
+    "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+    "https://www.trip.com/guide/attraction/how-to-register-for-tiananmen-square.html"
+   ],
+   "trend": null,
+   "book": "Reserve 1-7 days ahead on the Tiananmen Square reservation platform (WeChat mini-program); flag-raising uses a separate slot; bring the passport you booked with.",
+   "wt": "Tiananmen Square",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiananmen_Square_(54137047250).jpg?width=500",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "beijing-lama-temple",
+   "c": "beijing",
+   "n": "Lama Temple (Yonghe Temple)",
+   "local": "雍和宫",
+   "k": "temple",
+   "a": "Dongcheng",
+   "ll": [
+    39.94694444,
+    116.41111111
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Yonghe_Temple",
+   "y": "Working Tibetan Buddhist temple with smoking incense and an 18 m Maitreya carved from one sandalwood trunk. Pair it with Wudaoying and the Confucius Temple on the same street.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 25,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+   "pn": "adult",
+   "cu": null,
+   "src": [
+    "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm"
+   ],
+   "trend": null,
+   "book": "Buy on site or up to 10 days ahead on the temple's official WeChat account.",
+   "wt": "Yonghe Temple",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/65618-Beijing-Lama-Temple_(28098480603).jpg?width=500",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "beijing-nanluoguxiang",
+   "c": "beijing",
+   "n": "Nanluoguxiang and Mao'er Hutong",
+   "local": "南锣鼓巷",
+   "k": "gem",
+   "a": "Dongcheng",
+   "ll": [
+    39.9425,
+    116.39638889
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Nanluoguxiang",
+   "y": "Crowded 800-year-old snack lane; the point is the quiet side hutongs (Mao'er, Ju'er, Banchang). Go late afternoon and finish at Houhai for sunset. Rickshaw rides run 100-200 per trip.",
+   "w": "pm",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm",
+    "https://www.chinahighlights.com/beijing/attraction/the-southern-gong-and-drum-lane.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Nanluoguxiang",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2016-09-04_Beijing_Nanluoguxiang_anagoria_23.jpg?width=500",
+   "ib": "Anagoria"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "beijing-jinshanling-great-wall",
+   "c": "beijing",
+   "n": "Jinshanling Great Wall",
+   "local": "金山岭长城",
+   "k": "sight",
+   "a": "Luanping, Hebei",
+   "ll": [
+    40.67638889,
+    117.24444444
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Jinshanling",
+   "y": "The photographer's wall: half-restored, long runs of towers and few people. Walk Jinshanling to Simatai in 3-4 h. About 2.5 h from Beijing, so go early or sleep nearby.",
+   "w": "am",
+   "h": 5,
+   "pr": 65,
+   "pc": "CNY",
+   "ps": "https://www.chinatravel.com/beijing/attraction/jinshanling-great-wall",
+   "pn": "adult peak (cable car 60 return, shuttle 10)",
+   "cu": null,
+   "src": [
+    "https://www.chinatravel.com/beijing/attraction/jinshanling-great-wall",
+    "https://chinasurvivalkit.com/blog/great-wall-sections-comparison-beijing-guide",
+    "https://www.asiaodysseytravel.com/great-wall/beijing-to-jinshanling-great-wall.html"
+   ],
+   "trend": null,
+   "book": "Not required for entry (QR ticket available on the day); the direct Dongzhimen bus (50, 08:00, weekends and holidays only) should be checked before relying on it.",
+   "wt": "Jinshanling",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jinshangling2.jpg?width=500",
+   "ib": "Georgio"
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "beijing-798-art-district",
+   "c": "beijing",
+   "n": "798 Art District",
+   "local": "798艺术区",
+   "k": "exp",
+   "a": "Chaoyang",
+   "ll": [
+    39.989057,
+    116.48793
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/798_Art_Zone",
+   "y": "Former electronics factory turned galleries, design shops and cafes, with Maoist slogans still on the walls. UCCA is the anchor; most galleries close Mondays.",
+   "w": "pm",
+   "h": 3,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563864.html",
+   "pn": "district is free; UCCA and some galleries charge about 80-150",
+   "cu": null,
+   "src": [
+    "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563864.html",
+    "https://www.eastchinatrip.com/798-art-zone-beijing-travel-guide/",
+    "https://www.chinabound.cn/s/202607/21/WS6a5ec7aa498e23165e071221/798-art-zone-beijings-creative-heart.html"
+   ],
+   "trend": "Beijing's best-known art-district photo stop; see the 2025 'internet-famous sites' coverage on english.beijing.gov.cn and the 798 guides above.",
+   "book": null,
+   "wt": "798 Art Zone",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Beijing_798_Art_District.jpg?width=500",
+   "ib": "Cory M. Grenier"
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "beijing-beihai-park",
+   "c": "beijing",
+   "n": "Beihai Park",
+   "local": "北海公园",
+   "k": "sight",
+   "a": "Xicheng",
+   "ll": [
+    39.92444444,
+    116.38305556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Beihai_Park",
+   "y": "Imperial lake park around the White Dagoba on Jade Island. Rent a pedal boat, then walk out the north gate toward Shichahai. The dagoba is good at sunset.",
+   "w": "pm",
+   "h": 2,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/beihai.htm",
+   "pn": "entrance, Apr-Oct (Nov-Mar 5); through ticket with the island buildings 20",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/beijing/beihai.htm",
+    "https://www.travelchinaguide.com/attraction/beijing/beihai.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Beihai Park",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Beihai_Park_65414.jpg?width=500",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "beijing-drum-and-bell-towers",
+   "c": "beijing",
+   "n": "Drum and Bell Towers",
+   "local": "鼓楼和钟楼",
+   "k": "sight",
+   "a": "Dongcheng",
+   "ll": [
+    39.94018889,
+    116.38963611
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Drum_Tower_and_Bell_Tower_of_Beijing",
+   "y": "Yuan-era timekeeping towers. Climb the steep Drum Tower steps for a hutong roof view and the drum show (hourly 10:00-17:00, check the board). The square below is a good dusk spot.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/bell.htm",
+   "pn": "combined Drum Tower + Bell Tower ticket (20 + 10)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/beijing/bell.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Drum Tower and Bell Tower of Beijing",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Beijing_Drum_Tower.jpg?width=500",
+   "ib": "Toadspike"
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "beijing-wudaoying-hutong",
+   "c": "beijing",
+   "n": "Wudaoying Hutong",
+   "local": "五道营胡同",
+   "k": "gem",
+   "a": "Dongcheng",
+   "ll": [
+    39.9469886,
+    116.4063623
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=五道营胡同 北京",
+   "y": "Short hutong behind the Lama Temple with small cafes, craft beer, vintage and design shops under old trees. Calmer than Nanluoguxiang; best in the afternoon.",
+   "w": "pm",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm",
+   "pn": "free",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm"
+   ],
+   "trend": "Recommended by Beijing hutong guides as the creative-cafe lane (China Highlights top hutongs list).",
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "beijing-old-summer-palace",
+   "c": "beijing",
+   "n": "Old Summer Palace (Yuanmingyuan)",
+   "local": "圆明园",
+   "k": "sight",
+   "a": "Haidian",
+   "ll": [
+    40.00722222,
+    116.2925
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Old_Summer_Palace",
+   "y": "Ruins of the European-style palaces burned in 1860, set in a large lake park. Walk the Dashuifa ruins and the maze; the lotus is in bloom in July.",
+   "w": "pm",
+   "h": 2.5,
+   "pr": 25,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/beijing-old-summer-palace-tickets-booking.htm",
+   "pn": "combined ticket: park + European palace ruins (park alone 10)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/beijing-old-summer-palace-tickets-booking.htm",
+    "https://www.chinahighlights.com/beijing/attraction/old-summer-palace.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Old Summer Palace",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_Ruins_of_Dashuifa_20120715.JPG?width=500",
+   "ib": "颐园新居"
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "beijing-national-museum-of-china",
+   "c": "beijing",
+   "n": "National Museum of China",
+   "local": "中国国家博物馆",
+   "k": "museum",
+   "a": "Dongcheng",
+   "ll": [
+    39.9036,
+    116.395
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/National_Museum_of_China",
+   "y": "Free, huge and well laid out: bronzes, jade, Tang tomb figures and Qing porcelain. Give it 2 hours and skip the modern-history wing if short on time.",
+   "w": "am",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/beijing/tiananmen-square/national-museum.htm",
+   "pn": "free (reservation required)",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/beijing/tiananmen-square/national-museum.htm",
+    "https://unusualnomad.com/?p=14458"
+   ],
+   "trend": null,
+   "book": "Reserve free tickets up to 7 days ahead on the museum's official site, WeChat mini-program or service account; the passport used to book must be shown. Closed Mondays.",
+   "wt": "National Museum of China",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "beijing-siji-minfu",
+   "c": "beijing",
+   "n": "Siji Minfu (Forbidden City branch)",
+   "local": "四季民福烤鸭店",
+   "k": "food",
+   "a": "Dongcheng, by the palace moat",
+   "ll": [
+    39.9132603,
+    116.3965896
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=四季民福烤鸭店 北京",
+   "y": "The duck house locals queue for, with a view over the Forbidden City moat. Cheaper than the old names, with crisp skin sliced at the table. Take a queue number on the app or arrive at 11:00 or 17:00.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 145,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person, Forbidden City branch",
+   "cu": "Peking duck",
+   "src": [
+    "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+    "https://www.trip.com/guide/food/beijing-duck.html"
+   ],
+   "trend": null,
+   "book": "Branches queue 1-2 h at peak; some do not take reservations. Use the restaurant's WeChat/app queue or go at opening.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "beijing-li-qun-roast-duck",
+   "c": "beijing",
+   "n": "Li Qun Roast Duck",
+   "local": "利群烤鸭店",
+   "k": "food",
+   "a": "Qianmen hutongs, Dongcheng",
+   "ll": [
+    39.897061,
+    116.4003456
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=北翔凤胡同 北京",
+   "y": "Twelve-table courtyard duck house down a hutong, wood-fired ovens and no frills. Purists' favourite. Reserve ahead, because it is small.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 120,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person",
+   "cu": "Peking duck",
+   "src": [
+    "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+    "https://www.trip.com/blog/beijing-dining"
+   ],
+   "trend": null,
+   "book": "Small place: reserve a day or more ahead by phone or app; hours about 11:00-22:00.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "beijing-fangzhuanchang-no-69-zhajiangmian",
+   "c": "beijing",
+   "n": "Fangzhuanchang No. 69 Zhajiangmian",
+   "local": "方砖厂69号炸酱面",
+   "k": "food",
+   "a": "Fangzhuanchang Hutong, behind Shichahai",
+   "ll": [
+    39.9368267,
+    116.3906668
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=北京 胡同 方砖厂 炸酱面",
+   "y": "Michelin Bib Gourmand noodle shop in a hutong: thick wheat noodles with fried soybean paste and a tray of fresh vegetables to mix in. The dish Beijing locals call home cooking.",
+   "w": "any",
+   "h": 0.75,
+   "pr": 38,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "bowl of zhajiangmian; page gives a 15-38 range, upper end shown",
+   "cu": "zhajiangmian noodles",
+   "src": [
+    "https://www.trip.com/blog/beijing-dining",
+    "https://guide.michelin.com/en/article/news-and-views/michelin-guide-beijing-2024"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "beijing-huguosi-snack-street",
+   "c": "beijing",
+   "n": "Huguosi Snack Street",
+   "local": "护国寺小吃",
+   "k": "food",
+   "a": "Xicheng",
+   "ll": [
+    39.9337244,
+    116.3701167
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=护国寺街 北京",
+   "y": "Old Beijing breakfast and snacks: douzhi, jiaoquan, sesame cakes, meat pies. Open from early morning; try the flagship, then walk to Prince Gong's Mansion and Houhai.",
+   "w": "am",
+   "h": 1,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/moments/theme/poi-huguo-temple-snacks-11084843-food-993052/",
+   "pn": "typical snack meal per person (guides give 20-40)",
+   "cu": "old Beijing snacks",
+   "src": [
+    "https://www.trip.com/moments/theme/poi-huguo-temple-snacks-11084843-food-993052/",
+    "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "beijing-quanjude-qianmen",
+   "c": "beijing",
+   "n": "Quanjude (Qianmen)",
+   "local": "全聚德前门店",
+   "k": "food",
+   "a": "Qianmen Street, Dongcheng",
+   "ll": [
+    39.8952903,
+    116.3921168
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=全聚德 前门 北京",
+   "y": "Beijing's 1864 duck chain, carved at the table from hung-oven ducks. The Qianmen flagship is the tourist version; fine for a first duck, pricier than the locals' picks.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 179,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person (Hepingmen branch; Qianmen similar)",
+   "cu": "Peking duck",
+   "src": [
+    "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+    "https://www.trip.com/guide/food/beijing-duck.html"
+   ],
+   "trend": null,
+   "book": "Reservations recommended at the Qianmen branch at peak hours.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": "beijing-da-dong",
+   "c": "beijing",
+   "n": "Da Dong (Nanxincang)",
+   "local": "大董烤鸭店",
+   "k": "food",
+   "a": "Dongsi Shitiao, Dongcheng",
+   "ll": [
+    39.9308798,
+    116.4245413
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=大董烤鸭店 东四十条",
+   "y": "Chef Dong's leaner, crisper duck with skin sliced for dipping in sugar, and a long modern Chinese menu. The Dongsi Shitiao branch in the old granary is the pleasant one.",
+   "w": "eve",
+   "h": 1.75,
+   "pr": 500,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "typical meal per person; page gives 300-500, upper end shown (whole duck 258-368)",
+   "cu": "Peking duck",
+   "src": [
+    "https://www.trip.com/blog/beijing-dining",
+    "https://www.trip.com/guide/food/beijing-duck.html"
+   ],
+   "trend": null,
+   "book": "Book days ahead; often full on weekends.",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": "beijing-bianyifang",
+   "c": "beijing",
+   "n": "Bianyifang",
+   "local": "便宜坊烤鸭店",
+   "k": "food",
+   "a": "Chongwenmen, Dongcheng",
+   "ll": [
+    39.8972964,
+    116.4132294
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=便宜坊 崇文门外大街",
+   "y": "The 1416 duck house that roasts in a closed oven, giving softer, less greasy meat than the open-fire style. A good second duck to compare.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 123,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person (Hademen branch)",
+   "cu": "Peking duck (closed-oven)",
+   "src": [
+    "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+    "https://www.trip.com/guide/food/beijing-duck.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "beijing-ghost-street-guijie",
+   "c": "beijing",
+   "n": "Ghost Street (Guijie)",
+   "local": "簋街",
+   "k": "food",
+   "a": "Dongzhimen Inner Street, Dongcheng",
+   "ll": [
+    39.9397039,
+    116.4232023
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=簋街 北京",
+   "y": "A kilometre of red-lantern restaurants open until about 4 am. Go for mala crayfish at Hu Da, grilled fish and skewers. Go before 17:00 on a weekday to skip the line.",
+   "w": "night",
+   "h": 2,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "typical spend per person, page gives 50-100, upper end shown",
+   "cu": "mala crayfish, grilled fish",
+   "src": [
+    "https://www.trip.com/blog/beijing-dining",
+    "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": "beijing-donglaishun",
+   "c": "beijing",
+   "n": "Dong Lai Shun",
+   "local": "东来顺",
+   "k": "food",
+   "a": "Wangfujing, Dongcheng",
+   "ll": [
+    39.9097911,
+    116.4053401
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=东来顺 王府井 北京",
+   "y": "The 1903 shop for copper-pot instant-boiled lamb: paper-thin slices swished in clear broth, with sesame sauce and garlic. Old Beijing's winter dish, still good in summer.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 150,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "typical meal per person, page gives 80-150 for copper-pot lamb hotpot, upper end shown",
+   "cu": "copper-pot lamb hotpot",
+   "src": [
+    "https://www.trip.com/blog/beijing-dining"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": null,
+   "c": "beijing",
+   "n": "Niujie Muslim Street",
+   "local": "牛街",
+   "k": "food",
+   "a": "Xicheng",
+   "ll": [
+    39.88444444,
+    116.35805556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Niujie_Mosque",
+   "y": "Beijing's Hui quarter: lamb skewers, hand-pulled noodles, beef and lamb buns, rice-cake rolls. Go in the morning and add the mosque next door. Coordinates are the mosque's.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 80,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "typical spend per person at Niujie restaurants, page gives 40-80, upper end shown",
+   "cu": "halal Beijing, lamb",
+   "src": [
+    "https://www.trip.com/blog/beijing-dining",
+    "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Niujie Mosque",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": "beijing-baoyuan-dumplings",
+   "c": "beijing",
+   "n": "Baoyuan Dumplings (Baoyuan Jiaozi Wu)",
+   "local": "宝源饺子屋",
+   "k": "food",
+   "a": "Maizidian, Chaoyang",
+   "ll": null,
+   "llsrc": null,
+   "y": "Michelin Bib Gourmand dumpling shop near the Workers' Stadium, with a long menu of seasonal fillings and cold dishes. A cheap, quick lunch away from the old city.",
+   "w": "any",
+   "h": 1,
+   "pr": 60,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "typical dumpling meal per person; page gives 30-60, upper end shown",
+   "cu": "dumplings",
+   "src": [
+    "https://www.trip.com/blog/beijing-dining",
+    "https://guide.michelin.com/en/article/news-and-views/michelin-guide-beijing-2024"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": null,
+   "c": "beijing",
+   "n": "Ziguangyuan",
+   "local": "紫光园",
+   "k": "food",
+   "a": "Chaoyang / Dongcheng (several branches)",
+   "ll": [
+    39.8719963,
+    116.4076967
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=紫光园 北京",
+   "y": "Halal roast duck chain at the cheap end: a whole duck for a fraction of Quanjude's price, with the same pancakes and sauce. The Yongdingmen East Street branch is near Temple of Heaven.",
+   "w": "eve",
+   "h": 1,
+   "pr": 61,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person (Ritan branch); coordinates are the Yongdingmen East St branch",
+   "cu": "halal roast duck",
+   "src": [
+    "https://www.eastchinatrip.com/peking-duck-beijing-guide/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "beijing-houhai-and-shichahai",
+   "c": "beijing",
+   "n": "Houhai and Shichahai at dusk",
+   "local": "后海什刹海",
+   "k": "night",
+   "a": "Xicheng",
+   "ll": [
+    39.93802,
+    116.38706
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Shichahai",
+   "y": "Walk the Houhai lake loop and cross the Silver Ingot Bridge at dusk, with the bars and live music strung along the shore. Free and open all hours; start from Nanluoguxiang.",
+   "w": "eve",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/beijing/attraction/houhai.htm",
+   "pn": "free, open 24 hours",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/attraction/houhai.htm",
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shichahai",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "beijing-sanlitun",
+   "c": "beijing",
+   "n": "Sanlitun and Taikoo Li",
+   "local": "三里屯太古里",
+   "k": "night",
+   "a": "Chaoyang",
+   "ll": [
+    39.93611111,
+    116.44888889
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Sanlitun",
+   "y": "Open-air shopping blocks that turn into Beijing's bar district after dark; cocktail bars and clubs in the lanes behind. Busy after 21:00 on weekends.",
+   "w": "night",
+   "h": 2.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm",
+    "https://ca.trip.com/moments/detail/beijing-1-154016165/"
+   ],
+   "trend": "Taikoo Li Sanlitun is a staple of 2026 Beijing shopping and nightlife guides (Trip.com).",
+   "book": null,
+   "wt": "Sanlitun",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/三里屯太古里北区.jpg?width=500",
+   "ib": "SPLCorp"
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "beijing-simatai-at-night",
+   "c": "beijing",
+   "n": "Simatai Great Wall night tour (Gubei Water Town)",
+   "local": "司马台长城夜景",
+   "k": "night",
+   "a": "Miyun",
+   "ll": [
+    40.648912,
+    117.2669857
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=古北水镇",
+   "y": "The only lit stretch of the Wall, between East Towers 5 and 6, reached by cable car. The ticket bundles Gubei Water Town, entry and the cable car. About 2 h from Beijing.",
+   "w": "night",
+   "h": 3,
+   "pr": 280,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm",
+   "pn": "package: Gubei Water Town + Simatai + round-trip cable car, adult",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm",
+    "https://www.chinatravel.com/beijing/attraction/simatai-great-wall"
+   ],
+   "trend": null,
+   "book": "Package only; confirm the night session and book via the Gubei Water Town WeChat account or a booking agent. Hours May-Oct 18:30-21:40. Bus from Dongzhimen leaves 09:00/13:00 and the last return is early, so plan a taxi or stay over.",
+   "wt": "Simatai",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/20090529_Great_Wall_Simatai_8327.jpg?width=500",
+   "ib": "Jakub Hałun"
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "beijing-olympic-park-at-night",
+   "c": "beijing",
+   "n": "Olympic Park at night (Bird's Nest and Water Cube)",
+   "local": "奥林匹克公园",
+   "k": "night",
+   "a": "Chaoyang",
+   "ll": [
+    40.00303056,
+    116.38666944
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Olympic_Green",
+   "y": "The Bird's Nest and Water Cube light up after dark and you can walk the central axis between them. Easy add-on after the Forest Park or a late dinner.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Olympic_Green"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Olympic Green",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Beijing_Olympic_Green.jpg?width=500",
+   "ib": "Picrazy2"
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "beijing-peking-opera-at-huguang-guild-hall",
+   "c": "beijing",
+   "n": "Peking opera at Huguang Guild Hall",
+   "local": "湖广会馆",
+   "k": "night",
+   "a": "Xicheng",
+   "ll": [
+    39.8875,
+    116.3777
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Huguang_Guild_Hall",
+   "y": "A 1807 wooden courtyard theatre with nightly Peking opera excerpts and English subtitles. Pick a seat zone near the stage; the programme runs about an hour and a half.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 200,
+   "pc": "CNY",
+   "ps": "https://www.aaa.com/tripcanvas/attraction/huguang-guild-hall-VA175",
+   "pn": "cheapest zone, box-office price (zones 200 / 280 / 380); price from one source, check",
+   "cu": null,
+   "src": [
+    "https://www.aaa.com/tripcanvas/attraction/huguang-guild-hall-VA175",
+    "https://citiesinsider.com/country/china/beijing/cultural-performances/en"
+   ],
+   "trend": null,
+   "book": "Official WeChat account or Damai; book a day or two ahead for the best zones.",
+   "wt": "Huguang Guild Hall",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/HuguangHall1.jpg?width=500",
+   "ib": "china_puwa / Alex Yang"
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": "beijing-gulou-and-nanluoguxiang-hutong-bars",
+   "c": "beijing",
+   "n": "Gulou and hutong bars",
+   "local": "鼓楼",
+   "k": "night",
+   "a": "Gulou, Dongcheng",
+   "ll": [
+    39.94018889,
+    116.38963611
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Drum_Tower_and_Bell_Tower_of_Beijing",
+   "y": "Small bars, live-music rooms and rooftop patios in the hutongs around the Drum Tower. Mao Livehouse and the rooftops over the square are the draw; quieter than Sanlitun.",
+   "w": "night",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "beijing-confucius-temple",
+   "c": "beijing",
+   "n": "Confucius Temple and Imperial College",
+   "local": "孔庙和国子监",
+   "k": "temple",
+   "a": "Dongcheng",
+   "ll": [
+    39.94511,
+    116.40831
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius",
+   "y": "Cypress courtyards and 198 stone tablets naming imperial exam graduates, with the Imperial College's Biyong hall beside. One ticket covers both. Closed Mondays.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/confucius.htm",
+   "pn": "combined Confucius Temple + Guozijian ticket",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/beijing/confucius.htm",
+    "https://www.travelchinaguide.com/attraction/beijing/guozijian.htm"
+   ],
+   "trend": null,
+   "book": "Real-name booking usually via the official WeChat account.",
+   "wt": "Beijing Temple of Confucius",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/BeijingConfuciusTemple2.jpg?width=500",
+   "ib": "LuxTonnerre"
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "beijing-niujie-niu-street-mosque",
+   "c": "beijing",
+   "n": "Niujie Mosque",
+   "local": "牛街礼拜寺",
+   "k": "temple",
+   "a": "Xicheng",
+   "ll": [
+    39.88444444,
+    116.35805556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Niujie_Mosque",
+   "y": "Beijing's oldest mosque (996), a Chinese-style courtyard with Arabic inscriptions. Non-Muslims cannot enter the prayer hall. Dress modestly and combine with Niujie street food.",
+   "w": "am",
+   "h": 1,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/niujie.htm",
+   "pn": "adult non-Muslim visitor (one source)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/beijing/niujie.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Niujie Mosque",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Niujie_Mosques02.jpg?width=500",
+   "ib": "Smartneddy"
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": null,
+   "c": "beijing",
+   "n": "Shougang Park and Big Air Shougang",
+   "local": "首钢园",
+   "k": "gem",
+   "a": "Shijingshan",
+   "ll": [
+    39.91057,
+    116.14522
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Big_Air_Shougang",
+   "y": "Steelworks turned park beside the 2022 Olympic Big Air ramp, with cooling towers reflected in Qunming Lake. Popular with locals at sunset. Indoor viewing platform costs extra.",
+   "w": "eve",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.chinahighlights.com/beijing/attraction/shougang-park.htm",
+   "pn": "park entry free; indoor viewing platform 68",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/attraction/shougang-park.htm",
+    "https://english.beijing.gov.cn/latest/news/202607/t20260708_4751689.html"
+   ],
+   "trend": "Promoted by Beijing's government in 2026 as a dusk and sunset spot; see the Shijingshan article.",
+   "book": null,
+   "wt": "Big Air Shougang",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Big_Air_Shougang_(20220207093457).jpg?width=500",
+   "ib": "N509FZ"
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": "beijing-jiankou-great-wall",
+   "c": "beijing",
+   "n": "Jiankou Great Wall (wild wall)",
+   "local": "箭扣长城",
+   "k": "nature",
+   "a": "Huairou",
+   "ll": [
+    40.4555,
+    116.52549167
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Jiankou",
+   "y": "Unrestored, crumbling wall on steep ridges, the most dramatic Great Wall photos. Dangerous in places: go with a guide, and check access rules first; Jiankou to Mutianyu is the usual route.",
+   "w": "am",
+   "h": 6,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/tour/great-wall/jiankou-hiking.htm",
+    "https://www.chinahighlights.com/greatwall/hiking.htm"
+   ],
+   "trend": null,
+   "book": "Hire a licensed hiking guide; access rules change, ask the guide company before booking.",
+   "wt": "Jiankou",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jiankou.jpg?width=500",
+   "ib": "Villa of the Papyri"
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": "beijing-cuandixia",
+   "c": "beijing",
+   "n": "Cuandixia",
+   "local": "爨底下",
+   "k": "gem",
+   "a": "Mentougou",
+   "ll": [
+    39.99694444,
+    115.63833333
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Cuandixia",
+   "y": "Ming-era stone village on a hillside in the western mountains. A long day trip with buses and a taxi leg; stay overnight if you want it without the day-trippers.",
+   "w": "am",
+   "h": 5,
+   "pr": 35,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/cuandixia-village.htm",
+   "pn": "entry ticket (one source; check)",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/beijing/cuandixia-village.htm",
+    "https://wildgreatwall.com/complete-travel-guide-cuandixia-village/"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Cuandixia",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cuandixia_Village.jpg?width=500",
+   "ib": "xiaojiecha"
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": null,
+   "c": "beijing",
+   "n": "Zhihua Temple",
+   "local": "智化寺",
+   "k": "temple",
+   "a": "Dongcheng",
+   "ll": [
+    39.9162,
+    116.4259
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Zhihua_Temple",
+   "y": "Quiet 1444 Ming temple with unusual black-tiled halls and live performances of Zhihua temple music. Few visitors, close to the CBD.",
+   "w": "am",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Zhihua_Temple"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Zhihua Temple",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Zhihua_Temple_-_panoramio_-_danmairen_(1).jpg?width=500",
+   "ib": "danmairen"
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": "beijing-panjiayuan-antique-market",
+   "c": "beijing",
+   "n": "Panjiayuan Antique Market",
+   "local": "潘家园旧货市场",
+   "k": "shop",
+   "a": "Chaoyang",
+   "ll": [
+    39.8739206,
+    116.4521884
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&q=潘家园旧货市场 北京",
+   "y": "Huge flea market of jade, ceramics, Mao-era curios and calligraphy. Weekend mornings are best; open at 30-50 percent of the first price. Most 'antiques' are reproductions.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/cityguides/beijing/shopping/panjiayuan-market.htm",
+   "pn": "free entry",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/cityguides/beijing/shopping/panjiayuan-market.htm",
+    "https://www.lonelyplanet.com/articles/top-things-to-do-in-beijing"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Panjiayuan",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": "beijing-qianmen-and-dashilar",
+   "c": "beijing",
+   "n": "Qianmen Street and Dashilar",
+   "local": "前门大街和大栅栏",
+   "k": "shop",
+   "a": "Dongcheng / Xicheng",
+   "ll": [
+    39.90944444,
+    116.39305556
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Dashilan_Subdistrict",
+   "y": "Restored Qianmen pedestrian street with old brands, then into Dashilar's older lanes for tea, silk and boutiques. Lit in the evening; combine with Liulichang.",
+   "w": "eve",
+   "h": 2.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm",
+    "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Dashilan Subdistrict",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dashala_Enterance_2010.jpg?width=500",
+   "ib": "WiNG"
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "beijing-wangfujing",
+   "c": "beijing",
+   "n": "Wangfujing",
+   "local": "王府井",
+   "k": "shop",
+   "a": "Dongcheng",
+   "ll": [
+    39.91115556,
+    116.405275
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Wangfujing",
+   "y": "Pedestrian shopping street and malls close to the palace, with the snack street off the main road. Busy; worth 1 hour for the food stalls.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.trip.com/blog/beijing-dining"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Wangfujing",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Beijing_Wangfujing_20170806.jpg?width=500",
+   "ib": "Hal 0005"
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": null,
+   "c": "beijing",
+   "n": "Liulichang Culture Street",
+   "local": "琉璃厂",
+   "k": "shop",
+   "a": "Xicheng",
+   "ll": [
+    39.89524167,
+    116.38636667
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Liulichang",
+   "y": "Rebuilt Qing-style street of calligraphy, brush, ink and antiquarian book shops. Quieter than Qianmen; good for brushes and seals to take home.",
+   "w": "pm",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/beijing/hutong/top-hutongs.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Liulichang",
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liulichang1.jpg?width=500",
+   "ib": "Shazari"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-badaling",
+   "pr": 40,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+   "pn": "adult, peak Apr-Oct (off-peak 35); book up to 15 days ahead"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-ming-dynasty-imperial-tombs",
+   "pr": 45,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm",
+   "pn": "Changling, peak Apr-Oct (30 off-peak); Dingling 60 peak; combo 130 peak"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-prince-gong-s-mansion-and-garden",
+   "pr": 40,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/beijing/prince_gong.htm",
+   "pn": "adult, peak (the 20 in the file looks old); closed Mondays; book via official WeChat"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-universal-beijing-resort",
+   "pr": 418,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/china-attraction-tickets/beijing/universal-beijing-resort-tickets/",
+   "pn": "standard one-day ticket, lowest tier (tiers run 418 / 528 / 638 / 748 by season); dated calendar prices change"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-central-tv-tower",
+   "pr": 90,
+   "pc": "CNY",
+   "ps": "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910087.html",
+   "pn": "adult observation deck"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-the-legend-of-kung-fu-show",
+   "pr": 220,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/beijing/cultural-performances/en",
+   "pn": "cheapest zone (zones 220-300; VIP 380-700), daily 19:30"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-temple-of-heaven-at-6am",
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/beijing/cultural-heritage/en",
+   "pn": "park-only entry, peak Apr-Oct (10 off-peak); halls need the 34 combo ticket"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-quanjude-hepingmen",
+   "pr": 179,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-siji-minfu-by-the-palace",
+   "pr": 145,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/peking-duck-beijing-guide/",
+   "pn": "typical meal per person, Forbidden City branch (file says 200)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "beijing-da-dong-roast-duck-dongsi-shitiao-branch",
+   "pr": 500,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/beijing-dining",
+   "pn": "typical meal per person; page gives 300-500"
+  }
+ ],
+ "drop": [
+  {
+   "id": "beijing-world-trade-center-tower-iii",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-world-trade-center-phase-3b",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-chaoyang-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-honglingjin-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-side-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-the-north-park-of-the-olympic-forest-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-national-aquatics-center",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-national-indoor-stadium",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-olympic-green-tennis-center",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-olympic-sports-center-stadium",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-workers-stadium",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-chaoyang-theater",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-silk-street-xiushui-street-market",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-taikoo-li-sanlitun-sanlitun-village",
+   "why": "duplicate of Sanlitun"
+  },
+  {
+   "id": "beijing-ming-dynasty-city-wall-site-park",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-beijing-amusement-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-planning-exhibition-hall",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-soshow",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-monument-to-the-people-s-heroes",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-police-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-china-court-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-china-customs-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-china-national-museum-of-women-and-children",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-changpu-river-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-capital-theater",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-china-children-s-art-theater",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-new-china-children-s-store",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-world-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-dabaotai-western-han-tombs-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-lianhuachi-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-zhongding-temple",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-beijing-world-art-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-haidian-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-the-museum-of-ethnic-cultures-of-the-minzu-unive",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-art-gallery-and-library-of-china-national-academ",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-arthur-m-sackler-museum-of-art-and-archaeology-a",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-cherry-valley-forest-of-red-dawnwoods",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-fenghuangling",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-yangtaishan",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-jiufeng",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-bussiere-garden",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-cuihu-wetland",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-baiwangshan-forest-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-qinghe-mosque",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-longquan-monastery",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-changlecun",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-read-about-china-at-the-national-library",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-waxworks-palace-of-ming-dynasty",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-cheng-en-temple",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-china-quaternary-glacier-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-babaoshan-revolutionary-cemetery",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-xihaizi-park",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-universal-beijing",
+   "why": "duplicate of Universal Beijing Resort"
+  },
+  {
+   "id": "beijing-beijing-science-center",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-beijing-lu-xun-museum",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-paleozoological-museum-of-china",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-geological-museum-of-china",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-deshengmen",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-zhongnanhai",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-huguang-huiguan-theatre",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-beijing-exhibition-center",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-central-conservatory-of-music",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-forbidden-city-concert-hall",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-lakes-of-shichahai",
+   "why": "duplicate of Houhai and Shichahai"
+  },
+  {
+   "id": "beijing-grand-pacific",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-joy-city",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-qianmen-dajie-pedestrian-street",
+   "why": "duplicate of Qianmen and Dashilar"
+  },
+  {
+   "id": "beijing-dashilan",
+   "why": "duplicate of Qianmen and Dashilar"
+  },
+  {
+   "id": "beijing-xizhimen",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-dongzhimen-tourist-express-bus",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-general-tower",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-small-jinshan-tower",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-big-jinshan-tower",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-direct-tourist-bus-from-qianmen",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-direct-bus-from-wangjing-west-transport-hub",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-simatai-great-wall-east-section",
+   "why": "duplicate of Simatai at night / Jinshanling; daytime wall not the draw"
+  },
+  {
+   "id": "beijing-simatai-night-wall-tour",
+   "why": "duplicate of Simatai at night; 160 is a child/senior price, adult package is 280"
+  },
+  {
+   "id": "beijing-eight-banners-guild-hall",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-meridian-gate",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-duanmen-gate",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-gate-of-divine-might",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-east-glorious-gate",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-outer-court",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-paintings-and-calligraphy-gallery-hall-of-milita",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-porcelain-and-ceramics-hall-of-literary-glory",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-inner-palace",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-treasures-gallery-palace-of-tranquil-longevity",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-clocks-gallery-hall-of-ancestral-offerings",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-imperial-garden",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-altar-of-land-and-grain",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-post-box",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-national-art-museum-of-china",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-mao-dun-former-residence",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-imperial-academy",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-beijing-new-culture-movement-memorial",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-nagqu",
+   "why": "generic mall or shop, not a first-visit priority"
+  },
+  {
+   "id": "beijing-tongjiao-temple",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-overseas-chinese-history-museum-of-china",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-liuyin-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-qingnianhu-park",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-poly-theatre",
+   "why": "generic venue or theatre; Huguang opera and Legend of Kung Fu cover shows"
+  },
+  {
+   "id": "beijing-baiyu",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-peking-man-site",
+   "why": "minor or specialist museum; the National Museum and Capital Museum cover the city's story"
+  },
+  {
+   "id": "beijing-liulihe-site",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-cross-temple",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-shidu",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-gushanzhai",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-huaguoshan",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-donghugang",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-xihugang",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-palace-museum",
+   "why": "duplicate of Forbidden City"
+  },
+  {
+   "id": "beijing-gate-of-supreme-harmony",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-zuihuai",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-tank-man",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-zhengyici-peking-opera-theatre",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-democracy-wall",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-jianguomen-beijing",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-andingmen",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-workers-gymnasium",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-guozijian-street",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-fuxingmen",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-dongzhimen",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-chinese-orthodox-church",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-temple-of-the-moon-china",
+   "why": "generic Wikipedia entry"
+  },
+  {
+   "id": "beijing-temple-of-earth",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-yongdingmen",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-tv-centre",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-tianning-temple-beijing",
+   "why": "minor or obscure temple; Lama, Confucius and Temple of Heaven cover the temples"
+  },
+  {
+   "id": "beijing-beijing-zoo",
+   "why": "duplicate of Beijing Zoo and Aquarium"
+  },
+  {
+   "id": "beijing-water-cube",
+   "why": "duplicate of Olympic Park at night"
+  },
+  {
+   "id": "beijing-olympic-sports-center-gymnasium-beijing",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-yuquanying",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-tennis-center",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-capital-indoor-stadium",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-olympic-green",
+   "why": "duplicate of Olympic Park at night"
+  },
+  {
+   "id": "beijing-siyuan-bridge",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-chaoyang-park-beach-volleyball-ground",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-great-wall-of-china",
+   "why": "generic; covered by Mutianyu, Jinshanling, Jiankou"
+  },
+  {
+   "id": "beijing-wonderland-amusement-park-beijing",
+   "why": "ordinary city park or far-out spot, not a first-visit priority"
+  },
+  {
+   "id": "beijing-ding-mausoleum",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-peking-chamber-forbidden-city-branch",
+   "why": "duplicate of Siji Minfu (same restaurant, renamed)"
+  },
+  {
+   "id": "beijing-bubba-gump-shrimp-co-universal-beijing",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-restaurant-at-95",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-lai-jin-yu-xuan",
+   "why": "single building or gate inside the Forbidden City; covered by the Forbidden City pick"
+  },
+  {
+   "id": "beijing-no-69-fangzhuanchang-zhajiangmian",
+   "why": "duplicate of Fangzhuanchang No. 69"
+  },
+  {
+   "id": "beijing-alba",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-pass-by-bar",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-drum-and-bell",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-guijie",
+   "why": "duplicate of Ghost Street (Guijie)"
+  },
+  {
+   "id": "beijing-dada-bar-beijing",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-suzuki-kitchen",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-der-landgraf",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-qingfeng-steamed-dumpling-shop",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-subway",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-moscow",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-lao-she-s-teahouse",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-blue-frog",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-ling-yun",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-1949-the-hidden-city-duck-de-chine",
+   "why": "duplicate of Duck de Chine"
+  },
+  {
+   "id": "beijing-juqi-roast-duck",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-beiping-shengshi-roast-duck",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-dawanju",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-jing-yaa-tang",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-huajia-yiyuan",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-nanlaishun",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-xinjiang-restaurant-xinjiang-fanzhuang",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-huguosi-snack-bar",
+   "why": "duplicate of Huguosi Snack Street"
+  },
+  {
+   "id": "beijing-kongliang-hotpot-restaurant",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-baron-rozi-restaurant",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-malvafou",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-xian-r-lao-man",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-chongqing-hotpot",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-noodles",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-vegetarian-and-dumpling",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-haidilao-hot-pot",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-qs-bar",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-laoliu-hot-pot",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-rice-noodle",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-punk-rock-noodle",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-noodle-place",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-nice-rice-hunan",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-mr-shi-s-parkview-green-kiosk",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-bleu-marine",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-zuolinyoushe-dalian-huoshao",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-hefu-noodle",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-furongji",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-ladychai",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-enter-mian",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-fang-zhuan-chang-michelin-stars",
+   "why": "duplicate of Fangzhuanchang No. 69"
+  },
+  {
+   "id": "beijing-siji-mingfu",
+   "why": "duplicate of Siji Minfu"
+  },
+  {
+   "id": "beijing-deshunyuan-wangfujing-branch",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-mr-lee",
+   "why": "generic or unranked eatery or bar; the 12 food picks cover the dishes worth the trip"
+  },
+  {
+   "id": "beijing-beijing-olympic-tower",
+   "why": "minor sight, administrative building, venue or gate; not a first-visit priority"
+  },
+  {
+   "id": "beijing-zhongguancun",
+   "why": "specialist museum, not a first-visit priority"
+  },
+  {
+   "id": "beijing-china-space-museum",
+   "why": "specialist museum, not a first-visit priority"
+  },
+  {
+   "id": "beijing-china-railway-museum",
+   "why": "specialist museum, not a first-visit priority"
+  },
+  {
+   "id": "beijing-beijing-auto-museum",
+   "why": "specialist museum, not a first-visit priority"
+  },
+  {
+   "id": "beijing-duck-de-chine",
+   "why": "duplicate of 1949 The Hidden City - Duck de Chine; fine dining, not a first-visit priority"
+  },
+  {
+   "id": "beijing-houhai-lakes-at-night",
+   "why": "duplicate of Houhai and Shichahai"
+  },
+  {
+   "id": "beijing-qianmen-street-at-night",
+   "why": "duplicate of Qianmen and Dashilar"
+  },
+  {
+   "id": "beijing-sanlitun-bar-district",
+   "why": "duplicate of Sanlitun"
+  }
+ ],
+ "notes": [
+  "Best Great Wall section for a first visit: Mutianyu (entry 45, plus lifts: chairlift up + 1,580 m toboggan down 140, cable car 100 one way / 140 return, shuttle 15). It is restored, forested and far less crowded than Badaling (40). Transport: Dongzhimen tourist bus about 80 return (single 09:10 departure), or bus 916 Express to Huairou then local H bus, about 16 total, 2-2.5 h; a hired car is easier. Go on a weekday to avoid an hour-long cable car queue. Source: Trip.com Mutianyu guide.",
+  "Jinshanling (65 entry, cable car 60 return) is the photographer's and hiker's choice (3-4 h along unrestored towers to Simatai), but it is in Hebei, about 2.5 h from the city. Direct Dongzhimen bus is 50, 08:00, weekends and holidays only (confirm); S5/S501 train to Gubeikou plus a taxi also works; a car is 350-500 one way. Do it as a full day, not with another sight.",
+  "Simatai night (280 package: Gubei Water Town + Simatai + return cable car) lights only the stretch between East Towers 5 and 6. It is short, and the last bus back is early; treat it as a novelty, or stay in Gubei Water Town. Hotel guests get the wall for 120. Confirm the night session is running before booking. Pick Mutianyu for a first visit; add Jinshanling or Simatai night only if there is a spare day.",
+  "Forbidden City booking: tickets release at 20:00 Beijing time exactly 7 days ahead, on the Palace Museum's official site or WeChat mini-program, and are real-name tied to the passport you scan at the Meridian Gate. No walk-up sales, daily cap about 40,000, closed Mondays except public holidays. Peak Apr-Oct 60 (off-peak 40); Treasure and Clock galleries +10 each (combo 80). Plan the booking the evening 7 days before the date, and Tiananmen Square also needs its own reservation.",
+  "Peking duck, famous vs cheap: famous Quanjude (Qianmen, 179 per person) and Da Dong (300-500); the locals' picks are Siji Minfu (145, queue at opening) and Li Qun (120, tiny, reserve); Bianyifang (123) roasts in a closed oven; Ziguangyuan (61 at the Ritan branch) is the budget halal duck. Prices come from eastchinatrip and Trip.com guides and are per-person estimates by those sites, not menus.",
+  "Wrong or doubtful prices in the file: 'National Art Museum of China' shows 4000 CNY, which is not an admission price (looks like an extraction error; treat as unverified). 'Huguang Huiguan Theatre' shows 150; one source gives 200 / 280 / 380 by zone. 'Simatai Night Wall Tour' 160 is the child/senior price; adult package is 280. 'Simatai Great Wall (East Section)' 40 is the daytime entry only. 'Temple of Heaven at 6am' 15 is the park-only ticket; the halls need the 34 combination ticket. 'Siji Minfu by the palace' 200 vs 145 per person in eastchinatrip. 'Universal Beijing' 418 is the lowest tier; peak dates are higher.",
+  "Beijing Olympic Tower (sweep entry) is reported by a ticketing site as having no confirmed opening hours or reopening date (works targeted to end of 2026); I dropped it from picks and did not price it. Dingling (Ming Tombs) was reported closed for renovation from May 2026; Changling is the open tomb. Check both before booking.",
+  "Not found: Baoyuan Dumplings and Pangmei Noodle House had no coordinates in OpenStreetMap searches, so Baoyuan's ll is null (Pangmei was not picked). Olympic Park night, Gulou bars, Zhihua Temple, Jiankou, Qianmen/Dashilar, Wangfujing and Liulichang have no price because no page I read gave one. Ziguangyuan's coordinates are the Yongdingmen East St branch, but the price quoted is the Ritan branch.",
+  "Instagram and TikTok signals: Jingshan Park is the named sunset/skyline classic (Culture Trip); Shougang Park was pushed by Beijing's government as a 2026 dusk spot; Taikoo Li Sanlitun and 798 are in Trip.com and government 'internet-famous' coverage. I could not read Beijing's 30 internet-famous sites list (page timed out).",
+  "Not verified: Summer Palace inner buildings (Garden of Virtue and Harmony, Tower of Buddhist Incense) cost extra; the 30 is the gate ticket. Temple of Heaven 34 and Lama Temple 25 come from the Cities Insider table (cites Jan 2026 official sites)."
+ ]
+}

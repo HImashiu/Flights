@@ -1,0 +1,1644 @@
+{
+ "city": "chengdu",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "chengdu-panda-base",
+   "c": "chengdu",
+   "n": "Chengdu Research Base of Giant Panda Breeding",
+   "local": "成都大熊猫繁育研究基地",
+   "k": "nature",
+   "a": "Chenghua",
+   "ll": [
+    30.73861111,
+    104.14194444
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Chengdu_Research_Base_of_Giant_Panda_Breeding",
+   "y": "Giant and red pandas in large enclosures; they eat and play in the morning, then sleep from late morning. Arrive at opening (7:30, Mar-Oct) and book the morning slot.",
+   "w": "am",
+   "h": 3,
+   "pr": 55,
+   "pc": "CNY",
+   "ps": "https://www.panda.org.cn/en/service/ticket/",
+   "pn": "adult 18-59, per person; free for 60+, half price for students",
+   "cu": null,
+   "src": [
+    "https://www.panda.org.cn/en/service/ticket/",
+    "https://www.trip.com/blog/chengdu-panda-base-tickets"
+   ],
+   "trend": null,
+   "book": "Real-name online reservation only, up to 14 days ahead, via the official WeChat account or mini program (morning slot 7:30-12:00 Mar-Oct): https://www.panda.org.cn/en/service/ticket/",
+   "wt": "Chengdu Research Base of Giant Panda Breeding",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Chengdu_Research_Base_Eingang.jpg/500px-Chengdu_Research_Base_Eingang.jpg",
+   "ib": "Kreisverkehrsampel"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "chengdu-kuanzhai-alley",
+   "c": "chengdu",
+   "n": "Kuanzhai Alley (Wide and Narrow Alleys)",
+   "local": "宽窄巷子",
+   "k": "sight",
+   "a": "Qingyang",
+   "ll": [
+    30.6677721,
+    104.0479169
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=宽窄巷子+成都",
+   "y": "Three parallel Qing-era lanes of restored courtyards with tea houses, crafts and snack stalls. Go on a weekday morning; it is packed from 11:00 to 14:00.",
+   "w": "am",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "chengdu-wuhou-shrine",
+   "c": "chengdu",
+   "n": "Wuhou Shrine",
+   "local": "武侯祠",
+   "k": "temple",
+   "a": "Wuhou",
+   "ll": [
+    30.6470833,
+    104.0471215
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Wuhou+Shrine+Chengdu",
+   "y": "Shrine to Zhuge Liang and Liu Bei, the Three Kingdoms site of the city, set in cypress groves with a red-walled lane at the back. Next to Jinli, so combine them.",
+   "w": "am",
+   "h": 2,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://en.wuhouci.net.cn/visit-ticket",
+   "pn": "adult; real-name ticket, bring passport",
+   "cu": null,
+   "src": [
+    "https://au.trip.com/guide/attraction/wuhou-shrine.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Wuhou Shrine, Chengdu",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Temple_of_Marquis_Wu%2C_Chengdu%2C_Oct-2019_05.jpg/500px-Temple_of_Marquis_Wu%2C_Chengdu%2C_Oct-2019_05.jpg",
+   "ib": "Mitch Altman"
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "chengdu-heming-teahouse-people-s-park",
+   "c": "chengdu",
+   "n": "Heming Teahouse, People's Park",
+   "local": "鹤鸣茶社",
+   "k": "exp",
+   "a": "Qingyang, People's Park",
+   "ll": [
+    30.6593583,
+    104.0558477
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=鹤鸣茶社+成都",
+   "y": "Open-air bamboo-chair teahouse by a lotus pond in People's Park: order a cup of jasmine or mao feng and watch locals play mahjong. Weekday mornings are less busy.",
+   "w": "am",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://www.yahoo.com/news/chengdus-ancient-teahouses-going-viral-080000842.html"
+   ],
+   "trend": "Chinese travellers film it as a 'wang hong' (internet-famous) teahouse: https://www.yahoo.com/news/chengdus-ancient-teahouses-going-viral-080000842.html",
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "chengdu-sichuan-opera-face-changing",
+   "c": "chengdu",
+   "n": "Sichuan opera and face-changing show (Shufeng Yayun)",
+   "local": "蜀风雅韵 川剧变脸",
+   "k": "exp",
+   "a": "Qingyang, Culture Park",
+   "ll": [
+    30.6636274,
+    104.0427547
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=蜀风雅韵+成都",
+   "y": "Evening show of Sichuan opera with shadow puppets, fire spitting and the face-changing act, in the Culture Park on Qintai Road. Book a seat with tea; collect tickets 30 min before.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/sichuan-opera-face-changing-show.htm"
+   ],
+   "trend": null,
+   "book": "Book ahead on the booking page: https://travelchinaguide.com/sichuan-opera-face-changing-show.htm (tickets collected at the Culture Park east gate, 23 Qintai Rd)",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "chengdu-wenshu-monastery",
+   "c": "chengdu",
+   "n": "Wenshu Monastery",
+   "local": "文殊院",
+   "k": "temple",
+   "a": "Qingyang",
+   "ll": [
+    30.681333,
+    104.078992
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Wenshu_Temple_(Chengdu)",
+   "y": "Active Buddhist monastery with incense smoke, a teahouse courtyard and a vegetarian restaurant. Snack street Wenshu Fang is outside the gate.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/sichuan/chengdu/wenshu_monastery.htm",
+   "pn": "free; incense provided",
+   "cu": null,
+   "src": [
+    "https://travelchinaguide.com/attraction/sichuan/chengdu/wenshu_monastery.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Wenshu Temple (Chengdu)",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg/500px-Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg",
+   "ib": "Daderot"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": null,
+   "c": "chengdu",
+   "n": "Daci Temple",
+   "local": "大慈寺",
+   "k": "temple",
+   "a": "Jinjiang, Taikoo Li",
+   "ll": [
+    30.65591944,
+    104.08063611
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Daci_Temple",
+   "y": "Tang-era Buddhist temple that sits inside Taikoo Li; restored lanes, a pagoda and a quiet teahouse around it. Good contrast with the luxury shops next door.",
+   "w": "any",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Daci Temple",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Dacisi_Temple_in_chengdu.jpg/500px-Dacisi_Temple_in_chengdu.jpg",
+   "ib": "来斤小仓鼠吧"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": null,
+   "c": "chengdu",
+   "n": "IFS Climbing Panda",
+   "local": "成都IFS爬墙熊猫",
+   "k": "view",
+   "a": "Jinjiang, Chunxi Road",
+   "ll": [
+    30.6572,
+    104.0785
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Chengdu_International_Finance_Square",
+   "y": "A giant panda sculpture hugging the facade of the IFS tower, visible from Chunxi Road and the Taikoo Li side. Best photographed after dark.",
+   "w": "eve",
+   "h": 0.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html"
+   ],
+   "trend": "Called a social-media hot spot, best at night: https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html",
+   "book": null,
+   "wt": "Chengdu International Finance Square",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Night_View_of_IFS_Chengdu_Mall_Entrance_and_Tower.jpg/500px-Night_View_of_IFS_Chengdu_Mall_Entrance_and_Tower.jpg",
+   "ib": "来斤小仓鼠吧"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "chengdu-jinli-ancient-street",
+   "c": "chengdu",
+   "n": "Jinli Ancient Street",
+   "local": "锦里古街",
+   "k": "sight",
+   "a": "Wuhou",
+   "ll": [
+    30.6484759,
+    104.04738
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Jinli",
+   "y": "Lantern-lit lane of Three Kingdoms-style buildings beside Wuhou Shrine, with snack stalls (rabbit heads, glutinous rice cakes). Busier at weekends, best at dusk.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Jinli",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "chengdu-du-fu-s-thatched-cottage",
+   "c": "chengdu",
+   "n": "Du Fu Thatched Cottage",
+   "local": "杜甫草堂",
+   "k": "museum",
+   "a": "Qingyang",
+   "ll": [
+    30.66277778,
+    104.02611111
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Du_Fu_Thatched_Cottage",
+   "y": "Garden complex around the Tang poet's former home, with bamboo groves, ponds and small halls. A calm half-day stop west of the centre.",
+   "w": "am",
+   "h": 2,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://au.trip.com/things-to-do/detail/15959653",
+   "pn": "adult",
+   "cu": null,
+   "src": [
+    "https://www.chinahighlights.com/chengdu/attraction/du-fu-thatched-cottage.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Du Fu Thatched Cottage",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Du_Fu_cao_tang.jpg/500px-Du_Fu_cao_tang.jpg",
+   "ib": "User:唐戈"
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": null,
+   "c": "chengdu",
+   "n": "Chengdu Museum",
+   "local": "成都博物馆",
+   "k": "museum",
+   "a": "Tianfu Square",
+   "ll": [
+    30.65973,
+    104.0612
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Chengdu_Museum",
+   "y": "City history museum on Tianfu Square with Shu brocade, lacquer and folk-life displays; a good rainy-day or midday indoor stop.",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Chengdu_Museum"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Chengdu Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Chengdu_Museum_1.jpg/500px-Chengdu_Museum_1.jpg",
+   "ib": "EditQ"
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "chengdu-sichuan-museum",
+   "c": "chengdu",
+   "n": "Sichuan Museum",
+   "local": "四川博物院",
+   "k": "museum",
+   "a": "Qingyang",
+   "ll": [
+    30.6631,
+    104.0315
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Sichuan_Museum",
+   "y": "Provincial museum with bronzes, Buddhist sculpture and Tibetan art, near Qingyang Palace and Du Fu Cottage so it fits a western-city day.",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://us.trip.com/blog/chengdu-free-travel"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Sichuan Museum",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "chengdu-jinsha-archaeological-site",
+   "c": "chengdu",
+   "n": "Jinsha Site Museum",
+   "local": "金沙遗址博物馆",
+   "k": "museum",
+   "a": "Qingyang",
+   "ll": [
+    30.681183,
+    104.012602
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Jinsha_site",
+   "y": "Ancient Shu kingdom site with the sun-bird gold foil and jade. Closed for refurbishment until 30 April 2027, so confirm it has reopened before going.",
+   "w": "am",
+   "h": 2,
+   "pr": 70,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/jinsha-site-museum.htm",
+   "pn": "adult",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/sichuan/chengdu/jinsha-site-museum.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Jinsha site",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg/500px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "chengdu-tianfu-panda-tower",
+   "c": "chengdu",
+   "n": "Tianfu Panda Tower",
+   "local": "天府熊猫塔",
+   "k": "view",
+   "a": "Jinjiang",
+   "ll": [
+    30.66459722,
+    104.09222222
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tianfu_Panda_Tower",
+   "y": "Tower in the east of the city with a panda-shaped crown, used as an eastern skyline landmark and photo stop.",
+   "w": "any",
+   "h": 0.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Tianfu_Panda_Tower"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tianfu Panda Tower",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "chengdu-tianfu-square",
+   "c": "chengdu",
+   "n": "Tianfu Square",
+   "local": "天府广场",
+   "k": "view",
+   "a": "Tianfu Square",
+   "ll": [
+    30.6599,
+    104.0634
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Tianfu_Square",
+   "y": "Central square with the large Mao statue, the metro hub and the Chengdu Museum and Science Museum on its edges. A short stop between sights.",
+   "w": "any",
+   "h": 0.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Tianfu_Square"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Tianfu Square",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "chengdu-chen-mapo-tofu",
+   "c": "chengdu",
+   "n": "Chen Mapo Tofu",
+   "local": "陈麻婆豆腐",
+   "k": "food",
+   "a": "Qingyang",
+   "ll": [
+    30.6669256,
+    104.0665839
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=陈麻婆豆腐+清华路",
+   "y": "The restaurant credited with mapo tofu, a Michelin Bib Gourmand. Sauce is pre-made so you cannot ask for it milder. Go at lunch to shorten the queue.",
+   "w": "pm",
+   "h": 1,
+   "pr": 70,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en",
+   "pn": "mapo tofu dish about 50-70 at the Michelin flagship sites (shared); coordinates are the Donghuamen St branch",
+   "cu": "Sichuan, mapo tofu",
+   "src": [
+    "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en",
+    "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "chengdu-xiaolongkan",
+   "c": "chengdu",
+   "n": "Xiaolongkan Hotpot",
+   "local": "小龙坎火锅",
+   "k": "food",
+   "a": "Jinjiang, East Street",
+   "ll": [
+    30.6542046,
+    104.0760894
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=小龙坎+成都",
+   "y": "Big Chengdu hotpot chain with beef-tallow broth and a long queue at dinner (1.5-2 h at 18:30-20:30). Book a table through the app or come before 17:30.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en",
+   "pn": "per person, low end of 100-180 range",
+   "cu": "Sichuan hotpot",
+   "src": [
+    "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "chengdu-shu-jiu-xiang-hot-pot-yulin-branch",
+   "c": "chengdu",
+   "n": "Shu Jiu Xiang Hotpot",
+   "local": "蜀九香火锅",
+   "k": "food",
+   "a": "Wuhou, Yulin",
+   "ll": [
+    30.6148741,
+    104.0507451
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=蜀九香火锅+成都",
+   "y": "Local hotpot chain in the Yulin area, with duck intestine, tripe and beef offal on the menu. Calmer than Xiaolongkan at the same hour.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en",
+   "pn": "per person, low end of 100-180 range",
+   "cu": "Sichuan hotpot",
+   "src": [
+    "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "chengdu-chengdu-long-chao-shou-chunxi-road-main-store",
+   "c": "chengdu",
+   "n": "Long Chao Shou",
+   "local": "龙抄手",
+   "k": "food",
+   "a": "Jinjiang, Chunxi Road",
+   "ll": [
+    30.6568333,
+    104.0755001
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Long+Chao+Shou+Chengdu",
+   "y": "Wonton shop from 1941 near Chunxi Road. Order the clear-broth wontons first; breakfast has the freshest broth.",
+   "w": "am",
+   "h": 0.75,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html",
+   "pn": "per person, low end of 30-50 at the signature restaurant",
+   "cu": "wontons",
+   "src": [
+    "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "chengdu-lichi-lane-zhong-s-boiled-dumpling",
+   "c": "chengdu",
+   "n": "Zhong Shui Jiao",
+   "local": "钟水饺",
+   "k": "food",
+   "a": "Jinjiang",
+   "ll": [
+    30.6634106,
+    104.0891763
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=钟水饺+成都",
+   "y": "Sweet-spicy boiled pork dumplings in red oil, a Chengdu snack since 1931. Coordinates are one branch; go before noon, it often sells out.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html",
+   "pn": "per person, 15-20 range low end",
+   "cu": "dumplings",
+   "src": [
+    "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": null,
+   "c": "chengdu",
+   "n": "Yulin Road dandan noodles and local eateries",
+   "local": "玉林路担担面",
+   "k": "food",
+   "a": "Wuhou, Yulin",
+   "ll": [
+    30.6249292,
+    104.0552593
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Yulin+Road+Chengdu",
+   "y": "Small family restaurants along Yulin Road serving dandan noodles, cold noodles and rice dishes. Cheap, quick and where local students eat.",
+   "w": "any",
+   "h": 1,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en",
+   "pn": "dandan noodle bowl about 10-20",
+   "cu": "Sichuan noodles",
+   "src": [
+    "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": null,
+   "c": "chengdu",
+   "n": "Wenshu Fang snack street",
+   "local": "文殊坊小吃",
+   "k": "food",
+   "a": "Qingyang",
+   "ll": [
+    30.6758523,
+    104.0707224
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=文殊坊+成都",
+   "y": "Snack lanes beside Wenshu Monastery with sweet-water noodles, glutinous rice cakes and tea. Visit the monastery first, then eat here mid-morning.",
+   "w": "am",
+   "h": 1,
+   "pr": 15,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html",
+   "pn": "light meal or snacks, 15-40",
+   "cu": "Sichuan snacks",
+   "src": [
+    "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "chengdu-fu-rong-huang",
+   "c": "chengdu",
+   "n": "Fu Rong Huang",
+   "local": "芙蓉凰",
+   "k": "food",
+   "a": "Qingyang, Guanghua",
+   "ll": [
+    30.6670078,
+    104.0074506
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=芙蓉黄+成都",
+   "y": "Home-style Sichuan cooking known for snowflake chicken; a sit-down alternative to hotpot.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Sichuan home cooking",
+   "src": [
+    "https://guide.michelin.com/en/chengdu-municipality/chengdu/restaurants"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": "chengdu-wan-san-mian-guan-qinglongzheng-street",
+   "c": "chengdu",
+   "n": "Wan San Mian Guan",
+   "local": "万三面馆",
+   "k": "food",
+   "a": "Qinglongzheng Street",
+   "ll": null,
+   "llsrc": null,
+   "y": "Cheap noodle shop on Chengdu's Michelin list; a quick stop for a bowl of Sichuan noodles.",
+   "w": "any",
+   "h": 0.75,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Sichuan noodles",
+   "src": [
+    "https://guide.michelin.com/en/chengdu-municipality/chengdu/restaurants"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": "chengdu-rongrong-beida-pugaimian",
+   "c": "chengdu",
+   "n": "Rongrong Beida Pugaimian",
+   "local": "荣荣背篼粉盖面",
+   "k": "food",
+   "a": "Chenghuang Miao, Jinniu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Low-priced noodle shop near Chenghuang temple on the Bib Gourmand list; known for covered rice noodles.",
+   "w": "any",
+   "h": 0.75,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Sichuan noodles",
+   "src": [
+    "https://guide.michelin.com/en/chengdu-municipality/chengdu/restaurants"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": "chengdu-gan-ji-fei-chang-fen",
+   "c": "chengdu",
+   "n": "Gan Ji Fei Chang Fen",
+   "local": "干记肥肠粉",
+   "k": "food",
+   "a": "Ma'an North Road, Jinniu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Pork-intestine rice noodles in a hot broth, a Bib Gourmand listing since 2025.",
+   "w": "any",
+   "h": 0.75,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Sichuan noodles",
+   "src": [
+    "https://guide.michelin.com/en/chengdu-municipality/chengdu/restaurants"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": "chengdu-lao-ma-tou-hotpot",
+   "c": "chengdu",
+   "n": "Lao Ma Tou Hotpot",
+   "local": "老码头火锅",
+   "k": "food",
+   "a": "Hongxing Road, Jinjiang",
+   "ll": null,
+   "llsrc": null,
+   "y": "Noisy, casual hotpot house that one Chengdu guide calls among the most authentic.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Sichuan hotpot",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "chengdu-anshun-bridge-and-jin-river-at-night",
+   "c": "chengdu",
+   "n": "Anshun Bridge and Jin River at night",
+   "local": "安顺廊桥",
+   "k": "night",
+   "a": "Jin River, Jiuyanqiao",
+   "ll": [
+    30.6442,
+    104.0834
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Anshun_Bridge",
+   "y": "Lit covered bridge on the Jin River with riverside restaurants and bars either side. Photographed from the Jiuyanqiao side after dark.",
+   "w": "night",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://en.wikipedia.org/wiki/Anshun_Bridge"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Anshun Bridge",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg/500px-Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg",
+   "ib": "Daniel Lu (User:dllu)"
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "chengdu-jiuyanqiao-bar-street",
+   "c": "chengdu",
+   "n": "Jiuyanqiao bar street",
+   "local": "九眼桥酒吧街",
+   "k": "night",
+   "a": "Jinjiang, Jiuyan Bridge",
+   "ll": [
+    30.6423694,
+    104.0863304
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=九眼桥+成都",
+   "y": "Cluster of small bars along the Jin River, close to Anshun Bridge. Walk the river path first, then pick a bar.",
+   "w": "night",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "chengdu-ralph-s-bar",
+   "c": "chengdu",
+   "n": "Ralph's Bar",
+   "local": "Ralph's",
+   "k": "night",
+   "a": "Taikoo Li, Jinjiang",
+   "ll": null,
+   "llsrc": null,
+   "y": "Cocktail bar at Taikoo Li, ranked 28th on Asia's 50 Best Bars 2026 and the highest in the city.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "chengdu-yulin-road-bar-street",
+   "c": "chengdu",
+   "n": "Yulin Road bar street",
+   "local": "玉林路",
+   "k": "night",
+   "a": "Wuhou, Yulin",
+   "ll": [
+    30.6249292,
+    104.0552593
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Yulin+Road+Chengdu",
+   "y": "Neighbourhood bars and late-night eateries that locals use, mixed with the Yulin night food stalls (best after 22:00).",
+   "w": "night",
+   "h": 2,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html",
+   "pn": "Yulin night market meal, low end of 20-50",
+   "cu": null,
+   "src": [
+    "https://sg.trip.com/guide/food/what-to-eat-in-chengdu.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "chengdu-fuqin-night-market",
+   "c": "chengdu",
+   "n": "Fuqin Night Market",
+   "local": "抚琴夜市",
+   "k": "night",
+   "a": "Jinniu",
+   "ll": [
+    30.6798831,
+    104.0387038
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=府琴夜市+成都",
+   "y": "Local night market with skewers, hotpot and stinky tofu, west of the centre.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": "chengdu-chunxi-road-and-taikoo-li",
+   "c": "chengdu",
+   "n": "Chunxi Road and Taikoo Li after dark",
+   "local": "春熙路·太古里",
+   "k": "night",
+   "a": "Jinjiang",
+   "ll": [
+    30.6557373,
+    104.0806158
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Taikoo_Li_Chengdu",
+   "y": "Central pedestrian district stays lit and busy late, with the IFS panda, Daci Temple lanes and open-air bars.",
+   "w": "night",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html"
+   ],
+   "trend": "Lively at night, best light for photos: https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html",
+   "book": null,
+   "wt": "Taikoo Li Chengdu",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Sino-Ocean_Taikoo_Li_Chengdu.jpg/500px-Sino-Ocean_Taikoo_Li_Chengdu.jpg",
+   "ib": "Baycrest"
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "chengdu-mount-qingcheng",
+   "c": "chengdu",
+   "n": "Mount Qingcheng (front mountain)",
+   "local": "青城山",
+   "k": "nature",
+   "a": "Dujiangyan",
+   "ll": [
+    30.910499,
+    103.5577829
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Mount_Qingcheng",
+   "y": "Taoist mountain of forest paths and temples about 40 min by train from Chengdu; the front mountain loop takes 2-3 h with the cable car. Only if you can spare a day.",
+   "w": "am",
+   "h": 4,
+   "pr": 80,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/mount-qingcheng-daoism/",
+   "pn": "front mountain entry; cable car 35 one way/60 return extra",
+   "cu": null,
+   "src": [
+    "https://chinafortravelers.com/guides/mount-qingcheng-daoism/"
+   ],
+   "trend": null,
+   "book": "Online reservation required before entry (same-day ticket): https://chinafortravelers.com/guides/mount-qingcheng-daoism/",
+   "wt": "Mount Qingcheng",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "chengdu-dujiangyan-irrigation-system",
+   "c": "chengdu",
+   "n": "Dujiangyan Irrigation System",
+   "local": "都江堰",
+   "k": "sight",
+   "a": "Dujiangyan",
+   "ll": [
+    31.00166667,
+    103.60527778
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Dujiangyan",
+   "y": "2,200-year-old irrigation works on the Min River, a UNESCO site; 20-30 min by bullet train, so it pairs with Qingcheng as one day.",
+   "w": "am",
+   "h": 3,
+   "pr": 80,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dujiangyan.htm",
+   "pn": "adult; sightseeing bus extra",
+   "cu": null,
+   "src": [
+    "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dujiangyan.htm"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Dujiangyan",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Dujiang_Weir.jpg/500px-Dujiang_Weir.jpg",
+   "ib": "星星"
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": "chengdu-sanxingdui",
+   "c": "chengdu",
+   "n": "Sanxingdui Museum",
+   "local": "三星堆博物馆",
+   "k": "museum",
+   "a": "Guanghan",
+   "ll": [
+    30.993,
+    104.2
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Sanxingdui",
+   "y": "Bronze masks and gold mask from a Bronze Age Shu culture. About 50 min door to door; a half-day only if your plan has slack.",
+   "w": "am",
+   "h": 3,
+   "pr": 72,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/sanxingdui-museum/",
+   "pn": "adult; students 36",
+   "cu": null,
+   "src": [
+    "https://chinafortravelers.com/guides/sanxingdui-museum/"
+   ],
+   "trend": null,
+   "book": "Tickets release 20:00 China time five days before, on the museum's WeChat service account; no door sales: https://chinafortravelers.com/guides/sanxingdui-museum/",
+   "wt": "Sanxingdui",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gold_Mask_%28%E9%BB%84%E9%87%91%E9%9D%A2%E7%BD%A9%29.jpg/500px-Gold_Mask_%28%E9%BB%84%E9%87%91%E9%9D%A2%E7%BD%A9%29.jpg",
+   "ib": "momo"
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": "chengdu-qingyang-temple",
+   "c": "chengdu",
+   "n": "Qingyang Palace",
+   "local": "青羊宫",
+   "k": "temple",
+   "a": "Qingyang",
+   "ll": [
+    30.6630672,
+    104.0383697
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=青羊宫+成都",
+   "y": "Largest Taoist temple in the city, in the west near Du Fu Cottage and Sichuan Museum; quieter than the Kuanzhai area.",
+   "w": "am",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": "chengdu-dujiangyan-panda-valley",
+   "c": "chengdu",
+   "n": "Dujiangyan Panda Valley",
+   "local": "都江堰熊猫谷",
+   "k": "nature",
+   "a": "Dujiangyan",
+   "ll": [
+    30.9659758,
+    103.5808026
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Dujiangyan+Panda+Valley",
+   "y": "Second panda site near Dujiangyan, in a forested valley with giant and red pandas; a calmer alternative if Chengdu's base is sold out.",
+   "w": "am",
+   "h": 3,
+   "pr": 55,
+   "pc": "CNY",
+   "ps": "https://www.panda.org.cn/en/pandavalley/tickets/",
+   "pn": "adult",
+   "cu": null,
+   "src": [
+    "https://www.panda.org.cn/en/pandavalley/tickets/"
+   ],
+   "trend": null,
+   "book": "Online only, up to 7 days ahead, via the official site or WeChat; no ticket window: https://www.panda.org.cn/en/pandavalley/tickets/",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": "chengdu-huanglongxi-ancient-town",
+   "c": "chengdu",
+   "n": "Huanglongxi Ancient Town",
+   "local": "黄龙溪古镇",
+   "k": "gem",
+   "a": "Shuangliu",
+   "ll": [
+    30.3178,
+    103.9707
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Huanglongxi",
+   "y": "Ming and Qing river town south of the city with stone lanes and teahouses; a quiet half day away from the centre.",
+   "w": "am",
+   "h": 3,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Huanglongxi",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": "chengdu-chunxi-road",
+   "c": "chengdu",
+   "n": "Chunxi Road",
+   "local": "春熙路",
+   "k": "shop",
+   "a": "Jinjiang",
+   "ll": [
+    30.65584,
+    104.07707
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=30.66|104.06&gsradius=10000&gslimit=100",
+   "y": "Pedestrian shopping street with malls, brand stores and the IFS panda. Combine with Taikoo Li and Long Chao Shou.",
+   "w": "eve",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Chunxi Road",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Chunxi_Road_2025_4.jpg/500px-Chunxi_Road_2025_4.jpg",
+   "ib": "Wimwamble"
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": "chengdu-taikoo-li-chengdu",
+   "c": "chengdu",
+   "n": "Sino-Ocean Taikoo Li Chengdu",
+   "local": "远洋太古里",
+   "k": "shop",
+   "a": "Jinjiang",
+   "ll": [
+    30.6557373,
+    104.0806158
+   ],
+   "llsrc": "https://en.wikipedia.org/wiki/Taikoo_Li_Chengdu",
+   "y": "Open-air shopping quarter of low lanes built around Daci Temple, with fashion, cafes and restaurants.",
+   "w": "eve",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [
+    "https://intotravelchina.com/en/articles/chengdutravelguide/1902202155025465346.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Taikoo Li Chengdu",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "chengdu-chengdu-skp",
+   "c": "chengdu",
+   "n": "Chengdu SKP",
+   "local": "成都SKP",
+   "k": "shop",
+   "a": "Gaoxin",
+   "ll": [
+    30.5718335,
+    104.0677215
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Chengdu+SKP",
+   "y": "Large luxury mall in the southern high-tech district; go only if you want the brands.",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": "chengdu-new-century-global-center-chengdu-global-center",
+   "c": "chengdu",
+   "n": "New Century Global Center",
+   "local": "新世纪环球中心",
+   "k": "shop",
+   "a": "Gaoxin",
+   "ll": [
+    30.5695286,
+    104.0656756
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=成都环球中心",
+   "y": "Huge mall and complex south of the centre with an indoor beach water park (the existing 100 CNY price is likely that park).",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "chengdu-haidilao-jiuyanqiao",
+   "c": "chengdu",
+   "pr": 120,
+   "pc": "CNY",
+   "ps": "https://citiesinsider.com/country/china/chengdu/chengdu-dining-guide/en",
+   "pn": "hotpot, per person, per comparison table"
+  }
+ ],
+ "drop": [
+  {
+   "id": "chengdu-wuguiqiao",
+   "why": "generic, no visitor value"
+  },
+  {
+   "id": "chengdu-kuanzhaixiangzi",
+   "why": "duplicate of Kuanzhai Alley"
+  },
+  {
+   "id": "chengdu-chengdu-natural-history-museum",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-sichuan-science-and-technology-museum",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-sichuan-university-museum",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-anshun-bridge",
+   "why": "duplicate of Anshun Bridge at night"
+  },
+  {
+   "id": "chengdu-ming-prince-tombs",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-shuijingfang-museum",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-yongling-mausoleum",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-wenshu-temple",
+   "why": "duplicate of Wenshu Monastery"
+  },
+  {
+   "id": "chengdu-chengdu-panda-research-base-of-giant-panda-breed",
+   "why": "duplicate of Panda Base"
+  },
+  {
+   "id": "chengdu-chengdu-zoo",
+   "why": "zoo; pandas are better seen at the Panda Base"
+  },
+  {
+   "id": "chengdu-jiezi-ancient-town",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-luodai-ancient-town",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-jianchuan-museum-cluster",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-sichuan-opera",
+   "why": "duplicate of Sichuan opera show"
+  },
+  {
+   "id": "chengdu-happy-valley",
+   "why": "amusement park"
+  },
+  {
+   "id": "chengdu-floraland",
+   "why": "amusement park"
+  },
+  {
+   "id": "chengdu-chunxi-road-area",
+   "why": "duplicate of Chunxi Road"
+  },
+  {
+   "id": "chengdu-lotus-wholesale-market",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-leshan-giant-buddha",
+   "why": "full day trip, not realistic with 2 nights and the pandas"
+  },
+  {
+   "id": "chengdu-tieniu-gate",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-oriental-buddha-park",
+   "why": "theme park, not a first-visit sight"
+  },
+  {
+   "id": "chengdu-wuyou-temple",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-guo-moruo-s-former-residence",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-qianwei-county-confucian-temple",
+   "why": "far, obscure"
+  },
+  {
+   "id": "chengdu-dafo-lake",
+   "why": "Leshan area, outside a 2-night trip"
+  },
+  {
+   "id": "chengdu-laoxiaoding",
+   "why": "Leshan area, outside a 2-night trip"
+  },
+  {
+   "id": "chengdu-dujiangyan-old-city",
+   "why": "rebuilt town, covered by Dujiangyan"
+  },
+  {
+   "id": "chengdu-qingchengshan-dujiangyan-national-park",
+   "why": "duplicate of Mount Qingcheng / Dujiangyan"
+  },
+  {
+   "id": "chengdu-erwang-temple",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-fulong-temple",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-anlan-bridge",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-nanqiao-riverside-night-view",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-dujiangyan-water-releasing-festival",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-dragon-boat-festival-on-the-minjiang-river",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-chengdu-tianfu-software-park",
+   "why": "business park"
+  },
+  {
+   "id": "chengdu-statue-of-mao-zedong-chengdu",
+   "why": "covered by Tianfu Square"
+  },
+  {
+   "id": "chengdu-chengdu-sports-centre",
+   "why": "sports venue"
+  },
+  {
+   "id": "chengdu-fugan-temple",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-dadu-river",
+   "why": "river, not a sight"
+  },
+  {
+   "id": "chengdu-qingyi-river-sichuan",
+   "why": "river, not a sight"
+  },
+  {
+   "id": "chengdu-mount-emei",
+   "why": "overnight trip, not feasible in 2 nights"
+  },
+  {
+   "id": "chengdu-xixiang-chi",
+   "why": "on Mount Emei, not feasible"
+  },
+  {
+   "id": "chengdu-jinding",
+   "why": "on Mount Emei, not feasible"
+  },
+  {
+   "id": "chengdu-yueji-xinglong-qingcheng-cured-rib-copper-hot-po",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-grain-stack",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-xianyue-teahouse",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-fields-concord",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-heytea",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-ma-s-kitchen",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-chuan-hsi-pa-tzu-dufu-caotang-branch",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-lai-s-glutinous-rice-balls",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-han-s-steamed-buns",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-damiao-hot-pot-kuanzhai-alley",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-jincheng-impression-hotpot-rainbow-branch",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-shufeng-yuan-hot-pot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-heming-teahouse",
+   "why": "duplicate of Heming teahouse (People's Park)"
+  },
+  {
+   "id": "chengdu-long-sen-yuan",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-chinese-room",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-hes-bbq",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-yinshu-dumplings-noodle-restaurant",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-local-hotpot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-xiaolingkan-chinese-hotpot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-liwaili-shutang-hot-pot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-wumnig-hotpot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-shu-daxia-hotpot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-amazing-hot-pot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-sweet-noodles-dandan-noodles",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-mu-shenghan-lanzhou-beef-noodles",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-zhengxin-chicken-steak",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-sister-zhan-s-noodle",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-zhou-duoduo-spinach-noodles",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-sister-li-s-old-bowl-hotpot",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-dajing-alley-aunt-xiu-s-spicy-hotpot-skewers",
+   "why": "minor or too far for a 2-night trip, not recommended to a first-time visitor"
+  },
+  {
+   "id": "chengdu-chen-mapo-tofu-qinghua-road",
+   "why": "duplicate of Chen Mapo Tofu"
+  },
+  {
+   "id": "chengdu-kuanzhai-alley-2",
+   "why": "duplicate of Kuanzhai Alley"
+  },
+  {
+   "id": "chengdu-sichuan-opera-show",
+   "why": "duplicate of Sichuan opera face-changing show"
+  }
+ ],
+ "notes": [
+  "Panda Base: official site says 55 CNY adult, real-name booking up to 14 days ahead; a separate snippet mentioned 30 CNY from 27 Aug 2026 but I could not confirm it. Check the WeChat account before paying; avoid third-party 'fast-track' offers.",
+  "Wuhou Shrine existing price 60 CNY looks wrong: official ticket page lists 50 CNY adult.",
+  "Dujiangyan Irrigation System existing 90 CNY: Travel China Guide lists 80 CNY; sightseeing bus extra.",
+  "Mount Qingcheng existing 50 CNY: the 2026 front-mountain ticket is 80 CNY (cable car 35 one way/60 return extra).",
+  "Jinsha Site Museum existing 66 CNY: listed at 70 CNY, and it is closed for refurbishment until 30 April 2027; confirm reopening before including it.",
+  "New Century Global Center 100 CNY is probably the water park; the mall is free.",
+  "Leshan Giant Buddha omitted: about a full day with train both ways, not realistic with 2 nights and the panda morning. Dujiangyan, Qingcheng and Sanxingdui are optional, each a day trip.",
+  "Chen Mapo Tofu coordinates are the Donghuamen Street branch; the Michelin flagship is at 10 Qinghua Road.",
+  "No verified price for Kuanzhai Alley, Jinli, Chengdu Museum, Sichuan Museum, Heming teahouse, Qingyang Palace and the Sichuan opera show (reseller prices conflict, US$25.90 on Travel China Guide); prices left null.",
+  "Ralph's Bar and four of the cheap noodle picks have no coordinates found, so the app will leave them out unless coordinates are added."
+ ]
+}

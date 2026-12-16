@@ -1,0 +1,1763 @@
+{
+ "city": "shanghai",
+ "checked": "2026-12-16",
+ "picks": [
+  {
+   "grp": "must",
+   "rank": 1,
+   "match": "shanghai-the-bund",
+   "c": "shanghai",
+   "n": "The Bund",
+   "local": "外滩",
+   "k": "sight",
+   "a": "Huangpu",
+   "ll": [
+    31.23802778,
+    121.48613889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=The_Bund",
+   "y": "A kilometre of 1920s bank and hotel facades on the west bank, facing Lujiazui across the river. Walk it at dusk, then again after dark when both skylines are lit.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free (public promenade)",
+   "cu": null,
+   "src": [
+    "https://english.shanghai.gov.cn/en-Restaurants/20240614/7b5bcc20630c427f9414e72714bece10.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "The Bund",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Bund_2.jpg/500px-The_Bund_2.jpg",
+   "ib": "钉钉"
+  },
+  {
+   "grp": "must",
+   "rank": 2,
+   "match": "shanghai-yu-garden",
+   "c": "shanghai",
+   "n": "Yu Garden and Old City",
+   "local": "豫园",
+   "k": "sight",
+   "a": "Huangpu (Old City)",
+   "ll": [
+    31.22916667,
+    121.4875
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Yu_Garden",
+   "y": "Ming-era garden of rockeries, ponds and pavilions, wedged into the old walled city. Go at opening to beat the tour groups, then eat soup dumplings in the bazaar outside.",
+   "w": "am",
+   "h": 2,
+   "pr": 40,
+   "pc": "CNY",
+   "ps": "https://www.trvlogue.com/en/yu-garden-shanghai-tickets",
+   "pn": "adult entry, April to November (30 CNY December to March; one guide lists 30 for July-August, check on the day)",
+   "cu": null,
+   "src": [
+    "https://www.trvlogue.com/en/shanghai-yu-garden-guide"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Yu Garden",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Shanghai_-_Yu_Garden_-_0035.jpg/500px-Shanghai_-_Yu_Garden_-_0035.jpg",
+   "ib": "Stefan Fussan"
+  },
+  {
+   "grp": "must",
+   "rank": 3,
+   "match": "shanghai-shanghai-tower",
+   "c": "shanghai",
+   "n": "Shanghai Tower observation deck",
+   "local": "上海中心大厦",
+   "k": "view",
+   "a": "Lujiazui, Pudong",
+   "ll": [
+    31.2355,
+    121.501
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Shanghai_Tower",
+   "y": "The 118th-floor deck at 546 m is the highest viewpoint in the city and sits above the Bund and the river bend. Choose a clear late afternoon and stay through sunset.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 180,
+   "pc": "CNY",
+   "ps": "https://uk.trip.com/guide/attraction/shanghai-tower-tickets.html",
+   "pn": "adult standard ticket on site; resellers range about 166-217",
+   "cu": null,
+   "src": [
+    "https://www.trvlogue.com/en/shanghai-tower-observatory-tickets"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shanghai Tower",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/20191114_Shanghai_Tower_%282%29.jpg/500px-20191114_Shanghai_Tower_%282%29.jpg",
+   "ib": "Balon Greyjoy"
+  },
+  {
+   "grp": "must",
+   "rank": 4,
+   "match": "shanghai-oriental-pearl-tower",
+   "c": "shanghai",
+   "n": "Oriental Pearl Tower",
+   "local": "东方明珠广播电视塔",
+   "k": "view",
+   "a": "Lujiazui, Pudong",
+   "ll": [
+    31.241669,
+    121.494717
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Oriental_Pearl_Tower",
+   "y": "The pink sphere tower that defines the Pudong skyline. The glass-floored ring is the draw; the three-sphere ticket adds the upper sphere and the history museum.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 199,
+   "pc": "CNY",
+   "ps": "https://www.wanderinchina.com/nl/destinations/shanghai/skyline-views/",
+   "pn": "standard sightseeing ticket (three-sphere combo is about 299, higher in summer holidays); sources vary",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/guide/attraction/oriental-pearl-tower.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Oriental Pearl Tower",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Oriental_Pearl_Tower_20251126.jpg/500px-Oriental_Pearl_Tower_20251126.jpg",
+   "ib": "Supanut Arunoprayote"
+  },
+  {
+   "grp": "must",
+   "rank": 5,
+   "match": "shanghai-former-french-concession",
+   "c": "shanghai",
+   "n": "Former French Concession: Wukang Road and Anfu Road",
+   "local": "武康路",
+   "k": "sight",
+   "a": "Xuhui",
+   "ll": [
+    31.2045,
+    121.4383
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Wukang_Mansion",
+   "y": "Plane-tree streets of 1920s villas, small cafes and bakeries. Start at the flatiron Wukang Mansion, walk Wukang then Anfu Road, and stop wherever a queue forms.",
+   "w": "am",
+   "h": 3,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free (public streets)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Wukang Mansion",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wukang_Mansion_20251128.jpg/500px-Wukang_Mansion_20251128.jpg",
+   "ib": "Supanut Arunoprayote"
+  },
+  {
+   "grp": "must",
+   "rank": 6,
+   "match": "shanghai-shanghai-museum",
+   "c": "shanghai",
+   "n": "Shanghai Museum (People's Square)",
+   "local": "上海博物馆",
+   "k": "museum",
+   "a": "People's Square, Huangpu",
+   "ll": [
+    31.2301577,
+    121.4709998
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=上海博物馆",
+   "y": "China's best ancient bronzes, ceramics and calligraphy in a round-topped building on People's Square. Free; a special exhibition may need a separate ticket.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250826/3a293fbf5c954b349fb1cd3ca790ca44.html",
+   "pn": "free general admission; walk-in with valid ID since Sept 2025; the current special exhibition is ticketed separately",
+   "cu": null,
+   "src": [
+    "https://english.shanghai.gov.cn/en-EditorsPick-travelinshanghai/20250828/e77b240fab254a3db8fbadec14645a9d.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Shanghai Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Shanghai_Museum_exterior_1.jpg/500px-Shanghai_Museum_exterior_1.jpg",
+   "ib": "Hanjiang 2009 (寒江2009)"
+  },
+  {
+   "grp": "must",
+   "rank": 7,
+   "match": "shanghai-jing-an-temple",
+   "c": "shanghai",
+   "n": "Jing'an Temple",
+   "local": "静安寺",
+   "k": "temple",
+   "a": "Jing'an",
+   "ll": [
+    31.223493,
+    121.445314
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Jing'an_Temple",
+   "y": "A gilded Buddhist temple that sits among malls and towers on West Nanjing Road. A short stop; the contrast with the skyline is the point.",
+   "w": "am",
+   "h": 1,
+   "pr": 50,
+   "pc": "CNY",
+   "ps": "https://chinafortravelers.com/guides/jingan-temple-shanghai/",
+   "pn": "adult gate ticket (about 100 during Spring Festival)",
+   "cu": null,
+   "src": [
+    "https://www.trvlogue.com/en/shanghai-jingan-temple-guide"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Jing'an Temple",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/%E9%9D%99%E5%AE%89%E5%AF%BA%C2%B7%E4%B8%8A%E6%B5%B7%E9%9D%99%E5%AE%89.jpg/500px-%E9%9D%99%E5%AE%89%E5%AF%BA%C2%B7%E4%B8%8A%E6%B5%B7%E9%9D%99%E5%AE%89.jpg",
+   "ib": "Legolas1024"
+  },
+  {
+   "grp": "must",
+   "rank": 8,
+   "match": "shanghai-tianzifang",
+   "c": "shanghai",
+   "n": "Tianzifang",
+   "local": "田子坊",
+   "k": "shop",
+   "a": "Dapuqiao, Huangpu",
+   "ll": [
+    31.210011,
+    121.464668
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Tianzifang",
+   "y": "A maze of shikumen lanes turned into studios, cafes and craft stalls. Crowded by midday; go in the morning and wander without a plan.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free to enter the lanes",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Tianzifang",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Shanghai_Tianzifang_%E4%B8%8A%E6%B5%B7%E7%94%B0%E5%AD%90%E5%9D%8A_-_panoramio.jpg/500px-Shanghai_Tianzifang_%E4%B8%8A%E6%B5%B7%E7%94%B0%E5%AD%90%E5%9D%8A_-_panoramio.jpg",
+   "ib": "lienyuan lee"
+  },
+  {
+   "grp": "must",
+   "rank": 9,
+   "match": "shanghai-xintiandi",
+   "c": "shanghai",
+   "n": "Xintiandi",
+   "local": "新天地",
+   "k": "night",
+   "a": "Huangpu",
+   "ll": [
+    31.2226,
+    121.4701
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Xintiandi",
+   "y": "Restored stone-gate lane houses now full of restaurants and bars; the Shikumen museum and the Party Congress site are a few steps away. Best for dinner.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free (open lanes)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Xintiandi",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Xintiandi5.jpg/500px-Xintiandi5.jpg",
+   "ib": "ヌンヌン"
+  },
+  {
+   "grp": "must",
+   "rank": 10,
+   "match": "shanghai-huangpu-night-cruise",
+   "c": "shanghai",
+   "n": "Huangpu River night cruise",
+   "local": "黄浦江夜游",
+   "k": "exp",
+   "a": "Shiliupu, Huangpu",
+   "ll": [
+    31.2305882,
+    121.4937792
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=十六铺码头",
+   "y": "About an hour on the river past the Bund and Lujiazui when both are lit. Boarding at the Shiliupu pier; pick a departure after sunset.",
+   "w": "night",
+   "h": 1,
+   "pr": 110,
+   "pc": "CNY",
+   "ps": "https://www.247tickets.com/t/huangpu-river-cruise",
+   "pn": "basic night sailing from Shiliupu, adult (listed 110-135 by date); dinner-buffet versions cost more",
+   "cu": null,
+   "src": [
+    "https://www.trip.com/guide/attraction/huangpu-river-cruise.html"
+   ],
+   "trend": null,
+   "book": "Same-day tickets are usually fine; resellers ask for 1 working day ahead (https://www.247tickets.com/t/huangpu-river-cruise)",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "must",
+   "rank": 11,
+   "match": "shanghai-west-bund-riverside",
+   "c": "shanghai",
+   "n": "West Bund riverside and Long Museum",
+   "local": "西岸",
+   "k": "nature",
+   "a": "Xuhui",
+   "ll": [
+    31.1859164,
+    121.4601929
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Long Museum West Bund, Shanghai",
+   "y": "Kilometres of riverside paths past old cranes and former industrial sites, with the Long Museum and West Bund Museum along the way. Go late afternoon and finish at sunset.",
+   "w": "pm",
+   "h": 3,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free to walk (Long Museum entry is separate, about 50-100)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/CONTINUOUS_2012_Coll._Long_Museum_West_Bund_-_Shanghai_-_China_WEB.jpg/500px-CONTINUOUS_2012_Coll._Long_Museum_West_Bund_-_Shanghai_-_China_WEB.jpg",
+   "ib": "Bert van Loo"
+  },
+  {
+   "grp": "must",
+   "rank": 12,
+   "match": "shanghai-zhujiajiao-water-town",
+   "c": "shanghai",
+   "n": "Zhujiajiao Water Town",
+   "local": "朱家角",
+   "k": "gem",
+   "a": "Qingpu",
+   "ll": [
+    31.11277778,
+    121.05027778
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Zhujiajiao",
+   "y": "Canal town of stone bridges and old lanes, about an hour from the centre on metro line 17. Free to enter; pay only for boats and a few sights. Go on a weekday.",
+   "w": "am",
+   "h": 4,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://au.trip.com/guide/attraction/zhujiajiao.html",
+   "pn": "free town entry; boats, food and some sights cost extra",
+   "cu": null,
+   "src": [
+    "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260306/6158fa0655bf4ace8ffca0d788df1cfa.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Zhujiajiao",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/1_zhujiajiao_2023_aerial.jpg/500px-1_zhujiajiao_2023_aerial.jpg",
+   "ib": "Chensiyuan"
+  },
+  {
+   "grp": "must",
+   "rank": 13,
+   "match": "shanghai-power-station-of-art",
+   "c": "shanghai",
+   "n": "Power Station of Art",
+   "local": "上海当代艺术博物馆",
+   "k": "museum",
+   "a": "Huangpu (South Bund)",
+   "ll": [
+    31.2030587,
+    121.4938965
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Power Station of Art, Shanghai",
+   "y": "Contemporary art inside a former power plant with a tall chimney. Free permanent entry; the big exhibitions are often the reason to go.",
+   "w": "pm",
+   "h": 2,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/f3f7d8b68813419ba06863142ffb6bf9.html",
+   "pn": "free general admission; special exhibitions can cost extra (one listing 60)",
+   "cu": null,
+   "src": [
+    "https://english.shanghai.gov.cn/en-CulturalandArtisticExperiences-Videos-WhatsNew/20260611/bfa5459d0f084b9fba7437c7bce833ed.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": "Power Station of Art",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Pavilion_of_the_Future.jpg/500px-Pavilion_of_the_Future.jpg",
+   "ib": "Kimon Berlin"
+  },
+  {
+   "grp": "must",
+   "rank": 14,
+   "match": "shanghai-shanghai-disneyland",
+   "c": "shanghai",
+   "n": "Shanghai Disneyland",
+   "local": "上海迪士尼乐园",
+   "k": "exp",
+   "a": "Pudong",
+   "ll": [
+    31.144,
+    121.657
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Shanghai_Disney_Resort",
+   "y": "Full-day park known for the Tron coaster and the Zootopia land. Arrive at opening and book the date-based ticket early in summer.",
+   "w": "any",
+   "h": 9,
+   "pr": 659,
+   "pc": "CNY",
+   "ps": "https://www.trvlogue.com/en/shanghai-disneyland-ticket-prices-2026",
+   "pn": "one-day adult, mid-peak summer tier (range 475 to 799 by date)",
+   "cu": null,
+   "src": [
+    "https://www.shanghaidisneyresort.com/en/tickets"
+   ],
+   "trend": null,
+   "book": "Pick a dated ticket in advance: https://www.shanghaidisneyresort.com/en/tickets",
+   "wt": "Shanghai Disney Resort",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Shanghai_disneyland_castle.jpg/500px-Shanghai_disneyland_castle.jpg",
+   "ib": "Jeremy Thompson"
+  },
+  {
+   "grp": "must",
+   "rank": 15,
+   "match": "shanghai-jade-buddha-temple",
+   "c": "shanghai",
+   "n": "Jade Buddha Temple",
+   "local": "玉佛禅寺",
+   "k": "temple",
+   "a": "Putuo",
+   "ll": [
+    31.24319167,
+    121.44052778
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Jade_Buddha_Temple",
+   "y": "Active temple with two Burmese jade Buddhas and a vegetarian noodle hall. Quiet before 10:00; the jade Buddha hall is a separate small fee.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/shanghai/jade_temple.htm",
+   "pn": "temple entry per one guide; another says gate is free and only the Jade Buddha hall costs 10; sources conflict",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Jade Buddha Temple",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%282024%29_Mahavira_Hall%2C_Jade_Buddha_Temple%2C_Shanghai_-_img_04.jpg/500px-%282024%29_Mahavira_Hall%2C_Jade_Buddha_Temple%2C_Shanghai_-_img_04.jpg",
+   "ib": "Chainwit."
+  },
+  {
+   "grp": "eat",
+   "rank": 1,
+   "match": "shanghai-lao-zheng-xing",
+   "c": "shanghai",
+   "n": "Lao Zheng Xing",
+   "local": "老正兴",
+   "k": "food",
+   "a": "Fuzhou Road, Huangpu",
+   "ll": [
+    31.2351312,
+    121.4756444
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=老正兴",
+   "y": "Shanghainese house founded in 1862 and holding one Michelin star. Order the braised eel, river shrimp and the classic cold dishes.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 186,
+   "pc": "CNY",
+   "ps": "https://guide.michelin.com/hk/en/shanghai-municipality/shanghai/restaurant/lao-zheng-xing-huangpu",
+   "pn": "typical spend per person per Michelin listing",
+   "cu": "Shanghainese",
+   "src": [
+    "https://guide.michelin.com/hk/en/shanghai-municipality/shanghai/restaurant/lao-zheng-xing-huangpu"
+   ],
+   "trend": null,
+   "book": "Reserve for dinner",
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 2,
+   "match": "shanghai-jia-jia-tang-bao",
+   "c": "shanghai",
+   "n": "Jia Jia Tang Bao",
+   "local": "佳家汤包",
+   "k": "food",
+   "a": "Huanghe Road, Huangpu",
+   "ll": [
+    31.236418,
+    121.4663129
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=佳家汤包 黄河路",
+   "y": "Tiny dumpling shop near People's Square known for crab-roe soup dumplings. Eat standing or on a stool and expect a queue.",
+   "w": "am",
+   "h": 0.7,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/shanghai-dumpling-guide-for-foodies",
+   "pn": "plain pork basket of 12; crab roe about 38, all-crab 99-108",
+   "cu": "xiaolongbao (soup dumplings)",
+   "src": [
+    "https://www.trip.com/blog/shanghai-dumpling-guide-for-foodies"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 3,
+   "match": "shanghai-yang-s-fried-dumplings",
+   "c": "shanghai",
+   "n": "Yang's Fried Dumplings",
+   "local": "小杨生煎",
+   "k": "food",
+   "a": "Ningbo Road, Huangpu",
+   "ll": [
+    31.2411817,
+    121.4792172
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=小杨生煎 黄浦",
+   "y": "Chain that made shengjian bao a city icon: pork buns pan-fried with crisp bottoms and a soup centre. Bite a corner first.",
+   "w": "am",
+   "h": 0.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "shengjian bao (pan-fried buns)",
+   "src": [
+    "https://www.trip.com/blog/shanghai-dumpling-guide-for-foodies"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 4,
+   "match": "shanghai-da-hu-chun",
+   "c": "shanghai",
+   "n": "Da Hu Chun",
+   "local": "大壶春",
+   "k": "food",
+   "a": "Middle Sichuan Road, Huangpu",
+   "ll": [
+    31.2367029,
+    121.4847725
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=大壶春 四川中路",
+   "y": "Old shop that fries its shengjian in big pans to order, with a fluffier dough than most. A Michelin Bib Gourmand pick.",
+   "w": "am",
+   "h": 0.5,
+   "pr": 12,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/shanghai-dumpling-guide-for-foodies",
+   "pn": "one liang (four buns)",
+   "cu": "shengjian bao",
+   "src": [
+    "https://english.shanghai.gov.cn/en-Restaurants/20240614/7b5bcc20630c427f9414e72714bece10.html"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 5,
+   "match": "shanghai-yunhe-noodle",
+   "c": "shanghai",
+   "n": "Yunhe Noodle",
+   "local": "云和面馆",
+   "k": "food",
+   "a": "Changle Road, Huangpu",
+   "ll": [
+    31.2232129,
+    121.4579047
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=云和面馆 黄浦",
+   "y": "Neighbourhood noodle shop on Michelin's Bib Gourmand list, serving Shanghainese noodle soups and toppings.",
+   "w": "any",
+   "h": 0.7,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Shanghainese noodles",
+   "src": [
+    "https://guide.michelin.com/ae-az/en/shanghai-municipality/shanghai/restaurant/yunhe-noodle-huangpu"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 6,
+   "match": "shanghai-nanxiang-steamed-bun",
+   "c": "shanghai",
+   "n": "Nanxiang Steamed Bun Restaurant (Yu Garden)",
+   "local": "南翔馒头店",
+   "k": "food",
+   "a": "Yu Garden, Huangpu",
+   "ll": [
+    31.2285341,
+    121.4871017
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=南翔馒头店 豫园路",
+   "y": "The house that gave soup dumplings their name, beside the Yu Garden zigzag bridge. Queue at the takeout window or sit upstairs.",
+   "w": "any",
+   "h": 1,
+   "pr": 40,
+   "pc": "CNY",
+   "ps": "https://www.trip.com/blog/shanghai-dumpling-guide-for-foodies",
+   "pn": "per basket, from about 40 up to 72",
+   "cu": "xiaolongbao",
+   "src": [
+    "https://www.trip.com/blog/shanghai-dumpling-guide-for-foodies"
+   ],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 7,
+   "match": "shanghai-lan-xin",
+   "c": "shanghai",
+   "n": "Lan Xin",
+   "local": "兰心餐厅",
+   "k": "food",
+   "a": "Jinxian Road, Jing'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "Small Shanghainese restaurant on Jinxian Road with a Michelin Bib Gourmand for good-value local dishes.",
+   "w": "eve",
+   "h": 1.2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Shanghainese",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 8,
+   "match": "shanghai-xin-rong-ji",
+   "c": "shanghai",
+   "n": "Xin Rong Ji (West Nanjing Road)",
+   "local": "新荣记",
+   "k": "food",
+   "a": "West Nanjing Road, Jing'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "Taizhou-style seafood with a Michelin star; worth it for the yellow croaker and the set of cold seafood.",
+   "w": "eve",
+   "h": 1.2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Taizhou seafood",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 9,
+   "match": "shanghai-a-niang-scallion-noodles",
+   "c": "shanghai",
+   "n": "A Niang Scallion Noodles",
+   "local": "阿娘黄鱼面",
+   "k": "food",
+   "a": "Huangpu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Tiny shop for scallion-oil noodles and yellow croaker noodle soup; a cheap local lunch.",
+   "w": "any",
+   "h": 1.2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Shanghainese noodles",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 10,
+   "match": "shanghai-fu-1088",
+   "c": "shanghai",
+   "n": "Fu 1088",
+   "local": "福1088",
+   "k": "food",
+   "a": "Changning",
+   "ll": null,
+   "llsrc": null,
+   "y": "Shanghainese in a 1930s villa, good for braised pork and drunken chicken in a quiet room.",
+   "w": "eve",
+   "h": 1.2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Shanghainese",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 11,
+   "match": "shanghai-yong-fu",
+   "c": "shanghai",
+   "n": "Yong Fu",
+   "local": "甬府",
+   "k": "food",
+   "a": "Maoming Nan Lu, Huangpu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Ningbo seafood in the Cathay Building at Jin Jiang Hotel; Michelin-starred.",
+   "w": "eve",
+   "h": 1.2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Ningbo seafood",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "eat",
+   "rank": 12,
+   "match": "shanghai-lost-heaven",
+   "c": "shanghai",
+   "n": "Lost Heaven",
+   "local": "花马天堂",
+   "k": "food",
+   "a": "Huangpu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Yunnan dishes in a lantern-lit house near the Bund; a change from Shanghainese food.",
+   "w": "eve",
+   "h": 1.2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": "Yunnan",
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 1,
+   "match": "shanghai-the-bund-night-walk",
+   "c": "shanghai",
+   "n": "The Bund at night",
+   "local": "外滩夜景",
+   "k": "night",
+   "a": "Zhongshan Dong Yi Lu",
+   "ll": [
+    31.23802778,
+    121.48613889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=The_Bund",
+   "y": "Free riverside promenade facing the lit Lujiazui towers. Go after 20:00 when the crowds thin a little.",
+   "w": "night",
+   "h": 1,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 2,
+   "match": "shanghai-the-jazz-bar-fairmont-peace-hotel",
+   "c": "shanghai",
+   "n": "The Jazz Bar, Fairmont Peace Hotel",
+   "local": "和平饭店爵士吧",
+   "k": "night",
+   "a": "The Bund",
+   "ll": [
+    31.24108333,
+    121.48458333
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Peace_Hotel",
+   "y": "Art deco hotel bar with a resident jazz band for decades. Arrive early for a seat.",
+   "w": "night",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 3,
+   "match": "shanghai-era-acrobatics-show",
+   "c": "shanghai",
+   "n": "ERA Intersection of Time acrobatic show",
+   "local": "时空之旅",
+   "k": "night",
+   "a": "Shanghai Circus World, Jing'an",
+   "ll": [
+    31.2818029,
+    121.4473012
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=上海马戏城",
+   "y": "Acrobatic show at Shanghai Circus World with motorbikes in a steel sphere. Evening show at 19:30.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 380,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/era-intersection-of-time-acrobatic-show-booking.htm",
+   "pn": "cheapest adult seat (tiers 380 and 580)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 4,
+   "match": "shanghai-jin-mao-tower-observation-deck",
+   "c": "shanghai",
+   "n": "Jin Mao Tower 88th floor",
+   "local": "金茂大厦",
+   "k": "view",
+   "a": "Lujiazui, Pudong",
+   "ll": [
+    31.23722222,
+    121.50138889
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Jin_Mao_Tower",
+   "y": "88th-floor deck in the Art Deco tower; a cheaper alternative to Shanghai Tower for the night view.",
+   "w": "eve",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Jin Mao Tower",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Jin_Mao_Tower_Pudong_21860-Shanghai_%2832939744091%29.jpg/500px-Jin_Mao_Tower_Pudong_21860-Shanghai_%2832939744091%29.jpg",
+   "ib": "xiquinhosilva"
+  },
+  {
+   "grp": "night",
+   "rank": 5,
+   "match": "shanghai-pony-up",
+   "c": "shanghai",
+   "n": "Pony Up",
+   "local": "Pony Up",
+   "k": "night",
+   "a": "Shaanxi Nan Lu / Jinxian Lu",
+   "ll": null,
+   "llsrc": null,
+   "y": "Cocktail bar on Asia's 50 Best Bars 2026 list at 19, the highest Shanghai entry.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "night",
+   "rank": 6,
+   "match": "shanghai-flair-rooftop",
+   "c": "shanghai",
+   "n": "Flair Rooftop",
+   "local": "Flair 酒吧",
+   "k": "night",
+   "a": "Pudong",
+   "ll": null,
+   "llsrc": null,
+   "y": "Ritz-Carlton rooftop terrace level with the Oriental Pearl Tower.",
+   "w": "night",
+   "h": 1.5,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 1,
+   "match": "shanghai-shanghai-propaganda-poster-art-centre-ppac",
+   "c": "shanghai",
+   "n": "Shanghai Propaganda Poster Art Centre",
+   "local": "上海宣传画艺术中心",
+   "k": "museum",
+   "a": "Changning (Yan'an West Road)",
+   "ll": [
+    31.2173452,
+    121.4293519
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Propaganda_Poster_Art_Centre",
+   "y": "Private collection of posters from the 1950s to 1970s. Small, quick, and unusual. Check the current address: it moved to Yan'an West Road.",
+   "w": "any",
+   "h": 1,
+   "pr": 25,
+   "pc": "CNY",
+   "ps": "https://uk.trip.com/guide/china/shanghai-propaganda-poster-art-centre.html",
+   "pn": "adult entry",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Propaganda Poster Art Centre",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/China-Shanghai_-_Propaganda_Poster_Art_Centre_%282024%29_-_img_05.jpg/500px-China-Shanghai_-_Propaganda_Poster_Art_Centre_%282024%29_-_img_05.jpg",
+   "ib": "Chainwit."
+  },
+  {
+   "grp": "gem",
+   "rank": 2,
+   "match": "shanghai-m50-art-district",
+   "c": "shanghai",
+   "n": "M50 Art District",
+   "local": "M50创意园",
+   "k": "gem",
+   "a": "Putuo (Moganshan Road)",
+   "ll": [
+    31.249872,
+    121.4446618
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=M50 Moganshan Road Putuo Shanghai",
+   "y": "Former textile mills turned into galleries and studios, with street art on the walls. Go on a weekday afternoon.",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 3,
+   "match": "shanghai-jewish-refugees-museum",
+   "c": "shanghai",
+   "n": "Shanghai Jewish Refugees Museum",
+   "local": "上海犹太难民纪念馆",
+   "k": "museum",
+   "a": "Hongkou",
+   "ll": [
+    31.254352,
+    121.509196
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Shanghai_Jewish_Refugees_Museum",
+   "y": "Ohel Moishe synagogue and the lanes of the wartime Jewish refuge. Check for renovation closures before going.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 20,
+   "pc": "CNY",
+   "ps": "https://chinaexplorertour.com/2025/blog/shanghai-jewish-refugees-museum-hours-tickets-tips-visit-guide/",
+   "pn": "general admission",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Shanghai Jewish Refugees Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Shanghai_Jewish_Refugees_Museum_courtyard.jpg/500px-Shanghai_Jewish_Refugees_Museum_courtyard.jpg",
+   "ib": "Difference engine"
+  },
+  {
+   "grp": "gem",
+   "rank": 4,
+   "match": "shanghai-duolun-road",
+   "c": "shanghai",
+   "n": "Duolun Road Cultural Street",
+   "local": "多伦路",
+   "k": "gem",
+   "a": "Hongkou",
+   "ll": [
+    31.262,
+    121.4823
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Duolun_Road",
+   "y": "Short pedestrian street of 1920s-30s houses, old bookshops and antique stalls tied to Lu Xun.",
+   "w": "pm",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free (public street)",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Duolun Road",
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "gem",
+   "rank": 5,
+   "match": "shanghai-shanghai-natural-history-museum",
+   "c": "shanghai",
+   "n": "Shanghai Natural History Museum",
+   "local": "上海自然博物馆",
+   "k": "museum",
+   "a": "Jing'an",
+   "ll": [
+    31.23694444,
+    121.45833333
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Shanghai_Natural_History_Museum",
+   "y": "Large museum with a spiral building; dinosaurs and a life-origins gallery. Closed Mondays.",
+   "w": "am",
+   "h": 2.5,
+   "pr": 30,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/shanghai/natural-history-museum.htm",
+   "pn": "adult entry",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": "Book online ahead: https://us.trip.com/things-to-do/detail/100893974/",
+   "wt": "Shanghai Natural History Museum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Shanghai_%28December_5%2C_2015%29_-_07.jpg/500px-Shanghai_%28December_5%2C_2015%29_-_07.jpg",
+   "ib": "Another Believer"
+  },
+  {
+   "grp": "gem",
+   "rank": 6,
+   "match": "shanghai-longhua-temple",
+   "c": "shanghai",
+   "n": "Longhua Temple",
+   "local": "龙华寺",
+   "k": "temple",
+   "a": "Xuhui",
+   "ll": [
+    31.172658,
+    121.451261
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Longhua_Temple",
+   "y": "Shanghai's biggest temple complex, with a 7-storey pagoda. Fewer visitors than Jing'an.",
+   "w": "am",
+   "h": 1.5,
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://chinaexplorertour.com/2025/blog/shanghai-longhua-temple-tickets-hours-tips-visitor-guide/",
+   "pn": "main halls",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Longhua Temple",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Longhuasi.JPG/500px-Longhuasi.JPG",
+   "ib": "Fayhoo"
+  },
+  {
+   "grp": "shop",
+   "rank": 1,
+   "match": "shanghai-nanjing-road",
+   "c": "shanghai",
+   "n": "Nanjing Road (East)",
+   "local": "南京东路",
+   "k": "shop",
+   "a": "Huangpu",
+   "ll": [
+    31.23472222,
+    121.47444444
+   ],
+   "llsrc": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Nanjing_Road",
+   "y": "Neon pedestrian street from People's Square to the Bund with old department stores. Best after dark.",
+   "w": "eve",
+   "h": 1.5,
+   "pr": 0,
+   "pc": "CNY",
+   "ps": null,
+   "pn": "free",
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": "Nanjing Road",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/East_Nanjing_Road_2020_%2850361842166%29.jpg/500px-East_Nanjing_Road_2020_%2850361842166%29.jpg",
+   "ib": "Melvin Loi"
+  },
+  {
+   "grp": "shop",
+   "rank": 2,
+   "match": "shanghai-south-bund-fabric-market",
+   "c": "shanghai",
+   "n": "South Bund Fabric Market",
+   "local": "南外滩轻纺面料市场",
+   "k": "shop",
+   "a": "Old Town",
+   "ll": [
+    31.213775,
+    121.4951937
+   ],
+   "llsrc": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=南外滩轻纺面料市场",
+   "y": "Fabric stalls with tailors who make suits, shirts and qipao to measure in a few days; quality varies, so check samples.",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 3,
+   "match": "shanghai-qipu-road-clothing-market",
+   "c": "shanghai",
+   "n": "Qipu Road Clothing Market",
+   "local": "七浦路服装市场",
+   "k": "shop",
+   "a": "Hongkou",
+   "ll": null,
+   "llsrc": null,
+   "y": "Multi-storey wholesale-style stalls; bargain hard.",
+   "w": "pm",
+   "h": 2,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "shop",
+   "rank": 4,
+   "match": "shanghai-starbucks-reserve-roastery",
+   "c": "shanghai",
+   "n": "Starbucks Reserve Roastery",
+   "local": "星巴克臻选上海烘焙工坊",
+   "k": "shop",
+   "a": "Jing'an",
+   "ll": null,
+   "llsrc": null,
+   "y": "One of the world's largest Starbucks roasteries.",
+   "w": "any",
+   "h": 1,
+   "pr": null,
+   "pc": null,
+   "ps": null,
+   "pn": null,
+   "cu": null,
+   "src": [],
+   "trend": null,
+   "book": null,
+   "wt": null,
+   "img": null,
+   "ib": null
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-shanghai-world-financial-center",
+   "pr": 180,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/shanghai/financial-center.htm",
+   "pn": "adult combo for the 94th, 97th and 100th floors (94th floor alone is 120)"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-shanghai-ocean-aquarium",
+   "pr": 160,
+   "pc": "CNY",
+   "ps": "https://www.travelchinaguide.com/attraction/shanghai/ocean-aquarium.htm",
+   "pn": "adult entry"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-long-museum-west-bund",
+   "pr": 100,
+   "pc": "CNY",
+   "ps": "https://travelchinaguide.com/attraction/shanghai/long-museum.htm",
+   "pn": "CNY 50 or 100 depending on the exhibition; some exhibitions are free"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-shanghai-museum-east",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://hk.trip.com/guide/en/shanghai+museum.html",
+   "pn": "free permanent galleries, scan ID at turnstile"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-longhua-temple",
+   "pr": 10,
+   "pc": "CNY",
+   "ps": "https://chinaexplorertour.com/2025/blog/shanghai-longhua-temple-tickets-hours-tips-visitor-guide/",
+   "pn": "main halls; grounds free"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-shanghai-science-and-technology-museum",
+   "pr": 45,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/shanghai-science-and-technology-museum-guide/",
+   "pn": "adult basic ticket; theatres extra"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-chenshan-botanical-garden",
+   "pr": 60,
+   "pc": "CNY",
+   "ps": "https://www.eastchinatrip.com/?p=229817",
+   "pn": "full-price adult"
+  },
+  {
+   "grp": "price",
+   "rank": null,
+   "match": "shanghai-shanghai-museum",
+   "pr": 0,
+   "pc": "CNY",
+   "ps": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250826/3a293fbf5c954b349fb1cd3ca790ca44.html",
+   "pn": "free general admission"
+  }
+ ],
+ "drop": [
+  {
+   "id": "shanghai-xitang-ancient-town-scenic-area",
+   "why": "In Zhejiang, not Shanghai; too far for a day trip from this itinerary"
+  },
+  {
+   "id": "shanghai-red-town",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-laszlo-hudec-memorial-hall",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-happiness-alley",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-new-town-central-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-cloud-nine-shopping-center",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-dongping-national-forest-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-former-site-of-the-provisional-government-of-the",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-museum-of-arts-and-crafts",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-k11-sky-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-zhou-enlai-s-former-residence",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-sun-yat-sen-s-former-residence",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-soong-ching-ling-s-former-residence",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-guangqi-park-and-memorial-hall",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-st-ignatius-cathedral",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-former-site-of-pathe",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-film-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-longhua-martyrs-cemetery",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-west-bund-art-center",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-center-of-photography",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-botanical-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-guilin-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-kangjian-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-jinjiang-amusement-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-iapm-mall",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-postal-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-lu-xun-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-north-bund-and-shikumen-houses",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-tianchan-beijing-opera-center-and-yifu-theater",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-holy-trinity-church-anglican",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-fuyou-road-mosque",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-grand-opera-palace",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-moca-shanghai",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-history-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-old-city-wall",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-jiu-qu-qiao-bridge",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-dongjiadu-cathedral",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-chenxiang-ge-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-baiyun-guan-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-xiaotayuan-mosque",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-wenmiao-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-expo-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-maglev-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-pudong-mosque",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-oriental-art-center",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-wild-animal-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-yuan-dynasty-sluice-gate-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-zhenru-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-changfeng-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-national-anthem-gallery",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-gongqing-forest-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-railway-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-qing-dynasty-post-office",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-the-yuanjin-monastery",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-the-town-god-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-fangsheng-bridge",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-songjiang-mosque",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-fangta-pagoda",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-huzhu-pagoda",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-zuibai-pond-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-thames-town",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-guangfulin-cultural-relics-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-yuncaitang-spa",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-aerospace-enthusiast-s-center",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-metro-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-songhu-memorial-hall-for-the-war-of-res",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-gucun-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-auto-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-guyi-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-nanxiang-old-town",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-confucius-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-huilongtan-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-jiading-museum",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-qiuxia-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-fahua-pagoda",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-international-circuit",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-grand-view-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-donglin-temple",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-fengjing-ancient-town",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-ten-thousand-buddha-pavilion",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-former-residence-of-chairman-mao-tse-tung",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-jing-an-sculpture-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-exhibition-centre",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-centre",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-eastern-quarter",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-mao-dun-residence-lizhi-college",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-grand-theatre",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-plaza-66",
+   "why": "Generic skyscraper mall entry"
+  },
+  {
+   "id": "shanghai-shanghai-grandmother-restaurant",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-majestic-theatre",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-moore-memorial-church",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-library",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-greenhouse-garden",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-songcheng-show-park",
+   "why": "Show park, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-film-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-taste-of-china-immersive-chinese-restaurant",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-jiangwan-stadium",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-circus-world",
+   "why": "Duplicate of the ERA show entry"
+  },
+  {
+   "id": "shanghai-shanghai-happy-valley",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-shanghai-haichang-ocean-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-people-s-park",
+   "why": "Minor or suburban sight, not a first-timer pick"
+  },
+  {
+   "id": "shanghai-da-hu-chun-middle-sichuan-road",
+   "why": "Duplicate of the hand-picked Da Hu Chun"
+  },
+  {
+   "id": "shanghai-nanxiang-steamed-bun-restaurant",
+   "why": "Duplicate of the hand-picked Nanxiang Steamed Bun"
+  },
+  {
+   "id": "shanghai-tianzifang-lanes",
+   "why": "Duplicate of Tianzifang"
+  },
+  {
+   "id": "shanghai-the-bund-promenade-at-dusk",
+   "why": "Duplicate of The Bund night walk"
+  }
+ ],
+ "notes": [
+  "Many eat/night/shop picks have ll = null because Nominatim returned nothing or errors for them (Lan Xin, Xin Rong Ji, A Niang, Fu 1088, Yong Fu, Lost Heaven, Pony Up, Flair, Qipu Road, Starbucks Reserve); they need coordinates from the official page or a retry.",
+  "Prices for Yang's, Yunhe, Lan Xin, Xin Rong Ji and the bars are null: no page gave a CNY figure (Michelin only shows price symbols).",
+  "Shanghai Aquarium: file says 120 CNY but travelchinaguide lists 160 for adults.",
+  "Shanghai World Financial Center 180 is the combo for floors 94, 97 and 100; 94th floor alone is 120.",
+  "Yu Garden: sources give 40 April-November and 30 December-March; one says 30 in July-August. 40 used for the summer trip.",
+  "Jade Buddha Temple: one guide says 20 for the temple, another says the gate is free and only the Jade Buddha hall is 10-20; 20 used, confirm on arrival.",
+  "Shanghai Disneyland: 659 is the mid-peak summer tier; the real price depends on the date (475 to 799).",
+  "Da Hu Chun 12 is one liang (four buns); the file's earlier 22 CNY for the sweep entry was not confirmed on a page.",
+  "Propaganda Poster Art Centre has moved from Huashan Road to Yan'an West Road per Trip.com; the Wikipedia coordinates may be the old location.",
+  "Price fixes: only 8 important unpriced existing places could be confirmed from a page; the 15 target was not reached.",
+  "Lan Xin hand entry exists only as the Jinxian Road branch; the Baiyulan branch OSM coordinates were not used.",
+  "Nanxiang Steamed Bun coordinates come from an OSM hit labelled Yuyuan (Yu Garden area) road; they sit at the Yu Garden bazaar."
+ ]
+}

@@ -393,3 +393,12 @@ everything pending".
   pins and the Wikipedia sights fade and lose their labels (a dimmed pin shrinks to a dot), and come back on hover.
 - Explore: a viewpoint inside a park whose pass covers it (Tianzi Mountain, Golden Whip Stream…) shows "In its park's ticket, ¥239"
   and is not counted again when saved (`pinc`).
+- The editors' lists are in for all nine trip cities (tools/guide/curate/*.json, researched from official sites, Michelin,
+  Time Out, japan-guide, travelchinaguide, chinahighlights, Trip.com and recent guides; no Instagram or TikTok pages):
+  15 must-sees, 12 places to eat (at least four cheap), 6 for the night, 6 lesser-known and 4 for shopping per city, each
+  with why, best time, how long, price, page and date. Filler leaves the lists: Beijing 201, Chongqing 164, Shanghai 105,
+  Chengdu 78, Shenzhen 61, Xi'an 60, Osaka·Kyoto 49, Tokyo 32, Zhangjiajie 26 (still found by search).
+- Best rows show the price read on a page ("¥40", "¥186 a person", "Free") and say "Cheap / Mid-price / Pricey" where only
+  a level is known (a lone "¥" read as a broken price). A place card shows its name in Chinese or Japanese when known.
+- Phone: the header had no way to search (the pill is desktop only); a round search button now sits with the others, and
+  Install became icon-only so the trip's name keeps its room.
