@@ -457,3 +457,5 @@ everything pending".
 - Day timeline, train ticket on a phone: "Choose the t…" and "Shinkansen · reserve…" were cut. The placeholder is now
   "Pick a train" and the ticket's status line may take two lines in the timeline.
 - Checked, not a problem: the phone header buttons draw at 36 px but already take a 44 px touch area (`pointer:coarse` rule).
+- Siji Minfu's note is about queues ("Branches queue 1-2 h at peak…"), not booking: the place card heads it "Queues" instead
+  of "Book ahead", and it no longer makes a "Book …" to-do.

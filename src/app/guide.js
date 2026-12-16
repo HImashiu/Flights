@@ -76,7 +76,7 @@ function gBest(c,L){const hand=p=>p.sw?1:0,top=(ps,n)=>ps.map((p,i)=>[p,i]).sort
 const gNoUrl=s=>String(s||'').replace(/\s*\(?(?:see\s+)?https?:\/\/\S+\)?/g,'').replace(/[.;,\s]+$/,'');
 // a place that sells out: how far ahead to book, and the official page; nothing when the editors found no need
 function gBook(p){const t=String(p.bkn||'');if(!t||/^(not|no)\b/i.test(t))return '';const u=(t.match(/https?:\/\/[^\s),]+/)||[])[0];
-  return `<p class="dpord"><b>Book ahead</b> ${esc(gNoUrl(t))}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(gHost(u))}</a>`:''}</p>`}
+  return `<p class="dpord"><b>${/^\w+ queue/i.test(t)?'Queues':'Book ahead'}</b> ${esc(gNoUrl(t))}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(gHost(u))}</a>`:''}</p>`}
 // a row's price: what was read on a page (in its own money), else the price tier
 const gRowPrice=p=>{const q=dPrice(p);return q&&q.src!==undefined&&!q.inc?dPriceTxt(q):q&&q.inc?'in the park ticket':p.p?['','Cheap','Mid-price','Pricey'][p.p]||'':''};
 function gBestRow(p,k){const on=gIn(p),n=p.k==='hotel'?gNight(p):null,meta=[p.k==='food'?p.cu||'Food':p.k==='shop'?(p.rl==='cheap'?'Cheap':'Best store'):p.k==='hotel'?gStayTag(p).split(' · ')[0]:(GK[p.k]||['Place'])[0],
@@ -185,7 +185,7 @@ function gClosed(p){if(!p)return [];if(p._cd)return p._cd;const t=[p.y,p.pn,p.bk
 // ("exactly 7 days ahead", "up to 14 days ahead", "3-5 days ahead" -> the earliest, "2-4 weeks ahead"), the hour it opens, and
 // Ghibli's "on the 10th for the following month". No number in the note, no date: the to-do says only what the note says.
 const GNUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,fourteen:14,a:1};
-function gBookBy(p){const b=gNoUrl(p&&p.bkn||'').trim();if(!b||/^(not required|no |optional|buy (entry )?on site|same-day|pagoda climb)/i.test(b)||/no advance booking|on site only/i.test(b))return null;
+function gBookBy(p){const b=gNoUrl(p&&p.bkn||'').trim();if(!b||/^(not required|no |optional|buy (entry )?on site|same-day|pagoda climb)/i.test(b)||/no advance booking|on site only|^\w+ queue/i.test(b))return null;
   const t=b.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|fourteen|a)\b(?=[\s-]+(days?|weeks?)\b)/g,m=>GNUM[m]);let days=null;
   for(const m of t.matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?\s*(day|week)s?\s+(ahead|before|out)/g)){const n=+(m[2]||m[1])*(m[3]==='week'?7:1);if(days==null||n>days)days=n}
   if(days==null&&/a week or more ahead/.test(t))days=7;
