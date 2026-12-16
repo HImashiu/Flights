@@ -369,3 +369,8 @@ everything pending".
   dark edge, pale grey lines (Hibiya's silver) deepened by `lineInk`; each ride carries a badge with its line and minutes ("Ginza · 5 min"),
   allowed on its own line (route samples are marked `.rt`, `freeOn` ignores them) or just beside a short one; a station that a stop of the
   day already names (Akihabara) gets no second label.
+- Day route, transit-map pass (16 Dec): rides are a 6 px band in the line's colour on a white edge with a soft shadow; walks are
+  round slate dots ringed in white; a taxi is a plain band in the day's colour. Each ride carries a badge with the line's own
+  letter or number in its colour (G, H, 2…; dark text on pale lines) and its minutes; walks to and from stations carry theirs.
+  Station names sit in small pills beside white rings. Under a route the base map's street outlines and railways soften
+  (`metroQuiet`). A newly opened day draws its rides in (`.droute.rin`, start time kept in `MAP.rt0` so redraws carry on).

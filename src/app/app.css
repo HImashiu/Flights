@@ -1258,7 +1258,16 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .tear:hover{scale:1.1}.tear:active{scale:.94}
 .rpill{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:var(--r-pill);padding:3px 9px 3px 7px;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--ink-2);box-shadow:var(--sh-1);white-space:nowrap;z-index:3;pointer-events:none}
 /* the way in from the airport: the pill on its line opens the choice */
-.rpill .rlc{flex:none;width:8px;height:8px;border-radius:var(--r-pill);background:var(--lc)}.rpill.rst{color:var(--ink);padding:2px 8px;font-weight:var(--fw-semibold)}
+/* a day's route, as a transit map draws it: badges on the route (line letter in its colour, minutes), station names beside their rings */
+.rbad{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 3px;box-sizing:border-box;background:var(--bg);border-radius:var(--r-pill);box-shadow:var(--sh-1);font-size:var(--fs-12);font-weight:var(--fw-bold);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;z-index:3;pointer-events:none}
+.rbad>svg{margin-left:5px;color:var(--ink-2)}
+.rln{min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:var(--r-sm);background:var(--lc);color:var(--lt);font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center}
+.rstn{position:absolute;transform:translate(0,-50%);padding:2px 7px;background:var(--bg);border-radius:var(--r-pill);box-shadow:var(--sh-1);font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--ink);white-space:nowrap;z-index:3;pointer-events:none}
+.rstn.l{transform:translate(-100%,-50%)}.rstn.b,.rstn.t{transform:translate(-50%,-50%)}
+/* a newly opened day draws its rides in and fades its walks and stations up (--rd keeps the place across redraws) */
+.droute.rin .rsolid{stroke-dasharray:1;stroke-dashoffset:1;animation:rdraw var(--dur-4) var(--ease) var(--rd) forwards}
+.droute.rin .rdots,.droute.rin circle{opacity:0;animation:rfade var(--dur-3) var(--ease) calc(var(--rd) + var(--dur-2)) forwards}
+@keyframes rdraw{to{stroke-dashoffset:0}}@keyframes rfade{to{opacity:1}}
 .rpill.gipill{pointer-events:auto;cursor:pointer;color:var(--accent-ink)}.rpill.gipill:hover{background:var(--bg-muted)}
 .ipin.tipx{border-radius:50%;border:0;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 1px 5px rgba(16,24,40,.28)}
 /* sights around, when zoomed into a city */
