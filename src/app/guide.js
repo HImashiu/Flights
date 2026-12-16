@@ -72,6 +72,11 @@ function gBest(c,L){const hand=p=>p.sw?1:0,top=(ps,n)=>ps.map((p,i)=>[p,i]).sort
     ['shop','Shopping',top(L.rstores.filter(p=>p.rl==='best')).concat(top(L.rstores.filter(p=>p.rl==='cheap'),2)),L.rstores.length+L.shop.length],
     ['stay','Where to stay',L.stay.slice(0,3),L.stay.length]];
   return S.filter(s=>s[2].length)}
+// the editors' notes carry their sources as bare links: the text reads without them
+const gNoUrl=s=>String(s||'').replace(/\s*\(?(?:see\s+)?https?:\/\/\S+\)?/g,'').replace(/[.;,\s]+$/,'');
+// a place that sells out: how far ahead to book, and the official page; nothing when the editors found no need
+function gBook(p){const t=String(p.bkn||'');if(!t||/^(not|no)\b/i.test(t))return '';const u=(t.match(/https?:\/\/[^\s),]+/)||[])[0];
+  return `<p class="dpord"><b>Book ahead</b> ${esc(gNoUrl(t))}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(gHost(u))}</a>`:''}</p>`}
 // a row's price: what was read on a page (in its own money), else the price tier
 const gRowPrice=p=>{const q=dPrice(p);return q&&q.src!==undefined&&!q.inc?dPriceTxt(q):q&&q.inc?'in the park ticket':p.p?['','Cheap','Mid-price','Pricey'][p.p]||'':''};
 function gBestRow(p,k){const on=gIn(p),n=p.k==='hotel'?gNight(p):null,meta=[p.k==='food'?p.cu||'Food':p.k==='shop'?(p.rl==='cheap'?'Cheap':'Best store'):p.k==='hotel'?gStayTag(p).split(' · ')[0]:(GK[p.k]||['Place'])[0],
@@ -150,7 +155,7 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
   if(k==='p'){const p=GD.P[id];if(!p)return '';const on=gIn(p),t=exNear(gLL(p))||exNear(gLL(p),400);const cv=dImg(p),ph=dGal([...(cv?[{u:gImg(cv,960)||cv,w:p.iw||4,h:p.ih||3,cv:1,by:cv===p.img?p.ib:'',dish:cv===p.img&&p.io==='dish'}]:[]),...(p.g||[]).filter(g=>!cv||gBase(g.u)!==gBase(cv))]);
     return `<div class="xpl">${back}<h3>${esc(p.n)}</h3>
       ${ph.length?`<div class="xgal">${ph.map((g,i)=>`<figure style="--ar:${g.w}/${g.h}"><img src="${esc(g.u)}" alt="" ${i?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">${exBy(g.by)||g.jul||g.dish?`<figcaption>${esc([g.dish?'The dish, not this place':'',exBy(g.by),g.jul?'summer photo':''].filter(Boolean).join(' · '))}</figcaption>`:''}${g.cv?'':`<button class="gcov" data-act="dcover" data-g="${p.id}" data-u="${esc(g.u.replace(/\/\d+px-/,'/500px-'))}">Use as cover</button>`}</figure>`).join('')}${p.g||!p.wt?'':'<figure class="xgw" style="--ar:3/4"></figure>'}</div>`:`<div class="gbig">${gPh(p)}</div>`}
-      <p>${esc(p.y)}</p>${p.o?`<p class="dpord"><b>${p.k==='food'?'Order':p.k==='shop'?'Prices':'Do'}</b> ${esc(p.o)}</p>`:''}${dpWalk(p)}
+      <p>${esc(p.y)}</p>${p.o?`<p class="dpord"><b>${p.k==='food'?'Order':p.k==='shop'?'Prices':'Do'}</b> ${esc(p.o)}</p>`:''}${gBook(p)}${p.tr?`<p class="dpord"><b>Popular online</b> ${esc(gNoUrl(p.tr))}</p>`:''}${dpWalk(p)}
       <div class="xtags"><span style="color:${GKC[p.k]}">${ic(GK[p.k][1],12,2.4)} ${esc(GK[p.k][0])}</span>${p.a?`<span>${ic('pin',12,2.2)} ${esc(p.a)}</span>`:''}${p.zh||p.lo?`<span lang="${(GD.C[p.c]||{}).co==='Japan'?'ja':'zh'}">${esc(p.zh||p.lo)}</span>`:''}${p.tier?`<span>${esc(p.tier[0].toUpperCase()+p.tier.slice(1))}</span>`:''}${p.cu?`<span>${esc(p.cu)}</span>`:''}${p.km?`<span>${ic('walk',12,2.2)} ${p.km} km</span>`:''}${p.aw?`<span>${esc(p.aw)}</span>`:''}${p.bk?`<span>${esc(p.bk.charAt(0).toUpperCase()+p.bk.slice(1))}</span>`:''}${p.sub&&p.k==='food'?`<span>Known for ${esc(p.sub)}</span>`:''}${p.w&&p.w!=='any'?`<span>Best: ${GW[p.w].toLowerCase()}</span>`:''}${p.h?`<span>${ic('clock',12,2.2)} ${gHours(p.h)}</span>`:''}${dPriceChip(p)}</div>
       ${p.top?gStay(p,1):''}
       ${p.b&&GD.B[p.b]?`<button class="ghostb gtob" data-act="gopen" data-g="b:${p.b}">${ic('bag',14,2.2)} ${esc(GD.B[p.b].n)}: prices and stores${ic('chev',14,2.4)}</button>`:''}${dDetail(p)}${gUsed(p)}

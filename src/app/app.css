@@ -1829,7 +1829,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 .xtags{display:flex;gap:6px;flex-wrap:wrap}
 .xtags span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:var(--r-pill);background:var(--bg-muted);font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink-2)}
 .xtags .gem{background:var(--warn-soft);color:var(--warn-ink)}
-.xbtns{display:flex;gap:8px;margin-top:14px}
+.xbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .xbtns .pri,.xbtns .sec,.xdone{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 18px;border-radius:var(--r-md);font-size:var(--fs-15);text-decoration:none}
 .xbtns .pri,.xdone{flex:1;max-width:340px}
 .xdone{border:0;background:var(--ok-soft);color:var(--ok-ink);font:var(--fw-bold) var(--fs-15)/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}

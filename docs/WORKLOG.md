@@ -402,3 +402,7 @@ everything pending".
   a level is known (a lone "¥" read as a broken price). A place card shows its name in Chinese or Japanese when known.
 - Phone: the header had no way to search (the pill is desktop only); a round search button now sits with the others, and
   Install became icon-only so the trip's name keeps its room.
+- Place card: "Book ahead" (how far ahead, where, with the official page) and "Popular online" now read as lines under the
+  description, like "Order" and "Do" (they were a box and a three-line tag); no "Book ahead" when booking is not needed.
+  The editors' notes on where a pin sits ("Coordinates are the hotel") no longer show in the description; price notes start
+  with a capital; the card's buttons wrap on a phone instead of running off the edge ("Maps" was cut).

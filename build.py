@@ -238,7 +238,10 @@ if os.path.isdir(cu_dir):
                 continue
             grp = e.get('grp'); k = GRPK.get(grp) or e.get('k') or 'sight'
             if grp == 'shop': k = 'shop'
-            info = {'y': e.get('y'), 'w': e.get('w'), 'h': e.get('h'), 'cu': e.get('cu'), 'lo': e.get('local'), 'tr': e.get('trend'), 'bkn': e.get('book'),
+            # the editors' notes on where a pin sits ("Coordinates are the hotel") are for us, not for the reader
+            y = _re.sub(r'(?:[.;]\s*|\s+)[Cc]oordinates (?:are|is)[^.;]*[.;]?', '.', e.get('y') or '').replace('..', '.').strip()
+            y = _re.sub(r'([.!?]\s+)([a-z])', lambda m: m.group(1) + m.group(2).upper(), y) or None
+            info = {'y': y, 'w': e.get('w'), 'h': e.get('h'), 'cu': e.get('cu'), 'lo': e.get('local'), 'tr': e.get('trend'), 'bkn': e.get('book'),
                     'srcs': [u for u in (e.get('src') or []) if u] or None, 'ed': 1, 'eg': grp, 'rk': e.get('rank')}
             if grp == 'shop': info['rl'] = 'best'
             info.update(price); info = {kk: v for kk, v in info.items() if v is not None}
