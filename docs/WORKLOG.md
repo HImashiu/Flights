@@ -437,3 +437,5 @@ everything pending".
 - Search: a near miss only counts when the words as typed find fewer than three places ("ramen" no longer lists Famen Temple
   or a hostel called Rumeng); a typo is checked against the whole word as well as its start ("pnda" finds the panda bases, not
   Andaz); hotels rank lower unless the search asks for a hotel ("forbiden city": the palace, then the concert hall, then hotels).
+- Talk: "shared an Instagram link" (was "a Instagram"), older lines included; reading a shared link that gives no title no
+  longer adds an empty "read the link" line to the feed (there were 15 of them).

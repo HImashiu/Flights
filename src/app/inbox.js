@@ -11,7 +11,7 @@ const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)(
 
 function addLink(link,o={}){link=link.trim().replace(/[).,]+$/,'');if(T.items.some(i=>i.link===link&&i.inbox)){toast('Already in the Inbox');openInbox();return}
   const yt=ytId(link);const it=newItem({kind:'idea',title:o.title||siteOf(link)+' link',sub:o.text||'',link,inbox:1,src:o.src||'paste',photos:yt?['https://i.ytimg.com/vi/'+yt+'/mqdefault.jpg']:[],found:[]});
-  change(()=>T.items.push(it),{text:'shared a '+siteOf(link)+' link',ref:it.id});toast('Saved to the Inbox',true);unfurl(it.id);return it}
+  change(()=>T.items.push(it),{text:'shared '+(/^[AEIOU]/.test(siteOf(link))?'an ':'a ')+siteOf(link)+' link',ref:it.id});toast('Saved to the Inbox',true);unfurl(it.id);return it}
 // the link's own title, picture and caption, read by the unfurl function; a link alone still works when that fails
 async function unfurl(id){const i=T.items.find(x=>x.id===id);if(!i||!i.link)return;
   // the site's own oEmbed first where it allows the page to ask (YouTube, TikTok), then the unfurl function for the rest
@@ -19,7 +19,7 @@ async function unfurl(id){const i=T.items.find(x=>x.id===id);if(!i||!i.link)retu
   const get=async()=>{const oe=OE[siteOf(i.link)];if(oe)try{const r=await fetch(oe+encodeURIComponent(i.link));if(r.ok){const o=await r.json();return {title:o.title,image:o.thumbnail_url,author:o.author_name,provider:o.provider_name}}}catch(e){}
     const r=await fetch(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link),{headers:FN_H});return r.ok?r.json():null};
   try{const j=await get();if(!j)return;const x=T.items.find(y=>y.id===id);if(!x)return;if(siteOf(x.link)==='TikTok'&&j.title&&!x.sub){j.caption=j.title;j.title=(j.author?j.author+' on TikTok':'TikTok video')}
-    change(()=>{if(j.title)x.title=String(j.title).slice(0,120);if(j.caption&&!x.sub)x.sub=String(j.caption).slice(0,240);if(j.image&&!(x.photos||[]).length)x.photos=[j.image];if(j.author)x.author=String(j.author).slice(0,60);if(j.provider)x.site=String(j.provider).slice(0,30)},{text:'read the link '+(j.title||'')})}catch(e){}}
+    change(()=>{if(j.title)x.title=String(j.title).slice(0,120);if(j.caption&&!x.sub)x.sub=String(j.caption).slice(0,240);if(j.image&&!(x.photos||[]).length)x.photos=[j.image];if(j.author)x.author=String(j.author).slice(0,60);if(j.provider)x.site=String(j.provider).slice(0,30)},j.title?{text:'read the link '+j.title}:null)}catch(e){}}  // a link that gave no title is not news in Talk
 function openInbox(){UI.scope='ideas';if(innerWidth<=820){UI.tab='plan';mobileTab()}else UI.open=true;UI.menu=false;render()}
 
 // ---- the board ----
