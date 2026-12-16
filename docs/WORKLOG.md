@@ -387,3 +387,9 @@ everything pending".
 - build.py merges `tools/guide/curate/<city>.json`: per trip city a ranked editors' list (must see, eat, night, gems, shop), each
   with why, best time, how long, a price with the page it was read on and the date, a booking note and a social-media note; the
   sweep's filler is marked `dm` and leaves the lists (search still finds it). Editors' picks lead every list and the Best tab.
+- Map pins, Apple Maps style: a saved place without a photo is a round pin filled in its kind's colour with a white glyph and ring
+  (was a white disc with a coloured glyph); its label has no box, the name in the kind's colour on a white halo, as map labels are;
+  pins grow a little on hover and press in on tap. While a day's route is up, everything not on that day steps back: photo stacks,
+  pins and the Wikipedia sights fade and lose their labels (a dimmed pin shrinks to a dot), and come back on hover.
+- Explore: a viewpoint inside a park whose pass covers it (Tianzi Mountain, Golden Whip Stream…) shows "In its park's ticket, ¥239"
+  and is not counted again when saved (`pinc`).

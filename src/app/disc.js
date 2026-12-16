@@ -14,7 +14,7 @@ const dLoc=x=>!!x&&x.loc!=null&&x.loc>=(locQ()[x._c]||1e9)&&x.loc>=1.2;
 const dRise=x=>!!x&&x.tr!=null&&x.tr>=1.1;
 // a price that was checked on a page, in the place's own money; the guide's ¥ levels stay when there is none
 // (the guide's own checked price comes first: it is for this very place, with its source and a note; then Explore's)
-function dPrice(p){if(p&&p.pr!=null)return {v:p.pr,cur:p.pc||'CNY',src:p.ps,note:p.pn,meal:p.k==='food',night:p.k==='hotel'};const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
+function dPrice(p){if(p&&p.pr!=null)return {v:p.pr,cur:p.pc||'CNY',src:p.ps,note:p.pn,meal:p.k==='food',night:p.k==='hotel',inc:!!p.pinc};const x=gX(p);if(!x||x.p==null)return null;return {v:x.p,cur:x.pcur||((GD.C[p.c]||{}).co==='Japan'?'JPY':'CNY')}}
 const CURS={CNY:'¥',JPY:'¥',HKD:'HK$',MOP:'MOP '};
 // when a guide price was read: the editors' date, else the December 2026 sweep
 const dSeen=p=>{const d=p&&p.pseen&&new Date(p.pseen);return d&&!isNaN(d)?d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'Dec 2026'};
@@ -87,7 +87,7 @@ function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   return t.length?`<span class="xtags">${t.slice(0,3).join('')}</span>`:''}
 
 // the entry price as one chip beside the place's other details, with what it is in our money
-function dPriceChip(p){const q=dPrice(p);if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic(q.meal?'food':q.night?'home':'ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
+function dPriceChip(p){const q=dPrice(p);if(q&&q.inc)return `<span class="xpr">${ic('ticket',12,2.2)} In its park's ticket, ${dPriceTxt(q)}</span>`;if(q)return `<span class="xpr">${q.v===0?'Free entry':`${ic(q.meal?'food':q.night?'home':'ticket',12,2.2)} ${dPriceTxt(q)} · ${fmtN(toCOP(q.v,q.cur))} ${esc(T.currency||'COP')}`}</span>`;return p.p?`<span class="xpr">${gYen(p.p)}</span>`:''}
 // ---- a place opened: price with what it is in our money, the signals spelled out, crowds, videos, the group's answer ----
 function dDetail(p){const x=gX(p),q=dPrice(p),a=dAsk(p),cr=dCrowd(p),tags=[];
   if(dLoc(x))tags.push(`<span class="gem">Locals love it · read ${x.loc>=10?Math.round(x.loc):x.loc.toFixed(1)}× more in ${(GD.C[p.c]||{}).co==='Japan'?'Japanese':'Chinese'} than English</span>`);

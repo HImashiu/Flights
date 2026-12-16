@@ -167,7 +167,7 @@ function gUsed(p){const ds=GD.days.filter(d=>d.s.some(s=>s[1]===p.id));return ds
 
 // ---- into the trip, only when asked ----
 function gItem(p,o={}){const t=exNear(gLL(p))||exNear(gLL(p),400);
-  const pr=p.k!=='hotel'&&p.pr!=null&&p.pc?{price:p.pr,cur:p.pc,per:'each'}:{};
+  const pr=p.k!=='hotel'&&!p.pinc&&p.pr!=null&&p.pc?{price:p.pr,cur:p.pc,per:'each'}:{};
   return newItem(Object.assign({kind:p.k==='food'?'food':p.k==='hotel'?'stay':'place',title:p.n,sub:p.y,city:t?t.id:null,lat:p.ll[0],lon:p.ll[1],photos:p.img?[p.img]:[],gp:p.id,wiki:p.wt||undefined,dur:Math.round((p.h||1)*60)},pr,o))}
 function gSave(p){if(gIn(p)){const gone=T.items.filter(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());change(()=>{T.items=T.items.filter(i=>!gone.includes(i))},{text:'took '+p.n+' out of the ideas'});toast('Taken out',true);return}
   const it=gItem(p);change(()=>T.items.push(it),{text:'saved '+p.n+' from Explore',ref:it.id});const c=T.cities.find(x=>x.id===it.city);toast(c?'Saved to No date yet in '+c.name.split(' · ')[0]:'Saved to ideas',true)}

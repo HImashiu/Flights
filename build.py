@@ -229,6 +229,8 @@ if os.path.isdir(cu_dir):
                 for p2 in g['places']:
                     if p2.get('c') == c and p2.get('ll') and abs(p2['ll'][0]-e['ll'][0]) < .002 and abs(p2['ll'][1]-e['ll'][1]) < .0024 and (_nk(e['n']) in _nk(p2['n']) or _nk(p2['n']) in _nk(e['n'])): q = p2; break
             price = {'pr': e.get('pr'), 'pc': e.get('pc'), 'ps': e.get('ps'), 'pn': e.get('pn'), 'pseen': seen} if e.get('pr') is not None and e.get('pc') else {}
+            # a viewpoint inside a park whose pass covers it: the pass's price, marked so it is shown and counted once
+            if price and (e.get('pn') or '').lower().startswith('included'): price['pinc'] = 1
             if e.get('grp') == 'price':
                 if q and price: q.update(price); priced += 1
                 continue
