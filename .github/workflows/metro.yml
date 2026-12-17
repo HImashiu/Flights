@@ -1,0 +1,26 @@
+name: Add metro line shapes
+# Fetches from OpenStreetMap the line shapes that src/metro.json lacks (tools/metro_more.py) and rebuilds the page.
+on:
+  workflow_dispatch:
+  push:
+    branches: [map/all-metro-shapes]
+    paths: [tools/metro_more.py, .github/workflows/metro.yml]
+permissions:
+  contents: write
+jobs:
+  metro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install shapely
+      - run: python tools/metro_more.py
+      - run: python build.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add src/metro.json data/metro.json index.html version.json
+          git diff --cached --quiet || (git commit -m "Add metro line shapes from OpenStreetMap" && git pull --rebase && git push)

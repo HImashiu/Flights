@@ -10,7 +10,7 @@ KEEP = {  # city: [(ref, name in OSM must match, name to show, colour or None to
    ('Z','Hanzōmon Line','Hanzōmon Line',None),('N','Namboku Line','Namboku Line',None),('F','Fukutoshin Line','Fukutoshin Line',None),
    ('A','Asakusa Line','Toei Asakusa Line',None),('I','Mita Line','Toei Mita Line',None),('S','^Shinjuku Line','Toei Shinjuku Line',None),
    ('E','Oedo Line','Toei Ōedo Line',None),('JY','Yamanote','JR Yamanote Line',None),('JB','JR Chuo-Sobu','JR Chūō-Sōbu Line',None),
-   ('U','Yurikamome','Yurikamome',None)],
+   ('U','Yurikamome','Yurikamome',None),('NT','Nippori','Nippori-Toneri Liner',None)],
  'osaka': [('M','Osaka Metro Midosuji','Midōsuji Line',None),('T','Tanimachi','Tanimachi Line',None),('Y','Yotsubashi','Yotsubashi Line',None),
    ('C','Subway Ch','Chūō Line',None),('S','Sennichimae','Sennichimae Line',None),('K','Sakaisuji','Sakaisuji Line',None),
    ('N','Nagahori','Nagahori Tsurumi-ryokuchi Line',None),('I','Imazatosuji','Imazatosuji Line',None),('P','Port Town','Nankō Port Town Line',None),
