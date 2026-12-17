@@ -32,7 +32,9 @@ const gRoutes=id=>id==='@routes'?GD.routes.filter(r=>[r.f,r.to].some(c=>(GD.C[c]
 // the editor's picks (tools/guide/curate) lead, in their rank; then the guides' own ranks; then the order they came in
 const gEd=p=>p.ed?0:1;
 const gByRank=L=>L.map((p,i)=>[p,i]).sort((a,b)=>gEd(a[0])-gEd(b[0])||(a[0].rk||99)-(b[0].rk||99)||a[1]-b[1]).map(x=>x[0]);
-function gLists(id){const P=GD.places.filter(p=>p.c===id&&!p.dm),st=P.filter(p=>p.b&&GD.B[p.b]),c=GD.C[id];return {plan:c&&dpOn()&&UI.xg===id?dpStops(c):GD.days.filter(d=>d.c===id),days:GD.days.filter(d=>d.c===id),walks:gByRank(P.filter(p=>p.k==='walk')),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&p.k!=='walk'&&!p.b&&!(p.k==='shop'&&p.rl)),eat:gByRank(P.filter(p=>p.k==='food')),rstores:gByRank(P.filter(p=>p.k==='shop'&&p.rl)),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:gStayList(P),routes:gRoutes(id)}}
+function gLists(id){const P=GD.places.filter(p=>p.c===id&&!p.dm),st=P.filter(p=>p.b&&GD.B[p.b]),c=GD.C[id];return {plan:c&&dpOn()&&UI.xg===id?dpStops(c):GD.days.filter(d=>d.c===id),days:GD.days.filter(d=>d.c===id),walks:gByRank(P.filter(p=>p.k==='walk')),places:P.filter(p=>p.k!=='food'&&p.k!=='hotel'&&p.k!=='walk'&&!p.b&&!(p.k==='shop'&&p.rl)),eat:gByRank(P.filter(p=>p.k==='food')),rstores:gByRank(P.filter(p=>p.k==='shop'&&p.rl)),shop:(GD.brands||[]).filter(b=>st.some(p=>p.b===b.id)),stores:st,stay:gStayList(P),routes:gRoutes(id),
+    // the places from our own list of things found only here, checked by the research: the most one-of-a-kind first, closed ones last
+    only:P.filter(p=>p.rid&&p.k!=='hotel').map((p,i)=>[p,(p.rst==='closed'?-9:0)+(p.ru||0)+(p.img?1:0)+((p.g||[]).length?.5:0),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0])}}
 // a brand's stores in a city, the flagship first
 const gStores=(b,cid)=>GD.places.filter(p=>p.b===b.id&&p.c===cid).sort((x,y)=>(y.fl?1:0)-(x.fl?1:0));
 
@@ -49,7 +51,7 @@ function gDockBtns(){return innerWidth>820?`<div class="xdk" role="group" aria-l
 
 // ---- the city page ----
 function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNearTrip(c);
-  const MN=gMetro(c),cnt=k=>k==='best'?gBest(c,L).length:k==='shop'?L.shop.length+L.rstores.length:k==='metro'?(MN?MN.lines.length:0):L[k].length,tabs=[['best','Best'],['plan','Day plan'],['walks','Walks'],['eat','Eat'],['places','Places'],['shop','Shop'],['stay','Stay'],['routes','Routes'],['metro','Metro']].filter(([k])=>cnt(k));
+  const MN=gMetro(c),cnt=k=>k==='best'?gBest(c,L).length:k==='shop'?L.shop.length+L.rstores.length:k==='metro'?(MN?MN.lines.length:0):L[k].length,tabs=[['best','Best'],['only','Only here'],['plan','Day plan'],['walks','Walks'],['eat','Eat'],['places','Places'],['shop','Shop'],['stay','Stay'],['routes','Routes'],['metro','Metro']].filter(([k])=>cnt(k));
   if(!tabs.some(([k])=>k===UI.xt))UI.xt=tabs[0][0];const T0=UI.xt,list=L[T0]||[];
   let trip='';if(t){const st=cityStarts()[t.id],n=t.nights;trip=`<span class="gtrip" style="--c:${t.color}"><i></i>${esc(cityWhen(t))}</span>`}
   const kinds=T0==='plan'||T0==='walks'||T0==='best'?[]:T0==='places'?[...dChips(list),...Object.keys(GK).filter(k=>list.some(p=>p.k===k)).map(k=>[k,GK[k][0]])]:T0==='shop'?[...['best','cheap'].filter(k=>L.rstores.some(p=>p.rl===k)).map(k=>[k,k==='best'?'Best stores':'Cheap stores']),...Object.keys(SHC).filter(k=>list.some(b=>b.cat===k)).map(k=>[k,SHC[k]])]:T0==='stay'&&list.some(p=>p.rk)?[['top','Five-star under US$400']]:[];
@@ -59,12 +61,13 @@ function gPage(){const c=GD.C[UI.xg];if(!c)return '';const L=gLists(c.id),t=gNea
   <div class="gtabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${k===T0?'on':''}" data-act="gt" data-k="${k}">${n}${k==='best'?'':`<small>${cnt(k)}</small>`}</button>`).join('')}${kinds.length>(T0==='stay'?0:1)?`<button class="gflt${UI.xfo||F!=='all'?' on':''}" data-act="gfo" aria-expanded="${!!(UI.xfo||F!=='all')}">${ic('sel',14,2.2)}${F==='all'?'Filter':esc((kinds.find(([k])=>k===F)||[,''])[1])}</button>`:''}</div>
   ${kinds.length>(T0==='stay'?0:1)&&(UI.xfo||F!=='all')?`<div class="xchips">${[['all','All'],...kinds].map(([k,n])=>`<button class="${F===k?'on':''}" data-act="gk" data-k="${k}">${esc(n)}</button>`).join('')}</div>`:''}
   ${T0==='metro'?mxCity(c,MN):T0==='best'?gBestPage(c,L):T0==='plan'?dpPage(c):`<div class="ggrid g${T0}">${shown.map(T0==='routes'?gRouteCard:T0==='shop'&&F!=='best'&&F!=='cheap'?b=>gBrandCard(b,c.id):gPlaceCard).join('')}</div>`}
-  ${T0==='metro'?'':`<div class="xsrc">${T0==='best'?'Hand-picked places first, then the wider sweep; restaurants, walks, stores and hotels ranked from the guides each links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='plan'||T0==='walks'||(T0==='eat'&&list.some(p=>p.rk))||(T0==='shop'&&(F==='best'||F==='cheap'))?'Ranked from the guides each place links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='shop'?'Brands from shopping guides and their own sites · prices from their online stores, each linked':list.some(p=>p.sw)?'Some picked by hand, more gathered from Wikivoyage, OpenStreetMap and travel sites · each photo says whose it is':'Picked by hand · photos from Wikipedia and Wikimedia Commons'}</div>`}`}
+  ${T0==='metro'?'':`<div class="xsrc">${T0==='only'?'From our own list of things found only here · each place checked against its sources: its photos, hours and price say where they come from':T0==='best'?'Hand-picked places first, then the wider sweep; restaurants, walks, stores and hotels ranked from the guides each links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='plan'||T0==='walks'||(T0==='eat'&&list.some(p=>p.rk))||(T0==='shop'&&(F==='best'||F==='cheap'))?'Ranked from the guides each place links to: Michelin, Tabelog, Black Pearl, Time Out, japan-guide and others':T0==='shop'?'Brands from shopping guides and their own sites · prices from their online stores, each linked':list.some(p=>p.sw)?'Some picked by hand, more gathered from Wikivoyage, OpenStreetMap and travel sites · each photo says whose it is':'Picked by hand · photos from Wikipedia and Wikimedia Commons'}</div>`}`}
 // ---- Best: what to do first in a city, a short ranked list per kind (the guide's own order, hand picks before the wider sweep;
 // restaurants, walks, stores and hotels by their rank), each row the day plan's own row: photo, name, why, what it costs ----
 const BESTN=5;
 function gBest(c,L){const hand=p=>p.sw?1:0,top=(ps,n)=>ps.map((p,i)=>[p,i]).sort((a,b)=>gEd(a[0])-gEd(b[0])||(a[0].rk||99)-(b[0].rk||99)||hand(a[0])-hand(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,n||BESTN);
   const pl=L.places,S=[
+    ['only','Only here',L.only.slice(0,BESTN),L.only.length],
     ['places','Must see',top(pl.filter(p=>!['gem','night','shop','tech'].includes(p.k))),pl.length],
     ['eat','Where to eat',top(L.eat),L.eat.length],
     ['places','After dark',top(pl.filter(p=>p.k==='night'||p.w==='night')),0],

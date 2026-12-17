@@ -514,3 +514,5 @@ everything pending".
 - Research: a researched place with no confirmed position still goes in when a verifier confirmed at least one photo of it
   (17, mostly citywide foods such as Chengdu's rabbit heads and Chongqing's xiaomian). It has no pin; it sorts, saves and
   shows in its city under "No position yet", and its Maps button searches by name and city. 25 with neither stay out.
+- Explore: each city's Best page opens with "Only here", the places from our own list that the research checked, the most
+  one-of-a-kind first (closed ones last), and an Only here tab lists them all. Before, they sat deep in Places unseen.
