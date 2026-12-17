@@ -1,0 +1,1912 @@
+[
+  {
+    "id": "only-chengdu-01",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Nature & views",
+    "name": "Chengdu Research Base of Giant Panda Breeding",
+    "name_local": "成都大熊猫繁育研究基地",
+    "why": "Watch giant pandas, cubs and red pandas at the breeding base where Chengdu's panda fame began",
+    "tip": "Book real-name tickets online (14 days ahead); enter 7:30am, pandas go indoors in heat",
+    "status": "open",
+    "status_note": "open daily; you are there Sun 4, Mon 5, Tue 6 Jul (all fine). Villa 6 and the Panda Art Museum close on Mondays. Entry is timed (morning or afternoon slot).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "No. 1375 Panda Avenue (North), Chenghua District, Chengdu",
+      "address_local": "成都市成华区熊猫大道1375号",
+      "lat": 30.7388,
+      "lng": 104.1413,
+      "datum": "WGS-84",
+      "nearest_station": "Panda Avenue (Line 3), Exit A, then shuttle bus 408 to the South Gate (about 10 min, CNY 2)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.7388,104.1413",
+      "amap_url": "https://uri.amap.com/marker?position=104.143814,30.736404&name=Chengdu%20Research%20Base%20of%20Giant%20Panda%20Breeding&coordinate=gaode&callnative=1",
+      "source_url": "https://www.trip.com/blog/chengdu-panda-base-tickets"
+    },
+    "price": {
+      "min": 55,
+      "max": 55,
+      "currency": "CNY",
+      "unit": "per adult (18-59), real-name, one entry",
+      "usd_approx": "8",
+      "cop_approx": "29,000",
+      "fx_date": "2026-12-16",
+      "covers": "Entry with a morning or afternoon slot; students CNY 27; 60+ and children 6 or under free; shuttle bus extra (CNY 2 to the South Gate)",
+      "source_url": "https://www.panda.org.cn/en/service/ticket/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "daily 07:30-18:00 (Mar-Oct), 08:00-17:30 (Nov-Feb); ticket service stops about 30 min earlier (official bus page: sales 07:30-17:30 Mar-Oct)",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Official real-name online booking (base site / WeChat), passport; 14 days ahead; 85,000/day cap; 60+ need no booking",
+      "opens_days_before": 14,
+      "book_by": "2027-06-20"
+    },
+    "zone": "Chenghua / Panda Avenue",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 210,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "nature",
+    "uniqueness": 5,
+    "one_liner": "The base where Chengdu's panda fame began: cubs, adults and red pandas",
+    "sources": [
+      "https://www.panda.org.cn/en/service/ticket/",
+      "https://www.panda.org.cn/en/service/sightseeingbus/",
+      "https://www.trip.com/blog/chengdu-panda-base-tickets",
+      "https://www.openstreetmap.org/way/941885688",
+      "https://chinasurvivalkit.com/blog/chengdu-panda-base-guide"
+    ],
+    "missing": [
+      "coordinates: point is a Commons geotag near the South Gate area (30.7388, 104.1413); the base is large (OSM centroid 30.7432, 104.1329)",
+      "address_local: Chinese address from the base's well-known street address, only the English form was read on a cited page",
+      "amap_url/google links: built from WGS-84 point"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Chengdu_Research_Base_Eingang.jpg/1280px-Chengdu_Research_Base_Eingang.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Research_Base_Eingang.jpg",
+        "author": "Kreisverkehrsampel",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Entrance of the Chengdu Research Base of Giant Panda Breeding",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Giant_Panda_at_Chengdu_Panda_Base_-_Sichuan,_China_-_16_March_2009.jpg/1280px-Giant_Panda_at_Chengdu_Panda_Base_-_Sichuan,_China_-_16_March_2009.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Giant_Panda_at_Chengdu_Panda_Base_-_Sichuan,_China_-_16_March_2009.jpg",
+        "author": "Tomasz Dunn",
+        "licence": "CC BY 2.0",
+        "caption": "Giant panda at the base (geotagged at the base)",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Panda_Cubs_-_panoramio.jpg/1280px-Panda_Cubs_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Panda_Cubs_-_panoramio.jpg",
+        "author": "Raki_Man",
+        "licence": "CC BY 3.0",
+        "caption": "Panda cubs at the base (geotagged at the base)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price CNY 55 confirmed on the official ticket page and by a 2026 guide (China Survival Kit). Open daily, timed entry, 14-day booking window confirmed. Coordinates reverse-geocode to \"No.5 Giant Panda Villa, 1375 Panda Avenue\" (OSM) inside the base, WGS-84 (Commons geotags agree). All three Commons photos viewed: entrance gate with the base name, and pandas geotagged inside the base."
+    }
+  },
+  {
+    "id": "only-chengdu-02",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Day trip",
+    "name": "Panda keeper volunteer day",
+    "name_local": "都江堰熊猫乐园 熊猫志愿者(饲养员体验)",
+    "why": "Spend a day as a keeper: clean enclosures and prep bamboo (no hugging or hand-feeding now)",
+    "tip": "Book via tour operator; ages 12-65; on-site keeper fee approx 700-900 CNY",
+    "status": "closed",
+    "status_note": "The Dujiangyan Panda Base (熊猫乐园) has been closed for renovation since 23 Apr 2026 with no reopening date, and its keeper programme is suspended. Wolong Shenshuping and Bifengxia still run volunteer days (ages 8-70). Keeper days do not allow hugging at any CCRCGP base. Reopening before 4-6 Jul 2027 is unconfirmed. Verifier: the closure notice (China Conservation and Research Center for the Giant Panda, relayed by The Paper, 15 Apr 2026) says the base closes from 23 Apr 2026 and the reopening date will be announced separately; none found by 16 Dec 2026.",
+    "date_conflict": true,
+    "location": {
+      "address_en": "Panda Park (Dujiangyan Panda Base), Daguan, Qingchengshan, Dujiangyan City, Chengdu; about 56 km NW of Chengdu",
+      "address_local": "成都市都江堰市青城山镇 熊猫乐园(都江堰基地)",
+      "lat": 30.86323,
+      "lng": 103.569822,
+      "datum": "WGS-84",
+      "nearest_station": "No metro; Chengdu to Dujiangyan by train, then taxi or tour car (about 18 km from Dujiangyan town)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.86323,103.569822",
+      "amap_url": "https://uri.amap.com/marker?position=103.571836,30.860577&name=Dujiangyan%20Panda%20Base&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/412698726"
+    },
+    "price": {
+      "min": 700,
+      "max": 1200,
+      "currency": "CNY",
+      "unit": "per person per day (unofficial, base closed)",
+      "usd_approx": "104–179",
+      "cop_approx": "367,000–630,000",
+      "fx_date": "2026-12-16",
+      "covers": "Keeper volunteer day: one source says about CNY 1,200 incl. entrance ticket and bus; tour sellers quote 700-900 on-site keeper fee on top of a tour (USD 200-370 per person with guide and car)",
+      "source_url": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dujiangyan-panda-base.htm",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "programme day roughly 09:00-14:30 (tour schedules); base hours before closure 08:30-16:30",
+    "closed_days": [
+      "closed entirely (renovation since 2026-04-23)"
+    ],
+    "booking": {
+      "needed": true,
+      "how": "Via a tour operator or the base; minimum about 10 days ahead, 1-2 months in May-Oct; passport",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Dujiangyan / Qingchengshan",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 420,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "day-trip",
+    "uniqueness": 5,
+    "one_liner": "Keeper-for-a-day at Dujiangyan is shut; Wolong or Bifengxia instead",
+    "sources": [
+      "https://travelchinawith.me/giant-panda/how-to-be-a-panda-volunteer/",
+      "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dujiangyan-panda-base.htm",
+      "https://www.chinahighlights.com/chengdu/tours/dujiangyan-panda-keeper-program.htm",
+      "https://www.openstreetmap.org/way/412698726",
+      "https://m.thepaper.cn/newsDetail_forward_32978634"
+    ],
+    "missing": [
+      "price: only unofficial figures (700-1,200 CNY); no official price and the programme is suspended",
+      "booking.book_by: programme suspended, so no date",
+      "hours: no current hours (base closed)",
+      "status: no official reopening notice found (sources are travel sites)",
+      "photos: Flickr photos tagged Dujiangyan Panda Base (CC BY-NC / BY-NC-ND), taken before the 2026 closure; Commons has only a 585 px image"
+    ],
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/4168/34640297295_df73ae0373_b.jpg",
+        "source_page": "https://www.flickr.com/photos/24172274@N00/34640297295",
+        "author": "scottgunn",
+        "licence": "CC BY-NC 2.0",
+        "caption": "Panda at the Dujiangyan Panda Base (tagged by the photographer)",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": true,
+        "verifier_note": "image itself is a generic panda; place from the photographer's Flickr title \"Scenes from Dujiangyan Panda Base\""
+      },
+      {
+        "url": "https://live.staticflickr.com/4168/33830516403_18f8db2d26_b.jpg",
+        "source_page": "https://www.flickr.com/photos/24172274@N00/33830516403",
+        "author": "scottgunn",
+        "licence": "CC BY-NC 2.0",
+        "caption": "Volunteer feeding a panda at the Dujiangyan base (photo pre-dates the 2026 closure)",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://live.staticflickr.com/8535/28846404775_cb418d854d_b.jpg",
+        "source_page": "https://www.flickr.com/photos/26255461@N02/28846404775",
+        "author": "sheiladeeisme",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "Volunteering at the Panda Base (Dujiangyan, tagged by the photographer)",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": true
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Status confirmed by a second source (The Paper, 15 Apr 2026: closes 23 Apr 2026, reopening to be announced). date_conflict changed false -> true: the base is closed on every day you are in Chengdu unless a reopening is announced. Price stays as found but rejected: only unofficial tour figures, programme suspended. Coordinates match OSM \"Panda Park\" (zoo) at Daguan, Qingchengshan. Photos: all three Flickr pages say Dujiangyan Panda Base; 1024 px."
+    }
+  },
+  {
+    "id": "only-chengdu-03",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Record & thrill",
+    "name": "New Century Global Center",
+    "name_local": "成都环球中心 (新世纪环球中心)",
+    "why": "Often billed as the world's largest building by floor area (~1.76M m2); rankings now disputed",
+    "tip": "Metro Line 1 south; free to wander; pair with the indoor water park",
+    "status": "open",
+    "status_note": "open daily (mall and attractions); you are there Sun-Tue. It sits in the High-tech Zone (Wuhou side), not Tianfu New Area. Wikipedia now lists it as the world's third-largest building by floor area (about 1.7 million m2).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "1700 Tianfu Avenue North, High-tech Zone (Wuhou), Chengdu",
+      "address_local": "成都市高新区天府大道北段1700号",
+      "lat": 30.57111,
+      "lng": 104.06056,
+      "datum": "WGS-84",
+      "nearest_station": "Jincheng Square (Line 1)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.57111,104.06056",
+      "amap_url": "https://uri.amap.com/marker?position=104.063053,30.568646&name=New%20Century%20Global%20Center&coordinate=gaode&callnative=1",
+      "source_url": "https://en.wikipedia.org/wiki/New_Century_Global_Center"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "free to enter the mall and public areas; water park, cinema and other attractions are ticketed separately",
+      "source_url": "https://www.chinadiscovery.com/sichuan/chengdu/global-center.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "daily 10:00-22:00 (mall; individual shops and attractions vary)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "High-tech Zone / Global Center",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "One of the world's largest buildings: mall, hotels, indoor beach",
+    "sources": [
+      "https://en.wikipedia.org/wiki/New_Century_Global_Center",
+      "https://audiala.com/en/peoples-republic-of-china/chengdu/new-century-global-center",
+      "https://offpeaktrip.com/en/guide/chengdu/paradise-island-waterpark",
+      "https://www.chinadiscovery.com/sichuan/chengdu/global-center.html"
+    ],
+    "missing": [
+      "station exit: not found"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/New_Century_Global_Center.jpg/1280px-New_Century_Global_Center.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:New_Century_Global_Center.jpg",
+        "author": "Supercarwaar",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Eastern facade of the New Century Global Center",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Hall_of_Chengdu_Global_Center.jpeg/1280px-Hall_of_Chengdu_Global_Center.jpeg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Hall_of_Chengdu_Global_Center.jpeg",
+        "author": "来斤小仓鼠吧",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Lobby of the Global Center mall",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Chengdu_Global_Center.jpg/1280px-Chengdu_Global_Center.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Global_Center.jpg",
+        "author": "FMoo",
+        "licence": "CC0",
+        "caption": "The New Century Global Center from outside",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Price corrected from null to free: China Discovery lists \"Tickets: Free\" and \"Opening Hours: 10:00 - 22:00\"; other guides agree on free mall entry and 10:00-22:00, so hours were also firmed up. Coordinates reverse-geocode (OSM) to New Century Global Centre, 1700 Tianfu Avenue North; Commons geotags of the building agree, so WGS-84."
+    }
+  },
+  {
+    "id": "only-chengdu-04",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Pop culture & quirky",
+    "name": "Paradise Island indoor beach & water park",
+    "name_local": "天堂岛海洋公园 (环球中心海洋乐园)",
+    "why": "Indoor artificial beach and huge wave pool under a giant screen sky, inside one building",
+    "tip": "Open year-round; arrive before 10am on summer weekends; approx 160-180 CNY",
+    "status": "open",
+    "status_note": "open year-round; summer night session ran 20 Jun-31 Aug in 2025 (hours then 10:00-22:00), so 4-6 Jul 2027 should include evening hours. 2027 dates not announced. Listings call it indoor, one guide calls it outdoor: it sits under the Global Center roof. Verifier: Offpeaktrip lists it at Lotte Department Store F1, south-east side of the Global Center, open 10:00-19:00, tickets from CNY 109, and calls it outdoor.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Paradise Island Waterpark, East Zone 1F, Global Center, 1700 Tianfu Avenue North, Chengdu",
+      "address_local": "成都市高新区天府大道北段1700号 环球中心东区1楼",
+      "lat": 30.57111,
+      "lng": 104.06056,
+      "datum": "WGS-84",
+      "nearest_station": "Jincheng Square (Line 1)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.57111,104.06056",
+      "amap_url": "https://uri.amap.com/marker?position=104.063053,30.568646&name=Paradise%20Island%20Waterpark%20Chengdu&coordinate=gaode&callnative=1",
+      "source_url": "https://offpeaktrip.com/en/guide/chengdu/paradise-island-waterpark"
+    },
+    "price": {
+      "min": 99,
+      "max": 188,
+      "currency": "CNY",
+      "unit": "per person (2024-25 prices)",
+      "usd_approx": "15–28",
+      "cop_approx": "52,000–99,000",
+      "fx_date": "2026-12-16",
+      "covers": "Day entry adult about 178-188; evening session 118; student 99; child 100; group-buy from 99",
+      "source_url": "https://www.dahepiao.com/lvyounews1/20250722522350.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "2025 pattern: 10:00-18:00 (Mon-Fri) and 10:00-19:00 (weekends) until 19 Jun; 10:00-22:00 daily 20 Jun-31 Aug (entry until 20:00)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Buy on the day or via Trip.com/Meituan group-buy; booking not required",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "High-tech Zone / Global Center",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 240,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "An indoor artificial beach under a giant LED sky",
+    "sources": [
+      "https://www.dahepiao.com/lvyounews1/20250722522350.html",
+      "https://www.dahepiao.com/lvyounews1/20250730523435.html",
+      "https://offpeaktrip.com/en/guide/chengdu/paradise-island-waterpark",
+      "https://en.wikipedia.org/wiki/New_Century_Global_Center"
+    ],
+    "missing": [
+      "price: no official 2026-27 price list; figures are 2024-25 ticket-agent articles that disagree",
+      "hours: no official 2027 schedule",
+      "photos: only 2 usable open-licence photo(s) found",
+      "photos: no open-licence photo of the indoor beach or wave pool found; only the building",
+      "photos: both photos rejected by the verifier (building only, no view of the water park); no verified photo of the park found"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Chengdu_Global_Center1.jpg/1280px-Chengdu_Global_Center1.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Global_Center1.jpg",
+        "author": "Kkkev999",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The Global Center building that houses Paradise Island",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows the Global Center skyline from a distance, not the water park or indoor beach"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/New_Century_Global_Centre_-_panoramio.jpg/1280px-New_Century_Global_Centre_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:New_Century_Global_Centre_-_panoramio.jpg",
+        "author": "Raki_Man",
+        "licence": "CC BY 3.0",
+        "caption": "New Century Global Centre, home of the indoor waterpark",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "old exterior view of the Global Center building; does not show the water park"
+      }
+    ],
+    "verifier": {
+      "photos": "rejected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price range confirmed loosely: Offpeaktrip says tickets from CNY 109, inside the 99-188 range from the agent articles; no official 2026-27 list. Status open per Offpeaktrip and Dahepiao (2024-25 seasons); 2027 summer hours not announced. Coordinates are the Global Center building (OSM); the park is on its south-east side, so the pin is within the building but not at the park entrance. Both photos rejected: they show the building from a distance, not the water park."
+    }
+  },
+  {
+    "id": "only-chengdu-05",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Record & thrill",
+    "name": "Tianfu Panda Tower (Sichuan TV Tower)",
+    "name_local": "天府熊猫塔 (四川广播电视塔/西部之珠)",
+    "why": "At 339 m, cited as the tallest tower in western China, with panda-themed sky decks",
+    "tip": "Go for sunset into night views; book on Trip.com/Klook; allow 1.5-2 h",
+    "status": "closed",
+    "status_note": "Sightseeing at the tower was suspended from 30 Dec 2022 for an upgrade (Baidu Baike); Ctrip shows it as paused with no resume date and 2026 travel pages show it closed. No reopening notice found. Treat as not visitable unless a reopening is announced. Verifier: a second source (cnyes, 24 Sep 2025) says the rotating restaurant at about 213 m closed in May 2025 and the lift to the top has stopped. The Ctrip page titled \"熊猫塔\" (145344108) is a different place inside the Panda Base and says nothing about this tower.",
+    "date_conflict": true,
+    "location": {
+      "address_en": "No. 168 Mengzhuiwan Street, Chenghua District, Chengdu (Tianfu Panda Tower / West Pearl Tower)",
+      "address_local": "成都市成华区猛追湾 天府熊猫塔",
+      "lat": 30.664672,
+      "lng": 104.09206,
+      "datum": "WGS-84",
+      "nearest_station": "Xinhong Road (Line 6), Exit B1, then about 500 m walk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.664672,104.09206",
+      "amap_url": "https://uri.amap.com/marker?position=104.0946,30.662276&name=Tianfu%20Panda%20Tower&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/1346091164"
+    },
+    "price": null,
+    "hours": null,
+    "closed_days": [
+      "closed to visitors (sightseeing suspended)"
+    ],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Chenghua / Mengzhuiwan",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "339 m tower with panda-themed decks, but sightseeing is paused",
+    "sources": [
+      "https://baike.baidu.com/item/%E5%A4%A9%E5%BA%9C%E7%86%8A%E7%8C%AB%E5%A1%94/22426710",
+      "https://you.ctrip.com/sight/chengdu104/1410576.html",
+      "https://chinatripedia.com/?p=6215",
+      "https://www.openstreetmap.org/way/1346091164",
+      "https://hao.cnyes.com/post/196551"
+    ],
+    "missing": [
+      "price: tower closed; old prices (50-80 CNY fast lift, 70-100 CNY sightseeing lift) conflict between pages",
+      "hours: none while closed",
+      "status: no official notice, only travel-site status; reopening date unknown",
+      "photos: only distant or riverside views, none of the sky decks; 339-Happy-Ode file may not show the tower"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/%E6%88%90%E9%83%BD%E7%94%B5%E8%A7%86%E5%A1%94_-_panoramio.jpg/1280px-%E6%88%90%E9%83%BD%E7%94%B5%E8%A7%86%E5%A1%94_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E7%94%B5%E8%A7%86%E5%A1%94_-_panoramio.jpg",
+        "author": "墨池山下的小屋",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Chengdu TV tower",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/339%E6%AC%A2%E4%B9%90%E9%A2%82_-_panoramio.jpg/1280px-339%E6%AC%A2%E4%B9%90%E9%A2%82_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:339%E6%AC%A2%E4%B9%90%E9%A2%82_-_panoramio.jpg",
+        "author": "TowerCard",
+        "licence": "CC BY-SA 3.0",
+        "caption": "View near the 339 m tower (file title: 339 Happy Ode)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows the 339 mall plaza at night; the tower is not the subject and cannot be identified"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Niushikou,_Jinjiang,_Chengdu,_Sichuan,_China_-_panoramio_(cropped)_(cropped).jpg/1280px-Niushikou,_Jinjiang,_Chengdu,_Sichuan,_China_-_panoramio_(cropped)_(cropped).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Niushikou,_Jinjiang,_Chengdu,_Sichuan,_China_-_panoramio_(cropped)_(cropped).jpg",
+        "author": "TowerCard",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Niushikou riverside with the tower (used in the app catalogue)",
+        "view": "inside",
+        "width": 984,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Status closed confirmed by a second source (cnyes, Sep 2025: restaurant and top lift stopped since May 2025); no reopening found. date_conflict changed false -> true (closed on all your Chengdu days). Price null is right while closed. Address \"168 Mengzhuiwan Street\" confirmed by Wikipedia (West Pearl Tower); coordinates match OSM \"West Pearl Tower\" and Wikipedia (30.6646, 104.0922), so WGS-84. Photos: 1 and 3 show the tower (photo 3 is a distant view; original 984 px); 2 rejected."
+    }
+  },
+  {
+    "id": "only-chengdu-06",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Day trip",
+    "name": "Leshan Giant Buddha",
+    "name_local": "乐山大佛",
+    "why": "71 m cliff-carved Maitreya, finished c.803 AD, described as the largest stone-carved Buddha",
+    "tip": "1 h by fast train; go at opening, summer stair queues are long; boat view option",
+    "status": "open",
+    "status_note": "open daily, no weekly closure; may close on flood days and the foot platform on extreme-heat days. Day trip fits Mon 5 or Tue 6 Jul. Peak-season hours apply (1 Apr-7 Oct).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Leshan Giant Buddha scenic area, Lingyun Mountain, Shizhong District, Leshan, Sichuan",
+      "address_local": "四川省乐山市市中区 乐山大佛景区",
+      "lat": 29.546917,
+      "lng": 103.769314,
+      "datum": "WGS-84",
+      "nearest_station": "Leshan Railway Station (about 1 h by high-speed train from Chengdu East/South, CNY 54), then bus or taxi",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.546917,103.769314",
+      "amap_url": "https://uri.amap.com/marker?position=103.771521,29.544156&name=Leshan%20Giant%20Buddha&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/node/620388"
+    },
+    "price": {
+      "min": 80,
+      "max": 150,
+      "currency": "CNY",
+      "unit": "per adult",
+      "usd_approx": "12–22",
+      "cop_approx": "42,000–79,000",
+      "fx_date": "2026-12-16",
+      "covers": "Mountain ticket 80 (peak season, Apr 1-Oct 7; includes Wuyou Temple and Mahao tombs); boat view ticket 70 extra; combined 150",
+      "source_url": "https://travelchinawith.me/china-travel-blog/leshan-giant-buddha/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "peak (1 Apr-7 Oct) entry 07:30-18:30; off-peak 08:00-17:30",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Official WeChat mini-program 大佛旅游 (timed slot), passport; book 1-3 days ahead, up to 30 days; passport holders swap the booking for a paper ticket at the counter",
+      "opens_days_before": 30,
+      "book_by": "2027-07-01"
+    },
+    "zone": "Leshan (day trip, 1 h by train)",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 300,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "day-trip",
+    "uniqueness": 5,
+    "one_liner": "71 m Buddha carved into a cliff c.803 AD",
+    "sources": [
+      "https://travelchinawith.me/china-travel-blog/leshan-giant-buddha/",
+      "https://www.trip.com/blog/leshan-buddha-trip",
+      "https://www.openstreetmap.org/node/620388",
+      "https://www.wanderinchina.com/nl/destinations/chengdu/leshan-giant-buddha-dafo/"
+    ],
+    "missing": [
+      "price: no official source; figures from a travel guide (80 + 70 boat), other pages give the same 80",
+      "address_local: street address not found, scenic area name used",
+      "amap_url: built from WGS-84 point"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Leshan-Giant-Buddha_and_Min_River.jpg/1280px-Leshan-Giant-Buddha_and_Min_River.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Leshan-Giant-Buddha_and_Min_River.jpg",
+        "author": "Kounosu",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Leshan Giant Buddha with the Min River and Leshan town",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "file does not exist on Wikimedia Commons (\"No file by this name exists\", HTTP 404)"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B%E6%97%81%E8%BE%B9%E7%9A%84%E6%A2%AF%E9%81%93_-_panoramio.jpg/1280px-%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B%E6%97%81%E8%BE%B9%E7%9A%84%E6%A2%AF%E9%81%93_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B%E6%97%81%E8%BE%B9%E7%9A%84%E6%A2%AF%E9%81%93_-_panoramio.jpg",
+        "author": "江上清风1961",
+        "licence": "CC BY 3.0",
+        "caption": "Stairway beside the Buddha",
+        "view": "inside",
+        "width": 960,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Leshan,_Big_Buddha_(6170331980).jpg/1280px-Leshan,_Big_Buddha_(6170331980).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Leshan,_Big_Buddha_(6170331980).jpg",
+        "author": "Arian Zwegers",
+        "licence": "CC BY 2.0",
+        "caption": "The Buddha seen from the viewing area",
+        "view": "detail",
+        "width": 1202,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Giant_Buddha.JPG/1280px-Giant_Buddha.JPG",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Giant_Buddha.JPG",
+        "author": "NL Wikipedia User Pixar",
+        "licence": "CC BY-SA 3.0",
+        "caption": "The Giant Buddha seen from the foot platform, with its hand in front",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price confirmed by a second source (Wander in China, Feb 2026: walking ticket 80 RMB, boat 70 RMB). No weekly closure found. Coordinates reverse-geocode to \"Leshan Giant Buddha\" on the Jiuqu plank road (OSM), WGS-84. Photo 1 does not exist on Commons and was rejected; replaced by a verified Commons photo (Giant_Buddha.JPG). Photos 2 and 3 show the plank road beside the Buddha and the Buddha from the river (originals 960 and 1202 px wide; Commons serves the 1280px URL upscaled)."
+    }
+  },
+  {
+    "id": "only-chengdu-07",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Nature & views",
+    "name": "Tianfu Greenway ride",
+    "name_local": "天府绿道 / 锦城绿道",
+    "why": "Ride part of a planned ~16,900 km greenway network the city bills as the world's longest",
+    "tip": "Use shared bikes on the Jincheng ring; ride early morning or evening in July",
+    "status": "open",
+    "status_note": "Greenway is public open-air infrastructure; the Jincheng ring is about 100 km. The 16,900 km figure is a planned Tianfu Greenway network total, and 'world's longest' is the city's own claim.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Jincheng Greenway (one access point near Shiyang, High-tech Zone, Wuhou), Chengdu",
+      "address_local": "成都市武侯区石羊街道 锦城绿道",
+      "lat": 30.568851,
+      "lng": 104.049148,
+      "datum": "WGS-84",
+      "nearest_station": "None fixed; this point is about 1 km from Jincheng Square (Line 1)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.568851,104.049148",
+      "amap_url": "https://uri.amap.com/marker?position=104.051614,30.566365&name=Jincheng%20Greenway&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/1297693715"
+    },
+    "price": null,
+    "hours": null,
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Jincheng Greenway ring",
+    "best_time": [
+      "morning",
+      "evening"
+    ],
+    "duration_min": 150,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "nature",
+    "uniqueness": 3,
+    "one_liner": "Ride a slice of Chengdu's planned 16,900 km greenway network",
+    "sources": [
+      "https://www.chinadaily.com.cn/cndy/2017-12/29/content_35404738.htm",
+      "https://www.thegpsc.org/sites/default/files/S5.2%20Chengdu%20-%20Greenway.pdf",
+      "https://www.openstreetmap.org/way/1297693715"
+    ],
+    "missing": [
+      "price: no source for shared-bike cost or confirmation greenway entry is free",
+      "hours: no source",
+      "station: greenway has no single entrance; point is a sample",
+      "status: no official 2026 page read, only press and OSM",
+      "photos: Dashahe River Greenway is another segment of the greenway network, not the Jincheng ring"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Chengdu_Greenway.jpg/1280px-Chengdu_Greenway.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Greenway.jpg",
+        "author": "MspreilsCN",
+        "licence": "CC0",
+        "caption": "Chengdu greenway path",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "scene is generic; place from the Commons description (成都绕城绿道) and geotag; mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dashahe_River_Greenway_-_Chengdu,_China_-_DSC05528.JPG/1280px-Dashahe_River_Greenway_-_Chengdu,_China_-_DSC05528.JPG",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Dashahe_River_Greenway_-_Chengdu,_China_-_DSC05528.JPG",
+        "author": "Daderot",
+        "licence": "CC0",
+        "caption": "Dashahe River Greenway, part of the city greenway network",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "generic tree-lined path, not identifiable; Dashahe River segment, not the Jincheng ring at the record location"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Heart_on_Chengdu_Greenway.jpg/1280px-Heart_on_Chengdu_Greenway.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Heart_on_Chengdu_Greenway.jpg",
+        "author": "MspreilsCN",
+        "licence": "CC0",
+        "caption": "Path marking on a Chengdu greenway",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "rejected",
+      "notes": "Coordinates reverse-geocode to \"锦城绿道\" (cycleway) in Shiyang, High-tech Zone (OSM), WGS-84. Price stays null (no source for free entry or bike cost). Status \"open\" not checked against a second source (public greenway; only OSM and press). Photo 2 (Dashahe segment) rejected; photos 1 and 3 are Commons-tagged as the ring greenway (绕城绿道 = Jincheng Greenway)."
+    }
+  },
+  {
+    "id": "only-chengdu-08",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Culture & history",
+    "name": "Jianchuan Museum Cluster",
+    "name_local": "建川博物馆聚落",
+    "why": "Described as China's largest private museum: dozens of halls on war and Cultural Revolution life",
+    "tip": "~1.5 h west; combine with Anren old town; needs most of a day",
+    "status": "open",
+    "status_note": "open daily 09:00-17:30 per the museum site and Klook (no weekly closure stated on the official ticket page); ticket sales stop 17:00. About 1-1.5 h west of Chengdu, so a day trip on Mon 5 or Tue 6 Jul.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Jianchuan Museum Cluster, Anren Town, Dayi County, Chengdu",
+      "address_local": "四川省成都市大邑县安仁镇 建川博物馆聚落",
+      "lat": 30.502445,
+      "lng": 103.617669,
+      "datum": "WGS-84",
+      "nearest_station": "No metro: public bus from Chadianzi Bus Station to Anren (about 1.5 h, CNY 16)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.502445,103.617669",
+      "amap_url": "https://uri.amap.com/marker?position=103.619676,30.499622&name=Jianchuan%20Museum%20Cluster&coordinate=gaode&callnative=1",
+      "source_url": "https://www.jc-museum.cn/en/"
+    },
+    "price": {
+      "min": 20,
+      "max": 60,
+      "currency": "CNY",
+      "unit": "per person",
+      "usd_approx": "3–9",
+      "cop_approx": "10,000–31,000",
+      "fx_date": "2026-12-16",
+      "covers": "Same-day all-halls pass 60 (was 100); single hall 20; 3-day pass 100; sightseeing bus 10; students/60-70 yrs 40",
+      "source_url": "https://www.jc-museum.cn/en/ticket/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "daily 09:00-17:30 (ticket sales 08:30-17:00; sightseeing bus 08:30-17:30)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Anren, Dayi County",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 300,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "China's largest private museum cluster, on war and the 20th century",
+    "sources": [
+      "https://www.jc-museum.cn/en/",
+      "https://www.jc-museum.cn/en/ticket/",
+      "https://sichuantravelguide.com/chengdu/attractions/jianchuan-museums.html",
+      "https://en.wikipedia.org/wiki/Jianchuan_Museum_Cluster"
+    ],
+    "missing": [
+      "closed_days: official ticket page does not say; listings say open every day",
+      "the 60 CNY day pass is described as a commemorative discount with no end date"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%E5%8D%9A%E7%89%A9%E9%A6%86%E8%81%9A%E8%90%BD%E6%AD%A3%E9%97%A8.jpg/1280px-%E5%8D%9A%E7%89%A9%E9%A6%86%E8%81%9A%E8%90%BD%E6%AD%A3%E9%97%A8.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8D%9A%E7%89%A9%E9%A6%86%E8%81%9A%E8%90%BD%E6%AD%A3%E9%97%A8.jpg",
+        "author": "BladeRunner2077",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Main gate of the Jianchuan Museum Cluster",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "file does not exist on Wikimedia Commons (\"No file by this name exists\", HTTP 404)"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/%E7%B4%85%E8%89%B2%E5%B9%B4%E4%BB%A3%E9%8F%A1%E9%9D%A2%E9%A4%A8.jpg/1280px-%E7%B4%85%E8%89%B2%E5%B9%B4%E4%BB%A3%E9%8F%A1%E9%9D%A2%E9%A4%A8.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E8%89%B2%E5%B9%B4%E4%BB%A3%E9%8F%A1%E9%9D%A2%E9%A4%A8.jpg",
+        "author": "BladeRunner2077",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Cultural Revolution mirror hall",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Jianchuan_museum_fire_truck.jpg/1280px-Jianchuan_museum_fire_truck.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jianchuan_museum_fire_truck.jpg",
+        "author": "Thehistorianisaac",
+        "licence": "CC0",
+        "caption": "Fire truck on display at the museum cluster",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Jianchuan_Museum_Cluster_Entrance_20161123.jpg/1280px-Jianchuan_Museum_Cluster_Entrance_20161123.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jianchuan_Museum_Cluster_Entrance_20161123.jpg",
+        "author": "Tyg728",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Entrance plaza of the Jianchuan Museum Cluster (建川博物馆聚落入口)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Re-read the official ticket page: day pass 60 (40th-anniversary discount from 100), 3-day 100, single hall 20, shuttle 10, sales 08:30-17:00, no weekly closing day. A second source (Ctrip, via search) lists adult CNY 60. Coordinates match OSM \"Jianchuan Museum Cluster\" in Dayi County, WGS-84. Photo 1 does not exist on Commons (404) and was rejected; replaced by a verified Commons photo of the entrance plaza."
+    }
+  },
+  {
+    "id": "only-chengdu-09",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Day trip",
+    "name": "Sanxingdui Museum",
+    "name_local": "三星堆博物馆",
+    "why": "Bizarre 3,000-year-old bronze masks with bulging eyes from a lost Shu civilisation",
+    "tip": "Book only via official WeChat (sales 8pm for next 5 days); bring passport",
+    "status": "open",
+    "status_note": "open; no source confirms a Monday closure, but check the official WeChat before going on Mon 5 Jul. Exhibition hall runs extended Jul-Aug hours. Tickets for one day go on sale 5 days ahead at 20:00.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Sanxingdui Museum, Zhenwu Village, Nanxing Town, Guanghan, Deyang, Sichuan",
+      "address_local": "四川省德阳市广汉市南兴镇真武村 三星堆博物馆",
+      "lat": 31.003715,
+      "lng": 104.21657,
+      "datum": "WGS-84",
+      "nearest_station": "Guanghan North railway station (from Chengdu East), then taxi; or direct bus from IFS/Chunxi Road, about 90 min, CNY 25",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.003715,104.21657",
+      "amap_url": "https://uri.amap.com/marker?position=104.218971,31.001339&name=Sanxingdui%20Museum&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/418286614"
+    },
+    "price": {
+      "min": 72,
+      "max": 72,
+      "currency": "CNY",
+      "unit": "per adult",
+      "usd_approx": "11",
+      "cop_approx": "38,000",
+      "fx_date": "2026-12-16",
+      "covers": "Exhibition hall entry; students 36; 60+ and children under 1.3 m free; VR exhibit extra",
+      "source_url": "https://chinafortravelers.com/guides/sanxingdui-museum/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Exhibition Hall Jul-Aug 08:30-20:00 (last entry 18:00); Restoration Hall 09:00-17:00",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Official WeChat account/mini-program or official site, real-name with passport; face match required; tickets for 5 days ahead released nightly at 20:00; one ticket per ID per day",
+      "opens_days_before": 5,
+      "book_by": "2027-06-29"
+    },
+    "zone": "Guanghan (day trip)",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 240,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "day-trip",
+    "uniqueness": 5,
+    "one_liner": "Bronze masks with bulging eyes from a lost 3,000-year-old kingdom",
+    "sources": [
+      "https://chinafortravelers.com/guides/sanxingdui-museum/",
+      "https://www.travelchinaguide.com/attraction/sichuan/sanxingdui-museum-tickets-booking.htm",
+      "https://www.openstreetmap.org/way/418286614",
+      "https://cbgc.scol.com.cn/news/7749938",
+      "https://www.bilibili.com/read/cv51012823"
+    ],
+    "missing": [
+      "closed_days: no official page read; no Monday closure found in any source",
+      "price: 72 CNY from a 2026 guide, official ticket page not read",
+      "address_local: derived from the English address (Zhenwu Village, Nanxing Town) in a cited guide"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/A_square_at_Sanxingdui_Museum,_Guanghan.jpg/1280px-A_square_at_Sanxingdui_Museum,_Guanghan.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_square_at_Sanxingdui_Museum,_Guanghan.jpg",
+        "author": "HMGiovanniV",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Square in front of the Sanxingdui Museum",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/20250519_Bronze_grand_statue_of_human_figure_in_the_Sanxingdui_Museum.jpg/1280px-20250519_Bronze_grand_statue_of_human_figure_in_the_Sanxingdui_Museum.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:20250519_Bronze_grand_statue_of_human_figure_in_the_Sanxingdui_Museum.jpg",
+        "author": "Yumeto",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Bronze standing figure in the museum",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/20250519_Gold_sceptre_in_the_Sanxingdui_Museum.jpg/1280px-20250519_Gold_sceptre_in_the_Sanxingdui_Museum.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:20250519_Gold_sceptre_in_the_Sanxingdui_Museum.jpg",
+        "author": "Yumeto",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Gold sceptre in the museum",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price 72 (students 36, 60+ and under 1.3 m free) confirmed by a June 2026 visitor guide (bilibili). Summer hours confirmed by Sichuan Daily (scol, 11 Jul 2026): 1 Jul-31 Aug 2026, 08:30-20:00, entry until 18:00. No Monday closure in any source. Coordinates match OSM \"Sanxingdui Museum\", WGS-84."
+    }
+  },
+  {
+    "id": "only-chengdu-10",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Culture & history",
+    "name": "Jinsha Site Museum",
+    "name_local": "金沙遗址博物馆",
+    "why": "Home of the Sun and Immortal Birds gold disc, chosen as the logo of China's cultural heritage",
+    "tip": "Pair with Sanxingdui to see both halves of the ancient Shu story",
+    "status": "unknown",
+    "status_note": "CLOSED for renovation since 5 Dec 2025; reopening reported as 30 Apr 2027 (travelchinaguide) or 1 May 2027 (Ctrip), about 2 months before the trip. No official notice read, so confirm on its WeChat in spring 2027. When open it is closed Mondays except in Jan, Feb, Jul, Aug and holidays, so Mon 5 Jul would be open. Verifier: closure period 5 Dec 2025 - 30 Apr 2027 per the museum notice as reported; The Paper (21 May 2026) says it reopens in April 2027; Ctrip shows 1 May 2027. The July-August Monday opening is confirmed by Dahepiao (2022).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Jinsha Site Museum, Jinsha Site Road area, Qingyang District, Chengdu",
+      "address_local": "成都市青羊区 金沙遗址博物馆",
+      "lat": 30.684148,
+      "lng": 104.01032,
+      "datum": "WGS-84",
+      "nearest_station": "Jinsha Site Museum (Line 7), Exit C",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.684148,104.01032",
+      "amap_url": "https://uri.amap.com/marker?position=104.012666,30.681607&name=Jinsha%20Site%20Museum&coordinate=gaode&callnative=1",
+      "source_url": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/jinsha-site-museum.htm"
+    },
+    "price": {
+      "min": 70,
+      "max": 70,
+      "currency": "CNY",
+      "unit": "per adult (pre-closure price)",
+      "usd_approx": "10",
+      "cop_approx": "37,000",
+      "fx_date": "2026-12-16",
+      "covers": "General entry; 60+ and children under 1.3 m free with passport/ID",
+      "source_url": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/jinsha-site-museum.htm",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "pre-closure: 08:00-18:30 per one guide, 09:00-18:00 per others; last entry 1 h earlier (reopened hours unconfirmed)",
+    "closed_days": [
+      "Mon (except Jan, Feb, Jul, Aug and public holidays)"
+    ],
+    "booking": {
+      "needed": true,
+      "how": "Real-name ticket, passport; method after reopening unconfirmed",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Qingyang / Jinsha",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 150,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "Home of the Sun and Immortal Birds gold disc, shut until spring 2027",
+    "sources": [
+      "https://www.travelchinaguide.com/attraction/sichuan/chengdu/jinsha-site-museum.htm",
+      "https://gs.ctrip.com/html5/you/sight/104/48863.html",
+      "https://www.openstreetmap.org/way/418288880",
+      "https://www.thepaper.cn/newsDetail_forward_33203618",
+      "https://cbgc.scol.com.cn/news/7261285"
+    ],
+    "missing": [
+      "status: no official closure or reopening notice found, only travel sites and news summaries",
+      "address: street number not found",
+      "hours/price after reopening: unconfirmed",
+      "photos: no photo of the Sun and Immortal Birds gold disc found; grounds only",
+      "price: verifier could not confirm the CNY 70 adult price in a second source; reopened price unknown"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg/1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg",
+        "author": "xiquinhosilva",
+        "licence": "CC BY 2.0",
+        "caption": "Jinsha Site (geotagged at the museum)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio.jpg/1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio.jpg",
+        "author": "landagent",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Jinsha Site grounds",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio_(2).jpg/1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio_(2).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio_(2).jpg",
+        "author": "landagent",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Jinsha Site grounds, another view",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "same building as photo 2 by the same author, but a different view, not a crop; mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Status confirmed: The Paper (May 2026) and Sichuan Daily (Feb 2026) confirm the renovation closure; reopening reported for end of April / 1 May 2027, before your 4-6 Jul dates, so date_conflict stays false (re-check in spring 2027). Price 70 kept as found but rejected (one travel-guide source; pre-closure). Coordinates reverse-geocode to \"Jinsha Culture Relict Site\" (OSM), WGS-84."
+    }
+  },
+  {
+    "id": "only-chengdu-11",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Culture & history",
+    "name": "Wuhou Shrine",
+    "name_local": "武侯祠博物馆",
+    "why": "Billed as China's only shrine honouring an emperor (Liu Bei) and his minister together",
+    "tip": "Next to Jinli; go at opening; Three Kingdoms fans' pilgrimage",
+    "status": "open",
+    "status_note": "open every day per the museum's ticket page; you are there Sun-Tue. Last admission 17:00. The museum does not authorise third-party ticket agents.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "No. 231 Wuhouci Street, Wuhou District, Chengdu",
+      "address_local": "成都市武侯区武侯祠大街231号",
+      "lat": 30.647841,
+      "lng": 104.045655,
+      "datum": "WGS-84",
+      "nearest_station": "Wuhou Shrine (Lines 10 and 17, opened Sep 2025), next to Jinli",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.647841,104.045655",
+      "amap_url": "https://uri.amap.com/marker?position=104.048115,30.645378&name=Wuhou%20Shrine&coordinate=gaode&callnative=1",
+      "source_url": "https://en.wuhouci.net.cn/visit-ticket"
+    },
+    "price": {
+      "min": 50,
+      "max": 50,
+      "currency": "CNY",
+      "unit": "per adult",
+      "usd_approx": "7",
+      "cop_approx": "26,000",
+      "fx_date": "2026-12-16",
+      "covers": "Museum entry; minors 6-18 CNY 25 with passport; under 6 or 1.3 m free (passport)",
+      "source_url": "https://en.wuhouci.net.cn/visit-ticket",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "official ticket page: daily 09:00-18:00, last admission 17:00; summer hours in 2026 were 08:30-18:30 with ticket sales stopping at 17:30 (Sichuan Daily, 11 Jul 2026), so expect the longer summer hours in July",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Real-name online (official site or WeChat) with passport, up to 14 days ahead; cash at the service window with passport also possible",
+      "opens_days_before": 14,
+      "book_by": "2027-07-03"
+    },
+    "zone": "Wuhou / Jinli",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "Shrine to a Three Kingdoms emperor and his minister side by side",
+    "sources": [
+      "https://en.wuhouci.net.cn/visit-ticket",
+      "https://www.openstreetmap.org/way/277942162",
+      "https://www.thepaper.cn/newsDetail_forward_3864205",
+      "https://cbgc.scol.com.cn/news/7749938"
+    ],
+    "missing": [
+      "hours: official English page says 09:00-18:00, a search summary of the same site says 09:00-19:00; used the fetched page",
+      "station exit: not found"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/%E6%AD%A6%E4%BE%AF%E7%A5%A0-%E6%83%A0%E9%99%B5%E5%B1%B1%E9%97%A8.jpg/1280px-%E6%AD%A6%E4%BE%AF%E7%A5%A0-%E6%83%A0%E9%99%B5%E5%B1%B1%E9%97%A8.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BE%AF%E7%A5%A0-%E6%83%A0%E9%99%B5%E5%B1%B1%E9%97%A8.jpg",
+        "author": "Kcx36",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Gate to Liu Bei's tomb (Huiling) at the Wuhou Shrine",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/%E6%AD%A6%E4%BE%AF%E7%A5%A0%E8%AF%B8%E8%91%9B%E4%BA%AE%E6%AE%BF.jpg/1280px-%E6%AD%A6%E4%BE%AF%E7%A5%A0%E8%AF%B8%E8%91%9B%E4%BA%AE%E6%AE%BF.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BE%AF%E7%A5%A0%E8%AF%B8%E8%91%9B%E4%BA%AE%E6%AE%BF.jpg",
+        "author": "Kcx36",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Zhuge Liang hall",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Tomb_of_Liu_Bei,_Temple_of_Marquis_Wu_(9964325825).jpg/1280px-Tomb_of_Liu_Bei,_Temple_of_Marquis_Wu_(9964325825).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Liu_Bei,_Temple_of_Marquis_Wu_(9964325825).jpg",
+        "author": "Gary Todd",
+        "licence": "CC0",
+        "caption": "Liu Bei's tomb mound",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price confirmed on the official page (50 / 25 / free) and by Dahepiao (2025: adult 50). Hours corrected: the official page says 09:00-18:00, but Sichuan Daily (11 Jul 2026) reports summer hours 08:30-18:30, sales stop 17:30. Coordinates are the OSM \"Wuhou Temple\" way centroid (Wuhouci Street), WGS-84."
+    }
+  },
+  {
+    "id": "only-chengdu-12",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Nightlife",
+    "name": "Jinli Ancient Street",
+    "name_local": "锦里古街",
+    "why": "Lantern-lit Qing-style lane of Shu snacks, crafts and shadow-puppet stalls by Wuhou Shrine",
+    "tip": "Best after dark for lanterns; packed on weekends, go on a weeknight",
+    "status": "open",
+    "status_note": "open all day, free to wander; shops about 08:30-22:00. Busiest at weekends, so Mon 5 / Tue 6 Jul evening is best; Sun 4 Jul will be crowded. Extra ticket only during Spring Festival.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Jinli Ancient Street, next to Wuhou Shrine, Wuhou District, Chengdu",
+      "address_local": "成都市武侯区锦里古街(武侯祠旁)",
+      "lat": 30.648803,
+      "lng": 104.04751,
+      "datum": "WGS-84",
+      "nearest_station": "Wuhou Shrine (Lines 10 and 17), next to the street; Gaoshengqiao (Line 3, Exit C) is a 10-15 min walk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.648803,104.04751",
+      "amap_url": "https://uri.amap.com/marker?position=104.049975,30.646345&name=Jinli%20Ancient%20Street&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/116428407"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "Street entry free; pay for food and goods; special ticket only during Spring Festival",
+      "source_url": "https://www.chinahighlights.com/chengdu/attraction/jinli-old-street.htm",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "street open 24 h; shops 08:30-22:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Wuhou / Jinli",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "night",
+    "uniqueness": 3,
+    "one_liner": "Lantern-lit lane of Shu snacks and crafts beside the shrine",
+    "sources": [
+      "https://www.chinahighlights.com/chengdu/attraction/jinli-old-street.htm",
+      "https://www.openstreetmap.org/way/116428407",
+      "https://www.thepaper.cn/newsDetail_forward_3864205"
+    ],
+    "missing": [
+      "address_local: street number not found",
+      "new Wuhou Shrine metro exit number not found"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Jinli_Street_35208-Chengdu_(49067632943).jpg/1280px-Jinli_Street_35208-Chengdu_(49067632943).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jinli_Street_35208-Chengdu_(49067632943).jpg",
+        "author": "xiquinhosilva",
+        "licence": "CC BY 2.0",
+        "caption": "Jinli Street",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Jinli_35227-Chengdu_(45318713322).jpg/1280px-Jinli_35227-Chengdu_(45318713322).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jinli_35227-Chengdu_(45318713322).jpg",
+        "author": "xiquinhosilva",
+        "licence": "CC BY 2.0",
+        "caption": "Jinli Street, another stretch",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Lucky_Wish_Bags_(46042548794).jpg/1280px-Lucky_Wish_Bags_(46042548794).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Lucky_Wish_Bags_(46042548794).jpg",
+        "author": "David Stanley",
+        "licence": "CC BY 2.0",
+        "caption": "Wish bags on a tree in Jinli",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Free entry and 24 h street access with shops about 08:00/08:30-22:00 confirmed by China Xian Tour and other guides. Coordinates on Jinli Street (OSM), WGS-84. All three photos viewed and show Jinli (photo 3 original is 1024 px)."
+    }
+  },
+  {
+    "id": "only-chengdu-13",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Culture & history",
+    "name": "Kuanzhai Alley (Wide & Narrow Alleys)",
+    "name_local": "宽窄巷子",
+    "why": "Three restored Qing-dynasty lanes of courtyard houses, teahouses and street performers",
+    "tip": "Free; go before 10am; duck into side courtyards to escape crowds",
+    "status": "open",
+    "status_note": "open all day, free to enter; shops about 10:00-22:00. You can go on any of Sun 4, Mon 5, Tue 6 Jul; go early before the crowds.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Kuanzhai Alley (Wide and Narrow Alleys), Qingyang District, Chengdu",
+      "address_local": "成都市青羊区长顺上街 宽窄巷子",
+      "lat": 30.666194,
+      "lng": 104.050808,
+      "datum": "WGS-84",
+      "nearest_station": "Kuanzhai Alley (Line 4), Exit B (exit varies by source)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.666194,104.050808",
+      "amap_url": "https://uri.amap.com/marker?position=104.053283,30.66375&name=Kuanzhai%20Alley&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/588905842"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "Walking the alleys is free; pay for food, tea and shows",
+      "source_url": "https://travelchinaguide.com/attraction/sichuan/chengdu/wide-narrow-alley.htm",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "pedestrian access 24 h; shops roughly 10:00-22:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Qingyang / Kuanzhai",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 90,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Three restored Qing-era lanes of courtyards, tea and street snacks",
+    "sources": [
+      "https://travelchinaguide.com/attraction/sichuan/chengdu/wide-narrow-alley.htm",
+      "https://chinafortravelers.com/guides/kuanzhai-alley-chengdu/",
+      "https://www.openstreetmap.org/way/588905842"
+    ],
+    "missing": [
+      "address: street number not found",
+      "station exit: sources disagree (B/C)",
+      "free entry: stated by search summaries of travel sites, travelchinaguide page not fully read"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/%E6%88%90%E9%83%BD_%E5%AF%AC%E7%AA%84%E5%B7%B7_-_panoramio_(2).jpg/1280px-%E6%88%90%E9%83%BD_%E5%AF%AC%E7%AA%84%E5%B7%B7_-_panoramio_(2).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD_%E5%AF%AC%E7%AA%84%E5%B7%B7_-_panoramio_(2).jpg",
+        "author": "ping lin",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Kuanzhai alley",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows the stone sign wall with the characters 宽窄 (a sign), not the alleys"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Arabica_at_Kuanzhai_Alleys.jpg/1280px-Arabica_at_Kuanzhai_Alleys.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Arabica_at_Kuanzhai_Alleys.jpg",
+        "author": "Kkkev999",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Courtyard cafe in the alleys",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%E5%AE%BD%E5%B7%B7%E5%AD%90%E6%A0%B9%E9%9B%95_-_panoramio.jpg/1280px-%E5%AE%BD%E5%B7%B7%E5%AD%90%E6%A0%B9%E9%9B%95_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E5%AE%BD%E5%B7%B7%E5%AD%90%E6%A0%B9%E9%9B%95_-_panoramio.jpg",
+        "author": "wuzhongj",
+        "licence": "CC BY 3.0",
+        "caption": "Carved root sculpture in Kuan Alley",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Wide_and_Narrow_Alleys_(53691068061).jpg/1280px-Wide_and_Narrow_Alleys_(53691068061).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Wide_and_Narrow_Alleys_(53691068061).jpg",
+        "author": "xiquinhosilva",
+        "licence": "CC BY 2.0",
+        "caption": "Courtyard cafe building in the Wide and Narrow Alleys",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Free entry confirmed by several guides (alleys free; some venues charge). Coordinates on Zhaixiangzi Alley, Kuanxiangzi (OSM), WGS-84. Photo 1 rejected (sign wall); replaced by a verified Commons photo geotagged in the alleys."
+    }
+  },
+  {
+    "id": "only-chengdu-14",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Pop culture & quirky",
+    "name": "Teahouse ear cleaning at Heming",
+    "name_local": "鹤鸣茶社 采耳",
+    "why": "Have your ears cleaned by a master with picks, a feather and a ringing tuning fork",
+    "tip": "Agree the price first (approx 30-60 CNY); park free; tea from ~20 CNY",
+    "status": "open",
+    "status_note": "tea garden inside People's Park, no closed day found; you are there Sun-Tue. Staff push the 100-110 CNY wash combo; ask for the basic 30-40 CNY session.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Heming Teahouse, inside People's Park, Shaocheng, Qingyang District, Chengdu",
+      "address_local": "成都市青羊区人民公园内 鹤鸣茶社",
+      "lat": 30.659358,
+      "lng": 104.055848,
+      "datum": "WGS-84",
+      "nearest_station": "People's Park (Line 2), Exit B, north gate about 100 m, then 3-5 min walk in",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.659358,104.055848",
+      "amap_url": "https://uri.amap.com/marker?position=104.058335,30.656921&name=Heming%20Teahouse&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/node/2823785815"
+    },
+    "price": {
+      "min": 30,
+      "max": 110,
+      "currency": "CNY",
+      "unit": "per session",
+      "usd_approx": "4–16",
+      "cop_approx": "16,000–58,000",
+      "fx_date": "2026-12-16",
+      "covers": "Basic ear cleaning 30-40 plus about 10 tool fee (3-5 min); clean-and-wash combo 100-110; gaiwan tea about 20-30 (free hot-water refills)",
+      "source_url": "https://chinafortravelers.com/guides/heming-teahouse-chengdu/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "tea from about 06:30 (CNY 3 tea 06:30-08:30); closing time not found",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "People's Park / Shaocheng",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Ear cleaning with picks, a feather and a tuning fork, over tea",
+    "sources": [
+      "https://chinafortravelers.com/guides/heming-teahouse-chengdu/",
+      "https://www.openstreetmap.org/node/2823785815",
+      "https://en.wikipedia.org/wiki/People%27s_Park_(Chengdu)",
+      "https://citiesinsider.com/country/china/chengdu/tea-culture/en",
+      "https://www.chinavigators.com/chengdu-peoples-park/"
+    ],
+    "missing": [
+      "hours: closing time not found",
+      "address: street number not found",
+      "price: travel-guide figures, no price list from the teahouse",
+      "photos: Flickr ear-cleaning photos do not name Heming; thumbnail URLs on upload.wikimedia.org not re-fetched (429), built from the file hash"
+    ],
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/2566/4095242538_12acd28abe_b.jpg",
+        "source_page": "https://www.flickr.com/photos/44124445521@N01/4095242538",
+        "author": "mulaohu",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Tea house in People's Park",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true,
+        "verifier_note": "Flickr title \"People's Park tea house\"; lakeside bamboo seating matches Heming, which OSM places on the lake, but the photographer does not name it"
+      },
+      {
+        "url": "https://live.staticflickr.com/7476/27214410515_34ca7010cc_b.jpg",
+        "source_page": "https://www.flickr.com/photos/27128268@N00/27214410515",
+        "author": "Maggie Osterberg",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Ear cleaning in Chengdu (venue not named by the photographer)",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "ear cleaning in Chengdu; the venue is not named and cannot be identified as Heming"
+      },
+      {
+        "url": "https://live.staticflickr.com/7532/15885795148_426574d985_b.jpg",
+        "source_page": "https://www.flickr.com/photos/22627749@N08/15885795148",
+        "author": "_perSona_",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "Ear-cleaning tools at work in Chengdu (venue not named)",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "ear cleaning in \"the teahouses of Chengdu\" per the Flickr text; venue not named, not shown to be Heming"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD-%E9%B9%A4%E9%B8%A3.jpg/1280px-%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD-%E9%B9%A4%E9%B8%A3.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD-%E9%B9%A4%E9%B8%A3.jpg",
+        "author": "Kcx36",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Gate of Heming Teahouse in People's Park (成都人民公园-鹤鸣)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Ear-cleaning price consistent with a second source (Cities Insider, 2026: CNY 30-45 for a 10-15 min session in a park). Tea 18-25 (Cities Insider) / 20-35 (Chinavigators, Apr 2026). Coordinates reverse-geocode to OSM \"鹤鸣茶社\" in People's Park, WGS-84. Photos 2 and 3 rejected (venue not named); added a verified Commons photo of the Heming gate (geotagged at the teahouse); photo 1 moved to \"inside\"."
+    }
+  },
+  {
+    "id": "only-chengdu-15",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Pop culture & quirky",
+    "name": "Mahjong & gaiwan tea in People's Park",
+    "name_local": "人民公园 麻将与盖碗茶",
+    "why": "Join locals for Sichuan 'blood battle' mahjong and bottomless gaiwan tea for hours",
+    "tip": "Weekday afternoons; ask to watch first, Sichuan rules differ from others",
+    "status": "open",
+    "status_note": "park and teahouse seating are free to enter and open daily; you are there Sun-Tue. Mahjong tables are common in the park; the exact venues and table fees were not found.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "People's Park, Shaocheng Road, Qingyang District, Chengdu",
+      "address_local": "成都市青羊区少城路 人民公园",
+      "lat": 30.659719,
+      "lng": 104.054821,
+      "datum": "WGS-84",
+      "nearest_station": "People's Park (Line 2), Exit B",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.659719,104.054821",
+      "amap_url": "https://uri.amap.com/marker?position=104.057305,30.65728&name=People%27s%20Park%20Chengdu&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/103295076"
+    },
+    "price": {
+      "min": 18,
+      "max": 35,
+      "currency": "CNY",
+      "unit": "per person, gaiwan tea",
+      "usd_approx": "3–5",
+      "cop_approx": "9,400–18,400",
+      "fx_date": "2026-12-16",
+      "covers": "gaiwan/jasmine tea about 18-35 per person with free hot-water refills; mahjong table about 10-20 per hour (Cities Insider, Feb 2026), often with a minimum tea order",
+      "source_url": "https://citiesinsider.com/country/china/chengdu/tea-culture/en",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "park daytime; tea from about 06:30 (hours not confirmed)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "People's Park / Shaocheng",
+    "best_time": [
+      "afternoon"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Bottomless gaiwan tea and Sichuan mahjong among the locals",
+    "sources": [
+      "https://chinafortravelers.com/guides/heming-teahouse-chengdu/",
+      "https://chengdutravel.github.io/travel-blog/how-chengdu-peoples-park-captures-the-spirit-of-the-city.htm",
+      "https://www.openstreetmap.org/way/103295076",
+      "https://citiesinsider.com/country/china/chengdu/tea-culture/en",
+      "https://www.chinavigators.com/chengdu-peoples-park/"
+    ],
+    "missing": [
+      "hours: no source for park or teahouse closing",
+      "booking: none found, assumed walk-in",
+      "photos: Flickr photos (BY-NC-SA) of park teahouses and mahjong, venue not always named",
+      "price: mahjong fee is one 2026 guide (Cities Insider), not a posted price"
+    ],
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/3182/5855398245_dae4702dda_b.jpg",
+        "source_page": "https://www.flickr.com/photos/24366947@N08/5855398245",
+        "author": "Aidan Whiteley",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Tea and mahjong in a Chengdu park teahouse",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "Flickr location is only \"Chengdu\", venue not named; the image shows Chinese chess (xiangqi), not mahjong"
+      },
+      {
+        "url": "https://live.staticflickr.com/2754/5855271417_0a790a8a2a_b.jpg",
+        "source_page": "https://www.flickr.com/photos/24366947@N08/5855271417",
+        "author": "Aidan Whiteley",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Mahjong players in a Chengdu park",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "mahjong players; Flickr location is only \"Chengdu\", not shown to be People's Park"
+      },
+      {
+        "url": "https://live.staticflickr.com/8343/8235095130_d366fdba43_b.jpg",
+        "source_page": "https://www.flickr.com/photos/91055277@N00/8235095130",
+        "author": "little_ram",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Teahouses in a Chengdu park",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Teahouse_in_Peoples_Park_-_Chengdu,_China_-_DSC05350.jpg/1280px-Teahouse_in_Peoples_Park_-_Chengdu,_China_-_DSC05350.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Teahouse_in_Peoples_Park_-_Chengdu,_China_-_DSC05350.jpg",
+        "author": "Daderot",
+        "licence": "CC0",
+        "caption": "Teahouse in People's Park, Chengdu",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Price corrected from 20-30 to 18-35: Cities Insider (Feb 2026) lists Heming basic jasmine tea 18-25 and mahjong tables 10-20 per hour; Chinavigators (Apr 2026) lists 20-35 a pot and free park entry. Coordinates inside People's Park (OSM), WGS-84. Photos 1 and 2 rejected (located only to \"Chengdu\"); added a verified Commons photo of a People's Park teahouse."
+    }
+  },
+  {
+    "id": "only-chengdu-16",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Pop culture & quirky",
+    "name": "People's Park matchmaking corner",
+    "name_local": "人民公园 相亲角",
+    "why": "Parents pin their adult kids' height, salary and CVs on umbrellas to find them a spouse",
+    "tip": "Weekend mornings; observe respectfully, avoid close-up photos",
+    "status": "open",
+    "status_note": "weekend gathering (a blog says every weekend, no hours). You are in Chengdu Sun 4 Jul, a weekend day, so it can be seen then; Mon 5 and Tue 6 Jul will have none. Chengdu-specific schedule is unconfirmed. Verifier: Chinavigators (Apr 2026) puts it near the north entrance, every weekend.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "People's Park, near the park entrance, Shaocheng Road, Qingyang District, Chengdu",
+      "address_local": "成都市青羊区少城路 人民公园(入口附近)",
+      "lat": 30.659719,
+      "lng": 104.054821,
+      "datum": "WGS-84",
+      "nearest_station": "People's Park (Line 2), Exit B",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.659719,104.054821",
+      "amap_url": "https://uri.amap.com/marker?position=104.057305,30.65728&name=People%27s%20Park%20Chengdu%20matchmaking&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/103295076"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "free entry to People's Park",
+      "source_url": "https://www.chinavigators.com/chengdu-peoples-park/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "weekends; hours not found",
+    "closed_days": [
+      "weekdays (no gathering)"
+    ],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "People's Park / Shaocheng",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 45,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Parents pin their adult children's CVs on umbrellas, weekends only",
+    "sources": [
+      "https://chengdutravel.github.io/travel-blog/how-chengdu-peoples-park-captures-the-spirit-of-the-city.htm",
+      "https://www.openstreetmap.org/way/103295076",
+      "https://www.chinavigators.com/chengdu-peoples-park/"
+    ],
+    "missing": [
+      "hours: no Chengdu-specific hours; Shanghai's market runs about noon-17:00 at weekends but do not assume the same",
+      "exact spot: 'near the entrance' only",
+      "photos: only one photo verified to show the matchmaking corner"
+    ],
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/8319/8039156513_53c6a1f608_b.jpg",
+        "source_page": "https://www.flickr.com/photos/96588621@N00/8039156513",
+        "author": "ccdoh1",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "Matchmaking corner in People's Park, Chengdu",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD%E5%8C%97%E5%A4%A7%E9%97%A8.jpg/1280px-%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD%E5%8C%97%E5%A4%A7%E9%97%A8.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD%E5%8C%97%E5%A4%A7%E9%97%A8.jpg",
+        "author": "Kcx36",
+        "licence": "CC BY-SA 4.0",
+        "caption": "North gate of People's Park",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "north gate of People's Park; does not show the matchmaking corner"
+      },
+      {
+        "url": "https://live.staticflickr.com/4883/46801136951_16a5c59370_b.jpg",
+        "source_page": "https://www.flickr.com/photos/79721788@N00/46801136951",
+        "author": "D-Stanley",
+        "licence": "CC BY 2.0",
+        "caption": "Sunday crowd in People's Park",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "Sunday dancers in People's Park; does not show the matchmaking corner"
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Price corrected from null to free (Chinavigators, Apr 2026, and Hello China Trip: free park entry). Weekend gathering near the north entrance confirmed by Chinavigators; Sun 4 Jul fits, so date_conflict false is right. Coordinates are a point inside People's Park (OSM), not the corner itself. Photos 2 and 3 rejected (north gate; dancers)."
+    }
+  },
+  {
+    "id": "only-chengdu-17",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chengdu",
+    "subsection": "Culture & history",
+    "name": "Sichuan opera face-changing at Shufeng Yayun",
+    "name_local": "蜀风雅韵 川剧变脸",
+    "why": "Masks swap in a blink (bian lian), plus fire-spitting, puppets and rolling-lamp comedy",
+    "tip": "Nightly ~20:00, 80 min; book front seats online; approx 150-300 CNY",
+    "status": "open",
+    "status_note": "shows nightly; one 2026 guide says 20:00, a ticket agent says the venue is open 14:00-21:30 with extra shows in peak season. You are there Sun-Tue, all fine. The street number differs between sources (73 vs 132 Qintai Road).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Shufeng Yayun Teahouse and Theatre, inside the east gate of the Municipal Culture Park, Qintai Road, Qingyang District, Chengdu",
+      "address_local": "成都市青羊区琴台路73号市文化公园东门内蜀风雅韵民俗茶馆 (另一来源: 琴台路132号)",
+      "lat": 30.663627,
+      "lng": 104.042755,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.663627,104.042755",
+      "amap_url": "https://uri.amap.com/marker?position=104.045208,30.661164&name=Shufeng%20Yayun%20Sichuan%20Opera&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/306455473"
+    },
+    "price": {
+      "min": 148,
+      "max": 188,
+      "currency": "CNY",
+      "unit": "per person (from-price, 2025)",
+      "usd_approx": "22–28",
+      "cop_approx": "78,000–99,000",
+      "fx_date": "2026-12-16",
+      "covers": "Show tickets from 188 (face-changing show) or from 148 (classical opera plus snack package); front seats cost more",
+      "source_url": "https://www.dahepiao.com/lvyounews1/20250618517243.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "venue about 14:00-21:30; main show about 20:00 for roughly 80 min (unconfirmed)",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Book via Ctrip/Trip.com, Damai or the theatre; front seats sell out in season",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Culture Park / Qintai Road",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "night",
+    "uniqueness": 4,
+    "one_liner": "Face-changing, fire-spitting and puppets at a classic Chengdu theatre",
+    "sources": [
+      "https://www.dahepiao.com/lvyounews1/20250618517243.html",
+      "https://www.openstreetmap.org/way/306455473",
+      "https://gs.ctrip.com/html5/you/sight/chengdu104/138459.html"
+    ],
+    "missing": [
+      "nearest_station: not found in any source",
+      "price: 2025 agent from-prices, no official price list",
+      "hours: show time not confirmed by the venue",
+      "address: Qintai Road number conflicts (73 vs 132)",
+      "photos: face-changing photo is from Flickr (BY-NC-ND), title names Shufeng Yayun"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Chengdu_-_Qintai_Road,_opera_-_panoramio.jpg/1280px-Chengdu_-_Qintai_Road,_opera_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_-_Qintai_Road,_opera_-_panoramio.jpg",
+        "author": "Pavel Špindler",
+        "licence": "CC BY 3.0",
+        "caption": "Qintai Road, opera quarter next to the Culture Park",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "night street scene on Qintai Road, about 120 m east of the theatre (Commons geotag); does not show Shufeng Yayun"
+      },
+      {
+        "url": "https://live.staticflickr.com/3115/3194321014_37e2d38e14_b.jpg",
+        "source_page": "https://www.flickr.com/photos/65314660@N00/3194321014",
+        "author": "hk_traveller",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "Face-changing show at Shufeng Yayun (title names the venue)",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sichuan_Opera_(45898193155).jpg/1280px-Sichuan_Opera_(45898193155).jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sichuan_Opera_(45898193155).jpg",
+        "author": "David Stanley",
+        "licence": "CC BY 2.0",
+        "caption": "Sichuan opera at the Shufengya Yun teahouse (per the file description)",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": true,
+        "verifier_note": "stage banner reads 蜀风雅韵 and the Commons geotag is at the venue; mechanical check failure was a Commons HTTP 429 rate limit, not a bad file; re-loaded and viewed at 500 px"
+      }
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "corrected",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Location source corrected: way/3064554 returns 404; the theatre is OSM way 306455473 (蜀风雅韵, 汉廊), whose centroid equals the stored coordinates (WGS-84). Price confirmed by Trip.com (CNY 148 on the day captured). Show times vary by seller (19:00/20:00); Trip.com hours 14:00-22:00. Photo 1 rejected (street, not the theatre); photo 3 stage banner reads 蜀风雅韵."
+    }
+  }
+]

@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "only-osaka-kyoto-35",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Fushimi sake district",
+  "name_local": "伏見の酒蔵 (月桂冠大倉記念館)",
+  "why": "Soft spring water feeds Fushimi's many breweries; Gekkeikan has brewed here since 1637",
+  "tip": "Gekkeikan Okura museum ~600 yen with tasting; walk the canals",
+  "status": "open",
+  "status_note": "Gekkeikan museum open daily except 28 Dec–4 Jan and 13–16 Aug; Sat 19, Sun 20 and Mon 21 Jun 2027 are all fine",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Gekkeikan Okura Sake Museum, 247 Minamihama-cho, Fushimi-ku, Kyoto 612-8660",
+   "address_local": "〒612-8660 京都市伏見区南浜町247 月桂冠大倉記念館",
+   "lat": 34.928879,
+   "lng": 135.761629,
+   "datum": "WGS-84",
+   "nearest_station": "Keihan Chushojima Station (about 5 min on foot); Fushimi-Momoyama 10 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.928879,135.761629",
+   "amap_url": null,
+   "source_url": "http://www.gekkeikan.com/museum/"
+  },
+  "price": {
+   "min": 600,
+   "max": 600,
+   "currency": "JPY",
+   "unit": "per adult (20+)",
+   "usd_approx": "4",
+   "cop_approx": "13,000",
+   "fx_date": "2026-12-16",
+   "covers": "museum entry with sake tasting afterwards and a gift; 13-19 yrs 100 yen, under 13 free; cashless only",
+   "source_url": "http://www.gekkeikan.com/museum/",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://travel.navitime.com/en/area/jp/spot/02301-1301357/"
+  },
+  "hours": "daily 09:30–16:30 (last entry 16:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-ins allowed but may wait; online reservation by date and time gives priority (self-guided)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fushimi (Chushojima canal area)",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Sake museum and tasting in Kyoto’s brewing quarter; canal walk after",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gekkeikan_Okura_Sake_Museum01nt3200.jpg/1280px-Gekkeikan_Okura_Sake_Museum01nt3200.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gekkeikan_Okura_Sake_Museum01nt3200.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Gekkeikan Okura Sake Museum, Fushimi",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Kyoto_Fushimi_Horikawa02s4592.jpg/1280px-Kyoto_Fushimi_Horikawa02s4592.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kyoto_Fushimi_Horikawa02s4592.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Horikawa canal in Fushimi, where the old sake boats ran",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/8530/8681167939_c32905a6e3_b.jpg",
+    "source_page": "https://www.flickr.com/photos/63312719@N08/8681167939",
+    "author": "lensonjapan",
+    "licence": "CC BY 2.0",
+    "caption": "Jikkokubune boat on the Horikawa canal below Gekkeikan brewery storehouses, Fushimi",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "http://www.gekkeikan.com/museum/",
+   "https://kyoto.travel/es/museums/89.html"
+  ],
+  "missing": [
+   "photos: no interior (tasting or brewing) photo found",
+   "pin is the Gekkeikan museum; other breweries in the district were not researched individually"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: museum street front, canal, and canal boat with Gekkeikan storehouses (Flickr title \"Gekkeikan sake brewery in Fushimi\"); caption of photo 3 made precise. Pin equals the OpenStreetMap museum polygon (way 674180885); reverse geocode gives Minamihama street, Fushimi. Price 600 yen (20+), 100 yen 13-19, free under 13 confirmed by NAVITIME. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-36",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Uji matcha & Byodoin",
+  "name_local": "宇治抹茶と平等院",
+  "why": "The temple on Japan's 10-yen coin, in the town whose tea made matcha famous",
+  "tip": "Matcha parfait at Nakamura Tokichi; 25 min from Kyoto on JR",
+  "status": "open",
+  "status_note": "Byodoin open daily; Nakamura Tokichi main store closed only 1 Jan per its site (weekly closure not listed); Phoenix Hall interior is a timed first-come tour",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Byodoin Temple, 116 Uji-Renge, Uji, Kyoto 611-0021 (Nakamura Tokichi Honten: 10 Uji Ichiban, Uji)",
+   "address_local": "〒611-0021 京都府宇治市宇治蓮華116 平等院",
+   "lat": 34.8895,
+   "lng": 135.807453,
+   "datum": "WGS-84",
+   "nearest_station": "JR Uji Station or Keihan Uji Station, about 10 min on foot (Nakamura Tokichi is 1 min from JR Uji)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.8895,135.807453",
+   "amap_url": null,
+   "source_url": "https://www.japan-guide.com/e/e3923.html"
+  },
+  "price": {
+   "min": 700,
+   "max": 1000,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "4–6",
+   "cop_approx": "15,200–21,700",
+   "fx_date": "2026-12-16",
+   "covers": "garden plus Hosho-kan museum 700 yen; Phoenix Hall interior tour +300 yen (so about 1,000 yen); matcha parfait extra, price not confirmed (sources say 1,200–1,950 yen)",
+   "source_url": "https://www.japan-guide.com/e/e3923.html",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://kyoto.travel/en/shrine_temple/124.html"
+  },
+  "hours": "Byodoin garden 08:45–17:30 (last entry 17:15); museum 09:00–17:00; Phoenix Hall tours 09:30–16:10; Nakamura Tokichi shop and cafe 10:00–17:30 (cafe last call 16:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Phoenix Hall interior: numbered tickets on arrival, about 50 people every 20 min; Nakamura Tokichi: take a numbered ticket, waits of 30–100 min reported",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Uji",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "The Phoenix Hall from the 10-yen coin, then matcha in tea’s home town",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Byodoin_Phoenix_Hall_Uji_2009.jpg/1280px-Byodoin_Phoenix_Hall_Uji_2009.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Byodoin_Phoenix_Hall_Uji_2009.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Phoenix Hall (Hoo-do) of Byodoin across the pond",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/La_Descente_du_Bouddha_Amida_%28temple_Byodoin%2C_Uji%29_%2842159390094%29.jpg/1280px-La_Descente_du_Bouddha_Amida_%28temple_Byodoin%2C_Uji%29_%2842159390094%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:La_Descente_du_Bouddha_Amida_%28temple_Byodoin%2C_Uji%29_%2842159390094%29.jpg",
+    "author": "Jean-Pierre Dalbéra from Paris, France",
+    "licence": "CC BY 2.0",
+    "caption": "Raigo painting of Amida descending, Byodoin (door painting; artwork, not the building)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/5777/23091216965_3cde4404f3_b.jpg",
+    "source_page": "https://www.flickr.com/photos/48043232@N05/23091216965",
+    "author": "RCJ00",
+    "licence": "CC BY 2.0",
+    "caption": "Matcha with cakes at Nakamura Tokichi Honten (Flickr description: \"A feast at Nakamura Tokichi Honten\")",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.japan-guide.com/e/e3923.html",
+   "https://global.tokichi.jp/pages/stores"
+  ],
+  "missing": [
+   "Nakamura Tokichi weekly closed day: not listed",
+   "parfait price: sources conflict (1,200–1,950 yen)",
+   "Nakamura Tokichi Japanese name not given on its English page"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 3 author corrected from \"lecrajane\" to the Flickr owner \"RCJ00\" (CC BY 2.0); its Flickr description names Nakamura Tokichi Honten, so the venue is now confirmed. Photo 2 is a painting, accepted as the inside view. Pin is about 20 m from the OSM Hoo-do (Phoenix Hall) polygon, on the temple approach. 700 yen + 300 yen Phoenix Hall interior, 09:30-16:10 every 20 min, confirmed by Kyoto City tourism and other guides. Nakamura Tokichi: no weekly closure in any source (GLTJP: open every day). Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-37",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Nightlife",
+  "name": "Pontocho & Kamogawa yuka",
+  "name_local": "先斗町と鴨川納涼床",
+  "why": "A lantern-lit alley whose bars open summer decks over the Kamo River",
+  "tip": "Yuka season May-Sept; book dinner, or drink on the riverbank cheaply",
+  "status": "seasonal",
+  "status_note": "Noryo-yuka decks run from 1 May (some to 15 or 31 Oct), so 19–21 Jun 2027 is in season; June is also the rainy season",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Pontocho alley, Nakagyo-ku, Kyoto 604-8023 (yuka decks on the Kamo River side)",
+   "address_local": "〒604-8023 京都市中京区 先斗町",
+   "lat": 35.00597,
+   "lng": 135.771088,
+   "datum": "WGS-84",
+   "nearest_station": "Keihan Shijo (Gion-Shijo) or Hankyu Kawaramachi, a few minutes on foot",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.00597,135.771088",
+   "amap_url": null,
+   "source_url": "https://magical-trip.com/media/the-ultimate-guide-to-pontocho-kyotos-most-enchanting-alley"
+  },
+  "price": {
+   "min": 2970,
+   "max": 11000,
+   "currency": "JPY",
+   "unit": "per person, meal",
+   "usd_approx": "18–68",
+   "cop_approx": "64,600–239,200",
+   "fx_date": "2026-12-16",
+   "covers": "a sit-down yuka meal: lunch sets from 2,970 yen, dinner kaiseki 6,600–11,000 yen at Pontocho Izumoya (example); walking the alley costs nothing but no source says so. Caution: several Kamogawa yuka restaurants serve daytime (lunch) on the deck only in May and September, and evenings only in high summer, so a June lunch on a deck is not assured; ask the restaurant",
+   "source_url": "https://www.magical-trip.com/media/noryo-yuka-kawadoko-kyotos-riverside-dining-in-summer/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "restaurants roughly 11:30–22:00 (example: Izumoya); yuka season from 1 May",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "book dinner on a deck by phone or restaurant site; Pontocho Izumoya 075-211-2501; riverside drinking on the bank needs no booking",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Pontocho / Kamo River",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Lantern alley with summer dining decks hanging over the Kamo River",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Kimono_ladies_by_MissionControl_in_Pontocho%2C_Kyoto.jpg/1280px-Kimono_ladies_by_MissionControl_in_Pontocho%2C_Kyoto.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kimono_ladies_by_MissionControl_in_Pontocho%2C_Kyoto.jpg",
+    "author": "MissionControl from Pontocho, Nakagyo, Kyoto",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Pontocho alley, Kyoto",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Kyoto_Kamogawa_Noryo-Yuka.jpg/1280px-Kyoto_Kamogawa_Noryo-Yuka.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kyoto_Kamogawa_Noryo-Yuka.jpg",
+    "author": "MaedaAkihiko",
+    "licence": "CC0 1.0",
+    "caption": "Kamogawa noryo-yuka riverside deck",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Pontocho_Alley_at_night_%2852364440849%29.jpg/1280px-Pontocho_Alley_at_night_%2852364440849%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pontocho_Alley_at_night_(52364440849).jpg",
+    "author": "Sergiy Galyonkin from Raleigh, USA",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Pontocho alley at night, lanterns",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.magical-trip.com/media/noryo-yuka-kawadoko-kyotos-riverside-dining-in-summer/",
+   "https://magical-trip.com/media/the-ultimate-guide-to-pontocho-kyotos-most-enchanting-alley"
+  ],
+  "missing": [
+   "exact 2027 yuka opening date: set each year by restaurants",
+   "rain policy: not covered by sources",
+   "station names: general knowledge, not from a fetched page",
+   "price: only one third-party source (magical-trip) for Izumoya menu prices; no independent 2026 confirmation",
+   "June daytime yuka: per restaurant; one listing says Izumoya runs lunch on the deck only in May and September"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos all show Pontocho or the Kamo river decks. Pin on Pontocho alley (OSM reverse: Pontocho Alley, Nabeyacho, 604-8023). 2026 yuka season 1 May-15 Oct per Kyoto City tourism (ja.kyoto.travel event 4902), so mid-June is in season. Price kept as found but rejected: Izumoya prices come from one third-party page only, and a Walkerplus listing says lunch on the deck is May/September only (also \"7-8 months night only\"), so the 2,970 yen lunch minimum may not apply in June. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-38",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Nintendo Museum",
+  "name_local": "ニンテンドーミュージアム",
+  "why": "Nintendo's own museum in its hometown, on its old playing-card factory site",
+  "tip": "Lottery only: enter in March for June visits; adult ~3,300 yen",
+  "status": "open",
+  "status_note": "Closed Tuesdays (and 30 Dec–3 Jan); you are there Sat–Mon so no clash. Tickets only by lottery for a set date and time",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Nintendo Museum, 56 Kaguraden, Ogura-cho, Uji, Kyoto 611-0042",
+   "address_local": "〒611-0042 京都府宇治市小倉町神楽田56 ニンテンドーミュージアム",
+   "lat": 34.89257,
+   "lng": 135.784205,
+   "datum": "WGS-84",
+   "nearest_station": "Kintetsu Ogura Station (about 5 min, east exit); JR Ogura Station about 8 min (north exit)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.89257,135.784205",
+   "amap_url": null,
+   "source_url": "https://museum.nintendo.com/en/access/index.html"
+  },
+  "price": {
+   "min": 3300,
+   "max": 3300,
+   "currency": "JPY",
+   "unit": "per adult (18+)",
+   "usd_approx": "20",
+   "cop_approx": "71,800",
+   "fx_date": "2026-12-16",
+   "covers": "entry for one set date and time; youth 12–17 2,200 yen, child 6–11 1,100 yen, under 6 free",
+   "source_url": "https://museum.nintendo.com/en/guide/",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://www.nintendolife.com/guides/nintendo-museum-everything-you-need-to-know-ticket-reservations-pricing-opening-hours-and-more"
+  },
+  "hours": "10:00–20:00",
+  "closed_days": [
+   "Tue"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "random-draw lottery on museum-tickets.nintendo.com, results by email; no door sales",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Uji (Ogura)",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Nintendo’s own museum, entry by ticket lottery only",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Nintendo_Museum_Entrance.jpg/1280px-Nintendo_Museum_Entrance.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg",
+    "author": "Nagomijirap",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Nintendo Museum entrance",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54162640679_767f19dcc9_b.jpg",
+    "source_page": "https://www.flickr.com/photos/27917561@N00/54162640679",
+    "author": "jpellgen (@1105_jp)",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Super Mario merchandise display, Nintendo Museum (Flickr title \"Nintendo Museum - Super Mario\")",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54162781185_1059ca1339_b.jpg",
+    "source_page": "https://www.flickr.com/photos/27917561@N00/54162781185",
+    "author": "jpellgen (@1105_jp)",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Super Famicom game boxes on display (Flickr title \"Nintendo Museum - Vintage Games\")",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://museum.nintendo.com/en/guide/",
+   "https://museum.nintendo.com/en/access/index.html",
+   "https://www.planmyjapan.com/nintendo-museum-kyoto-japan-tickets-photos/"
+  ],
+  "missing": [
+   "lottery entry window for 19–21 Jun 2027: not published as of 16 Dec 2026 (the tip says March; not confirmed)",
+   "2027 prices may change",
+   "Japanese address: Japanese page not fetched, address in Japanese is a translation of the English one"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 2 caption corrected: it shows a merchandise shelf, not an exhibit. Both Flickr photos are titled Nintendo Museum, Ogura (Uji); licence CC BY-NC-ND 2.0 confirmed. Pin equals the OSM museum polygon (way 263330850). 3,300 yen adult and Tuesday closure confirmed on the official guide and Nintendo Life. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-39",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Kyoto International Manga Museum",
+  "name_local": "京都国際マンガミュージアム",
+  "why": "Some 300,000 manga items in a former school; read freely from the 'wall of manga'",
+  "tip": "Closed Weds; shut 15-19 Jun 2026 for upkeep, so check June 2027",
+  "status": "open",
+  "status_note": "Closed Wednesdays (next day if Wednesday is a holiday) and New Year; no 2027 closure notice found. The 15–19 Jun 2026 shutdown was last year; check the calendar before going",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Kyoto International Manga Museum, Karasuma-Oike, Nakagyo-ku, Kyoto 604-0846",
+   "address_local": "〒604-0846 京都市中京区 烏丸御池 京都国際マンガミュージアム",
+   "lat": 35.011696,
+   "lng": 135.759176,
+   "datum": "WGS-84",
+   "nearest_station": "Karasuma-Oike Station (Karasuma and Tozai lines), right beside it",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.011696,135.759176",
+   "amap_url": null,
+   "source_url": "https://www.kyotomm.jp/en/opentime-cost/"
+  },
+  "price": {
+   "min": 1200,
+   "max": 1200,
+   "currency": "JPY",
+   "unit": "per adult (19+)",
+   "usd_approx": "7",
+   "cop_approx": "26,100",
+   "fx_date": "2026-12-16",
+   "covers": "permanent exhibits and the wall of manga; special exhibitions not included; yearly passport 6,000 yen",
+   "source_url": "https://www.kyotomm.jp/en/opentime-cost/",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://www.walkerplus.com/spot/ar0726s03577/price.html"
+  },
+  "hours": "10:00–17:00 (last entry 16:30)",
+  "closed_days": [
+   "Wed"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "pay at the door",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Karasuma-Oike",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "A former school lined with about 300,000 manga you can read",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Sitting_people_reading_outdoors_at_Kyoto_International_Manga_Museum_20080608.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sitting_people_reading_outdoors_at_Kyoto_International_Manga_Museum_20080608.jpg",
+    "author": "Tatyana Temirbulatova",
+    "licence": "CC BY 2.0",
+    "caption": "Readers on the lawn outside the Kyoto International Manga Museum",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Kyoto_International_Manga_Museum_-_Main_Exhibit.jpg/1280px-Kyoto_International_Manga_Museum_-_Main_Exhibit.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kyoto_International_Manga_Museum_-_Main_Exhibit.jpg",
+    "author": "Kento Ikeda",
+    "licence": "CC BY 2.0",
+    "caption": "Main exhibit hall",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/3527/4566447398_a24b2a7675_b.jpg",
+    "source_page": "https://www.flickr.com/photos/14789435@N03/4566447398",
+    "author": "kento.ikeda",
+    "licence": "CC BY 2.0",
+    "caption": "The Wall of Manga",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.kyotomm.jp/en/opentime-cost/",
+   "https://www.japan-guide.com/e/e3962.html"
+  ],
+  "missing": [
+   "street number in the address: only the district was confirmed",
+   "June 2027 calendar not published yet"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 1 URL and source page cleaned of utm tracking parameters (original is 1024 px wide, Commons API). All three show the museum. Pin on the museum site (OSM reverse: museum cafe, Karasuma street). 1,200 yen adult confirmed on the official page and Walkerplus (Jan 2026 listing; older listings say 900). Closed Wednesdays confirmed; no June 2027 maintenance notice found. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-40",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Uzumasa Kyoto Village",
+  "name_local": "うずまさ京都村 (旧 東映太秦映画村)",
+  "why": "A working samurai-film studio lot, relaunched in 2026 as an immersive Edo-town park",
+  "tip": "Ex-Toei Kyoto Studio Park; new nightlife zone planned spring 2027",
+  "status": "open",
+  "status_note": "Reopened 28 Mar 2026 as Uzumasa Kyoto Village; closed on some Tuesdays (calendar not retrieved); you are there Sat–Mon. Phase 2 is due spring 2027 and prices may change",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Uzumasa Kyoto Village (ex Toei Kyoto Studio Park), 10 Uzumasa Higashihachiokacho, Ukyo-ku, Kyoto 616-8161",
+   "address_local": "〒616-8161 京都市右京区太秦東蜂岡町10",
+   "lat": 35.016464,
+   "lng": 135.708206,
+   "datum": "WGS-84",
+   "nearest_station": "Keifuku Uzumasa-Koryuji Station about 5 min; JR Uzumasa Station about 5 min per ticket sellers; JR Hanazono 15 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.016464,135.708206",
+   "amap_url": null,
+   "source_url": "https://en.eigamura.com/hours-tickets"
+  },
+  "price": {
+   "min": 2000,
+   "max": 2800,
+   "currency": "JPY",
+   "unit": "per adult (13+)",
+   "usd_approx": "12–17",
+   "cop_approx": "43,500–60,900",
+   "fx_date": "2026-12-16",
+   "covers": "1-day ticket 2,800 yen (10:00–21:00); evening ticket from 17:00 2,000 yen; some attractions 400–800 yen extra; these prices run until Phase 2 opens in spring 2027",
+   "source_url": "https://en.eigamura.com/hours-tickets",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://livejapan.com/en/in-kansai/in-pref-kyoto/in-arashiyama_uzumasa/article-a2000227/"
+  },
+  "hours": "10:00–21:00 (entry closes 1 hour earlier; some areas close 18:00; paid cultural experiences daytime only)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "tickets sold online since 18 Feb 2026 or at the gate; live drama and workshops may need booking",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Uzumasa",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "A working samurai-film lot reopened in 2026 as an Edo-town park",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/130706_Toei_Kyoto_Studio_Park_Kyoto_Japan07n.jpg/1280px-130706_Toei_Kyoto_Studio_Park_Kyoto_Japan07n.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:130706_Toei_Kyoto_Studio_Park_Kyoto_Japan07n.jpg",
+    "author": "663highland",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Hall in Toei Kyoto Studio Park, 2013 (before the 2026 renewal)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Eigamura_set.jpg/1280px-Eigamura_set.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Eigamura_set.jpg",
+    "author": "Japanexperterna.se",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Film set at Eigamura",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/3901/14583360482_e6335f09ce_b.jpg",
+    "source_page": "https://www.flickr.com/photos/68532869@N08/14583360482",
+    "author": "Japanexperterna.se",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Samurai and ronin actors at Toei Eigamura (Flickr description)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://en.eigamura.com/hours-tickets",
+   "https://www.japan-guide.com/blog/raina/260402.html",
+   "https://www.japan-guide.com/e/e3934.html",
+   "https://www.ttgasia.com/2025/11/21/toei-kyoto-studio-park-to-rebrand-as-uzumasa-kyoto-village-in-march-2026/"
+  ],
+  "missing": [
+   "closed days for June 2027: business calendar not retrieved",
+   "photos predate the 2026 renewal",
+   "tip says a new nightlife zone is planned for spring 2027: no dates found"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 1 caption corrected (it shows a hall, not a street). Pin is inside the OSM theme park (reverse: TOEI Kyoto Studio Park, 10 Uzumasa-Higashihachiokacho, 616-8161). 2,800 yen 1DAY and 2,000 yen night ticket (until Phase 2, spring 2027) confirmed by the official site and LIVE JAPAN. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-41",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Otagi Nenbutsu-ji",
+  "name_local": "愛宕念仏寺",
+  "why": "1,200 moss-covered stone disciples with goofy faces, carved by amateur visitors",
+  "tip": "~500 yen; 20 min walk past Arashiyama; quiet and great in drizzle",
+  "status": "open",
+  "status_note": "Official temple site: 09:00-16:00, closed every Wednesday and Saturday. You are there Sat 19, Sun 20 and Mon 21 Jun: Saturday is closed, Sunday and Monday are open",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Otagi Nenbutsu-ji, 2-5 Fukatani-cho, Sagatoriimoto, Ukyo-ku, Kyoto 616-8439",
+   "address_local": "〒616-8439 京都市右京区嵯峨鳥居本深谷町2-5 愛宕念仏寺",
+   "lat": 35.03116,
+   "lng": 135.661234,
+   "datum": "WGS-84",
+   "nearest_station": "Kyoto Bus #94 (towards Kiyotaki) to Otagi-dera-mae stop, about 25 min from Arashiyama; or taxi about 5 min from JR Saga-Arashiyama (official site)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.03116,135.661234",
+   "amap_url": null,
+   "source_url": "https://www.otagiji.com/visit-en"
+  },
+  "price": {
+   "min": 1000,
+   "max": 1000,
+   "currency": "JPY",
+   "unit": "per person",
+   "usd_approx": "6",
+   "cop_approx": "21,700",
+   "fx_date": "2026-12-16",
+   "covers": "temple entry 1,000 yen; under 10 free; groups of 10+ 20% off (official site). The Sagano tourism page still says 400 yen, and rurubu confirms 1,000 yen",
+   "source_url": "https://www.otagiji.com/visit-en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-16:00",
+  "closed_days": [
+   "Wed",
+   "Sat"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "pay at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Sagano / Toriimoto",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 5,
+  "one_liner": "1,200 mossy rakan statues with goofy faces, carved by visitors",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/7570/15936205711_42b0b9770e_b.jpg",
+    "source_page": "https://www.flickr.com/photos/99751138@N07/15936205711",
+    "author": "Raymond.Ling.43",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Rakan statues at Otagi Nenbutsu-ji",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/52452468801_a8752b80e1_b.jpg",
+    "source_page": "https://www.flickr.com/photos/74399113@N07/52452468801",
+    "author": "Patrick Vierthaler (using albums)",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Moss-covered stone disciples",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/23624193674_3269634241_b.jpg",
+    "source_page": "https://www.flickr.com/photos/64151236@N07/23624193674",
+    "author": "Christian Kaden",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Rakan statues in the grounds (photographer watermark in the lower right)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.sagano-kanko.co.jp/en/?p=250",
+   "https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji",
+   "https://www.otagiji.com/visit-en",
+   "https://www.otagiji.com/visit-jp",
+   "https://rurubu.jp/andmore/spot/80027281"
+  ],
+  "missing": [
+   "photos: Flickr, non-commercial licences; no Commons photo with a verified licence was reachable (Commons API rate limited)"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "corrected",
+   "price": "corrected",
+   "status": "corrected",
+   "notes": "Price corrected 400 -> 1,000 yen: the temple's own site (otagiji.com visit-en and visit-jp) says 1,000 yen, under 10 free, and rurubu agrees; the Sagano tourism page (400 yen, no days off) is outdated. Hours corrected to 09:00-16:00 and closed days to Wed and Sat (official): the group can go Sun 20 or Mon 21, not Sat 19. Nearest transport replaced with the official bus #94 to Otagi-dera-mae. Pin equals the OSM temple polygon (way 1230442951); address matches the official one. Photos: all three show the rakan statues; NC/ND Flickr licences confirmed (41_2 carries a watermark)."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-42",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Yasui Konpiragu",
+  "name_local": "安井金比羅宮",
+  "why": "Crawl through a paper-covered 'breakup stone' to cut bad ties and bind good ones",
+  "tip": "Free; write a wish slip, crawl through front then back",
+  "status": "open",
+  "status_note": "Grounds open all day; amulet office 09:00–17:30",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Yasui Konpiragu, 70 Shimobentencho, Higashiyama-ku, Kyoto 605-0823",
+   "address_local": "〒605-0823 京都市東山区下弁天町70 安井金比羅宮",
+   "lat": 34.999895,
+   "lng": 135.775938,
+   "datum": "WGS-84",
+   "nearest_station": "Keihan Gion-Shijo Station, about 10 min on foot",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.999895,135.775938",
+   "amap_url": null,
+   "source_url": "https://www.gltjp.com/en/directory/item/14263/"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "JPY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "grounds and the crawl-through stone are free; the paper slip (katashiro) is taken for an offering of 100 yen or more in the box",
+   "source_url": "https://www.japan-experience.com/fr/node/7783",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://www.veltra.com/jp/yokka/article/kyoto-enkiri-yasui/"
+  },
+  "hours": "grounds open 24 h; amulet office 09:00–17:30",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Gion",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 30,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Crawl through a paper-covered stone to cut bad ties",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/51472100637_6da479ec11_b.jpg",
+    "source_page": "https://www.flickr.com/photos/128275472@N07/51472100637",
+    "author": "雷太",
+    "licence": "CC BY 2.0",
+    "caption": "Yasui Konpiragu shrine",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr licence is now All Rights Reserved (page data license 0), not CC BY 2.0; also the same shot as the Commons copy (photo 3)"
+   },
+   {
+    "url": "https://live.staticflickr.com/2813/13826525574_921b6de676_b.jpg",
+    "source_page": "https://www.flickr.com/photos/65947222@N00/13826525574",
+    "author": "wongwt",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Worship hall with lanterns, Yasui Konpiragu",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Yasui_Konpiragu_Donation_box.jpg/1280px-Yasui_Konpiragu_Donation_box.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yasui_Konpiragu_Donation_box.jpg",
+    "author": "Raita Futo from Tokyo, Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Worship hall and offertory box, Yasui Konpiragu (Commons copy, CC BY 2.0)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Yasui_Kompira-gu_Kyoto_Japan_paper_charm_sculpture.jpg/1280px-Yasui_Kompira-gu_Kyoto_Japan_paper_charm_sculpture.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yasui_Kompira-gu_Kyoto_Japan_paper_charm_sculpture.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "The paper-covered breakup stone (enkiri-enmusubi-hi) in front of the main hall",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/A_woman_crawls_through_a_hole_as_part_of_a_Shinto_ritual_at_a_temple_in_Kyoto_%2853620865506%29.jpg/1280px-A_woman_crawls_through_a_hole_as_part_of_a_Shinto_ritual_at_a_temple_in_Kyoto_%2853620865506%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_woman_crawls_through_a_hole_as_part_of_a_Shinto_ritual_at_a_temple_in_Kyoto_(53620865506).jpg",
+    "author": "Winniepix",
+    "licence": "CC BY 2.0",
+    "caption": "Crawling through the stone (Commons description: Yasui Konpiragu)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.gltjp.com/en/directory/item/14263/",
+   "https://insidekyoto.com/yasui-kompira-gu-shrine",
+   "https://www.japan-experience.com/fr/node/7783"
+  ],
+  "missing": [
+   "walking time from Gion-Shijo: not confirmed (Time Out only says near)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 1 rejected (Flickr now All Rights Reserved; same shot as photo 3). Added two Commons photos the verifier viewed: the paper-covered stone with the main hall (663highland, CC BY 2.5) and a visitor crawling through it (Winniepix, CC BY 2.0). Pin equals the OSM shrine polygon (way 1554873121). Free entry and 24 h worship confirmed by Japanese guides (VELTRA, tabi-mag); katashiro is about a 100 yen+ offering, so covers updated. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-43",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Day trip",
+  "name": "Nara Park & Todaiji",
+  "name_local": "奈良公園と東大寺",
+  "why": "Bowing wild deer, and one of the world's largest wooden halls around a 15m bronze Buddha",
+  "tip": "45 min from Osaka-Namba on Kintetsu; deer crackers ~200 yen",
+  "status": "open",
+  "status_note": "Park open 24 h; Todaiji Great Buddha Hall open daily (07:30–17:30 Apr–Oct)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Todaiji, 406-1 Zoushi-cho, Nara 630-8587 (inside Nara Park)",
+   "address_local": "〒630-8587 奈良県奈良市雑司町406-1 東大寺",
+   "lat": 34.688244,
+   "lng": 135.839757,
+   "datum": "WGS-84",
+   "nearest_station": "Kintetsu-Nara or JR Nara, about 20 min on foot through the park",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.688244,135.839757",
+   "amap_url": null,
+   "source_url": "https://narashikanko.or.jp/en/spot/detail_10001.html"
+  },
+  "price": {
+   "min": 800,
+   "max": 800,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "5",
+   "cop_approx": "17,400",
+   "fx_date": "2026-12-16",
+   "covers": "Great Buddha Hall 800 yen from age 13 (junior-high and up), 400 yen ages 6-12; hall + Todaiji Museum 1,200 yen; Nara Park itself is free; deer crackers about 200 yen for ten (separate)",
+   "source_url": "https://www.todaiji.or.jp/en/?p=8117",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://www.airtrip.jp/travel-column/6299"
+  },
+  "hours": "Great Buddha Hall 07:30–17:30 (Apr–Oct); park open 24 h",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "pay at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nara Park",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Bowing wild deer and a 15 m bronze Buddha in a vast wooden hall",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Todaiji_Daibutsuden.jpg/1280px-Todaiji_Daibutsuden.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Todaiji_Daibutsuden.jpg",
+    "author": "Dalangalma",
+    "licence": "CC BY 2.0",
+    "caption": "Todaiji Great Buddha Hall",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/3266/2370142447_dbfce04ed5_b.jpg",
+    "source_page": "https://www.flickr.com/photos/14151763@N05/2370142447",
+    "author": "kucing1",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Deer in Nara Park",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/7131/13887579764_0311bc8f1c_b.jpg",
+    "source_page": "https://www.flickr.com/photos/115630165@N06/13887579764",
+    "author": "J. Damasio",
+    "licence": "CC BY 2.0",
+    "caption": "Great Buddha Hall, Todaiji",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "near-identical view to photo 1 (Daibutsuden front from the approach, sepia filtered); mechanical check also failed it (no pixel size)"
+   }
+  ],
+  "sources": [
+   "https://www.todaiji.or.jp/en/?p=8117",
+   "https://narashikanko.or.jp/en/spot/detail_10001.html",
+   "https://soranews24.com/2019/10/01/naras-deer-cookie-rice-crackers-get-their-first-price-increase-in-28-years/"
+  ],
+  "missing": [
+   "walking time from stations: third-party guides only",
+   "Nara Park has no single pin: Todaiji used"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 3 rejected as a near-duplicate of the main view. Price 800 yen confirmed on the official Todaiji page and airtrip; covers corrected: 800 yen applies from 13, not 16, and the joint ticket is 1,200 yen. Hours 07:30-17:30 Apr-Oct confirmed (official). Pin is in front of the Daibutsuden (OSM reverse: octagonal lantern, Zoushi area). Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-44",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Nakatanidou mochi pounding",
+  "name_local": "中谷堂 (高速餅つき)",
+  "why": "Lightning-fast mochi pounding show, then warm mugwort mochi straight from the mortar",
+  "tip": "5 min from Kintetsu Nara; shows run at random times, follow the crowd",
+  "status": "open",
+  "status_note": "10:00-19:00; closed irregularly (Retty, HOT PEPPER: 不定休; one listing says Tuesday); may sell out early",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Nakatanidou, 29 Hashimotocho, Nara 630-8217",
+   "address_local": "〒630-8217 奈良県奈良市橋本町29 中谷堂",
+   "lat": 34.681925,
+   "lng": 135.828857,
+   "datum": "WGS-84",
+   "nearest_station": "Kintetsu-Nara Station, about 5 min on foot",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.681925,135.828857",
+   "amap_url": null,
+   "source_url": "https://www.gltjp.com/en/directory/item/13285/"
+  },
+  "price": {
+   "min": 200,
+   "max": 200,
+   "currency": "JPY",
+   "unit": "per piece",
+   "usd_approx": "1",
+   "cop_approx": "4,300",
+   "fx_date": "2026-12-16",
+   "covers": "one yomogi (mugwort) mochi about 200 yen; 3 for 600, 6 for 1,200, 10 for 2,000",
+   "source_url": "https://www.gltjp.com/en/directory/item/13285/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "10:00–19:00 (may close earlier when sold out)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "queue at the shop; pounding shows are unscheduled",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nara (Higashimuki)",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Lightning mochi pounding, then warm mugwort mochi on the spot",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Higashimuki-Nara-June_2019.jpg/1280px-Higashimuki-Nara-June_2019.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Higashimuki-Nara-June_2019.jpg",
+    "author": "Cun Cun",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Higashimuki shopping street, Nara",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "shows the Higashimuki shopping street arcade entrance, not the Nakatanidou shop"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/48938661092_aa0499bebe_b.jpg",
+    "source_page": "https://www.flickr.com/photos/96094940@N04/48938661092",
+    "author": "afs1180",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Yomogi mochi",
+    "view": "detail",
+    "width": 1001,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Sanjodori_Nakatanido.jpg/1280px-Sanjodori_Nakatanido.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sanjodori_Nakatanido.jpg",
+    "author": "marufish (Flickr)",
+    "licence": "CC BY-SA 2.0",
+    "caption": "High-speed mochi pounding at Nakatanidou, Sanjo-dori (2006)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.gltjp.com/en/directory/item/13285/",
+   "https://autoreserve.com/en/restaurants/cA1HtBYAzBTNRNvDAEX7"
+  ],
+  "missing": [
+   "closed days: sources conflict (irregular vs Tuesday)",
+   "payment: one listing says cash only",
+   "photos: no exterior of the shop itself",
+   "price: sources give 130, 150, 180 and 200 yen per piece; no dated official price"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photo 1 rejected (shopping street, not the shop). Added a Commons photo of the pounding at Nakatanidou (Commons description names the shop). Pin equals the OSM shop node (1852762778), address 29 Hashimotocho matches. Price kept but rejected: LIVE JAPAN gives 150 yen, older guides 130 yen, a 2024 post 180 yen; 200 yen could not be confirmed. Hours 10:00-19:00 and irregular closing confirmed by Retty/HOT PEPPER listings."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-45",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Day trip",
+  "name": "Horyuji Temple",
+  "name_local": "法隆寺",
+  "why": "Its 7th-century halls are among the world's oldest surviving wooden buildings",
+  "tip": "JR to Horyuji station, then bus or 20 min walk; ~1,500 yen",
+  "status": "open",
+  "status_note": "Open daily 08:00–17:00 (22 Feb–3 Nov)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Horyuji, 1-1 Horyuji-sannai, Ikaruga-cho, Ikoma-gun, Nara 636-0115",
+   "address_local": "〒636-0115 奈良県生駒郡斑鳩町法隆寺山内1-1 法隆寺",
+   "lat": 34.614013,
+   "lng": 135.736043,
+   "datum": "WGS-84",
+   "nearest_station": "JR Horyuji Station, about 20 min on foot, or bus to Horyuji-sando (official site)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.614013,135.736043",
+   "amap_url": null,
+   "source_url": "https://www.horyuji.or.jp/annai/"
+  },
+  "price": {
+   "min": 2000,
+   "max": 2000,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "12",
+   "cop_approx": "43,400",
+   "fx_date": "2026-12-16",
+   "covers": "common ticket for the Western precinct, Daihozoin (treasure house) and Eastern precinct (Yumedono): adults, university and high-school students 2,000 yen; junior high 1,700; elementary 1,000; cash only (fees revised 1 Mar 2025)",
+   "source_url": "https://www.horyuji.or.jp/annai/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00–17:00 (22 Feb–3 Nov); 08:00–16:30 (4 Nov–21 Feb)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "pay at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ikaruga",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Among the world’s oldest wooden buildings, from the 7th century",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Horyuji_Temple_06.JPG/1280px-Horyuji_Temple_06.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Horyuji_Temple_06.JPG",
+    "author": "by Reggaeman",
+    "licence": "CC BY-SA 3.0",
+    "caption": "A minor hall in the Horyuji precinct (not the pagoda or Golden Hall)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/30/101106848_57c0751adb_b.jpg",
+    "source_page": "https://www.flickr.com/photos/51133696@N00/101106848",
+    "author": "kanjiroushi",
+    "licence": "CC BY 2.0",
+    "caption": "Kondo (Golden Hall), Horyuji, with cherry blossom",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Horyuji_Temple_02.JPG/1280px-Horyuji_Temple_02.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Horyuji_Temple_02.JPG",
+    "author": "by Reggaeman",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Dragon carving and bracket work on the Kondo, Horyuji",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.japan-guide.com/e/e4104.html",
+   "https://japan-experience.com/all-about-japan/nara/temples-and-shrines-in-japan/horyuji-temple-the-worlds-oldest-wooden-buddhist-structures",
+   "https://www.horyuji.or.jp/annai/"
+  ],
+  "missing": [
+   "no interior photo"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Price corrected to 2,000 yen (official Horyuji visit page, fees revised 1 Mar 2025; 1,500 yen was the old fee), cash only. Address corrected to the official 1-1 Horyuji-sannai. Hours 08:00-17:00 (22 Feb-3 Nov) confirmed on the official page; no closed days listed. Pin is on the OSM temple. Photos: all three are Horyuji per titles; photo 1 is a minor hall, captions made precise. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-46",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Day trip",
+  "name": "Himeji Castle",
+  "name_local": "姫路城",
+  "why": "Japan's largest original castle, UNESCO-listed, still standing since the early 1600s",
+  "tip": "Shinkansen from Shin-Osaka ~30 min; entry price is higher for foreign visitors",
+  "status": "open",
+  "status_note": "Open daily; closed 29–30 Dec. Foreign visitors pay the non-resident price since 1 Mar 2026",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Himeji Castle, 68 Honmachi, Himeji, Hyogo 670-0012",
+   "address_local": "〒670-0012 兵庫県姫路市本町68 姫路城",
+   "lat": 34.839331,
+   "lng": 134.69402,
+   "datum": "WGS-84",
+   "nearest_station": "JR/Sanyo Himeji Station, about 15–20 min on foot (not confirmed on a fetched page)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.839331,134.69402",
+   "amap_url": null,
+   "source_url": "https://www.himejicastle.jp/en"
+  },
+  "price": {
+   "min": 2500,
+   "max": 2600,
+   "currency": "JPY",
+   "unit": "per adult (18+)",
+   "usd_approx": "15–16",
+   "cop_approx": "54,400–56,500",
+   "fx_date": "2026-12-16",
+   "covers": "castle 2,500 yen for non-residents (1,000 for Himeji residents); castle plus Kokoen garden 2,600 yen; under 18 free; English guide 1,500 yen extra",
+   "source_url": "https://www.timeout.com/osaka/news/himeji-castle-raises-entry-tickets-to-2-500-for-tourists-and-non-residents-030326",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://www.himejicastle.jp/en"
+  },
+  "hours": "09:00–17:00 (last entry 16:00; longer in summer per one guide)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "buy at the gate; no timed booking found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Himeji",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Japan’s biggest original castle, standing since the early 1600s",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Himeji_Castle_01s2048.jpg/1280px-Himeji_Castle_01s2048.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Himeji_Castle_01s2048.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Himeji Castle main keep",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Himeji_Castle_Interior.jpg/1280px-Himeji_Castle_Interior.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Himeji_Castle_Interior.jpg",
+    "author": "ScribblingGeek",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Inside Himeji Castle (long corridor with display cases)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/8571/15920726191_aa6180cc8b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/68532869@N08/15920726191",
+    "author": "Japanexperterna.se",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Himeji Castle after renovation",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.timeout.com/osaka/news/himeji-castle-raises-entry-tickets-to-2-500-for-tourists-and-non-residents-030326",
+   "https://www.hyogo-tourism.jp/world/spot/detail_1054.html"
+  ],
+  "missing": [
+   "station walking time: not confirmed",
+   "summer hours: one guide only"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Official site confirms 2,500 yen adults 18+ (1,000 Himeji residents), 2,600 yen with Kokoen, under 18 free, 09:00-17:00 (entry 16:00), closed 29-30 Dec; it lists no summer hours. Address completed with street number and postcode from the OSM reverse geocode at the pin (68, 670-0012). Photo 2 caption made generic (it is a corridor, not clearly the main keep). 84 km from Osaka is expected for a day trip. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-47",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Kobe beef in Kobe",
+  "name_local": "神戸牛 ステーキランド神戸館",
+  "why": "Taste certified Kobe beef teppanyaki in the city that gives it its name",
+  "tip": "Lunch sets are far cheaper than dinner; 20 min from Osaka",
+  "status": "open",
+  "status_note": "Steakland Kobe-kan listed open daily; lunch sets are cheaper; prices below are unverified third-party figures",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Steakland Kobe-kan, 1-9-17 Kitanagasa-dori, Chuo-ku, Kobe, Hyogo 650-0012",
+   "address_local": "〒650-0012 兵庫県神戸市中央区北長狭通1-9-17 ステーキランド神戸館",
+   "lat": 34.692911,
+   "lng": 135.191898,
+   "datum": "WGS-84",
+   "nearest_station": "Sannomiya Station (JR, Hankyu, Hanshin, subway), a few minutes on foot (not confirmed on a fetched page)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.692911,135.191898",
+   "amap_url": null,
+   "source_url": "https://insidekyoto.com/steakland-kobe-kan",
+   "source_url_2": "https://retty.me/restaurant/100000146507/"
+  },
+  "price": {
+   "min": 3180,
+   "max": 4150,
+   "currency": "JPY",
+   "unit": "per person, lunch set",
+   "usd_approx": "20–26",
+   "cop_approx": "69,200–90,300",
+   "fx_date": "2026-12-16",
+   "covers": "Kobe beef lunch (150 g) 3,180 yen on one listing; a tender-beef set lunch 4,150 yen on another; dinner is higher, no figure found",
+   "source_url": "https://insidekyoto.com/steakland-kobe-kan",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mon–Fri 10:30–14:00 and 17:00–22:00; Sat, Sun, holidays 10:30–22:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "reservation advisable for dinner; phone +81-78-332-2900",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Sannomiya",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Kobe beef teppanyaki in Kobe; lunch sets cost far less than dinner",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/3838/14746942317_12d806e102_b.jpg",
+    "source_page": "https://www.flickr.com/photos/49399018@N00/14746942317",
+    "author": "amanderson2",
+    "licence": "CC BY 2.0",
+    "caption": "Kobe beef steak at Steakland Kobe",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/3847/14746942907_64505f6020_b.jpg",
+    "source_page": "https://www.flickr.com/photos/49399018@N00/14746942907",
+    "author": "amanderson2",
+    "licence": "CC BY 2.0",
+    "caption": "Steaks served at Steakland, Kobe",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/7632/16784953030_0cdc20e6b0_b.jpg",
+    "source_page": "https://www.flickr.com/photos/77375487@N00/16784953030",
+    "author": "allanroy",
+    "licence": "CC BY 2.0",
+    "caption": "A5 Kobe beef",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "raw A5 beef with no venue; Flickr title and description do not name Steakland or Kobe"
+   }
+  ],
+  "sources": [
+   "https://insidekyoto.com/steakland-kobe-kan",
+   "https://www.airbnb.com/things-to-do/places/879360"
+  ],
+  "missing": [
+   "current menu prices: no official source; figures come from third-party listings of unknown date",
+   "whether this restaurant serves certified Kobe beef: not checked",
+   "one source gave a different address (1-8-2); the 1-9-17 address matches the OSM pin",
+   "price: other listings give 3,500 and 3,880 yen for the 150 g lunch; the domain steakland.jp is not the restaurant (it is an unrelated blog)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photo 3 rejected (generic beef, no place). Address 1-9-17 Kitanagasa-dori confirmed by Retty and EPARK, and by the OSM node at the pin; open daily (no closed day) confirmed by Retty/EPARK. Price kept but rejected: only undated third-party figures (3,180 / 3,500 / 3,880 yen for 150 g lunch); the 4,150 yen figure was not found elsewhere."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-48",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Day trip",
+  "name": "Arima Onsen",
+  "name_local": "有馬温泉 (金の湯・銀の湯)",
+  "why": "One of Japan's oldest hot springs, with rusty-red 'gold' and clear 'silver' waters",
+  "tip": "Day-use baths Kin no Yu and Gin no Yu; ~1h from Osaka by bus",
+  "status": "open",
+  "status_note": "Kin no Yu closed 2nd and 4th Tuesday (8 and 22 Jun 2027), Gin no Yu 1st and 3rd Tuesday; Sat 19–Mon 21 Jun are open",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Kin no Yu, 833 Arima-cho, Kita-ku, Kobe, Hyogo 651-1401",
+   "address_local": "〒651-1401 兵庫県神戸市北区有馬町833 金の湯",
+   "lat": 34.796786,
+   "lng": 135.247933,
+   "datum": "WGS-84",
+   "nearest_station": "Arima Onsen Station (Kobe Electric Railway), a few minutes on foot (not confirmed on a fetched page)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.796786,135.247933",
+   "amap_url": null,
+   "source_url": "https://arimaspa-kingin.jp/en-01.htm"
+  },
+  "price": {
+   "min": 650,
+   "max": 1200,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "4–7",
+   "cop_approx": "14,100–26,000",
+   "fx_date": "2026-12-16",
+   "covers": "Kin no Yu 650 yen weekdays, 800 yen weekends and holidays (adults 16+); Kin no Yu + Gin no Yu 2-spa ticket 1,200 yen; Gin no Yu alone about 700 yen (Oct 2026 guide). On Sat 19 and Sun 20 Jun Kin no Yu is 800 yen, on Mon 21 Jun 650 yen",
+   "source_url": "https://arimaspa-kingin.jp/en-01.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Kin no Yu 08:00–22:00 (last entry 21:30); Gin no Yu 09:00–21:00 (entry to 20:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "pay at the door",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Arima Onsen, Kobe",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Rusty-red gold water and clear silver water in an ancient onsen town",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Kin-no-yu_Arima_Onsen03s3s.jpg/1280px-Kin-no-yu_Arima_Onsen03s3s.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kin-no-yu_Arima_Onsen03s3s.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Kin no Yu, Arima Onsen",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/170811_Gin-no-yu_Arima_Onsen_Kobe_Japan01bs.jpg/1280px-170811_Gin-no-yu_Arima_Onsen_Kobe_Japan01bs.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:170811_Gin-no-yu_Arima_Onsen_Kobe_Japan01bs.jpg",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Gin no Yu bathhouse exterior, Arima Onsen",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Arima_Onsen_River_2013.jpg/1280px-Arima_Onsen_River_2013.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Arima_Onsen_River_2013.jpg",
+    "author": "Wpcpey",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Arima river park in the onsen town",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://arimaspa-kingin.jp/en-01.htm",
+   "https://visit.arima-onsen.com/directory/do/gin-no-yu",
+   "https://gltjp.com/en/directory/item/14809"
+  ],
+  "missing": [
+   "station and walking time: not confirmed from a source",
+   "Gin no Yu single price: only a third-party guide (700 yen); official Japanese pages load by script and were not read",
+   "photos: no bath interior"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Price corrected: the official English page gives Kin no Yu 650 yen weekdays / 800 yen weekends and holidays, and the 2-spa ticket is 1,200 yen, not 850. Address street number 833 added from the same official page. Closures confirmed: Kin no Yu 2nd and 4th Tue (official), Gin no Yu 1st and 3rd Tue (Arima tourism site). Pin is the OSM Kin no Yu bathhouse. Photo 2 relabelled \"detail\" (exterior of Gin no Yu, not an interior). Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-49",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Record & thrill",
+  "name": "Akashi Kaikyo Bridge tower climb",
+  "name_local": "明石海峡大橋 ブリッジワールド (主塔頂上体験)",
+  "why": "Climb a 300m tower of the bridge that held the world's longest suspension span until 2022",
+  "tip": "Bridge World tours ran Apr-Nov 2026; book early, 2027 dates TBC",
+  "status": "unknown",
+  "status_note": "Tower-top tours run only on set dates: March 2027 sessions opened for booking on 1 Dec 2026; April 2027 onward not announced, so June 2027 is unknown",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Bridge Exhibition Center (Hashi no Kagakukan, tour meeting point), 4-114 Higashimaiko-cho, Tarumi-ku, Kobe, Hyogo 655-0047",
+   "address_local": "〒655-0047 兵庫県神戸市垂水区東舞子町4-114 橋の科学館",
+   "lat": 34.631619,
+   "lng": 135.032677,
+   "datum": "WGS-84",
+   "nearest_station": "JR Maiko Station about 5 min on foot; Sanyo Maiko-koen Station about 7 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.631619,135.032677",
+   "amap_url": null,
+   "source_url": "https://www.openstreetmap.org/way/691204174"
+  },
+  "price": {
+   "min": 5500,
+   "max": 6600,
+   "currency": "JPY",
+   "unit": "per adult, 2026 fiscal year",
+   "usd_approx": "34–41",
+   "cop_approx": "119,600–143,500",
+   "fx_date": "2026-12-16",
+   "covers": "tower-top tour including the Bridge Exhibition Center and Maiko Marine Promenade; adults (16+) 5,500 yen weekdays, 6,600 yen weekends and holidays; ages 12-15 2,750 / 3,300 yen; card prepayment at booking; 2027 price not found",
+   "source_url": "https://watabi.org/articles/akashi-bridge-world-2027",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://tanosu.com/trip/44245/"
+  },
+  "hours": "two sessions a day on set days; check-in about 09:00 and 13:15",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "online via JTB BOKUN; no membership needed; minimum 12, maximum 48 people per session; junior-high age or older",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Maiko, Kobe",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Walk up a 300 m bridge tower; only on set dates, booked early",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/8061/8213172342_0ea9edeb11_b.jpg",
+    "source_page": "https://www.flickr.com/photos/53903864@N00/8213172342",
+    "author": "Manish Prabhune",
+    "licence": "CC BY 2.0",
+    "caption": "View down the bridge from the tower top (Flickr title \"Akashi Kaikyo Bridge World\")",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Views_from_Akashi-Kaikyo_Bridge.jpg/1280px-Views_from_Akashi-Kaikyo_Bridge.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Views_from_Akashi-Kaikyo_Bridge.jpg",
+    "author": "Masakazu Matsumoto",
+    "licence": "CC BY 2.0",
+    "caption": "View from the Akashi Kaikyo Bridge",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "near-identical view to photo 1 (tower-top view down the deck towards Maiko)"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Akashi-Kaikyo_Bridge.JPG/1280px-Akashi-Kaikyo_Bridge.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Akashi-Kaikyo_Bridge.JPG",
+    "author": "Tomomarusan",
+    "licence": "CC BY 2.5",
+    "caption": "Akashi Kaikyo Bridge",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "extreme panorama (width:height about 10:1); bridge not recognisable at card size; mechanical check failed it"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Akashi_Kaikyo_Bridge_Maiko_Hyogo_Japan_%2819175872663%29.jpg/1280px-Akashi_Kaikyo_Bridge_Maiko_Hyogo_Japan_%2819175872663%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Akashi_Kaikyo_Bridge_Maiko_Hyogo_Japan_(19175872663).jpg",
+    "author": "Stingy Scoundrel from Osaka, Japan",
+    "licence": "Public domain",
+    "caption": "Akashi Kaikyo Bridge lit up at night, seen from Maiko",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.haveagood-holiday.com/en/articles/akashi-kaikyo-bridge-tower-top-tour-bridge-world-march-2027-booking",
+   "https://watabi.org/articles/akashi-bridge-world-2027",
+   "https://cdn.gltjp.com/en/directory/item/11318/",
+   "https://tanosu.com/trip/44245/",
+   "https://jafmate.jp/car/traffic_topics_20240522_1.html"
+  ],
+  "missing": [
+   "June 2027 session dates and 2027 price: not announced",
+   "official Bridge World site not reached; price from a Taiwanese blog"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Location corrected: the old pin sat on the expressway about 470 m from the meeting point; tours meet at the Bridge Exhibition Center (JAF Mate, TANOSU), so the pin is now the OSM museum polygon (way 691204174) with its address 4-114 Higashimaiko-cho (Walkerplus) and stations JR Maiko 5 min. Price 5,500 / 6,600 yen confirmed by TANOSU (2026 tours); status unknown for June 2027 confirmed (March 2027 sessions opened 1 Dec 2026, later dates not announced). Photos: two rejected (near-duplicate tower view; unusable panorama), one public-domain night view of the bridge added after viewing. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-50",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Day trip",
+  "name": "Koyasan temple stay",
+  "name_local": "高野山 宿坊と奥之院",
+  "why": "Sleep at a monk's temple on a sacred mountain and walk Okunoin's lantern-lit cemetery",
+  "tip": "About 2h from Namba; book shukubo early; vegan dinner and dawn prayers",
+  "status": "open",
+  "status_note": "Okunoin open at all hours; shukubo need booking. A night on Koyasan uses one of your two Osaka–Kyoto nights",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Okunoin, 550 Koyasan, Koya-cho, Ito-gun, Wakayama 648-0211 (Ichinohashi entrance)",
+   "address_local": "〒648-0211 和歌山県伊都郡高野町高野山550 奥之院",
+   "lat": 34.213659,
+   "lng": 135.595499,
+   "datum": "WGS-84",
+   "nearest_station": "Nankai Koyasan Station then bus to Okunoin-mae (not confirmed on a fetched page)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.213659,135.595499",
+   "amap_url": null,
+   "source_url": "https://www.gltjp.com/en/directory/item/14270/"
+  },
+  "price": {
+   "min": 9000,
+   "max": 18000,
+   "currency": "JPY",
+   "unit": "per person, one night",
+   "usd_approx": "56–111",
+   "cop_approx": "195,700–391,500",
+   "fx_date": "2026-12-16",
+   "covers": "shukubo with dinner and breakfast: typical 9,000–15,000 yen; Eko-in from 18,000 yen; Okunoin grounds and Torodo hall free",
+   "source_url": "https://livejapan.com/ms/in-kansai/in-pref-wakayama/in-wakayama_koyasan/article-a2000564",
+   "checked_on": "2026-12-16",
+   "source_url_2": "https://japan-guide.com/e/e4905.html"
+  },
+  "hours": "Okunoin grounds always open; Torodo hall 06:00–17:30 (sources vary)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "book online (Shukubo.net, Booking.com or the temple); most temples take cash only",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Koyasan",
+  "best_time": [
+   "evening",
+   "morning"
+  ],
+  "duration_min": 1200,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Sleep in a monastery, eat monk’s food, walk a candlelit cemetery",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Koyasan_Okunoin_06.JPG/1280px-Koyasan_Okunoin_06.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Koyasan_Okunoin_06.JPG",
+    "author": "Reggaeman",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Ichinohashi bridge at the start of the Okunoin path",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/3199/2746929638_f5469e8586_b.jpg",
+    "source_page": "https://www.flickr.com/photos/49462908@N00/2746929638",
+    "author": "DocChewbacca",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Breakfast at Ekoin temple lodging",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Koyasan_Okunoin_Rosoku02.jpg/1280px-Koyasan_Okunoin_Rosoku02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Koyasan_Okunoin_Rosoku02.jpg",
+    "author": "Naokijp",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Candle festival (Rosoku Matsuri) at Okunoin; held in August, not on your dates",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.gltjp.com/en/directory/item/14270/",
+   "https://livejapan.com/ms/in-kansai/in-pref-wakayama/in-wakayama_koyasan/article-a2000564",
+   "https://japan-guide.com/e/e4901.html"
+  ],
+  "missing": [
+   "journey time and transport: not confirmed from a source",
+   "exact shukubo price: varies by temple, room and season",
+   "postcode conflicts between sources (648-0211 vs 648-0294)",
+   "dawn prayer times: not researched",
+   "upper price 18,000 yen (Eko-in) from one source only"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo 3 caption corrected: it shows the August candle festival, not a normal evening. Pin is at Ichinohashi, the Okunoin entrance (OSM reverse: tourist information, Koyasan). Typical shukubo 9,000-15,000 yen with two meals, cash only, confirmed by japan-guide; the 18,000 yen Eko-in upper bound is from one source. Okunoin open at all hours, no date conflict. 71 km from Osaka is expected for an overnight trip. Mechanical check marked the Commons photos as failing only because of HTTP 429 rate limits; each was re-loaded and viewed by the verifier."
+  }
+ }
+]

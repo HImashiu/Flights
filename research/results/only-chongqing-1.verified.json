@@ -1,0 +1,1580 @@
+[
+  {
+    "id": "only-chongqing-01",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "Wushan Goddess Escalator",
+    "name_local": "巫山神女大扶梯",
+    "why": "Opened Feb 2026; ~905 m chain of 21 escalators, reported as the world's longest outdoor escalator.",
+    "tip": "~21 min ride up; Wushan is ~2-3 h away, pair it with a Three Gorges trip.",
+    "status": "open",
+    "status_note": "Opened for trial operation 12 Feb 2026; paid trial runs 17 Feb 2026 to 16 Feb 2027, so the fare after that date is not announced. No weekday closure reported; Wed 30 Jun to Sun 4 Jul are all fine.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Shennu Avenue, Gaotang Subdistrict, Wushan County, Chongqing (point is the Wushan museum building inside the escalator complex, approximate)",
+      "address_local": "重庆市巫山县高唐街道神女大道（神女大扶梯）",
+      "lat": 31.0753839,
+      "lng": 109.8781264,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.0753839,109.8781264",
+      "amap_url": "https://uri.amap.com/marker?position=109.882867,31.072939&name=Wushan%20Goddess%20Escalator&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=%E5%B7%AB%E5%B1%B1+%E7%A5%9E%E5%A5%B3+%E6%89%B6%E6%A2%AF"
+    },
+    "hours": "term time 06:30-22:30; school holidays 07:30-21:30 (Spring Festival 09:00-17:00); check which applies on 30 Jun-4 Jul",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "tickets sold on site/by QR; booking rules not found",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Wushan County (Three Gorges), ~2-3 h from Chongqing",
+    "best_time": [
+      "morning",
+      "evening"
+    ],
+    "duration_min": 150,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "905 m, 21-escalator climb up a hillside town; opened Feb 2026",
+    "photos": [],
+    "sources": [
+      "https://www.news.cn/photo/20260212/fddeddaa2b154d20afe0f0478c726564/c.html",
+      "https://www.worldjournal.com/wj/story/121343/9328178",
+      "https://i.ifeng.com/c/8wwZP4QBR2R"
+    ],
+    "missing": [
+      "photos: no Commons or Openverse files of the escalator found",
+      "nearest_station: none (county town, no metro)",
+      "coordinates: OSM only has a museum building inside the complex, not the escalator itself",
+      "booking: no source on advance booking",
+      "\"world's longest outdoor escalator\" is a media claim, not verified by an authority",
+      "hours for early July not confirmed",
+      "price/hours after the trial period ends 16 Feb 2027: not announced (verifier)"
+    ],
+    "price": {
+      "min": 3,
+      "max": 3,
+      "currency": "CNY",
+      "unit": "per one-way ride (up or down; one ticket valid 1 hour)",
+      "usd_approx": "0.4",
+      "cop_approx": "1,600",
+      "fx_date": "2026-12-16",
+      "covers": "single flat fare; trial charging period 17 Feb 2026 to 16 Feb 2027",
+      "source_url": "https://www.worldjournal.com/wj/story/121343/9328178",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "rejected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "No photos to check (none on Commons). Location: reverse geocode = Gaotang, Wushan County; OSM puts the Wushan museum inside the 巫山神女大扶梯 complex at this point (approximate, WGS-84 from OSM). Price/status: 3 CNY per ride from 17 Feb 2026 and one-year trial run to 16 Feb 2027 confirmed by Guangming (m.gmw.cn/2026-02/13/content_1304342666.htm) and Xinhua; over 1 million tickets sold (ifeng). The fare/hours after 16 Feb 2027 (i.e. for the July 2027 visit) are not announced. Date fit: no closed day; Wed 30 Jun-Sun 4 Jul all fine."
+    }
+  },
+  {
+    "id": "only-chongqing-02",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "Huangguan (Crown) Escalator",
+    "name_local": "皇冠大扶梯",
+    "why": "A 112 m single-run commuter escalator dropping 52 m down a hillside; locals ride it daily.",
+    "tip": "Line 1/3 Lianglukou station; about 2 yuan one way; ~2.5 min ride.",
+    "status": "open",
+    "status_note": "Back in service in March 2022 after a service break (China Daily). Hours disagree between guides. Open daily; no closed day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "No. 107 Zhongshan 3rd Road, Lianglukou, Yuzhong District, Chongqing",
+      "address_local": "重庆市渝中区中山三路107号（两路口）",
+      "lat": 29.5545689,
+      "lng": 106.5453781,
+      "datum": "WGS-84",
+      "nearest_station": "Lianglukou (Line 1), exit 3",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.5545689,106.5453781",
+      "amap_url": "https://uri.amap.com/marker?position=106.549107,29.55173&name=Huangguan%20Escalator&coordinate=gaode&callnative=1",
+      "source_url": "https://chinaeducationaltours.com/guide/chongqing-huangguan-escalator.htm"
+    },
+    "hours": "08:00-20:00 (one guide; another says 06:10-22:30; holidays may run to 21:00)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Lianglukou / Caiyuanba",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 30,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "112 m commuter escalator linking Lianglukou to the railway station",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/%E7%9A%87%E5%86%A0%E5%A4%A7%E6%89%B6%E6%A2%AF.jpg/1280px-%E7%9A%87%E5%86%A0%E5%A4%A7%E6%89%B6%E6%A2%AF.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E7%9A%87%E5%86%A0%E5%A4%A7%E6%89%B6%E6%A2%AF.jpg",
+        "author": "維基小霸王",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The Huangguan escalator",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/201908_Inside_the_Huangguan_Escalator.jpg/1280px-201908_Inside_the_Huangguan_Escalator.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:201908_Inside_the_Huangguan_Escalator.jpg",
+        "author": "MNXANL",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Riding inside the escalator from Caiyuanba to Lianglukou",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/201908_Signs_to_Lianglukou_Station_at_Huangguan_Escalator.jpg/1280px-201908_Signs_to_Lianglukou_Station_at_Huangguan_Escalator.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:201908_Signs_to_Lianglukou_Station_at_Huangguan_Escalator.jpg",
+        "author": "MNXANL",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Signs to Lianglukou station at the escalator",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows only a metro direction sign (Lines 1/3), not the escalator"
+      }
+    ],
+    "sources": [
+      "https://chinaeducationaltours.com/guide/chongqing-huangguan-escalator.htm",
+      "https://global.chinadaily.com.cn/a/202203/16/WS62319511a310fd2b29e51481.html",
+      "https://en.wikipedia.org/wiki/Huangguan_Escalator"
+    ],
+    "missing": [
+      "address_local: Chinese address is a direct translation of the English street address; no Chinese source page",
+      "hours: sources disagree, no official page",
+      "coordinates: OSM steps way, not an official source"
+    ],
+    "price": {
+      "min": 2,
+      "max": 2,
+      "currency": "CNY",
+      "unit": "per one-way ride",
+      "usd_approx": "0.3",
+      "cop_approx": "1,000",
+      "fx_date": "2026-12-16",
+      "covers": "single ride on the 112 m escalator",
+      "source_url": "https://chinaeducationaltours.com/guide/chongqing-huangguan-escalator.htm",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Photo 3 rejected (sign). Location: reverse geocode returns the OSM steps way named 皇冠大扶梯, Caiyuanba subdistrict, Yuzhong - matches. Price 2 CNY one way also in a Qunar travel note (touch.travel.qunar.com/poi/7565502). Hours: Chongqing news site cqnews (2 Apr 2024) gives 08:00-20:00 from 7 Apr (08:00-21:00 on holidays), supporting the first figure; Qunar lists 06:45-22:00. Open daily, no date conflict."
+    }
+  },
+  {
+    "id": "only-chongqing-03",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "Yangtze River Cableway",
+    "name_local": "长江索道",
+    "why": "Commuter cable car since 1987 gliding across the Yangtze between skyscrapers.",
+    "tip": "~20 yuan one way; weekend evening queues 90-120 min, go weekday morning.",
+    "status": "open",
+    "status_note": "Runs daily. Third-party pages carry maintenance-stop notices (a Ctrip south-station page says it resumed 28 May, year not shown). Check the official WeChat account before going.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "North station: 151 Xinhua Road, Yuzhong District; South station: 4 Shangxinjie, Nan'an District, Chongqing",
+      "address_local": "北站：重庆市渝中区新华路151号；南站：重庆市南岸区上新街4号",
+      "lat": 29.5605806,
+      "lng": 106.5791173,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.5605806,106.5791173",
+      "amap_url": "https://uri.amap.com/marker?position=106.582804,29.557692&name=Yangtze%20River%20Cableway%20North%20Station&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/node/13733878333"
+    },
+    "hours": "daily 08:00-22:00 (last entry 21:00); 08:30-22:00 per another listing",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Official WeChat account queue-number tickets (07:45 weekdays / 07:15 holidays, up to 2 days ahead) or counter on F1 of Chongqing United International Building; phone 023-68816888",
+      "opens_days_before": 2,
+      "book_by": null
+    },
+    "zone": "Xinhua Road / Chaotianmen",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "1987 commuter cable car over the Yangtze, between towers",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Chongqing_Changjiang_Cableway.jpg/1280px-Chongqing_Changjiang_Cableway.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_Changjiang_Cableway.jpg",
+        "author": "慕尼黑啤酒",
+        "licence": "CC BY 3.0",
+        "caption": "The cableway over the Yangtze",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg/1280px-Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg",
+        "author": "Qa003qa003",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Dongshuimen Bridge seen from the cable car",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows Dongshuimen Bridge taken from the cableway; no part of the cableway is visible"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Chongqing_September_2016_1.jpg/1280px-Chongqing_September_2016_1.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_September_2016_1.jpg",
+        "author": "Fredlyfish4",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The Yangtze from the north cable car platform, cables at left",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG/1280px-%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG",
+        "author": "Limingqimonkey",
+        "licence": "CC BY-SA 3.0",
+        "caption": "The cableway's south station at Longmenhao, Nan'an, with the cables running in",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "sources": [
+      "https://m.cq.bendibao.com/tour/jingdianbao/detail.php?id=29542",
+      "https://gs.ctrip.com/html5/you/sight/Kaijiang3135/109940.html",
+      "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/yangtze-river-cableway-tickets/"
+    ],
+    "missing": [
+      "nearest_station: not in any source read",
+      "weekend evening queue (90-120 min in the tip) not verified",
+      "price: return fare 50 CNY has only one source (bendibao); one-way 30 confirmed twice (verifier)"
+    ],
+    "price": {
+      "min": 30,
+      "max": 50,
+      "currency": "CNY",
+      "unit": "adult: one-way 30, return 50",
+      "usd_approx": "4.5–7.5",
+      "cop_approx": "15,700–26,200",
+      "fx_date": "2026-12-16",
+      "covers": "cable car crossing; a one-way plus Cloud Eye viewing deck combo is CNY 98",
+      "source_url": "https://m.cq.bendibao.com/tour/jingdianbao/detail.php?id=29542",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "corrected",
+      "location": "corrected",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Photo 2 rejected (bridge only); added a viewed Commons photo of the south station. Location corrected: the old point (29.5580403, 106.5844384) was the centroid of the OSM cable_car way over the riverside road, not a station; moved to the OSM North Station node (29.5605806, 106.5791173), which reverse-geocodes to 'Yangtze River Cableway North Station, Xinhua Road' and matches the address (south station node is 29.5555, 106.5897595). OSM also gives start_date 1987-10-24, so the 1987 claim is confirmed. Price: CNY 30 per adult ticket confirmed by EastChinatrip's official-price calendar (Dec 2026-Dec 2027); bendibao (updated 2026-09-28) gives one-way 30 / return 50. The return 50 has only that one source; older sites (Wikipedia, chinatripedia) still show 20/30. Hours: cqnews (2024) gives 08:00-22:00 for 1 Apr-31 Oct, consistent. Runs daily, no date conflict."
+    }
+  },
+  {
+    "id": "only-chongqing-04",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "The Crystal skybridge, Raffles City",
+    "name_local": "重庆来福士 水晶连廊（探索舱观景台）",
+    "why": "Horizontal 'skyscraper' lying across four towers 250 m up, with a glass-floor deck.",
+    "tip": "Book on Trip.com; Cloud Walk add-on is the scary bit; go at sunset.",
+    "status": "open",
+    "status_note": "Observation deck listed 10:00-22:00 daily with no closed day; Wed 30 Jun to Sun 4 Jul are all fine. Sky Walk is a separate purchase.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Raffles City Chongqing (L1 beside Gate 7), 2 Changjiang Binjiang Road, Chaotianmen, Yuzhong District, Chongqing",
+      "address_local": "重庆市渝中区长江滨江路2号 重庆来福士购物中心",
+      "lat": 29.5675551,
+      "lng": 106.5831253,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.5675551,106.5831253",
+      "amap_url": "https://uri.amap.com/marker?position=106.586812,29.564666&name=Raffles%20City%20Chongqing%20Crystal&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Raffles+City+Chongqing"
+    },
+    "hours": "daily 10:00-22:00 (last entry 21:15)",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Official WeChat mini-program, Trip.com or Klook; buy ahead for sunset",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Chaotianmen",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "Glass skybridge across four towers 250 m up",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Raffles_City_Chongqing_2019-9.jpg/1280px-Raffles_City_Chongqing_2019-9.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Raffles_City_Chongqing_2019-9.jpg",
+        "author": "Junyi Lou",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Raffles City Chongqing with the Crystal across the top",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/RafflesCity_Chongqing_Skywalk.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:RafflesCity_Chongqing_Skywalk.jpg",
+        "author": "Simon Wade",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The Crystal skybridge while under construction",
+        "view": "inside",
+        "width": 960,
+        "verified_shows_place": false,
+        "rejected_reason": "construction site with cranes in 2018; the Crystal skybridge cannot be identified"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Raffles_City_Chongqing_20260507-1.jpg/1280px-Raffles_City_Chongqing_20260507-1.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Raffles_City_Chongqing_20260507-1.jpg",
+        "author": "Suicasmo",
+        "licence": "CC0",
+        "caption": "Raffles City towers at night, May 2026, the Crystal seen end-on at top",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/exploration-deck-viewing-gallery-tickets/",
+      "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html"
+    ],
+    "missing": [
+      "nearest_station: not in sources",
+      "photos: no Commons photo of the deck interior; the \"inside\" photo is the skybridge under construction",
+      "book_by / days ahead: not stated",
+      "prices are from a reseller quoting the official site, not the official page"
+    ],
+    "price": {
+      "min": 128,
+      "max": 198,
+      "currency": "CNY",
+      "unit": "adult: deck 128; deck plus Sky Walk 198",
+      "usd_approx": "19–30",
+      "cop_approx": "67,200–103,900",
+      "fx_date": "2026-12-16",
+      "covers": "observation deck; Sky Walk (Cloud Walk) add-on is in the 198 ticket; kids under 1.2 m free on deck but Sky Walk is paid",
+      "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/exploration-deck-viewing-gallery-tickets/",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Photo 2 rejected (construction, skybridge not identifiable); no Commons photo of the deck interior exists in the Raffles City category. Location: point reverse-geocodes to the Chaotianmen bus stop on Xinyi St at the complex; Wikidata Q55908607 gives 29.568222, 106.58375 (~95 m away, inside the same complex) - accepted. Address 'Changjiang Binjiang Road 2, L1 beside Gate 7' confirmed by dahepiao.com (2025). Price: dahepiao (2025) lists deck 120 and deck + Cloud Walk 198; OTAs show deck from 128; EastChinatrip (Dec 2026) 128/198 - kept 128-198. Children under 6 or under 1.2 m free (dahepiao). Hours 10:00-22:00 daily in both; no date conflict."
+    }
+  },
+  {
+    "id": "only-chongqing-05",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "Xiaozhai Tiankeng sinkhole",
+    "name_local": "小寨天坑",
+    "why": "A 662 m-deep karst sinkhole, widely cited as the world's deepest.",
+    "tip": "Far east of the city; check it's open on Ctrip before going.",
+    "status": "unknown",
+    "status_note": "One travel site flags it \"Closed Permanently\" yet still lists a price and hours; no official notice found either way. Check Ctrip or call 023-56789228 before committing a day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Xiaozhai Village, Fengjie County, Chongqing (Three Gorges Tiankeng Difeng National Park)",
+      "address_local": "重庆市奉节县小寨村（三峡天坑地缝）",
+      "lat": 30.7505,
+      "lng": 109.4701,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.7505,109.4701",
+      "amap_url": "https://uri.amap.com/marker?position=109.475059,30.748126&name=Xiaozhai%20Tiankeng&coordinate=gaode&callnative=1",
+      "source_url": "https://en.wikipedia.org/wiki/Xiaozhai_Tiankeng"
+    },
+    "hours": "08:30-19:00, last admission 17:30 (undated)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "unknown",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Fengjie County, ~91 km from county centre; Chongqing-Fengjie high-speed rail ~1 h 50, ~CNY 150",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 360,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "nature",
+    "uniqueness": 5,
+    "one_liner": "662 m-deep karst sinkhole; open status unconfirmed",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Xiaozhaitiankeng.jpg/1280px-Xiaozhaitiankeng.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Xiaozhaitiankeng.jpg",
+        "author": "Brookqi",
+        "licence": "Public domain",
+        "caption": "Xiaozhai Tiankeng seen from the south",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://chinatripedia.com/?p=11454",
+      "https://en.wikipedia.org/wiki/Xiaozhai_Tiankeng",
+      "https://showcaves.com/english/cn/karst/Xiaozhai.html"
+    ],
+    "missing": [
+      "status: conflicting, no official source",
+      "price/hours: one undated third-party page",
+      "only 1 photo on Commons",
+      "nearest_station: none (rural)",
+      "\"world's deepest\" is a popular claim, not checked",
+      "price: no second source (verifier)",
+      "status: no 2026 source either way (verifier)"
+    ],
+    "price": {
+      "min": 100,
+      "max": 100,
+      "currency": "CNY",
+      "unit": "entry (undated)",
+      "usd_approx": "15",
+      "cop_approx": "52,500",
+      "fx_date": "2026-12-16",
+      "covers": "entrance; shuttle or elevator not itemised",
+      "source_url": "https://chinatripedia.com/?p=11454",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "rejected",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Location: Wikidata Q10939259 gives 30.7505, 109.47 (same as record); reverse geocode is a viewpoint in Xinglong town, Fengjie - matches. Price 100 CNY: no second source found (searches in Chinese returned nothing on Xiaozhai tickets in 2025-26); kept but unconfirmed. Status: still conflicting/unknown; no 2026 notice found. date_conflict false kept (no closed day known), but the site may be closed."
+    }
+  },
+  {
+    "id": "only-chongqing-06",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "Longgang Cloud Bridge skywalk",
+    "name_local": "云阳龙缸 云端廊桥",
+    "why": "Glass walkway jutting ~27 m off a cliff about 700 m above the valley.",
+    "tip": "4+ h from Chongqing; older guides quote ~120 yuan entry.",
+    "status": "unknown",
+    "status_note": "The park is listed with tickets, but no 2026 notice on the cloud bridge or glass walkway being open was found.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Longgang National Geopark, Yunyang County, Chongqing",
+      "address_local": "重庆市云阳县龙缸国家地质公园",
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=16218"
+    },
+    "hours": null,
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "unknown",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Yunyang County, 4+ h from Chongqing",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 420,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "nature",
+    "uniqueness": 4,
+    "one_liner": "Cliff skywalk 26.7 m out, ~718 m above ground; far from the city",
+    "photos": [],
+    "sources": [
+      "https://gs.ctrip.com/html5/you/sight/2025226/145560672.html",
+      "https://touch.piao.qunar.com/touch/detail.htm?id=16218",
+      "https://i.ifeng.com/c/8wrXWa2y67p"
+    ],
+    "missing": [
+      "coordinates: none found",
+      "photos: none on Commons or Openverse",
+      "hours: not found",
+      "status of the cloud bridge in 2026: not found",
+      "whether the skywalk is in the 95 CNY ticket: not stated",
+      "the 120 yuan in the tip is not confirmed; listing shows 95",
+      "status of the cloud bridge: not confirmed by verifier"
+    ],
+    "price": {
+      "min": 95,
+      "max": 95,
+      "currency": "CNY",
+      "unit": "adult park entry (undated listing); extras paid separately",
+      "usd_approx": "14",
+      "cop_approx": "49,900",
+      "fx_date": "2026-12-16",
+      "covers": "park entry; cliff swing not included; the 99 CNY Longyuan Valley loop ticket is separate",
+      "source_url": "https://gs.ctrip.com/html5/you/sight/2025226/145560672.html",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "rejected",
+      "location": "rejected",
+      "price": "confirmed",
+      "status": "rejected",
+      "notes": "No photos and no coordinates to check (both still missing). Price 95 CNY adult park entry confirmed on both Ctrip and Qunar (same Trip.com group, not official); swing extra; Longyuan Valley loop 99 separate (ifeng). Whether the cloud bridge is in the ticket and whether it runs in 2026-27: not found. date_conflict false kept."
+    }
+  },
+  {
+    "id": "only-chongqing-07",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Record & thrill",
+    "name": "Jiuchongtian via ferrata",
+    "name_local": "丰都九重天 飞拉达",
+    "why": "Clip-in cliff climbing route about 280 m long above the Yangtze valley.",
+    "tip": "Combine with Fengdu Ghost City; confirm summer slots by phone.",
+    "status": "unknown",
+    "status_note": "Scenic area has tickets on sale; whether the via ferrata is running and bookable in summer 2027 was not found.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Fengdu Jiuchongtian scenic area, Provincial Road S203, Fengdu County, Chongqing",
+      "address_local": "重庆市丰都县203省道 丰都九重天",
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=465828"
+    },
+    "hours": null,
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "scenic ticket bookable same day on OTAs; via ferrata slots: phone to confirm (not verified)",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Fengdu County, ~2 h from Chongqing",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 300,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 3,
+    "one_liner": "Cliff via ferrata and glass walkway above the Yangtze; unconfirmed",
+    "photos": [],
+    "sources": [
+      "https://touch.piao.qunar.com/touch/detail.htm?id=465828",
+      "https://chejiahao.m.autohome.com.cn/info/20054114?isfrom=pc"
+    ],
+    "missing": [
+      "coordinates: not found",
+      "photos: none on Commons or Openverse",
+      "via ferrata price, hours, booking rules: not found",
+      "route length (~280 m) not verified",
+      "via ferrata status for summer 2027: not confirmed by verifier"
+    ],
+    "price": {
+      "min": 76,
+      "max": 88,
+      "currency": "CNY",
+      "unit": "adult scenic area ticket (via ferrata fee not found)",
+      "usd_approx": "11–13",
+      "cop_approx": "39,900–46,200",
+      "fx_date": "2026-12-16",
+      "covers": "scenic area entry incl. glass walkway; via ferrata priced separately and not found",
+      "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=465828",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "rejected",
+      "location": "rejected",
+      "price": "confirmed",
+      "status": "rejected",
+      "notes": "No photos and no coordinates to check. Price 76-88 CNY scenic ticket confirmed on Qunar and a separate Ctrip page (gs.ctrip.com/html5/you/sight/2025250.html, same group; not official). Qunar also sells a 'walkway + via ferrata' combo but no adult via ferrata price was found. Via ferrata running in summer 2027: not found."
+    }
+  },
+  {
+    "id": "only-chongqing-08",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Liziba monorail station",
+    "name_local": "李子坝轻轨穿楼 / 李子坝站",
+    "why": "Line 2 monorail trains run straight through floors 6-8 of a 19-storey apartment block.",
+    "tip": "Free viewing platform across the road; trains every few minutes.",
+    "status": "open",
+    "status_note": "Line 2 runs daily; the viewing platform is public. No closure found.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Liziba Station, Guihuayuan Road, Yuzhong District, Chongqing",
+      "address_local": "重庆市渝中区桂花园路 李子坝站",
+      "lat": 29.5556616,
+      "lng": 106.5339223,
+      "datum": "WGS-84",
+      "nearest_station": "Liziba (Line 2)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.5556616,106.5339223",
+      "amap_url": "https://uri.amap.com/marker?position=106.537677,29.552851&name=Liziba%20monorail%20station&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=%E6%9D%8E%E5%AD%90%E5%9D%9D"
+    },
+    "hours": "station roughly 06:30-23:49 weekdays (third-party guide); viewing platform hours not found",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Liziba / Jialing River",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 45,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 5,
+    "one_liner": "Monorail train passes through a 19-storey apartment block",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba_2251.jpg/1280px-A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba_2251.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba_2251.jpg",
+        "author": "David290",
+        "licence": "CC BY-SA 4.0",
+        "caption": "A Line 2 train passing through the residential building",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/201908_People_Spotting_Trains_at_Liziba_Station.jpg/1280px-201908_People_Spotting_Trains_at_Liziba_Station.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:201908_People_Spotting_Trains_at_Liziba_Station.jpg",
+        "author": "MNXANL",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Visitors watching the trains",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "only crowds on a riverside plaza seen from above; neither the building nor the monorail is visible"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Liziba_Art_Station_Sign.jpg/1280px-Liziba_Art_Station_Sign.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Liziba_Art_Station_Sign.jpg",
+        "author": "Junyi Lou",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Art station-name wall at Liziba",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "the station's art name sign; a sign, not the train-through-building sight"
+      }
+    ],
+    "sources": [
+      "https://sg.trip.com/guide/attraction/liziba-station.html",
+      "https://www.trip.com/guide/transport/chongqing-metro-map.html"
+    ],
+    "missing": [
+      "viewing platform hours: not found",
+      "coordinates: OSM station node; the catalogue point (29.55083, 106.53528) is ~600 m south-west and was not used",
+      "\"floors 6-8\" detail not checked"
+    ],
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free to view",
+      "usd_approx": "0.0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "viewing platform free; a metro ride is a normal distance-based fare",
+      "source_url": "https://sg.trip.com/guide/attraction/liziba-station.html",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Two of three photos rejected. Location: reverse geocode = Liziba station, Guihuayuan Road - matches. Status: the viewing platform is in use (Guangming, 1 May 2026, describes holiday one-way crowd flow, crosswalk closure and timed traffic since 15 Aug 2025); no ticket mentioned in any source, so free view kept. No date conflict."
+    }
+  },
+  {
+    "id": "only-chongqing-09",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Kuixing Building",
+    "name_local": "魁星楼",
+    "why": "Enter on floor 1, ride the lift to floor 22 and walk out onto a street-level plaza.",
+    "tip": "Start from Binjiang Rd side; free; peak 'what?!' moment.",
+    "status": "open",
+    "status_note": "Free and open all day per several travel sites (2020-21 data). No closed day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Kuixing Building (Kuixing Pavilion), 17 Datang Plaza, Linjiangmen, Yuzhong District, Chongqing",
+      "address_local": "重庆市渝中区临江门大唐广场17号 魁星楼",
+      "lat": 29.563712,
+      "lng": 106.5698955,
+      "datum": "WGS-84",
+      "nearest_station": "Linjiangmen (Line 2), exit 2",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.563712,106.5698955",
+      "amap_url": "https://uri.amap.com/marker?position=106.573589,29.560834&name=Kuixing%20Building&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Kuixing+Building+Chongqing"
+    },
+    "hours": "open 24 hours",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Linjiangmen / Jiefangbei",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 30,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "Lift from floor 1 to a street-level plaza on floor 22",
+    "photos": [],
+    "sources": [
+      "https://intotravelchina.com/en/attractions/chongqing_attraction/kuixing_tower.html",
+      "https://touch.travel.qunar.com/poi/20036660"
+    ],
+    "missing": [
+      "photos: none on Commons or Openverse",
+      "the catalogue point (29.559, 106.573) is ~600 m off; OSM viewpoint used",
+      "opening info is 2020-21, not re-checked"
+    ],
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free",
+      "usd_approx": "0.0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "free entry",
+      "source_url": "https://intotravelchina.com/en/attractions/chongqing_attraction/kuixing_tower.html",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "rejected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "No photos to check. Location: reverse geocode = OSM viewpoint 'Kuixing Building, Datang Plaza, Jiefangbei' - matches the address. Free, all day, Linjiangmen Line 2 exit 2: also in Qunar and bendibao; in use in 2026 (Tencent News 21 May 2026: Chongqing Peking Opera 'sky stage' at Kuixing Building). No date conflict."
+    }
+  },
+  {
+    "id": "only-chongqing-10",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Huangjuewan Interchange",
+    "name_local": "黄桷湾立交",
+    "why": "Multi-layer spaghetti junction so tangled it became the symbol of '8D' Chongqing.",
+    "tip": "Best seen from a taxi or drone videos; no viewing area.",
+    "status": "open",
+    "status_note": "A working road interchange (built 2009-2017); no viewing platform, so it is a drive-past sight.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Huangjuewan Interchange, Danzishi, Nan'an District, Chongqing",
+      "address_local": "重庆市南岸区黄桷湾立交（弹子石）",
+      "lat": 29.587657,
+      "lng": 106.6011721,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.587657,106.6011721",
+      "amap_url": "https://uri.amap.com/marker?position=106.604864,29.58477&name=Huangjuewan%20Interchange&coordinate=gaode&callnative=1",
+      "source_url": "https://en.wikipedia.org/wiki/Huangjuewan_interchange"
+    },
+    "hours": "always open (public road)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Danzishi / Nan'an",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 20,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Five-level interchange with 8 directions; best seen from a car",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/%E9%BB%84%E6%A1%B7%E6%B9%BE%E7%AB%8B%E4%BA%A4.jpg/1280px-%E9%BB%84%E6%A1%B7%E6%B9%BE%E7%AB%8B%E4%BA%A4.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E6%A1%B7%E6%B9%BE%E7%AB%8B%E4%BA%A4.jpg",
+        "author": "重庆轨交18",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The Huangjuewan interchange",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Huangjuewan_Interchange.png/1280px-Huangjuewan_Interchange.png",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Huangjuewan_Interchange.png",
+        "author": "Maple Doctor",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Stacked ramps of the Huangjuewan interchange with a Chongqing taxi",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Huangjuewan_interchange",
+      "https://www.huxiu.com/article/275844.html"
+    ],
+    "missing": [
+      "nearest_station: none; no viewing point found",
+      "ramp count differs between sources (15 vs 20)"
+    ],
+    "price": null,
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Viewed the PNG at 960 px: a real photograph (Chongqing taxi, lamp posts, weathered concrete), own work by Maple Doctor, in Category:Huangjuewan Interchange - accepted; caption updated. Location: Wikipedia gives 29 35 16 N 106 36 04 E, same as the point; OSM reverse names the structure 'Panlong Interchange' (way 1204003058, ~150 m away) - a structure is there, the name differs in OSM. Public road: no price, always open."
+    }
+  },
+  {
+    "id": "only-chongqing-11",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Line 2 riverside monorail ride",
+    "name_local": "轻轨2号线（较场口-李子坝）",
+    "why": "China's first monorail line skims the Jialing River cliffs and threads through buildings.",
+    "tip": "Sit on the right heading north; ride Jiaochangkou to Liziba.",
+    "status": "open",
+    "status_note": "Metro line in daily service. Point is Liziba station; the ride runs Jiaochangkou towards Fotuguan.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Chongqing Rail Transit Line 2, Jiaochangkou to Liziba (point is Liziba Station)",
+      "address_local": "重庆轨道交通2号线 较场口至李子坝",
+      "lat": 29.5556616,
+      "lng": 106.5339223,
+      "datum": "WGS-84",
+      "nearest_station": "Jiaochangkou / Linjiangmen / Liziba (Line 2)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.5556616,106.5339223",
+      "amap_url": "https://uri.amap.com/marker?position=106.537677,29.552851&name=Line%202%20monorail&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=%E6%9D%8E%E5%AD%90%E5%9D%9D"
+    },
+    "hours": "Liziba station roughly 06:30-23:49 weekdays, 06:34-00:14 weekends (third-party guide)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Jiaochangkou - Liziba - Fotuguan",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 45,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Straddle-beam monorail skimming the Jialing River cliffs",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Line_2_go_through_Liziba_Station.jpg/1280px-Line_2_go_through_Liziba_Station.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Line_2_go_through_Liziba_Station.jpg",
+        "author": "Junyi Lou",
+        "licence": "CC BY-SA 4.0",
+        "caption": "A Line 2 train at Liziba",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/CRT_Line_2_The_8-car_Train_Arriving_at_Liziba_Station_20230704.jpg/1280px-CRT_Line_2_The_8-car_Train_Arriving_at_Liziba_Station_20230704.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:CRT_Line_2_The_8-car_Train_Arriving_at_Liziba_Station_20230704.jpg",
+        "author": "Nissangeniss",
+        "licence": "CC BY-SA 4.0",
+        "caption": "An 8-car Line 2 train arriving at Liziba",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/20230624_%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99_03.jpg/1280px-20230624_%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99_03.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:20230624_%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99_03.jpg",
+        "author": "源義信",
+        "licence": "CC BY 4.0",
+        "caption": "Liziba station and the building",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "near-identical view to photo 2 (same viaduct, pier, mast and dragon mural at Liziba from almost the same spot)"
+      }
+    ],
+    "sources": [
+      "https://www.trip.com/guide/transport/chongqing-metro-map.html",
+      "https://www.travelchinaguide.com/cityguides/chongqing/subway/light-rail-line2.htm"
+    ],
+    "missing": [
+      "price: fare is distance-based (CNY 2-10 system range); exact Jiaochangkou-Liziba fare not confirmed",
+      "\"first monorail in China\" and the right-side seat tip not verified",
+      "coordinates are Liziba station, not the whole line"
+    ],
+    "price": null,
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Third photo rejected as a near-duplicate view. Note photo 1 shows the same scene as only-chongqing-08's main photo (different file). Location: Liziba station point confirmed by reverse geocode. Price stays null: exact Jiaochangkou-Liziba fare not found. Line in daily service (2026 reports of new Thai announcements on Chongqing Rail Transit, thepaper.cn)."
+    }
+  },
+  {
+    "id": "only-chongqing-12",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Kaixuan Road public elevator",
+    "name_local": "凯旋路电梯",
+    "why": "A 1980s lift tower used as a public street, linking upper and lower city levels.",
+    "tip": "Costs pocket change; locals use it like a bus.",
+    "status": "unknown",
+    "status_note": "Ctrip shows it open 07:00-22:00 but a live status was not confirmed; the fare is only quoted by a reviewer (about 1 yuan).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Kaixuan Road elevator, 22 Kaixuan Road, Nanjimen Subdistrict, Yuzhong District, Chongqing",
+      "address_local": "重庆市渝中区凯旋路22号 凯旋路电梯",
+      "lat": 29.5550362,
+      "lng": 106.5729345,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.5550362,106.5729345",
+      "amap_url": "https://uri.amap.com/marker?position=106.576625,29.552151&name=Kaixuan%20Road%20elevator&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF"
+    },
+    "hours": "07:00-22:00 (Ctrip page, unverified)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Kaixuan Road / Jiaochangkou - Chuqimen",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 30,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "1986 public lift linking Jiaochangkou to Chuqimen",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF%EF%BC%8C%E9%87%8D%E5%BA%86_ChongQing_19-04-12_-_panoramio.jpg/1280px-%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF%EF%BC%8C%E9%87%8D%E5%BA%86_ChongQing_19-04-12_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF%EF%BC%8C%E9%87%8D%E5%BA%86_ChongQing_19-04-12_-_panoramio.jpg",
+        "author": "jaysonh",
+        "licence": "CC BY 3.0",
+        "caption": "The Kaixuan Road elevator tower",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://gs.ctrip.com/html5/you/sight/chongqing158/1831832.html",
+      "https://touch.travel.qunar.com/bookElement/5683735/1440072-2"
+    ],
+    "missing": [
+      "price: only a reviewer says about 1 yuan; an English page says 1 USD",
+      "current status: not confirmed",
+      "only 1 photo found",
+      "nearest_station: not found",
+      "the tip places it at Jiefangbei; OSM puts it on Kaixuan Rd by Chuqimen, ~1 km away"
+    ],
+    "price": null,
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "rejected",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Photo shows the lift tower with its 凯旋路电梯 name on it. Location: reverse geocode = OSM attraction 凯旋路电梯, 22 Kaixuan Road, Nanjimen - matches. Price: no source found beyond the reviewer's ~1 yuan; current operation not confirmed (search found only Ctrip, no figures)."
+    }
+  },
+  {
+    "id": "only-chongqing-13",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Huangjueping Graffiti Street",
+    "name_local": "黄桷坪涂鸦街",
+    "why": "Whole blocks of buildings painted by art students near the Sichuan Fine Arts Institute.",
+    "tip": "Free; go late afternoon and pair with Jiaotong Teahouse.",
+    "status": "open",
+    "status_note": "Free street, open all year, all day. A reviewer says some murals have faded.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Huangjueping Main Street (Tuya Street), Jiulongpo District, Chongqing, beside the Sichuan Fine Arts Institute Huangjueping campus (point is the middle of the OSM street section)",
+      "address_local": "重庆市九龙坡区黄桷坪正街（四川美术学院黄桷坪校区旁）",
+      "lat": 29.4882726,
+      "lng": 106.537561,
+      "datum": "WGS-84",
+      "nearest_station": "Huangjueping (Line 18); older guides use Xiejiawan (Line 2) + bus",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.4882726,106.537561",
+      "amap_url": "https://uri.amap.com/marker?position=106.541303,29.485425&name=Huangjueping%20Graffiti%20Street&coordinate=gaode&callnative=1",
+      "source_url": "https://nominatim.openstreetmap.org/search?q=Yangjiu%20Road%20Huangjueping%20Main%20Street%20Section&format=jsonv2"
+    },
+    "hours": "open all day, all year",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Huangjueping / Jiulongpo",
+    "best_time": [
+      "afternoon"
+    ],
+    "duration_min": 120,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "photo",
+    "uniqueness": 3,
+    "one_liner": "Blocks of buildings painted by Sichuan Fine Arts students",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Huangjueping.jpg/1280px-Huangjueping.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Huangjueping.jpg",
+        "author": "-yurismartass",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Huangjueping art street",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows a metro station platform (Huangjueping station), not the graffiti street"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Huang_Jue_ping_The_Art_Streets_-_panoramio.jpg/1280px-Huang_Jue_ping_The_Art_Streets_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Huang_Jue_ping_The_Art_Streets_-_panoramio.jpg",
+        "author": "kingwill",
+        "licence": "CC BY-SA 3.0",
+        "caption": "The art streets of Huangjueping",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Grafitti_Street,_Tuyajie,_Jiulongpo,_Huangjueping,_Chongqing,_People's_Republic_of_China.jpg/1280px-Grafitti_Street,_Tuyajie,_Jiulongpo,_Huangjueping,_Chongqing,_People's_Republic_of_China.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Grafitti_Street,_Tuyajie,_Jiulongpo,_Huangjueping,_Chongqing,_People's_Republic_of_China.jpg",
+        "author": "Davidmcbride",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Graffiti Street (Tuyajie)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "2007 night HDR 360-degree panorama of the street under construction (rubble, scaffolding); the murals are barely visible"
+      }
+    ],
+    "sources": [
+      "https://m.cq.bendibao.com/xiuxian/164480.shtm",
+      "https://gs.ctrip.com/html5/you/sight/158/1834138.html",
+      "https://commons.wikimedia.org/wiki/File:Huangjueping.jpg"
+    ],
+    "missing": [
+      "coordinates: centre of the OSM Huangjueping Main Street section (the street is ~1 km long), not a single point",
+      "metro line: Line 18 station name from Commons photo titles only; confirm exit",
+      "Jiaotong Teahouse from the tip not checked"
+    ],
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "CNY",
+      "unit": "free",
+      "usd_approx": "0.0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "walking the street",
+      "source_url": "https://gs.ctrip.com/html5/you/sight/158/1834138.html",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "corrected",
+      "location": "corrected",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Two of three photos rejected; only the panoramio street view remains. Location corrected: the old point (29.4989842, 106.5329914) reverse-geocodes to Huangjueping metro station on the Tanzikou Main Street section, ~1 km north of the graffiti street. OSM's 'Yangjiu Road Huangjueping Main Street Section' (黄桷坪正街) spans lat 29.4851-29.4933 beside the Fine Arts Institute campus (29.4914, 106.5376); point moved to its centre 29.4882726, 106.537561. Free and open all day also per a Qunar travel note and the Ctrip page; murals repainted on 11 buildings in 2021 (search summary of cqrb), some faded. No date conflict."
+    }
+  },
+  {
+    "id": "only-chongqing-14",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Pop culture & quirky",
+    "name": "Eling Erchang",
+    "name_local": "鹅岭二厂文创公园",
+    "why": "Old banknote-printing factory turned into stacked terraces facing the skyline.",
+    "tip": "Go at dusk; cafes on the rooftops; free entry.",
+    "status": "unknown",
+    "status_note": "Address and open-all-year status come from Ctrip; entry price not found. A reviewer says one building was closed for construction.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "1 Eling Zheng Street, Yuzhong District, Chongqing",
+      "address_local": "重庆市渝中区鹅岭正街1号",
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": "Eling (Line 1), a few minutes on foot (via the neighbouring Eling Park)",
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": "https://gs.ctrip.com/html5/you/sight/158/2491576.html"
+    },
+    "hours": "listed as open all year (Ctrip); shop hours vary",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Eling / Yuzhong",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Ex-banknote printing works turned cafes, facing the skyline",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD%E7%9C%8B%E8%8F%9C%E5%9B%AD%E5%9D%9D%E5%A4%A7%E6%A1%A5_-_panoramio.jpg/1280px-%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD%E7%9C%8B%E8%8F%9C%E5%9B%AD%E5%9D%9D%E5%A4%A7%E6%A1%A5_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD%E7%9C%8B%E8%8F%9C%E5%9B%AD%E5%9D%9D%E5%A4%A7%E6%A1%A5_-_panoramio.jpg",
+        "author": "George Wenn",
+        "licence": "CC BY-SA 3.0",
+        "caption": "View from Eling Park to Caiyuanba Bridge, next to the Erchang (not the Erchang itself)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "taken in or from neighbouring Eling Park; does not show Eling Erchang"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%E9%A3%9E%E9%98%81%E5%A4%96%E5%85%A8%E6%99%AF_2392.jpg/1280px-%E9%A3%9E%E9%98%81%E5%A4%96%E5%85%A8%E6%99%AF_2392.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%A3%9E%E9%98%81%E5%A4%96%E5%85%A8%E6%99%AF_2392.jpg",
+        "author": "David290",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The Feige pavilion in Eling Park next door (not the Erchang itself)",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "taken in or from neighbouring Eling Park; does not show Eling Erchang"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Panorama_of_Chongqing_from_tower_in_Eling_park.jpg/1280px-Panorama_of_Chongqing_from_tower_in_Eling_park.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Chongqing_from_tower_in_Eling_park.jpg",
+        "author": "Hugo LUC",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Skyline panorama from the tower in Eling Park next door",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "taken in or from neighbouring Eling Park; does not show Eling Erchang"
+      }
+    ],
+    "sources": [
+      "https://gs.ctrip.com/html5/you/sight/158/2491576.html",
+      "https://news.qq.com/rain/a/20261028A0AXRT00"
+    ],
+    "missing": [
+      "coordinates: not found (OSM has no match)",
+      "price: no source; \"free entry\" in the tip not confirmed",
+      "photos: none show the Erchang itself; all three are from adjacent Eling Park",
+      "\"banknote printing\" history from a search summary",
+      "cafe hours not found"
+    ],
+    "price": null,
+    "verifier": {
+      "photos": "rejected",
+      "location": "rejected",
+      "price": "rejected",
+      "status": "rejected",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. All three photos rejected (Eling Park views, as the researcher's own captions admit); no Erchang photos on Commons. Address 1 Eling Zheng Street confirmed by several travel pages, but there are still no coordinates (OSM has no match). Travel notes say the park is free and open all year, with Eling station Line 1 exit 1 a 10+ minute walk, but no readable page confirmed it (the Qunar comment page is gone, Ctrip blocks fetching), so price stays null and status unknown."
+    }
+  },
+  {
+    "id": "only-chongqing-15",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Food & drink",
+    "name": "Old-school Chongqing hotpot",
+    "name_local": "老火锅（牛油九宫格）",
+    "why": "Beef-tallow broth in a nine-grid pot, born on the city's Yangtze docks.",
+    "tip": "Ask for 'wei la' (mild) and a sesame oil-garlic dip.",
+    "status": "open",
+    "status_note": "Citywide dining, no single venue; open every day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": null,
+      "address_local": null,
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": null
+    },
+    "hours": null,
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "popular restaurants queue; take a number in the shop mini-program (not verified)",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Citywide (Jiefangbei, Guanyinqiao, Jiulongpo)",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Beef-tallow hotpot in a nine-grid pot, from the docks",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Chongqing_hotpot_2.jpg/1280px-Chongqing_hotpot_2.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg",
+        "author": "Hawyih",
+        "licence": "Public domain",
+        "caption": "Chongqing hotpot",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Homemade_Hotpot.jpg/1280px-Homemade_Hotpot.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Homemade_Hotpot.jpg",
+        "author": "Jonathan Lin",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Homemade Chongqing hotpot with ingredients",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "homemade hotpot photographed in Singapore (Commons category 'Food ingredients of Singapore'), not a Chongqing old-school pot"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Rongchen_Hotpot_Ella_Xu.jpg/1280px-Rongchen_Hotpot_Ella_Xu.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Rongchen_Hotpot_Ella_Xu.jpg",
+        "author": "Ella Xu",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Hotpot spread (restaurant unspecified)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "split yuanyang pot at an unnamed restaurant of unknown location; not the nine-grid beef-tallow pot the item describes"
+      }
+    ],
+    "sources": [
+      "https://www.sina.cn/news/article/nikeriv0713031.html"
+    ],
+    "missing": [
+      "no named restaurant, address or price: the item is a food category",
+      "photos: not taken in a Chongqing restaurant (one homemade, one unspecified)"
+    ],
+    "price": null,
+    "verifier": {
+      "photos": "corrected",
+      "location": "rejected",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Kept only the public-domain 'Chongqing hotpot' (red tallow broth, 2007). No nine-grid pot photo found on Commons. Food category: no venue, so location and price stay null."
+    }
+  },
+  {
+    "id": "only-chongqing-16",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Food & drink",
+    "name": "Air-raid shelter hotpot",
+    "name_local": "防空洞火锅（洞亭火锅等）",
+    "why": "WWII bomb shelters turned into cool, cavernous hotpot halls.",
+    "tip": "Try Dongting (Zhongshan 3rd Rd) or Underground City; nice escape from heat.",
+    "status": "unknown",
+    "status_note": "A cave hotpot called Dongting (洞亭火锅) is reviewed on Ctrip at about CNY 70 a head, but its address and current opening were not found; the tip says Zhongshan 3rd Rd.",
+    "date_conflict": false,
+    "location": {
+      "address_en": null,
+      "address_local": null,
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": null
+    },
+    "hours": null,
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "queues common; book via Dianping or phone (not verified)",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Yuzhong / Liangjiang",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "Hotpot inside WWII bomb shelters; cool in summer",
+    "photos": [],
+    "sources": [
+      "https://you.ctrip.com/food/158/8641722.html"
+    ],
+    "missing": [
+      "restaurant address, coordinates and hours: not found",
+      "photos: none; Commons only has WWII air-raid history images",
+      "Underground City venue from the tip not checked",
+      "that \"Dongting\" in the tip is the 洞亭 shop is a guess from one search",
+      "price: 70 CNY average not confirmed by a second source (verifier)"
+    ],
+    "price": {
+      "min": 70,
+      "max": 70,
+      "currency": "CNY",
+      "unit": "per person (average, 2020 and 2025 reviews)",
+      "usd_approx": "10",
+      "cop_approx": "36,700",
+      "fx_date": "2026-12-16",
+      "covers": "one reviewer average for a hotpot meal; not a menu price",
+      "source_url": "https://you.ctrip.com/food/158/8641722.html",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "rejected",
+      "location": "rejected",
+      "price": "rejected",
+      "status": "rejected",
+      "notes": "No photos or location to check. A second search confirmed reviews of 洞亭火锅 as a hotpot in an air-raid shelter, but no address, so the Zhongshan 3rd Rd tip is unconfirmed; a Chinese guide (ourchinastory) mentions an air-raid-shelter hotpot at Jiefangbei at about 100 CNY a head, not clearly the same shop. The 70 CNY average stays single-source."
+    }
+  },
+  {
+    "id": "only-chongqing-17",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Chongqing",
+    "subsection": "Food & drink",
+    "name": "Chongqing xiaomian breakfast",
+    "name_local": "重庆小面早餐",
+    "why": "Chilli-numbing wheat noodles the city eats for breakfast at tiny stalls.",
+    "tip": "5-15 yuan a bowl; go 7-9am, point at what locals order.",
+    "status": "open",
+    "status_note": "Breakfast noodles are sold daily citywide; no single venue.",
+    "date_conflict": false,
+    "location": {
+      "address_en": null,
+      "address_local": null,
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": null
+    },
+    "hours": "breakfast, roughly 07:00-09:00 (from the tip; not verified)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Citywide (Jiefangbei old shops)",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 30,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Peppery wheat noodles Chongqing eats for breakfast",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Chongqing_Xiaomian_with_fried_eggs.jpg/1280px-Chongqing_Xiaomian_with_fried_eggs.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg",
+        "author": "王桁霽",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Chongqing xiaomian with fried eggs",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg/1280px-%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg",
+        "author": "Sandykkzk",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Pea and minced-meat noodles (wanza mian)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Spicy_chicken_xiaomian-20250327.jpg/1280px-Spicy_chicken_xiaomian-20250327.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Spicy_chicken_xiaomian-20250327.jpg",
+        "author": "Shwangtianyuan",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Spicy chicken xiaomian, about CNY 15",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.news.cn/local/20261109/d87f4ce85ce347b7b92b885e48870f1b/c.html",
+      "https://post.smzdm.com/p/122926/"
+    ],
+    "missing": [
+      "no named shop with address: sources give only shop names with no address",
+      "the 7-22 range merges Xinhua (6-7 in old shops) and a guide (16-22 at scenic spots, not verified); the Xinhua page alone gives 6-7",
+      "photos: place of each photo not stated"
+    ],
+    "price": {
+      "min": 6,
+      "max": 22,
+      "currency": "CNY",
+      "unit": "per bowl",
+      "usd_approx": "0.9–3.3",
+      "cop_approx": "3,100–11,500",
+      "fx_date": "2026-12-16",
+      "covers": "one bowl of xiaomian; 6-7 at old shops (Xinhua, 9 Nov 2026), up to about 22 at scenic-area shops; Ctrip reviews average 18-20 a head",
+      "source_url": "https://www.news.cn/local/20261109/d87f4ce85ce347b7b92b885e48870f1b/c.html",
+      "checked_on": "2026-12-16"
+    },
+    "verifier": {
+      "photos": "confirmed",
+      "location": "rejected",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. All three show distinct Chongqing noodle bowls (Commons 'Chongqing noodles'). Price corrected: min 7 -> 6, since the Xinhua article (9 Nov 2026) says the market price is 'no more than 6-7 yuan'; the upper end is supported loosely by Ctrip reviews averaging 18-20 a head. No venue, so location stays null."
+    }
+  }
+]

@@ -1,0 +1,1441 @@
+[
+ {
+  "id": "only-xian-35",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Big Wild Goose Pagoda musical fountain",
+  "name_local": "大雁塔北广场音乐喷泉",
+  "why": "A huge free fountain show set to music in front of a 7th-century Tang pagoda.",
+  "tip": "Summer shows ~12:00 & 21:00; Tue often evening only; check times.",
+  "status": "open",
+  "status_note": "Free open-air show on the North Square. Third-party guides conflict on times (one lists 12:00/16:00/20:30, another 12:00 and 21:00 in summer with Tuesday evening only; a 2026 Chinese guide says 19:00) and one says the Tuesday daytime show is often skipped. You are there Tue 6 and Wed 7 Jul: plan on an evening show on either night and check the posted times on the day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "North Square of Da Ci'en Temple / Giant Wild Goose Pagoda, Yanta Road, Yanta District, Xi'an",
+   "address_local": "西安市雁塔区大慈恩寺 大雁塔北广场",
+   "lat": 34.22256,
+   "lng": 108.95956,
+   "datum": "WGS-84",
+   "nearest_station": "Dayanta North Square (Line 4) or Dayanta (Line 3), exit A/D per source; Commons shows Dayanta exits E/F at the square",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.22256,108.95956",
+   "amap_url": "https://uri.amap.com/marker?position=108.964267,34.220995&name=Big%20Wild%20Goose%20Pagoda%20North%20Square%20fountain&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelofchina.com/goose-pagoda-xian-china/"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "No ticket for the North Square fountain show (the temple grounds, CNY 40, and pagoda climb, CNY 30, are separate)",
+   "source_url": "https://www.travelofchina.com/goose-pagoda-xian-china/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Shows of about 10-20 min; evening show roughly 19:00-21:00 depending on season (sources disagree); no 2026 official timetable found",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Giant Wild Goose Pagoda / Yanta",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 45,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Free music-and-water show on the square in front of the pagoda.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Xian_Giant_Wild_Goose_Pagoda_01.jpg/1280px-Xian_Giant_Wild_Goose_Pagoda_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Xian_Giant_Wild_Goose_Pagoda_01.jpg",
+    "author": "KQuhen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fountains and the Giant Wild Goose Pagoda at the North Square",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Xian_Giant_Wild_Goose_Pagoda_06.jpg/1280px-Xian_Giant_Wild_Goose_Pagoda_06.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Xian_Giant_Wild_Goose_Pagoda_06.jpg",
+    "author": "KQuhen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fountains on the North Square of the pagoda",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Giant_Wild_Goose_Pagoda%2C_Xi%27an%2C_May%2C_2018-2.jpg/1280px-Giant_Wild_Goose_Pagoda%2C_Xi%27an%2C_May%2C_2018-2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xi%27an,_May,_2018-2.jpg",
+    "author": "Alexey Komarov",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The pagoda itself, at the head of the square",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelofchina.com/goose-pagoda-xian-china/",
+   "https://www.xianprivatetour.com/attractions/show/dayan_pagoda_northern_square.htm",
+   "https://www2.travelchinaguide.com/attraction/shaanxi/xian/dayan-pagoda-square.htm"
+  ],
+  "missing": [
+   "hours: no official 2026 timetable; guides conflict",
+   "coordinates: point is from the app catalogue, a few hundred metres from Commons geotags on the same square; datum not stated by the source",
+   "photos: none of the Commons photos shows the fountain at night"
+  ]
+ },
+ {
+  "id": "only-xian-36",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Grand Tang Dynasty Ever-Bright City",
+  "name_local": "大唐不夜城",
+  "why": "A long pedestrian avenue of lit Tang-style facades, street performers and parades.",
+  "tip": "Evening 2-3 h; best after 8pm; very crowded weekends; start at pagoda end.",
+  "status": "open",
+  "status_note": "Free pedestrian street, open all day; performances run in the evening from about 19:00 and some are cancelled by weather or season. Tue 6 and Wed 7 Jul are ordinary weekdays (the tip warns of crowds at weekends).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Great Tang All Day Mall (Ever-Bright City), south of the Giant Wild Goose Pagoda, Yanta District, Xi'an (sources give different street numbers: Ci'en Road No. 46 or Huanta South Road No. 6)",
+   "address_local": "西安市雁塔区 大唐不夜城步行街（慈恩路46号 / 环塔南路6号，来源不一）",
+   "lat": 34.2157,
+   "lng": 108.9593,
+   "datum": "WGS-84",
+   "nearest_station": "Dayanta (Lines 3 and 4) at the pagoda end; Datang Furongyuan (Line 4, exit D) at the Tang Paradise end",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2157,108.9593",
+   "amap_url": "https://uri.amap.com/marker?position=108.964006,34.214132&name=Great%20Tang%20Ever-Bright%20City&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/great-tang-all-day-mall.htm"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Street and street performances are free, no reservation; some shops and special shows charge separately",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/great-tang-all-day-mall.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Street open 24 h; performances from about 19:00 (around 22 acts of 10 min per one guide), lights from dusk",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qujiang / Yanta",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Car-free Tang-style avenue lit up at night with live street acts.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_02.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_02.jpg",
+    "author": "源義信",
+    "licence": "CC BY 4.0",
+    "caption": "The avenue of Tang-style buildings",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_20.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_20.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_20.jpg",
+    "author": "源義信",
+    "licence": "CC BY 4.0",
+    "caption": "Mid-street view of the pedestrian avenue",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_28.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_28.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_28.jpg",
+    "author": "源義信",
+    "licence": "CC BY 4.0",
+    "caption": "South end of the street towards Tang Paradise",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shaanxi/xian/great-tang-all-day-mall.htm",
+   "https://en.shaanxi.gov.cn/tourism/te/202607/t20260701_3652528.html",
+   "https://www.chinahighlights.com/xian/attraction/grand-tang-dynasty-ever-bright-city.htm"
+  ],
+  "missing": [
+   "address: sources disagree on the street number",
+   "coordinates: mid-street point taken from a Commons geotag of a photo on the avenue (WGS-84)",
+   "photos: daytime views; no night photo found on Commons"
+  ]
+ },
+ {
+  "id": "only-xian-37",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Song of Everlasting Sorrow show",
+  "name_local": "《长恨歌》实景历史舞剧（华清宫）",
+  "why": "Open-air Tang dance drama staged on the lake with Mount Li as the backdrop.",
+  "tip": "Evening; 2026 shows 20:10/21:35; book ahead; pair with Terracotta Army.",
+  "status": "seasonal",
+  "status_note": "Performed at night at Huaqing Palace, Lintong, about 30 km east of Xi'an; one 2025 listing gives the regular run as mid/late March to 31 October, so early July should be in season. No 2026 official timetable found and nothing says Tue or Wed is dark. It needs roughly a half day with transport from Xi'an on a one-night stay.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huaqing Palace (Huaqing Pool) scenic area, No. 38 Huaqing Road, Lintong District, Xi'an; show held on the Jiulong Lake stage",
+   "address_local": "陕西省西安市临潼区华清路38号 华清宫（华清池）九龙湖",
+   "lat": 34.3662,
+   "lng": 109.2065,
+   "datum": "WGS-84",
+   "nearest_station": "No metro found in sources; Lintong is reached by road or train from Xi'an (not checked)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.3662,109.2065",
+   "amap_url": "https://uri.amap.com/marker?position=109.21156,34.364849&name=Song%20of%20Everlasting%20Sorrow%2C%20Huaqing%20Palace&coordinate=gaode&callnative=1",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250702519258.html"
+  },
+  "price": {
+   "min": 278,
+   "max": 988,
+   "currency": "CNY",
+   "unit": "per seat (2025 price list)",
+   "usd_approx": "41–147",
+   "cop_approx": "145,900–518,600",
+   "fx_date": "2026-12-16",
+   "covers": "Seat only for the Jiulong Lake show: from 278 (east/west B) through 308, 368, 398, 588 and 888 to 988 (VIP A); the Huaqing Palace ticket is separate. 2025 prices, not re-confirmed for 2026",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250702519258.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Evenings only, about 70 min; 2025 timetable after 1 Dec 2024: 18:30, 19:55, 21:20, 22:45 (another listing: 18:10, 19:35, 21:00); the app note says 20:10 and 21:35 for 2026",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Book seats online (Ctrip, Wingon, dahepiao or the Huaqing Pool official channel); passport likely needed for the venue entry",
+   "opens_days_before": null,
+   "book_by": "2027-06-29"
+  },
+  "zone": "Lintong / Huaqing Palace (30 km east of Xi'an)",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 210,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Open-air Tang love-story spectacle staged on a lake under Mount Li.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg/1280px-2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg",
+    "author": "源義信",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Huaqing Palace, the site of the show",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Xian_Huaqing_Palace_02.jpg/1280px-Xian_Huaqing_Palace_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Xian_Huaqing_Palace_02.jpg",
+    "author": "KQuhen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Huaqing Palace and the urban area of Lintong",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg/1280px-2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-08_Changsheng_Hall,_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg",
+    "author": "源義信",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Changsheng Hall in the palace grounds",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.dahepiao.com/lvyounews1/20250702519258.html",
+   "https://gs.ctrip.com/html5/you/sight/chunhua1446143/136558.html",
+   "https://www.wingontravel.com/discovery/scenic-song-of-everlasting-sorrow-10758966"
+  ],
+  "missing": [
+   "hours: no 2026 official timetable; 2025 listings conflict",
+   "price: 2025 figures only",
+   "nearest_station: not found in sources",
+   "booking.opens_days_before: not found",
+   "photos: none shows the performance itself, only the palace site; coordinate is the palace from a Commons geotag, not the stage"
+  ]
+ },
+ {
+  "id": "only-xian-38",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Tang Paradise night water show",
+  "name_local": "大唐芙蓉园 夜景水幕秀",
+  "why": "A recreated Tang royal garden with a night water-screen and light show on the lake.",
+  "tip": "Evening 2-3 h; show times vary, confirm on arrival; some shows extra fee.",
+  "status": "open",
+  "status_note": "Open daily 09:00-22:00 per most guides. The paid lake water-screen show (Zhui Meng Da Tang, 20:30-21:30) is listed as April-October only, so it should run on Tue 6 or Wed 7 Jul; a short free light-and-water show is listed at 19:30 and 20:30 at the Ziyun Tower north square.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tang Paradise (Datang Furongyuan), Qujiang, Yanta District, Xi'an",
+   "address_local": "西安市雁塔区 大唐芙蓉园",
+   "lat": 34.2147,
+   "lng": 108.9697,
+   "datum": "WGS-84",
+   "nearest_station": "Datang Furongyuan (Line 4)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2147,108.9697",
+   "amap_url": "https://uri.amap.com/marker?position=108.974444,34.213158&name=Tang%20Paradise&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/tang-paradise.htm"
+  },
+  "price": {
+   "min": 120,
+   "max": 618,
+   "currency": "CNY",
+   "unit": "gate 120; paid night show 218-618",
+   "usd_approx": "18–92",
+   "cop_approx": "62,900–324,400",
+   "fx_date": "2026-12-16",
+   "covers": "Gate ticket 120 (peak; 90 off-season) per most guides, but one guide says admission became free from 1 Aug 2024; the water-screen show is a separate 218-618 ticket (Apr-Oct, 20:30-21:30); daytime boat show 298-518",
+   "source_url": "https://chinatripedia.com/?p=1796",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-22:00, last entry 21:00-21:30; water-screen show 20:30-21:30 (Apr-Oct)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Gate tickets on the day; the paid night show can be booked ahead on Trip.com/Klook (recommended in July)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qujiang / Furongyuan",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Tang-style royal garden with a lake water-screen show at night.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/%E7%B4%AB%E4%BA%91%E9%98%81%E7%9A%84%E5%A4%9C%E6%99%9A_-_panoramio.jpg/1280px-%E7%B4%AB%E4%BA%91%E9%98%81%E7%9A%84%E5%A4%9C%E6%99%9A_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E7%B4%AB%E4%BA%91%E9%98%81%E7%9A%84%E5%A4%9C%E6%99%9A_-_panoramio.jpg",
+    "author": "dayu490301",
+    "licence": "CC BY 3.0",
+    "caption": "Ziyun Tower (Purple Cloud Tower) at night",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Tang_Park_Dance_Show_3261.jpg/1280px-Tang_Park_Dance_Show_3261.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tang_Park_Dance_Show_3261.jpg",
+    "author": "Shirkarni",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Dance performance in the park",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/%E8%8A%B1%E8%BD%A6%E6%B8%B8%E8%A1%8C_-_panoramio.jpg/1280px-%E8%8A%B1%E8%BD%A6%E6%B8%B8%E8%A1%8C_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E8%8A%B1%E8%BD%A6%E6%B8%B8%E8%A1%8C_-_panoramio.jpg",
+    "author": "山海风",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Float parade in the park",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shaanxi/xian/tang-paradise.htm",
+   "https://chinatripedia.com/?p=1796",
+   "https://chinafortravelers.com/guides/tang-paradise-xian/"
+  ],
+  "missing": [
+   "price: gate fee unresolved (120 vs free since Aug 2024); no official 2026 notice found",
+   "hours: official 2026 times not confirmed"
+  ]
+ },
+ {
+  "id": "only-xian-39",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Tang Dynasty Palace dinner show",
+  "name_local": "唐乐宫 仿唐歌舞晚宴",
+  "why": "Tang music-and-dance revue running since 1988, with dumpling or imperial dinner.",
+  "tip": "Evening 2-3 h; dinner ~18:00, show ~19:30; book a day ahead.",
+  "status": "open",
+  "status_note": "Nightly dinner-and-dance show (\"The Empress of the Giant Tang\"), listing updated 1 Dec 2026. No closed day stated; book ahead for Tue 6 or Wed 7 Jul.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tang Dynasty Palace (Tang Yue Gong), No. 75 North Chang'an Road, Beilin District, Xi'an, opposite Xi'an Hotel",
+   "address_local": "西安市碑林区长安北路75号 唐乐宫",
+   "lat": 34.2318,
+   "lng": 108.942,
+   "datum": "WGS-84",
+   "nearest_station": "Nanshaomen (Line 2), exit B, about 500 m south; or Tiyuchang (Line 2), exit D, about 480 m north",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2318,108.942",
+   "amap_url": "https://uri.amap.com/marker?position=108.946653,34.230201&name=Tang%20Dynasty%20Palace%20dinner%20show&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/dinnershow/index.htm"
+  },
+  "price": {
+   "min": 268,
+   "max": 550,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "40–82",
+   "cop_approx": "140,600–288,700",
+   "fx_date": "2026-12-16",
+   "covers": "Show only 268; dumpling banquet plus show 350; imperial court dinner plus show 550",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/dinnershow/index.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Dinner 18:00-19:00; show 19:30-20:30 (resellers list other slots: 17:45 and 20:10)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Book online through the travel-guide or reseller booking pages; dinner guests arrive by 18:00, others about 20 min before the show",
+   "opens_days_before": null,
+   "book_by": "2027-07-05"
+  },
+  "zone": "North Chang'an Road / Beilin",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Long-running Tang music-and-dance show with a dumpling dinner.",
+  "photos": [],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shaanxi/xian/dinnershow/index.htm",
+   "https://etripchina.com/ticket/tang-dynasty-palace-show-ticket-and-dumpling-banquet-booking.htm"
+  ],
+  "missing": [
+   "photos: no Commons/Openverse photo of this venue found; the catalogue image is an unrelated Taiwan dumpling photo and was not used",
+   "coordinates: point is the app catalogue value; datum not stated by the source (address matches North Chang'an Road)",
+   "booking.opens_days_before: not stated; book_by is a suggestion (day before)",
+   "closed_days: not stated by the source"
+  ]
+ },
+ {
+  "id": "only-xian-40",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Muslim Quarter night food crawl",
+  "name_local": "回民街夜市（北院门 / 洒金桥）",
+  "why": "Lantern-lit lanes of Hui food stalls grilling lamb, noodles and sweets until late.",
+  "tip": "Evening 2 h; skip main drag, try side lanes like Sajinqiao.",
+  "status": "open",
+  "status_note": "Stalls open about 09:00-23:00 seven days a week, so Tue 6 and Wed 7 Jul are fine. About 30% of stalls close only at Spring Festival.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huimin Street / Beiyuanmen, north of the Drum Tower, Lianhu District, Xi'an",
+   "address_local": "西安市莲湖区 回民街（北院门、洒金桥）",
+   "lat": 34.2627,
+   "lng": 108.939,
+   "datum": "WGS-84",
+   "nearest_station": "Bell Tower (Line 2), exit C, walk west under the Drum Tower arch about 5 min; or Sajinqiao (Line 1)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2627,108.939",
+   "amap_url": "https://uri.amap.com/marker?position=108.943647,34.261108&name=Muslim%20Quarter%20night%20food%20street&coordinate=gaode&callnative=1",
+   "source_url": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/"
+  },
+  "price": {
+   "min": 50,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "7–12",
+   "cop_approx": "26,200–41,900",
+   "fx_date": "2026-12-16",
+   "covers": "Grazing the lanes about 50-80; sit-down meal of 5-6 dishes on Beiyuanmen about 80-120; Great Mosque entry 25 (separate)",
+   "source_url": "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Stalls about 09:00-23:00 daily, later in summer",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Drum Tower / Muslim Quarter",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Lantern-lit Hui lanes of grilled lamb, noodles and sweets.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_by_night_-_panoramio_%281%29.jpg/1280px-%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_by_night_-_panoramio_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_by_night_-_panoramio_(1).jpg",
+    "author": "·˙·ChinaUli2010·.·",
+    "licence": "CC BY 3.0",
+    "caption": "The Muslim Quarter at night",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Muslim_food_street_market%2C_Xi%27an%2C_China_-_panoramio.jpg/1280px-Muslim_food_street_market%2C_Xi%27an%2C_China_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Muslim_food_street_market,_Xi%27an,_China_-_panoramio.jpg",
+    "author": "Aaron Zhu",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Food street market",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/%E8%A5%BF%E5%AE%89%E5%9B%9E%E6%B0%91%E8%A1%97%EF%BC%8C%E7%83%A4%E4%B8%B2%E5%B0%8F%E5%A4%AB%E5%A6%BB%28%E7%8C%9C%E7%9A%84_-%29%29_-_panoramio.jpg/1280px-%E8%A5%BF%E5%AE%89%E5%9B%9E%E6%B0%91%E8%A1%97%EF%BC%8C%E7%83%A4%E4%B8%B2%E5%B0%8F%E5%A4%AB%E5%A6%BB%28%E7%8C%9C%E7%9A%84_-%29%29_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E5%9B%9E%E6%B0%91%E8%A1%97%EF%BC%8C%E7%83%A4%E4%B8%B2%E5%B0%8F%E5%A4%AB%E5%A6%BB(%E7%8C%9C%E7%9A%84_-))_-_panoramio.jpg",
+    "author": "Tiger@西北",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Skewers on the grill",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://chinafortravelers.com/guides/muslim-quarter-xian-food/",
+   "https://www.chinahighlights.com/xian/nightlife.htm"
+  ],
+  "missing": [
+   "price: \"about 50-80\" is one 2026 guide; prices rise 20-30% on Golden Week holidays (not in your dates)"
+  ]
+ },
+ {
+  "id": "only-xian-41",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nightlife",
+  "name": "Defu Lane bar street",
+  "name_local": "德福巷",
+  "why": "A quiet old lane inside the city wall lined with bars and teahouses.",
+  "tip": "Late evening; walk from the South Gate after your wall ride.",
+  "status": "open",
+  "status_note": "Lane is open and described as a busy City Walk and bar/cafe street in 2026 coverage; which bars are open now could not be confirmed. No weekday closure: Tue 6 and Wed 7 Jul are fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Defu Lane (Defuxiang), west of Nanda Street, between Fenxiang and Xiangzimiao Street, Beilin District, Xi'an (about 270 m long)",
+   "address_local": "西安市碑林区 德福巷（南大街以西，粉巷至湘子庙街）",
+   "lat": 34.2561,
+   "lng": 108.9389,
+   "datum": "WGS-84",
+   "nearest_station": "Yongningmen (South Gate) or Zhonglou (Bell Tower), both Line 2; exits not checked, walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2561,108.9389",
+   "amap_url": "https://uri.amap.com/marker?position=108.943546,34.254505&name=Defu%20Lane%20bar%20street&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Defu_Alley_(%E5%BE%B7%E7%A6%8F%E5%B7%B7).jpg"
+  },
+  "price": null,
+  "hours": "Evening into the night; individual bars set their own hours",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Inside the city wall / Beilin",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "A short lane inside the wall packed with bars, cafes and teahouses.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Defu_Alley_%28%E5%BE%B7%E7%A6%8F%E5%B7%B7%29.jpg/1280px-Defu_Alley_%28%E5%BE%B7%E7%A6%8F%E5%B7%B7%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Defu_Alley_(%E5%BE%B7%E7%A6%8F%E5%B7%B7).jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Defu Alley (Defu Lane)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Xi%27an_-_City_wall_-_002.jpg/1280px-Xi%27an_-_City_wall_-_002.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Xi%27an_-_City_wall_-_002.jpg",
+    "author": "Maros M r a z (Maros)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "City wall by the South Gate, at the end of the walk",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Zhonglou_Shangquan%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio_%284%29.jpg/1280px-Zhonglou_Shangquan%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio_%284%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhonglou_Shangquan,_Xi%27an,_Shaanxi,_China_-_panoramio_(4).jpg",
+    "author": "fading",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Bell Tower area at the other end of the route",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Defu_Alley_(%E5%BE%B7%E7%A6%8F%E5%B7%B7).jpg",
+   "https://gs.ctrip.com/html5/you/sight/xian7/73359.html",
+   "https://m.tour-beijing.com/en/blog/xian-bar-street"
+  ],
+  "missing": [
+   "price: none (street is free; no source for drink prices)",
+   "hours: no source for bar hours",
+   "nearest_station: no exit given in sources",
+   "photos: only one photo of the lane itself; the other two show nearby landmarks"
+  ]
+ },
+ {
+  "id": "only-xian-42",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nature & views",
+  "name": "Mount Cuihua landslide geopark",
+  "name_local": "翠华山（秦岭终南山世界地质公园）",
+  "why": "Qinling valleys and a lake formed by ancient landslides, cooler than the city.",
+  "tip": "Half to full day; ~1.5 h south; good escape from July heat.",
+  "status": "unknown",
+  "status_note": "No 2026 official notice found. A Trip.com listing title says \"Reopening soon\", so the park may have been closed or restricted; confirm before planning. Needs about half a day with a driver from Xi'an.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Cuihua Mountain, Taiyi Palace subdistrict, Chang'an District, Xi'an (about 30 km from the city)",
+   "address_local": "西安市长安区太乙宫街道 翠华山",
+   "lat": 33.98319,
+   "lng": 109.00262,
+   "datum": "WGS-84",
+   "nearest_station": "None (no metro); road transport only",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.98319,109.00262",
+   "amap_url": "https://uri.amap.com/marker?position=109.007482,33.981682&name=Cuihua%20Mountain&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/3995724828"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qinling / Chang'an (30 km south of Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 300,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Landslide-formed lake and rock valleys in the Qinling hills.",
+  "photos": [],
+  "sources": [
+   "https://touch.piao.qunar.com/touch/detail.htm?id=11205",
+   "https://www.openstreetmap.org/node/3995724828"
+  ],
+  "missing": [
+   "status: no official 2026 notice; one listing says \"Reopening soon\"",
+   "price: no official or recent source",
+   "hours: no source",
+   "coordinates: the OSM peak node, not the park entrance",
+   "address: street address not found; subdistrict only",
+   "photos: none found on Commons/Openverse for the park",
+   "booking: not found"
+  ]
+ },
+ {
+  "id": "only-xian-43",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nature & views",
+  "name": "Mount Taibai",
+  "name_local": "太白山国家森林公园",
+  "why": "The highest peak of the Qinling range, with alpine lakes and cool summer air.",
+  "tip": "Full day+, ~2.5 h each way; best only if skipping Huashan.",
+  "status": "open",
+  "status_note": "2025 listings show the forest park open all year (gate hours about 07:30/08:00-15:00). Closure days not found. About 2.5 h each way from Xi'an (per the tip), so it is not realistic in a one-night stay unless it replaces Xi'an sightseeing.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Taibai Mountain National Forest Park, Tangyu Town, Mei County, Baoji, Shaanxi (park entrance at Zhongxin Avenue and Yingbin Avenue)",
+   "address_local": "陕西省宝鸡市眉县汤峪镇 太白山国家森林公园",
+   "lat": 33.95667,
+   "lng": 107.765,
+   "datum": "WGS-84",
+   "nearest_station": "None (no metro); road transport from Xi'an",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.95667,107.765",
+   "amap_url": "https://uri.amap.com/marker?position=107.769756,33.955122&name=Mount%20Taibai&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q6924020"
+  },
+  "price": {
+   "min": 90,
+   "max": 180,
+   "currency": "CNY",
+   "unit": "per adult (2025)",
+   "usd_approx": "13–27",
+   "cop_approx": "47,200–94,400",
+   "fx_date": "2026-12-16",
+   "covers": "2025: ticket with return eco-bus 180 (concession 135); a cheaper 90 option listed as free entry plus return bus; cable car extra",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250520513709.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "2025: 07:30-15:00 (bus 07:30-18:00, cable car 08:00-18:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Mei County, Baoji (about 2.5 h west of Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 600,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Highest peak of the Qinling range; cool alpine air in summer.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/TaibaiShanNFP.JPG/1280px-TaibaiShanNFP.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:TaibaiShanNFP.JPG",
+    "author": "Danielinblue",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Mount Taibai National Forest Park",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Taibai-Dadian-Shan-3x.jpg/1280px-Taibai-Dadian-Shan-3x.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Taibai-Dadian-Shan-3x.jpg",
+    "author": "The original uploader was Jamguo at Chinese Wikipedia.",
+    "licence": "CC BY-SA 1.0",
+    "caption": "Taibai peaks seen from about 2,300 m",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/%E5%A4%AA%E7%99%BD%E5%B1%B1%E9%A3%8E%E6%99%AF_64.jpg/1280px-%E5%A4%AA%E7%99%BD%E5%B1%B1%E9%A3%8E%E6%99%AF_64.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E7%99%BD%E5%B1%B1%E9%A3%8E%E6%99%AF_64.jpg",
+    "author": "Liuxingy",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Scenery of Mount Taibai, Mei County",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.dahepiao.com/lvyounews1/20250520513709.html",
+   "https://gs.ctrip.com/html5/you/sight/422/52661.html",
+   "https://www.wikidata.org/wiki/Q6924020"
+  ],
+  "missing": [
+   "price and hours: 2025 figures only, no 2026 source",
+   "coordinates: Wikidata summit point, not the park gate",
+   "booking: not found",
+   "nearest_station: none; no train station checked"
+  ]
+ },
+ {
+  "id": "only-xian-44",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nature & views",
+  "name": "Qinling Wildlife Park",
+  "name_local": "秦岭野生动物园",
+  "why": "Qinling native species incl. giant pandas and golden snub-nosed monkeys.",
+  "tip": "Half day; ~30 km south; go at opening when animals are active.",
+  "status": "open",
+  "status_note": "Third-party pages list it open daily (one: 09:00-17:30, last entry 17:00; older: 08:30-18:00 Mar-Nov). Whether the giant pandas and golden snub-nosed monkeys are still shown could not be confirmed; ask before going.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Qinling Wildlife Park, 500 m south of Provincial Road 107, Luanzhen, Chang'an District, Xi'an (about 28-30 km south of the city)",
+   "address_local": "西安市长安区滦镇 107省道南500米 秦岭野生动物园",
+   "lat": 34.05107,
+   "lng": 108.85334,
+   "datum": "WGS-84",
+   "nearest_station": "None (no metro); taxi or tour from Xi'an",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.05107,108.85334",
+   "amap_url": "https://uri.amap.com/marker?position=108.857934,34.049426&name=Qinling%20Wildlife%20Park&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg"
+  },
+  "price": null,
+  "hours": "About 09:00-17:30, last entry 17:00 (one listing; older ones differ by season)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chang'an / Qinling foothills",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Zoo of Qinling species, including pandas and golden monkeys.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg/1280px-%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg",
+    "author": "薄兰安",
+    "licence": "CC BY 3.0",
+    "caption": "Stone elephant at the park gate",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/%E7%BE%A4%E7%8C%B4%E7%9B%B8%E8%81%9A_-_panoramio.jpg/1280px-%E7%BE%A4%E7%8C%B4%E7%9B%B8%E8%81%9A_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E7%BE%A4%E7%8C%B4%E7%9B%B8%E8%81%9A_-_panoramio.jpg",
+    "author": "薄兰安",
+    "licence": "CC BY 3.0",
+    "caption": "Monkeys gathered in the park",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/%E7%99%BD%E9%B9%A4%E6%88%8F%E6%B0%B4_-_panoramio.jpg/1280px-%E7%99%BD%E9%B9%A4%E6%88%8F%E6%B0%B4_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E9%B9%A4%E6%88%8F%E6%B0%B4_-_panoramio.jpg",
+    "author": "薄兰安",
+    "licence": "CC BY 3.0",
+    "caption": "White cranes in the water",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/7/73279.html",
+   "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg"
+  ],
+  "missing": [
+   "price: only 2020-2021 figures (48-100 CNY), no recent source; train and feeding-car extras reportedly charged",
+   "panda and monkey exhibits: not confirmed for 2026",
+   "booking: not found",
+   "coordinates: Commons geotag of the gate stone elephant (WGS-84)"
+  ]
+ },
+ {
+  "id": "only-xian-45",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Day trip",
+  "name": "Famen Temple",
+  "name_local": "法门寺",
+  "why": "Temple housing a Buddha finger-bone relic found in a sealed Tang crypt in 1987.",
+  "tip": "Full day with Qianling; ~2 h west; go with a driver or tour.",
+  "status": "open",
+  "status_note": "Listed open daily (08:00/08:30-17:30/18:00; shorter in winter). No Monday closure found in sources, and Tue 6 / Wed 7 Jul are not Mondays anyway. About 2 h each way from Xi'an, so only if you give the whole day to it.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Famen Temple Cultural Scenic Area, Famen Town, Fufeng County, Baoji, Shaanxi (about 10 km north of Fufeng)",
+   "address_local": "陕西省宝鸡市扶风县法门镇 法门寺文化景区",
+   "lat": 34.4399,
+   "lng": 107.90455,
+   "datum": "WGS-84",
+   "nearest_station": "None (no metro); road from Xi'an or a train to Fufeng then taxi",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.4399,107.90455",
+   "amap_url": "https://uri.amap.com/marker?position=107.909093,34.438349&name=Famen%20Temple&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikipedia.org/wiki/Famen_Temple"
+  },
+  "price": {
+   "min": 78,
+   "max": 100,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "12–15",
+   "cop_approx": "40,900–52,400",
+   "fx_date": "2026-12-16",
+   "covers": "Listed 100 (China Daily, Feb 2025); one guide says 78 Mar-Nov and 58 Dec-Feb; conflicting, may be different packages",
+   "source_url": "https://govt.chinadaily.com.cn/s/202502/12/WS67ac7043498eec7e1f72f206/famen-temple-museum.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-18:00 summer, 09:30-16:30 winter (China Daily); other guides 08:30-17:30, last entry 17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fufeng County (about 2 h west of Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 210,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Temple and museum of the Buddha finger-bone relic and Tang crypt hoard.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/2010_%E9%99%95%E8%A5%BF_%E6%B3%95%E9%97%A8%E5%AF%BA_-_panoramio_%282%29.jpg/1280px-2010_%E9%99%95%E8%A5%BF_%E6%B3%95%E9%97%A8%E5%AF%BA_-_panoramio_%282%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2010_%E9%99%95%E8%A5%BF_%E6%B3%95%E9%97%A8%E5%AF%BA_-_panoramio_(2).jpg",
+    "author": "张元柏",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Famen Temple",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Famen_Si_2006_6-49.jpg/1280px-Famen_Si_2006_6-49.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Famen_Si_2006_6-49.jpg",
+    "author": "G41rn8",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Famen Temple museum with relics and precious objects",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Famen_Si_May_2007_054.jpg/1280px-Famen_Si_May_2007_054.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Famen_Si_May_2007_054.jpg",
+    "author": "G41rn8",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tang gold monk's staff from the crypt",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://govt.chinadaily.com.cn/s/202502/12/WS67ac7043498eec7e1f72f206/famen-temple-museum.html",
+   "https://www.travelchinaguide.com/attraction/shaanxi/xian/famen_temple/index.htm",
+   "https://en.wikipedia.org/wiki/Famen_Temple"
+  ],
+  "missing": [
+   "price: sources conflict (58-100); no 2026 official source",
+   "closed_days: none stated by any source",
+   "booking: not found",
+   "address_local: district-level only, no street number"
+  ]
+ },
+ {
+  "id": "only-xian-46",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Day trip",
+  "name": "Qianling Mausoleum",
+  "name_local": "乾陵",
+  "why": "Joint tomb of Emperor Gaozong and Wu Zetian, China's only female emperor.",
+  "tip": "Combine with Famen Temple; ~1.5 h; hot open avenue, bring hat.",
+  "status": "open",
+  "status_note": "Open daily 08:00-18:00 Mar-Nov (shorter in winter); July is the 100 CNY season. No Monday or other closure found. About 1.5 h each way from Xi'an.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Qianling Mausoleum scenic area, Liangshan, Qian County, Xianyang, Shaanxi",
+   "address_local": "陕西省咸阳市乾县 梁山 乾陵",
+   "lat": 34.57444,
+   "lng": 108.21417,
+   "datum": "WGS-84",
+   "nearest_station": "None (no metro); bus to Qian County then taxi (~15 min)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.57444,108.21417",
+   "amap_url": "https://uri.amap.com/marker?position=108.218882,34.573198&name=Qianling%20Mausoleum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/qianling/index.htm"
+  },
+  "price": {
+   "min": 98,
+   "max": 100,
+   "currency": "CNY",
+   "unit": "per adult, Mar-Nov",
+   "usd_approx": "15–15",
+   "cop_approx": "51,400–52,400",
+   "fx_date": "2026-12-16",
+   "covers": "Mausoleum, Prince Yide and Princess Yongtai tombs, Qianling Museum and Zhanghuai tomb; about 80-82 Dec-Feb; on-site shuttle 30 extra",
+   "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/qianling/index.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-18:00 Mar-Nov; about 08:30-17:30 Dec-Feb",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qian County (about 1.5 h northwest of Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 210,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Tomb of Emperor Gaozong and Wu Zetian, with a stone-statue avenue.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Qianling_Mausoleum%2C_Tomb_of_Emperor_Tang_Gaozong_and_Empress_Wu_Zetian_%289906397436%29.jpg/1280px-Qianling_Mausoleum%2C_Tomb_of_Emperor_Tang_Gaozong_and_Empress_Wu_Zetian_%289906397436%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Qianling_Mausoleum,_Tomb_of_Emperor_Tang_Gaozong_and_Empress_Wu_Zetian_(9906397436).jpg",
+    "author": "Gary Todd from Xinzheng, China",
+    "licence": "CC0",
+    "caption": "Qianling Mausoleum and the mountain",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Qianling_Mausoleum_02_2013-08.JPG/1280px-Qianling_Mausoleum_02_2013-08.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Qianling_Mausoleum_02_2013-08.JPG",
+    "author": "猫猫的日记本",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Spirit way of the mausoleum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Naitou-topparna.JPG/1280px-Naitou-topparna.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Naitou-topparna.JPG",
+    "author": "Bairuilong",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The twin \"breast\" hills seen from the south",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shaanxi/xian/qianling/index.htm",
+   "https://govt.chinadaily.com.cn/s/202502/06/WS67a4692a498eec7e1f72e93a/qianling-mausoleum-scenic-area-shaanxi-province.html"
+  ],
+  "missing": [
+   "price: no 2026 official notice; guides agree on about 100 Mar-Nov",
+   "booking: none found, assumed not needed"
+  ]
+ },
+ {
+  "id": "only-xian-47",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Day trip",
+  "name": "Louguantai & Qinling Four Treasures Park",
+  "name_local": "楼观台 · 秦岭四宝科学公园",
+  "why": "Where Laozi is said to have written the Tao Te Ching, next to a park with rare brown panda Qizai.",
+  "tip": "Full day; ~1.5 h; confirm Qizai's viewing hours.",
+  "status": "open",
+  "status_note": "Qinling Four Treasures Science Park reopened 1 Oct 2024; recent listings show about 09:00-17:30 (last entry 16:30). Brown panda Qizai's viewing hours were not found; confirm in the park's official WeChat account. About 1.5 h from Xi'an.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Louguantai Taoist temple area, Zhouzhi County, Xi'an (Qinling Four Treasures Science Park is about 65 km from the city)",
+   "address_local": "陕西省西安市周至县 楼观台 / 秦岭四宝科学公园",
+   "lat": 34.0601,
+   "lng": 108.3241,
+   "datum": "WGS-84",
+   "nearest_station": "None (no metro); road transport",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.0601,108.3241",
+   "amap_url": "https://uri.amap.com/marker?position=108.328828,34.058676&name=Louguantai&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lao_Tze_statue,_Louguantai_Temple.jpg"
+  },
+  "price": {
+   "min": 20,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "per adult, Four Treasures Park (older figure)",
+   "usd_approx": "3–4",
+   "cop_approx": "10,400–15,700",
+   "fx_date": "2026-12-16",
+   "covers": "2021 trial price 30 peak (Mar-Nov) and 20 off-peak; Ctrip adult about 30; Louguantai temple ticket not found",
+   "source_url": "https://m.gmw.cn/2024-10/04/content_1303862911.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Four Treasures Park about 09:00-17:30, last entry 16:30 (one listing); older: 09:00-17:00 peak",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Reservation through the park's official WeChat account / mini-program was required in 2021 (3,000 a day cap); current rule not confirmed",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhouzhi County (about 1.5 h southwest of Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 360,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Laozi's Taoist hill temple, plus the world's only captive brown panda.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Louguantai_Temple.jpg/1280px-Louguantai_Temple.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Louguantai_Temple.jpg",
+    "author": "Jmhullot",
+    "licence": "CC BY 3.0",
+    "caption": "Louguantai Temple",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Lao_Tze_statue%2C_Louguantai_Temple.jpg/1280px-Lao_Tze_statue%2C_Louguantai_Temple.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lao_Tze_statue,_Louguantai_Temple.jpg",
+    "author": "Jmhullot",
+    "licence": "CC BY 3.0",
+    "caption": "Laozi statue at Louguantai",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Louguan_Gate.JPG/1280px-Louguan_Gate.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Louguan_Gate.JPG",
+    "author": "Zeus1234",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Main gate of the Louguan temple complex",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://m.gmw.cn/2024-10/04/content_1303862911.htm",
+   "https://gs.ctrip.com/html5/you/sight/Xingping2739/5716259.html",
+   "https://commons.wikimedia.org/wiki/File:Lao_Tze_statue,_Louguantai_Temple.jpg"
+  ],
+  "missing": [
+   "price: park price from 2021 reports; Louguantai temple price not found",
+   "booking: current reservation rule not confirmed",
+   "Qizai viewing hours: not found",
+   "photos: all three show Louguantai; none of the Four Treasures Park or Qizai",
+   "coordinates: Louguantai temple (Commons geotag); the Four Treasures Park location was not found, catalogue point 34.0729,108.3232 is about 1.5 km away"
+  ]
+ },
+ {
+  "id": "only-xian-48",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Day trip",
+  "name": "Yuanjia Village folk food street",
+  "name_local": "袁家村",
+  "why": "A once-poor farm village reborn as a busy folk-snack street of Guanzhong food.",
+  "tip": "Half day; ~1.5 h; combine with Zhaoling or Famen route.",
+  "status": "open",
+  "status_note": "Village open all year; listings give 07:30-20:00 for the village (2022) and a separate paid Yanxia Alley (12:30-22:00). Tue 6 / Wed 7 Jul are normal days. About 1.5 h from Xi'an.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Yuanjia Village, Yanxia Town, Liquan County, Xianyang, Shaanxi (Guyu Road)",
+   "address_local": "陕西省咸阳市礼泉县烟霞镇古御路 袁家村",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "None (no metro); road transport",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://gs.ctrip.com/html5/you/sight/Liquan2759/144876.html"
+  },
+  "price": null,
+  "hours": "Village about 07:30-20:00 (2022 listing); Yanxia Alley 12:30-22:00 (2025)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Liquan County (about 1.5 h northwest of Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Farm village turned busy street of Guanzhong snacks and crafts.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio.jpg/1280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Liquan,_Xianyang,_Shaanxi,_China_-_panoramio.jpg",
+    "author": "我的主人",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Liquan County, Xianyang (geotagged near the village; not confirmed as Yuanjia)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%281%29.jpg/1280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Liquan,_Xianyang,_Shaanxi,_China_-_panoramio_(1).jpg",
+    "author": "我的主人",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Liquan County, Xianyang (geotagged near the village; not confirmed as Yuanjia)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%282%29.jpg/1280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%282%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Liquan,_Xianyang,_Shaanxi,_China_-_panoramio_(2).jpg",
+    "author": "我的主人",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Liquan County, Xianyang (geotagged near the village; not confirmed as Yuanjia)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/Liquan2759/144876.html",
+   "https://www.dahepiao.com/lvyounews1/20251226540578.html"
+  ],
+  "missing": [
+   "coordinates: none from a reliable source (Wikidata and OSM returned nothing)",
+   "price: village entry not stated; only the separate Yanxia Alley ticket (68, 2025)",
+   "hours: village hours from 2022",
+   "photos: Commons has only generic Liquan County panoramio photos geotagged about 34.59, 108.53; they may not show the village itself, verifier should check"
+  ]
+ },
+ {
+  "id": "only-xian-49",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Day trip",
+  "name": "Huayin Laoqiang folk performance",
+  "name_local": "华阴老腔",
+  "why": "A raw, bench-banging folk singing style from Huayin, sometimes called China's rock.",
+  "tip": "Pair with Huashan; check performance times locally.",
+  "status": "unknown",
+  "status_note": "Laoqiang is a national intangible-heritage folk opera from Huayin. No venue, regular performance times or ticket price could be found for 2026; ask locally or via the Huayin/Huashan tourism offices. Huashan is about 2 h from Xi'an so this is a full-day add-on.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huayin, Weinan, Shaanxi (near Huashan); performance venue not found",
+   "address_local": "陕西省渭南市华阴市（华山附近）；演出地点未查到",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "Huashan North high-speed rail station is the usual gateway to Huayin (not checked for this item)",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://www.ihchina.cn/project_details/11286/"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huayin / Huashan",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": null,
+  "indoor": null,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Bench-banging Huayin folk singing, a national heritage opera.",
+  "photos": [],
+  "sources": [
+   "https://www.ihchina.cn/project_details/11286/"
+  ],
+  "missing": [
+   "status: no source shows a regular public performance",
+   "location: no venue named",
+   "coordinates: none",
+   "price, hours, booking: no source",
+   "photos: none found on Commons or Openverse"
+  ]
+ },
+ {
+  "id": "only-xian-50",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Hanguangmen Ruins Museum",
+  "name_local": "唐皇城含光门遗址博物馆",
+  "why": "Tang-era city gate foundations preserved inside the later Ming wall.",
+  "tip": "30-45 min; enter from the wall near South Gate; indoor and cool.",
+  "status": "open",
+  "status_note": "Museum inside the city wall body at Hanguang Gate, west of the South Gate; included in the Xi'an City Wall ticket. Hours 08:00-20:00 May-Oct; no closed day stated, so Tue 6 / Wed 7 Jul should be fine. It is the Tang imperial-city gate, not a Han-dynasty one.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Hanguang Gate Ruins Museum of the Tang Imperial City Wall, Hanguang Gate section of the Xi'an City Wall, west of the South Gate, Beilin/Lianhu District, Xi'an",
+   "address_local": "西安市 唐皇城含光门遗址博物馆（明城墙含光门段，南门以西）",
+   "lat": 34.25343,
+   "lng": 108.927685,
+   "datum": "WGS-84",
+   "nearest_station": "Line 6 Qiaozikou (exit E, about 15 min walk south) or Line 5 People's Hospital-Huangyan Village (exit A, about 15 min north); bus to Hanguang Gate station",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.25343,108.927685",
+   "amap_url": "https://uri.amap.com/marker?position=108.932305,34.251818&name=Hanguang%20Gate%20Ruins%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://travelchinaguide.com/attraction/shaanxi/xian/city-wall-museum.htm"
+  },
+  "price": {
+   "min": 54,
+   "max": 54,
+   "currency": "CNY",
+   "unit": "per adult, City Wall ticket",
+   "usd_approx": "8.1",
+   "cop_approx": "28,300",
+   "fx_date": "2026-12-16",
+   "covers": "Museum is included in the Xi'an City Wall ticket (adult 54; ages 7-18 27; under 7 and over 65 free); no separate museum ticket stated",
+   "source_url": "https://travelchinaguide.com/attraction/shaanxi/xian/city-wall-museum.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-20:00 (1 May-31 Oct); 08:00-18:00 (1 Nov-30 Apr)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "City wall / Hanguang Gate",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 40,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Tang city-gate foundations preserved inside the Ming wall.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/%E5%90%AB%E5%85%89%E9%97%A8_-_panoramio.jpg/1280px-%E5%90%AB%E5%85%89%E9%97%A8_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%90%AB%E5%85%89%E9%97%A8_-_panoramio.jpg",
+    "author": "dayu490301",
+    "licence": "CC BY 3.0",
+    "caption": "Hanguang Gate on the city wall",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/%E4%B8%AD%E9%97%B4%E5%B0%8F%E9%97%A8%E4%B8%BA%E5%94%90%E7%9A%87%E5%9F%8E%E5%90%AB%E5%85%89%E9%97%A8%E9%81%97%E5%9D%80_Hanguang_Gate_of_the_Royal_Palace_in_Tang_Dynasty_%28Small_one_in_the_center%29_-_panoramio.jpg/1280px-%E4%B8%AD%E9%97%B4%E5%B0%8F%E9%97%A8%E4%B8%BA%E5%94%90%E7%9A%87%E5%9F%8E%E5%90%AB%E5%85%89%E9%97%A8%E9%81%97%E5%9D%80_Hanguang_Gate_of_the_Royal_Palace_in_Tang_Dynasty_%28Small_one_in_the_center%29_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E9%97%B4%E5%B0%8F%E9%97%A8%E4%B8%BA%E5%94%90%E7%9A%87%E5%9F%8E%E5%90%AB%E5%85%89%E9%97%A8%E9%81%97%E5%9D%80_Hanguang_Gate_of_the_Royal_Palace_in_Tang_Dynasty_(Small_one_in_the_center)_-_panoramio.jpg",
+    "author": "monicker",
+    "licence": "CC BY-SA 3.0",
+    "caption": "The small middle gate is the Tang imperial-city Hanguang Gate site",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Near_Hanguang_Gate_-_panoramio.jpg/1280px-Near_Hanguang_Gate_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Near_Hanguang_Gate_-_panoramio.jpg",
+    "author": "monicker",
+    "licence": "CC BY-SA 3.0",
+    "caption": "City wall near Hanguang Gate",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://travelchinaguide.com/attraction/shaanxi/xian/city-wall-museum.htm",
+   "https://www.openstreetmap.org/node/2535980892"
+  ],
+  "missing": [
+   "closed_days: none stated; not found for Mondays (not relevant to your dates)",
+   "price: City Wall ticket price from an undated page, not re-checked for 2026",
+   "photos: no Commons photo of the museum interior; all three show the gate and wall outside"
+  ]
+ }
+]

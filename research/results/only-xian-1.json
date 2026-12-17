@@ -1,0 +1,1656 @@
+[
+ {
+  "id": "only-xian-01",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Record & thrill",
+  "name": "Mount Hua Plank Walk (Changkong Zhandao)",
+  "name_local": "华山长空栈道",
+  "why": "Wooden planks bolted to a sheer granite cliff, walked clipped into a safety harness.",
+  "tip": "Full day; extra ticket and harness; height/age limits reported; queue early.",
+  "status": "open",
+  "status_note": "Open year-round except in rain, snow, ice, high wind or after dark (July thunderstorms can close it). Not weekday-dependent. You have one night in Xi'an, so it takes the whole of one day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Changkong Plank Walk, South Peak, Mount Hua (Huashan) Scenic Area, Huayin, Weinan, Shaanxi",
+   "address_local": "陕西省渭南市华阴市华山风景区 南峰长空栈道",
+   "lat": 34.477358,
+   "lng": 110.07906,
+   "datum": "WGS-84",
+   "nearest_station": "Huashan North high-speed rail station (华山北), then taxi/bus to the visitor centre; no metro",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.477358,110.07906",
+   "amap_url": "https://uri.amap.com/marker?position=110.084498,34.476232&name=Changkong%20Plank%20Walk%2C%20Mount%20Hua&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio.jpg"
+  },
+  "price": {
+   "min": 30,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "per person, plank-walk fee (harness)",
+   "usd_approx": "4.5",
+   "cop_approx": "15,700",
+   "fx_date": "2026-12-16",
+   "covers": "Plank-walk fee 30 (harness) only. Also needed: Huashan entry 160 in Mar-Nov (100 Dec-Feb, valid 48 h), shuttle bus 20-40 each way, and a cable car (West 140 / North 80 one way in peak season) if you do not hike.",
+   "source_url": "https://us.trip.com/blog/huashan-plank-walk/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Scenic area West Hiking Gate open 24 h; cable cars about 07:00-19:00 in Mar-Nov; plank walk in daylight only, closed in bad weather",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Official Huashan tourism platform (tickets released about 10 days ahead; plank-walk slots reportedly open 06:30 daily and need 2+ people); bring passport",
+   "opens_days_before": 10,
+   "book_by": "2027-06-26"
+  },
+  "zone": "Huashan, Huayin (about 30-40 min by high-speed train from Xi'an North)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 480,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Clipped-in plank path bolted to a granite cliff, 2,100 m up.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_%281%29.jpg/1280px-%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_(1).jpg",
+    "author": "dayu490301 (Panoramio)",
+    "licence": "CC BY 3.0",
+    "caption": "Changkong Zhandao on the South Peak cliff",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio.jpg",
+    "author": "zhanyoun (Panoramio)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Changkong Zhandao, view of the plank path",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_-_zhanyoun.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_-_zhanyoun.jpg",
+    "author": "zhanyoun (Panoramio)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Changkong Zhandao, second angle",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://us.trip.com/blog/huashan-plank-walk/",
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html",
+   "https://commons.wikimedia.org/wiki/Category:South_Peak,_Mount_Hua",
+   "https://www.openstreetmap.org/way/304755343"
+  ],
+  "missing": [
+   "price: third-party sites only (Trip.com, chinaxiantour); no official Huashan page checked; the 30 CNY harness fee may be separate or included in tour listings",
+   "hours of the plank walk itself: not published",
+   "age/height limits: only \"set at the gate\", no numbers found",
+   "coordinates: Commons camera GPS of the plank photos, not an official point",
+   "photos: file names say Changkong Zhandao; content not verified by eye"
+  ]
+ },
+ {
+  "id": "only-xian-02",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Record & thrill",
+  "name": "Night hike up Huashan for East Peak sunrise",
+  "name_local": "华山夜爬 东峰日出",
+  "why": "Locals climb one of China's five sacred peaks by headlamp to catch dawn above the clouds.",
+  "tip": "Uses your one night; start ~11pm, cooler than daytime; bring layers and water.",
+  "status": "open",
+  "status_note": "West Hiking Gate reportedly open 24 h and a night start (about 22:00) is the summer norm. Uses your one night in Xi'an; you must reach Beijing on Wed 7 Jul, so only works if that is a transit day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "East Peak (Chaoyang Peak), Mount Hua Scenic Area, Huayin, Weinan, Shaanxi (start at the West Hiking Gate / visitor centre)",
+   "address_local": "陕西省渭南市华阴市华山风景区 东峰(朝阳峰)",
+   "lat": 34.480792,
+   "lng": 110.081964,
+   "datum": "WGS-84",
+   "nearest_station": "Huashan North high-speed rail station (华山北), then taxi to the visitor centre",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.480792,110.081964",
+   "amap_url": "https://uri.amap.com/marker?position=110.087405,34.479671&name=East%20Peak%2C%20Mount%20Hua&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg"
+  },
+  "price": {
+   "min": 160,
+   "max": 160,
+   "currency": "CNY",
+   "unit": "per person, entry ticket (Mar-Nov)",
+   "usd_approx": "23.9",
+   "cop_approx": "84,000",
+   "fx_date": "2026-12-16",
+   "covers": "Huashan entry 160 in Mar-Nov (100 Dec-Feb), valid 48 h. Cable car and shuttle are extra but this hike is on foot.",
+   "source_url": "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "West Hiking Gate open 24 h (per chinaxiantour); summer night hike starts about 22:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Entry ticket on the official Huashan platform or trip sites with passport; slots released about 10 days ahead",
+   "opens_days_before": 10,
+   "book_by": "2027-06-26"
+  },
+  "zone": "Huashan, Huayin",
+  "best_time": [
+   "night",
+   "dawn"
+  ],
+  "duration_min": 480,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 5,
+  "one_liner": "Climb by headlamp overnight to watch sunrise from East Peak.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg/1280px-%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg",
+    "author": "老张1613",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Sunrise sky over Mount Hua, 23 June 2017",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/7300/12547109814_876b01ea38_b.jpg",
+    "source_page": "https://www.flickr.com/photos/61533954@N00/12547109814",
+    "author": "Dimitry B",
+    "licence": "CC BY 2.0",
+    "caption": "Sunrise on Mount Hua",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/8713/16848582407_831108c0e8_b.jpg",
+    "source_page": "https://www.flickr.com/photos/129176831@N06/16848582407",
+    "author": "teflsearch",
+    "licence": "CC BY 2.0",
+    "caption": "Hua Shan, East Peak",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html",
+   "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg"
+  ],
+  "missing": [
+   "night-hike rules: no official source (start time and 24 h gate from one travel site)",
+   "sunrise time and weather: not looked up",
+   "price: third-party only"
+  ]
+ },
+ {
+  "id": "only-xian-03",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Record & thrill",
+  "name": "Cycle the full Ming city wall loop",
+  "name_local": "西安城墙骑行",
+  "why": "Ride the 13.74 km top of one of China's best-preserved ancient city walls in about 2 hours.",
+  "tip": "2-3 h; rent at South Gate (~CNY45/3h, plus wall ticket); go at sunset in July.",
+  "status": "open",
+  "status_note": "Open daily; rental stops if rain is likely. Tue 6 and Wed 7 Jul both fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xi'an City Wall, South Gate (Yongning Gate) entrance, Beilin District",
+   "address_local": "西安城墙永宁门(南门) 碑林区",
+   "lat": 34.25343,
+   "lng": 108.942337,
+   "datum": "WGS-84",
+   "nearest_station": "Yongningmen (Line 2)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.25343,108.942337",
+   "amap_url": "https://uri.amap.com/marker?position=108.946992,34.25184&name=Xi%27an%20City%20Wall%20South%20Gate&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 54,
+   "max": 99,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "8.1–14.8",
+   "cop_approx": "28,300–52,000",
+   "fx_date": "2026-12-16",
+   "covers": "Wall ticket 54 + bike about 40-45 for 2-3 h (single) + 200 refundable deposit. Combo 100 with Beilin Museum (Wikivoyage).",
+   "source_url": "https://www.wanderinchina.com/destinations/xian/city-wall/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Wall about 08:00-22:00 (gates sometimes close earlier, 18:00-19:00 per Wikivoyage); bikes about 08:30-21:00; sources differ",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Buy at the South Gate ticket office or online; rent bikes on top of the wall",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "South Gate / Beilin",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Ride a bike round the 13.7 km Ming wall, about 2-3 hours.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Xi%27an_-_City_wall_-_014.jpg/1280px-Xi%27an_-_City_wall_-_014.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Maros M r a z (Maros)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Xi'an city wall",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/A_historic_building_seen_from_atop_the_Xi%27an_city_wall_%2835300671430%29.jpg/1280px-A_historic_building_seen_from_atop_the_Xi%27an_city_wall_%2835300671430%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "shankar s. from Dubai, united arab emira",
+    "licence": "CC BY 2.0",
+    "caption": "View from the Xi'an city wall",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Xi%27an_-_City_wall_-_008.jpg/1280px-Xi%27an_-_City_wall_-_008.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Maros M r a z (Maros)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Xi'an city wall, close view",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.wanderinchina.com/destinations/xian/city-wall/",
+   "https://www.travelchinaguide.com/cityguides/xian/transportation/bicycle-rental.htm"
+  ],
+  "missing": [
+   "bike price and hours: sources disagree (40 CNY/2 h vs 45 CNY/3 h; close 21:00 vs 22:00), no official 2026 list",
+   "photo of cyclists on the wall: none with open licence found; photos show the wall only"
+  ]
+ },
+ {
+  "id": "only-xian-04",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Nature & views",
+  "name": "Huashan West Peak cable car",
+  "name_local": "华山西峰索道",
+  "why": "A long ride over Huashan's granite ridges and gorges to the West Peak summit.",
+  "tip": "Shuttle bus from visitor centre required; ride up, hike down; half to full day.",
+  "status": "open",
+  "status_note": "Runs daily about 07:00-19:00 in Mar-Nov; can pause for wind or maintenance. Not weekday-dependent.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "West Peak cable car, Mount Hua Scenic Area, Huayin, Weinan, Shaanxi (shuttle bus from the visitor centre)",
+   "address_local": "陕西省渭南市华阴市华山风景区 西峰索道",
+   "lat": 34.47724,
+   "lng": 110.056304,
+   "datum": "WGS-84",
+   "nearest_station": "Huashan North high-speed rail station (华山北), then taxi to the visitor centre",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.47724,110.056304",
+   "amap_url": "https://uri.amap.com/marker?position=110.061705,34.476083&name=Huashan%20West%20Peak%20cable%20car&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/304755343"
+  },
+  "price": {
+   "min": 140,
+   "max": 140,
+   "currency": "CNY",
+   "unit": "per person, one way (Mar-Nov)",
+   "usd_approx": "20.9",
+   "cop_approx": "73,500",
+   "fx_date": "2026-12-16",
+   "covers": "West Peak cable car 140 one way in Mar-Nov (120 Dec-Feb). Also: shuttle bus 40 each way and Huashan entry 160.",
+   "source_url": "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar-Nov 07:00-19:00 (cable car), Dec-Feb 08:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Official Huashan platform or trip sites; operator site sxtaihuaropeway.com named by a guide",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huashan, Huayin",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 420,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Long gondola over granite ridges to Huashan's West Peak.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/West_Peak_Cable_Car%2C_Mount_Hua_1.jpg/1280px-West_Peak_Cable_Car%2C_Mount_Hua_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:West_Peak_Cable_Car,_Mount_Hua_1.jpg",
+    "author": "H2v5o68z",
+    "licence": "CC0 1.0",
+    "caption": "West Peak cable car, 15 Nov 2025",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Views_from_West_Peak%2C_Mount_Hua.jpg/1280px-Views_from_West_Peak%2C_Mount_Hua.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Views_from_West_Peak,_Mount_Hua.jpg",
+    "author": "H2v5o68z",
+    "licence": "CC0 1.0",
+    "caption": "View from West Peak",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Hua_Shan.jpg/1280px-Hua_Shan.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hua_Shan.jpg",
+    "author": "Ondřej Žváček",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Western summit of Hua Shan",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html",
+   "https://www.openstreetmap.org/way/304755343",
+   "https://commons.wikimedia.org/wiki/Category:West_Peak_Cable_Car,_Mount_Hua"
+  ],
+  "missing": [
+   "prices: third-party; none official",
+   "booking: no official page checked",
+   "coordinate: OSM way for the cableway, not a specific station"
+  ]
+ },
+ {
+  "id": "only-xian-05",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Terracotta Army",
+  "name_local": "秦始皇帝陵博物院 兵马俑",
+  "why": "Pits holding an estimated 8,000 life-size clay soldiers guarding China's first emperor.",
+  "tip": "Half day; arrive at opening to beat heat and crowds; bring passport for ticket.",
+  "status": "open",
+  "status_note": "Open daily including Tue 6 and Wed 7 Jul. Tickets can sell out in peak season.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Qin Shi Huang Mausoleum Site Museum (Terracotta Army), Lintong District, Xi'an",
+   "address_local": "西安市临潼区 秦始皇帝陵博物院(兵马俑)",
+   "lat": 34.385,
+   "lng": 109.273056,
+   "datum": "WGS-84",
+   "nearest_station": "Metro Line 9 serves the area (stop not confirmed); tourist buses 306/307 from Xi'an railway station",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.385,109.273056",
+   "amap_url": "https://uri.amap.com/marker?position=109.278129,34.383636&name=Terracotta%20Army&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 120,
+   "max": 150,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "17.9–22.4",
+   "cop_approx": "63,000–78,700",
+   "fx_date": "2026-12-16",
+   "covers": "Entry to the museum pits and the mausoleum park with the shuttle between them (120 per one guide, 150 high season per chinaxiantour). Battery car and guide extra.",
+   "source_url": "https://www.travelchinaguide.com/terracotta-warriors-tickets-booking.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar 16-Nov 15 08:30-17:00 (Wikivoyage); other guides say 08:30-18:30 with check-in until 17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Official site/WeChat, passport scanned at entry; guides advise 7 days or more ahead",
+   "opens_days_before": 7,
+   "book_by": "2027-06-29"
+  },
+  "zone": "Lintong",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 210,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 5,
+  "one_liner": "Thousands of life-size clay soldiers guarding Qin Shi Huang.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Terracotta_Army_Pit_1_-_2.jpg/1280px-Terracotta_Army_Pit_1_-_2.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Maros M r a z (Maros)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Terracotta Army Pit 1",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Terracotta_Army_Pit_1_front_rank_detail.JPG/1280px-Terracotta_Army_Pit_1_front_rank_detail.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "BrokenSphere",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Front rank of Pit 1, detail",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Terracotta_Army_-_Pit_2_20240806_10.jpg/1280px-Terracotta_Army_-_Pit_2_20240806_10.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "沈澄心",
+    "licence": "CC0 1.0",
+    "caption": "Pit 2, August 2024",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.travelchinaguide.com/terracotta-warriors-tickets-booking.htm",
+   "https://www.chinaxiantour.com/xian-travel-blog/new-ticket-purchasing-policy-of-terracotta-warriors-and-horses.html"
+  ],
+  "missing": [
+   "price: 120 vs 150 between third-party guides, no official page",
+   "hours: two seasonal schedules reported",
+   "street address and metro stop: not confirmed"
+  ]
+ },
+ {
+  "id": "only-xian-06",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Hanyangling glass-floored underground museum",
+  "name_local": "汉阳陵博物院",
+  "why": "Walk on glass above Han burial pits packed with thousands of miniature figurines.",
+  "tip": "1.5-2 h; near Xi'an airport, ideal on arrival or departure day.",
+  "status": "open",
+  "status_note": "No weekly closed day found in the sources; Tue 6 and Wed 7 Jul look fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Hanyangling Museum (Han Yangling Mausoleum), Xianyang, Shaanxi (near Xi'an Xianyang airport)",
+   "address_local": "陕西省咸阳市 汉阳陵博物院",
+   "lat": 34.444275,
+   "lng": 108.942886,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.444275,108.942886",
+   "amap_url": "https://uri.amap.com/marker?position=108.947558,34.442782&name=Hanyangling%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Yangling_Mausoleum_of_Han_1.jpg"
+  },
+  "price": {
+   "min": 70,
+   "max": 90,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "10.4–13.4",
+   "cop_approx": "36,700–47,200",
+   "fx_date": "2026-12-16",
+   "covers": "Entry to the museum with the glass-floored underground pits (70 per one guide, 90 high season per chinaxiantour).",
+   "source_url": "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-hanyangling-mausoleum-of-emperor-jing.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar-Nov 08:30-18:30 (last entry 17:00); Dec-Feb 08:30-18:00 (last entry 16:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xianyang, near airport",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Glass walkways over Han burial pits full of tiny clay figures.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Yangling_Mausoleum_of_Han_1.jpg/1280px-Yangling_Mausoleum_of_Han_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yangling_Mausoleum_of_Han_1.jpg",
+    "author": "Thebrainchamber1",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Yangling Mausoleum of Han, May 2024",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Yangling_Mausoleum_of_Han_6.jpg/1280px-Yangling_Mausoleum_of_Han_6.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yangling_Mausoleum_of_Han_6.jpg",
+    "author": "Thebrainchamber1",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Yangling Mausoleum of Han, 5 May 2024",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Yangling_Mausoleum_of_Han_Artifacts_7.jpg/1280px-Yangling_Mausoleum_of_Han_Artifacts_7.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yangling_Mausoleum_of_Han_Artifacts_7.jpg",
+    "author": "Thebrainchamber1",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Artifacts at Yangling",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-hanyangling-mausoleum-of-emperor-jing.html",
+   "https://commons.wikimedia.org/wiki/File:Yangling_Mausoleum_of_Han_1.jpg"
+  ],
+  "missing": [
+   "street address and station: not found",
+   "booking: no information",
+   "coordinate: Commons camera GPS inside the site, not an official entrance",
+   "price: two third-party guides differ",
+   "closed days: none stated, not confirmed officially"
+  ]
+ },
+ {
+  "id": "only-xian-07",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Shaanxi History Museum",
+  "name_local": "陕西历史博物馆",
+  "why": "Treasures of 13 dynasties, incl. Tang gold and silver from the Hejiacun hoard.",
+  "tip": "Half day; free but book via WeChat days ahead with passport; usually shut Mon.",
+  "status": "open",
+  "status_note": "Usually closed Mondays (fine); open Tue 6 and Wed 7 Jul. One 2026 listing says Mondays are open this season. Needs a reservation days ahead.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shaanxi History Museum, 91 Xiaozhai East Road, Yanta District, Xi'an",
+   "address_local": "西安市雁塔区小寨东路91号 陕西历史博物馆",
+   "lat": 34.22577,
+   "lng": 108.95041,
+   "datum": "WGS-84",
+   "nearest_station": "Xiaozhai (Lines 2 and 3)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.22577,108.95041",
+   "amap_url": "https://uri.amap.com/marker?position=108.955087,34.224185&name=Shaanxi%20History%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 0,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0–4.5",
+   "cop_approx": "0–15,700",
+   "fx_date": "2026-12-16",
+   "covers": "Main halls free with reservation; special exhibition \"Treasures of the Great Tang Dynasty\" 30; Tang murals 270 (Wikivoyage).",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar 15-Nov 14 08:30-18:00; Nov 15-Mar 14 09:00-17:30 (2026 listings vary)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Real-name reservation on the museum WeChat account with passport; window reported 3-5 days ahead",
+   "opens_days_before": 5,
+   "book_by": "2027-07-01"
+  },
+  "zone": "Xiaozhai, Yanta",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 210,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Free museum of Shaanxi's 13 dynasties, Tang treasures included.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shaanxi_History_Museum.jpg/1280px-Shaanxi_History_Museum.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Wang Zhongyin",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shaanxi History Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Anjia_tomb_gate_and_couch%2C_Shaanxi_History_Museum.jpg/1280px-Anjia_tomb_gate_and_couch%2C_Shaanxi_History_Museum.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Deadkid dk",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Anjia tomb gate and couch",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/TangSanCai_Shaanxi_History_Museum.JPG/1280px-TangSanCai_Shaanxi_History_Museum.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Danielinblue(张之诚)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Tang sancai figure",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.wanderinchina.com/destinations/xian/shaanxi-history-museum/",
+   "https://en.shaanxi.gov.cn/tourism/ms/201705/t20170516_1594746.html"
+  ],
+  "missing": [
+   "booking window: 3 vs 5 days across sources, no official page checked",
+   "Monday status: one source disagrees"
+  ]
+ },
+ {
+  "id": "only-xian-08",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Qin-Han Civilization Museum",
+  "name_local": "陕西历史博物馆秦汉馆(秦汉文明陈列馆)",
+  "why": "Opened 2024 by the ancient Qin capital; seven halls laid out like the Big Dipper.",
+  "tip": "Half day; free; passport entry; far west of centre, take a taxi/DiDi.",
+  "status": "open",
+  "status_note": "Opened 18 May 2024. Closed-day information conflicts (a Tuesday closure was reported earlier and reportedly dropped for Mar 15-Nov 14, 2026); confirm for Tue 6 Jul.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Qin-Han Civilization Museum (Qin-Han branch of the Shaanxi History Museum), east section of Lanchi 3rd Road, Qin-Han New City, Xixian New Area",
+   "address_local": "西咸新区秦汉新城兰池三路东段 陕西历史博物馆秦汉馆",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Qin-Han%20Civilization%20Museum%20Xi%27an",
+   "amap_url": null,
+   "source_url": "https://www.news.cn/shuhua/20240517/efb35d5a5ff34d7e93c5b8d4f78b471e/c.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Free entry (two sources); some say a WeChat reservation is needed, others only passport at the door.",
+   "source_url": "https://www.wanderinchina.com/destinations/xian/shaanxi-history-museum/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar 15-Nov 14, 2026: 08:30-18:00, last entry 17:00 (2027 schedule not published)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "Sources conflict: reserve on the museum WeChat account (about 5 days ahead) or show passport on site",
+   "opens_days_before": 5,
+   "book_by": "2027-07-01"
+  },
+  "zone": "Xixian New Area (far west, taxi)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "New museum on Qin and Han civilisation, seven halls, free.",
+  "photos": [],
+  "sources": [
+   "https://www.news.cn/shuhua/20240517/efb35d5a5ff34d7e93c5b8d4f78b471e/c.html",
+   "https://www.wanderinchina.com/destinations/xian/shaanxi-history-museum/",
+   "https://goasia.cc/en/article/shaanxi-history-museum"
+  ],
+  "missing": [
+   "coordinates: no geocoder or open source gave the building",
+   "photos: none with open licence found",
+   "closed day and reservation rule: sources conflict",
+   "nearest station: none found",
+   "building street number: not found",
+   "\"seven halls laid out like the Big Dipper\": not confirmed in sources read"
+  ]
+ },
+ {
+  "id": "only-xian-09",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Forest of Steles (Beilin Museum)",
+  "name_local": "西安碑林博物馆",
+  "why": "Thousands of carved stone tablets, incl. the 781 AD Nestorian Christian stele.",
+  "tip": "1.5-2 h; pair with South Gate and the wall ride; indoor, good for midday heat.",
+  "status": "open",
+  "status_note": "No closed day listed in sources; Tue 6 and Wed 7 Jul fine (verify on arrival).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xi'an Beilin Museum (Forest of Steles), 15 Sanxue Street, Beilin District",
+   "address_local": "西安市碑林区三学街15号 西安碑林博物馆",
+   "lat": 34.255108,
+   "lng": 108.948056,
+   "datum": "WGS-84",
+   "nearest_station": "Yongningmen (Line 2), about 800 m",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.255108,108.948056",
+   "amap_url": "https://uri.amap.com/marker?position=108.952728,34.25353&name=Xi%27an%20Beilin%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 60,
+   "max": 60,
+   "currency": "CNY",
+   "unit": "per person (Mar-Nov)",
+   "usd_approx": "8.9",
+   "cop_approx": "31,500",
+   "fx_date": "2026-12-16",
+   "covers": "Mar-Nov 60, Dec-Feb 50; combined 100 with the city wall.",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar-Nov 08:00-18:30; Dec-Feb 08:00-18:00; no entry in the last 45 min",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Beilin / South Gate",
+  "best_time": [
+   "midday"
+  ],
+  "duration_min": 100,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Thousands of carved stone tablets, incl. the 781 AD Nestorian stele.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Gate_of_beilin_museum_%284104708913%29.jpg/1280px-Gate_of_beilin_museum_%284104708913%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Hiroshi Miyazaki from Tokyo, Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Gate of Beilin Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Xi%27an_beilin_museum_%284104930446%29.jpg/1280px-Xi%27an_beilin_museum_%284104930446%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Hiroshi Miyazaki from Tokyo, Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Beilin Museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/5495/9913200443_6ebfa85750_b.jpg",
+    "source_page": "https://www.flickr.com/photos/101561334@N08/9913200443",
+    "author": "Gary Lee Todd, Ph.D.",
+    "licence": "CC0 1.0",
+    "caption": "Six Steeds of Zhao Mausoleum at Beilin Museum",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an"
+  ],
+  "missing": [
+   "price and hours: Wikivoyage only",
+   "booking: no information",
+   "Nestorian stele on view: not checked",
+   "photo 3 caption from Flickr title and tags only"
+  ]
+ },
+ {
+  "id": "only-xian-10",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Great Mosque of Xi'an",
+  "name_local": "西安化觉巷清真大寺",
+  "why": "A historic mosque built like a Chinese temple, with a pagoda-style minaret.",
+  "tip": "45 min; dress modestly (cover shoulders/knees); go mid-morning.",
+  "status": "open",
+  "status_note": "Open daily; Tue 6 and Wed 7 Jul fine. Prayer times may limit access.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Great Mosque of Xi'an, 30 Huajue Lane, Muslim Quarter, Lianhu District (mapped on OSM as Miaohou Street)",
+   "address_local": "西安市莲湖区化觉巷30号 西安化觉巷清真大寺",
+   "lat": 34.263387,
+   "lng": 108.936528,
+   "datum": "WGS-84",
+   "nearest_station": "Zhonglou (Bell Tower), Line 2 (nearest; not confirmed by a source)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263387,108.936528",
+   "amap_url": "https://uri.amap.com/marker?position=108.941169,34.261791&name=Great%20Mosque%20of%20Xi%27an&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/445010012"
+  },
+  "price": {
+   "min": 25,
+   "max": 25,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "3.7",
+   "cop_approx": "13,100",
+   "fx_date": "2026-12-16",
+   "covers": "Entry for non-Muslims 25.",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-18:40 (Wikivoyage)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Pay at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Muslim Quarter",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 45,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Chinese-style mosque of courtyards with a pagoda-like minaret.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Great_Mosque_of_Xi%27an_%2815%29.JPG/1280px-Great_Mosque_of_Xi%27an_%2815%29.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Ovedc",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Great Mosque of Xi'an",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Great_Mosque_of_Xi%27an%2C_prayer_hall.JPG/1280px-Great_Mosque_of_Xi%27an%2C_prayer_hall.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Gaius Cornelius",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Prayer hall",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/%C5%A0ah%C4%81da%E1%B8%A7_Calligraphy_at_Great_Mosque_of_Xi%27an.jpg/1280px-%C5%A0ah%C4%81da%E1%B8%A7_Calligraphy_at_Great_Mosque_of_Xi%27an.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Connorboyle",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shahada calligraphy",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "https://www.openstreetmap.org/way/445010012"
+  ],
+  "missing": [
+   "hours: one source",
+   "dress rules: not checked",
+   "nearest station: not given by a source"
+  ]
+ },
+ {
+  "id": "only-xian-11",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Climb the Big Wild Goose Pagoda",
+  "name_local": "大雁塔 大慈恩寺",
+  "why": "Tang pagoda built to house sutras the monk Xuanzang brought back from India.",
+  "tip": "1 h; small extra fee to climb; combine with the fountain and Grand Tang at night.",
+  "status": "open",
+  "status_note": "Open daily; Tue 6 and Wed 7 Jul fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Big Wild Goose Pagoda, Da Ci'en Temple, Yanta South Road, Yanta District",
+   "address_local": "西安市雁塔区雁塔南路 大慈恩寺(大雁塔)",
+   "lat": 34.218248,
+   "lng": 108.961963,
+   "datum": "WGS-84",
+   "nearest_station": "Dayanta (Line 3)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.218248,108.961963",
+   "amap_url": "https://uri.amap.com/marker?position=108.966678,34.216687&name=Big%20Wild%20Goose%20Pagoda&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 30,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "4.5–11.9",
+   "cop_approx": "15,700–42,000",
+   "fx_date": "2026-12-16",
+   "covers": "Temple 30 + pagoda climb 12.5 (Wikivoyage), or temple 50 + climb 30 (chinaxiantour); sources disagree.",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar-Oct 08:00-18:30; Nov-Feb 08:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dayanta, Yanta",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Tang pagoda built for the sutras Xuanzang brought from India.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Big_Wild_Goose_Pagoda_2.JPG/1280px-Big_Wild_Goose_Pagoda_2.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "O.Mustafin",
+    "licence": "CC0 1.0",
+    "caption": "Big Wild Goose Pagoda",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/1251/5149164452_739a4136c3_b.jpg",
+    "source_page": "https://www.flickr.com/photos/33143388@N04/5149164452",
+    "author": "NH53",
+    "licence": "CC BY 2.0",
+    "caption": "Monks at the Big Wild Goose Pagoda",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/7417/9911612014_9f4a216332_b.jpg",
+    "source_page": "https://www.flickr.com/photos/101561334@N08/9911612014",
+    "author": "Gary Lee Todd, Ph.D.",
+    "licence": "CC0 1.0",
+    "caption": "Dayan 'Big Wild Goose' Pagoda",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+  ],
+  "missing": [
+   "price: two sources disagree on temple and climb fees",
+   "whether the pagoda climb is open in 2027: not checked"
+  ]
+ },
+ {
+  "id": "only-xian-12",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Small Wild Goose Pagoda & Xi'an Museum",
+  "name_local": "小雁塔 西安博物院",
+  "why": "A 1,300-year-old Tang pagoda that has survived major earthquakes, beside a free museum.",
+  "tip": "1.5 h; quieter than the big pagoda; book museum slot online.",
+  "status": "open",
+  "status_note": "Closed Tuesdays: visit Wed 7 Jul, not Tue 6.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Small Wild Goose Pagoda and Xi'an Museum, 72 Youyi West Road, Beilin District",
+   "address_local": "西安市碑林区友谊西路72号 小雁塔/西安博物院",
+   "lat": 34.240803,
+   "lng": 108.937358,
+   "datum": "WGS-84",
+   "nearest_station": "Nanshaomen (Lines 2 and 3)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.240803,108.937358",
+   "amap_url": "https://uri.amap.com/marker?position=108.941999,34.2392&name=Small%20Wild%20Goose%20Pagoda&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 0,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0–7.5",
+   "cop_approx": "0–26,200",
+   "fx_date": "2026-12-16",
+   "covers": "Museum free (booking); pagoda grounds free; climbing the pagoda 50 (Wikivoyage).",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar 15-Oct 31 09:00-18:00; Nov 1-Mar 14 09:00-17:30; no entry in the last 60 min",
+  "closed_days": [
+   "Tue"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Museum slot via booking (passport); pagoda ticket with passport",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nanshaomen, Beilin",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Quiet 1,300-year-old Tang pagoda beside a free museum.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Small_Wild_Goose_Pagoda_in_Xi%27an_Museum_20091113.jpg/1280px-Small_Wild_Goose_Pagoda_in_Xi%27an_Museum_20091113.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "颐园新居",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Small Wild Goose Pagoda in Xi'an Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Small_Wild_Goose_Pagoda_2024_03.jpg/1280px-Small_Wild_Goose_Pagoda_2024_03.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 4.0",
+    "caption": "Small Wild Goose Pagoda, March 2024",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Small_Wild_Goose_Pagoda_2024_01.jpg/1280px-Small_Wild_Goose_Pagoda_2024_01.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 4.0",
+    "caption": "Small Wild Goose Pagoda, January 2024",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html"
+  ],
+  "missing": [
+   "booking window: not found",
+   "pagoda climb 50: Wikivoyage only (chinaxiantour lists the pagoda as 0)"
+  ]
+ },
+ {
+  "id": "only-xian-13",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Daming Palace National Heritage Park",
+  "name_local": "大明宫国家遗址公园",
+  "why": "The vast footprint of the Tang emperors' main palace, now a park with ruins and models.",
+  "tip": "1.5-2 h; very exposed, go early morning or late afternoon; e-carts inside.",
+  "status": "open",
+  "status_note": "No closed day listed; Tue 6 and Wed 7 Jul fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Daming Palace National Heritage Park, 585 Ziqiang East Road, Xincheng District",
+   "address_local": "西安市新城区自强东路585号 大明宫国家遗址公园",
+   "lat": 34.2895,
+   "lng": 108.9601,
+   "datum": "WGS-84",
+   "nearest_station": "Daminggong West (DaMingXi), Line 2",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2895,108.9601",
+   "amap_url": "https://uri.amap.com/marker?position=108.964815,34.287962&name=Daming%20Palace%20National%20Heritage%20Park&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 60,
+   "max": 60,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "8.9",
+   "cop_approx": "31,500",
+   "fx_date": "2026-12-16",
+   "covers": "Standard ticket 60; ages 7-18 half price; under 6 and 65+ free.",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Apr 15-Oct 15 08:30-19:00 (last entry 18:30); Oct 16-Mar 14 08:30-18:00 (last entry 17:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xincheng",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 110,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Footprint of the Tang emperors' palace, ruins and models.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg/1280px-Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Danfeng Gate",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Daming_Palace_National_Heritage_Park_-_Hanyuan_Hall_01.jpg/1280px-Daming_Palace_National_Heritage_Park_-_Hanyuan_Hall_01.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Hanyuan Hall",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Daming_Palace_National_Heritage_Park_-_Zichen_Hall.jpg/1280px-Daming_Palace_National_Heritage_Park_-_Zichen_Hall.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Zichen Hall",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an"
+  ],
+  "missing": [
+   "price/hours: Wikivoyage only",
+   "booking: no info"
+  ]
+ },
+ {
+  "id": "only-xian-14",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Banpo Neolithic Village Museum",
+  "name_local": "西安半坡博物馆",
+  "why": "An excavated 6,000-year-old Yangshao farming village under a roof, with pottery.",
+  "tip": "1-1.5 h; on the way to Terracotta Army road; good add-on.",
+  "status": "open",
+  "status_note": "One source says closed Mondays (fine). Tue 6 and Wed 7 Jul look fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xi'an Banpo Museum, Banpo Road, Baqiao District",
+   "address_local": "西安市灞桥区半坡路 西安半坡博物馆",
+   "lat": 34.274017,
+   "lng": 109.047975,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.274017,109.047975",
+   "amap_url": "https://uri.amap.com/marker?position=109.053039,34.272716&name=Xi%27an%20Banpo%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/838033005"
+  },
+  "price": {
+   "min": 55,
+   "max": 65,
+   "currency": "CNY",
+   "unit": "per person (Mar-Nov)",
+   "usd_approx": "8.2–9.7",
+   "cop_approx": "28,900–34,100",
+   "fx_date": "2026-12-16",
+   "covers": "Entry to the village museum: 55 per one guide, 65 high season per chinaxiantour (Dec-Feb 45).",
+   "source_url": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar-Nov 08:00-17:30; Dec-Feb 08:00-17:00 (guides; one reports 09:00-17:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Baqiao (east Xi'an)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "A 6,000-year-old farming village under one roof, with pottery.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Xi%27an_Banpo_Museum_%288661437795%29.jpg/1280px-Xi%27an_Banpo_Museum_%288661437795%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "momo from Hong Kong",
+    "licence": "CC BY 2.0",
+    "caption": "Xi'an Banpo Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Xian_China_Banpo-Museum-01.jpg/1280px-Xian_China_Banpo-Museum-01.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "CEphoto, Uwe Aranas",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Banpo Museum interior",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Banpo_bowl.jpg/1280px-Banpo_bowl.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Rosemania",
+    "licence": "CC BY 2.0",
+    "caption": "Banpo painted bowl",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/838033005",
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "https://www.eastchinatrip.com/china-attraction-tickets/xi-an/xi-an-banpo-museum-tickets/"
+  ],
+  "missing": [
+   "price/hours/closed day: third-party sources conflict, official site not read",
+   "nearest station: not found",
+   "photo 3 shows pottery, not the village"
+  ]
+ },
+ {
+  "id": "only-xian-15",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Huaqing Palace and Xi'an Incident site",
+  "name_local": "华清宫(华清池) 西安事变旧址",
+  "why": "Tang imperial hot-spring baths and the hillside where Chiang Kai-shek was seized in 1936.",
+  "tip": "1.5 h; same area as Terracotta Army, do both in one day.",
+  "status": "open",
+  "status_note": "Open daily; Tue 6 and Wed 7 Jul fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huaqing Palace (Huaqing Pool), Lishan, Lintong District, Xi'an",
+   "address_local": "西安市临潼区 华清宫(华清池)",
+   "lat": 34.364946,
+   "lng": 109.207538,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.364946,109.207538",
+   "amap_url": "https://uri.amap.com/marker?position=109.212597,34.363593&name=Huaqing%20Palace&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/88216827"
+  },
+  "price": {
+   "min": 120,
+   "max": 150,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "17.9–22.4",
+   "cop_approx": "63,000–78,700",
+   "fx_date": "2026-12-16",
+   "covers": "Scenic area ticket 120 (2026 listing; 150 high season per chinaxiantour, includes Mt Lishan). The evening show is a separate ticket (about 238).",
+   "source_url": "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "About 07:00-18:00/19:00 Mar-Nov, 07:30-18:00/18:30 Dec-Feb (guides conflict)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Lintong (near Terracotta Army)",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 100,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Tang hot-spring palace where Chiang was seized in 1936.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg/1280px-2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "源義信",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Huaqing Palace, Oct 2023",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Xian_Huaqing_Palace_01.jpg/1280px-Xian_Huaqing_Palace_01.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "KQuhen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Huaqing Palace",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg/1280px-2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "源義信",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Changsheng Hall, Huaqing Palace",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/88216827",
+   "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html",
+   "https://chinafortravelers.com/guides/huaqing-palace-xian/"
+  ],
+  "missing": [
+   "hours: four different schedules",
+   "station and exact address: not found",
+   "whether the Xian Incident site is inside this ticket: not checked"
+  ]
+ },
+ {
+  "id": "only-xian-16",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Shaanxi Archaeology Museum",
+  "name_local": "陕西考古博物馆",
+  "why": "Museum devoted to how Shaanxi's finds were dug up, with 5,000+ excavated relics.",
+  "tip": "2 h; book via WeChat ahead; check current hours and Monday closure.",
+  "status": "unknown",
+  "status_note": "Opening days not confirmed: a 2023 ticket site says closed on Wednesdays (Wed 7 Jul would be shut, Tue 6 fine); Wikivoyage lists no closed day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shaanxi Archaeology Museum, Wenyuan South Road at Zhongnan Avenue, Chang'an District",
+   "address_local": "西安市长安区文苑南路与终南大道交叉口 陕西考古博物馆",
+   "lat": 34.120198,
+   "lng": 108.878072,
+   "datum": "WGS-84",
+   "nearest_station": "Weiqunan (Line 2), then bus 738 to Wenyuan Road South Entrance",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.120198,108.878072",
+   "amap_url": "https://uri.amap.com/marker?position=108.882647,34.118539&name=Shaanxi%20Archaeology%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Free per Wikivoyage; a 2023 ticket site showed paid group tickets from 98, so unclear.",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:00; collect tickets 09:00-12:00 or 13:00-16:00; enter by 16:20 (Wikivoyage, Ctrip)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "WeChat booking (Wikivoyage); collect ticket at the desk",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chang'an, south of Xi'an",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Museum of how Shaanxi's finds were excavated, 5,000+ relics.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/%E9%99%95%E8%A5%BF%E6%A6%86%E6%9E%97%E7%9F%B3%E5%B3%81%E9%81%97%E5%9D%80-%E4%BA%BA%E5%B0%84%E9%A9%AC%E7%9F%B3%E9%9B%95-%E9%BE%99%E5%B1%B1%E6%99%9A%E6%9C%9F%E8%87%B3%E5%A4%8F%E6%97%A9%E6%9C%9F-%E9%99%95%E8%A5%BF%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86.jpg/1280px-%E9%99%95%E8%A5%BF%E6%A6%86%E6%9E%97%E7%9F%B3%E5%B3%81%E9%81%97%E5%9D%80-%E4%BA%BA%E5%B0%84%E9%A9%AC%E7%9F%B3%E9%9B%95-%E9%BE%99%E5%B1%B1%E6%99%9A%E6%9C%9F%E8%87%B3%E5%A4%8F%E6%97%A9%E6%9C%9F-%E9%99%95%E8%A5%BF%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Kcx36",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Stone relief, Shaanxi Archaeology Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Stone_armour%2C_Warring_States_period%2C_Shaanxi_Institute_of_Cultural_Relics_and_Archaeology_Research.jpg/1280px-Stone_armour%2C_Warring_States_period%2C_Shaanxi_Institute_of_Cultural_Relics_and_Archaeology_Research.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Huangdan2060",
+    "licence": "CC0 1.0",
+    "caption": "Stone armour, Warring States period",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Figurine_of_the_foreign_Hu%2C_Warring_States_period%2C_Shaanxi_Provincial_Institute_of_Archaeology.jpg/1280px-Figurine_of_the_foreign_Hu%2C_Warring_States_period%2C_Shaanxi_Provincial_Institute_of_Archaeology.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Huangdan2060",
+    "licence": "CC0 1.0",
+    "caption": "Figurine of a foreign Hu, Warring States",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://gs.ctrip.com/html5/you/sight/xian7/133987592.html"
+  ],
+  "missing": [
+   "closed day and price: sources conflict",
+   "photos: show exhibits, not the building; photos 2-3 are credited to the Shaanxi Provincial Institute of Archaeology collection on Commons, and may not be from this museum",
+   "booking window: not found"
+  ]
+ },
+ {
+  "id": "only-xian-17",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Xi'an",
+  "subsection": "Culture & history",
+  "name": "Shadow puppet show at Gao Family Courtyard",
+  "name_local": "高家大院 皮影戏",
+  "why": "Ming-era courtyard mansion where Shaanxi shadow puppets perform behind a lit screen.",
+  "tip": "45 min; late afternoon before the Muslim Quarter food crawl; confirm show times.",
+  "status": "open",
+  "status_note": "Open daily; Tue 6 and Wed 7 Jul fine. Show times are not official: a reseller lists a show about every hour.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Gao Family Courtyard (Gao's Grand Courtyard), 144 Beiyuanmen, Muslim Quarter, Lianhu District",
+   "address_local": "西安市莲湖区北院门144号 高家大院",
+   "lat": 34.264485,
+   "lng": 108.938543,
+   "datum": "WGS-84",
+   "nearest_station": "Zhonglou (Bell Tower), Line 2",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.264485,108.938543",
+   "amap_url": "https://uri.amap.com/marker?position=108.943189,34.262893&name=Gao%20Family%20Courtyard&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an"
+  },
+  "price": {
+   "min": 15,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "2.2–4.5",
+   "cop_approx": "7,900–15,700",
+   "fx_date": "2026-12-16",
+   "covers": "Entry only 15; with puppet show 30 (Wikivoyage).",
+   "source_url": "https://en.wikivoyage.org/wiki/Xi'an",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "10:00-19:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets at the door",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Muslim Quarter",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 45,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Shaanxi shadow puppets played behind a lit screen in a Ming mansion.",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/%27Table%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG/1280px-%27Table%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Hiart",
+    "licence": "CC0 1.0",
+    "caption": "19th-century Shaanxi shadow puppet (museum object)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/%27Young_Lady%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG/1280px-%27Young_Lady%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Hiart",
+    "licence": "CC0 1.0",
+    "caption": "Shaanxi shadow puppet: Young Lady",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Magical_animal_II%2C_shadow_puppet_from_Shaanxi_Province%2C_19th_century%2C_Lin_Liu-Hsin_Museum.JPG/1280px-Magical_animal_II%2C_shadow_puppet_from_Shaanxi_Province%2C_19th_century%2C_Lin_Liu-Hsin_Museum.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php",
+    "author": "Hiart",
+    "licence": "CC0 1.0",
+    "caption": "Shaanxi shadow puppet: Magical animal",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Xi'an",
+   "https://www.travelchinaguide.com/attraction/shaanxi/xian/gao-grand-courtyard.htm",
+   "https://www.klook.com/activity/7492-gao-grand-courtyard-ticket-xian/"
+  ],
+  "missing": [
+   "photos: only shadow-puppet objects from a museum collection; no open-licence photo of the courtyard or show found",
+   "show schedule: no official source",
+   "Ming-era claim: not checked"
+  ]
+ }
+]

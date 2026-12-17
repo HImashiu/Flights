@@ -240,7 +240,7 @@ def research_records():
     out = []
     for f in sorted(glob.glob(os.path.join(RESEARCH, '*.verified.json'))):
         try:
-            out += [r for r in json.load(open(f, encoding='utf-8')) if isinstance(r, dict) and r.get('id')]
+            out += [r for r in json.load(open(f, encoding='utf-8')) if isinstance(r, dict) and r.get('id') and r.get('verifier')]
         except Exception as e:
             print('  research: cannot read', os.path.basename(f), e)
     return out
@@ -290,9 +290,11 @@ def add_research(g):
         p['rid'] = r['id']
         if r.get('name_local') and not (p.get('zh') or p.get('lo')):
             p['zh' if re.search(r'[\u4e00-\u9fff]', r['name_local']) and (cities.get(p['c']) or {}).get('co') == 'China' else 'lo'] = r['name_local']
-        if r.get('status') in ('closed', 'moved', 'seasonal'): p['rst'] = r['status']
-        if r.get('status_note'): p['rsn'] = r['status_note']
-        if r.get('date_conflict'): p['rdc'] = 1
+        # a closure found for a part of a place (the Tianmen cableway, not the mountain) is a note on it, not the place's status
+        whole = new or nk(r.get('name', '')) == nk(p.get('n', ''))
+        if whole and r.get('status') in ('closed', 'moved', 'seasonal'): p['rst'] = r['status']
+        if r.get('status_note'): p['rsn'] = (r['status_note'] if whole else r.get('name', '') + ': ' + r['status_note'])
+        if whole and r.get('date_conflict'): p['rdc'] = 1
         for k, f in (('address_en', 'ad'), ('address_local', 'adl'), ('nearest_station', 'sta'), ('amap_url', 'am')):
             if loc.get(k) and v.get('location') != 'rejected': p[f] = loc[k]
         pr = r.get('price') or {}

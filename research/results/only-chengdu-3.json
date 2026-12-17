@@ -1,0 +1,1555 @@
+[
+ {
+  "id": "only-chengdu-35",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Nightlife",
+  "name": "Eastern Suburb Memory",
+  "name_local": "东郊记忆",
+  "why": "1950s electronics factory turned music and arts park with livehouses and graffiti",
+  "tip": "Check livehouse gig listings; evenings are liveliest",
+  "status": "open",
+  "status_note": "Former Hongguang electron-tube factory turned arts park. General entry reported free, venues keep their own hours, no closed day found, so Sun 4, Mon 5 and Tue 6 Jul all work (gigs vary).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Eastern Suburb Memory (Dongjiao Jiyi), South Jianshe Road, Chenghua District, Chengdu",
+   "address_local": "成都市成华区建设南路中段4号 东郊记忆音乐公园",
+   "lat": 30.671102,
+   "lng": 104.120623,
+   "datum": "WGS-84",
+   "nearest_station": "Dongjiao Memory station (Line 8), Exit B1 (Trip.com)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.671102,104.120623",
+   "amap_url": "https://uri.amap.com/marker?position=104.123158,30.6687&name=Eastern%20Suburb%20Memory&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/259715485"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "general entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to walk in; concerts, livehouse gigs and special exhibitions ticketed separately",
+   "source_url": "https://www.nomadotravel.app/en/attractions/dongjiao-memory",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Park 09:00-21:00 per Trip.com; some guides say open all day; livehouses mostly evenings",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "No ticket for the park; buy gig tickets per venue if you want a show",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chenghua / Dongjiao Memory",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Old electronics factory turned music and arts park, best at dusk",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Chengdu_Dongjiao_Memory_%2855562889075%29.jpg/1280px-Chengdu_Dongjiao_Memory_%2855562889075%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Dongjiao_Memory_(55562889075).jpg",
+    "author": "Person-with-No Name",
+    "licence": "CC BY 4.0",
+    "caption": "Dongjiao Memory park",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/20250516_CGT48_Xingmeng_Juyuan.jpg/1280px-20250516_CGT48_Xingmeng_Juyuan.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20250516_CGT48_Xingmeng_Juyuan.jpg",
+    "author": "Yumeto",
+    "licence": "CC BY-SA 4.0",
+    "caption": "CGT48 theatre inside the Dongjiao Memory area",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/%E4%B8%9C%E9%83%8A%E8%AE%B0%E5%BF%86_%28123423479%29.jpeg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E9%83%8A%E8%AE%B0%E5%BF%86_(123423479).jpeg",
+    "author": "K8 Photo",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Dongjiao Memory (500px upload on Commons)",
+    "view": "detail",
+    "width": 1232,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://nz.trip.com/moments/poi-dongjiao-jiyi-guoji-yishu-zhanlan-center-79658995",
+   "https://en.wikipedia.org/wiki/Dongjiao_Memory_station",
+   "https://www.nomadotravel.app/en/attractions/dongjiao-memory",
+   "https://www.openstreetmap.org/way/259715485"
+  ],
+  "missing": [
+   "address_local: street number from Qunar/Trip listings, not an official page",
+   "hours: sources conflict (09:00-21:00 vs open all day)",
+   "livehouse gig listings not checked (they change monthly)"
+  ]
+ },
+ {
+  "id": "only-chengdu-36",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Nightlife",
+  "name": "Jiuyanqiao bar street",
+  "name_local": "九眼桥酒吧街",
+  "why": "Riverside bar strip by a lit-up arched bridge, Chengdu's classic night-out zone",
+  "tip": "Prices vary a lot; go after 21:00; combine with a river walk",
+  "status": "open",
+  "status_note": "Street and bars open nightly, no closed day. Individual bars come and go (press reports several Chengdu bar closures in 2026), so choose venues on the day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Jiuyan Bridge and the riverside bar strip along Zhimin East Road / Binjiang East Road, Wuhou and Jinjiang districts, Chengdu",
+   "address_local": "成都市武侯区致民东路 / 锦江区滨江东路 九眼桥",
+   "lat": 30.642369,
+   "lng": 104.08633,
+   "datum": "WGS-84",
+   "nearest_station": "Jiuyan Bridge station (a Line 13 platform is shown on Wikimedia Commons; other lines and exits not verified)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.642369,104.08633",
+   "amap_url": "https://uri.amap.com/marker?position=104.088865,30.639961&name=Jiuyanqiao%20bar%20street&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/115227281"
+  },
+  "price": null,
+  "hours": "Street open all day; bars mostly from about 20:00 to late",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "None for the street; bars take walk-ins",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jiuyanqiao / Jinjiang riverside",
+  "best_time": [
+   "night"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Riverside bar strip by the lit-up Jiuyan Bridge",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg/1280px-Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg",
+    "author": "Daniel Lu (User:dllu)",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Anshun Bridge lit up over the Jin River, beside Jiuyan Bridge",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Chengdu_travel_089_%2835354812844%29.jpg/1280px-Chengdu_travel_089_%2835354812844%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_travel_089_(35354812844).jpg",
+    "author": "JianEn Yu",
+    "licence": "CC BY 2.0",
+    "caption": "Jiuyan Bridge",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Restaurant_sobre_el_pont_-_panoramio.jpg/1280px-Restaurant_sobre_el_pont_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Restaurant_sobre_el_pont_-_panoramio.jpg",
+    "author": "danferman",
+    "licence": "CC BY 3.0",
+    "caption": "Restaurant on the bridge over the river",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/115227281",
+   "https://gs.ctrip.com/html5/you/sight/104/1713566.html",
+   "https://nz.trip.com/travel-guide/attraction/chengdu/jiuyan-bridge-22866059"
+  ],
+  "missing": [
+   "price: free street, drinks vary by bar, no price source",
+   "station exits not verified",
+   "current bar roster not verified"
+  ]
+ },
+ {
+  "id": "only-chengdu-37",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Nightlife",
+  "name": "Yulin Road & Little Bar",
+  "name_local": "玉林路 / 小酒馆",
+  "why": "Street made famous by Zhao Lei's folk song 'Chengdu'; indie gigs at Little Bar livehouse",
+  "tip": "Check gig listings on Little Bar's social media; grab late skewers after",
+  "status": "open",
+  "status_note": "Little Bar (Xiao Jiu Guan) at 55 Yulin West Road is still listed as open. The original room is small; big tours play at its sister venue Little Bar Space. No closed day found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Little Bar, 55 Yulin West Road, Wuhou District, Chengdu",
+   "address_local": "成都市武侯区玉林西路55号 小酒馆",
+   "lat": 30.632014,
+   "lng": 104.053795,
+   "datum": "WGS-84",
+   "nearest_station": "Provincial Gymnasium or Yiguanmiao station (Line 3), then walk (per listings; exits not verified)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.632014,104.053795",
+   "amap_url": "https://uri.amap.com/marker?position=104.056275,30.629561&name=Little%20Bar%20Yulin&coordinate=gaode&callnative=1",
+   "source_url": "https://ae.trip.com/restaurant/china/chengdu/detail/LittleBar-93762501"
+  },
+  "price": {
+   "min": 80,
+   "max": 180,
+   "currency": "CNY",
+   "unit": "per gig ticket",
+   "usd_approx": "12–27",
+   "cop_approx": "42,000–94,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry to a live gig at Little Bar; depends on the artist",
+   "source_url": "https://www.wanderinchina.com/zh/destinations/chengdu/activity/nightlife/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Opens about 15:00 (Trip.com); gigs in the evening",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Popular gigs sell out on the venue's WeChat account; check listings once dates are fixed",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yulin / Wuhou",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "The street from Zhao Lei's song, plus indie gigs at Little Bar",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Intersection_of_Yulin_West_Road_and_Yulin_North_Road_20241007194803.jpg/1280px-Intersection_of_Yulin_West_Road_and_Yulin_North_Road_20241007194803.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Intersection_of_Yulin_West_Road_and_Yulin_North_Road_20241007194803.jpg",
+    "author": "TurnOnTheNight",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Yulin West Road / Yulin North Road junction",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Yulin_East_Road_20241007194923.jpg/1280px-Yulin_East_Road_20241007194923.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yulin_East_Road_20241007194923.jpg",
+    "author": "TurnOnTheNight",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Yulin East Road street scene",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/15196_%28Route_153%29_at_Yulin_Donglu_20241007195012.jpg/1280px-15196_%28Route_153%29_at_Yulin_Donglu_20241007195012.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:15196_(Route_153)_at_Yulin_Donglu_20241007195012.jpg",
+    "author": "TurnOnTheNight",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Bus on Yulin East Road",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://ae.trip.com/restaurant/china/chengdu/detail/LittleBar-93762501",
+   "https://www.wanderinchina.com/zh/destinations/chengdu/activity/nightlife/",
+   "https://www.jiemian.com/article/12266181.html"
+  ],
+  "missing": [
+   "no Commons photo of Little Bar itself; photos show the street only",
+   "gig dates for July 2027 not published",
+   "street-food price only a catalogue hint (20-50 CNY), not verified",
+   "Little Bar coordinates from OpenStreetMap"
+  ]
+ },
+ {
+  "id": "only-chengdu-38",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Nightlife",
+  "name": "Jinjiang River night cruise",
+  "name_local": "锦江夜游（东门码头）",
+  "why": "30-min boat ride under the lit Anshun and Jiuyan bridges through the city at night",
+  "tip": "19:00-21:50 departures; book online for a set date; bring passport",
+  "status": "open",
+  "status_note": "Night cruises run daily. Resellers name Dongmen Wharf; the operator also sells round trips from Music Square Wharf (79 Zhimin East Rd). Weather or river level can cancel sailings. Any evening of 4-6 Jul works.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dongmen Wharf, Tianxianqiao Binhe Road, Jinjiang District, Chengdu",
+   "address_local": "成都市锦江区天仙桥滨河路 东门码头",
+   "lat": 30.652008,
+   "lng": 104.083753,
+   "datum": "WGS-84",
+   "nearest_station": "Dongmen Bridge station (Exit A appears on Wikimedia Commons; line not verified)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.652008,104.083753",
+   "amap_url": "https://uri.amap.com/marker?position=104.086286,30.649603&name=Dongmen%20Wharf&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/9062014951"
+  },
+  "price": {
+   "min": 118,
+   "max": 118,
+   "currency": "CNY",
+   "unit": "adult, night round trip (2025 listing)",
+   "usd_approx": "18",
+   "cop_approx": "62,000",
+   "fx_date": "2026-12-16",
+   "covers": "about 30-40 min cruise from Music Square Wharf past Anshun Bridge and Dongmen Wharf; students 66, concessions 88",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250805524370.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Boarding about 19:00-21:50 (resellers); wharf hours 14:30-21:40",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Buy online for a set date; exchange the voucher in person with passport at the wharf",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jinjiang riverside / Dongmen",
+  "best_time": [
+   "night"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 3,
+  "one_liner": "Short night boat ride under Chengdu's lit river bridges",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Dongmen_Bridge_and_Dongmen_Pier_%2820250404184300%29.jpg/1280px-Dongmen_Bridge_and_Dongmen_Pier_%2820250404184300%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dongmen_Bridge_and_Dongmen_Pier_(20250404184300).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Dongmen Bridge and Dongmen Pier, where the night tour starts",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Dongmen_Pier_%2820250404184638%29.jpg/1280px-Dongmen_Pier_%2820250404184638%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dongmen_Pier_(20250404184638).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Night cruise at Dongmen Pier",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Night_tour_jin_river_6.jpg/1280px-Night_tour_jin_river_6.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Night_tour_jin_river_6.jpg",
+    "author": "Zhengyizhilu",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Night view along the Jin River bank",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.dahepiao.com/lvyounews1/20250805524370.html",
+   "https://www.expedia.co.uk/things-to-do/chengdu-jinjiang-river-night-cruise-tickets.a51857413.activity-details",
+   "https://www.openstreetmap.org/node/9062014951"
+  ],
+  "missing": [
+   "price is a 2025 reseller figure, no official 2027 price",
+   "booking lead time not stated, book_by left null",
+   "address_local taken from OSM, not an official page"
+  ]
+ },
+ {
+  "id": "only-chengdu-39",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Chengdu Science Fiction Museum",
+  "name_local": "成都科幻馆",
+  "why": "Zaha Hadid nebula-shaped museum built for the 2023 Worldcon, the first held in China",
+  "tip": "Check opening and exhibitions before going; ~1 h from centre",
+  "status": "open",
+  "status_note": "Free with real-name WeChat reservation; closed Mondays, so Mon 5 Jul is out. Sun 4 Jul works (Tue 6 Jul is the day you leave for Xi'an). Slots open 5 days ahead at 10:00.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Chengdu Science Fiction Museum, Jingrong Lake area, Deyuan Subdistrict, Pidu District, Chengdu (Trip.com: No. 596 Science Fiction Avenue)",
+   "address_local": "成都市郫都区菁蓉湖片区 成都科幻馆",
+   "lat": 30.792391,
+   "lng": 103.848938,
+   "datum": "WGS-84",
+   "nearest_station": "Metro Line 6 to Wangcongci (Exit D), Tram Rong 2 to Dayu East Road, then bus 716 or P34 to the museum stop",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.792391,103.848938",
+   "amap_url": "https://uri.amap.com/marker?position=103.851068,30.789738&name=Chengdu%20Science%20Fiction%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://m.thepaper.cn/newsDetail_forward_28448492"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "admission",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free with real-name reservation; an optional Mars exhibition is paid",
+   "source_url": "https://www.trip.com/moments/poi-chengdu-science-fiction-museum-144562466/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 10:00-18:00, last entry 17:00",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "WeChat account 成都科幻馆 > 星云启航 > 一键预约, real name; 5,000 slots a day released at 10:00, up to 5 days ahead (for Sun 4 Jul, slots open Tue 29 Jun)",
+   "opens_days_before": 5,
+   "book_by": "2027-06-29"
+  },
+  "zone": "Pidu / Jingrong Lake",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 5,
+  "one_liner": "Zaha Hadid sci-fi museum from the 2023 Worldcon, free to enter",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sunset_at_Chengdu_Science_Fiction_Museum.jpg/1280px-Sunset_at_Chengdu_Science_Fiction_Museum.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Chengdu_Science_Fiction_Museum.jpg",
+    "author": "MspreilsCN",
+    "licence": "CC0",
+    "caption": "Chengdu Science Fiction Museum at sunset",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Chengdu_Science_Fiction_Museum_balcony.jpg/1280px-Chengdu_Science_Fiction_Museum_balcony.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Science_Fiction_Museum_balcony.jpg",
+    "author": "MspreilsCN",
+    "licence": "CC0",
+    "caption": "Balcony of the museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sculptures_incorporating_elements_from_%22The_Three-Body_Problem%22_-_1.jpg/1280px-Sculptures_incorporating_elements_from_%22The_Three-Body_Problem%22_-_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sculptures_incorporating_elements_from_%22The_Three-Body_Problem%22_-_1.jpg",
+    "author": "MspreilsCN",
+    "licence": "CC0",
+    "caption": "Sculptures with Three-Body Problem elements",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://m.thepaper.cn/newsDetail_forward_28448492",
+   "https://www.trip.com/moments/poi-chengdu-science-fiction-museum-144562466/",
+   "https://domusweb.it/en/news/gallery/2023/10/30/he-has-opened-zhas-chengdu-science-fiction-museum.html"
+  ],
+  "missing": [
+   "address_local: no official Chinese street address found",
+   "no direct metro; transfer route is from a 2024 article",
+   "book_by is the day slots open; sell-out risk, recheck nearer the date",
+   "coordinates from OpenStreetMap (conference_centre node)"
+  ]
+ },
+ {
+  "id": "only-chengdu-40",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Culture & history",
+  "name": "Chengdu Natural History Museum",
+  "name_local": "成都自然博物馆",
+  "why": "Dinosaur hall of 30+ mounted skeletons incl. a long-necked Mamenchisaurus from the region",
+  "tip": "Book free/cheap tickets online; good rainy-day option",
+  "status": "open",
+  "status_note": "Closed Mondays, so Mon 5 Jul is out; Sun 4 Jul and Tue 6 Jul work. Trip.com lists Sep-Dec hours; summer hours may differ.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Chengdu Natural History Museum, No. 88 Shilidian Road, Chenghua District, Chengdu",
+   "address_local": "成都市成华区十里店路88号 成都自然博物馆",
+   "lat": 30.680707,
+   "lng": 104.141891,
+   "datum": "WGS-84",
+   "nearest_station": "Shilidian station (Line 8), per visitor posts",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.680707,104.141891",
+   "amap_url": "https://uri.amap.com/marker?position=104.144402,30.678282&name=Chengdu%20Natural%20History%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q136766716"
+  },
+  "price": {
+   "min": 20,
+   "max": 20,
+   "currency": "CNY",
+   "unit": "adult",
+   "usd_approx": "3",
+   "cop_approx": "10,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry; children under 6 reportedly free (visitor posts)",
+   "source_url": "https://nz.trip.com/moments/poi-chengdu-natural-history-museum-38381108",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:00-17:00 (tickets until 16:00, last entry 16:30; Sep-Dec schedule)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Reserve through the museum's WeChat official account (visitor posts; some say same-day tickets also work)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chenghua / CDUT",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Dinosaur hall with a mounted Mamenchisaurus skeleton, good in rain",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Chengdu_Natural_History_Museum_01.jpg/1280px-Chengdu_Natural_History_Museum_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_Natural_History_Museum_01.jpg",
+    "author": "STW932",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Exterior of Chengdu Natural History Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Dinosaur_skeletons_at_the_Chengdu_Natural_History_Museum.jpg/1280px-Dinosaur_skeletons_at_the_Chengdu_Natural_History_Museum.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dinosaur_skeletons_at_the_Chengdu_Natural_History_Museum.jpg",
+    "author": "MspreilsCN",
+    "licence": "CC0",
+    "caption": "Mamenchisaurus skeleton hall",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Fossils_of_Euryspirifer_in_Guangxi.jpg/1280px-Fossils_of_Euryspirifer_in_Guangxi.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fossils_of_Euryspirifer_in_Guangxi.jpg",
+    "author": "MspreilsCN",
+    "licence": "CC0",
+    "caption": "Fossil display",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://nz.trip.com/moments/poi-chengdu-natural-history-museum-38381108",
+   "https://www.wikidata.org/wiki/Q136766716",
+   "https://en.wikivoyage.org/wiki/Chengdu"
+  ],
+  "missing": [
+   "official site unreachable (expired certificate): price, hours and booking come from Trip.com visitor posts",
+   "July summer hours not confirmed"
+  ]
+ },
+ {
+  "id": "only-chengdu-41",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Day trip",
+  "name": "Dujiangyan Irrigation System",
+  "name_local": "都江堰景区",
+  "why": "Built c.256 BC and still watering the Chengdu Plain without a dam; UNESCO-listed",
+  "tip": "~1 h by train; pair with Mount Qingcheng the same day",
+  "status": "open",
+  "status_note": "Open daily, no closed day; Mon 5 Jul is fine. A day trip, so only one of Sun 4, Mon 5 or Tue 6 Jul is needed (Mon is best).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dujiangyan Scenic Area, Guankou Subdistrict, Dujiangyan City, Chengdu",
+   "address_local": "成都市都江堰市灌口街道 都江堰景区",
+   "lat": 31.003438,
+   "lng": 103.609305,
+   "datum": "WGS-84",
+   "nearest_station": "Dujiangyan railway station (intercity train from Chengdu, about 20-25 min), then bus or taxi",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.003438,103.609305",
+   "amap_url": "https://uri.amap.com/marker?position=103.611323,31.000851&name=Dujiangyan%20Irrigation%20System&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=Dujiangyan%20Scenic%20Area"
+  },
+  "price": {
+   "min": 80,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "adult",
+   "usd_approx": "12",
+   "cop_approx": "42,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry; sightseeing bus 10 one-way or 15 return and audio guide 20 are extra",
+   "source_url": "https://www.sina.cn/news/article/nikfxcf0761360.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Summer peak 08:00-18:00, entry until 17:30",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Real-name online booking via the WeChat account 青城山都江堰; a summer guide advises booking at least 3 days ahead",
+   "opens_days_before": null,
+   "book_by": "2027-07-01"
+  },
+  "zone": "Dujiangyan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "256 BC irrigation works still feeding the plain, UNESCO-listed",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Dujiang_Weir_Baopingkou_and_Lidui.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir_Baopingkou_and_Lidui.jpg",
+    "author": "",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Dujiangyan Irrigation System from above",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_04.jpg/1280px-%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_04.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_04.jpg",
+    "author": "Kcx36",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Yulei Pass at Dujiangyan",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%96%97%E7%8A%80%E5%8F%B0_2024-05-01_01.jpg/1280px-%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%96%97%E7%8A%80%E5%8F%B0_2024-05-01_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%96%97%E7%8A%80%E5%8F%B0_2024-05-01_01.jpg",
+    "author": "Kcx36",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Douxi Terrace at Dujiangyan",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.sina.cn/news/article/nikfxcf0761360.html",
+   "https://gs.ctrip.com/html5/you/gspoi/sight/dujiangyan911/4597.html",
+   "https://www.openstreetmap.org/search?query=Dujiangyan%20Scenic%20Area"
+  ],
+  "missing": [
+   "price and hours are 2026 summer figures from guide articles, not an official 2027 notice",
+   "book_by is a rule-of-thumb date (3 days before 4 Jul)",
+   "pin is OSM's park centre, not the entrance gate"
+  ]
+ },
+ {
+  "id": "only-chengdu-42",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Day trip",
+  "name": "Mount Qingcheng",
+  "name_local": "青城山（前山）",
+  "why": "Misty forested mountain revered as a birthplace of Taoism, UNESCO-listed with Dujiangyan",
+  "tip": "Front mountain for temples; cable car saves the steep climb",
+  "status": "open",
+  "status_note": "Open daily, no closed day. Timed real-name entry slots (morning/afternoon). Pairs with Dujiangyan on one day trip.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Mount Qingcheng front mountain, Jianfu Palace area, Dujiangyan City, Chengdu",
+   "address_local": "成都市都江堰市青城山镇 青城山前山 建福宫",
+   "lat": 30.900337,
+   "lng": 103.570762,
+   "datum": "WGS-84",
+   "nearest_station": "Dujiangyan railway station (intercity from Chengdu); onward bus or taxi to the front gate (route not sourced)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.900337,103.570762",
+   "amap_url": "https://uri.amap.com/marker?position=103.572777,30.897704&name=Mount%20Qingcheng&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=Jianfu%20Palace%20Qingcheng"
+  },
+  "price": {
+   "min": 80,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "adult, front mountain",
+   "usd_approx": "12",
+   "cop_approx": "42,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry; cable car about 60 return and Yuecheng Lake boat 5 one-way are extra (2026 holiday guide)",
+   "source_url": "https://travel.sina.cn/2026-06-19/detail-inicxkaz9727629.d.html?vt=4",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-17:30; ticket sales stop 17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Pick date and morning/afternoon slot on the official WeChat account 青城山都江堰; book 1-2 days ahead",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qingcheng / Dujiangyan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Misty Taoist mountain, a cradle of the faith, near Dujiangyan",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Mount_Qingcheng_%2854530904077%29.jpg/1280px-Mount_Qingcheng_%2854530904077%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mount_Qingcheng_(54530904077).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Mount Qingcheng",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Chengdu_travel_112_%2836023374752%29.jpg/1280px-Chengdu_travel_112_%2836023374752%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chengdu_travel_112_(36023374752).jpg",
+    "author": "JianEn Yu",
+    "licence": "CC BY 2.0",
+    "caption": "Yuecheng Lake on the front mountain",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/A6_%E9%9D%92%E5%9F%8E%E5%A4%A9%E4%B8%8B%E5%B9%BD_%E9%97%AE%E9%81%93%E9%9D%92%E5%9F%8E%E5%B1%B1_liuzusai_2012_%E4%B8%89%E5%8D%83%E5%B9%B4%E9%93%B6%E6%9D%8F%E6%A0%91_-_panoramio.jpg/1280px-A6_%E9%9D%92%E5%9F%8E%E5%A4%A9%E4%B8%8B%E5%B9%BD_%E9%97%AE%E9%81%93%E9%9D%92%E5%9F%8E%E5%B1%B1_liuzusai_2012_%E4%B8%89%E5%8D%83%E5%B9%B4%E9%93%B6%E6%9D%8F%E6%A0%91_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A6_%E9%9D%92%E5%9F%8E%E5%A4%A9%E4%B8%8B%E5%B9%BD_%E9%97%AE%E9%81%93%E9%9D%92%E5%9F%8E%E5%B1%B1_liuzusai_2012_%E4%B8%89%E5%8D%83%E5%B9%B4%E9%93%B6%E6%9D%8F%E6%A0%91_-_panoramio.jpg",
+    "author": "liuzusai刘祖赛",
+    "licence": "CC BY 3.0",
+    "caption": "3,000-year-old ginkgo tree on Mount Qingcheng",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://travel.sina.cn/2026-06-19/detail-inicxkaz9727629.d.html?vt=4",
+   "https://cd.bendibao.com/tour/2026825/212907.shtm",
+   "https://gs.ctrip.com/html5/you/sight/Sichuan100009/62960.html",
+   "https://www.openstreetmap.org/search?query=Jianfu%20Palace%20Qingcheng"
+  ],
+  "missing": [
+   "price: one guide says 90 CNY, Ctrip 80",
+   "front-gate coordinates not found (pin is Jianfu Palace)",
+   "how to reach the gate from Dujiangyan station not sourced",
+   "cable-car price from an October 2026 guide"
+  ]
+ },
+ {
+  "id": "only-chengdu-43",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Day trip",
+  "name": "Mount Emei",
+  "name_local": "峨眉山",
+  "why": "Sacred Buddhist peak (3,099 m) with a gilded Golden Summit, cloud seas and bold macaques",
+  "tip": "Best as an overnight; July is rainy, bring poncho; hide food from monkeys",
+  "status": "open",
+  "status_note": "Open daily. June-July is peak season (full ticket 160). Golden Summit is capped at 8,000 timed tickets a day. Needs a long day or an overnight; July is rainy.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Mount Emei Scenic Area, Baoguo Temple entrance, Emeishan City, Leshan, Sichuan",
+   "address_local": "四川省乐山市峨眉山市 峨眉山景区 报国寺",
+   "lat": 29.570455,
+   "lng": 103.440439,
+   "datum": "WGS-84",
+   "nearest_station": "Emeishan City (rail station and bus to Baoguo Temple; route not verified in sources)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.570455,103.440439",
+   "amap_url": "https://uri.amap.com/marker?position=103.442709,29.567858&name=Mount%20Emei&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=Baoguo%20Temple%20Emeishan"
+  },
+  "price": {
+   "min": 160,
+   "max": 160,
+   "currency": "CNY",
+   "unit": "adult, peak season (16 Jan-14 Dec)",
+   "usd_approx": "24",
+   "cop_approx": "84,000",
+   "fx_date": "2026-12-16",
+   "covers": "main gate ticket valid about 2 days; Golden Summit cable car 65 up, 55 down, 120 return extra; temples need no incense ticket from 2026",
+   "source_url": "https://www.sina.cn/news/article/nikzuyf6194193.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Cable cars roughly 07:00-18:00 in peak season (sources differ); last buses down 17:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Buy on the official platform/WeChat; Golden Summit needs a timed slot, advised 1-3 days ahead",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Emeishan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 480,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Sacred 3,099 m Buddhist peak with a gilded summit and macaques",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/China_-_Emei_Shan_9_-_misty_mountains_%28135961844%29.jpg/1280px-China_-_Emei_Shan_9_-_misty_mountains_%28135961844%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_-_Emei_Shan_9_-_misty_mountains_(135961844).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence": "CC BY 2.0",
+    "caption": "Misty mountains on Mount Emei",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/EmeiShan_-_Along_the_climb%2C_in_a_temple_01.jpg/1280px-EmeiShan_-_Along_the_climb%2C_in_a_temple_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:EmeiShan_-_Along_the_climb,_in_a_temple_01.jpg",
+    "author": "Vanvelthem Cédric",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Temple along the climb on Mount Emei",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Emei_shan.jinding.Old_Tibetan_macaque.jpg/1280px-Emei_shan.jinding.Old_Tibetan_macaque.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Emei_shan.jinding.Old_Tibetan_macaque.jpg",
+    "author": "Popolon",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Tibetan macaque near the Golden Summit",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.sina.cn/news/article/nikzuyf6194193.html",
+   "https://travel.sina.cn/2026-06-18/detail-inicwaif6289769.d.html",
+   "https://www.openstreetmap.org/search?query=Baoguo%20Temple%20Emeishan",
+   "https://www.wikidata.org/wiki/Q134927"
+  ],
+  "missing": [
+   "price: 160 is the 2026 peak price; 2027 not announced",
+   "hours from commercial guides, not the scenic area",
+   "station name and transfer not sourced",
+   "pin is Baoguo Temple at the foot; Golden Summit is 29.5197, 103.3325 (Wikidata)"
+  ]
+ },
+ {
+  "id": "only-chengdu-44",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Day trip",
+  "name": "Zigong Dinosaur Museum",
+  "name_local": "自贡恐龙博物馆",
+  "why": "Built over a major Jurassic fossil dig, with dinosaur bones still left in the ground",
+  "tip": "~1.5 h by high-speed train; pair with Zigong's salt museum",
+  "status": "open",
+  "status_note": "Reopened 28 Jul 2026 after a year-long refit (Dinosaur Site Hall and Exploration Hall; Science Hall still being built). Now open daily, but a 2024 article said the first Monday of each month was closed; Mon 5 Jul 2027 is the first Monday of July, so go Sun 4 or Tue 6 Jul to be safe.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zigong Dinosaur Museum, 238 Dashanpu Street, Da'an District, Zigong, Sichuan",
+   "address_local": "四川省自贡市大安区大山铺街238号 自贡恐龙博物馆",
+   "lat": 29.398917,
+   "lng": 104.826022,
+   "datum": "WGS-84",
+   "nearest_station": "No metro; high-speed train from Chengdu about 1.5 h (item note); station and onward transport not verified",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.398917,104.826022",
+   "amap_url": "https://uri.amap.com/marker?position=104.828688,29.396018&name=Zigong%20Dinosaur%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=Zigong%20Dinosaur%20Museum"
+  },
+  "price": {
+   "min": 40,
+   "max": 40,
+   "currency": "CNY",
+   "unit": "adult",
+   "usd_approx": "6",
+   "cop_approx": "21,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry to the Dinosaur Site Hall and Exploration Hall; children under 18 and 65+ free",
+   "source_url": "https://cbgc.scol.com.cn/news/7783205",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Daily 08:30-17:30; ticket sales stop 16:45, entry 17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Reserve on the museum's official website or Ctrip; bring ID or QR code",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zigong / Dashanpu",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Museum built over a Jurassic dig with bones left in the ground",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Zigong_Dinosaur_Museum_2014.04.24_09-09-36.jpg/1280px-Zigong_Dinosaur_Museum_2014.04.24_09-09-36.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zigong_Dinosaur_Museum_2014.04.24_09-09-36.jpg",
+    "author": "Zhangzhugang",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Zigong Dinosaur Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Gisement-fossilif%C3%A8re-_du_mus%C3%A9e_de_Zigong.jpg/1280px-Gisement-fossilif%C3%A8re-_du_mus%C3%A9e_de_Zigong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gisement-fossilif%C3%A8re-_du_mus%C3%A9e_de_Zigong.jpg",
+    "author": "N.Cayla",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fossil site inside the museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/%E5%8A%B3%E6%B0%8F%E7%81%B5%E9%BE%9904910.jpg/1280px-%E5%8A%B3%E6%B0%8F%E7%81%B5%E9%BE%9904910.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8A%B3%E6%B0%8F%E7%81%B5%E9%BE%9904910.jpg",
+    "author": "Augusthaiho",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Mounted dinosaur skeleton on display (ZDM6002-M)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://cbgc.scol.com.cn/news/7783205",
+   "https://www.dahepiao.com/lvyounews1/20240525466495.html",
+   "https://www.openstreetmap.org/search?query=Zigong%20Dinosaur%20Museum",
+   "https://www.wikidata.org/wiki/Q827778"
+  ],
+  "missing": [
+   "post-refit price and hours come from a July 2026 news report and may change by 2027",
+   "first-Monday closure rule is from 2024, may no longer apply",
+   "nearest station not sourced",
+   "photos predate the 2025-26 refit"
+  ]
+ },
+ {
+  "id": "only-chengdu-45",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Day trip",
+  "name": "Zigong Lantern Festival (SEASONAL)",
+  "name_local": "自贡国际恐龙灯会",
+  "why": "Giant illuminated lantern sculptures in 'China's lantern city', a tradition centuries old",
+  "tip": "SEASONAL: Jan-Mar around Lunar New Year; NOT on in early July",
+  "status": "seasonal",
+  "status_note": "SEASONAL: the 32nd Zigong International Dinosaur Lantern Fair opened 23 Jan 2026 at China Lantern World and runs about Jan-Mar. It is not on in early July 2027, so there is nothing to see on 4-6 Jul.",
+  "date_conflict": true,
+  "location": {
+   "address_en": "China Lantern World, Zigong, Sichuan (main venue of the festival)",
+   "address_local": "四川省自贡市 中华彩灯大世界",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://www.xinhuanet.com/20260124/1c1820a013e3454fa1887a09acf09e7d/c.html"
+  },
+  "price": null,
+  "hours": "Evenings, Jan-Mar only",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Not relevant for July; festival tickets are sold online in winter",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zigong",
+  "best_time": [
+   "night"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Giant lantern sculptures, Jan-Mar only; not on in July",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Zigong_Lantern_Festival%2C_Zigong%2C_Sichuan_-_Flickr_-_preetamrai.jpg/1280px-Zigong_Lantern_Festival%2C_Zigong%2C_Sichuan_-_Flickr_-_preetamrai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zigong_Lantern_Festival,_Zigong,_Sichuan_-_Flickr_-_preetamrai.jpg",
+    "author": "Yosomono from Fukuoka, Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Zigong Lantern Festival",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/The_29th_Zigong_International_Dinosaur_Lantern_Fair%2CRabbit_light_set.jpg/1280px-The_29th_Zigong_International_Dinosaur_Lantern_Fair%2CRabbit_light_set.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:The_29th_Zigong_International_Dinosaur_Lantern_Fair,Rabbit_light_set.jpg",
+    "author": "PermanentM",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Rabbit lantern group at the 29th fair",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Colored_Lantern_Park_%2831904445137%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Colored_Lantern_Park_(31904445137).jpg",
+    "author": "David Stanley from Nanaimo, Canada",
+    "licence": "CC BY 2.0",
+    "caption": "Colored Lantern Park on a hilltop in Zigong",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.xinhuanet.com/20260124/1c1820a013e3454fa1887a09acf09e7d/c.html",
+   "https://cn.chinadaily.com.cn/a/202602/06/WS69855ba2a310942cc499e8a3.html"
+  ],
+  "missing": [
+   "coordinates and street address of the lantern venue not found (not in OSM)",
+   "2026 ticket price not found",
+   "nearest station not sourced",
+   "festival end date not found"
+  ]
+ },
+ {
+  "id": "only-chengdu-46",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Day trip",
+  "name": "Huanglongxi Ancient Town",
+  "name_local": "黄龙溪古镇",
+  "why": "Riverside old town of wooden stilt houses and giant banyans, used as a film set",
+  "tip": "~1 h south; weekday visits avoid crowds; pair with Leshan trip",
+  "status": "open",
+  "status_note": "Open all day all year, no closed day. Mon 5 Jul is fine and quieter than weekends.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huanglongxi Ancient Town, Huanglongxi Town, Shuangliu District, Chengdu",
+   "address_local": "成都市双流区黄龙溪镇 黄龙溪古镇",
+   "lat": 30.317637,
+   "lng": 103.96905,
+   "datum": "WGS-84",
+   "nearest_station": "Metro Line 5 to Huayang, then Huayang bus station and bus 358 to the town (one user guide; about 1-1.5 h)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.317637,103.96905",
+   "amap_url": "https://uri.amap.com/marker?position=103.971233,30.314869&name=Huanglongxi%20Ancient%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=Huanglongxi%20Ancient%20Town"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "town entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to walk in; boat rides about 30 and some sites extra (user reports)",
+   "source_url": "https://i.ifeng.com/c/8wuqb1yWw97",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Open all day, all year",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "None",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shuangliu / Huanglongxi",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 3,
+  "one_liner": "Riverside old town of wooden houses and banyans, free to enter",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Entrance_of_Huanglongxi_Ancient_Town%2C_Tianfu_New_Area_of_Chengdu%2C_Sichuan%2C_China.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Huanglongxi_Ancient_Town,_Tianfu_New_Area_of_Chengdu,_Sichuan,_China.jpg",
+    "author": "Huangdan2060",
+    "licence": "CC0",
+    "caption": "Entrance of Huanglongxi Ancient Town",
+    "view": "main",
+    "width": 1080,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Bridge%2C_Huanglongxi_Ancient_Town%2C_Tianfu_District_of_Chengdu%2C_Sichuan%2C_China.jpg/1280px-Bridge%2C_Huanglongxi_Ancient_Town%2C_Tianfu_District_of_Chengdu%2C_Sichuan%2C_China.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bridge,_Huanglongxi_Ancient_Town,_Tianfu_District_of_Chengdu,_Sichuan,_China.jpg",
+    "author": "Huangdan2060",
+    "licence": "CC0",
+    "caption": "Bridge in the town",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Lane_of_Huanglongxi.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lane_of_Huanglongxi.jpg",
+    "author": "BenBen/本本一世",
+    "licence": "CC BY-SA 3.0",
+    "caption": "A lane in Huanglongxi",
+    "view": "detail",
+    "width": 800,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://i.ifeng.com/c/8wuqb1yWw97",
+   "https://gs.ctrip.com/html5/you/sight/chengdu104/22176.html",
+   "https://www.openstreetmap.org/search?query=Huanglongxi%20Ancient%20Town",
+   "https://www.wikidata.org/wiki/Q11178679"
+  ],
+  "missing": [
+   "bus route is from a single user guide",
+   "an old 2022 listing showed 28 CNY group-buy, probably for paid sites inside, not entry"
+  ]
+ },
+ {
+  "id": "only-chengdu-47",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Daoming Bamboo Art Village",
+  "name_local": "道明竹艺村",
+  "why": "Home of Daoming bamboo weaving; watch artisans and try weaving in a designer village",
+  "tip": "~1 h by car; check if workshops/restaurants need reservation",
+  "status": "open",
+  "status_note": "Open village with workshops, a bamboo art museum and a market; no closed day found. Hours of individual workshops not published.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Daoming Bamboo Art Village, Longhuang Village (Groups 9, 11, 13), Daoming Town, Chongzhou, Chengdu",
+   "address_local": "成都市崇州市道明镇龙黄村 道明竹艺村",
+   "lat": 30.656371,
+   "lng": 103.583203,
+   "datum": "WGS-84",
+   "nearest_station": "No metro; about 1 h by car from central Chengdu (public transport not sourced)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.656371,103.583203",
+   "amap_url": "https://uri.amap.com/marker?position=103.585199,30.6536&name=Daoming%20Bamboo%20Art%20Village&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=Daoming%20Bamboo%20Art%20Village"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "village entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to visit (travel guides); weaving classes and meals priced separately",
+   "source_url": "https://offpeaktrip.com/en/guide/chengdu/daoming-bamboo-village",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Contact workshops directly for a weaving class (no booking channel found)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chongzhou / Daoming",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Designer bamboo-weaving village where you can try the craft",
+  "photos": [],
+  "sources": [
+   "https://offpeaktrip.com/en/guide/chengdu/daoming-bamboo-village",
+   "https://cbgc.scol.com.cn/news/7818986",
+   "https://ae.trip.com/moments/poi-daoming-bamboo-village-90498472",
+   "https://www.openstreetmap.org/search?query=Daoming%20Bamboo%20Art%20Village"
+  ],
+  "missing": [
+   "photos: no open-licence image of the village found on Commons or Openverse",
+   "hours: none published",
+   "weaving class prices and booking not found",
+   "public transport route not found"
+  ]
+ },
+ {
+  "id": "only-chengdu-48",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Nature & views",
+  "name": "Xiling Snow Mountain",
+  "name_local": "西岭雪山",
+  "why": "Snow peak named in a Du Fu poem; in summer a cool alpine meadow escape (ski only in winter)",
+  "tip": "~2.5 h drive; summer is cool and green; no skiing in July",
+  "status": "open",
+  "status_note": "Open in summer as a cool alpine escape (grass skiing, balloon rides and bonfires were offered in 2025); skiing only in winter. About 2.5 h each way, so use one of 4-6 Jul. No closed day found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xiling Snow Mountain Scenic Area, Xiling Town, Dayi County, Chengdu",
+   "address_local": "成都市大邑县西岭镇 西岭雪山风景区",
+   "lat": 30.697329,
+   "lng": 103.196343,
+   "datum": "WGS-84",
+   "nearest_station": "No metro; by car or tour bus from Chengdu (about 2.5 h)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.697329,103.196343",
+   "amap_url": "https://uri.amap.com/marker?position=103.198385,30.694801&name=Xiling%20Snow%20Mountain&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/search?query=%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA"
+  },
+  "price": {
+   "min": 120,
+   "max": 160,
+   "currency": "CNY",
+   "unit": "adult entry",
+   "usd_approx": "18–24",
+   "cop_approx": "63,000–84,000",
+   "fx_date": "2026-12-16",
+   "covers": "gate ticket 120 on normal days, 160 in golden weeks; ropeway about 60 return; a 2025 package with ropeways and bus was 198",
+   "source_url": "https://cd.bendibao.com/tour/2026821/212768.shtm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:00 (entry stops 17:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets sold online on the official site xiling.cn or WeChat; no summer reservation rule found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dayi / Xiling",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 420,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Du Fu's snow mountain; cool green meadows in summer",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1_-_panoramio.jpg",
+    "author": "landagent",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Xiling Snow Mountain",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/52726201118_bca120449e_b.jpg",
+    "source_page": "https://www.flickr.com/photos/193805610@N04/52726201118",
+    "author": "cogburnphoto (JL Cogburn)",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Xiling Snow Mountain, 2023",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/52725978439_e4c62d0854_b.jpg",
+    "source_page": "https://www.flickr.com/photos/193805610@N04/52725978439",
+    "author": "cogburnphoto (JL Cogburn)",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Xiling Snow Mountain, 2023",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://cd.bendibao.com/tour/2026821/212768.shtm",
+   "https://gs.ctrip.com/html5/you/sight/dayi3130/4349.html",
+   "https://www.dahepiao.com/lvyounews1/20251223540317.html",
+   "https://www.xiling.cn/"
+  ],
+  "missing": [
+   "no 2026 official summer notice found; prices from a local-life site",
+   "official site not fetched",
+   "summer ropeway status not verified",
+   "photos 2 and 3 are Flickr (Openverse) 1024 px; 'inside' and 'detail' views are general mountain scenes"
+  ]
+ },
+ {
+  "id": "only-chengdu-49",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Sichuan opera face-changing class",
+  "name_local": "变脸体验 / 蜀风雅韵",
+  "why": "Learn how bian lian performers swap masks in a hands-on intro session",
+  "tip": "Ask Shufeng Yayun or tour operators for workshop slots",
+  "status": "unknown",
+  "status_note": "A hands-on face-changing class could not be confirmed anywhere. What does exist is the Shufeng Yayun Sichuan opera show with face-changing, 4 shows a day, no closed day found. Ask the venue about a class before relying on it.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shufeng Yayun Sichuan Opera Theatre, No. 73 Qintai Road, inside Chengdu Cultural Park east gate, Qingyang District",
+   "address_local": "成都市青羊区琴台路73号 市文化公园东门内 蜀风雅韵",
+   "lat": 30.663627,
+   "lng": 104.042755,
+   "datum": "WGS-84",
+   "nearest_station": "Qingyang Palace station (Line 5, Exit D per Qunar) is about 0.5 km away; exact walking route not verified",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.663627,104.042755",
+   "amap_url": "https://uri.amap.com/marker?position=104.045208,30.661164&name=Shufeng%20Yayun&coordinate=gaode&callnative=1",
+   "source_url": "https://gs.ctrip.com/html5/you/sight/chengdu104/138459.html"
+  },
+  "price": {
+   "min": 148,
+   "max": 228,
+   "currency": "CNY",
+   "unit": "per show ticket",
+   "usd_approx": "22–34",
+   "cop_approx": "78,000–120,000",
+   "fx_date": "2026-12-16",
+   "covers": "Sichuan opera show with face-changing; 3 seat grades (148, 178, 228). No class price found",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250618517290.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Daily about 14:00-22:00; shows 14:00, 16:00, 18:00, 20:00 (about 90 min)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Show tickets via Ctrip or the venue; ask the venue about a face-changing class",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Culture Park / Qingyang",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 100,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Sichuan opera show with face-changing; class itself unconfirmed",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Shufengya_Yun_Teahouse_%2845888593475%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shufengya_Yun_Teahouse_(45888593475).jpg",
+    "author": "David Stanley from Nanaimo, Canada",
+    "licence": "CC BY 2.0",
+    "caption": "Shufengya Yun Teahouse near Cultural Park",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Sichuan_Opera_%2845898193155%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sichuan_Opera_(45898193155).jpg",
+    "author": "David Stanley from Nanaimo, Canada",
+    "licence": "CC BY 2.0",
+    "caption": "Sichuan opera performance",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Bian_lian_1.jpg/1280px-Bian_lian_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bian_lian_1.jpg",
+    "author": "Pauloleong2002",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Bian lian face-changing",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/chengdu104/138459.html",
+   "https://www.dahepiao.com/lvyounews1/20250618517290.html",
+   "https://www.sichuantravelguide.com/chengdu/sichuan-opera-ticket-booking.html"
+  ],
+  "missing": [
+   "the hands-on face-changing class: no source found, price and booking unknown",
+   "2025 show prices; 2027 not published",
+   "station exit for the theatre not verified"
+  ]
+ },
+ {
+  "id": "only-chengdu-50",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Culture & history",
+  "name": "Qingyang Palace",
+  "name_local": "青羊宫",
+  "why": "Major Taoist temple with a bronze goat said to heal the ailment matching the part you rub",
+  "tip": "Next to Culture Park; go before the opera show",
+  "status": "open",
+  "status_note": "Open daily, no closed day found; Sun, Mon and Tue all work. Next to Cultural Park, so do it before an opera show.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Qingyang Palace (Qingyang Gong), No. 9 Yihuan Road West Section 2, Qingyang District, Chengdu",
+   "address_local": "成都市青羊区一环路西二段9号 青羊宫",
+   "lat": 30.663702,
+   "lng": 104.040037,
+   "datum": "WGS-84",
+   "nearest_station": "Qingyang Gong station (Line 5), Exit D (Qunar review); a Qunar listing also names Zhongyi Daxue Sheng Yiyuan (Line 2), about 800 m",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.663702,104.040037",
+   "amap_url": "https://uri.amap.com/marker?position=104.042482,30.661233&name=Qingyang%20Palace&coordinate=gaode&callnative=1",
+   "source_url": "https://touch.travel.qunar.com/poi/709450"
+  },
+  "price": {
+   "min": 10,
+   "max": 10,
+   "currency": "CNY",
+   "unit": "adult (old figure, 2021 review)",
+   "usd_approx": "1",
+   "cop_approx": "5,000",
+   "fx_date": "2026-12-16",
+   "covers": "temple entry; students 5; current price not confirmed",
+   "source_url": "https://touch.travel.qunar.com/comment/23519590",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-17:30 (Qunar); another source says 08:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "None found; buy at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qingyang / Culture Park",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Big Taoist temple with a bronze goat you rub for luck",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/20250515_Qingyang_Gong_%28110930%29.jpg/1280px-20250515_Qingyang_Gong_%28110930%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20250515_Qingyang_Gong_(110930).jpg",
+    "author": "Yumeto",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Qingyang Palace",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/%E4%B8%89%E6%B8%85%E6%AE%BF.jpg/1280px-%E4%B8%89%E6%B8%85%E6%AE%BF.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85%E6%AE%BF.jpg",
+    "author": "Shizhao",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Sanqing Hall, Qingyang Palace",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Bronze_Goat_%2845907607015%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bronze_Goat_(45907607015).jpg",
+    "author": "David Stanley from Nanaimo, Canada",
+    "licence": "CC BY 2.0",
+    "caption": "Bronze goat at Qingyang Gong",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://touch.travel.qunar.com/poi/709450",
+   "https://touch.travel.qunar.com/comment/23519590",
+   "https://www.openstreetmap.org/way/500554503",
+   "https://www.dahepiao.com/lvyounews1/20220409264809.html"
+  ],
+  "missing": [
+   "price: only a 2021 review (10 CNY); a Qunar widget showed an unrelated 288, not used",
+   "booking rules not found"
+  ]
+ }
+]

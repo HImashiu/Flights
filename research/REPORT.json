@@ -1,0 +1,965 @@
+{
+ "verified": 269,
+ "complete": [
+  "only-chengdu-01",
+  "only-chengdu-03",
+  "only-chengdu-06",
+  "only-chengdu-08",
+  "only-chengdu-09",
+  "only-chengdu-11",
+  "only-chengdu-12",
+  "only-chengdu-13",
+  "only-chengdu-19",
+  "only-chengdu-20",
+  "only-chengdu-21",
+  "only-chengdu-23",
+  "only-chengdu-30",
+  "only-chongqing-03",
+  "only-chongqing-26",
+  "only-chongqing-28",
+  "only-osaka-kyoto-01",
+  "only-osaka-kyoto-02",
+  "only-osaka-kyoto-03",
+  "only-osaka-kyoto-08",
+  "only-osaka-kyoto-12",
+  "only-osaka-kyoto-18",
+  "only-osaka-kyoto-19",
+  "only-osaka-kyoto-20",
+  "only-osaka-kyoto-23",
+  "only-osaka-kyoto-26",
+  "only-osaka-kyoto-27",
+  "only-osaka-kyoto-28",
+  "only-osaka-kyoto-29",
+  "only-osaka-kyoto-30",
+  "only-osaka-kyoto-32",
+  "only-osaka-kyoto-33",
+  "only-osaka-kyoto-35",
+  "only-osaka-kyoto-36",
+  "only-osaka-kyoto-38",
+  "only-osaka-kyoto-39",
+  "only-osaka-kyoto-40",
+  "only-osaka-kyoto-41",
+  "only-osaka-kyoto-42",
+  "only-osaka-kyoto-45",
+  "only-osaka-kyoto-46",
+  "only-osaka-kyoto-48",
+  "only-osaka-kyoto-50",
+  "only-shenzhen-01",
+  "only-shenzhen-02",
+  "only-shenzhen-07",
+  "only-shenzhen-08",
+  "only-shenzhen-18",
+  "only-shenzhen-31",
+  "only-shenzhen-32",
+  "only-tokyo-01",
+  "only-tokyo-05",
+  "only-tokyo-07",
+  "only-tokyo-09",
+  "only-tokyo-11",
+  "only-tokyo-18",
+  "only-tokyo-20",
+  "only-tokyo-25",
+  "only-tokyo-27",
+  "only-tokyo-30",
+  "only-tokyo-32",
+  "only-xian-05",
+  "only-xian-07",
+  "only-xian-12",
+  "only-xian-13",
+  "only-xian-15",
+  "only-zhangjiajie-16",
+  "only-zhangjiajie-25",
+  "only-zhangjiajie-26",
+  "only-zhangjiajie-37",
+  "only-zhangjiajie-45",
+  "only-zhangjiajie-46",
+  "only-zhangjiajie-49"
+ ],
+ "partial": {
+  "only-chengdu-02 Panda keeper volunteer day": [
+   "price"
+  ],
+  "only-chengdu-04 Paradise Island indoor beach & water park": [
+   "photos 0/3"
+  ],
+  "only-chengdu-05 Tianfu Panda Tower (Sichuan TV Tower)": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chengdu-07 Tianfu Greenway ride": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chengdu-10 Jinsha Site Museum": [
+   "price"
+  ],
+  "only-chengdu-14 Teahouse ear cleaning at Heming": [
+   "photos 2/3"
+  ],
+  "only-chengdu-15 Mahjong & gaiwan tea in People's Park": [
+   "photos 2/3"
+  ],
+  "only-chengdu-16 People's Park matchmaking corner": [
+   "photos 1/3"
+  ],
+  "only-chengdu-17 Sichuan opera face-changing at Shufeng Yayun": [
+   "photos 2/3"
+  ],
+  "only-chengdu-18 Long-spout kettle tea performance": [
+   "photos 0/3"
+  ],
+  "only-chengdu-22 Tibetan Quarter": [
+   "photos 1/3"
+  ],
+  "only-chengdu-24 Sichuan Cuisine Museum": [
+   "photos 0/3"
+  ],
+  "only-chengdu-25 Mapo tofu at Chen Mapo Tofu": [
+   "photos 1/3"
+  ],
+  "only-chengdu-26 Spicy rabbit heads": [
+   "photos 2/3",
+   "location"
+  ],
+  "only-chengdu-27 Chuan chuan xiang skewers": [
+   "location",
+   "price"
+  ],
+  "only-chengdu-28 Sichuan hotpot with brain flower": [
+   "photos 2/3",
+   "location",
+   "price"
+  ],
+  "only-chengdu-29 Mao cai": [
+   "photos 1/3",
+   "location",
+   "price"
+  ],
+  "only-chengdu-31 Sweet water noodles & fei chang fen": [
+   "photos 1/3",
+   "location",
+   "price"
+  ],
+  "only-chengdu-32 Bing fen ice jelly": [
+   "photos 2/3",
+   "location",
+   "price"
+  ],
+  "only-chengdu-33 Leshan bobo chicken & Qiaojiao beef": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-chengdu-34 Panda climbing IFS mall": [
+   "photos 2/3"
+  ],
+  "only-chongqing-01 Wushan Goddess Escalator": [
+   "photos 0/3"
+  ],
+  "only-chongqing-02 Huangguan (Crown) Escalator": [
+   "photos 2/3"
+  ],
+  "only-chongqing-04 The Crystal skybridge, Raffles City": [
+   "photos 2/3"
+  ],
+  "only-chongqing-05 Xiaozhai Tiankeng sinkhole": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-chongqing-06 Longgang Cloud Bridge skywalk": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-chongqing-07 Jiuchongtian via ferrata": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-chongqing-08 Liziba monorail station": [
+   "photos 1/3"
+  ],
+  "only-chongqing-09 Kuixing Building": [
+   "photos 0/3"
+  ],
+  "only-chongqing-10 Huangjuewan Interchange": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chongqing-11 Line 2 riverside monorail ride": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chongqing-12 Kaixuan Road public elevator": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-chongqing-13 Huangjueping Graffiti Street": [
+   "photos 1/3"
+  ],
+  "only-chongqing-14 Eling Erchang": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-15 Old-school Chongqing hotpot": [
+   "photos 1/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-16 Air-raid shelter hotpot": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-17 Chongqing xiaomian breakfast": [
+   "location"
+  ],
+  "only-chongqing-18 Suanla fen": [
+   "photos 2/3",
+   "location"
+  ],
+  "only-chongqing-19 Laziji (chilli chicken)": [
+   "photos 2/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-20 Mao xue wang": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chongqing-21 Wanzhou grilled fish": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-22 Qianjiang chicken offal": [
+   "photos 1/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-23 Bingfen (ice jelly)": [
+   "photos 2/3",
+   "location",
+   "price"
+  ],
+  "only-chongqing-24 Chen Mahua twisted dough": [
+   "photos 0/3"
+  ],
+  "only-chongqing-25 Ciqikou Ancient Town": [
+   "photos 2/3"
+  ],
+  "only-chongqing-27 Stilwell Museum": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chongqing-29 Shibati old steps": [
+   "photos 2/3"
+  ],
+  "only-chongqing-30 Shancheng Alley": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-chongqing-31 Jiaotong Teahouse": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-chongqing-32 Chongqing 1949 show": [
+   "photos 0/3"
+  ],
+  "only-chongqing-33 Impression Wulong": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-chongqing-34 Jiefangbei Monument": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-04 Redhorse Osaka Wheel": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-05 Tower of the Sun interior": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-06 Cupnoodles Museum Osaka Ikeda": [
+   "photos 1/3"
+  ],
+  "only-osaka-kyoto-07 Gate Tower Building": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-osaka-kyoto-09 Spa World": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-10 Takoyaki at Aizuya": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-osaka-kyoto-11 Kushikatsu in Shinsekai": [
+   "photos 2/3",
+   "location"
+  ],
+  "only-osaka-kyoto-13 Tenjinbashisuji shopping street": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-osaka-kyoto-14 Dotonbori after dark": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-15 Ura-Namba standing bars": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-osaka-kyoto-16 Umeda Sky Building Floating Garden": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-17 teamLab Botanical Garden Osaka": [
+   "photos 0/3"
+  ],
+  "only-osaka-kyoto-21 Daisen Kofun by balloon": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-22 National Bunraku Theatre": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-24 Kiyomizu-dera": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-25 Sanjusangendo": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-31 Hozugawa river boat": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-34 Ichiwa aburi-mochi": [
+   "photos 0/3"
+  ],
+  "only-osaka-kyoto-37 Pontocho & Kamogawa yuka": [
+   "price"
+  ],
+  "only-osaka-kyoto-43 Nara Park & Todaiji": [
+   "photos 2/3"
+  ],
+  "only-osaka-kyoto-44 Nakatanidou mochi pounding": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-osaka-kyoto-47 Kobe beef in Kobe": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-osaka-kyoto-49 Akashi Kaikyo Bridge tower climb": [
+   "photos 2/3"
+  ],
+  "only-shenzhen-03 Helicopter flight over Dameisha bays": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-shenzhen-04 Happy Valley Shenzhen": [
+   "photos 2/3"
+  ],
+  "only-shenzhen-05 OCT East cable car and Tea Valley": [
+   "photos 1/3"
+  ],
+  "only-shenzhen-06 Xiaomeisha Sea World": [
+   "photos 0/3"
+  ],
+  "only-shenzhen-09 Huaqiangbei electronics markets": [
+   "price"
+  ],
+  "only-shenzhen-10 DJI Flagship Store": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-shenzhen-11 Meituan drone food delivery": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-shenzhen-12 Pony.ai driverless robotaxi": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-shenzhen-13 WeRide driverless robobus": [
+   "photos 0/3"
+  ],
+  "only-shenzhen-14 Talent Park drone light show": [
+   "photos 2/3"
+  ],
+  "only-shenzhen-15 Robot 6S Store": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-shenzhen-16 INNO100 Global Innovation Flagship Store": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-shenzhen-17 Shenzhen Science and Technology Museum": [
+   "photos 2/3"
+  ],
+  "only-shenzhen-19 OCT Loft creative park": [
+   "price"
+  ],
+  "only-shenzhen-20 Futian CBD skyscraper light show": [
+   "photos 0/3"
+  ],
+  "only-shenzhen-21 Immersive theatre on the Ancerville ship": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-shenzhen-22 Sea World Shekou fountain and bars": [
+   "photos 2/3"
+  ],
+  "only-shenzhen-23 Bionic Brew": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-shenzhen-24 Guangming roast pigeon": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-shenzhen-25 Gongming roast goose": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-shenzhen-26 Shajing oysters": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-shenzhen-27 Nanshan lychee picking": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-shenzhen-28 Chaoshan beef hotpot": [
+   "photos 2/3",
+   "location"
+  ],
+  "only-shenzhen-29 Nan'ao dried seafood street": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-shenzhen-30 Dongmen Old Street night food": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-shenzhen-33 Gankeng Hakka Town": [
+   "photos 2/3"
+  ],
+  "only-shenzhen-34 Guanlan Ancient Market and Print Village": [
+   "photos 2/3"
+  ],
+  "only-tokyo-02 Shinjuku Station at rush hour": [
+   "price"
+  ],
+  "only-tokyo-03 Tokyo Metropolitan Govt Building projection mapping": [
+   "photos 2/3"
+  ],
+  "only-tokyo-04 Street go-kart tour": [
+   "photos 2/3",
+   "location"
+  ],
+  "only-tokyo-06 Bandai Namco Cross Store Tokyo gashapon floor": [
+   "photos 1/3"
+  ],
+  "only-tokyo-08 Warner Bros. Studio Tour Tokyo - Making of Harry Potter": [
+   "photos 2/3"
+  ],
+  "only-tokyo-10 teamLab Planets": [
+   "photos 2/3"
+  ],
+  "only-tokyo-12 Nakano Broadway": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-tokyo-13 Super Potato retro games": [
+   "price"
+  ],
+  "only-tokyo-14 Godzilla head at Hotel Gracery": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-tokyo-15 Shinjuku 3D cat billboard": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-tokyo-16 Pokemon Cafe": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-tokyo-17 Make your own fake food sample": [
+   "photos 0/3"
+  ],
+  "only-tokyo-19 Tsukiji Outer Market": [
+   "photos 2/3"
+  ],
+  "only-tokyo-21 Higashi-Ikebukuro Taishoken tsukemen": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-tokyo-22 Sembikiya fruit parlour": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-tokyo-23 Kimuraya anpan": [
+   "price"
+  ],
+  "only-tokyo-24 Chanko nabe in sumo town": [
+   "photos 2/3"
+  ],
+  "only-tokyo-26 Meiji Jingu and its iris garden": [
+   "photos 2/3"
+  ],
+  "only-tokyo-28 Sumo stable morning practice": [
+   "photos 2/3"
+  ],
+  "only-tokyo-29 Edo-Tokyo Museum": [
+   "photos 1/3"
+  ],
+  "only-tokyo-31 Yanaka old town": [
+   "price"
+  ],
+  "only-tokyo-33 Sento with a Mt Fuji mural": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-tokyo-34 Bunkyo Hydrangea Festival at Hakusan Shrine": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-xian-01 Mount Hua Plank Walk (Changkong Zhandao)": [
+   "photos 1/3"
+  ],
+  "only-xian-02 Night hike up Huashan for East Peak sunrise": [
+   "photos 1/3"
+  ],
+  "only-xian-03 Cycle the full Ming city wall loop": [
+   "photos 2/3"
+  ],
+  "only-xian-04 Huashan West Peak cable car": [
+   "photos 2/3"
+  ],
+  "only-xian-06 Hanyangling glass-floored underground museum": [
+   "price"
+  ],
+  "only-xian-08 Qin-Han Civilization Museum": [
+   "photos 0/3"
+  ],
+  "only-xian-09 Forest of Steles (Beilin Museum)": [
+   "photos 2/3"
+  ],
+  "only-xian-10 Great Mosque of Xi'an": [
+   "photos 2/3"
+  ],
+  "only-xian-11 Climb the Big Wild Goose Pagoda": [
+   "photos 2/3"
+  ],
+  "only-xian-14 Banpo Neolithic Village Museum": [
+   "photos 2/3"
+  ],
+  "only-xian-16 Shaanxi Archaeology Museum": [
+   "photos 0/3"
+  ],
+  "only-xian-17 Shadow puppet show at Gao Family Courtyard": [
+   "photos 0/3"
+  ],
+  "only-xian-18 Qinqiang opera at Yisushe theatre": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-xian-19 Bell Tower and Drum Tower": [
+   "photos 1/3"
+  ],
+  "only-xian-20 Chang'an Twelve Hours themed block": [
+   "photos 0/3"
+  ],
+  "only-xian-21 Tang-dynasty hanfu dress-up and photoshoot": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-22 Smash a wine bowl (shuai wan jiu)": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-23 Evening square dancing with locals": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-24 Spot the 'Eight Oddities of Shaanxi'": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-xian-25 White Deer Plain film town (Bailuyuan)": [
+   "photos 2/3"
+  ],
+  "only-xian-26 Biangbiang noodles": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-27 Roujiamo": [
+   "photos 1/3"
+  ],
+  "only-xian-28 Yangrou paomo": [
+   "photos 2/3"
+  ],
+  "only-xian-29 Liangpi cold noodles": [
+   "photos 0/3"
+  ],
+  "only-xian-30 Huanggui chou jiu": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-31 Bingfeng orange soda": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-xian-32 Persimmon cakes (huanggui shibing)": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-33 Jinggao 'mirror cakes'": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-xian-34 Dumpling banquet": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-01 Zhangjiajie Grand Canyon Glass Bridge": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-02 Bungee jump from the Glass Bridge": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-03 Grand Canyon zipline and Sky Strip slide": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-04 Bailong (Hundred Dragons) Elevator": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-05 Qixing Mountain 'Sky Ladder' via ferrata": [
+   "photos 0/3"
+  ],
+  "only-zhangjiajie-06 Tianmen Mountain Cableway": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-07 Tianmen Cave escalators": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-08 Tianmen glass skywalks (Coiling Dragon Cliff)": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-09 Ghost Valley cliff plank road": [
+   "photos 1/3",
+   "price"
+  ],
+  "only-zhangjiajie-10 Maoyan River rafting": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-11 Mengdong River rafting": [
+   "location"
+  ],
+  "only-zhangjiajie-12 Heaven's Gate and the 999 steps": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-13 99 bends of Tongtian Avenue": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-zhangjiajie-14 Hallelujah Mountain (Avatar pillar)": [
+   "photos 0/3"
+  ],
+  "only-zhangjiajie-15 Wulingyuan's sandstone pillar forest": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-17 Golden Whip Stream walk": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-18 Ten-Mile Gallery tram": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-19 Yangjiajie 'Natural Great Wall'": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-20 Huangshi Village viewpoint": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-21 Mihuntai sea of clouds": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-22 First Bridge Under Heaven": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-23 Tianbo Mansion lookout": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-24 Baofeng Lake boat ride": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-28 Tujia Folk Customs Park": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-zhangjiajie-29 Baishou (hand-waving) dance": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-zhangjiajie-30 He Long's former residence": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-zhangjiajie-31 Tianmen Fox Fairy show": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-32 Charming Xiangxi show": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-33 Zhangjiajie Qianguqing (Eternal Love) show": [
+   "photos 1/3"
+  ],
+  "only-zhangjiajie-34 72 Qilou at night": [
+   "photos 2/3",
+   "price"
+  ],
+  "only-zhangjiajie-35 Suoxi River light and drone show": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-36 Xibu Street night snacks": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-zhangjiajie-38 Tujia three-pot (san xia guo)": [
+   "photos 0/3",
+   "location"
+  ],
+  "only-zhangjiajie-39 Tujia vinegared sour fish": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-40 La rou (smoked cured pork)": [
+   "photos 1/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-41 Xue doufu (blood tofu)": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-42 Furong Town rice tofu": [
+   "photos 0/3",
+   "price"
+  ],
+  "only-zhangjiajie-43 Tujia oil tea soup": [
+   "photos 0/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-44 Zhangjiajie vine tea (meicha)": [
+   "photos 2/3",
+   "location",
+   "price"
+  ],
+  "only-zhangjiajie-47 Dehang Miao village": [
+   "photos 2/3"
+  ],
+  "only-zhangjiajie-48 Laosicheng Tusi site": [
+   "photos 0/3"
+  ],
+  "only-zhangjiajie-50 Jiutian Cave": [
+   "photos 0/3",
+   "location"
+  ]
+ },
+ "status": {
+  "only-chengdu-02 Panda keeper volunteer day": [
+   "closed",
+   "The Dujiangyan Panda Base (熊猫乐园) has been closed for renovation since 23 Apr 2026 with no reopening date, and its keeper programme is suspended. Wolong Shenshup"
+  ],
+  "only-chengdu-05 Tianfu Panda Tower (Sichuan TV Tower)": [
+   "closed",
+   "Sightseeing at the tower was suspended from 30 Dec 2022 for an upgrade (Baidu Baike); Ctrip shows it as paused with no resume date and 2026 travel pages show it"
+  ],
+  "only-osaka-kyoto-28 Gion Corner": [
+   "moved",
+   "Still running but in a new venue: the Gion Kobu Kaburenjo Small Theatre (since spring 2023, next to Hanamikoji), not the old Yasaka Hall. Two shows daily at 18:"
+  ],
+  "only-osaka-kyoto-32 Mimurotoji hydrangeas": [
+   "seasonal",
+   "Hydrangea garden opens each year around 31 May to early July (2026: 31 May-5 Jul, 8:30-15:10 last entry); 2027 dates and ticket rules are not out yet but 19-21 "
+  ],
+  "only-osaka-kyoto-33 Kibune kawadoko & flowing noodles": [
+   "seasonal",
+   "Kawadoko platforms run about May to late Sept/mid Oct, so 19-21 Jun is in season. Hirobun serves nagashi somen at 2,000 yen per person; flowing-noodle booking p"
+  ],
+  "only-osaka-kyoto-37 Pontocho & Kamogawa yuka": [
+   "seasonal",
+   "Noryo-yuka decks run from 1 May (some to 15 or 31 Oct), so 19–21 Jun 2027 is in season; June is also the rainy season"
+  ],
+  "only-shenzhen-27 Nanshan lychee picking": [
+   "seasonal",
+   "Season runs mid-June to early July by variety (feizixiao early June, guiwei mid-June, nuomici late June). 2025 report: Xili Orchard to 30 Jun, Lishan to 28 Jun,"
+  ],
+  "only-tokyo-10 teamLab Planets": [
+   "seasonal",
+   "runs to the end of 2027 (official term 7 Jul 2018 - end of 2027), so June 2027 is fine. A few one-off closure days a year (e.g. 14 Jan and 4 Feb 2027)."
+  ],
+  "only-tokyo-34 Bunkyo Hydrangea Festival at Hakusan Shrine": [
+   "seasonal",
+   "2026 edition ran 6–14 Jun (2025: 7–15 Jun); 2027 dates not announced. Both recent runs ended on the second Sunday of June, which points to about 5–13 Jun 2027, "
+  ],
+  "only-zhangjiajie-06 Tianmen Mountain Cableway": [
+   "closed",
+   "The main 7.5 km cableway is closed: since 13 Oct 2026 all main cableway service is suspended for rebuilding; no reopening date is published and lower-station wo"
+  ],
+  "only-zhangjiajie-10 Maoyan River rafting": [
+   "seasonal",
+   "Season about 18 Mar – 31 Oct, 08:00–15:30 (dahepiao 2024), so late June is in season; may close after heavy rain or high water (no source states a rule). Day tr"
+  ],
+  "only-zhangjiajie-11 Mengdong River rafting": [
+   "seasonal",
+   "Season about 28 Apr – 30 Nov, 08:00–15:30 (dahepiao 2024), so late June is in season. Water level in rainy June not covered by any source. Day tours depart Zhan"
+  ],
+  "only-zhangjiajie-31 Tianmen Fox Fairy show": [
+   "seasonal",
+   "Runs mid-March to mid-December (winter break Jan–Feb); late June falls inside the season, but the 2027 season is not announced. Daily 20:20; cancelled and refun"
+  ]
+ },
+ "date_conflict": {
+  "only-chengdu-02 Panda keeper volunteer day": "The Dujiangyan Panda Base (熊猫乐园) has been closed for renovation since 23 Apr 2026 with no reopening date, and its keeper programme is suspended. Wolong Shenshup",
+  "only-chengdu-05 Tianfu Panda Tower (Sichuan TV Tower)": "Sightseeing at the tower was suspended from 30 Dec 2022 for an upgrade (Baidu Baike); Ctrip shows it as paused with no resume date and 2026 travel pages show it",
+  "only-tokyo-34 Bunkyo Hydrangea Festival at Hakusan Shrine": "2026 edition ran 6–14 Jun (2025: 7–15 Jun); 2027 dates not announced. Both recent runs ended on the second Sunday of June, which points to about 5–13 Jun 2027, "
+ },
+ "verifier_counts": {
+  "location:confirmed": 213,
+  "location:corrected": 30,
+  "location:rejected": 26,
+  "photos:confirmed": 71,
+  "photos:corrected": 124,
+  "photos:pending": 13,
+  "photos:rejected": 61,
+  "price:confirmed": 165,
+  "price:corrected": 44,
+  "price:rejected": 60,
+  "status:confirmed": 244,
+  "status:corrected": 12,
+  "status:rejected": 13
+ },
+ "photos": {
+  "confirmed": 458,
+  "rejected": 185
+ },
+ "notable": {
+  "only-chengdu-03 New Century Global Center": "Price corrected from null to free: China Discovery lists \"Tickets: Free\" and \"Opening Hours: 10:00 - 22:00\"; other guides agree on free mall entry and 10:00-22:00, so hours were also firmed up. Coordinates reverse-geocod",
+  "only-chengdu-15 Mahjong & gaiwan tea in People's Park": "Price corrected from 20-30 to 18-35: Cities Insider (Feb 2026) lists Heming basic jasmine tea 18-25 and mahjong tables 10-20 per hour; Chinavigators (Apr 2026) lists 20-35 a pot and free park entry. Coordinates inside Pe",
+  "only-chengdu-16 People's Park matchmaking corner": "Price corrected from null to free (Chinavigators, Apr 2026, and Hello China Trip: free park entry). Weekend gathering near the north entrance confirmed by Chinavigators; Sun 4 Jul fits, so date_conflict false is right. C",
+  "only-chengdu-17 Sichuan opera face-changing at Shufeng Yayun": "Location source corrected: way/3064554 returns 404; the theatre is OSM way 306455473 (蜀风雅韵, 汉廊), whose centroid equals the stored coordinates (WGS-84). Price confirmed by Trip.com (CNY 148 on the day captured). Show time",
+  "only-chengdu-18 Long-spout kettle tea performance": "No photos (none found by verifier). Location: coordinates are OSM node 2823785815 (鹤鸣茶社), reverse geocode matches. Price corrected from 18-58 to 3-35 CNY: 58 had a single travel-guide source; cbgc (14 Aug 2025) gives 3 C",
+  "only-chengdu-24 Sichuan Cuisine Museum": "Photo rejected (doubanjiang packaging, not the museum). Location inside OSM way 1046859197 (成都川菜博物馆); address No. 8 Ronghua North Lane confirmed by dahepiao (Apr 2025). Price min corrected 60 -> 58.5 CNY (dahepiao 2025 t",
+  "only-chengdu-26 Spicy rabbit heads": "Photos both rabbit heads in Chengdu (tags/description). Location null is correct for a citywide food. Price corrected 12-20 -> 18-20 CNY: cbgc (May 2023) reports 18 CNY a head at two Chengdu shops; the 12 lower bound had",
+  "only-chengdu-33 Leshan bobo chicken & Qiaojiao beef": "Researcher's two photos are from a Zhengzhou branch: rejected. Price source (au.trip.com) returns 404; corrected 30-50 -> 36-54 CNY per person from Ctrip's Leshan restaurant list. Location null is acceptable (no venue ch",
+  "only-chongqing-03 Yangtze River Cableway": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Photo 2 rejected (bridge only); added a viewed Commons photo of the south station. Lo",
+  "only-chongqing-13 Huangjueping Graffiti Street": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. Two of three photos rejected; only the panoramio street view remains. Location correc",
+  "only-chongqing-17 Chongqing xiaomian breakfast": "Mechanical-check failures were HTTP 429 rate limits, not broken files; each photo was fetched via Commons Special:FilePath and viewed. All three show distinct Chongqing noodle bowls (Commons 'Chongqing noodles'). Price c",
+  "only-chongqing-20 Mao xue wang": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected. Location ",
+  "only-chongqing-24 Chen Mahua twisted dough": "No photos to check. Location corrected: the old point (29.578238, 106.450666) is the Ciqikou subdistrict office on Guosheng Avenue (OSM reverse), about 560 m south-east of the old town, not a GCJ-02 shift but the wrong f",
+  "only-chongqing-25 Ciqikou Ancient Town": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Both photos show Ciqikou (s",
+  "only-chongqing-32 Chongqing 1949 show": "No photos to check. Location: OSM reverse at the point returns 'Chongqing 1949 Grand Theater, Yangshuang Road'; KKday gives 999 Jinbizheng Street and Dahepiao '杨双路磁器口古镇景区内': same site. Price corrected from 209-289 to 179",
+  "only-chongqing-33 Impression Wulong": "No photos to check. Location null as found (theatre point not found). Price corrected from null to 200-800 CNY: Dahepiao's 2025 page lists A/B/C 200, 300, VIP 550, presidential 800 and a group price from 200; a second Da",
+  "only-chongqing-34 Jiefangbei Monument": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected; only two ",
+  "only-osaka-kyoto-02 Edge the Harukas": "Photos: all three viewed (building at night with Commons GPS at Harukas; the EDGE catwalk on the roof; view over Tennoji Park from Harukas); check failures were Wikimedia 429s. Location: OSM reverse = Abeno Harukas Dinin",
+  "only-osaka-kyoto-11 Kushikatsu in Shinsekai": "Photos: the \"Kushikatsu Daruma\" Flickr photo has no place and Daruma has many branches, rejected; the other two are titled \"KUSHIKATSU @ Shinsekai\" and \"Kushikatsu - Shinsekai\", kept as food views. Location: address 2-3-",
+  "only-osaka-kyoto-17 teamLab Botanical Garden Osaka": "Photos: none supplied; none found (Commons API rate-limited, nothing usable in Openverse). Location: OSM reverse = Ichimonji bridge, Nagai Park, i.e. inside Nagai Botanical Garden, matching the address. PRICE CORRECTED: ",
+  "only-osaka-kyoto-19 Shitennoji Temple": "Price was null; corrected from the official admission page (shitennoji.or.jp/admission.html): central precinct 500, garden 300, treasure house 500 (adults). Hours corrected from null: 8:30-16:30 Apr-Sep, 8:00-17:00 on th",
+  "only-osaka-kyoto-22 National Bunraku Theatre": "Price corrected from 4,000-7,000 (a general range from japan-guide) to 4,200 flat: the June 2026 appreciation class press release (PR TIMES, Japan Arts Council) gives general 4,200 / student 1,600, all seats one price. S",
+  "only-osaka-kyoto-29 Saihoji moss temple": "Official FAQ (intosaihoji.com/en/faq) re-read: reservation at least 1 day ahead, card payment in advance, max 2 per booking, no groups of 5+, aged 13+ only (added to the status note), no garden-only visits; it gives no f",
+  "only-osaka-kyoto-31 Hozugawa river boat": "Adult 6,000 / child 4,500 confirmed by a 2026 VELTRA listing (second source to gltjp). Schedule corrected from kyoto.travel (2026 season): 7 weekday boats 10 Mar-7 Dec, 4 boats 8 Dec-9 Mar (record said winter from 13 Dec",
+  "only-osaka-kyoto-34 Ichiwa aburi-mochi": "Both photos rejected: they show the shrine, not the shop; no Ichiwa photo could be confirmed, so none remain. Price corrected 500 -> 600 per serving (tax incl.) from macaroni (updated 2023), aumo (updated Jul 2026) and 4",
+  "only-osaka-kyoto-41 Otagi Nenbutsu-ji": "Price corrected 400 -> 1,000 yen: the temple's own site (otagiji.com visit-en and visit-jp) says 1,000 yen, under 10 free, and rurubu agrees; the Sagano tourism page (400 yen, no days off) is outdated. Hours corrected to",
+  "only-osaka-kyoto-45 Horyuji Temple": "Price corrected to 2,000 yen (official Horyuji visit page, fees revised 1 Mar 2025; 1,500 yen was the old fee), cash only. Address corrected to the official 1-1 Horyuji-sannai. Hours 08:00-17:00 (22 Feb-3 Nov) confirmed ",
+  "only-osaka-kyoto-46 Himeji Castle": "Official site confirms 2,500 yen adults 18+ (1,000 Himeji residents), 2,600 yen with Kokoen, under 18 free, 09:00-17:00 (entry 16:00), closed 29-30 Dec; it lists no summer hours. Address completed with street number and ",
+  "only-osaka-kyoto-48 Arima Onsen": "Price corrected: the official English page gives Kin no Yu 650 yen weekdays / 800 yen weekends and holidays, and the 2-spa ticket is 1,200 yen, not 850. Address street number 833 added from the same official page. Closur",
+  "only-osaka-kyoto-49 Akashi Kaikyo Bridge tower climb": "Location corrected: the old pin sat on the expressway about 470 m from the meeting point; tours meet at the Bridge Exhibition Center (JAF Mate, TANOSU), so the pin is now the OSM museum polygon (way 691204174) with its a",
+  "only-shenzhen-02 Bay Glory Ferris wheel": "Photos: 3 original photos viewed (one series): mascot statues and a price board rejected; cafe-window view of the wheel kept. Added two Commons photos the verifier viewed (exterior 2022, cabin). Location: OSM way 9141754",
+  "only-shenzhen-05 OCT East cable car and Tea Valley": "Photo: Commons description says taken from the OCT East cable cars; shows the cable and a pylon over the park. Location: OSM reverse at the point = \"OCT East Knight Valley\" theme park, WGS-84 (area point, not the cable c",
+  "only-shenzhen-06 Xiaomeisha Sea World": "No photos to check. Location: record point reverse-geocodes to the MGM Shenzhen hotel; OSM has Xiaomeisha Ocean World as relation 13353284 at 22.606507,114.326518 (about 300 m east). Coordinates and map links replaced (A",
+  "only-shenzhen-07 Window of the World": "Photos: all three viewed; Flickr titles name Window of the World; captions tidied. Location: OSM park way 236402460 centre 22.5375,113.9686; record point is inside the park near the entrance (~180 m), WGS-84. Price: bend",
+  "only-shenzhen-09 Huaqiangbei electronics markets": "Photos: walking street, market interior panorama and cable stall all viewed and match (Commons / Flickr titles name Huaqiangbei). Location: OSM SEG Plaza (way 64896107) at 22.54397,114.082345, 1002 Huaqiang North Road, m",
+  "only-shenzhen-10 DJI Flagship Store": "Photo rejected (see reason). Location: record point was the OCT Harbour bus stop; OSM node 5305182201 \"DJI\" at 狂欢广场, OCT Harbour, 22.52488,113.987006 (~600 m away) used instead; map links rebuilt with research_tool.py. N",
+  "only-shenzhen-13 WeRide driverless robobus": "No photos to check. Location: OSM Luohu Checkpoint (way 189787553) 22.531076,114.113307 -> matches record point (WGS-84); exact stop unknown. Price: Shenzhen News (sznews, 26 Aug 2025) and Shenzhen Daily say rides are fr",
+  "only-shenzhen-15 Robot 6S Store": "No photos to check. Location: OSM reverse = Block G, Star River WORLD (way 1190193570), Bantian, matches the park-level point (WGS-84); door not confirmed. Price null (no admission source). Status: confirmed open with Ja",
+  "only-shenzhen-20 Futian CBD skyscraper light show": "Photos: none, still none. Location: coordinates equal the OSM Civic Center relation 10837975 centroid (WGS-84); source_url switched from the sz.gov.cn page (unreachable in checks) to OSM; station corrected to Civic Cente",
+  "only-shenzhen-21 Immersive theatre on the Ancerville ship": "Photos: all three rejected (ship hidden by refit hoarding or not in frame); added two Commons photos clearly showing the Minghua (2017, 2018; exterior, before the 2025 refit). Location: reverse geocode gives Cruise Inn, ",
+  "only-tokyo-04 Street go-kart tour": "Photos: both show the street karts on a Tokyo street (Shibuya); the 2nd failed the mechanical check only by a 429 rate limit and loads at 1280x852. Location: no single address is correct (several operators); left null. P",
+  "only-tokyo-06 Bandai Namco Cross Store Tokyo gashapon floor": "Photos: the researcher's only photo is Yodobashi Camera Shinjuku (rejected). Added one photo the verifier viewed: the Cross Store entrance sign and doorway (Flickr, CC BY-NC-SA 2.0 - non-commercial licence; Openverse lis",
+  "only-tokyo-07 Tokyo DisneySea": "Photos: Mount Prometheus (Flickr description confirms TDS), Frozen Kingdom and Rapunzel's tower in Fantasy Springs all confirmed; the two Commons photos failed only by a 429 rate limit and load at 1280x853. Location: rev",
+  "only-tokyo-08 Warner Bros. Studio Tour Tokyo - Making of Harry Potter": "Photos: Hogwarts Express and Ministry of Magic set confirmed; the placard close-up rejected. The Hogwarts Express set looks the same as in London, so the Tokyo attribution rests on the Commons file title. Location: stree",
+  "only-tokyo-09 teamLab Borderless": "Photos: all 3 confirmed as Borderless Azabudai (Commons file title; Flickr titles '#teamlab borderless TOKYO Azabudai Hills'); the Commons one failed only by a 429. Location: address_en corrected from '5-9 Toranomon' (th",
+  "only-tokyo-22 Sembikiya fruit parlour": "Photos: 0 confirmed (千疋屋総本店 sign, Nihonbashi main store, July 2026); 1 and 2 rejected (branch unknown). mechanical check 'bad' was HTTP 429 (rate limit), not a broken file; re-downloaded via Commons Special:FilePath and ",
+  "only-tokyo-24 Chanko nabe in sumo town": "Photos: 0 rejected; 1 and 2 confirmed by Flickr titles (\"chanko, chanko kirishima, ryogoku\" and \"sumo croquette at chanko kirishima\"). 0 had a 429 mechanical failure. Location: point is JR Ryogoku Station (reverse geocod",
+  "only-tokyo-27 Kabuki-za single-act ticket": "Photos: 0 Kabuki-za facade; 1 Kabukiza Tower roof garden (part of the complex, not the auditorium); 2 earphone-guide rental at Kabuki-za (Commons category). All had 429 mechanical failures only. Location: reverse geocode",
+  "only-xian-05 Terracotta Army": "Price corrected 120-150 -> 120: the museum's Jan 2026 notice (via Guangming Daily) sets the student half price at 60; the old price source (travelchinaguide booking page) returns 404 and was removed. Location: matches Wi",
+  "only-xian-08 Qin-Han Civilization Museum": "Photos: none supplied, none added. Location corrected null -> OSM way 798337827 'Qin Han Museum of the Shaanxi History Museum' (34.408045, 108.859529, WGS-84); reverse geocode gives Lanchi 3rd Road, matching the address.",
+  "only-xian-09 Forest of Steles (Beilin Museum)": "Price corrected 60 -> 85: the museum's notice (Guangming Daily, 7 May 2025) sets a flat 85 from 12 May 2025 for two years; Wikivoyage's 60/50 seasonal price is outdated. Hours corrected to 09:00-18:30 (last check 17:00) ",
+  "only-xian-11 Climb the Big Wild Goose Pagoda": "Location corrected: the Wikivoyage point (34.218248, 108.961963) is about 290 m SE of the pagoda on Cien Road; replaced with Wikidata Q1047061 (34.219769, 108.959335), which agrees with OSM way 92223044 within 5 m. Price",
+  "only-xian-12 Small Wild Goose Pagoda & Xi'an Museum": "Coordinates are right (Wikidata Q1194818 and OSM way 1284311674 match exactly) but the cited source was wrong: Wikivoyage has no coordinates for this listing; source_url changed to Wikidata. Tuesday closure confirmed by ",
+  "only-xian-14 Banpo Neolithic Village Museum": "Location: coordinates confirmed (87 m from Wikivoyage's point, reverse geocode Banpo Road); address corrected to 155 Banpo Road and nearest station added (Banpo, Line 1) from Wikivoyage. Price range 55-65 confirmed by Ct",
+  "only-xian-15 Huaqing Palace and Xi'an Incident site": "Price corrected 120-150 -> 120: 150/155 is the ticket + Lishan cable car combo (Dahepiao May 2025). Location: coordinates confirmed (inside OSM way 88216827, 165 m from Wikivoyage's point); address 38 Huaqing Road and st",
+  "only-xian-16 Shaanxi Archaeology Museum": "Status corrected unknown -> open, closed Wednesdays (smzdm 2023 visit report + ticket sites); Tue 6 Jul works, so no date conflict. Price: free confirmed by a second source. Location: Wikidata Q140545071 is 15 m away; re",
+  "only-xian-17 Shadow puppet show at Gao Family Courtyard": "Photos: all three rejected (19th-century puppets in the Lin Liu-Hsin Museum, Taipei). Location: coordinates are right but Wikivoyage, the cited source, has no coordinates for this listing; they match Wikidata Q16077960 (",
+  "only-xian-18 Qinqiang opera at Yisushe theatre": "Photos: theatre frontage confirmed; the 2009 'YisuQing' stage shot rejected (venue not stated). Location: OSM reverse geocode of 34.263065,108.944315 returns 易俗社剧场 on West 1st Road, and the 2014 Commons photo GPS (34.263",
+  "only-xian-20 Chang'an Twelve Hours themed block": "Price confirmed by Qunar ticketing (adult from 68, child/student from 38), independent of Dahepiao. Status: Qunar still sells tickets (Dec 2026 fetch), so open; hours not shown there. Location: reverse geocode of 34.2134",
+  "only-xian-25 White Deer Plain film town (Bailuyuan)": "Price corrected from 68-68 to 68-180: intotravelchina (2025 content) gives 180 peak-season gate price, 120 off-season, 260 combo; a 2017 government page says entry free with shows extra; Dahepiao 2025 sells a 138 combo i",
+  "only-xian-34 Dumpling banquet": "Address conflict resolved: Travel China Guide (updated 8 Dec 2026) lists three branches; the Bell Tower one is 3 West Street on Zhonggulou Square, Lianhu District, and 74 Youyi West Rd is the Small Wild Goose Pagoda bran",
+  "only-zhangjiajie-02 Bungee jump from the Glass Bridge": "Photos viewed: 0 and 1 show the bridge (none shows the jump); 2 could not be viewed (HTTP 429 on 9 tries) and stays unverified. Price corrected from 598-2,998 to 2,998 (first jump): chinahighlights (updated Mar 2026) lis",
+  "only-zhangjiajie-05 Qixing Mountain 'Sky Ladder' via ferrata": "No photos supplied; none added. Price corrected from 580-780 to 780: 580 was the 2024 trial price; Qunar and a Toutiao report of the formal opening both give 780. Status: China Daily articles of 10 Apr 2026 and 3 Jun 202",
+  "only-zhangjiajie-06 Tianmen Mountain Cableway": "Photos viewed: 1 (ropes up the cliffs) and 2 (Heaven's Gate with a cabin on the line) show the cableway; 0 is a forest hillside with no identifiable cableway, rejected. Status 'closed' confirmed by the park notice: Tianm",
+  "only-zhangjiajie-09 Ghost Valley cliff plank road": "Photo viewed: plank walkway built along the cliff, matches the Commons description of the Guiguzi plank road (PD-self). Only one photo. Location corrected: the old point was the park polygon centre and reverse-geocodes t",
+  "only-zhangjiajie-13 99 bends of Tongtian Avenue": "Photo viewed: it does show the bends, but it is a watermarked Bing wallpaper (licence not credible), rejected; no replacement found by the verifier. Status 'unknown' is right: the notice suspends Lines A and B (which use",
+  "only-zhangjiajie-33 Zhangjiajie Qianguqing (Eternal Love) show": "Added one photo found and viewed by the verifier (entrance gate with the 张家界千古情景区 name). Location: OSM way 1355314668 (张家界千古情景区, theme park), point within the polygon; reverse geocode = 张家界千古情景区, Wuling Road; Commons pho",
+  "only-zhangjiajie-37 Furong Town night show and lit waterfall": "Photos: all 3 viewed (the mechanical check failures were Wikimedia 429 rate limits, not broken files). 1 = Furong lit cliff houses beside the falls at night; 2 = open-air theatre in Furong (Commons: \"Open air theatre, Fu",
+  "only-zhangjiajie-39 Tujia vinegared sour fish": "Photo rejected (generic fried small fish, not identifiable as sour fish). Location null correct (dish). Price null: no source found by verifier either. Status corrected unknown -> open: the Qunar Zhangjiajie Tujia food g",
+  "only-zhangjiajie-41 Xue doufu (blood tofu)": "No photos supplied or found. Location null correct (dish). Price null: none found. Status corrected unknown -> open: the Qunar Zhangjiajie Tujia food guide lists 血豆腐 as a Tujia speciality (pork blood mixed with tofu and ",
+  "only-zhangjiajie-44 Zhangjiajie vine tea (meicha)": "Photos: 1 (vine plant) and 3 (dried frosted meicha, the product) accepted as showing the product; 2 rejected (generic cup of tea). None shot in Zhangjiajie. Location null correct. Price null: verifier found no current pe",
+  "only-zhangjiajie-45 Fenghuang Ancient Town": "Photos: all 3 viewed and show Fenghuang (Commons category Fenghuang Ancient Town for 1 and 2; Flickr 3 is titled \"Night Settles In Feung Huang\", NC licence). Location: 27.950864,109.599783 reverse-geocodes inside Fenghua",
+  "only-zhangjiajie-46 Aizhai Bridge and cliff glass walkway": "Photos: all 3 viewed, all Commons category \"Aizhai Bridge\"; caption of 2 corrected (view of the deck from the east end, not along it). Location: 28.333305,109.5968 reverse-geocodes to Aizhai Bridge (OSM); en.wikipedia 28",
+  "only-zhangjiajie-48 Laosicheng Tusi site": "No photos supplied; verifier found none on Commons (Wikidata's image for Laosicheng is actually the Furong panorama, so not usable). Location: 28.99797,109.969396 reverse-geocodes to the Laosicheng village museum (OSM); ",
+  "only-zhangjiajie-50 Jiutian Cave": "No photos supplied; none found. Location: coordinates null; verifier OSM search found no Jiutian Cave in Sangzhi (only an unrelated 九天洞 in Shandong) and no Wikidata item, so it stays null; the address (Shuidong Village, "
+ },
+ "batches_verified": [
+  "only-chengdu-1",
+  "only-chengdu-2",
+  "only-chongqing-1",
+  "only-chongqing-2",
+  "only-osaka-kyoto-1",
+  "only-osaka-kyoto-2",
+  "only-osaka-kyoto-3",
+  "only-shenzhen-1",
+  "only-shenzhen-2",
+  "only-tokyo-1",
+  "only-tokyo-2",
+  "only-xian-1",
+  "only-xian-2",
+  "only-zhangjiajie-1",
+  "only-zhangjiajie-2",
+  "only-zhangjiajie-3"
+ ],
+ "batches_researched_not_verified": [
+  "only-beijing-1",
+  "only-beijing-2",
+  "only-chengdu-3",
+  "only-chongqing-3",
+  "only-shenzhen-3",
+  "only-tokyo-3",
+  "only-xian-3",
+  "sh240-shanghai-1",
+  "sh240-shanghai-2",
+  "sh240-shanghai-3"
+ ]
+}

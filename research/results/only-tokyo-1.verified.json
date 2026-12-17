@@ -1,0 +1,1731 @@
+[
+ {
+  "id": "only-tokyo-01",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Record & thrill",
+  "name": "Tokyo Skytree",
+  "name_local": "東京スカイツリー",
+  "why": "At 634 m it's the world's tallest tower (Guinness), with a glass-floored deck at 450 m.",
+  "tip": "Buy timed tickets online; go at dusk for day-to-night views. Cloud is common in June.",
+  "status": "open",
+  "status_note": "open daily; no closed day found. Fine on all of Tue 15 - Sat 19 Jun. Hours and tickets for June 2027 are not published yet.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1-1-2 Oshiage, Sumida-ku, Tokyo 131-0045",
+   "address_local": "東京都墨田区押上1-1-2",
+   "lat": 35.710054,
+   "lng": 139.810714,
+   "datum": "WGS-84",
+   "nearest_station": "Tokyo Skytree Station (Tobu Skytree Line) / Oshiage Station (Skytree)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.710054,139.810714",
+   "amap_url": null,
+   "source_url": "https://en.tokyo-skytree.jp/ticket/"
+  },
+  "price": {
+   "min": 1800,
+   "max": 3000,
+   "currency": "JPY",
+   "unit": "per adult (15+), online",
+   "usd_approx": "11.1–18.5",
+   "cop_approx": "39,100–65,200",
+   "fx_date": "2026-12-16",
+   "covers": "Tembo Deck (350 m, glass floor) from 1,800 online (+500 at the counter or ticket machine); Tembo Galleria (450 m) +1,400 on top; combo from 3,000. Price depends on the visit day.",
+   "source_url": "https://en.tokyo-skytree.jp/ticket/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "usually 10:00-22:00 weekdays, 9:00-22:00 weekends/holidays; last entry about 1 h before closing (secondary sources; official calendar is dynamic)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "dated tickets online at en.tokyo-skytree.jp (recommended), or at the 4th-floor counter",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Oshiage / Skytree Town",
+  "best_time": [
+   "dusk"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Tallest tower in the world (634 m) with a glass floor",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Tokyo_Skytree_2014_%E2%85%A2.jpg/1280px-Tokyo_Skytree_2014_%E2%85%A2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg",
+    "author": "Kakidai",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Tokyo Skytree seen from the ground",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/53081521903_95ae5d6819_b.jpg",
+    "source_page": "https://www.flickr.com/photos/31029865@N06/53081521903",
+    "author": "Dick Thomas Johnson",
+    "licence": "CC BY 2.0",
+    "caption": "View over Asakusa and the Sumida River from the Tembo Galleria (Flickr title: Tokyo Skytree: Tembo Galleria)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Tokyo_Skytree_Night_View.jpg/1280px-Tokyo_Skytree_Night_View.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=111386771",
+    "author": "Kaydee H",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Skytree lit up at night",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   }
+  ],
+  "sources": [
+   "https://en.tokyo-skytree.jp/ticket/",
+   "https://www.gotokyo.org/en/spot/6/index.html",
+   "https://tokyocheapo.com/entertainment/sightseeing/tokyo-skytree/"
+  ],
+  "missing": [
+   "hours: official calendar is JavaScript-only; hours from secondary sources, which disagree (8:00 / 9:00 / 10:00 opening)",
+   "price: June 2027 price for the chosen day not published; the catalogue figure (weekday advance 2,100) is older than the official \"from 1,800\""
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all 3 show the Skytree; photo 2 is the view from the Galleria, not the walkway itself, so the caption was corrected. Photo 3 'failed' the mechanical check only because Wikimedia rate-limited it (429); it loads at 1280 px. Location: reverse geocode gives 1-2 Oshiage, Sumida, 131-0045, matching the address. Price: official ticket page (en.tokyo-skytree.jp/ticket, read 16 Dec 2026) says Tembo Deck from 1,800, combo from 3,000, +500 at the counter; Tokyo Cheapo also gives 'from 1,800' online. Other guides list 2,100-2,300 deck and 3,100-3,400 combo on some dates, so 3,000 is the cheapest combo, not a ceiling. Status: open daily, tickets on sale on the official site; date_conflict false re-checked (no closed day)."
+  }
+ },
+ {
+  "id": "only-tokyo-02",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Record & thrill",
+  "name": "Shinjuku Station at rush hour",
+  "name_local": "新宿駅",
+  "why": "Guinness lists it as the world's busiest railway station, with millions passing through daily.",
+  "tip": "Watch the JR concourses 8-9am; avoid riding with big luggage at peak times.",
+  "status": "open",
+  "status_note": "a public station, always running. Rush hour is Tue-Fri mornings (you are there Tue 15 - Fri 18 Jun); Sat 19 is quieter.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shinjuku Station (JR), Shinjuku 3-chome, Shinjuku, Tokyo 160-0022",
+   "address_local": "東京都新宿区新宿3丁目 JR新宿駅",
+   "lat": 35.690262,
+   "lng": 139.700514,
+   "datum": "WGS-84",
+   "nearest_station": "Shinjuku Station (JR, Metro, Toei, Odakyu, Keio)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.690262,139.700514",
+   "amap_url": null,
+   "source_url": "https://www.openstreetmap.org/node/2389061844"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none; it is a station",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shinjuku",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "World record busiest station: about 2.7 million people a day",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/3870/15028055528_681ab08172_b.jpg",
+    "source_page": "https://www.flickr.com/photos/31029865@N06/15028055528",
+    "author": "Dick Thomas Johnson",
+    "licence": "CC BY 2.0",
+    "caption": "Shinjuku Station",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/687/23386906129_42dd770fa9_b.jpg",
+    "source_page": "https://www.flickr.com/photos/61013352@N07/23386906129",
+    "author": "Luxbao",
+    "licence": "public domain",
+    "caption": "Crowds outside the south exit (Lumine 2) of Shinjuku Station, evening",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Shinjuku_Station_Tokyo_2015.jpg/1280px-Shinjuku_Station_Tokyo_2015.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=45349772",
+    "author": "Ekrem Canli",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Shinjuku Station, 2015",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   }
+  ],
+  "sources": [
+   "https://www.guinnessworldrecords.com/world-records/Busiest-Station",
+   "https://www.nippon.com/en/articles/-/17339",
+   "https://www.openstreetmap.org/node/2389061844"
+  ],
+  "missing": [
+   "price: none (a station; no source for a fee)",
+   "hours: not applicable; no source for a specific rush-hour window",
+   "Guinness lists about 2.7 million a day (2022); older figures of 3.5 million+ exist, so the daily number is uncertain",
+   "address: area-level only (OSM), no exit-level source",
+   "photos: none of the three is a clear rush-hour crowd shot"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all 3 are Shinjuku Station (JR concourse signs for the Chuo/Keio lines and platforms 1-6; south exit with Lumine 2). Photo 2 is outside, not inside, so its caption and view were corrected and views re-ordered. Photo 3 failed the mechanical check only by a 429 rate limit; it loads at 1280x960. Location: reverse geocode returns JR Shinjuku Station, Shinjuku 3, 160-0022. Price: none (public station) - correct as null. Status: operating station; date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-03",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Record & thrill",
+  "name": "Tokyo Metropolitan Govt Building projection mapping",
+  "name_local": "東京都庁 展望室とプロジェクションマッピング",
+  "why": "Guinness record for the largest permanent projection-mapped building facade; free nightly shows.",
+  "tip": "Shows run evenings from about 7:30pm; check the timetable. Free observatory upstairs.",
+  "status": "open",
+  "status_note": "projection mapping \"TOKYO Night & Light\" runs daily except in stormy weather; May-Aug times 19:30, 20:00, 20:30, 21:30. The South Observatory is closed the 1st and 3rd Tuesday, so it is closed Tue 15 Jun 2027 (North is open then; North closes the 2nd and 4th Monday). Observatory sources date from 2023-24: recheck.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tokyo Metropolitan Government Building No.1, 2-8-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
+   "address_local": "東京都新宿区西新宿2-8-1 東京都庁舎",
+   "lat": 35.68951,
+   "lng": 139.69171,
+   "datum": "WGS-84",
+   "nearest_station": "Tochomae Station (Toei Oedo Line, direct link); Nishi-Shinjuku (Marunouchi Line) or JR Shinjuku west exit about 10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.68951,139.69171",
+   "amap_url": null,
+   "source_url": "https://www.wikidata.org/wiki/Q111973"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "JPY",
+   "unit": "observatory",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Observatory admission is free (TMG page, via search result). The projection mapping is watched from the plaza; the organiser page states no fee.",
+   "source_url": "https://www.yokoso.metro.tokyo.lg.jp/en/tenbou/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "projection mapping May-Aug: 19:30, 20:00, 20:30, 21:30 (organiser site); observatories open 9:30, North admission to 17:00 (TMG congestion page), South to about 22:00 with last entry 30 min before (gotokyo, July 2026)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none; observatory entry is free with a bag check",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nishi-Shinjuku",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Free skyline deck plus a nightly projection show on the facade",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/2024_Tokyo_Metropolitan_Government_Building_No.1.jpg/1280px-2024_Tokyo_Metropolitan_Government_Building_No.1.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=156219643",
+    "author": "Kakidai",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tokyo Metropolitan Government Building No.1",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://live.staticflickr.com/8623/15940136497_903013a537_b.jpg",
+    "source_page": "https://www.flickr.com/photos/53903864@N00/15940136497",
+    "author": "Manish Prabhune",
+    "licence": "CC BY 2.0",
+    "caption": "Night view from the Tokyo Metropolitan Government observatory (Flickr title: TMG Building Observatory, North Tower)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/From_Tokyo_Metropolitan_Government_Building_night.jpg/1280px-From_Tokyo_Metropolitan_Government_Building_night.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=106788282",
+    "author": "雑用部",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Night view from the building",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "generic night skyline; nothing in the image identifies the TMG building (only the file name does), and it repeats the 'night view from the observatory' role of photo 2"
+   }
+  ],
+  "sources": [
+   "https://tokyoprojectionmappingproject.jp/en",
+   "https://www.yokoso.metro.tokyo.lg.jp/en/tenbou/",
+   "https://www.english.metro.tokyo.lg.jp/w/000-101-000608",
+   "https://www.wikidata.org/wiki/Q111973"
+  ],
+  "missing": [
+   "photos: no open-licensed photo of the projection show itself found",
+   "hours: observatory hours come from a search snippet of the official page (2023-24); an older listing says to 23:00",
+   "price: the organiser page does not state admission for the mapping show",
+   "photos: one rejected (generic skyline); no open photo of the projection show found"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: building and observatory view confirmed; the generic night skyline rejected. Location: reverse geocode lands inside TMG No.1 (Nishi-Shinjuku 2, 163-8001). Price: free confirmed by gotokyo.org (en/tourists/info/observatory.html: both observatories free) and the projection show needs no ticket (gotokyo listing). Status: closed days confirmed by gotokyo (South: 1st and 3rd Tue; North: 2nd and 4th Mon) - Tue 15 Jun 2027 is the 3rd Tuesday, so the South deck is closed that day but North is open; the organiser site (tokyoprojectionmappingproject.jp/en) confirms the May-Aug show times, daily except in storms. Hours corrected: gotokyo (updated 13 Jul 2026) gives 9:30-22:00, not 21:30. date_conflict false re-checked."
+  }
+ },
+ {
+  "id": "only-tokyo-04",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Record & thrill",
+  "name": "Street go-kart tour",
+  "name_local": "東京ストリートカート",
+  "why": "Drive a street-legal go-kart in costume through real Tokyo traffic and over Rainbow Bridge.",
+  "tip": "Needs a 1949 Geneva IDP; a Colombian permit may not qualify, so confirm first.",
+  "status": "open",
+  "status_note": "several operators (Akihabara, Shibuya, Tokyo Bay); each has its own tours and rules. June 2027 not checked with any operator.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Several start shops in Akihabara, Shibuya and the Tokyo Bay area (no single address)",
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "depends on the operator",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://timeout.com/tokyo/news/street-go-karting-is-back-in-tokyo-heres-how-to-get-behind-the-wheel-051023"
+  },
+  "price": {
+   "min": 8000,
+   "max": 20000,
+   "currency": "JPY",
+   "unit": "per driver, 1-2 h tour",
+   "usd_approx": "49.4–123.6",
+   "cop_approx": "174,000–435,000",
+   "fx_date": "2026-12-16",
+   "covers": "Tokyo Cheapo (updated Oct 2026): about 8,000-20,000 per driver depending on operator, route and sale; e.g. 1 h Akihabara 11,500 (sale 8,050), 2 h Tokyo Bay about 19,500, Shibuya 13,500-18,500.",
+   "source_url": "https://tokyocheapo.com/entertainment/mario-kart-in-tokyo-guide",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "book online with an operator or reseller; bring passport, home licence and the International Driving Permit",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Akihabara / Shibuya / Tokyo Bay",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Drive a go-kart in costume through real Tokyo streets",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/48624349293_619d4df756_b.jpg",
+    "source_page": "https://www.flickr.com/photos/77742560@N06/48624349293",
+    "author": "shankar s.",
+    "licence": "CC BY 2.0",
+    "caption": "Street karts with costumed drivers at Shibuya (Flickr)",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/%E4%BB%BB%E5%A4%A9%E5%A0%82%E3%81%AF%E7%84%A1%E9%96%A2%E4%BF%82_%2846026730274%29.jpg/1280px-%E4%BB%BB%E5%A4%A9%E5%A0%82%E3%81%AF%E7%84%A1%E9%96%A2%E4%BF%82_%2846026730274%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=76043346",
+    "author": "Andrea Belvedere",
+    "licence": "CC BY 2.0",
+    "caption": "Street kart in Shibuya (Tsutaya behind)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   }
+  ],
+  "sources": [
+   "https://timeout.com/tokyo/news/street-go-karting-is-back-in-tokyo-heres-how-to-get-behind-the-wheel-051023",
+   "https://www.aaa.com/tripcanvas/thing-to-do/official-street-go-kart-tour-akihabara-57331P3",
+   "https://tokyocheapo.com/entertainment/mario-kart-in-tokyo-guide"
+  ],
+  "missing": [
+   "location: several operators, no single address; pick an operator first",
+   "hours: none found",
+   "licence: operators ask for an International Driving Permit (listings say 1949 Geneva, paper copy); whether a Colombian licence plus IDP qualifies was not found",
+   "photos: only 2 found, and neither identifies the operator",
+   "price: aggregator guide range, no operator price page read"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: both show the street karts on a Tokyo street (Shibuya); the 2nd failed the mechanical check only by a 429 rate limit and loads at 1280x852. Location: no single address is correct (several operators); left null. Price corrected from 5,500-19,000 (2023 Time Out) to 8,000-20,000 per driver (Tokyo Cheapo guide, last updated Oct 2026; Rakuten lists the Akihabara 1 h tour at a 15,000 regular price). Status: Tokyo Cheapo (Oct 2026) lists about ten active routes/operators; it also confirms the IDP must be a paper 1949 Geneva booklet (Vienna 1968 and card/online permits refused). date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-05",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Record & thrill",
+  "name": "Shibuya Scramble Crossing and Shibuya Sky",
+  "name_local": "渋谷スクランブル交差点 / SHIBUYA SKY",
+  "why": "Crowds surge from every direction at each light; watch it from Shibuya Sky's open-air rooftop.",
+  "tip": "Book a sunset slot weeks ahead; the rooftop closes in heavy rain or wind.",
+  "status": "open",
+  "status_note": "the Sky rooftop closes in bad weather, otherwise open daily (closed 1 Jan). The crossing is public and always open.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shibuya Scramble Square (14F/45F/46F/rooftop), 2-24-12 Shibuya, Shibuya-ku, Tokyo; the crossing is at about 35.6595, 139.7005",
+   "address_local": "東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア",
+   "lat": 35.658379,
+   "lng": 139.702216,
+   "datum": "WGS-84",
+   "nearest_station": "Shibuya Station (building is directly connected)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.658379,139.702216",
+   "amap_url": null,
+   "source_url": "https://www.gotokyo.org/en/spot/1749/index.html"
+  },
+  "price": {
+   "min": 2700,
+   "max": 3400,
+   "currency": "JPY",
+   "unit": "per adult (12+), online timed ticket",
+   "usd_approx": "16.7–21",
+   "cop_approx": "58,700–73,900",
+   "fx_date": "2026-12-16",
+   "covers": "SHIBUYA SKY: 2,700 for entry before 15:00, 3,400 from 15:00 (online); counter +300. The crossing is a public street.",
+   "source_url": "https://www.gotokyo.org/en/spot/1749/index.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "SHIBUYA SKY 10:00-22:30, last entry 21:20",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "timed tickets online (official site); sunset slots go weeks ahead; Klook says the passport must be shown from 19 Nov 2026",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shibuya",
+  "best_time": [
+   "sunset"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Watch the Scramble from above, then stand on an open rooftop",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg/1280px-Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=74257936",
+    "author": "Benh LIEU SONG",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Shibuya Scramble Crossing",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Shibuya_Sky_Observation_Deck_%2853415730632%29.jpg/1280px-Shibuya_Sky_Observation_Deck_%2853415730632%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=143774798",
+    "author": "Stephen Kelly",
+    "licence": "CC BY 2.0",
+    "caption": "THE ROOF, SHIBUYA SKY (mirror wall and seating)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/48994670838_bc76e23f7c_b.jpg",
+    "source_page": "https://www.flickr.com/photos/185008797@N05/48994670838",
+    "author": "Real Estate Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Shibuya Scramble Square Sky rooftop",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.gotokyo.org/en/spot/1749/index.html",
+   "https://www.klook.com/activity/70672-shibuya-sky-tokyo/",
+   "https://mileasia.com/japan/shibuya-sky/"
+  ],
+  "missing": [
+   "booking: when slots open is not stated in the sources read; the official page was not readable by the tool",
+   "coordinates: the catalogue point (35.65806, 139.70139) is about 80 m off the building; the OSM point is used",
+   "price: June 2027 slot prices not published"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: crossing with Q-Front, the rooftop mirror wall, and the rooftop deck all confirmed; 2nd photo failed the mechanical check only by a 429 rate limit. Location: reverse geocode lands in Shibuya 2 inside Scramble Square. Price 2,700 (before 15:00) / 3,400 (from 15:00) online confirmed by Tokyo Cheapo (updated June 2026) and Ticketlens (8 Apr 2026). Status: open; date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-06",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Record & thrill",
+  "name": "Bandai Namco Cross Store Tokyo gashapon floor",
+  "name_local": "バンダイナムコ Cross Store 東京",
+  "why": "Guinness record (June 2026): 4,096 capsule-toy machines in a single venue.",
+  "tip": "Bring 100-yen coins or use the change machines; most capsules cost 300-500 yen.",
+  "status": "open",
+  "status_note": "record certified 16 Jun 2026 (4,096 machines). Weekly closed days are not listed in the sources; hours match Sunshine City shops.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "World Import Mart Building 3F, Sunshine City, 3-1-3 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630 (map point is Sunshine City, not the shop door)",
+   "address_local": "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル3F",
+   "lat": 35.728848,
+   "lng": 139.719546,
+   "datum": "WGS-84",
+   "nearest_station": "Ikebukuro Station / Higashi-Ikebukuro Station (not read from an official page)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.728848,139.719546",
+   "amap_url": null,
+   "source_url": "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/ikebukuro/"
+  },
+  "price": {
+   "min": 300,
+   "max": 1500,
+   "currency": "JPY",
+   "unit": "per capsule",
+   "usd_approx": "1.9–9.3",
+   "cop_approx": "6,500–32,600",
+   "fx_date": "2026-12-16",
+   "covers": "Official Gashapon Department Store page lists items at 300-500; a visitor guide says most capsules about 300, a few 200, premium machines up to 1,500 (2023).",
+   "source_url": "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/ikebukuro/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "10:00-21:00 (Gashapon Department Store; the page says it matches Cross Store hours)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ikebukuro / Sunshine City",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "shop",
+  "uniqueness": 4,
+  "one_liner": "World record: 4,096 capsule-toy machines under one roof",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/54293026618_3f7315793c_b.jpg",
+    "source_page": "https://www.flickr.com/photos/8873441@N06/54293026618",
+    "author": "紅色死神",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Entrance of BANDAI NAMCO Cross Store (Dec 2024, tagged Tokyo)",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://live.staticflickr.com/3195/2856332232_be54bdcbcb_b.jpg",
+    "source_page": "https://www.flickr.com/photos/49462908@N00/2856332232",
+    "author": "DocChewbacca",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Gashapon machines in Tokyo (generic, Yodobashi Camera, not this shop)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr description says it is the gashapon floor at Yodobashi Camera, Shinjuku - a different shop"
+   }
+  ],
+  "sources": [
+   "https://www.guinnessworldrecords.com/world-records/641404-most-capsule-toy-vending-machines-at-a-single-venue",
+   "https://prtimes.jp/main/html/rd/p/000000400.000159118.html",
+   "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/ikebukuro/",
+   "https://www.thetravelpockets.com/new-blog/a-complete-guide-to-the-gashapon-store-in-ikebukuro-japan"
+  ],
+  "missing": [
+   "closed days: not listed in the sources read",
+   "coordinates: Sunshine City centre only; the shop is on 3F of World Import Mart",
+   "Cross Store opening date and floor plan not read",
+   "photos: only 1 verified (the entrance, NC licence); no open photo of the gashapon floor found",
+   "price: the 1,500 premium figure is from a 2023 guide"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: the researcher's only photo is Yodobashi Camera Shinjuku (rejected). Added one photo the verifier viewed: the Cross Store entrance sign and doorway (Flickr, CC BY-NC-SA 2.0 - non-commercial licence; Openverse lists it as BANDAI NAMCO Cross Store, tagged 東京, 2024). It shows the store, not the gashapon floor. Location: reverse geocode lands in Higashi-Ikebukuro 3 (Sunshine City); thetravelpockets.com confirms 3F World Import Mart. Price: max raised to 1,500 for premium machines (thetravelpockets.com guide, 2023); official listing 300-500 kept as the usual price. Status: Sunshine City's official hours page and a visitor guide give 10:00-21:00 daily; the Guinness record is confirmed by the record page. date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-07",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Tokyo DisneySea",
+  "name_local": "東京ディズニーシー",
+  "why": "The only DisneySea park in the world, incl. Fantasy Springs with Frozen and Peter Pan rides.",
+  "tip": "Buy dated tickets online; June weekdays are quieter; pack a poncho.",
+  "status": "open",
+  "status_note": "open daily (occasional closures). Fine on all of Tue 15 - Sat 19 Jun. Fantasy Springs is open. June 2027 prices not published.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Maihama, Urayasu, Chiba 279-0031",
+   "address_local": "千葉県浦安市舞浜",
+   "lat": 35.627259,
+   "lng": 139.884411,
+   "datum": "WGS-84",
+   "nearest_station": "Tokyo DisneySea Station (Disney Resort Line) / Maihama Station (JR Keiyo)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.627259,139.884411",
+   "amap_url": null,
+   "source_url": "https://www.openstreetmap.org/way/203538370"
+  },
+  "price": {
+   "min": 8900,
+   "max": 12400,
+   "currency": "JPY",
+   "unit": "per adult, 1-Day Passport",
+   "usd_approx": "55.0–76.6",
+   "cop_approx": "193,600–269,700",
+   "fx_date": "2026-12-16",
+   "covers": "1-Day Passport, adult, variable by date: from Oct 2026 six price tiers 8,900-12,400 (7,900 and 8,400 tiers abolished; 11,900 and 12,400 added). June 2027 dates not yet on sale. Premier Access and food extra.",
+   "source_url": "https://castel.jp/p/7433",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "usually 9:00-21:00; some days 9:00-18:30 (2026 calendar samples)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "dated ticket on the official Tokyo Disney Resort site or app; sells out on busy days",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Maihama",
+  "best_time": [
+   "all day"
+  ],
+  "duration_min": 600,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "The only DisneySea in the world, now with Fantasy Springs",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/8118/8603373498_a106fc55df_b.jpg",
+    "source_page": "https://www.flickr.com/photos/12508217@N08/8603373498",
+    "author": "Sam Howzit",
+    "licence": "CC BY 2.0",
+    "caption": "Mount Prometheus and Fortress Explorations, Mediterranean Harbor",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Fantasy_Springs_-_Frozen_Kingdom.jpg/1280px-Fantasy_Springs_-_Frozen_Kingdom.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=149069676",
+    "author": "Fred Cherrygarden",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fantasy Springs: Frozen Kingdom",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Fantasy_Springs_-_Rapunzel%E2%80%99s_Forest.jpg/1280px-Fantasy_Springs_-_Rapunzel%E2%80%99s_Forest.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=149069673",
+    "author": "Fred Cherrygarden",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fantasy Springs: Rapunzel’s Forest",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   }
+  ],
+  "sources": [
+   "https://www.tokyodisneyresort.jp/en/tds/daily/calendar/20260625",
+   "https://soranews24.com/2026/07/16/tokyo-disneyland-and-disney-sea-raising-ticket-prices-free-fast-pass-ending-next-month/",
+   "https://metropolisjapan.com/tokyo-disneyland-ticket-price-increase-disneysea/",
+   "https://castel.jp/p/7433",
+   "https://financial-field.com/living/entry-516269"
+  ],
+  "missing": [
+   "price: June 2027 dates not published; the range is from 2026 data",
+   "hours: June 2027 not published",
+   "the Frozen and Peter Pan rides are confirmed only by Commons file names, not by an official ride page",
+   "booking: when June 2027 tickets go on sale not found"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: Mount Prometheus (Flickr description confirms TDS), Frozen Kingdom and Rapunzel's tower in Fantasy Springs all confirmed; the two Commons photos failed only by a 429 rate limit and load at 1280x853. Location: reverse geocode returns Tokyo DisneySea, Maihama, Urayasu 279-0031. Price min corrected 9,400 -> 8,900: castel.jp and financial-field.com report the Oct 2026 revision to six tiers 8,900-12,400 (SoraNews24 confirms the 12,400 ceiling). Status: open; official calendars on sale to Apr 2027; date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-08",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Warner Bros. Studio Tour Tokyo - Making of Harry Potter",
+  "name_local": "スタジオツアー東京 メイキング・オブ・ハリー・ポッター",
+  "why": "One of only two Making of Harry Potter studio tours in the world, with real sets and props.",
+  "tip": "Timed tickets online only; allow about 4 hours; Seibu line to Toshimaen.",
+  "status": "open",
+  "status_note": "open; official hours and prices vary by season (calendar on the site). Tickets were on sale only to 31 Mar 2027 when checked, so June 2027 dates are not bookable yet.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1-1-7 Kasugacho, Nerima-ku, Tokyo (former Toshimaen site)",
+   "address_local": "東京都練馬区春日町1-1-7",
+   "lat": 35.74562,
+   "lng": 139.645745,
+   "datum": "WGS-84",
+   "nearest_station": "Toshimaen Station (Seibu Toshima Line / Toei Oedo Line)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.74562,139.645745",
+   "amap_url": null,
+   "source_url": "https://www.gotokyo.org/en/spot/1854/index.html"
+  },
+  "price": {
+   "min": 6600,
+   "max": 7300,
+   "currency": "JPY",
+   "unit": "per adult (18+), standard ticket",
+   "usd_approx": "40.8–45.1",
+   "cop_approx": "143,500–158,800",
+   "fx_date": "2026-12-16",
+   "covers": "Standard adult 6,600-7,300 by date from 1 Jul 2026 (Junior 12-17 and Child 4-11 cheaper); package with guidebook 10,080-10,780.",
+   "source_url": "https://www.wbstudiotour.jp/en/?p=17130",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "timed tickets online only (official site or WeChat mini-program)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Toshimaen, Nerima",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Walk through real Harry Potter sets and props in Tokyo",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter.jpg/1280px-Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=142577923",
+    "author": "Jeremy Thompson",
+    "licence": "CC BY 2.0",
+    "caption": "Hogwarts Express at Platform 9 3/4 (Commons file titled Studio Tour Tokyo)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/53408482621_80833fd749_b.jpg",
+    "source_page": "https://www.flickr.com/photos/32916425@N04/53408482621",
+    "author": "Roller Coaster Philosophy",
+    "licence": "CC BY 2.0",
+    "caption": "Making of Harry Potter, Tokyo (set)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "mostly an information placard (Infiltrating the Ministry); the costumes are cut off"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/53408041395_f715c8ac96_b.jpg",
+    "source_page": "https://www.flickr.com/photos/32916425@N04/53408041395",
+    "author": "Roller Coaster Philosophy",
+    "licence": "CC BY 2.0",
+    "caption": "Ministry of Magic set (Flickr description: London Ministry of Magic)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://wbstudiotour.jp/en/",
+   "https://wbstudiotour.jp/en/ticket/",
+   "https://www.gotokyo.org/en/spot/1854/index.html"
+  ],
+  "missing": [
+   "hours: the official opening-times calendar was not readable; secondary sources conflict",
+   "closed days: not found",
+   "booking: June 2027 sales not open yet (on sale to 31 Mar 2027)",
+   "photos: one rejected (placard); 2 verified"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: Hogwarts Express and Ministry of Magic set confirmed; the placard close-up rejected. The Hogwarts Express set looks the same as in London, so the Tokyo attribution rests on the Commons file title. Location: street number added - 1-1-7 Kasugacho (gotokyo.org spot 1854); the postcode 179-0074 was dropped because no source read gives it (OSM tags the spot 176-0022). Coordinates confirmed (reverse: Kasugacho, Nerima). Price corrected: max was null; official notice (wbstudiotour.jp/en/?p=17130) gives standard adult 6,600-7,300 from 1 Jul 2026; the official price page shows the same 7,300 top. Status: open, irregular closures (gotokyo); date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-09",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "teamLab Borderless",
+  "name_local": "チームラボボーダレス",
+  "why": "Digital artworks drift between rooms with no borders; moved here from Odaiba in 2024.",
+  "tip": "Book online (prices vary by date); weekday mornings are calmest.",
+  "status": "open",
+  "status_note": "open daily; a few one-off closure dates per year (none known for June 2027). Fine on all days.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Azabudai Hills Garden Plaza B, B1, 1-2-4 Azabudai, Minato-ku, Tokyo",
+   "address_local": "東京都港区麻布台1-2-4 麻布台ヒルズ ガーデンプラザB B1",
+   "lat": 35.662002,
+   "lng": 139.743418,
+   "datum": "WGS-84",
+   "nearest_station": "Kamiyacho Station exit 5 (Hibiya Line), 2 min; Roppongi-Itchome exit 4 (Namboku), 6 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.662002,139.743418",
+   "amap_url": null,
+   "source_url": "https://www.teamlab.art/e/borderless-azabudai/"
+  },
+  "price": {
+   "min": 3400,
+   "max": null,
+   "currency": "JPY",
+   "unit": "per adult (18+), dynamic",
+   "usd_approx": "21",
+   "cop_approx": "73,900",
+   "fx_date": "2026-12-16",
+   "covers": "Entrance Pass for a set time; +200 if bought on site; ages 13-17 2,800, 4-12 1,500; price depends on date and time.",
+   "source_url": "https://www.teamlab.art/e/borderless-azabudai/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "8:30-21:00 (last entry 20:00); a few days shorter",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "timed Entrance Pass online (official site); can sell out",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Azabudai / Roppongi",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Art that leaves its rooms and moves around you",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/TeamLab_Borderless_Azabudai_Hills.jpg/1280px-TeamLab_Borderless_Azabudai_Hills.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=145288570",
+    "author": "DannyWithLove",
+    "licence": "CC BY-SA 4.0",
+    "caption": "teamLab Borderless, Azabudai Hills",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54598290133_907ca7816f_b.jpg",
+    "source_page": "https://www.flickr.com/photos/16103393@N05/54598290133",
+    "author": "airlines470",
+    "licence": "CC BY-SA 2.0",
+    "caption": "teamLab Borderless artwork",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54598275504_947fe3e37e_b.jpg",
+    "source_page": "https://www.flickr.com/photos/16103393@N05/54598275504",
+    "author": "airlines470",
+    "licence": "CC BY-SA 2.0",
+    "caption": "teamLab Borderless artwork",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.teamlab.art/e/borderless-azabudai/",
+   "https://www.openstreetmap.org/node/11512273700"
+  ],
+  "missing": [
+   "price max: dynamic pricing, top price not published",
+   "closed days: the page lists only a few dates up to Feb 2027; June 2027 unknown"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "corrected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all 3 confirmed as Borderless Azabudai (Commons file title; Flickr titles '#teamlab borderless TOKYO Azabudai Hills'); the Commons one failed only by a 429. Location: address_en corrected from '5-9 Toranomon' (the old block address still on the official English page) to 1-2-4 Azabudai, matching the Japanese address and gotokyo.org spot 1742; coordinates confirmed (reverse: teamLab Borderless, Azabudai Hills). Price: official page data gives Entrance Pass from JPY 3,400 (+200 on site), and Japan Travel Kit (read from the official site 9 Oct 2026) also says from 3,400; gotokyo still says from 3,800 and the teamLab FAQ from 3,600 (older). Status: open; gotokyo gives hours 9:00-21:00 vs the researcher's 8:30-21:00 (hours vary by season). date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-10",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "teamLab Planets",
+  "name_local": "チームラボプラネッツ TOKYO DMM",
+  "why": "Barefoot art museum where you wade knee-deep through water; slated to run to end of 2027.",
+  "tip": "Wear shorts you can roll up; book online; check for one-off closure days.",
+  "status": "seasonal",
+  "status_note": "runs to the end of 2027 (official term 7 Jul 2018 - end of 2027), so June 2027 is fine. A few one-off closure days a year (e.g. 14 Jan and 4 Feb 2027).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "6-1-16 Toyosu, Koto-ku, Tokyo",
+   "address_local": "東京都江東区豊洲6-1-16",
+   "lat": 35.6492,
+   "lng": 139.7897,
+   "datum": "WGS-84",
+   "nearest_station": "Shin-Toyosu Station exit 1A (Yurikamome), 3 min; Shijomae 5 min; Toyosu exit 7 (Yurakucho), 10 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.6492,139.7897",
+   "amap_url": null,
+   "source_url": "https://www.teamlab.art/e/planets/"
+  },
+  "price": {
+   "min": 3800,
+   "max": null,
+   "currency": "JPY",
+   "unit": "per adult (18+), dynamic",
+   "usd_approx": "23.5",
+   "cop_approx": "82,600",
+   "fx_date": "2026-12-16",
+   "covers": "Date and time-specific ticket; junior/high school 2,800, children 4-12 1,500; price varies by day.",
+   "source_url": "https://www.teamlab.art/e/planets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "8:00-22:00, last entry 1 h before closing",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "timed tickets online on the official site; sells out",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Toyosu",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Walk barefoot through knee-deep water and light",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/7884/47031464801_9e636854e1_b.jpg",
+    "source_page": "https://www.flickr.com/photos/36749444@N06/47031464801",
+    "author": "Kanesue",
+    "licence": "CC BY 2.0",
+    "caption": "Koi light projections on the water room floor, teamLab Planets",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/7885/40066710233_499ca1730d_b.jpg",
+    "source_page": "https://www.flickr.com/photos/36749444@N06/40066710233",
+    "author": "Kanesue",
+    "licence": "CC BY 2.0",
+    "caption": "teamLab Planets artwork",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "abstract close-up of the same Infinite Crystal Universe room as photo 3; near-duplicate subject and nothing shows the space"
+   },
+   {
+    "url": "https://live.staticflickr.com/4912/46979451152_a78fc553b3_b.jpg",
+    "source_page": "https://www.flickr.com/photos/36749444@N06/46979451152",
+    "author": "Kanesue",
+    "licence": "CC BY 2.0",
+    "caption": "Infinite Crystal Universe, teamLab Planets",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.teamlab.art/e/planets/",
+   "https://www.wikidata.org/wiki/Q97613610"
+  ],
+  "missing": [
+   "price max: dynamic pricing, top price not published",
+   "coordinates come from Wikidata (Q97613610)",
+   "photos: no exterior photo; one rejected as near-duplicate"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: Flickr titles say teamLab Planets for all three; one near-duplicate rejected. Location: reverse geocode finds the teamLab Planets object at the coordinates (OSM's address tag on it wrongly says Kioicho, Chiyoda; the official 6-1-16 Toyosu stands). Price: official page data gives Entrance Pass adult 3,800 (dynamic); Expedia shows slot prices 4,200-4,600, consistent with 3,800 as the floor. Status: official page; runs to end of 2027; date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-11",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Ghibli Museum",
+  "name_local": "三鷹の森ジブリ美術館",
+  "why": "Miyazaki-designed museum screening Ghibli short films you can only see in its tiny cinema.",
+  "tip": "No on-site sales: buy online from the 10th of the month before; sells out fast.",
+  "status": "open",
+  "status_note": "advance tickets only. Guides say the museum is usually closed on Tuesdays, so Tue 15 Jun is likely closed (Wed-Sat fine). Confirm on the official calendar once June 2027 is posted.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1-1-83 Shimorenjaku, Mitaka, Tokyo 181-0013",
+   "address_local": "東京都三鷹市下連雀1-1-83",
+   "lat": 35.696252,
+   "lng": 139.570451,
+   "datum": "WGS-84",
+   "nearest_station": "Mitaka Station (JR Chuo Line); not confirmed from the official access page",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.696252,139.570451",
+   "amap_url": null,
+   "source_url": "https://www.ghibli-museum.jp/en/tickets/"
+  },
+  "price": {
+   "min": 1000,
+   "max": 1000,
+   "currency": "JPY",
+   "unit": "per adult (19+)",
+   "usd_approx": "6.2",
+   "cop_approx": "21,700",
+   "fx_date": "2026-12-16",
+   "covers": "Admission with a fixed entry time; 13-18 700, 7-12 400, 4-6 100.",
+   "source_url": "https://www.ghibli-museum.jp/en/tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "10:00-18:00",
+  "closed_days": [
+   "Tue"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Lawson Ticket online; June tickets go on sale 10:00 JST on 10 May 2027 (the 10th of the month before)",
+   "opens_days_before": 36,
+   "book_by": "2027-05-10"
+  },
+  "zone": "Mitaka",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Miyazaki museum with short films you cannot see elsewhere",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Ghibli_Museum%2C_Mitaka%2C_Tokyo%2C_20240823_1131_5545.jpg/1280px-Ghibli_Museum%2C_Mitaka%2C_Tokyo%2C_20240823_1131_5545.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum,_Mitaka,_Tokyo,_20240823_1131_5545.jpg",
+    "author": "Jakub Hałun",
+    "licence": "CC BY 4.0",
+    "caption": "Ivy-covered outside of the Ghibli Museum, Aug 2024",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://live.staticflickr.com/4078/4798400149_dbf6cd6933_b.jpg",
+    "source_page": "https://www.flickr.com/photos/28686305@N07/4798400149",
+    "author": "bm.iphone",
+    "licence": "CC BY 2.0",
+    "caption": "Café food on a soot-sprite plate (Flickr title: Ghibli Museum, Mitaka)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/2508/4069336192_405fc466c6_b.jpg",
+    "source_page": "https://www.flickr.com/photos/79877212@N00/4069336192",
+    "author": "JoshBerglund19",
+    "licence": "CC BY 2.0",
+    "caption": "Ghibli Museum",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "the museum shuttle bus with the museum name painted on it, not the museum"
+   },
+   {
+    "url": "https://live.staticflickr.com/4138/4931188213_d3c2a3bbcb_b.jpg",
+    "source_page": "https://www.flickr.com/photos/29311691@N05/4931188213",
+    "author": "H.L.I.T.",
+    "licence": "CC BY 2.0",
+    "caption": "Sketch-covered workroom inside the museum",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.ghibli-museum.jp/en/tickets/",
+   "https://www.openstreetmap.org/way/1558848181",
+   "https://www.gotokyo.org/en/spot/60/index.html"
+  ],
+  "missing": [
+   "closed days: the official calendar is an image/JS; the Tuesday closure comes from guides, not the calendar",
+   "nearest station and walk time not read from the official how-to-go page",
+   "photos: shuttle-bus photo rejected"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: shuttle-bus photo rejected; café plate and interior workroom kept; added a Commons exterior (Jakub Hałun, CC BY 4.0, viewed by the verifier at 1280x1923). Location: reverse geocode returns Mitaka Forest Ghibli Museum, 1-1-83 Shimorenjaku, 181-0013. Price 1,000 adult confirmed by gotokyo.org spot 60 and Japan Travel Kit (official site, Nov 2026). Status: gotokyo lists Tuesdays as closing days, so Tue 15 Jun is closed and Wed-Sat are fine; date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-tokyo-12",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Nakano Broadway",
+  "name_local": "中野ブロードウェイ",
+  "why": "1960s arcade crammed with Mandarake shops for vintage anime, manga and collectible toys.",
+  "tip": "Most shops open around noon; 5 min from Shinjuku on the JR Chuo line.",
+  "status": "open",
+  "status_note": "the building opens daily; individual shops keep their own hours and some close on set days (one source lists Monday). Mandarake shops 12:00-20:00. Fine Tue-Sat.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "5-52-15 Nakano, Nakano-ku, Tokyo 164-0001",
+   "address_local": "東京都中野区中野5-52-15",
+   "lat": 35.709241,
+   "lng": 139.665685,
+   "datum": "WGS-84",
+   "nearest_station": "Nakano Station (JR Chuo / Tokyo Metro Tozai)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.709241,139.665685",
+   "amap_url": null,
+   "source_url": "https://www.tokyotourism.org/nakano-broadway-guide/"
+  },
+  "price": null,
+  "hours": "Mandarake shops 12:00-20:00; other shops vary",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nakano",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "shop",
+  "uniqueness": 4,
+  "one_liner": "Vintage anime, manga and toys in a 1960s arcade",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Nakano_broadway_entrance.JPG/1280px-Nakano_broadway_entrance.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=6536330",
+    "author": "Kentin",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Nakano Broadway entrance",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://live.staticflickr.com/1416/5184205007_97f652e566_b.jpg",
+    "source_page": "https://www.flickr.com/photos/97304820@N00/5184205007",
+    "author": "Dushan and Miae",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Nakano Broadway entrance and arcade",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/5069/5601775259_d47235e52a_b.jpg",
+    "source_page": "https://www.flickr.com/photos/88444437@N00/5601775259",
+    "author": "Danny Choo",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Mandarake in Nakano Broadway",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr/Openverse title is only 'Mandarake' (width 930, not 1024); Mandarake has branches elsewhere and nothing in the image ties it to Nakano Broadway"
+   }
+  ],
+  "sources": [
+   "https://www.tokyotourism.org/nakano-broadway-guide/",
+   "https://www.timeout.com/tokyo/shopping/mandarake",
+   "https://www.openstreetmap.org/way/743181007"
+  ],
+  "missing": [
+   "price: no source states that entry is free",
+   "building-wide hours and closed days: no official page read",
+   "Mandarake closed days not confirmed; one listing says Monday",
+   "photos: only 2 verified; Mandarake shot rejected"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: two entrance views (outside facade; doorway into the arcade) confirmed; the Mandarake shop photo rejected (location unproven). Location: reverse geocode lands at Nakano 5 block 52 area (OSM postcode tag differs; address kept). Price: null is right (shopping arcade). Status: no closure or redevelopment of the Broadway building found in 2026 news (only Nakano Sunplaza and the new Atre Nakano nearby); Wikipedia says Mandarake still trades there. date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-13",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Super Potato retro games",
+  "name_local": "スーパーポテト 秋葉原店",
+  "why": "Multi-floor retro game shop with a top-floor arcade of 1980s-90s machines in otaku central.",
+  "tip": "Pair with a maid cafe on Chuo-dori; tax-free with passport over 5,000 yen.",
+  "status": "open",
+  "status_note": "\"check\" lead confirmed open by a Chiyoda tourism listing (open all year); sources disagree on floors and weekday hours. Fine Tue-Sat.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Kitabayashi Building, 1-11-2 Soto-Kanda, Chiyoda-ku, Tokyo 101-0021",
+   "address_local": "東京都千代田区外神田1-11-2 北林ビル",
+   "lat": 35.699371,
+   "lng": 139.770741,
+   "datum": "WGS-84",
+   "nearest_station": "Akihabara Station (about 5 min walk)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.699371,139.770741",
+   "amap_url": null,
+   "source_url": "https://visit-chiyoda.tokyo/app/en/spot/detail/819"
+  },
+  "price": null,
+  "hours": "11:00-20:00 daily (Chiyoda tourism listing; other sources say 10:00 on weekends)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Akihabara",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "shop",
+  "uniqueness": 3,
+  "one_liner": "Floors of retro games with a 1980s-90s arcade on top",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tienda_Super_Potato_%28Akihabara%2C_Tokio%29.jpg/1280px-Tienda_Super_Potato_%28Akihabara%2C_Tokio%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=65159390",
+    "author": "Jesusbella",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Game aisle inside Super Potato (Commons title)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Super_Potato%2C_Akihabara_%2822061988538%29.jpg/1280px-Super_Potato%2C_Akihabara_%2822061988538%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=66326960",
+    "author": "Chester from Toronto",
+    "licence": "CC BY 2.0",
+    "caption": "Game & Watch display case, Super Potato (Commons title)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://live.staticflickr.com/3483/4066556528_6e157df176_b.jpg",
+    "source_page": "https://www.flickr.com/photos/79877212@N00/4066556528",
+    "author": "JoshBerglund19",
+    "licence": "CC BY 2.0",
+    "caption": "Shelves of Famicom and Super Famicom consoles (Flickr: Super Potato in Akihabara)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://visit-chiyoda.tokyo/app/en/spot/detail/819",
+   "https://tokyocheapo.com/place/super-potato/",
+   "https://www.openstreetmap.org/node/2276977432"
+  ],
+  "missing": [
+   "price: arcade play is per game; no price read",
+   "arcade floor: sources conflict (3F/4F/5F)",
+   "the listing is undated; the official superpotato.com page was not read",
+   "photos: no exterior/storefront photo"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all three are interiors identified only by their titles (no storefront); views relabelled. Two Commons photos failed only by a 429 rate limit and load at 1280 px. Location: reverse geocode returns the Kitabayashi Bldg (北林ビル) at the coordinates. Price: null (shop) is right. Status: open per the Chiyoda listing (open all year, 11:00-20:00) and Tokyo Cheapo (3F-5F, weekdays 11-20, weekends 10-20). One older LiveJapan article says closed Tuesdays - not supported by the newer listings. date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-14",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Godzilla head at Hotel Gracery",
+  "name_local": "ホテルグレイスリー新宿 ゴジラヘッド",
+  "why": "A life-size Godzilla head looms over the hotel and roars with light and smoke on the hour.",
+  "tip": "Best seen from Kabukicho's Central Road; close-up terrace is mainly for guests.",
+  "status": "open",
+  "status_note": "the head is visible from the street; the 8F terrace is for hotel guests and cafe customers and listings say terrace entry was suspended; roar times could not be confirmed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Hotel Gracery Shinjuku (Shinjuku Toho Building), 1-19-1 Kabukicho, Shinjuku-ku, Tokyo",
+   "address_local": "東京都新宿区歌舞伎町1-19-1 ホテルグレイスリー新宿",
+   "lat": 35.695563,
+   "lng": 139.702277,
+   "datum": "WGS-84",
+   "nearest_station": "Seibu-Shinjuku Station (3 min); JR Shinjuku (5 min)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.695563,139.702277",
+   "amap_url": null,
+   "source_url": "https://www.gotokyo.org/en/spot/219/index.html"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none to see it from the street; the terrace needs a stay or a cafe visit",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Kabukicho, Shinjuku",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "A giant Godzilla head watching over Kabukicho",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Shinjuku_Toho_Building_from_Godzilla_Street.jpg/1280px-Shinjuku_Toho_Building_from_Godzilla_Street.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=154415693",
+    "author": "Kakidai",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shinjuku Toho Building from Godzilla Street (the head is small, left of the tower)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Godzilla_Street_over_Yasukuni-dori_in_Shinjuku%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Godzilla_Street_over_Yasukuni-dori_in_Shinjuku%2C_Tokyo%2C_Japan%2C_2024_May.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=149438130",
+    "author": "Ximonic (Simo Raesaenen)",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Godzilla Street over Yasukuni-dori",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "same viewpoint down Godzilla Street towards the Toho Building as photo 1 (near-duplicate view), and it is not an inside view"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54150257975_f3fd839bb9_b.jpg",
+    "source_page": "https://www.flickr.com/photos/67056263@N04/54150257975",
+    "author": "Stephen Kelly Photography",
+    "licence": "CC BY 2.0",
+    "caption": "Godzilla diorama in the Hotel Gracery Shinjuku lobby",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.gotokyo.org/en/spot/219/index.html",
+   "https://www.timeout.com/tokyo/news/heres-how-you-can-see-the-godzilla-in-shinjuku-up-close-072723",
+   "https://www.lonelyplanet.com/points-of-interest/godzilla-head/1596010"
+  ],
+  "missing": [
+   "roar and smoke times: sources conflict (hourly to 20:00 vs noon in the lobby); the official gracery.com page returned 404",
+   "terrace status: booking sites say suspended; no 2026 official confirmation",
+   "price: terrace or cafe cost not found",
+   "hours: none found",
+   "photos: no close-up of the head; one near-duplicate rejected"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: street view with the head and the hotel's lobby diorama confirmed; the second street view rejected as a near-duplicate. No close photo of the head itself. Location: reverse geocode returns Hotel Gracery Shinjuku, Kabukicho 1. Price: null for street viewing is right. Status: gotokyo spot 219 and an Aug 2026 hotel press release (new 8F lobby diorama, Godzilla Room renovation) show it operating. date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-15",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Shinjuku 3D cat billboard",
+  "name_local": "新宿クロス・ビジョン 3D猫",
+  "why": "Giant 3D calico cat that seems to climb out of a curved billboard above the street.",
+  "tip": "Free; plays at intervals from morning to late night opposite the East Exit.",
+  "status": "open",
+  "status_note": "the cat is one of the billboard's rotating contents; the operator posts its schedule on X (@cross_s_vision). Free to see from the street.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Cross Shinjuku Vision, Shinjuku 3-chome, Shinjuku-ku, Tokyo 160-0022 (east exit side)",
+   "address_local": "東京都新宿区新宿3丁目 クロス新宿ビジョン",
+   "lat": 35.692683,
+   "lng": 139.700822,
+   "datum": "WGS-84",
+   "nearest_station": "Shinjuku Station East Exit",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.692683,139.700822",
+   "amap_url": null,
+   "source_url": "https://www.openstreetmap.org/way/153133263"
+  },
+  "price": null,
+  "hours": "about 7:00-1:00 (2021 reports; sound off from 23:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shinjuku East Exit",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 15,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 3,
+  "one_liner": "A giant calico cat that seems to climb out of the screen",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cross_Shinjuku_Vision_3D_Cat_17-09-2024.jpg/1280px-Cross_Shinjuku_Vision_3D_Cat_17-09-2024.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=154306859",
+    "author": "BWard 1997",
+    "licence": "CC BY 4.0",
+    "caption": "Cross Shinjuku Vision 3D cat, Sept 2024",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "verifier_note": "mechanical check failed only with HTTP 429 (Wikimedia rate limit); re-opened by the verifier in a browser, the 1280px thumbnail loads"
+   }
+  ],
+  "sources": [
+   "https://soranews24.com/2021/08/06/the-best-time-to-see-shinjukus-giant-new-3-d-cat/",
+   "https://tokyocheapo.com/place/3d-cat-billboard-shinjuku",
+   "https://www.openstreetmap.org/way/153133263"
+  ],
+  "missing": [
+   "photos: only 1 found",
+   "hours and schedule: 2021 coverage only; the operator posts the schedule on X",
+   "address: area-level only (OSM)",
+   "status: confirmed running mid-2026 (operator press release); 2027 schedule not published"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo: the cat on Cross Shinjuku Vision confirmed; failed the mechanical check only by a 429 rate limit (loads at 1280x960). Only one photo. Location: reverse geocode returns '3D billboard (Shinjuku Cat)', Shinjuku 3. Price: free to see from the street. Status: a 29 May 2026 Cross Space press release says the cat marks its 5th anniversary in July 2026 and a 2nd screen is planned - still running. date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-16",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Pokemon Cafe",
+  "name_local": "ポケモンカフェ 日本橋",
+  "why": "Official Pokemon cafe with Pikachu latte art and a live Pikachu mascot appearance.",
+  "tip": "Reservations open 31 days ahead at 6pm JST and go in minutes.",
+  "status": "open",
+  "status_note": "reopened 17 Jun 2026 after a renovation; 10:30-21:00; reservation required. Closed days not listed. The 2026 notice opened bookings at 18:00 JST on 17 May for 17 Jun - 7 Jul, 31 days before the first date, which matches the tip, but the 2027 rule is not confirmed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Nihombashi Takashimaya S.C. East Building 5F, 2-11-2 Nihonbashi, Chuo-ku, Tokyo 103-0027 (map point is the Takashimaya store)",
+   "address_local": "東京都中央区日本橋2-11-2 日本橋高島屋S.C.東館5階",
+   "lat": 35.680759,
+   "lng": 139.773524,
+   "datum": "WGS-84",
+   "nearest_station": "Nihombashi Station (Ginza / Tozai / Asakusa Lines; not read from the official page)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.680759,139.773524",
+   "amap_url": null,
+   "source_url": "https://www.pokemon-cafe.jp/en/cafe/news/260511_3392.html"
+  },
+  "price": null,
+  "hours": "10:30-21:00 (last order 20:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "online reservation on the official site; opened 18:00 JST about 31 days ahead in 2026 (inferred)",
+   "opens_days_before": 31,
+   "book_by": "2027-05-15"
+  },
+  "zone": "Nihonbashi",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Official Pokemon cafe with Pikachu food and a mascot visit",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/48064870448_795a19a72b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/36749444@N06/48064870448",
+    "author": "Kanesue",
+    "licence": "CC BY 2.0",
+    "caption": "Pokemon Center Tokyo DX, next to the cafe (not the cafe itself)",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Pokemon Center Tokyo DX wall mural with a cardboard anime cut-out; not the cafe"
+   }
+  ],
+  "sources": [
+   "https://www.pokemon-cafe.jp/en/cafe/news/260511_3392.html",
+   "https://shop.pokemon.co.jp/en/shop/pokemoncafe-tokyo/"
+  ],
+  "missing": [
+   "price: menu prices not read",
+   "closed days: not listed",
+   "coordinates: the Takashimaya store, not the East Building door",
+   "booking window for June 2027 is inferred from one 2026 notice; the Mascot (Pikachu) appearance not confirmed",
+   "photos: none verified (the Pokemon Center photo was rejected)"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: the only photo is the Pokemon Center next door, so rejected; no open-licensed photo of the Tokyo cafe found (Commons has only the Osaka Shinsaibashi cafe). Location: reverse geocode lands on Nihombashi Takashimaya (Nihonbashi 2). Price: null (menu not read) stays. Status: reopening on 17 Jun 2026 after renovation confirmed by Time Out Tokyo and essential-japan.com; reservation-only, walk-ins not resumed when checked. date_conflict false."
+  }
+ },
+ {
+  "id": "only-tokyo-17",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Tokyo",
+  "subsection": "Pop culture & quirky",
+  "name": "Make your own fake food sample",
+  "name_local": "元祖食品サンプル屋 かっぱ橋本店 食品サンプル作り",
+  "why": "Japan's plastic food models are made on Kappabashi; craft your own tempura or lettuce.",
+  "tip": "Workshops (e.g. Ganso Shokuhin Sample-ya) need advance booking.",
+  "status": "open",
+  "status_note": "class by reservation only, about 40 min, up to 6 per class, explained in Japanese (limited English). Weekly closed days not read.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Ganso Shokuhin Sample-ya, 3-7-6 Nishi-Asakusa, Taito-ku, Tokyo 111-0035",
+   "address_local": "東京都台東区西浅草3-7-6",
+   "lat": 35.714894,
+   "lng": 139.789127,
+   "datum": "WGS-84",
+   "nearest_station": "Tawaramachi Station (Ginza Line); Asakusa (Tsukuba Express)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.714894,139.789127",
+   "amap_url": null,
+   "source_url": "https://ganso-sample.com/en/shop/kappabashi/experience"
+  },
+  "price": {
+   "min": 3300,
+   "max": 3800,
+   "currency": "JPY",
+   "unit": "per person",
+   "usd_approx": "20.4–23.5",
+   "cop_approx": "71,800–82,600",
+   "fx_date": "2026-12-16",
+   "covers": "Class 3,300 incl. tax; 500 entrance fee per observer (up to 2), so a participant plus one watcher is 3,800.",
+   "source_url": "https://ganso-sample.com/en/shop/kappabashi/experience",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "shop 10:00-17:30 (gltjp listing, Mar 2026); class check-in times 10:50, 11:20, 13:50, 14:20, 14:50, 15:20, 15:50, 16:20 (official)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "reserve a class on ganso-sample.com; groups of 7+ need 2 classes",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Kappabashi / Asakusa",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Make your own wax tempura or lettuce, plastic-food style",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Kappabashi_landmark.jpg/1280px-Kappabashi_landmark.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=121228",
+    "author": "Kentin",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Kappabashi landmark",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "shows the Niimi chef-head building on Kappabashi, not Ganso Shokuhin Sample-ya or the workshop"
+   },
+   {
+    "url": "https://live.staticflickr.com/31/42799511_6aaf992305_b.jpg",
+    "source_page": "https://www.flickr.com/photos/81635051@N00/42799511",
+    "author": "Photocapy",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Fake food in Kappabashi",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "fake sushi in an unnamed Kappabashi shop (Flickr title: Fake food in Kappabashi); not identifiable as Ganso Shokuhin Sample-ya"
+   },
+   {
+    "url": "https://live.staticflickr.com/27/42799469_37626fb62a_b.jpg",
+    "source_page": "https://www.flickr.com/photos/81635051@N00/42799469",
+    "author": "Photocapy",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Fake food in Kappabashi",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "fake food shelves in an unnamed Kappabashi shop; not identifiable as Ganso Shokuhin Sample-ya"
+   }
+  ],
+  "sources": [
+   "https://ganso-sample.com/en/shop/kappabashi/experience",
+   "https://trip.pref.kanagawa.jp/destination/ganso-shokuhin-sample-ya-kappabashi/1299",
+   "https://www.gltjp.com/en/directory/item/14296/"
+  ],
+  "missing": [
+   "booking opening window: not stated",
+   "photos: none verified (all 3 rejected)"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all three rejected - one is the Niimi chef-head building and two are fake food in unnamed shops; none shows Ganso Shokuhin Sample-ya or its class. Location: reverse geocode returns 'Ganso Food Sample Shop Kappabashi Showroom', Nishi-Asakusa 3. Price 3,300 per person confirmed by the official page and the Kanagawa travel page (trip.pref.kanagawa.jp); 500 per observer from the official page. Status: gltjp.com listing (updated 24 Mar 2026) gives 10:00-17:30, closed only over New Year; hours field updated. date_conflict false."
+  }
+ }
+]

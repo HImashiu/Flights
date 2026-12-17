@@ -1,0 +1,721 @@
+{
+ "only-tokyo-1": {
+  "only-tokyo-01": {
+   "problems": [
+    "photo fails: o_Skytree_Night_View.jpg/1280px-Tokyo_Skytree_Night_View.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Tokyo_Skytree_2014_%E2%85%A2.jpg/1280px-Tokyo_Skytree_2014_%E2%85%A2.jpg": "ok",
+    "https://live.staticflickr.com/65535/53081521903_95ae5d6819_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Tokyo_Skytree_Night_View.jpg/1280px-Tokyo_Skytree_Night_View.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.tokyo-skytree.jp/ticket/": 200
+   }
+  },
+  "only-tokyo-02": {
+   "problems": [
+    "photo fails: tation_Tokyo_2015.jpg/1280px-Shinjuku_Station_Tokyo_2015.jpg"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/3870/15028055528_681ab08172_b.jpg": "ok",
+    "https://live.staticflickr.com/687/23386906129_42dd770fa9_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Shinjuku_Station_Tokyo_2015.jpg/1280px-Shinjuku_Station_Tokyo_2015.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/2389061844": 200
+   }
+  },
+  "only-tokyo-03": {
+   "problems": [
+    "photo fails: /1280px-2024_Tokyo_Metropolitan_Government_Building_No.1.jpg",
+    "photo fails: 1280px-From_Tokyo_Metropolitan_Government_Building_night.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/2024_Tokyo_Metropolitan_Government_Building_No.1.jpg/1280px-2024_Tokyo_Metropolitan_Government_Building_No.1.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/8623/15940136497_903013a537_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/From_Tokyo_Metropolitan_Government_Building_night.jpg/1280px-From_Tokyo_Metropolitan_Government_Building_night.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.yokoso.metro.tokyo.lg.jp/en/tenbou/": 206,
+    "https://www.wikidata.org/wiki/Q111973": 200
+   }
+  },
+  "only-tokyo-04": {
+   "problems": [
+    "2 photos",
+    "photo fails: 82%E3%81%AF%E7%84%A1%E9%96%A2%E4%BF%82_%2846026730274%29.jpg"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/65535/48624349293_619d4df756_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/%E4%BB%BB%E5%A4%A9%E5%A0%82%E3%81%AF%E7%84%A1%E9%96%A2%E4%BF%82_%2846026730274%29.jpg/1280px-%E4%BB%BB%E5%A4%A9%E5%A0%82%E3%81%AF%E7%84%A1%E9%96%A2%E4%BF%82_%2846026730274%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://timeout.com/tokyo/news/street-go-karting-is-back-in-tokyo-heres-how-to-get-behind-the-wheel-051023": 200
+   }
+  },
+  "only-tokyo-05": {
+   "problems": [
+    "photo fails: pg/1280px-Shibuya_Sky_Observation_Deck_%2853415730632%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg/1280px-Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Shibuya_Sky_Observation_Deck_%2853415730632%29.jpg/1280px-Shibuya_Sky_Observation_Deck_%2853415730632%29.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/65535/48994670838_bc76e23f7c_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/1749/index.html": 206
+   }
+  },
+  "only-tokyo-06": {
+   "problems": [
+    "1 photos"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/3195/2856332232_be54bdcbcb_b.jpg": "ok"
+   },
+   "links": {
+    "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/ikebukuro/": 200
+   }
+  },
+  "only-tokyo-07": {
+   "problems": [
+    "photo fails: ozen_Kingdom.jpg/1280px-Fantasy_Springs_-_Frozen_Kingdom.jpg",
+    "photo fails: t.jpg/1280px-Fantasy_Springs_-_Rapunzel%E2%80%99s_Forest.jpg"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/8118/8603373498_a106fc55df_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Fantasy_Springs_-_Frozen_Kingdom.jpg/1280px-Fantasy_Springs_-_Frozen_Kingdom.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Fantasy_Springs_-_Rapunzel%E2%80%99s_Forest.jpg/1280px-Fantasy_Springs_-_Rapunzel%E2%80%99s_Forest.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/203538370": 200,
+    "https://soranews24.com/2026/07/16/tokyo-disneyland-and-disney-sea-raising-ticket-prices-free-fast-pass-ending-next-month/": 200
+   }
+  },
+  "only-tokyo-08": {
+   "problems": [
+    "photo fails: ner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter.jpg/1280px-Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/65535/53408482621_80833fd749_b.jpg": "ok",
+    "https://live.staticflickr.com/65535/53408041395_f715c8ac96_b.jpg": "ok"
+   },
+   "links": {
+    "https://wbstudiotour.jp/en/ticket/": 200,
+    "https://wbstudiotour.jp/en/": 200
+   }
+  },
+  "only-tokyo-09": {
+   "problems": [
+    "photo fails: budai_Hills.jpg/1280px-TeamLab_Borderless_Azabudai_Hills.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/TeamLab_Borderless_Azabudai_Hills.jpg/1280px-TeamLab_Borderless_Azabudai_Hills.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/65535/54598290133_907ca7816f_b.jpg": "ok",
+    "https://live.staticflickr.com/65535/54598275504_947fe3e37e_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.teamlab.art/e/borderless-azabudai/": 206
+   }
+  },
+  "only-tokyo-10": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/7884/47031464801_9e636854e1_b.jpg": "ok",
+    "https://live.staticflickr.com/7885/40066710233_499ca1730d_b.jpg": "ok",
+    "https://live.staticflickr.com/4912/46979451152_a78fc553b3_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.teamlab.art/e/planets/": 206
+   }
+  },
+  "only-tokyo-11": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/4078/4798400149_dbf6cd6933_b.jpg": "ok",
+    "https://live.staticflickr.com/2508/4069336192_405fc466c6_b.jpg": "ok",
+    "https://live.staticflickr.com/4138/4931188213_d3c2a3bbcb_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.ghibli-museum.jp/en/tickets/": 206
+   }
+  },
+  "only-tokyo-12": {
+   "problems": [
+    "photo fails: no_broadway_entrance.JPG/1280px-Nakano_broadway_entrance.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Nakano_broadway_entrance.JPG/1280px-Nakano_broadway_entrance.JPG": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/1416/5184205007_97f652e566_b.jpg": "ok",
+    "https://live.staticflickr.com/5069/5601775259_d47235e52a_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.tokyotourism.org/nakano-broadway-guide/": 200
+   }
+  },
+  "only-tokyo-13": {
+   "problems": [
+    "photo fails: .jpg/1280px-Tienda_Super_Potato_%28Akihabara%2C_Tokio%29.jpg",
+    "photo fails: 9.jpg/1280px-Super_Potato%2C_Akihabara_%2822061988538%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tienda_Super_Potato_%28Akihabara%2C_Tokio%29.jpg/1280px-Tienda_Super_Potato_%28Akihabara%2C_Tokio%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Super_Potato%2C_Akihabara_%2822061988538%29.jpg/1280px-Super_Potato%2C_Akihabara_%2822061988538%29.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/3483/4066556528_6e157df176_b.jpg": "ok"
+   },
+   "links": {
+    "https://visit-chiyoda.tokyo/app/en/spot/detail/819": 200
+   }
+  },
+  "only-tokyo-14": {
+   "problems": [
+    "photo fails: t.jpg/1280px-Shinjuku_Toho_Building_from_Godzilla_Street.jpg",
+    "photo fails: _Yasukuni-dori_in_Shinjuku%2C_Tokyo%2C_Japan%2C_2024_May.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Shinjuku_Toho_Building_from_Godzilla_Street.jpg/1280px-Shinjuku_Toho_Building_from_Godzilla_Street.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Godzilla_Street_over_Yasukuni-dori_in_Shinjuku%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Godzilla_Street_over_Yasukuni-dori_in_Shinjuku%2C_Tokyo%2C_Japan%2C_2024_May.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/65535/54150257975_f3fd839bb9_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/219/index.html": 206
+   }
+  },
+  "only-tokyo-15": {
+   "problems": [
+    "1 photos",
+    "photo fails: -2024.jpg/1280px-Cross_Shinjuku_Vision_3D_Cat_17-09-2024.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cross_Shinjuku_Vision_3D_Cat_17-09-2024.jpg/1280px-Cross_Shinjuku_Vision_3D_Cat_17-09-2024.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/153133263": 200
+   }
+  },
+  "only-tokyo-16": {
+   "problems": [
+    "1 photos"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/65535/48064870448_795a19a72b_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.pokemon-cafe.jp/en/cafe/news/260511_3392.html": 206
+   }
+  },
+  "only-tokyo-17": {
+   "problems": [
+    "photo fails: /e/e8/Kappabashi_landmark.jpg/1280px-Kappabashi_landmark.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Kappabashi_landmark.jpg/1280px-Kappabashi_landmark.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/31/42799511_6aaf992305_b.jpg": "ok",
+    "https://live.staticflickr.com/27/42799469_37626fb62a_b.jpg": "ok"
+   },
+   "links": {
+    "https://ganso-sample.com/en/shop/kappabashi/experience": 200
+   }
+  }
+ },
+ "only-tokyo-2": {
+  "only-tokyo-18": {
+   "problems": [
+    "photo fails: market%2C_at_Toyosu%2C_Koto%2C_Tokyo_%282019-01-01%29_02.jpg",
+    "photo fails: hijyo_maguroseri01.jpg/1280px-Toshimashijyo_maguroseri01.jpg",
+    "photo fails: hijyo_maguroseri02.jpg/1280px-Toshimashijyo_maguroseri02.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Toyosu_fish_market%2C_at_Toyosu%2C_Koto%2C_Tokyo_%282019-01-01%29_02.jpg/1280px-Toyosu_fish_market%2C_at_Toyosu%2C_Koto%2C_Tokyo_%282019-01-01%29_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Toshimashijyo_maguroseri01.jpg/1280px-Toshimashijyo_maguroseri01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Toshimashijyo_maguroseri02.jpg/1280px-Toshimashijyo_maguroseri02.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://tokyocheapo.com/entertainment/sightseeing/toyosu-fish-market-what-to-know/": 200
+   }
+  },
+  "only-tokyo-19": {
+   "problems": [
+    "photo fails: iji_Outer_Market_-06.jpg/1280px-Tsukiji_Outer_Market_-06.jpg",
+    "photo fails: do_de_Tokio_02.jpg/1280px-Mercado_de_pescado_de_Tokio_02.jpg",
+    "photo fails: el_at_Tsukiji_fish_market_in_Tokyo%2C_Japan_in_July_2026.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Tsukiji_Outer_Market_-06.jpg/1280px-Tsukiji_Outer_Market_-06.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Mercado_de_pescado_de_Tokio_02.jpg/1280px-Mercado_de_pescado_de_Tokio_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Grilled_eel_at_Tsukiji_fish_market_in_Tokyo%2C_Japan_in_July_2026.jpg/1280px-Grilled_eel_at_Tsukiji_fish_market_in_Tokyo%2C_Japan_in_July_2026.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.japan-guide.com/e/e3021.html": 200,
+    "https://www.openstreetmap.org/way/606978548": 200
+   }
+  },
+  "only-tokyo-20": {
+   "problems": [
+    "photo fails: 876789%29.jpeg/1280px-Straight_Sunlight_%28179876789%29.jpeg",
+    "photo fails: i_dish_from_Tsukishima%2C_Tokyo%2C_Japan%3B_January_2013.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Straight_Sunlight_%28179876789%29.jpeg/1280px-Straight_Sunlight_%28179876789%29.jpeg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/8220/8344511753_3300058044_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Monjayaki_dish_from_Tsukishima%2C_Tokyo%2C_Japan%3B_January_2013.jpg/1280px-Monjayaki_dish_from_Tsukishima%2C_Tokyo%2C_Japan%3B_January_2013.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/85/index.html": 206
+   }
+  },
+  "only-tokyo-21": {
+   "problems": [
+    "2 photos",
+    "photo fails: org/wikipedia/commons/b/bd/Tsukemen_noodles_being_dipped.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tsukemen_noodles_being_dipped.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/3869/14874036785_1a9b0dc865_b.jpg": "ok"
+   },
+   "links": {
+    "https://timeout.com/tokyo/restaurants/taishoken-honten-higashi-ikebukuro": 200
+   }
+  },
+  "only-tokyo-22": {
+   "problems": [
+    "photo fails: mbikiya_Fruits_Nihonbashi_main_strore_%281%29_2026-07-19.jpg",
+    "photo fails: 9.jpg/1280px-Melon_Parfait%2C_Senbikiya_%286639281023%29.jpg",
+    "photo fails: /1280px-Strawberry_Parfait%2C_Senbikiya_%286639279479%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sembikiya_Fruits_Nihonbashi_main_strore_%281%29_2026-07-19.jpg/1280px-Sembikiya_Fruits_Nihonbashi_main_strore_%281%29_2026-07-19.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Melon_Parfait%2C_Senbikiya_%286639281023%29.jpg/1280px-Melon_Parfait%2C_Senbikiya_%286639281023%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Strawberry_Parfait%2C_Senbikiya_%286639279479%29.jpg/1280px-Strawberry_Parfait%2C_Senbikiya_%286639279479%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/2800403118": 200
+   }
+  },
+  "only-tokyo-23": {
+   "problems": [
+    "photo fails: ikipedia/commons/2/23/Ginza_Kimuraya_Sohonten_2022-11-16.jpg",
+    "photo fails: ommons/1/19/Ginza-Kimuraya-Sakura-Anpan---2023-11-28_002.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/2/23/Ginza_Kimuraya_Sohonten_2022-11-16.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/5467/8803864450_fb55a67190_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/1/19/Ginza-Kimuraya-Sakura-Anpan---2023-11-28_002.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gltjp.com/en/directory/item/10415/": 200
+   }
+  },
+  "only-tokyo-24": {
+   "problems": [
+    "photo fails: T%C5%8Dky%C5%8D-to_130-0015%2C_Japan_-_panoramio_%282%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/1_Chome-3_Yokoami%2C_Sumida-ku%2C_T%C5%8Dky%C5%8D-to_130-0015%2C_Japan_-_panoramio_%282%29.jpg/1280px-1_Chome-3_Yokoami%2C_Sumida-ku%2C_T%C5%8Dky%C5%8D-to_130-0015%2C_Japan_-_panoramio_%282%29.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/3559/3495108185_22aa5def98_b.jpg": "ok",
+    "https://live.staticflickr.com/3349/3495108887_db674f53dd_b.jpg": "ok"
+   },
+   "links": {
+    "https://gurunavi.com/en/e625300/rst": 200,
+    "https://www.openstreetmap.org/way/157050778": 200
+   }
+  },
+  "only-tokyo-25": {
+   "problems": [
+    "photo fails: /75/Cloudy_Sens%C5%8D-ji.jpg/1280px-Cloudy_Sens%C5%8D-ji.jpg",
+    "photo fails: pload.wikimedia.org/wikipedia/commons/b/b0/Sensoji_hondo.jpg",
+    "photo fails: e_%2831993880298%29.jpg/1280px-Fortune_%2831993880298%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Cloudy_Sens%C5%8D-ji.jpg/1280px-Cloudy_Sens%C5%8D-ji.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b0/Sensoji_hondo.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Fortune_%2831993880298%29.jpg/1280px-Fortune_%2831993880298%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.japantravel.com/places/japan/sensoji-temple/5": 200,
+    "https://www.japan-guide.com/e/e3001.html": 200
+   }
+  },
+  "only-tokyo-26": {
+   "problems": [
+    "photo fails: _-_Main_building.jpg/1280px-Meiji_Shrine_-_Main_building.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Meiji_Shrine_-_Main_building.jpg/1280px-Meiji_Shrine_-_Main_building.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/7086/26993640093_a9cb83877e_b.jpg": "ok",
+    "https://live.staticflickr.com/7377/27568719616_1ef92d5107_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.mlit.go.jp/tagengo-db/en/H30-00517.html": 206,
+    "https://www.openstreetmap.org/node/12056604669": 200
+   }
+  },
+  "only-tokyo-27": {
+   "problems": [
+    "photo fails: Theatre_2013_0328.jpg/1280px-Kabuki-za_Theatre_2013_0328.jpg",
+    "photo fails: 2019.jpg/1280px-Kabuki-za_Tower_Level_5_Roof_garden_2019.jpg",
+    "photo fails: 9B%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89_%2852995375775%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Kabuki-za_Theatre_2013_0328.jpg/1280px-Kabuki-za_Theatre_2013_0328.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Kabuki-za_Tower_Level_5_Roof_garden_2019.jpg/1280px-Kabuki-za_Tower_Level_5_Roof_garden_2019.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89_%2852995375775%29.jpg/1280px-%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89_%2852995375775%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.japantravel.com/tokyo/single-act-enjoyment-at-kabukiza/45060": 200
+   }
+  },
+  "only-tokyo-28": {
+   "problems": [
+    "photo fails: o_stable_building.jpg/1280px-Oshima_sumo_stable_building.jpg",
+    "photo fails: 8-19.jpg/1280px-Sumo_stable_training%2C_Tokyo_2014-08-19.jpg",
+    "photo fails: _3.jpg/1280px-Sumo_stable_training%2C_Tokyo_2014-08-19_3.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Oshima_sumo_stable_building.jpg/1280px-Oshima_sumo_stable_building.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Sumo_stable_training%2C_Tokyo_2014-08-19.jpg/1280px-Sumo_stable_training%2C_Tokyo_2014-08-19.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Sumo_stable_training%2C_Tokyo_2014-08-19_3.jpg/1280px-Sumo_stable_training%2C_Tokyo_2014-08-19_3.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.veltra.com/en/asia/japan/tokyo/a/208019": 200
+   }
+  },
+  "only-tokyo-29": {
+   "problems": [
+    "photo fails: yo_museum_building_-_Dec_3_2021_various_16_29_55_544000.jpeg",
+    "photo fails: t_Edo_Tokyo_Museum_-_Dec_3_2021_various_20_56_22_676000.jpeg",
+    "photo fails: tifacts_-_Edo_Tokyo_museum_-_Dec_3_2021_16_17_55_897000.jpeg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Edo-Tokyo_museum_building_-_Dec_3_2021_various_16_29_55_544000.jpeg/1280px-Edo-Tokyo_museum_building_-_Dec_3_2021_various_16_29_55_544000.jpeg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Exhibits_at_Edo_Tokyo_Museum_-_Dec_3_2021_various_20_56_22_676000.jpeg/1280px-Exhibits_at_Edo_Tokyo_Museum_-_Dec_3_2021_various_20_56_22_676000.jpeg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Jomon_artifacts_-_Edo_Tokyo_museum_-_Dec_3_2021_16_17_55_897000.jpeg/1280px-Jomon_artifacts_-_Edo_Tokyo_museum_-_Dec_3_2021_16_17_55_897000.jpeg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/1745/index.html": 206
+   }
+  },
+  "only-tokyo-30": {
+   "problems": [
+    "photo fails: kan_2010.jpg/1280px-Tokyo_National_Museum%2C_Honkan_2010.jpg",
+    "photo fails: seum.jpg/1280px-Painting_in_the_Japanese_national_museum.jpg",
+    "photo fails: s%C3%A9e_national_de_Tokyo%2C_Japon%29_%2842591706710%29.jpg",
+    "link 0: https://www.tnm.jp/?lang=en"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg/1280px-Tokyo_National_Museum%2C_Honkan_2010.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Painting_in_the_Japanese_national_museum.jpg/1280px-Painting_in_the_Japanese_national_museum.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Kimono_%28mus%C3%A9e_national_de_Tokyo%2C_Japon%29_%2842591706710%29.jpg/1280px-Kimono_%28mus%C3%A9e_national_de_Tokyo%2C_Japon%29_%2842591706710%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.tnm.jp/?lang=en": 0,
+    "https://www.japan-travel-kit.com/guides/attractions/tokyo-national-museum-tickets": 206
+   }
+  },
+  "only-tokyo-31": {
+   "problems": [
+    "photo fails: mb/e/eb/Y%C5%AByake_Dandan.jpg/1280px-Y%C5%AByake_Dandan.jpg",
+    "photo fails: mons/thumb/3/3d/Yanaka_Ginza_1.jpg/1280px-Yanaka_Ginza_1.jpg",
+    "photo fails: 4041690481%29.jpg/1280px-Beckoning_Cats_%284041690481%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Y%C5%AByake_Dandan.jpg/1280px-Y%C5%AByake_Dandan.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Yanaka_Ginza_1.jpg/1280px-Yanaka_Ginza_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Beckoning_Cats_%284041690481%29.jpg/1280px-Beckoning_Cats_%284041690481%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/737745076": 200
+   }
+  },
+  "only-tokyo-32": {
+   "problems": [
+    "photo fails: /a/ae/Gotoku-ji_Temple_09.jpg/1280px-Gotoku-ji_Temple_09.jpg",
+    "photo fails: mons/thumb/f/f8/PagodeGotokuji.jpg/1280px-PagodeGotokuji.jpg",
+    "photo fails: apanese_Lucky_Cat%29_Statues_at_Gotokuji_Temple%2C_Tokyo.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Gotoku-ji_Temple_09.jpg/1280px-Gotoku-ji_Temple_09.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/PagodeGotokuji.jpg/1280px-PagodeGotokuji.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Maneki-neko_%28Japanese_Lucky_Cat%29_Statues_at_Gotokuji_Temple%2C_Tokyo.jpg/1280px-Maneki-neko_%28Japanese_Lucky_Cat%29_Statues_at_Gotokuji_Temple%2C_Tokyo.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gltjp.com/en/article/item/21460/": 200,
+    "https://commons.wikimedia.org/wiki/File:Gotoku-ji_Temple_09.jpg": 200
+   }
+  },
+  "only-tokyo-33": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/5612/15760300116_107b32da30_b.jpg": "ok",
+    "https://live.staticflickr.com/7491/15598825637_287cfc7817_b.jpg": "ok",
+    "https://live.staticflickr.com/5287/5210334540_c446be4b97_b.jpg": "ok"
+   },
+   "links": {
+    "https://soranews24.com/2026/07/30/maximum-entry-fee-for-sento-public-baths-in-tokyo-increases-slightly-for-adults-next-month/": 200,
+    "https://www.city.nerima.tokyo.jp/kankomoyoshi/event/sonota/yokuzyou/nyuuyokuryoukinn.html": 206
+   }
+  },
+  "only-tokyo-34": {
+   "problems": [
+    "photo fails: %BD%E5%B1%B1%E7%A5%9E%E7%A4%BE_Hakusan_jinja_-_panoramio.jpg",
+    "photo fails: 76%29.jpg/1280px-Hakusan_Shrine_Ajisai_%2851925752976%29.jpg",
+    "photo fails: 26099879%29.jpg/1280px-Tokyo_Hydrangea_%2851926099879%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/6/6e/%E7%99%BD%E5%B1%B1%E7%A5%9E%E7%A4%BE_Hakusan_jinja_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Hakusan_Shrine_Ajisai_%2851925752976%29.jpg/1280px-Hakusan_Shrine_Ajisai_%2851925752976%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Tokyo_Hydrangea_%2851926099879%29.jpg/1280px-Tokyo_Hydrangea_%2851926099879%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/ev031/index.html": 206
+   }
+  }
+ },
+ "only-tokyo-3": {
+  "only-tokyo-35": {
+   "problems": [
+    "photo fails: 1280px-Horikiri_Iris_Garden_front_gate_banner_-2018-6-17.jpg",
+    "photo fails: 8-6-17.jpg/1280px-Horikiri_Iris_Garden_inside_-2018-6-17.jpg",
+    "photo fails: -6-17.jpg/1280px-Horikiri_Iris_Garden_flowers_-2018-6-17.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Horikiri_Iris_Garden_front_gate_banner_-2018-6-17.jpg/1280px-Horikiri_Iris_Garden_front_gate_banner_-2018-6-17.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Horikiri_Iris_Garden_inside_-2018-6-17.jpg/1280px-Horikiri_Iris_Garden_inside_-2018-6-17.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Horikiri_Iris_Garden_flowers_-2018-6-17.jpg/1280px-Horikiri_Iris_Garden_flowers_-2018-6-17.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/860/index.html": 206
+   }
+  },
+  "only-tokyo-36": {
+   "problems": [
+    "photo fails: pg/1280px-Garden_%40_Hotel_Chinzanso_Tokyo_(12970730404).jpg",
+    "photo fails: pg/1280px-Garden_%40_Hotel_Chinzanso_Tokyo_(12970738004).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Chinzan-so4.jpg/1280px-Chinzan-so4.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Garden_%40_Hotel_Chinzanso_Tokyo_(12970730404).jpg/1280px-Garden_%40_Hotel_Chinzanso_Tokyo_(12970730404).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Garden_%40_Hotel_Chinzanso_Tokyo_(12970738004).jpg/1280px-Garden_%40_Hotel_Chinzanso_Tokyo_(12970738004).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wikidata.org/wiki/Q5911367": 200,
+    "https://tokyocheapo.com/entertainment/outdoors/tokyo-firefly-festivals/": 200
+   }
+  },
+  "only-tokyo-37": {
+   "problems": [
+    "photo fails: 424.jpg/1280px-Todoroki_Valley_-_Tokyo,_Japan_-_DSC09424.jpg",
+    "photo fails: 0px-Bamboos_in_Todoroki_Valley_-_Tokyo,_Japan_-_DSC09428.jpg",
+    "photo fails: _201908.jpg/1280px-Fudo_no_Taki_(Todoroki_Valley)_201908.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Todoroki_Valley_-_Tokyo,_Japan_-_DSC09424.jpg/1280px-Todoroki_Valley_-_Tokyo,_Japan_-_DSC09424.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bamboos_in_Todoroki_Valley_-_Tokyo,_Japan_-_DSC09428.jpg/1280px-Bamboos_in_Todoroki_Valley_-_Tokyo,_Japan_-_DSC09428.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Fudo_no_Taki_(Todoroki_Valley)_201908.jpg/1280px-Fudo_no_Taki_(Todoroki_Valley)_201908.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/171048592": 200,
+    "https://kaibutsu-blog.com/todoroki-valley-2026/": 200
+   }
+  },
+  "only-tokyo-38": {
+   "problems": [
+    "photo fails: 86323).jpeg/1280px-Green_Tea_Hamarikyu_2017_(203086323).jpeg",
+    "photo fails: mb/e/e0/Nakajima-no-ochaya.jpg/1280px-Nakajima-no-ochaya.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/2019-09-06_Hama-riky%C5%AB_Garden_01.jpg/1280px-2019-09-06_Hama-riky%C5%AB_Garden_01.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Green_Tea_Hamarikyu_2017_(203086323).jpeg/1280px-Green_Tea_Hamarikyu_2017_(203086323).jpeg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nakajima-no-ochaya.jpg/1280px-Nakajima-no-ochaya.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/20/index.html": 206,
+    "https://www.tokyo-park.or.jp/teien/en/hama-rikyu/": 200
+   }
+  },
+  "only-tokyo-39": {
+   "problems": [
+    "photo fails: lden_Gai_(3742157466).jpg/1280px-Golden_Gai_(3742157466).jpg",
+    "photo fails: lden_Gai_(3742153460).jpg/1280px-Golden_Gai_(3742153460).jpg",
+    "photo fails: High_low_(23488513010).jpg/1280px-High_low_(23488513010).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Golden_Gai_(3742157466).jpg/1280px-Golden_Gai_(3742157466).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Golden_Gai_(3742153460).jpg/1280px-Golden_Gai_(3742153460).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/High_low_(23488513010).jpg/1280px-High_low_(23488513010).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/62": 206,
+    "https://www.lonelyplanet.com/japan/tokyo/attractions/golden-gai/a/poi-sig/1611890/356817": 200
+   }
+  },
+  "only-tokyo-40": {
+   "problems": [
+    "photo fails: jpg/1280px-Omoide_Yokocho_in_Shinjuku_area,_Tokyo,_Japan.jpg",
+    "photo fails: (32597404431).jpg/1280px-Semi_outdoor_2016_(32597404431).jpg",
+    "photo fails: 7%84%BC%E3%82%BD%E3%83%90_%E8%8B%A5%E6%9C%88_(380536732).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Omoide_Yokocho_in_Shinjuku_area,_Tokyo,_Japan.jpg/1280px-Omoide_Yokocho_in_Shinjuku_area,_Tokyo,_Japan.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Semi_outdoor_2016_(32597404431).jpg/1280px-Semi_outdoor_2016_(32597404431).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/%E3%82%BD%E3%83%BC%E3%82%B9%E7%84%BC%E3%82%BD%E3%83%90_%E8%8B%A5%E6%9C%88_(380536732).jpg/1280px-%E3%82%BD%E3%83%BC%E3%82%B9%E7%84%BC%E3%82%BD%E3%83%90_%E8%8B%A5%E6%9C%88_(380536732).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gotokyo.org/en/spot/63/index.html": 206
+   }
+  },
+  "only-tokyo-41": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.timeout.com/tokyo/music/jbs": 200,
+    "https://whereintokyo.com/venues/25614.html": 200
+   }
+  },
+  "only-tokyo-42": {
+   "problems": [
+    "photo fails: mb/c/cc/Meji_Jingu_Stadium.jpg/1280px-Meji_Jingu_Stadium.jpg",
+    "photo fails: 6/Jingu_stadium_150815A.JPG/1280px-Jingu_stadium_150815A.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Meji_Jingu_Stadium.jpg/1280px-Meji_Jingu_Stadium.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/%E7%A5%9E%E5%AE%AE_2013_(9172490252).jpg/1280px-%E7%A5%9E%E5%AE%AE_2013_(9172490252).jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Jingu_stadium_150815A.JPG/1280px-Jingu_stadium_150815A.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/search?query=Meiji%20Jingu%20Stadium": 200,
+    "https://tanaka-tokyotours.com/tokyo-ballparks/jingu-stadium": 200
+   }
+  },
+  "only-tokyo-43": {
+   "problems": [
+    "photo fails: 1.jpg/1280px-Templo_K%C5%8Dtoku-in,_Kamakura_-_2026_-_01.jpg",
+    "photo fails: x-Meigetsuin_temple_-_Kanagawa_-_2025_June_21_various_02.jpg",
+    "photo fails: -Incense_in_front_of_Great_Buddha,_Kamakura_(3801508051).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Templo_K%C5%8Dtoku-in,_Kamakura_-_2026_-_01.jpg/1280px-Templo_K%C5%8Dtoku-in,_Kamakura_-_2026_-_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Meigetsuin_temple_-_Kanagawa_-_2025_June_21_various_02.jpg/1280px-Meigetsuin_temple_-_Kanagawa_-_2025_June_21_various_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Incense_in_front_of_Great_Buddha,_Kamakura_(3801508051).jpg/1280px-Incense_in_front_of_Great_Buddha,_Kamakura_(3801508051).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.kotoku-in.jp/en": 200
+   }
+  },
+  "only-tokyo-44": {
+   "problems": [
+    "coordinates 83 km out (fine only for a day trip)",
+    "photo fails: th_active_sulphur_vents_and_hot_springs_in_Hakone,_Japan.jpg",
+    "photo fails: ation.JPG/1280px-Owakudani_Valley_near_Owakudani_Station.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/A_view_of_Owakudani_-_a_volcanic_valley_with_active_sulphur_vents_and_hot_springs_in_Hakone,_Japan.jpg/1280px-A_view_of_Owakudani_-_a_volcanic_valley_with_active_sulphur_vents_and_hot_springs_in_Hakone,_Japan.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Path_in_%C5%8Cwakudani.jpg/1280px-Path_in_%C5%8Cwakudani.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Owakudani_Valley_near_Owakudani_Station.JPG/1280px-Owakudani_Valley_near_Owakudani_Station.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.japan-guide.com/e/e5203.html": 200,
+    "https://odakyu-global.com/blog/2052/": 200
+   }
+  },
+  "only-tokyo-45": {
+   "problems": [
+    "coordinates 120 km out (fine only for a day trip)",
+    "photo fails: jpg/1280px-Nikk%C5%8D_T%C5%8Dsh%C5%8D-g%C5%AB_20170325-2.jpg",
+    "photo fails: er_Hof_1.jpg/1280px-Nikko_Nikko_Tosho-gu_Mittlerer_Hof_1.jpg",
+    "photo fails: tail_-_Toshogu_Shrine_-_Nikko_-_Japan_-_10_(48042316647).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Nikk%C5%8D_T%C5%8Dsh%C5%8D-g%C5%AB_20170325-2.jpg/1280px-Nikk%C5%8D_T%C5%8Dsh%C5%8D-g%C5%AB_20170325-2.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Nikko_Nikko_Tosho-gu_Mittlerer_Hof_1.jpg/1280px-Nikko_Nikko_Tosho-gu_Mittlerer_Hof_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Architectural_Detail_-_Toshogu_Shrine_-_Nikko_-_Japan_-_10_(48042316647).jpg/1280px-Architectural_Detail_-_Toshogu_Shrine_-_Nikko_-_Japan_-_10_(48042316647).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.gltjp.com/en/article/item/20393": 200
+   }
+  },
+  "only-tokyo-46": {
+   "problems": [
+    "photo fails: goe_Kura_no_Machi_01.jpg/1280px-Kawagoe_Kura_no_Machi_01.jpg",
+    "photo fails: Kawagoe_Toki_no_Kane_1.jpg/1280px-Kawagoe_Toki_no_Kane_1.jpg",
+    "photo fails: kocho_2013-09.JPG/1280px-Kawagoe_Kashiya_Yokocho_2013-09.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Kawagoe_Kura_no_Machi_01.jpg/1280px-Kawagoe_Kura_no_Machi_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kawagoe_Toki_no_Kane_1.jpg/1280px-Kawagoe_Toki_no_Kane_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Kawagoe_Kashiya_Yokocho_2013-09.JPG/1280px-Kawagoe_Kashiya_Yokocho_2013-09.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/search?query=Toki%20no%20Kane%20Kawagoe": 200
+   }
+  },
+  "only-tokyo-47": {
+   "problems": [
+    "coordinates 91 km out (fine only for a day trip)",
+    "photo fails: ia/commons/thumb/8/8e/Takabisha_1.jpg/1280px-Takabisha_1.jpg",
+    "photo fails: 15426242118).jpg/1280px-TAKABISHA_-_Fuji-q_(15426242118).jpg",
+    "photo fails: bisha_roller_coaster.jpg/1280px-Takabisha_roller_coaster.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Takabisha_1.jpg/1280px-Takabisha_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/TAKABISHA_-_Fuji-q_(15426242118).jpg/1280px-TAKABISHA_-_Fuji-q_(15426242118).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Takabisha_roller_coaster.jpg/1280px-Takabisha_roller_coaster.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.fujiq.jp/en/ticket/index.html": 200,
+    "https://en.wikipedia.org/wiki/Takabisha": 200
+   }
+  },
+  "only-tokyo-48": {
+   "problems": [
+    "photo fails: ks_Metropolitan_Area_Outer_Underground_Discharge_Channel.jpg",
+    "photo fails: politan_Area_Outer_Underground_Discharge_Channel_catwalk.jpg",
+    "photo fails: /1/11/G-Cans_(3746042917).jpg/1280px-G-Cans_(3746042917).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Banner_Underground_works_Metropolitan_Area_Outer_Underground_Discharge_Channel.jpg/1280px-Banner_Underground_works_Metropolitan_Area_Outer_Underground_Discharge_Channel.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Banner_Metropolitan_Area_Outer_Underground_Discharge_Channel_catwalk.jpg/1280px-Banner_Metropolitan_Area_Outer_Underground_Discharge_Channel_catwalk.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/G-Cans_(3746042917).jpg/1280px-G-Cans_(3746042917).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.ktr.mlit.go.jp/edogawa/edogawa_index045.html": 206,
+    "https://www.tanaka-tokyotours.com/g-cans/": 200
+   }
+  },
+  "only-tokyo-49": {
+   "problems": [
+    "photo fails: DSCN3986.jpg/1280px-Shin-Yokohama_Raumen_Museum_DSCN3986.jpg",
+    "photo fails: yokohama_ramen01.JPG/1280px-Pcs34560_newyokohama_ramen01.JPG",
+    "photo fails: ipedia/commons/thumb/8/8f/Gaitou_tv.JPG/1280px-Gaitou_tv.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Shin-Yokohama_Raumen_Museum_DSCN3986.jpg/1280px-Shin-Yokohama_Raumen_Museum_DSCN3986.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Pcs34560_newyokohama_ramen01.JPG/1280px-Pcs34560_newyokohama_ramen01.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Gaitou_tv.JPG/1280px-Gaitou_tv.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.raumen.co.jp/english/": 200
+   }
+  },
+  "only-tokyo-50": {
+   "problems": [
+    "photo fails: ia/commons/thumb/2/20/Itcho-daira.JPG/1280px-Itcho-daira.JPG",
+    "photo fails: pg/1280px-Funicular_station_%40_Mount_Takao_(9876191635).jpg",
+    "photo fails: orest_(15743867579).jpg/1280px-Deep_Forest_(15743867579).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Itcho-daira.JPG/1280px-Itcho-daira.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Funicular_station_%40_Mount_Takao_(9876191635).jpg/1280px-Funicular_station_%40_Mount_Takao_(9876191635).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Deep_Forest_(15743867579).jpg/1280px-Deep_Forest_(15743867579).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://japanactivity.com/mount-takao-beer-mount-and-seasonal-dining": 206,
+    "https://www.walkerplus.com/event/ar0313e190395/price.html": 206
+   }
+  }
+ }
+}

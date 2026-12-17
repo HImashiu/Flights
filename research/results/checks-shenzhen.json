@@ -1,0 +1,686 @@
+{
+ "only-shenzhen-1": {
+  "only-shenzhen-01": {
+   "problems": [
+    "photo fails: -Ping_An_Finance_Centre_Shenzhen_China_%2836039717420%29.jpg",
+    "photo fails: -%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_07.jpg",
+    "photo fails: -%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_11.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Ping_An_Finance_Centre_Shenzhen_China_%2836039717420%29.jpg/1280px-Ping_An_Finance_Centre_Shenzhen_China_%2836039717420%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_07.jpg/1280px-%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_07.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_11.jpg/1280px-%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_11.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center": 200,
+    "https://www.dahepiao.com/lvyounews1/20250228505387.html": 200
+   }
+  },
+  "only-shenzhen-02": {
+   "problems": [
+    "photo fails: 5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_04.jpg",
+    "photo fails: 5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_16.jpg",
+    "photo fails: 5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_32.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89%E5%8D%80_Bao%27An_%E6%AD%A1%E6%A8%82%E6%B8%AF%E7%81%A3_Park_OH_Bay_%E6%B5%B7%E6%BF%B1%E6%96%87%E5%8C%96%E5%85%AC%E5%9C%92_Haibin_Culture_Park_Bay_%E6%91%A9%E5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_04.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89%E5%8D%80_Bao%27An_%E6%AD%A1%E6%A8%82%E6%B8%AF%E7%81%A3_Park_OH_Bay_%E6%B5%B7%E6%BF%B1%E6%96%87%E5%8C%96%E5%85%AC%E5%9C%92_Haibin_Culture_Park_Bay_%E6%91%A9%E5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_04.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89%E5%8D%80_Bao%27An_%E6%AD%A1%E6%A8%82%E6%B8%AF%E7%81%A3_Park_OH_Bay_%E6%B5%B7%E6%BF%B1%E6%96%87%E5%8C%96%E5%85%AC%E5%9C%92_Haibin_Culture_Park_Bay_%E6%91%A9%E5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_16.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89%E5%8D%80_Bao%27An_%E6%AD%A1%E6%A8%82%E6%B8%AF%E7%81%A3_Park_OH_Bay_%E6%B5%B7%E6%BF%B1%E6%96%87%E5%8C%96%E5%85%AC%E5%9C%92_Haibin_Culture_Park_Bay_%E6%91%A9%E5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_16.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89%E5%8D%80_Bao%27An_%E6%AD%A1%E6%A8%82%E6%B8%AF%E7%81%A3_Park_OH_Bay_%E6%B5%B7%E6%BF%B1%E6%96%87%E5%8C%96%E5%85%AC%E5%9C%92_Haibin_Culture_Park_Bay_%E6%91%A9%E5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_32.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89%E5%8D%80_Bao%27An_%E6%AD%A1%E6%A8%82%E6%B8%AF%E7%81%A3_Park_OH_Bay_%E6%B5%B7%E6%BF%B1%E6%96%87%E5%8C%96%E5%85%AC%E5%9C%92_Haibin_Culture_Park_Bay_%E6%91%A9%E5%A4%A9%E8%BC%AA_eye_Glory_ferris_wheel_July_2023_Px3_32.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.eastchinatrip.com/china-attraction-tickets/shenzhen/bay-glory-ferris-wheel-tickets/": 200,
+    "https://en.wikipedia.org/wiki/Bay_Glory": 200
+   }
+  },
+  "only-shenzhen-03": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.sznews.com/news/content/2026-02/06/content_31937397.htm": 200
+   }
+  },
+  "only-shenzhen-04": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/2411/2247313151_8922379d78_b.jpg": "ok",
+    "https://live.staticflickr.com/2482/5763642933_4c316556f8_b.jpg": "ok",
+    "https://live.staticflickr.com/559/32087673950_d26786be7a_b.jpg": "ok"
+   },
+   "links": {
+    "https://m.bendibao.com/show996309_6.html": 200,
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan": 200
+   }
+  },
+  "only-shenzhen-05": {
+   "problems": [
+    "1 photos",
+    "photo fails: 7/OCT_East_in_June_2019.jpg/1280px-OCT_East_in_June_2019.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/OCT_East_in_June_2019.jpg/1280px-OCT_East_in_June_2019.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.bendibao.com/show610754_4.html": 200,
+    "https://en.wikivoyage.org/wiki/Shenzhen/East": 200
+   }
+  },
+  "only-shenzhen-06": {
+   "problems": [
+    "0 photos",
+    "link 202: https://sz.bendibao.com/tour/2024109/ly979640.html"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.trip.com/travel-guide/destination/shenzhen-26/": 200,
+    "https://sz.bendibao.com/tour/2024109/ly979640.html": 202
+   }
+  },
+  "only-shenzhen-07": {
+   "problems": [
+    "photo fails: 813%29.jpg/1280px-WINDOWS_OF_THE_WORLD_SHENZHEN_%2813%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/WINDOWS_OF_THE_WORLD_SHENZHEN_%2813%29.jpg/1280px-WINDOWS_OF_THE_WORLD_SHENZHEN_%2813%29.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/3219/2904676924_a078ded775_b.jpg": "ok",
+    "https://live.staticflickr.com/3017/2905220594_9c636ded40_b.jpg": "ok"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan": 200,
+    "https://www.klook.com/en-US/activity/9352-window-of-the-world-ticket-guangdong": 403
+   }
+  },
+  "only-shenzhen-08": {
+   "problems": [
+    "photo fails: _shenzhen_2011.JPG/1280px-1_splendid_china_shenzhen_2011.JPG",
+    "photo fails: 280px-Night_Chinese_Cultural_Show_at_the_Phoenix_Theater.jpg",
+    "photo fails: _of_Potala_Palace.jpg/1280px-Miniatures_of_Potala_Palace.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/1_splendid_china_shenzhen_2011.JPG/1280px-1_splendid_china_shenzhen_2011.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Night_Chinese_Cultural_Show_at_the_Phoenix_Theater.jpg/1280px-Night_Chinese_Cultural_Show_at_the_Phoenix_Theater.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Miniatures_of_Potala_Palace.jpg/1280px-Miniatures_of_Potala_Palace.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.bendibao.com/show978368.html": 200,
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan": 200
+   }
+  },
+  "only-shenzhen-09": {
+   "problems": [
+    "photo fails: bei_walking_street.jpg/1280px-Huaqiangbei_walking_street.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Huaqiangbei_walking_street.jpg/1280px-Huaqiangbei_walking_street.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/5273/14146070270_032294a669_b.jpg": "ok",
+    "https://live.staticflickr.com/2927/14331957184_4972eba792_b.jpg": "ok"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center": 200
+   }
+  },
+  "only-shenzhen-10": {
+   "problems": [
+    "1 photos",
+    "photo fails: /thumb/b/b3/DJIStoreShenzhen.jpg/1280px-DJIStoreShenzhen.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/DJIStoreShenzhen.jpg/1280px-DJIStoreShenzhen.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dji.com/where-to-buy/flagship/cn-sz": 206
+   }
+  },
+  "only-shenzhen-11": {
+   "problems": [
+    "photo fails: _PARK_%2839%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2839%29.jpg",
+    "photo fails: _PARK_%2813%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2813%29.jpg",
+    "photo fails: _PARK_%2867%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2867%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/SHENZHEN_TALENTS_PARK_%2839%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2839%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/SHENZHEN_TALENTS_PARK_%2813%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2813%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/SHENZHEN_TALENTS_PARK_%2867%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2867%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.sznews.com/news/content/2025-09/29/content_31704262.htm": 200
+   }
+  },
+  "only-shenzhen-12": {
+   "problems": [
+    "0 photos",
+    "link 202: e-permit-for-fully-driverless-commercial-robotaxi-operations"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.barchart.com/story/news/35820720/pony-ai-granted-shenzhen-s-first-citywide-permit-for-fully-driverless-commercial-robotaxi-operations": 202
+   }
+  },
+  "only-shenzhen-13": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.timeout.hk/news/shenzhen-has-launched-self-driving-shuttle-buses-for-cross-border-travellers-090925": 403
+   }
+  },
+  "only-shenzhen-14": {
+   "problems": [
+    "photo fails: _PARK_%2826%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2826%29.jpg",
+    "photo fails: _PARK_%2810%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2810%29.jpg",
+    "photo fails: _PARK_%2864%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2864%29.jpg",
+    "link 202: https://sz.bendibao.com/tour/2021812/ly871061.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/SHENZHEN_TALENTS_PARK_%2826%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2826%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/SHENZHEN_TALENTS_PARK_%2810%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2810%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/SHENZHEN_TALENTS_PARK_%2864%29.jpg/1280px-SHENZHEN_TALENTS_PARK_%2864%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.bendibao.com/jingdian/shenrencaigongyuan/": 200,
+    "https://sz.bendibao.com/tour/2021812/ly871061.html": 202
+   }
+  },
+  "only-shenzhen-15": {
+   "problems": [
+    "0 photos",
+    "link 0: ews.cn/tech/20250729/e1207efc30bd4cf9b42c6e5b1cae8bff/c.html"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.news.cn/tech/20250729/e1207efc30bd4cf9b42c6e5b1cae8bff/c.html": 0
+   }
+  },
+  "only-shenzhen-16": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://m.jiemian.com/article/13757319.html": 200
+   }
+  },
+  "only-shenzhen-17": {
+   "problems": [
+    "2 photos",
+    "photo fails: _Technology_Museum_name_sign_n_gray_facade_May_2025_R12S.jpg",
+    "photo fails: zhen_Science_%26_Technology_Museum_tour_May_2025_R12S_16.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%85%89%E6%98%8E%E5%8D%80_Guangming_%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%B8%E6%8A%80%E8%A1%93%E9%A4%A8_Shenzhen_Science_%26_Technology_Museum_name_sign_n_gray_facade_May_2025_R12S.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%85%89%E6%98%8E%E5%8D%80_Guangming_%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%B8%E6%8A%80%E8%A1%93%E9%A4%A8_Shenzhen_Science_%26_Technology_Museum_name_sign_n_gray_facade_May_2025_R12S.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%85%89%E6%98%8E%E5%8D%80_Guangming_%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%B8%E6%8A%80%E8%A1%93%E9%A4%A8_Shenzhen_Science_%26_Technology_Museum_tour_May_2025_R12S_16.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%85%89%E6%98%8E%E5%8D%80_Guangming_%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%B8%E6%8A%80%E8%A1%93%E9%A4%A8_Shenzhen_Science_%26_Technology_Museum_tour_May_2025_R12S_16.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.bendibao.com/show987061.html": 200
+   }
+  }
+ },
+ "only-shenzhen-2": {
+  "only-shenzhen-18": {
+   "problems": [
+    "photo fails: 28Day%29.JPG/1280px-Dafen_Oil_Painting_Village_%28Day%29.JPG",
+    "photo fails: jpg/1280px-Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+    "photo fails: A7%E8%8A%AC%E6%B2%B9%E7%94%BB%E6%9D%91%E6%B5%AE%E9%9B%95.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Dafen_Oil_Painting_Village_%28Day%29.JPG/1280px-Dafen_Oil_Painting_Village_%28Day%29.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Artists_at_work_in_Dafen_Oil_Painting_Village.jpg/1280px-Artists_at_work_in_Dafen_Oil_Painting_Village.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%94%BB%E6%9D%91%E6%B5%AE%E9%9B%95.JPG/1280px-%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%94%BB%E6%9D%91%E6%B5%AE%E9%9B%95.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/248181066": 200,
+    "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm": 200
+   }
+  },
+  "only-shenzhen-19": {
+   "problems": [
+    "photo fails: SHENZHEN_%286%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%286%29.jpg",
+    "photo fails: ENZHEN_%2817%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2817%29.jpg",
+    "photo fails: ENZHEN_%2840%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2840%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/OCT_LOFT%2C_SHENZHEN_%286%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%286%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/OCT_LOFT%2C_SHENZHEN_%2817%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2817%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/OCT_LOFT%2C_SHENZHEN_%2840%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2840%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan": 200
+   }
+  },
+  "only-shenzhen-20": {
+   "problems": [
+    "0 photos",
+    "link 0: w.sz.gov.cn/en_szgov/news/notices/content/post_12749765.html"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.sz.gov.cn/en_szgov/news/notices/content/post_12749765.html": 0
+   }
+  },
+  "only-shenzhen-21": {
+   "problems": [
+    "photo fails: kou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_09.jpg",
+    "photo fails: kou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_08.jpg",
+    "photo fails: n_Nanshan_Shekou_Sea_World_water_pool_April_2025_R12S_10.jpg",
+    "link 0: global.hk01.com/北上广东/60280828/深圳传奇邮轮明华轮焕新-上演中国首部原创沉浸肢体剧-交易人生"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_09.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_09.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_08.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_08.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_April_2025_R12S_10.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_April_2025_R12S_10.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://global.hk01.com/北上广东/60280828/深圳传奇邮轮明华轮焕新-上演中国首部原创沉浸肢体剧-交易人生": 0,
+    "https://www.openstreetmap.org/way/105683429": 200
+   }
+  },
+  "only-shenzhen-22": {
+   "problems": [
+    "photo fails: rld_at_night_3.JPG/1280px-Shekou_Marine_World_at_night_3.JPG",
+    "photo fails: a_World_shop_Birol_Bistronomy_Restaurant_April_2025_R12S.jpg",
+    "photo fails: ekou_Sea_World_water_pool_pink_flower_April_2025_R12S_12.jpg",
+    "link 0: Explore/Districts/NanshanDistrict/content/post_11884972.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Shekou_Marine_World_at_night_3.JPG/1280px-Shekou_Marine_World_at_night_3.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/SZ_Shenzhen_Nanshan_Shekou_Sea_World_shop_Birol_Bistronomy_Restaurant_April_2025_R12S.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_shop_Birol_Bistronomy_Restaurant_April_2025_R12S.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_pink_flower_April_2025_R12S_12.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_pink_flower_April_2025_R12S_12.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html": 0
+   }
+  },
+  "only-shenzhen-23": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://globalfromasia.com/reviews/bionic-brew": 206
+   }
+  },
+  "only-shenzhen-24": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.hk01.com/sns/article/60310019": 206
+   }
+  },
+  "only-shenzhen-25": {
+   "problems": [
+    "photo fails: Roast_Goose_Restaurant_food_dinner_December_2025_N13P_11.jpg",
+    "photo fails: Roast_Goose_Restaurant_food_dinner_December_2025_N13P_08.jpg",
+    "photo fails: ZaiGe_Roast_Goose_Restaurant_night_December_2025_N13P_02.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_11.jpg/1280px-GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_11.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_08.jpg/1280px-GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_08.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_night_December_2025_N13P_02.jpg/1280px-GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_night_December_2025_N13P_02.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://govt.chinadaily.com.cn/s/201804/03/WS5b78867c498e855160e8f699/gongming-baked-goose-gong-ming-shao-e-gongmingshaoe.html": 200
+   }
+  },
+  "only-shenzhen-26": {
+   "problems": [
+    "photo fails: _Kong.jpg/1280px-Sun_dried_oysters_in_Deep_Bay_Hong_Kong.jpg",
+    "photo fails: 7%E5%AE%97%E7%A5%A0%EF%BC%88%E5%86%85%E6%99%AF%EF%BC%894.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Sun_dried_oysters_in_Deep_Bay_Hong_Kong.jpg/1280px-Sun_dried_oysters_in_Deep_Bay_Hong_Kong.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/2578/3761582284_9b281af57a_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/20220423-%E8%BE%9B%E5%85%BB%E9%99%88%E6%B0%8F%E5%A4%A7%E5%AE%97%E7%A5%A0%EF%BC%88%E5%86%85%E6%99%AF%EF%BC%894.jpg/1280px-20220423-%E8%BE%9B%E5%85%BB%E9%99%88%E6%B0%8F%E5%A4%A7%E5%AE%97%E7%A5%A0%EF%BC%88%E5%86%85%E6%99%AF%EF%BC%894.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/12446783104": 200
+   }
+  },
+  "only-shenzhen-27": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/1253/706607173_e46ba28f2b_b.jpg": "ok",
+    "https://live.staticflickr.com/1135/707491598_360eef9055_b.jpg": "ok",
+    "https://live.staticflickr.com/1347/706611837_896d7a4efe_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.newsgd.com/node_c8f73edf09/aa439887fd.shtml": 206
+   }
+  },
+  "only-shenzhen-28": {
+   "problems": [
+    "photo fails: _evening_May_2023_Px3_12_Chaoshan_beef_hotpot_Restaurant.jpg",
+    "photo fails: 97_Donngmen_shop_beef_hotpot_restaurant_May_2024_R12S_02.jpg",
+    "photo fails: ou_Baheli_Haiji_Beef_Hotpot_at_ZGC1_%2820221003125830%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_evening_May_2023_Px3_12_Chaoshan_beef_hotpot_Restaurant.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_evening_May_2023_Px3_12_Chaoshan_beef_hotpot_Restaurant.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%80%81%E8%A1%97_LaoJie_%E6%9D%B1%E9%96%80%E6%AD%A5%E8%A1%8C%E8%A1%97_Donngmen_shop_beef_hotpot_restaurant_May_2024_R12S_02.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%80%81%E8%A1%97_LaoJie_%E6%9D%B1%E9%96%80%E6%AD%A5%E8%A1%8C%E8%A1%97_Donngmen_shop_beef_hotpot_restaurant_May_2024_R12S_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Shantou_Baheli_Haiji_Beef_Hotpot_at_ZGC1_%2820221003125830%29.jpg/1280px-Shantou_Baheli_Haiji_Beef_Hotpot_at_ZGC1_%2820221003125830%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.chinahighlights.com/shenzhen/food-restaurant.htm": 200,
+    "https://m.bendibao.com/wangdian/huoguo/futian/list30.htm": 200
+   }
+  },
+  "only-shenzhen-29": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://m.bendibao.com/jingdian/nanaohaiweijie/": 200
+   }
+  },
+  "only-shenzhen-30": {
+   "problems": [
+    "photo fails: A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_06.jpg",
+    "photo fails: 97_Dongmen_Pedestrian_Street_night_November_2024_R12S_03.jpg",
+    "photo fails: F_Dongmen_Middle_Road_evening_February_2024_AcePro360_08.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_06.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_06.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_03.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_03.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%A7%A3%E6%94%BE%E8%B7%AF_Jiefang_Road_%E6%B9%96%E8%B2%9D%E8%B7%AF_Hubei_Road_%E6%9D%B1%E9%96%80%E4%B8%AD%E8%B7%AF_Dongmen_Middle_Road_evening_February_2024_AcePro360_08.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%A7%A3%E6%94%BE%E8%B7%AF_Jiefang_Road_%E6%B9%96%E8%B2%9D%E8%B7%AF_Hubei_Road_%E6%9D%B1%E9%96%80%E4%B8%AD%E8%B7%AF_Dongmen_Middle_Road_evening_February_2024_AcePro360_08.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.chinahighlights.com/shenzhen/food-restaurant.htm": 200,
+    "https://www.openstreetmap.org/way/673047309": 200
+   }
+  },
+  "only-shenzhen-31": {
+   "problems": [
+    "photo fails: %2853%29.jpg/1280px-Dapeng_Fortress%2C_Shenzhen_%2853%29.jpg",
+    "photo fails: 9/20260407_Tianhou_Gong.jpg/1280px-20260407_Tianhou_Gong.jpg",
+    "photo fails: 07_Zhengshi_Sima_Di.jpg/1280px-20260407_Zhengshi_Sima_Di.jpg",
+    "link 202: https://sz.bendibao.com/tour/2026430/ly1000783_7.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Dapeng_Fortress%2C_Shenzhen_%2853%29.jpg/1280px-Dapeng_Fortress%2C_Shenzhen_%2853%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/20260407_Tianhou_Gong.jpg/1280px-20260407_Tianhou_Gong.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/20260407_Zhengshi_Sima_Di.jpg/1280px-20260407_Zhengshi_Sima_Di.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://sz.bendibao.com/tour/2026430/ly1000783_7.html": 202,
+    "https://www.openstreetmap.org/way/404249608": 200
+   }
+  },
+  "only-shenzhen-32": {
+   "problems": [
+    "photo fails: -Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg",
+    "photo fails: -Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg",
+    "photo fails: x-Sugar_extractor_%28Longgang_Museum_of_Hakka_Culture%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg/1280px-Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg/1280px-Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sugar_extractor_%28Longgang_Museum_of_Hakka_Culture%29.jpg/1280px-Sugar_extractor_%28Longgang_Museum_of_Hakka_Culture%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1088961704": 200,
+    "https://m.bendibao.com/tour/ly717385.html": 200
+   }
+  },
+  "only-shenzhen-33": {
+   "problems": [
+    "photo fails: 3/Gankeng_Historic_Town.jpg/1280px-Gankeng_Historic_Town.jpg",
+    "photo fails: g_Ancient_Town_shop_n_wish_tree_signs_April_2025_R12S_20.jpg",
+    "photo fails: _Gankeng_Ancient_Town_shop_food_cakes_April_2025_R12S_02.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Gankeng_Historic_Town.jpg/1280px-Gankeng_Historic_Town.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_n_wish_tree_signs_April_2025_R12S_20.jpg/1280px-SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_n_wish_tree_signs_April_2025_R12S_20.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_food_cakes_April_2025_R12S_02.jpg/1280px-SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_food_cakes_April_2025_R12S_02.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1039077937": 200,
+    "https://en.wikivoyage.org/wiki/Shenzhen/East": 200
+   }
+  },
+  "only-shenzhen-34": {
+   "problems": [
+    "photo fails: n_Village_sign_January_2024_R12S_02.jpg/1280px-thumbnail.jpg",
+    "photo fails: l_Printmaking_Base_n_Park_n_Village_January_2024_R12S_05.jpg",
+    "photo fails: l_Printmaking_Base_n_Park_n_Village_January_2024_R12S_16.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_sign_January_2024_R12S_02.jpg/1280px-thumbnail.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_05.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_05.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_16.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_16.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/12099326769": 200,
+    "https://m.bendibao.com/jingdian/guanlanbanhuacun/price/": 200
+   }
+  }
+ },
+ "only-shenzhen-3": {
+  "only-shenzhen-35": {
+   "problems": [
+    "photo fails: 5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg",
+    "photo fails: jpg/1280px-20260203-%E8%A7%82%E9%9F%B3%E9%98%81%E4%BA%95.jpg",
+    "photo fails: 4%E5%8F%A4%E5%9F%8E%E5%9F%8E%E5%A2%99%E9%81%97%E5%9D%802.jpg",
+    "link 0: Explore/Districts/NanshanDistrict/content/post_11889388.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg/1280px-%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/20260203-%E8%A7%82%E9%9F%B3%E9%98%81%E4%BA%95.jpg/1280px-20260203-%E8%A7%82%E9%9F%B3%E9%98%81%E4%BA%95.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%9F%8E%E5%A2%99%E9%81%97%E5%9D%802.jpg/1280px-%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%9F%8E%E5%A2%99%E9%81%97%E5%9D%802.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11889388.html": 0,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Nantou%20Ancient%20City": 206
+   }
+  },
+  "only-shenzhen-36": {
+   "problems": [
+    "photo fails: a/Fenghuang_village_(1).jpg/1280px-Fenghuang_village_(1).jpg",
+    "photo fails: 7/Fenghuang_village_(4).jpg/1280px-Fenghuang_village_(4).jpg",
+    "photo fails: d/Fenghuang_village_(7).jpg/1280px-Fenghuang_village_(7).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Fenghuang_village_(1).jpg/1280px-Fenghuang_village_(1).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Fenghuang_village_(4).jpg/1280px-Fenghuang_village_(4).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fenghuang_village_(7).jpg/1280px-Fenghuang_village_(7).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Fenghuang%20Village%20Fuyong": 206
+   }
+  },
+  "only-shenzhen-37": {
+   "problems": [
+    "photo fails: xiaoping_lianhuashan.JPG/1280px-Dengxiaoping_lianhuashan.JPG",
+    "photo fails: /thumb/b/bf/Szlianhuashantop.JPG/1280px-Szlianhuashantop.JPG",
+    "photo fails: _Deng_Xiaoping_in_Lianhuashan_Park_Shenzen_China_1310759.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Dengxiaoping_lianhuashan.JPG/1280px-Dengxiaoping_lianhuashan.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Szlianhuashantop.JPG/1280px-Szlianhuashantop.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Statue_of_Deng_Xiaoping_in_Lianhuashan_Park_Shenzen_China_1310759.jpg/1280px-Statue_of_Deng_Xiaoping_in_Lianhuashan_Park_Shenzen_China_1310759.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.bendibao.com/jingdian/shenzhenlianhuashangongyuan/": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Lianhuashan%20Park%20Shenzhen": 206
+   }
+  },
+  "only-shenzhen-38": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen%20Natural%20History%20Museum": 206
+   }
+  },
+  "only-shenzhen-39": {
+   "problems": [
+    "photo fails: %A9%E9%A4%A8_Qianhai_Museum_facade_November_2026_R12S_01.jpg",
+    "photo fails: 9%E9%A4%A8_Qianhai_Museum_visitors_November_2026_R12S_01.jpg",
+    "photo fails: E9%A4%A8_Qianhai_Museum_water_pond_November_2026_R12S_01.jpg",
+    "link 0: s/ohpama/3630954/深圳前海博物馆1030开幕-预约前往交通懒人包-免费观赏3000件文物海景观景台赏日落"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_facade_November_2026_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_facade_November_2026_R12S_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_visitors_November_2026_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_visitors_November_2026_R12S_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_water_pond_November_2026_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_water_pond_November_2026_R12S_01.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Qianhai%20Museum": 206,
+    "https://www.stheadline.com/zh-hans/ohpama/3630954/深圳前海博物馆1030开幕-预约前往交通懒人包-免费观赏3000件文物海景观景台赏日落": 0
+   }
+  },
+  "only-shenzhen-40": {
+   "problems": [
+    "photo fails: ple,_Shenzhen_044.jpg/1280px-Hongfa_Temple,_Shenzhen_044.jpg",
+    "photo fails: ple,_Shenzhen_009.jpg/1280px-Hongfa_Temple,_Shenzhen_009.jpg",
+    "photo fails: LE,_SHENZHEN_(7).jpg/1280px-HONG_FA_TEMPLE,_SHENZHEN_(7).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Hongfa_Temple,_Shenzhen_044.jpg/1280px-Hongfa_Temple,_Shenzhen_044.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hongfa_Temple,_Shenzhen_009.jpg/1280px-Hongfa_Temple,_Shenzhen_009.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/HONG_FA_TEMPLE,_SHENZHEN_(7).jpg/1280px-HONG_FA_TEMPLE,_SHENZHEN_(7).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wikidata.org/wiki/Q3200921": 200,
+    "https://m.bendibao.com/jingdian/xianhuzhiwuyuan/": 200
+   }
+  },
+  "only-shenzhen-41": {
+   "problems": [
+    "2 photos"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/8349/8285240013_979aeb7315_b.jpg": "ok",
+    "https://live.staticflickr.com/8049/8078802641_445d9f519b_b.jpg": "ok"
+   },
+   "links": {
+    "https://m.bendibao.com/jingdian/hongshulinziranbaohuqu/": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Futian%20Mangrove%20Nature%20Reserve": 206
+   }
+  },
+  "only-shenzhen-42": {
+   "problems": [
+    "photo fails: ,_picture3.jpg/1280px-Entrance_of_Mount_Wutong,_picture3.jpg",
+    "photo fails: 6%A1%90%E5%B1%B1_%E5%A5%BD%E6%B1%89%E5%9D%A1_-_panoramio.jpg",
+    "photo fails: UNTAIN_(2).jpg/1280px-A_WATERFALL_IN_WUTONG_MOUNTAIN_(2).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Entrance_of_Mount_Wutong,_picture3.jpg/1280px-Entrance_of_Mount_Wutong,_picture3.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2007_%E6%B7%B1%E5%9C%B3_%E6%A2%A7%E6%A1%90%E5%B1%B1_%E5%A5%BD%E6%B1%89%E5%9D%A1_-_panoramio.jpg/1280px-2007_%E6%B7%B1%E5%9C%B3_%E6%A2%A7%E6%A1%90%E5%B1%B1_%E5%A5%BD%E6%B1%89%E5%9D%A1_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/A_WATERFALL_IN_WUTONG_MOUNTAIN_(2).jpg/1280px-A_WATERFALL_IN_WUTONG_MOUNTAIN_(2).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Shenzhen/Center": 200
+   }
+  },
+  "only-shenzhen-43": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://m.bendibao.com/show1000797.html": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Dongchong%20Shenzhen": 206
+   }
+  },
+  "only-shenzhen-44": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/4323/35901011762_c12708395f_b.jpg": "ok",
+    "https://live.staticflickr.com/7408/9347093823_f971a7cfbd_b.jpg": "ok",
+    "https://live.staticflickr.com/7424/9349870456_b956cd7ff8_b.jpg": "ok"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Jiaochangwei%20Shenzhen": 206
+   }
+  },
+  "only-shenzhen-45": {
+   "problems": [
+    "coordinates 292 km out (fine only for a day trip)",
+    "photo fails: dge_20191211.jpg/1280px-Chaozhou_Guangji_Bridge_20191211.jpg",
+    "photo fails: Guangji_Bridge,_China1.jpg/1280px-Guangji_Bridge,_China1.jpg",
+    "photo fails: _Guangji_Bridge_01.jpg/1280px-20230206_Guangji_Bridge_01.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Chaozhou_Guangji_Bridge_20191211.jpg/1280px-Chaozhou_Guangji_Bridge_20191211.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Guangji_Bridge,_China1.jpg/1280px-Guangji_Bridge,_China1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/20230206_Guangji_Bridge_01.jpg/1280px-20230206_Guangji_Bridge_01.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://gs.ctrip.com/html5/you/sight/fengshun2934/56634.html": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Guangji%20Bridge%20Chaozhou": 206
+   }
+  },
+  "only-shenzhen-46": {
+   "problems": [
+    "photo fails: zhenZhongshanBridge1.jpg/1280px-ShenzhenZhongshanBridge1.jpg",
+    "photo fails: lEntrance.jpg/1280px-ShenzhenZhongshanLinkTunnelEntrance.jpg",
+    "photo fails: _Link_2025.06.jpg/1280px-Shenzhen-Zhongshan_Link_2025.06.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/ShenzhenZhongshanBridge1.jpg/1280px-ShenzhenZhongshanBridge1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/ShenzhenZhongshanLinkTunnelEntrance.jpg/1280px-ShenzhenZhongshanLinkTunnelEntrance.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Shenzhen-Zhongshan_Link_2025.06.jpg/1280px-Shenzhen-Zhongshan_Link_2025.06.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen-Zhongshan%20Link": 206,
+    "https://www.stheadline.com/travel/3351964/": 200
+   }
+  },
+  "only-shenzhen-47": {
+   "problems": [
+    "coordinates 99 km out (fine only for a day trip)",
+    "photo fails: _-_panoramio.jpg/1280px-Canton_Tower,_sunset_-_panoramio.jpg",
+    "photo fails: /1280px-Canton_Tower_-_433M_Sightseeing_Observation_Deck.jpg",
+    "photo fails: ower_(48393716672).jpg/1280px-Canton_Tower_(48393716672).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Canton_Tower,_sunset_-_panoramio.jpg/1280px-Canton_Tower,_sunset_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Canton_Tower_-_433M_Sightseeing_Observation_Deck.jpg/1280px-Canton_Tower_-_433M_Sightseeing_Observation_Deck.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Canton_Tower_(48393716672).jpg/1280px-Canton_Tower_(48393716672).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Canton%20Tower%20Guangzhou": 206,
+    "https://www.thechinajourney.com/guangzhou-canton-tower-guide/": 403
+   }
+  },
+  "only-shenzhen-48": {
+   "problems": [
+    "photo fails: 0px-Humen-opium-war-museum-weiyuan-fort-and-humen-bridge.jpg",
+    "photo fails: 7).jpg/1280px-Opium_War_Museum_11426-Humen_(49021746827).jpg",
+    "photo fails: 1).jpg/1280px-Opium_War_Museum_11483-Humen_(49021546471).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Humen-opium-war-museum-weiyuan-fort-and-humen-bridge.jpg/1280px-Humen-opium-war-museum-weiyuan-fort-and-humen-bridge.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Opium_War_Museum_11426-Humen_(49021746827).jpg/1280px-Opium_War_Museum_11426-Humen_(49021746827).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Opium_War_Museum_11483-Humen_(49021546471).jpg/1280px-Opium_War_Museum_11483-Humen_(49021546471).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Humen%20Opium%20War%20Museum": 206
+   }
+  },
+  "only-shenzhen-49": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen%20International%20Museum%20of%20Art": 206
+   }
+  },
+  "only-shenzhen-50": {
+   "problems": [
+    "coordinates 86 km out (fine only for a day trip)",
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=%E5%8F%8C%E6%9C%88%E6%B9%BE%E8%A7%82%E6%99%AF%E5%8F%B0": 206
+   }
+  }
+ }
+}

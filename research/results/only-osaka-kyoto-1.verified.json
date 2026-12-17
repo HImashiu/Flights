@@ -1,0 +1,1710 @@
+[
+ {
+  "id": "only-osaka-kyoto-01",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Record & thrill",
+  "name": "Super Nintendo World & Donkey Kong Country",
+  "name_local": "ユニバーサル・スタジオ・ジャパン スーパー・ニンテンドー・ワールド／ドンキーコング・カントリー",
+  "why": "Mario Kart in AR plus Donkey Kong Country, a land that debuted here in Dec 2024",
+  "tip": "Timed entry via USJ app or Express Pass; Conan anime rides run to 30 Jun 2027",
+  "status": "open",
+  "status_note": "Park open daily. Donkey Kong Country (opened Dec 2024) is an area inside Super Nintendo World and needs an Area Timed Entry Ticket from the USJ app (or an Express Pass / package with guaranteed entry). Detective Conan: The World runs 10 Feb - 30 Jun 2027, so it is on for 19-21 Jun. Sat 19 and Sun 20 Jun are weekend dates, likely pricier and busier than Mon 21.",
+  "location": {
+   "address_en": "Universal Studios Japan, 2-1-33 Sakurajima, Konohana-ku, Osaka 554-0031",
+   "address_local": "〒554-0031 大阪府大阪市此花区桜島2-1-33",
+   "lat": 34.668567,
+   "lng": 135.430147,
+   "datum": "WGS-84",
+   "nearest_station": "Universal City Station (JR Yumesaki Line), short walk to the gate",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.668567,135.430147",
+   "amap_url": null,
+   "source_url": "https://www.openstreetmap.org/relation/21230390"
+  },
+  "price": {
+   "min": 8400,
+   "max": 11900,
+   "currency": "JPY",
+   "unit": "per person per day (1-Day Studio Pass, adult 12+)",
+   "usd_approx": "52–74",
+   "cop_approx": "182,700–258,800",
+   "fx_date": "2026-12-16",
+   "covers": "Park entry; price varies by date (demand-based). Area timed-entry ticket is issued in the app; Express Pass is extra (price not confirmed)",
+   "source_url": "https://castel.jp/usj/ticket/universal-studio-japan-ticket",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Typically about 09:00-21:00; changes by date (check the USJ calendar)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Buy the Studio Pass online and get the Super Nintendo World Area Timed Entry Ticket in the USJ app (distribution machines ended); or buy an Express Pass / package with guaranteed entry. Ticket sale dates not found.",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Universal City (USJ), Konohana",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 480,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Mario Kart in AR and Mine-Cart Madness in a Nintendo land",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Super_Nintendo_World_%28Universal_Studios_Japan%29.png/1280px-Super_Nintendo_World_%28Universal_Studios_Japan%29.png",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=102957962",
+    "author": "Basil the Bat Lord",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Super Nintendo World at Universal Studios Japan",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/51563383977_15de8a141c_b.jpg",
+    "source_page": "https://www.flickr.com/photos/68532869@N08/51563383977",
+    "author": "Japanexperterna.se",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Bowser statue inside Bowser's Castle, Super Nintendo World",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Entrance_to_Donkey_Kong_Country.jpg/1280px-Entrance_to_Donkey_Kong_Country.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=164379904",
+    "author": "Avatar5991",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance to Donkey Kong Country",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://happyell.co.jp/world/usjbeginner",
+   "https://castel.jp/usj/ticket/universal-studio-japan-ticket",
+   "https://www.toy-people.com/en/?p=115635",
+   "https://www.openstreetmap.org/relation/21230390",
+   "https://essential-japan.com/news/universal-studios-japan-set-to-lower-prices-from-september-2026/",
+   "https://www.usj.co.jp/web/ja/jp/events/universal-cool-japan-2027/conan"
+  ],
+  "missing": [
+   "hours: no official schedule for 19-21 Jun 2027 yet",
+   "price: Studio Pass sources disagree (8,200-11,900 yen); Express Pass price not found",
+   "address_local: Japanese address from general knowledge (OSM confirms postcode 554-0031 only)"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all three viewed and show Super Nintendo World / Bowser statue in Bowser's Castle (Flickr title confirms) / Donkey Kong Country entrance; first photo's check failure was a Wikimedia 429, not a bad file. Location: OSM reverse gives Mario Motors, 2-1-33 USJ, Konohana 554-0031; Commons GPS of the main photo is within 100 m. Price: 8,400 yen minimum confirmed by essential-japan.com (dynamic pricing from 1 Sep 2026); the 11,900 top only from castel.jp. Status: Conan World 10 Feb - 30 Jun 2027 confirmed on usj.co.jp. Date fit: no closed day, date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-02",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Record & thrill",
+  "name": "Edge the Harukas",
+  "name_local": "エッジ・ザ・ハルカス（あべのハルカス300）",
+  "why": "Harnessed walk along the open roof edge of 300m Abeno Harukas, Osaka's tallest tower",
+  "tip": "Sign up at the 60F counter; pick the 6pm slot for night views",
+  "status": "open",
+  "status_note": "Observatory open daily all year; Edge the Harukas is an add-on to Harukas 300 entry (58F-60F). Weather suspensions and age limits not found. The official site shows a business-hours change notice dated 17 Oct 2026 whose contents could not be read. Verifier: the official EDGE page says the attraction can be cancelled in rain, strong wind or snow, and that children of elementary age or younger need a guardian.",
+  "location": {
+   "address_en": "Harukas 300 Observatory, Abeno Harukas, 1-1-43 Abenosuji, Abeno-ku, Osaka 545-6016",
+   "address_local": "〒545-6016 大阪府大阪市阿倍野区阿倍野筋1-1-43 あべのハルカス",
+   "lat": 34.645769,
+   "lng": 135.514007,
+   "datum": "WGS-84",
+   "nearest_station": "Tennoji Station (JR / Osaka Metro Midosuji and Tanimachi lines) or Abeno Station (Kintetsu), directly connected",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.645769,135.514007",
+   "amap_url": null,
+   "source_url": "https://www.abenoharukas-300.jp/en/observatory/"
+  },
+  "price": {
+   "min": 3000,
+   "max": 5200,
+   "currency": "JPY",
+   "unit": "per adult: EDGE alone 3,000; about 5,200 with a Harukas 300 day ticket",
+   "usd_approx": "19–32",
+   "cop_approx": "65,200–113,100",
+   "fx_date": "2026-12-16",
+   "covers": "EDGE THE HARUKAS 3,000 per person, no age discount, observatory admission not included (official EDGE page). Harukas 300 day ticket adult (15+) 2,200 from 23 Jul 2026 (Walkerplus; 2,000 before)",
+   "source_url": "https://www.abenoharukas-300.jp/observatory/edge/en/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Observatory 09:00-22:00 (last entry 21:30), open all year; EDGE sessions 10:00-12:00, 13:00-17:00, 18:00-21:00 (reception ends 11:20 / 16:20 / 20:20)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Reserve on the official EDGE reservation page; same-day applications at the 60F counter only if slots remain within 2 h of a session. Free cancellation up to 2 h before, 100% fee after",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Tennoji / Abeno",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Harnessed walk on the open roof edge of a 300 m tower",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Abeno_Harukas_at_night_20140202.jpg/1280px-Abeno_Harukas_at_night_20140202.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Abeno_Harukas_at_night_20140202.jpg",
+    "author": "そらみみ",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Abeno Harukas at night",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Abeno_Harukas_EDGE_THE_HARUKAS.jpg/1280px-Abeno_Harukas_EDGE_THE_HARUKAS.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=94173814",
+    "author": "Project Kei",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Edge the Harukas walkway",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/View_of_Osaka_from_Abeno_Harukas.jpg/1280px-View_of_Osaka_from_Abeno_Harukas.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:View_of_Osaka_from_Abeno_Harukas.jpg",
+    "author": "Choi2451",
+    "licence": "CC BY-SA 4.0",
+    "caption": "View of Osaka from Abeno Harukas",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.nippon.com/en/guide-to-japan/gu900113/",
+   "https://www.abenoharukas-300.jp/en/observatory/",
+   "https://www.abenoharukas-300.jp/observatory/edge/en/",
+   "https://summer.walkerplus.com/odekake/detail/ar0727s75449/data.html"
+  ],
+  "missing": [
+   "EDGE booking window (days ahead) not found, so book_by is null",
+   "EDGE age/height limits: official 'Usage Standards' page not read",
+   "observatory price for Jun 2027 not published (2,200 from 23 Jul 2026 is from Walkerplus, not the official page)"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: all three viewed (building at night with Commons GPS at Harukas; the EDGE catwalk on the roof; view over Tennoji Park from Harukas); check failures were Wikimedia 429s. Location: OSM reverse = Abeno Harukas Dining, Abenosuji 1. PRICE CORRECTED: the official EDGE page says 3,000 yen per person with no age discount and observatory admission not included (was 1,000 from nippon.com, outdated); observatory day ticket is 2,200 adult from 23 Jul 2026 (Walkerplus), so the 1,500-2,000 range in covers was out of date. BOOKING CORRECTED: official page says reservations are generally required (was needed: false). Hours corrected with the official session times. Status open all year confirmed on the official observatory page. Date fit: no closed day; date_conflict false confirmed, weather can cancel."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-03",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Record & thrill",
+  "name": "Tsutenkaku Tower Slider",
+  "name_local": "通天閣 タワースライダー",
+  "why": "A 60m tube slide spiralling down the outside of a retro 1956 tower",
+  "tip": "About 1,000-1,100 yen on top of tower entry; rub Billiken's feet up top",
+  "status": "open",
+  "status_note": "Tower open daily, no closed days. NOTE: Time Out describes the slider as a transparent tube dropping about 22 m (about 10 s) from the 3rd-floor deck, not 60 m as in the item text; check the wording. The slider was shut for maintenance 13-15 Apr 2026, so short pauses happen.",
+  "location": {
+   "address_en": "Tsutenkaku Tower, 1-18-6 Ebisuhigashi, Naniwa-ku, Osaka",
+   "address_local": "〒556-0002 大阪府大阪市浪速区恵美須東1-18-6",
+   "lat": 34.652539,
+   "lng": 135.50631,
+   "datum": "WGS-84",
+   "nearest_station": "Ebisucho Station (Osaka Metro Sakaisuji Line), 3 min walk; Shin-Imamiya (JR) 6 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.652539,135.50631",
+   "amap_url": null,
+   "source_url": "https://osaka-info.jp/en/spot/tsutenkaku/"
+  },
+  "price": {
+   "min": 1500,
+   "max": 2600,
+   "currency": "JPY",
+   "unit": "per person (deck 1,500; slider about +1,100)",
+   "usd_approx": "9–16",
+   "cop_approx": "32,600–56,500",
+   "fx_date": "2026-12-16",
+   "covers": "Observation decks (general + special outdoor) 1,500 adult / 800 child; Tower Slider 1,100 adult / 600 child per ride (prices from 1 Apr 2026). Time Out's 1,000 is the old slider price",
+   "source_url": "https://www.japan-guide.com/e/e4012.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Observation deck 09:00-21:45 (last entry 21:15); slider hours differ by source (Time Out: 10:00-19:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Entry time chosen when buying a ticket (same-day may mean a wait); online or at the counter",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shinsekai",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Slide down the outside of Osaka's retro tower",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/New_Tsutenkaku_in_201409_003.JPG/1280px-New_Tsutenkaku_in_201409_003.JPG",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=35251708",
+    "author": "Mc681",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tsutenkaku tower",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Shinsekai_and_Tsutenkaku_Tower.jpg/1280px-Shinsekai_and_Tsutenkaku_Tower.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=187023530",
+    "author": "Sakai Yayoi",
+    "licence": "CC0 1.0",
+    "caption": "Shinsekai streets and Tsutenkaku",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/5246/5260157830_141ee85375_b.jpg",
+    "source_page": "https://www.flickr.com/photos/81943113@N00/5260157830",
+    "author": "KimonBerlin",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Night view south-east towards Tennoji from Tsutenkaku (the tower itself is not in frame)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://osaka-info.jp/en/spot/tsutenkaku/",
+   "https://www.japan-guide.com/e/e4012.html",
+   "https://www.timeout.com/osaka/attractions/tower-slider",
+   "https://www.walkerplus.com/spot/ar0727s74657/data.html"
+  ],
+  "missing": [
+   "photo of the slider itself: none with a free licence found",
+   "slider hours and price: official site unreachable, figures from Time Out and japan-guide",
+   "booking lead time not found"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: tower (2014) and Shinsekai street with the tower (2026, Commons GPS in Shinsekai) confirmed; check failures were Wikimedia 429s. The Flickr photo captioned \"Tsutenkaku lit at night\" does not show the tower: the photographer describes it as the view south-east towards Tennoji from Tsutenkaku, so the caption was corrected and it is kept as the view. No photo of the slider itself. Location: OSM reverse = Tsutenkaku, Ebisu-Higashi 1. Price: Walkerplus independently gives deck 1,500 / slider 1,100 adult from 1 Apr 2026, matching japan-guide; covers updated. Status: open daily confirmed. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-04",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Record & thrill",
+  "name": "Redhorse Osaka Wheel",
+  "name_local": "OSAKA WHEEL（旧レッドホース大阪ホイール）エキスポシティ",
+  "why": "Japan's tallest Ferris wheel at 123m, and every gondola has a see-through floor",
+  "tip": "Reopened 15 Dec 2026 after lightning damage; ride at sunset",
+  "status": "open",
+  "status_note": "Closed after a lightning strike in Nov 2025; reopening announced for Tue 15 Dec 2026 with a new safety system (sources predate the day, so the reopening itself is not yet confirmed). Hours 11:00-20:00 weekdays, 11:00-21:00 weekends/holidays; closes on irregular EXPOCITY holidays. Sat 19 and Sun 20 are weekend hours.",
+  "location": {
+   "address_en": "OSAKA WHEEL, EXPOCITY, 2-1 Senribanpakukoen, Suita, Osaka",
+   "address_local": "〒565-0826 大阪府吹田市千里万博公園2-1",
+   "lat": 34.80625,
+   "lng": 135.53475,
+   "datum": "WGS-84",
+   "nearest_station": "Bampakukinenkoen Station (Osaka Monorail), about 2 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.80625,135.53475",
+   "amap_url": null,
+   "source_url": "https://livejapan.com/en/in-kansai/in-pref-osaka/in-usj_nanko-port/article-a2001069/"
+  },
+  "price": {
+   "min": 1000,
+   "max": 1500,
+   "currency": "JPY",
+   "unit": "per person",
+   "usd_approx": "6–9",
+   "cop_approx": "21,700–32,600",
+   "fx_date": "2026-12-16",
+   "covers": "Standard (same-day) 1,000; Fast-Track dated slot 1,500; VIP gondolas extra",
+   "source_url": "https://livejapan.com/en/in-kansai/in-pref-osaka/in-usj_nanko-port/article-a2001069/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Weekdays 11:00-20:00; weekends and holidays 11:00-21:00; last boarding 20 min before close",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Walk-up Standard ticket; Fast-Track needs a designated date and time",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Expo '70 Park / Suita",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "123 m wheel with see-through floors, reopened Dec 2026",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/EXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg/1280px-EXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=122594997",
+    "author": "MIKI Yoshihito from Sapporo City, Hokkaido, Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Inside an OSAKA WHEEL gondola at EXPOCITY",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/2632/32673102841_8db69d557b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/87807876@N00/32673102841",
+    "author": "Richard, enjoy my life!",
+    "licence": "CC BY-SA 2.0",
+    "caption": "OSAKA WHEEL at EXPOCITY",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://livejapan.com/en/in-kansai/in-pref-osaka/in-usj_nanko-port/article-a2001069/",
+   "https://en.wikipedia.org/wiki/Redhorse_Osaka_Wheel",
+   "https://www.haveagood-holiday.com/en/articles/osaka-wheel-reopening-expocity-december-2026",
+   "https://osaka-wheel.com/",
+   "https://www.haveagood-holiday.com/en/articles/osaka-wheel-reopening-expocity-december-2026"
+  ],
+  "missing": [
+   "third photo: none found (the Commons photo already shows the inside of a gondola)",
+   "reopening on 15 Dec 2026 confirmed only by the operator's announcement; the osaka-info.jp page still says operation is suspended (probably not updated)"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: the Commons photo labelled main actually shows the inside of a gondola (the photographer's daughter at the window, file title \"EXPOCITY - Osaka Wheel 123m!\"), so its view/caption were corrected to inside; the Flickr photo (title \"Osaka Wheel\", 大阪 EXPOCITY) shows the wheel and is now main. Location: OSM reverse = Osaka Wheel, postcode 565-0826. Price: 1,000 standard confirmed on the operator site osaka-wheel.com; Fast 1,500 also in haveagood-holiday. Status: the operator site announces renewal open Tue 15 Dec 2026; osaka-info.jp (JP) still says suspended with no date, so the note stays cautious. Date fit: irregular EXPOCITY closures only; date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-05",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Tower of the Sun interior",
+  "name_local": "太陽の塔 内部",
+  "why": "Taro Okamoto's Expo '70 icon; inside rises a 41m 'Tree of Life' of evolving creatures",
+  "tip": "Book interior tour online in advance; park closed Wednesdays",
+  "status": "open",
+  "status_note": "Interior tour needs a reservation (by the day before). Expo Park and the tower are closed Wednesdays, which does not touch 19-21 Jun (Sat/Sun/Mon). Interior normally 10:00-17:00; about 30 min inside.",
+  "location": {
+   "address_en": "Tower of the Sun, Expo '70 Commemorative Park, Senribanpakukoen, Suita, Osaka 565-0826",
+   "address_local": "〒565-0826 大阪府吹田市千里万博公園 太陽の塔",
+   "lat": 34.809513,
+   "lng": 135.532397,
+   "datum": "WGS-84",
+   "nearest_station": "Banpakukinenkoen Station (Osaka Monorail), about 10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.809513,135.532397",
+   "amap_url": null,
+   "source_url": "https://www.openstreetmap.org/way/1368703227"
+  },
+  "price": {
+   "min": 720,
+   "max": 1080,
+   "currency": "JPY",
+   "unit": "per adult (high school and over)",
+   "usd_approx": "4–7",
+   "cop_approx": "15,700–23,500",
+   "fx_date": "2026-12-16",
+   "covers": "Interior only 720 (park entry extra, 450); set ticket with Nature and Cultural Garden 1,080",
+   "source_url": "https://taiyounotou-expo70.jp/guide/fee/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Interior 10:00-17:00 (longer on some winter evenings)",
+  "closed_days": [
+   "Wed"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Online reservation at reserve.taiyounotou-expo70.jp, by the day before; children cannot book alone",
+   "opens_days_before": 120,
+   "book_by": "2027-06-18"
+  },
+  "zone": "Expo '70 Park / Suita",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 5,
+  "one_liner": "Inside Okamoto's Expo tower, up the 41 m Tree of Life",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/5241/5253043022_6b4428f280_b.jpg",
+    "source_page": "https://www.flickr.com/photos/92203585@N00/5253043022",
+    "author": "jetalone",
+    "licence": "CC BY 2.0",
+    "caption": "Tower of the Sun, Expo Park",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/8161/7676503966_f39324c00e_b.jpg",
+    "source_page": "https://www.flickr.com/photos/77581941@N00/7676503966",
+    "author": "vitroid",
+    "licence": "CC BY 2.0",
+    "caption": "Tower of the Sun from another angle",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan15s5.jpg/1280px-131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan15s5.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=29738780",
+    "author": "663highland",
+    "licence": "CC BY 2.5",
+    "caption": "Expo Commemorative Park grounds",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "shows a pond and autumn trees in the Expo Park Japanese garden, not the Tower of the Sun or its interior"
+   }
+  ],
+  "sources": [
+   "https://taiyounotou-expo70.jp/",
+   "https://taiyounotou-expo70.jp/guide/",
+   "https://taiyounotou-expo70.jp/guide/fee/",
+   "https://www.expo70-park.jp/guide/fee/",
+   "https://www.gltjp.com/en/directory/item/13039/",
+   "https://www.pref.osaka.lg.jp/j_fusei/2603b/2603/cts0101_487.html"
+  ],
+  "missing": [
+   "photo of the interior (Tree of Life): none with a free licence found",
+   "120-day booking window comes from a travel guide (gltjp), not the official page",
+   "street number of the address not quoted from a page",
+   "photos: only two exterior views; the third (park garden) rejected"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: two Flickr photos show the tower (titles confirm Expo Commemoration Park); the Commons photo (a pond in the Japanese garden) does not show the tower and was rejected. Location: OSM reverse = Tower of the Sun artwork; Commons GPS of a park photo within 20 m. Price: official fee page re-read: 720 interior only, 1,080 set; park entry 450 adult since 1 Apr 2026 confirmed by Osaka Prefecture. Status: reservation system confirmed on the official site. Date fit: Wed closure only; date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-06",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Cupnoodles Museum Osaka Ikeda",
+  "name_local": "カップヌードルミュージアム 大阪池田（インスタントラーメン発明記念館）",
+  "why": "Design your own Cup Noodle in the town where Momofuku Ando invented instant ramen in 1958",
+  "tip": "Free entry; My Cupnoodles Factory needs no booking, ~500 yen; 5 min from Hankyu",
+  "status": "open",
+  "status_note": "Closed Tuesdays (Sat 19, Sun 20 and Mon 21 Jun are all fine). Museum entry free; My CUPNOODLES Factory uses a numbered ticket on the day; Chicken Ramen Factory needs a reservation opening 3 months ahead.",
+  "location": {
+   "address_en": "CupNoodles Museum Osaka Ikeda, 8-25 Masumi-cho, Ikeda, Osaka 563-0041",
+   "address_local": "〒563-0041 大阪府池田市満寿美町8-25",
+   "lat": 34.81811,
+   "lng": 135.426683,
+   "datum": "WGS-84",
+   "nearest_station": "Ikeda Station (Hankyu Takarazuka Line), 5 min walk from the Masumi-cho exit; about 20 min from Umeda",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.81811,135.426683",
+   "amap_url": null,
+   "source_url": "https://www.cupnoodles-museum.jp/en/osaka_ikeda/"
+  },
+  "price": {
+   "min": 0,
+   "max": 1200,
+   "currency": "JPY",
+   "unit": "per person",
+   "usd_approx": "0–7",
+   "cop_approx": "0–26,100",
+   "fx_date": "2026-12-16",
+   "covers": "Museum entry free; My CUPNOODLES Factory 500 per cup; Chicken Ramen Factory 1,200 adult / 600 elementary",
+   "source_url": "https://www.cupnoodles-museum.jp/en/osaka_ikeda/guide/admission/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:30-16:30 (last admission 15:30)",
+  "closed_days": [
+   "Tue"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "Museum and My CUPNOODLES Factory: no booking. Chicken Ramen Factory: online or phone reservation, opens 10:00 three months before",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ikeda",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Design your own Cup Noodle where instant ramen began",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg/1280px-240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=151398932",
+    "author": "663highland",
+    "licence": "CC BY-SA 4.0",
+    "caption": "CupNoodles Museum Osaka Ikeda",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/2298/2357378299_512bb666a0_b.jpg",
+    "source_page": "https://www.flickr.com/photos/37921614@N00/2357378299",
+    "author": "JanneM",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Decorating a cup at the Cup Noodle Factory",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr photo from 2008 with no location; cannot confirm it is the Ikeda museum rather than another Cup Noodles venue"
+   },
+   {
+    "url": "https://live.staticflickr.com/3149/2357370627_a049ac987f_b.jpg",
+    "source_page": "https://www.flickr.com/photos/37921614@N00/2357370627",
+    "author": "JanneM",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "A finished personal Cup Noodle",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr photo with no location (a finished cup in its bag, could be any My CUPNOODLES Factory)"
+   }
+  ],
+  "sources": [
+   "https://www.cupnoodles-museum.jp/en/osaka_ikeda/",
+   "https://www.cupnoodles-museum.jp/en/osaka_ikeda/guide/admission/",
+   "https://www.openstreetmap.org/way/157838159",
+   "https://www.walkerplus.com/spot/ar0727s06438/data.html"
+  ],
+  "missing": [
+   "inside/detail photos: the two Flickr Cup Noodle factory photos carry no location and were rejected"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: the Commons exterior (663highland, 2024, GPS in Ikeda) confirmed; its check failure was a Wikimedia 429. The two CC BY-NC-SA Flickr photos have no place on the page and nothing in frame identifies Ikeda, so they were rejected. Location: OSM way \"Cupnoodles Museum\" at the same point (reverse gives Sakaemachi 563-0048, the museum polygon sits at the district edge); address 8-25 Masumi-cho is the official one. Price/status: Walkerplus independently gives free entry, 500 per cup, Chicken Ramen Factory 1,200 and closed Tuesdays (next day if holiday). Date fit: Tue closure misses Sat-Mon; date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-07",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Gate Tower Building",
+  "name_local": "ゲートタワービル",
+  "why": "An office tower with the Hanshin Expressway running straight through its 5th-7th floors",
+  "tip": "Free to view from the street by the Dojima River; 10 min walk from Umeda",
+  "status": "open",
+  "status_note": "Working office building (1992); the Hanshin Expressway Ikeda Route Umeda exit runs through floors 5-7. See it from outside; upper floors are for tenants (one guide says the lobby is open in office hours).",
+  "location": {
+   "address_en": "Gate Tower Building, 5-4-21 Fukushima, Fukushima-ku, Osaka 553-0003",
+   "address_local": "〒553-0003 大阪府大阪市福島区福島5-4-21",
+   "lat": 34.69806,
+   "lng": 135.48944,
+   "datum": "WGS-84",
+   "nearest_station": "Fukushima Station (JR Osaka Loop Line), about 3-4 min walk; Umeda about 13 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.69806,135.48944",
+   "amap_url": null,
+   "source_url": "https://en.wikipedia.org/wiki/Gate_Tower_Building"
+  },
+  "price": null,
+  "hours": "View from outside at any time; offices closed to the public",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fukushima / Umeda",
+  "best_time": [
+   "daytime"
+  ],
+  "duration_min": 20,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "An office tower with a motorway running through it",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Building_penetrated_by_an_expressway_001_OSAKA_JPN.jpg/1280px-Building_penetrated_by_an_expressway_001_OSAKA_JPN.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=650144",
+    "author": "ignis",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Hanshin Expressway passing through Gate Tower Building",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gate_Tower_Building",
+   "https://atlasobscura.com/places/gate-tower-building"
+  ],
+  "missing": [
+   "price: none (street view; no source quotes a fee)",
+   "2 more photos: only one distinct free photo found"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photo shows the expressway entering the building (Commons GPS nearby). Location: OSM reverse = Gate Tower Building, Fukushima 5-chome 21. Price: none (seen from the street), null is right. Status: building in use. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-08",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Namba Yasaka Shrine",
+  "name_local": "難波八阪神社",
+  "why": "Its stage is a 12m lion head with gaping jaws said to swallow bad luck",
+  "tip": "Free; 10 min walk from Namba, rarely crowded early morning",
+  "status": "open",
+  "status_note": "Open year-round; gates 06:00-17:00, office 09:00-16:50. Lion-head stage 12 m high, 11 m wide, 10 m deep. The catalogue hint pointed at Yasaka Shrine in Kyoto (a different shrine); coordinates here are Namba Yasaka Shrine from OpenStreetMap.",
+  "location": {
+   "address_en": "Namba Yasaka Shrine, 2-9-19 Motomachi, Naniwa-ku, Osaka 556-0016",
+   "address_local": "〒556-0016 大阪府大阪市浪速区元町2-9-19",
+   "lat": 34.661482,
+   "lng": 135.496733,
+   "datum": "WGS-84",
+   "nearest_station": "Namba Station (all lines), about 6 min walk; Daikokucho also close",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.661482,135.496733",
+   "amap_url": null,
+   "source_url": "https://osaka-info.jp/en/spot/nanbayasakajinja/"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "JPY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Entry to the shrine grounds is free (gltjp; osaka-info lists no fee)",
+   "source_url": "https://www.gltjp.com/ja/directory/item/14268/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Gates 06:00-17:00; office 09:00-16:50",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Namba / Daikokucho",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "A shrine stage built as a giant lion head",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/2649/3694766129_2a347ce4b6_b.jpg",
+    "source_page": "https://www.flickr.com/photos/45917439@N00/3694766129",
+    "author": "rossapict",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "The giant lion-head stage (Ema-den) at Namba Yasaka Shrine",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Teeth_of_the_Lion%27s_Head_at_Namba_Yasaka_Shrine%2C_Osaka.jpg/1280px-Teeth_of_the_Lion%27s_Head_at_Namba_Yasaka_Shrine%2C_Osaka.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=89486185",
+    "author": "Ethan Doyle White",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Giant lion-head ema-den at Namba Yasaka Shrine",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "close-up of a row of teeth only; the lion head is not recognisable and it duplicates the next close-up of the same teeth"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Eye_and_Teeth_of_the_Lion_at_Namba_Yasaka_Shrine%2C_Osaka.jpg/1280px-Eye_and_Teeth_of_the_Lion_at_Namba_Yasaka_Shrine%2C_Osaka.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=89486125",
+    "author": "Ethan Doyle White",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The lion's mouth and teeth",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Ema_at_Namba_Yasaka_Shrine_%28II%29.jpg/1280px-Ema_at_Namba_Yasaka_Shrine_%28II%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=89486359",
+    "author": "Ethan Doyle White",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Ema votive plaques",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://osaka-info.jp/en/spot/nanbayasakajinja/",
+   "https://www.timeout.com/osaka/things-to-do/namba-yasaka-shrine",
+   "https://www.gltjp.com/ja/directory/item/14268/"
+  ],
+  "missing": [],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: the \"main\" Commons photo was only the lower teeth, not recognisable and a near-duplicate of the eye-and-teeth close-up, so rejected; the eye-and-teeth close-up and the shrine ema (written 難波八阪神社) confirmed; check failures were Wikimedia 429s. Added a Flickr photo (rossapict, CC BY-NC-SA 2.0, 1024 px, title 難波八阪神社) that shows the whole lion-head stage, viewed. Location: OSM geocode of 難波八阪神社 is exactly the record point. Price: free confirmed by gltjp and allabout; source switched from Expedia (429) to gltjp. Status: gates 06:00-17:00, office 09:00-16:50, open year-round confirmed. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-09",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Pop culture & quirky",
+  "name": "Spa World",
+  "name_local": "スパワールド 世界の大温泉",
+  "why": "Huge bath complex with themed Europe and Asia onsen floors plus a rooftop water park",
+  "tip": "Baths ~1,500 yen; pool extra; strictly no tattoos",
+  "status": "open",
+  "status_note": "Baths open from 10:00 to 08:45 the next morning (closed 08:45-10:00). The Europe and Asia bath floors swap between women and men every month, and June 2027 is not yet published. The pool area was closed 30 Nov-13 Dec 2026 only. No tattoos, including stickers.",
+  "location": {
+   "address_en": "Spa World, 3-4-24 Ebisuhigashi, Naniwa-ku, Osaka 556-0002",
+   "address_local": "〒556-0002 大阪府大阪市浪速区恵美須東3-4-24",
+   "lat": 34.649906,
+   "lng": 135.505605,
+   "datum": "WGS-84",
+   "nearest_station": "Dobutsuen-mae Station (Midosuji and Sakaisuji lines), exit 5; Shin-Imamiya (JR) east exit",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.649906,135.505605",
+   "amap_url": null,
+   "source_url": "https://www.japan-travel-kit.com/guides/attractions/spa-world-osaka-tickets"
+  },
+  "price": {
+   "min": 1500,
+   "max": 2700,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "9–17",
+   "cop_approx": "32,600–58,700",
+   "fx_date": "2026-12-16",
+   "covers": "Baths only 1,500 any day; with pool 2,000 weekdays / 2,700 weekends and holidays (age 13+); stone sauna 800 weekdays / 1,000 weekends; swimsuit rental 650. Staying 24:00-05:00 adds 1,300 plus 150 bath tax",
+   "source_url": "https://www.spaworld.co.jp/info/ryokin/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Baths 10:00 to 08:45 next morning; pool hours vary by season",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Pay at the door (online tickets exist via resellers)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shinsekai",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 3,
+  "one_liner": "Themed world baths and slides, open all night, no tattoos",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/SpaWorld.jpg/1280px-SpaWorld.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SpaWorld.jpg",
+    "author": "W236",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Spa World building, Shinsekai",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg/1280px-%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_(11378331165).jpg",
+    "author": "ChingHua Chung",
+    "licence": "CC BY 2.0",
+    "caption": "Spa World (24-hour sign)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "near-identical view of the same facade and stairs as the main photo"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Spaworld_-_panoramio_%281%29.jpg/1280px-Spaworld_-_panoramio_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Spaworld_-_panoramio_(1).jpg",
+    "author": "DVMG",
+    "licence": "CC BY 3.0",
+    "caption": "Spa World seen from the street",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.japan-travel-kit.com/guides/attractions/spa-world-osaka-tickets",
+   "https://www.spaworld.co.jp/english/",
+   "https://www.spaworld.co.jp/info/ryokin/"
+  ],
+  "missing": [
+   "photos of the baths themselves: none with a free licence found (both kept photos show the outside)",
+   "June 2027 women/men floor schedule not published"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: SpaWorld.jpg (building front) and the street view with the Spa World building and sign at the end confirmed; the 2012 Commons photo repeats the same facade-and-stairs view and was rejected as a near-duplicate; check failures were Wikimedia 429s. Location: OSM reverse = Spa World, Ebisu-Higashi 3-24. Price: confirmed on the official price page (spaworld.co.jp/info/ryokin, updated 28 Nov 2026), which also confirms the 30 Nov-13 Dec pool closure; added the late-night surcharge. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-10",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Takoyaki at Aizuya",
+  "name_local": "会津屋 たこ焼き（元祖たこ焼き）",
+  "why": "Aizuya says it invented takoyaki in 1935; try the original no-sauce style",
+  "tip": "Namba branch is easiest; cheap snack, eat it hot but carefully",
+  "status": "open",
+  "status_note": "Aizuya was founded in 1933; takoyaki from about 1935 is the shop's own claim. The original main shop is in Tamade (2-3-1 Tamade-nishi, Nishinari-ku). In the Namba area the open branch is the Namba Walk shop (10:30-22:30 per Retty); one guide says the Namba (Nannan) branch was closed for renovation (undated). No closed day listed.",
+  "location": {
+   "address_en": "Aizuya main shop, 2-3-1 Tamade-nishi, Nishinari-ku, Osaka (Namba Walk branch is inside Namba Walk, Chuo-ku)",
+   "address_local": "大阪府大阪市西成区玉出西2-3-1（なんばウォーク店：なんばウォーク3番街）",
+   "lat": 34.623778,
+   "lng": 135.490403,
+   "datum": "WGS-84",
+   "nearest_station": "Tamade Station (Osaka Metro Yotsubashi Line), exit 1, 2 min walk (coordinates are the station); the Namba Walk branch is 1 min from Nipponbashi",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.623778,135.490403",
+   "amap_url": null,
+   "source_url": "https://gurunavi.com/en/kd3a801/rst"
+  },
+  "price": null,
+  "hours": "Main shop about 10:00-20:00 (Hot Pepper) or 11:00-21:00 (rurubu); closed 1 Jan only; not from an official page",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Namba / Tamade",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "The shop that says it invented takoyaki, served sauceless",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Takoyaki_shop_Aizuya%2C_the_origin_of_takoyaki_by_morikenstyle.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=2667737",
+    "author": "morikenstyle from Takoyaki shop Aizuya in Umeda, Kita, Osaka",
+    "licence": "CC BY 2.0",
+    "caption": "Aizuya takoyaki shop",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "an Aizuya branch in Umeda photographed in 2007 (per the Commons file), not the Tamade main shop the record points to"
+   },
+   {
+    "url": "https://live.staticflickr.com/827/28289210648_6effe1ba37_b.jpg",
+    "source_page": "https://www.flickr.com/photos/83136374@N05/28289210648",
+    "author": "ajay_suresh",
+    "licence": "CC BY 2.0",
+    "caption": "Takoyaki in Osaka (generic, not Aizuya)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "generic takoyaki, not Aizuya (the researcher's own caption says so)"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Honkeohtako%27s_takoyaki%2C_Osaka%3B_December_2013_%2806%29.jpg/1280px-Honkeohtako%27s_takoyaki%2C_Osaka%3B_December_2013_%2806%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=103049647",
+    "author": "City Foodsters",
+    "licence": "CC BY 2.0",
+    "caption": "Takoyaki in Osaka (generic, another shop)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "takoyaki from another shop (Honke Ohtako), not Aizuya"
+   }
+  ],
+  "sources": [
+   "https://gurunavi.com/en/kd3a801/rst",
+   "https://www.magical-trip.com/media/10-best-takoyaki-restaurants-in-osaka-2024/",
+   "https://rurubu.jp/andmore/spot/80028048",
+   "https://www.hotpepper.jp/strJ000109472/"
+  ],
+  "missing": [
+   "price: no source found",
+   "shop coordinates: only the Tamade station point (OSM); no map page for the shop reachable",
+   "hours: no official page",
+   "photos: none of the Tamade main shop; all three rejected",
+   "hours: sources disagree (Hot Pepper 10:00-20:00, rurubu 11:00-21:00); closed 1 Jan only"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: all rejected; the only shop photo is the Umeda branch (2007), the other two are generic or another shop. Location: address 2-3-1 Tamade-nishi confirmed by rurubu and Hot Pepper; the shop is right by Tamade Station exit 1, so the station point (OSM reverse = Tamade station) is within roughly 100 m, acceptable but not the door. Price: no menu price confirmed (Hot Pepper shows only a budget of 600/800), stays null. Status: main shop open, closed only 1 Jan; hours disagree between sources, recorded both. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-11",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Kushikatsu in Shinsekai",
+  "name_local": "新世界の串かつ（串かつだるま 新世界総本店）",
+  "why": "Shinsekai is the home of deep-fried kushikatsu skewers and the 'no double-dipping' rule",
+  "tip": "Daruma is the classic; dip once only, scoop extra sauce with cabbage",
+  "status": "open",
+  "status_note": "Daruma Shinsekai main shop, 2-3-9 Ebisuhigashi: open daily, listed 11:00-22:30 (last order 22:00); sources disagree on exact hours. Coordinates are the Shinsekai/Tsutenkaku area, not the shop door.",
+  "location": {
+   "address_en": "Kushikatsu Daruma Shinsekai main shop, 2-3-9 Ebisuhigashi, Naniwa-ku, Osaka 556-0002",
+   "address_local": "〒556-0002 大阪府大阪市浪速区恵美須東2-3-9",
+   "lat": 34.652539,
+   "lng": 135.50631,
+   "datum": "WGS-84",
+   "nearest_station": "Dobutsuen-mae Station (Sakaisuji / Midosuji lines) or Shin-Imamiya (JR), about 5 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.652539,135.50631",
+   "amap_url": null,
+   "source_url": "https://www.gltjp.com/en/directory/item/11883"
+  },
+  "price": {
+   "min": 143,
+   "max": null,
+   "currency": "JPY",
+   "unit": "per skewer",
+   "usd_approx": "1",
+   "cop_approx": "3,100",
+   "fx_date": "2026-12-16",
+   "covers": "Skewers from 143 yen each at Daruma Shinsekai main shop; drinks extra; maximum not found",
+   "source_url": "https://rurubu.jp/andmore/spot/80027970",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Weekdays 11:00-22:30, Sat/Sun/holidays 10:30-22:30 (last order 22:00); no closed day (rurubu, not official)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Walk-in; queues at peak times",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shinsekai",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Deep-fried skewers and the one-dip rule, in their home district",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/49252548502_d91d6e7997_b.jpg",
+    "source_page": "https://www.flickr.com/photos/31029865@N06/49252548502",
+    "author": "Dick Thomas Johnson",
+    "licence": "CC BY 2.0",
+    "caption": "Kushikatsu Daruma shop in Shinsekai",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr page gives no place; Kushikatsu Daruma has many branches (Dotonbori, Umeda, Namba...), so it cannot be confirmed as Shinsekai"
+   },
+   {
+    "url": "https://live.staticflickr.com/4002/4185578971_1c0305932c_b.jpg",
+    "source_page": "https://www.flickr.com/photos/71481771@N00/4185578971",
+    "author": "Hyougushi",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Kushikatsu skewers",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/980/28289215848_7e94494295_b.jpg",
+    "source_page": "https://www.flickr.com/photos/83136374@N05/28289215848",
+    "author": "ajay_suresh",
+    "licence": "CC BY 2.0",
+    "caption": "Kushikatsu in Shinsekai",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.gltjp.com/en/directory/item/11883",
+   "https://gurunavi.com/en/k471500/rst",
+   "https://rurubu.jp/andmore/spot/80027970"
+  ],
+  "missing": [
+   "price: only the minimum per skewer (one source, rurubu)",
+   "exact shop coordinates: no WGS-84 point for 2-3-9 Ebisuhigashi found; OSM has only the Daruma Tsutenkaku branch (34.652727, 135.506469)",
+   "official hours not found"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "rejected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: the \"Kushikatsu Daruma\" Flickr photo has no place and Daruma has many branches, rejected; the other two are titled \"KUSHIKATSU @ Shinsekai\" and \"Kushikatsu - Shinsekai\", kept as food views. Location: address 2-3-9 Ebisuhigashi confirmed by rurubu, but the coordinates are Tsutenkaku (1-18-6, OSM reverse) not the shop; kept as found and marked rejected. Price CORRECTED from null to \"from 143 yen per skewer\" (rurubu). Hours corrected: weekends open 10:30 (rurubu); no closed day confirmed. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-12",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Momiji tempura at Minoo Falls",
+  "name_local": "箕面の「もみじの天ぷら」と箕面大滝",
+  "why": "Maple leaves pickled a year then fried in sweet batter, a snack sold along the Minoo trail",
+  "tip": "30 min from Umeda by Hankyu; 45 min forest walk to the 33m waterfall",
+  "status": "open",
+  "status_note": "Minoo Park open 24 h, free. The path to the falls fully reopened 7 Aug 2026 after a Nov 2025 fire; fencing still narrows part of it and the rest house by the falls has its 2nd floor closed. Hisakuni Kousendo (1-1-40 Minoo) sells momiji tempura 09:30-18:00, closed Thursdays (not 19-21 Jun). The maple leaves are green in June.",
+  "location": {
+   "address_en": "Minoo Waterfall (end of the trail), Minoh, Osaka 562-0002; tempura shops line the first stretch from the park gate",
+   "address_local": "〒562-0002 大阪府箕面市箕面公園（箕面大滝）",
+   "lat": 34.853887,
+   "lng": 135.471973,
+   "datum": "WGS-84",
+   "nearest_station": "Minoo Station (Hankyu Minoo Line), about 10 min walk to the park entrance",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.853887,135.471973",
+   "amap_url": null,
+   "source_url": "https://explore.osaka/things-to-do/minoo-park/"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "JPY",
+   "unit": "free",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Park and waterfall free; tempura is bought by the piece (price not found); Insectarium 280",
+   "source_url": "https://explore.osaka/things-to-do/minoo-park/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Park open 24 h; shops about 09:30-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Minoo",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Fried maple leaves on a forest walk to a 33 m waterfall",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/7902/46492559465_3110777e02_b.jpg",
+    "source_page": "https://www.flickr.com/photos/21442511@N08/46492559465",
+    "author": "jdnx",
+    "licence": "CC BY 2.0",
+    "caption": "Minoo Falls",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/7822/47407827951_bebb12d914_b.jpg",
+    "source_page": "https://www.flickr.com/photos/21442511@N08/47407827951",
+    "author": "jdnx",
+    "licence": "CC BY 2.0",
+    "caption": "The trail up to Minoo Falls",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Momiji_no_Tempura.jpg/1280px-Momiji_no_Tempura.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=169486877",
+    "author": "Fred Cherrygarden",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Momiji tempura (fried maple leaves)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://explore.osaka/things-to-do/minoo-park/",
+   "https://www.timeout.com/osaka/shopping/hisakuni-kousendo",
+   "https://www.city.minoh.lg.jp/brandsenryaku/kankou/takmichi_tsukodome.html",
+   "https://weathernews.jp/koyo/spot/26202/",
+   "https://www.timeout.jp/osaka/ja/ショッピング/hisakuni-kousendo"
+  ],
+  "missing": [
+   "tempura price: not found",
+   "falls and trail photos are autumn; June is green"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: falls with bridge and the trail (Flickr titles name Minoo Falls) and momiji tempura with the falls behind (Commons, Minoo Park) all confirmed; all autumn colours, June is green. Location: OSM reverse lands on the falls path in Minoo 562-0002, matching the falls. Price: park free confirmed by weathernews; tempura price still not found. Status: Minoh City says the fire closure of the falls path was lifted Fri 7 Aug 2026 (page updated 10 Aug 2026); fencing and rest-house details not re-confirmed. Hisakuni Kousendo hours 09:30-18:00, closed Thu confirmed by Time Out. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-13",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Food & drink",
+  "name": "Tenjinbashisuji shopping street",
+  "name_local": "天神橋筋商店街",
+  "why": "Often called Japan's longest shopping street, about 2.6km of covered arcade",
+  "tip": "Graze street food and cheap izakaya around Tenma station at night",
+  "status": "open",
+  "status_note": "Open daily; shop hours and holidays vary by store (about 800 shops, about 2.6 km, 1-7 chome). \"Longest in Japan\" is the tourism board's \"reportedly\" wording. Some shops close on Mondays.",
+  "location": {
+   "address_en": "Tenjinbashisuji Shopping Street, Tenjinbashi 1-7 chome, Kita-ku, Osaka 530-0041 (coordinates: Tenjinbashisuji 6-chome station)",
+   "address_local": "〒530-0041 大阪府大阪市北区天神橋1-7丁目",
+   "lat": 34.709807,
+   "lng": 135.510782,
+   "datum": "WGS-84",
+   "nearest_station": "Tenjinbashisuji 6-chome (Sakaisuji / Tanimachi lines), Ogimachi, Minamimorimachi or Tenma (JR)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.709807,135.510782",
+   "amap_url": null,
+   "source_url": "https://osaka-info.jp/en/spot/tenjimbashisuji-shopping-street/"
+  },
+  "price": null,
+  "hours": "Varies by shop",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Tenma / Tenjinbashi",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "About 2.6 km of covered arcade for street-food grazing",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/7427/11167833665_d957b40ec8_b.jpg",
+    "source_page": "https://www.flickr.com/photos/55213651@N05/11167833665",
+    "author": "michaelvito",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "The 天神橋筋 arch at the north end (Tenjinbashisuji 6-chome)",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://live.staticflickr.com/2824/11167609454_256b48d957_b.jpg",
+    "source_page": "https://www.flickr.com/photos/55213651@N05/11167609454",
+    "author": "michaelvito",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Inside the covered arcade, with torii decorations",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://osaka-info.jp/en/spot/tenjimbashisuji-shopping-street/"
+  ],
+  "missing": [
+   "photos: two added by the verifier are CC BY-NC-SA 2.0 (non-commercial); no third distinct view",
+   "shop hours: vary by store, no list found"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: researcher had none; verifier added two Flickr photos (michaelvito, 2013, titled \"Tenjinbashisuji Shotengai\", found via Openverse) after viewing them: the arch reading 天神橋筋 next to a Miyakojima-dori sign, and the arcade interior. Location: area point = Tenjinbashisuji 6-chome station (OSM reverse), labelled as such. Price: shopping street, null as the README asks. Status: public street. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-14",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Nightlife",
+  "name": "Dotonbori after dark",
+  "name_local": "道頓堀（夜）",
+  "why": "Glico Running Man and neon canal: the stage of Osaka's 'eat till you drop' kuidaore culture",
+  "tip": "Go after 7pm; a 20 min Tombori river cruise shows it from the water",
+  "status": "open",
+  "status_note": "Always open. Tombori River Cruise runs 11:00-21:00 on the hour and half hour, about 20 min, 2,000 yen adult; it boards at Tazaemonbashi pier, with web booking closing 10 min before departure.",
+  "location": {
+   "address_en": "Dotonbori (Glico sign by Ebisubashi), Dotonbori 1, Chuo-ku, Osaka 542-0071",
+   "address_local": "〒542-0071 大阪府大阪市中央区道頓堀1丁目",
+   "lat": 34.668926,
+   "lng": 135.501055,
+   "datum": "WGS-84",
+   "nearest_station": "Namba Station (Midosuji / Yotsubashi / Sennichimae lines) or Nipponbashi, 5-10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.668926,135.501055",
+   "amap_url": null,
+   "source_url": "https://osaka-info.jp/en/spot/tombori-river-cruise/"
+  },
+  "price": {
+   "min": 0,
+   "max": 2000,
+   "currency": "JPY",
+   "unit": "per person",
+   "usd_approx": "0–12",
+   "cop_approx": "0–43,500",
+   "fx_date": "2026-12-16",
+   "covers": "Walking the canal is free; Tombori River Cruise 2,000 adult / 1,000 student / 500 child",
+   "source_url": "https://osaka-info.jp/en/spot/tombori-river-cruise/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Street always open; cruise 11:00-21:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Cruise tickets at the pier from 1 h before the first departure, or online (cloud-pass.jp); often full on busy evenings",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dotonbori / Namba",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Neon canal and the Glico Running Man, Osaka's kuidaore stage",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/3337/3596554900_8892146ffc_b.jpg",
+    "source_page": "https://www.flickr.com/photos/39952962@N00/3596554900",
+    "author": "decade_null",
+    "licence": "CC BY 2.0",
+    "caption": "Dotonbori canal at night",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54281699603_72fda8bf7f_b.jpg",
+    "source_page": "https://www.flickr.com/photos/91873384@N04/54281699603",
+    "author": "dalecruse",
+    "licence": "CC BY 2.0",
+    "caption": "Dotonbori neon signs",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/54212653366_aaa3629f14_b.jpg",
+    "source_page": "https://www.flickr.com/photos/91873384@N04/54212653366",
+    "author": "dalecruse",
+    "licence": "CC BY 2.0",
+    "caption": "Dotonbori at night",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "a wide night street with crowds; no canal, Glico sign or other Dotonbori landmark visible, and the Flickr text is generic"
+   }
+  ],
+  "sources": [
+   "https://osaka-info.jp/en/spot/tombori-river-cruise/",
+   "https://www.japan-guide.com/e/e4001.html",
+   "https://www.trvlogue.com/ja/dotonbori-river-cruise-osaka-booking"
+  ],
+  "missing": [
+   "third photo: rejected (not identifiable as Dotonbori)"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: Glico sign reflected in the canal and Glico sign by night confirmed (Flickr text names Dotonbori/Glico); the third shows an unidentifiable street and was rejected. Location: OSM reverse = Dotonbori fire station on the Tonbori River Walk, by Ebisubashi. Price: cruise 2,000 adult confirmed by trvlogue (2026); a mapple listing still says 1,000 (older). Status: confirmed. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-15",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Nightlife",
+  "name": "Ura-Namba standing bars",
+  "name_local": "裏なんば（立ち飲み）",
+  "why": "Back alleys behind Namba packed with tiny tachinomi standing bars, Osaka's cheap-drink culture",
+  "tip": "Bar-hop with 500-yen drinks; cash helps; busiest Fri-Sat from 8pm",
+  "status": "open",
+  "status_note": "A cluster of back streets (about 100 small restaurants and bars) between Namba, Sennichimae and Nihonbashi, not one venue. Sunday and Monday can be quiet with many tiny bars shut (you are there Sat, Sun, Mon), so Saturday night is best. Cash is common.",
+  "location": {
+   "address_en": "Ura-Namba backstreets, Namba / Sennichimae, Chuo-ku, Osaka (area centre)",
+   "address_local": "大阪府大阪市中央区難波・千日前（裏なんば）",
+   "lat": 34.665,
+   "lng": 135.503,
+   "datum": "WGS-84",
+   "nearest_station": "Namba Station exits 11/14 or Nipponbashi, 5-10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.665,135.503",
+   "amap_url": null,
+   "source_url": "https://www.osakatourism.org/ura-namba-bar-hopping/"
+  },
+  "price": null,
+  "hours": "Varies by bar",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ura-Namba",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Back alleys of tiny standing bars and cheap drinks",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hozenji_Yokocho_at_night.jpg/1280px-Hozenji_Yokocho_at_night.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=95888290",
+    "author": "Choi2451",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Hozenji Yokocho alley at night, near Ura-Namba",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Hozenji Yokocho (Commons GPS 34.668, 135.503), a separate alley, not the Ura-Namba backstreets"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Hozenji_Yokocho_2023-11.jpg/1280px-Hozenji_Yokocho_2023-11.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=140029453",
+    "author": "Mr.ちゅらさん",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Hozenji Yokocho, near Ura-Namba",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Hozenji Yokocho gate, not Ura-Namba"
+   }
+  ],
+  "sources": [
+   "https://www.osakatourism.org/ura-namba-bar-hopping/",
+   "https://japannook.com/articles/ura-namba-food-walk",
+   "https://www.japan-experience.com/all-about-japan/osaka/nightlife/tachinomiya-of-osaka"
+  ],
+  "missing": [
+   "coordinates: area point from the catalogue hint, not a venue",
+   "price: drink prices (about 300-500 yen) come from one guide only, left out",
+   "photos: none of Ura-Namba; both Hozenji Yokocho photos rejected"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: both show Hozenji Yokocho (the researcher's captions say \"near Ura-Namba\"), not the place, rejected; Openverse search for Ura-Namba returned nothing. Location: area point; OSM reverse = a pub on Sennichimae Doguyasuji, inside the Namba-Sennichimae-Nipponbashi area the tourism page describes. Price: no confirmed drink price, stays null. Status: area of bars, confirmed by osakatourism.org. Date fit: Sun/Mon quieter; date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-16",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Nature & views",
+  "name": "Umeda Sky Building Floating Garden",
+  "name_local": "梅田スカイビル 空中庭園展望台",
+  "why": "Two towers joined at the top by an open-air ring deck 173m up",
+  "tip": "Go at dusk; then see the retro Showa food alley Takimi-koji in the basement",
+  "status": "open",
+  "status_note": "Open daily 09:30-22:30 (last entry 22:00). The rooftop can close in heavy rain.",
+  "location": {
+   "address_en": "Umeda Sky Building, 1-1-88 Oyodonaka, Kita-ku, Osaka",
+   "address_local": "〒531-6023 大阪府大阪市北区大淀中1-1-88",
+   "lat": 34.70528,
+   "lng": 135.48972,
+   "datum": "WGS-84",
+   "nearest_station": "Osaka Station / Umeda Station, about 10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.70528,135.48972",
+   "amap_url": null,
+   "source_url": "https://en.wikipedia.org/wiki/Umeda_Sky_Building"
+  },
+  "price": {
+   "min": 2000,
+   "max": 2000,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "12",
+   "cop_approx": "43,500",
+   "fx_date": "2026-12-16",
+   "covers": "Floating Garden Observatory entry; ages 4-12 500",
+   "source_url": "https://www.skybldg.co.jp/en/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:30-22:30 (last entry 22:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Counter or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Umeda",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Twin towers joined by an open-air ring 173 m up",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/2018_Umeda_Sky_Building.jpg/1280px-2018_Umeda_Sky_Building.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=72908225",
+    "author": "Kakidai",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Umeda Sky Building",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/7033/6789215167_df2ac06725_b.jpg",
+    "source_page": "https://www.flickr.com/photos/53884652@N03/6789215167",
+    "author": "Imahinasyon Photography",
+    "licence": "CC BY 2.0",
+    "caption": "Night view of Osaka from the Floating Garden Observatory",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg/1280px-Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=6069011",
+    "author": "Kaiza96",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Osaka skyline at night from Umeda Sky Building",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "second night skyline from the same observatory (near-duplicate subject) and a 11881 x 2195 strip that is only about 236 px tall at 1280 wide"
+   }
+  ],
+  "sources": [
+   "https://www.skybldg.co.jp/en/",
+   "https://en.wikipedia.org/wiki/Umeda_Sky_Building"
+  ],
+  "missing": [
+   "Japanese address and postcode from general knowledge, not a quoted page",
+   "Takimi-koji hours not checked"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: building exterior confirmed (check failure was a Wikimedia 429); the Flickr photo titled \"Floating Garden Observatory\" shows the night view from it, not the rooftop ring, so its caption was corrected; the Commons night panorama repeats that subject and is a very thin strip, rejected. Location: OSM reverse = Umeda Sky Building Tower West, Oyodo-Naka 1 (postcode 531-6023 still unconfirmed). Price: official site (skybldg.co.jp/en) shows adults 2,000, also Walkerplus and Veltra; hours 09:30-22:30, last entry 22:00 confirmed there. Date fit: date_conflict false confirmed."
+  }
+ },
+ {
+  "id": "only-osaka-kyoto-17",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Osaka · Kyoto",
+  "subsection": "Nature & views",
+  "name": "teamLab Botanical Garden Osaka",
+  "name_local": "チームラボ 植物園 大阪",
+  "why": "teamLab's night artworks set inside a living botanical garden, reacting to people and weather",
+  "tip": "Opens after dark, works in light rain; Midosuji Line to Nagai",
+  "status": "open",
+  "status_note": "Evening only; no fixed weekly closing day, closed on single dates (14 Dec 2026, 18 Jan 2027, 1-8 Feb 2027). Hours for Jun 2027 are not published (Jun-Jul 2026 was 19:45-21:30, last entry 20:30). Open in light rain; storm or thunder warnings can delay or cancel.",
+  "location": {
+   "address_en": "teamLab Botanical Garden Osaka, inside Nagai Botanical Garden, 1-23 Nagai-koen, Higashisumiyoshi-ku, Osaka",
+   "address_local": "大阪府大阪市東住吉区長居公園1-23",
+   "lat": 34.612347,
+   "lng": 135.523959,
+   "datum": "WGS-84",
+   "nearest_station": "Nagai Station (Osaka Metro Midosuji Line, M26), exit 3, about 10 min walk; JR Hanwa Line Nagai about 12 min",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.612347,135.523959",
+   "amap_url": null,
+   "source_url": "https://www.japan-travel-kit.com/guides/attractions/teamlab-botanical-garden-osaka-tickets"
+  },
+  "price": {
+   "min": 2000,
+   "max": 2400,
+   "currency": "JPY",
+   "unit": "per adult",
+   "usd_approx": "12–15",
+   "cop_approx": "43,500–52,200",
+   "fx_date": "2026-12-16",
+   "covers": "Official online tickets 2,000-2,200 by date (prices for Oct 2026-Feb 2027); at the gate 200 more (2,200-2,400), same-day only. Jun 2027 prices not yet published",
+   "source_url": "https://watabi.org/articles/teamlab-botanical-garden-osaka-guide",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Evenings; Jun 2027 not published (Jun-Jul 2026: 19:45-21:30, last entry 20:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Advance tickets on teamlab.art (cheaper, date changeable up to 3 times); gate tickets same-day only and can sell out",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nagai Park",
+  "best_time": [
+   "night"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "teamLab light art set in a night botanical garden",
+  "photos": [],
+  "sources": [
+   "https://www.japan-travel-kit.com/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+   "https://osaka-info.jp/en/special/coolosaka/cool-night/345/",
+   "https://watabi.org/articles/teamlab-botanical-garden-osaka-guide"
+  ],
+  "missing": [
+   "photos: none found with a free licence",
+   "hours for Jun 2027 not published",
+   "coordinates are the garden centre (OSM), not the exhibition gate",
+   "price for Jun 2027 not published (range is Oct 2026-Feb 2027)",
+   "photos: none found by the verifier either (no Openverse/Commons result reachable)"
+  ],
+  "date_conflict": false,
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: none supplied; none found (Commons API rate-limited, nothing usable in Openverse). Location: OSM reverse = Ichimonji bridge, Nagai Park, i.e. inside Nagai Botanical Garden, matching the address. PRICE CORRECTED: watabi.org (updated 30 Nov 2026) gives official online 2,000-2,200 by date plus 200 at the gate, and Walkerplus confirms the gate surcharge; the researcher's 1,800-2,000 was the older April 2026 price. Status: closed dates 14 Dec 2026, 18 Jan, 1-8 Feb 2027 and Jun-Jul 2026 hours 19:45-21:30 confirmed by watabi. Date fit: no June closure published; date_conflict false confirmed."
+  }
+ }
+]

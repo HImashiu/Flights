@@ -1,0 +1,733 @@
+{
+ "only-xian-1": {
+  "only-xian-01": {
+   "problems": [
+    "coordinates 105 km out (fine only for a day trip)",
+    "photo fails: %E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_%281%29.jpg",
+    "photo fails: ns/0/02/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio.jpg",
+    "photo fails: %95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_-_zhanyoun.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_%281%29.jpg/1280px-%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_%281%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/0/02/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/1/10/%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio_-_zhanyoun.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://us.trip.com/blog/huashan-plank-walk/": 200,
+    "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E7%A9%BA%E6%A0%88%E9%81%93_-_panoramio.jpg": 200
+   }
+  },
+  "only-xian-02": {
+   "problems": [
+    "coordinates 106 km out (fine only for a day trip)",
+    "photo fails: E5%B1%B1.jpg/1280px-%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg/1280px-%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/7300/12547109814_876b01ea38_b.jpg": "ok",
+    "https://live.staticflickr.com/8713/16848582407_831108c0e8_b.jpg": "ok"
+   },
+   "links": {
+    "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%87%BA%E5%8D%8E%E5%B1%B1.jpg": 200,
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html": 200
+   }
+  },
+  "only-xian-03": {
+   "problems": [
+    "photo fails: n_-_City_wall_-_014.jpg/1280px-Xi%27an_-_City_wall_-_014.jpg",
+    "photo fails: g_seen_from_atop_the_Xi%27an_city_wall_%2835300671430%29.jpg",
+    "photo fails: n_-_City_wall_-_008.jpg/1280px-Xi%27an_-_City_wall_-_008.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Xi%27an_-_City_wall_-_014.jpg/1280px-Xi%27an_-_City_wall_-_014.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/A_historic_building_seen_from_atop_the_Xi%27an_city_wall_%2835300671430%29.jpg/1280px-A_historic_building_seen_from_atop_the_Xi%27an_city_wall_%2835300671430%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Xi%27an_-_City_wall_-_008.jpg/1280px-Xi%27an_-_City_wall_-_008.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wanderinchina.com/destinations/xian/city-wall/": 200,
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-04": {
+   "problems": [
+    "coordinates 103 km out (fine only for a day trip)",
+    "photo fails: ount_Hua_1.jpg/1280px-West_Peak_Cable_Car%2C_Mount_Hua_1.jpg",
+    "photo fails: C_Mount_Hua.jpg/1280px-Views_from_West_Peak%2C_Mount_Hua.jpg",
+    "photo fails: ikipedia/commons/thumb/1/18/Hua_Shan.jpg/1280px-Hua_Shan.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/West_Peak_Cable_Car%2C_Mount_Hua_1.jpg/1280px-West_Peak_Cable_Car%2C_Mount_Hua_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Views_from_West_Peak%2C_Mount_Hua.jpg/1280px-Views_from_West_Peak%2C_Mount_Hua.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Hua_Shan.jpg/1280px-Hua_Shan.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/304755343": 200,
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/huashan-the-western-sacred-mountain.html": 200
+   }
+  },
+  "only-xian-05": {
+   "problems": [
+    "photo fails: otta_Army_Pit_1_-_2.jpg/1280px-Terracotta_Army_Pit_1_-_2.jpg",
+    "photo fails: etail.JPG/1280px-Terracotta_Army_Pit_1_front_rank_detail.JPG",
+    "photo fails: 240806_10.jpg/1280px-Terracotta_Army_-_Pit_2_20240806_10.jpg",
+    "link 404: travelchinaguide.com/terracotta-warriors-tickets-booking.htm"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Terracotta_Army_Pit_1_-_2.jpg/1280px-Terracotta_Army_Pit_1_-_2.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Terracotta_Army_Pit_1_front_rank_detail.JPG/1280px-Terracotta_Army_Pit_1_front_rank_detail.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Terracotta_Army_-_Pit_2_20240806_10.jpg/1280px-Terracotta_Army_-_Pit_2_20240806_10.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelchinaguide.com/terracotta-warriors-tickets-booking.htm": 404,
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-06": {
+   "problems": [
+    "photo fails: ausoleum_of_Han_1.jpg/1280px-Yangling_Mausoleum_of_Han_1.jpg",
+    "photo fails: ausoleum_of_Han_6.jpg/1280px-Yangling_Mausoleum_of_Han_6.jpg",
+    "photo fails: facts_7.jpg/1280px-Yangling_Mausoleum_of_Han_Artifacts_7.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Yangling_Mausoleum_of_Han_1.jpg/1280px-Yangling_Mausoleum_of_Han_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Yangling_Mausoleum_of_Han_6.jpg/1280px-Yangling_Mausoleum_of_Han_6.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Yangling_Mausoleum_of_Han_Artifacts_7.jpg/1280px-Yangling_Mausoleum_of_Han_Artifacts_7.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://commons.wikimedia.org/wiki/File:Yangling_Mausoleum_of_Han_1.jpg": 200,
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/the-hanyangling-mausoleum-of-emperor-jing.html": 200
+   }
+  },
+  "only-xian-07": {
+   "problems": [
+    "photo fails: Shaanxi_History_Museum.jpg/1280px-Shaanxi_History_Museum.jpg",
+    "photo fails: 80px-Anjia_tomb_gate_and_couch%2C_Shaanxi_History_Museum.jpg",
+    "photo fails: tory_Museum.JPG/1280px-TangSanCai_Shaanxi_History_Museum.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shaanxi_History_Museum.jpg/1280px-Shaanxi_History_Museum.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Anjia_tomb_gate_and_couch%2C_Shaanxi_History_Museum.jpg/1280px-Anjia_tomb_gate_and_couch%2C_Shaanxi_History_Museum.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/TangSanCai_Shaanxi_History_Museum.JPG/1280px-TangSanCai_Shaanxi_History_Museum.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-08": {
+   "problems": [
+    "0 photos",
+    "link 0: s.cn/shuhua/20240517/efb35d5a5ff34d7e93c5b8d4f78b471e/c.html"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.wanderinchina.com/destinations/xian/shaanxi-history-museum/": 200,
+    "https://www.news.cn/shuhua/20240517/efb35d5a5ff34d7e93c5b8d4f78b471e/c.html": 0
+   }
+  },
+  "only-xian-09": {
+   "problems": [
+    "photo fails: 913%29.jpg/1280px-Gate_of_beilin_museum_%284104708913%29.jpg",
+    "photo fails: 446%29.jpg/1280px-Xi%27an_beilin_museum_%284104930446%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Gate_of_beilin_museum_%284104708913%29.jpg/1280px-Gate_of_beilin_museum_%284104708913%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Xi%27an_beilin_museum_%284104930446%29.jpg/1280px-Xi%27an_beilin_museum_%284104930446%29.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/5495/9913200443_6ebfa85750_b.jpg": "ok"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-10": {
+   "problems": [
+    "photo fails: 7an_%2815%29.JPG/1280px-Great_Mosque_of_Xi%27an_%2815%29.JPG",
+    "photo fails: r_hall.JPG/1280px-Great_Mosque_of_Xi%27an%2C_prayer_hall.JPG",
+    "photo fails: %C4%81da%E1%B8%A7_Calligraphy_at_Great_Mosque_of_Xi%27an.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Great_Mosque_of_Xi%27an_%2815%29.JPG/1280px-Great_Mosque_of_Xi%27an_%2815%29.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Great_Mosque_of_Xi%27an%2C_prayer_hall.JPG/1280px-Great_Mosque_of_Xi%27an%2C_prayer_hall.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/%C5%A0ah%C4%81da%E1%B8%A7_Calligraphy_at_Great_Mosque_of_Xi%27an.jpg/1280px-%C5%A0ah%C4%81da%E1%B8%A7_Calligraphy_at_Great_Mosque_of_Xi%27an.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/445010012": 200,
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-11": {
+   "problems": [
+    "photo fails: g_Wild_Goose_Pagoda_2.JPG/1280px-Big_Wild_Goose_Pagoda_2.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Big_Wild_Goose_Pagoda_2.JPG/1280px-Big_Wild_Goose_Pagoda_2.JPG": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/1251/5149164452_739a4136c3_b.jpg": "ok",
+    "https://live.staticflickr.com/7417/9911612014_9f4a216332_b.jpg": "ok"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-12": {
+   "problems": [
+    "photo fails: 280px-Small_Wild_Goose_Pagoda_in_Xi%27an_Museum_20091113.jpg",
+    "photo fails: agoda_2024_03.jpg/1280px-Small_Wild_Goose_Pagoda_2024_03.jpg",
+    "photo fails: agoda_2024_01.jpg/1280px-Small_Wild_Goose_Pagoda_2024_01.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Small_Wild_Goose_Pagoda_in_Xi%27an_Museum_20091113.jpg/1280px-Small_Wild_Goose_Pagoda_in_Xi%27an_Museum_20091113.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Small_Wild_Goose_Pagoda_2024_03.jpg/1280px-Small_Wild_Goose_Pagoda_2024_03.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Small_Wild_Goose_Pagoda_2024_01.jpg/1280px-Small_Wild_Goose_Pagoda_2024_01.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-13": {
+   "problems": [
+    "photo fails: x-Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg",
+    "photo fails: x-Daming_Palace_National_Heritage_Park_-_Hanyuan_Hall_01.jpg",
+    "photo fails: 280px-Daming_Palace_National_Heritage_Park_-_Zichen_Hall.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg/1280px-Daming_Palace_National_Heritage_Park_-_Danfeng_Gate_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Daming_Palace_National_Heritage_Park_-_Hanyuan_Hall_01.jpg/1280px-Daming_Palace_National_Heritage_Park_-_Hanyuan_Hall_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Daming_Palace_National_Heritage_Park_-_Zichen_Hall.jpg/1280px-Daming_Palace_National_Heritage_Park_-_Zichen_Hall.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-14": {
+   "problems": [
+    "photo fails: 7795%29.jpg/1280px-Xi%27an_Banpo_Museum_%288661437795%29.jpg",
+    "photo fails: na_Banpo-Museum-01.jpg/1280px-Xian_China_Banpo-Museum-01.jpg",
+    "photo fails: edia/commons/thumb/4/4e/Banpo_bowl.jpg/1280px-Banpo_bowl.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Xi%27an_Banpo_Museum_%288661437795%29.jpg/1280px-Xi%27an_Banpo_Museum_%288661437795%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Xian_China_Banpo-Museum-01.jpg/1280px-Xian_China_Banpo-Museum-01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Banpo_bowl.jpg/1280px-Banpo_bowl.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html": 200,
+    "https://www.openstreetmap.org/way/838033005": 200
+   }
+  },
+  "only-xian-15": {
+   "problems": [
+    "photo fails: px-2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg",
+    "photo fails: Xian_Huaqing_Palace_01.jpg/1280px-Xian_Huaqing_Palace_01.jpg",
+    "photo fails: e_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg/1280px-2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Xian_Huaqing_Palace_01.jpg/1280px-Xian_Huaqing_Palace_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg/1280px-2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.chinaxiantour.com/xian-travel-guide/xian-travel-tips/xian-attractions-price.html": 200,
+    "https://www.openstreetmap.org/way/88216827": 200
+   }
+  },
+  "only-xian-16": {
+   "problems": [
+    "photo fails: 95%E8%A5%BF%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86.jpg",
+    "photo fails: xi_Institute_of_Cultural_Relics_and_Archaeology_Research.jpg",
+    "photo fails: es_period%2C_Shaanxi_Provincial_Institute_of_Archaeology.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/%E9%99%95%E8%A5%BF%E6%A6%86%E6%9E%97%E7%9F%B3%E5%B3%81%E9%81%97%E5%9D%80-%E4%BA%BA%E5%B0%84%E9%A9%AC%E7%9F%B3%E9%9B%95-%E9%BE%99%E5%B1%B1%E6%99%9A%E6%9C%9F%E8%87%B3%E5%A4%8F%E6%97%A9%E6%9C%9F-%E9%99%95%E8%A5%BF%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86.jpg/1280px-%E9%99%95%E8%A5%BF%E6%A6%86%E6%9E%97%E7%9F%B3%E5%B3%81%E9%81%97%E5%9D%80-%E4%BA%BA%E5%B0%84%E9%A9%AC%E7%9F%B3%E9%9B%95-%E9%BE%99%E5%B1%B1%E6%99%9A%E6%9C%9F%E8%87%B3%E5%A4%8F%E6%97%A9%E6%9C%9F-%E9%99%95%E8%A5%BF%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Stone_armour%2C_Warring_States_period%2C_Shaanxi_Institute_of_Cultural_Relics_and_Archaeology_Research.jpg/1280px-Stone_armour%2C_Warring_States_period%2C_Shaanxi_Institute_of_Cultural_Relics_and_Archaeology_Research.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Figurine_of_the_foreign_Hu%2C_Warring_States_period%2C_Shaanxi_Provincial_Institute_of_Archaeology.jpg/1280px-Figurine_of_the_foreign_Hu%2C_Warring_States_period%2C_Shaanxi_Provincial_Institute_of_Archaeology.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  },
+  "only-xian-17": {
+   "problems": [
+    "photo fails: adow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG",
+    "photo fails: adow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG",
+    "photo fails: _Shaanxi_Province%2C_19th_century%2C_Lin_Liu-Hsin_Museum.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/%27Table%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG/1280px-%27Table%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/%27Young_Lady%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG/1280px-%27Young_Lady%27%2C_19th_century%2C_shadow_puppet_from_Shaanxi_Province%2C_Lin_Liu-Hsin_Museum.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Magical_animal_II%2C_shadow_puppet_from_Shaanxi_Province%2C_19th_century%2C_Lin_Liu-Hsin_Museum.JPG/1280px-Magical_animal_II%2C_shadow_puppet_from_Shaanxi_Province%2C_19th_century%2C_Lin_Liu-Hsin_Museum.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikivoyage.org/wiki/Xi'an": 200
+   }
+  }
+ },
+ "only-xian-2": {
+  "only-xian-18": {
+   "problems": [
+    "photo fails: E6%98%93%E4%BF%97%E7%A4%BE%E5%89%A7%E5%9C%BA2020_%281%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Xi%27an_Yisushe_Juchang_2014.01.04_10-12-50.jpg/1280px-Xi%27an_Yisushe_Juchang_2014.01.04_10-12-50.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/YisuQing.jpg/1280px-YisuQing.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/%E6%98%93%E4%BF%97%E7%A4%BE%E5%89%A7%E5%9C%BA2020_%281%29.jpg/1280px-%E6%98%93%E4%BF%97%E7%A4%BE%E5%89%A7%E5%9C%BA2020_%281%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wikidata.org/wiki/Q18574469": 200
+   }
+  },
+  "only-xian-19": {
+   "problems": [
+    "photo fails: %27an_at_night.jpg/1280px-Bell_Tower_of_Xi%27an_at_night.jpg",
+    "photo fails: pstairs.jpg/1280px-Xi%27an_Drum_Tower_-_outside_upstairs.jpg",
+    "photo fails: thwest_view.JPG/1280px-Xi%27an_Drum_Tower_northwest_view.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Bell_Tower_of_Xi%27an_at_night.jpg/1280px-Bell_Tower_of_Xi%27an_at_night.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Xi%27an_Drum_Tower_-_outside_upstairs.jpg/1280px-Xi%27an_Drum_Tower_-_outside_upstairs.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Xi%27an_Drum_Tower_northwest_view.JPG/1280px-Xi%27an_Drum_Tower_northwest_view.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinafortravelers.com/guides/xian-bell-tower-drum-tower/": 200,
+    "https://www.openstreetmap.org/way/254488435": 200
+   }
+  },
+  "only-xian-20": {
+   "problems": [
+    "photo fails: g/1280px-%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_2.jpg",
+    "photo fails: 90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_26.jpg",
+    "photo fails: 90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_10.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_2.jpg/1280px-%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_2.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_26.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_26.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_10.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_10.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1345439966": 200,
+    "https://www.dahepiao.com/lvyounews1/20250604515533.html": 200
+   }
+  },
+  "only-xian-21": {
+   "problems": [
+    "photo fails: E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_01.jpg",
+    "photo fails: E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_02.jpg",
+    "photo fails: hang%27an_Hanfu_Experience_shopfront_at_night%2C_Xi%27an.jpg",
+    "link 0: https://post.smzdm.com/p/a4q7wo9k/"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_01.jpg/1280px-%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_02.jpg/1280px-%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Yunjin_Chang%27an_Hanfu_Experience_shopfront_at_night%2C_Xi%27an.jpg/1280px-Yunjin_Chang%27an_Hanfu_Experience_shopfront_at_night%2C_Xi%27an.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://post.smzdm.com/p/a4q7wo9k/": 0,
+    "https://www.openstreetmap.org/way/1416050925": 200
+   }
+  },
+  "only-xian-22": {
+   "problems": [
+    "photo fails: /1280px-%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_01.jpg",
+    "photo fails: /1280px-%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_03.jpg",
+    "photo fails: 280px-%E6%B0%B8%E8%88%88%E5%9D%8A_-_panoramio_-_monicker.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_01.jpg/1280px-%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_03.jpg/1280px-%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_03.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/%E6%B0%B8%E8%88%88%E5%9D%8A_-_panoramio_-_monicker.jpg/1280px-%E6%B0%B8%E8%88%88%E5%9D%8A_-_panoramio_-_monicker.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/376248518": 200,
+    "https://touch.travel.qunar.com/comment/6099642": 200
+   }
+  },
+  "only-xian-23": {
+   "problems": [
+    "photo fails: 240806_14.jpg/1280px-Giant_Wild_Goose_Pagoda_20240806_14.jpg",
+    "photo fails: angchangwu_Xi%27an_01.jpg/1280px-Guangchangwu_Xi%27an_01.jpg",
+    "photo fails: angchangwu_Xi%27an_02.jpg/1280px-Guangchangwu_Xi%27an_02.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Giant_Wild_Goose_Pagoda_20240806_14.jpg/1280px-Giant_Wild_Goose_Pagoda_20240806_14.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Guangchangwu_Xi%27an_01.jpg/1280px-Guangchangwu_Xi%27an_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Guangchangwu_Xi%27an_02.jpg/1280px-Guangchangwu_Xi%27an_02.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1416050925": 200
+   }
+  },
+  "only-xian-24": {
+   "problems": [
+    "photo fails: Snacks_Street%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio.jpg",
+    "photo fails: .jpg/1280px-Steaming_bread_in_Xi%27an%27s_Muslim_Quarter.jpg",
+    "link 0: https://www.ishaanxi.com/c/2025/0702/3458183.shtml"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Beiyuanmen_Snacks_Street%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio.jpg/1280px-Beiyuanmen_Snacks_Street%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Steaming_bread_in_Xi%27an%27s_Muslim_Quarter.jpg/1280px-Steaming_bread_in_Xi%27an%27s_Muslim_Quarter.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/4212/34878777393_f17b52e9da_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.ishaanxi.com/c/2025/0702/3458183.shtml": 0
+   }
+  },
+  "only-xian-25": {
+   "problems": [
+    "photo fails: E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_01.jpg",
+    "photo fails: E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_04.jpg",
+    "photo fails: E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_08.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_01.jpg/1280px-%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_04.jpg/1280px-%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_04.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_08.jpg/1280px-%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_08.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dahepiao.com/lvyounews1/20240325453750.html": 200,
+    "https://www.openstreetmap.org/way/533105129": 200
+   }
+  },
+  "only-xian-26": {
+   "problems": [
+    "photo fails: 2C_topped_with_sauteed_spicy_cumin_lamb%2C_in_lamb_broth.jpg"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/4212/34878777393_f17b52e9da_b.jpg": "ok",
+    "https://live.staticflickr.com/65535/48254060436_f557091bf6_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/3/36/Spicy_Cumin_Lamb_Hand-Ripped_Noodles_in_Soup-_biangbiang_wide%2C_hand-ripped_noodles%2C_topped_with_sauteed_spicy_cumin_lamb%2C_in_lamb_broth.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/": 200,
+    "https://www.openstreetmap.org/way/164554515": 200
+   }
+  },
+  "only-xian-27": {
+   "problems": [
+    "photo fails: ikipedia/commons/thumb/c/c5/Roujiamo.jpg/1280px-Roujiamo.jpg",
+    "photo fails: s/thumb/7/7c/Chinese_roujiamo.jpg/960px-Chinese_roujiamo.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/%E5%8F%A4%E5%9F%8E%E6%A8%8A%E6%B0%8F%E8%85%8A%E6%B1%81%E8%82%89%E5%A4%B9%E9%A6%8D1.JPG": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Roujiamo.jpg/1280px-Roujiamo.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Chinese_roujiamo.jpg/960px-Chinese_roujiamo.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/": 200,
+    "https://www.openstreetmap.org/way/164554515": 200
+   }
+  },
+  "only-xian-28": {
+   "problems": [
+    "photo fails: edia/commons/thumb/1/16/Xiyang_Shi.jpg/1280px-Xiyang_Shi.jpg",
+    "photo fails: ommons/thumb/8/80/Yangrou_Paomo.JPG/1280px-Yangrou_Paomo.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Xiyang_Shi.jpg/1280px-Xiyang_Shi.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Yangrou_Paomo.JPG/1280px-Yangrou_Paomo.JPG": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/2024/2374314326_fd473e5165_b.jpg": "ok"
+   },
+   "links": {
+    "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/": 200,
+    "https://www.openstreetmap.org/node/4516288794": 200
+   }
+  },
+  "only-xian-29": {
+   "problems": [
+    "photo fails: ipedia/commons/a/a5/%E9%BA%BB%E9%85%B1%E5%87%89%E7%9A%AE.jpg",
+    "photo fails: 0px-Shanxi_Liangpi_%E9%99%95%E8%A5%BF_%E5%87%89%E7%9A%AE.jpg",
+    "photo fails: ikipedia/commons/thumb/b/b3/Liang_pi.jpg/1280px-Liang_pi.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/a/a5/%E9%BA%BB%E9%85%B1%E5%87%89%E7%9A%AE.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Shanxi_Liangpi_%E9%99%95%E8%A5%BF_%E5%87%89%E7%9A%AE.jpg/1280px-Shanxi_Liangpi_%E9%99%95%E8%A5%BF_%E5%87%89%E7%9A%AE.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Liang_pi.jpg/1280px-Liang_pi.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/": 200,
+    "https://www.openstreetmap.org/way/164554515": 200
+   }
+  },
+  "only-xian-30": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.openstreetmap.org/way/164554515": 200
+   }
+  },
+  "only-xian-31": {
+   "problems": [
+    "1 photos",
+    "photo fails: ikipedia/commons/thumb/5/52/Hulutou.jpeg/1280px-Hulutou.jpeg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hulutou.jpeg/1280px-Hulutou.jpeg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.nbd.com.cn/articles/2021-08-11/1871161.html": 200
+   }
+  },
+  "only-xian-32": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/": 200,
+    "https://www.openstreetmap.org/way/164554515": 200
+   }
+  },
+  "only-xian-33": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.openstreetmap.org/way/164554515": 200
+   }
+  },
+  "only-xian-34": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/5634/23515234651_4a8d22bdc3_b.jpg": "ok",
+    "https://live.staticflickr.com/8070/8180583006_2fd419aece_b.jpg": "ok",
+    "https://live.staticflickr.com/6073/6081780107_de77c27618_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/4516349189": 200
+   }
+  }
+ },
+ "only-xian-3": {
+  "only-xian-35": {
+   "problems": [
+    "photo fails: ose_Pagoda_01.jpg/1280px-Xian_Giant_Wild_Goose_Pagoda_01.jpg",
+    "photo fails: ose_Pagoda_06.jpg/1280px-Xian_Giant_Wild_Goose_Pagoda_06.jpg",
+    "photo fails: 80px-Giant_Wild_Goose_Pagoda%2C_Xi%27an%2C_May%2C_2018-2.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Xian_Giant_Wild_Goose_Pagoda_01.jpg/1280px-Xian_Giant_Wild_Goose_Pagoda_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Xian_Giant_Wild_Goose_Pagoda_06.jpg/1280px-Xian_Giant_Wild_Goose_Pagoda_06.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Giant_Wild_Goose_Pagoda%2C_Xi%27an%2C_May%2C_2018-2.jpg/1280px-Giant_Wild_Goose_Pagoda%2C_Xi%27an%2C_May%2C_2018-2.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelofchina.com/goose-pagoda-xian-china/": 200
+   }
+  },
+  "only-xian-36": {
+   "problems": [
+    "photo fails: 90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_02.jpg",
+    "photo fails: 90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_20.jpg",
+    "photo fails: 90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_28.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_02.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_20.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_20.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_28.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_28.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelchinaguide.com/attraction/shaanxi/xian/great-tang-all-day-mall.htm": 206
+   }
+  },
+  "only-xian-37": {
+   "problems": [
+    "photo fails: px-2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg",
+    "photo fails: Xian_Huaqing_Palace_02.jpg/1280px-Xian_Huaqing_Palace_02.jpg",
+    "photo fails: e_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg/1280px-2023-10-08_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Xian_Huaqing_Palace_02.jpg/1280px-Xian_Huaqing_Palace_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg/1280px-2023-10-08_Changsheng_Hall%2C_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dahepiao.com/lvyounews1/20250702519258.html": 200
+   }
+  },
+  "only-xian-38": {
+   "problems": [
+    "photo fails: E4%BA%91%E9%98%81%E7%9A%84%E5%A4%9C%E6%99%9A_-_panoramio.jpg",
+    "photo fails: ark_Dance_Show_3261.jpg/1280px-Tang_Park_Dance_Show_3261.jpg",
+    "photo fails: /1280px-%E8%8A%B1%E8%BD%A6%E6%B8%B8%E8%A1%8C_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/%E7%B4%AB%E4%BA%91%E9%98%81%E7%9A%84%E5%A4%9C%E6%99%9A_-_panoramio.jpg/1280px-%E7%B4%AB%E4%BA%91%E9%98%81%E7%9A%84%E5%A4%9C%E6%99%9A_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Tang_Park_Dance_Show_3261.jpg/1280px-Tang_Park_Dance_Show_3261.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/%E8%8A%B1%E8%BD%A6%E6%B8%B8%E8%A1%8C_-_panoramio.jpg/1280px-%E8%8A%B1%E8%BD%A6%E6%B8%B8%E8%A1%8C_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelchinaguide.com/attraction/shaanxi/xian/tang-paradise.htm": 206,
+    "https://chinatripedia.com/?p=1796": 200
+   }
+  },
+  "only-xian-39": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.travelchinaguide.com/attraction/shaanxi/xian/dinnershow/index.htm": 206
+   }
+  },
+  "only-xian-40": {
+   "problems": [
+    "photo fails: 2010%C2%B7.%C2%B7_Xi%27an_-_by_night_-_panoramio_%281%29.jpg",
+    "photo fails: uslim_food_street_market%2C_Xi%27an%2C_China_-_panoramio.jpg",
+    "photo fails: %A4%AB%E5%A6%BB%28%E7%8C%9C%E7%9A%84_-%29%29_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_by_night_-_panoramio_%281%29.jpg/1280px-%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Xi%27an_-_by_night_-_panoramio_%281%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Muslim_food_street_market%2C_Xi%27an%2C_China_-_panoramio.jpg/1280px-Muslim_food_street_market%2C_Xi%27an%2C_China_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/%E8%A5%BF%E5%AE%89%E5%9B%9E%E6%B0%91%E8%A1%97%EF%BC%8C%E7%83%A4%E4%B8%B2%E5%B0%8F%E5%A4%AB%E5%A6%BB%28%E7%8C%9C%E7%9A%84_-%29%29_-_panoramio.jpg/1280px-%E8%A5%BF%E5%AE%89%E5%9B%9E%E6%B0%91%E8%A1%97%EF%BC%8C%E7%83%A4%E4%B8%B2%E5%B0%8F%E5%A4%AB%E5%A6%BB%28%E7%8C%9C%E7%9A%84_-%29%29_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinafortravelers.com/guides/muslim-quarter-xian-food/": 200
+   }
+  },
+  "only-xian-41": {
+   "problems": [
+    "photo fails: .jpg/1280px-Defu_Alley_%28%E5%BE%B7%E7%A6%8F%E5%B7%B7%29.jpg",
+    "photo fails: n_-_City_wall_-_002.jpg/1280px-Xi%27an_-_City_wall_-_002.jpg",
+    "photo fails: gquan%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio_%284%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Defu_Alley_%28%E5%BE%B7%E7%A6%8F%E5%B7%B7%29.jpg/1280px-Defu_Alley_%28%E5%BE%B7%E7%A6%8F%E5%B7%B7%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Xi%27an_-_City_wall_-_002.jpg/1280px-Xi%27an_-_City_wall_-_002.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Zhonglou_Shangquan%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio_%284%29.jpg/1280px-Zhonglou_Shangquan%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio_%284%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://commons.wikimedia.org/wiki/File:Defu_Alley_(%E5%BE%B7%E7%A6%8F%E5%B7%B7).jpg": 200
+   }
+  },
+  "only-xian-42": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.openstreetmap.org/node/3995724828": 200
+   }
+  },
+  "only-xian-43": {
+   "problems": [
+    "coordinates 116 km out (fine only for a day trip)",
+    "photo fails: ommons/thumb/0/03/TaibaiShanNFP.JPG/1280px-TaibaiShanNFP.JPG",
+    "photo fails: 7/Taibai-Dadian-Shan-3x.jpg/1280px-Taibai-Dadian-Shan-3x.jpg",
+    "photo fails: /1280px-%E5%A4%AA%E7%99%BD%E5%B1%B1%E9%A3%8E%E6%99%AF_64.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/TaibaiShanNFP.JPG/1280px-TaibaiShanNFP.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Taibai-Dadian-Shan-3x.jpg/1280px-Taibai-Dadian-Shan-3x.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/%E5%A4%AA%E7%99%BD%E5%B1%B1%E9%A3%8E%E6%99%AF_64.jpg/1280px-%E5%A4%AA%E7%99%BD%E5%B1%B1%E9%A3%8E%E6%99%AF_64.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dahepiao.com/lvyounews1/20250520513709.html": 200,
+    "https://www.wikidata.org/wiki/Q6924020": 200
+   }
+  },
+  "only-xian-44": {
+   "problems": [
+    "photo fails: E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg",
+    "photo fails: /1280px-%E7%BE%A4%E7%8C%B4%E7%9B%B8%E8%81%9A_-_panoramio.jpg",
+    "photo fails: /1280px-%E7%99%BD%E9%B9%A4%E6%88%8F%E6%B0%B4_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg/1280px-%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/%E7%BE%A4%E7%8C%B4%E7%9B%B8%E8%81%9A_-_panoramio.jpg/1280px-%E7%BE%A4%E7%8C%B4%E7%9B%B8%E8%81%9A_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/%E7%99%BD%E9%B9%A4%E6%88%8F%E6%B0%B4_-_panoramio.jpg/1280px-%E7%99%BD%E9%B9%A4%E6%88%8F%E6%B0%B4_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%97%A8%E5%8F%A3%E7%9F%B3%E8%B1%A1_-_panoramio.jpg": 200
+   }
+  },
+  "only-xian-45": {
+   "problems": [
+    "coordinates 95 km out (fine only for a day trip)",
+    "photo fails: E8%A5%BF_%E6%B3%95%E9%97%A8%E5%AF%BA_-_panoramio_%282%29.jpg",
+    "photo fails: mb/4/41/Famen_Si_2006_6-49.jpg/1280px-Famen_Si_2006_6-49.jpg",
+    "photo fails: 1/Famen_Si_May_2007_054.jpg/1280px-Famen_Si_May_2007_054.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/2010_%E9%99%95%E8%A5%BF_%E6%B3%95%E9%97%A8%E5%AF%BA_-_panoramio_%282%29.jpg/1280px-2010_%E9%99%95%E8%A5%BF_%E6%B3%95%E9%97%A8%E5%AF%BA_-_panoramio_%282%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Famen_Si_2006_6-49.jpg/1280px-Famen_Si_2006_6-49.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Famen_Si_May_2007_054.jpg/1280px-Famen_Si_May_2007_054.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikipedia.org/wiki/Famen_Temple": 200,
+    "https://govt.chinadaily.com.cn/s/202502/12/WS67ac7043498eec7e1f72f206/famen-temple-museum.html": 200
+   }
+  },
+  "only-xian-46": {
+   "problems": [
+    "coordinates 71 km out (fine only for a day trip)",
+    "photo fails: eror_Tang_Gaozong_and_Empress_Wu_Zetian_%289906397436%29.jpg",
+    "photo fails: leum_02_2013-08.JPG/1280px-Qianling_Mausoleum_02_2013-08.JPG",
+    "photo fails: ns/thumb/d/d5/Naitou-topparna.JPG/1280px-Naitou-topparna.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Qianling_Mausoleum%2C_Tomb_of_Emperor_Tang_Gaozong_and_Empress_Wu_Zetian_%289906397436%29.jpg/1280px-Qianling_Mausoleum%2C_Tomb_of_Emperor_Tang_Gaozong_and_Empress_Wu_Zetian_%289906397436%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Qianling_Mausoleum_02_2013-08.JPG/1280px-Qianling_Mausoleum_02_2013-08.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Naitou-topparna.JPG/1280px-Naitou-topparna.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelchinaguide.com/attraction/shaanxi/xian/qianling/index.htm": 206
+   }
+  },
+  "only-xian-47": {
+   "problems": [
+    "coordinates 65 km out (fine only for a day trip)",
+    "photo fails: humb/a/a9/Louguantai_Temple.jpg/1280px-Louguantai_Temple.jpg",
+    "photo fails: ai_Temple.jpg/1280px-Lao_Tze_statue%2C_Louguantai_Temple.jpg",
+    "photo fails: /commons/thumb/a/a7/Louguan_Gate.JPG/1280px-Louguan_Gate.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Louguantai_Temple.jpg/1280px-Louguantai_Temple.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Lao_Tze_statue%2C_Louguantai_Temple.jpg/1280px-Lao_Tze_statue%2C_Louguantai_Temple.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Louguan_Gate.JPG/1280px-Louguan_Gate.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.gmw.cn/2024-10/04/content_1303862911.htm": 200,
+    "https://commons.wikimedia.org/wiki/File:Lao_Tze_statue,_Louguantai_Temple.jpg": 200
+   }
+  },
+  "only-xian-48": {
+   "problems": [
+    "photo fails: 280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio.jpg",
+    "photo fails: quan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%281%29.jpg",
+    "photo fails: quan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%282%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio.jpg/1280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%281%29.jpg/1280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%281%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%282%29.jpg/1280px-Liquan%2C_Xianyang%2C_Shaanxi%2C_China_-_panoramio_%282%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://gs.ctrip.com/html5/you/sight/Liquan2759/144876.html": 200
+   }
+  },
+  "only-xian-49": {
+   "problems": [
+    "0 photos",
+    "link 0: https://www.ihchina.cn/project_details/11286/"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.ihchina.cn/project_details/11286/": 0
+   }
+  },
+  "only-xian-50": {
+   "problems": [
+    "photo fails: ramio.jpg/1280px-%E5%90%AB%E5%85%89%E9%97%A8_-_panoramio.jpg",
+    "photo fails: n_Tang_Dynasty_%28Small_one_in_the_center%29_-_panoramio.jpg",
+    "photo fails: te_-_panoramio.jpg/1280px-Near_Hanguang_Gate_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/%E5%90%AB%E5%85%89%E9%97%A8_-_panoramio.jpg/1280px-%E5%90%AB%E5%85%89%E9%97%A8_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/%E4%B8%AD%E9%97%B4%E5%B0%8F%E9%97%A8%E4%B8%BA%E5%94%90%E7%9A%87%E5%9F%8E%E5%90%AB%E5%85%89%E9%97%A8%E9%81%97%E5%9D%80_Hanguang_Gate_of_the_Royal_Palace_in_Tang_Dynasty_%28Small_one_in_the_center%29_-_panoramio.jpg/1280px-%E4%B8%AD%E9%97%B4%E5%B0%8F%E9%97%A8%E4%B8%BA%E5%94%90%E7%9A%87%E5%9F%8E%E5%90%AB%E5%85%89%E9%97%A8%E9%81%97%E5%9D%80_Hanguang_Gate_of_the_Royal_Palace_in_Tang_Dynasty_%28Small_one_in_the_center%29_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Near_Hanguang_Gate_-_panoramio.jpg/1280px-Near_Hanguang_Gate_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://travelchinaguide.com/attraction/shaanxi/xian/city-wall-museum.htm": 206
+   }
+  }
+ }
+}

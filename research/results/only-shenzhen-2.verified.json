@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "only-shenzhen-18",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Dafen Oil Painting Village",
+  "name_local": "大芬油画村",
+  "why": "Village of painters turning out hand-painted copies and originals, plus a museum",
+  "tip": "Metro Line 3 Dafen; free; skip Mondays; order a custom portrait",
+  "status": "open",
+  "status_note": "Village lanes are open all day; each studio sets its own hours; Dafen Art Museum is Tue-Sun 09:30-17:30 (closed Mon). You are there Fri-Sun, so fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dafen Oil Painting Village, Dafen Community, Buji Subdistrict, Longgang District, Shenzhen",
+   "address_local": "深圳市龙岗区布吉街道大芬社区",
+   "lat": 22.612635,
+   "lng": 114.131268,
+   "datum": "WGS-84",
+   "nearest_station": "Dafen (Line 3), exit A1, about 400-600 m walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.612635,114.131268",
+   "amap_url": "https://uri.amap.com/marker?position=114.136349,22.609939&name=Dafen%20Oil%20Painting%20Village&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/248181066"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "village lanes and Dafen Art Museum are free; special exhibitions may charge; DIY painting and custom portraits are paid per studio",
+   "source_url": "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "lanes open all day; Dafen Art Museum Tue-Sun 09:30-17:30 (last entry 17:00); studios set their own hours",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dafen / Buji",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "A village of studios painting oil copies and originals to order",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Dafen_Oil_Painting_Village_%28Day%29.JPG/1280px-Dafen_Oil_Painting_Village_%28Day%29.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dafen_Oil_Painting_Village_(Day).JPG",
+    "author": "寿司猫",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Dafen Oil Painting Village by day",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "generic aerial of apartment blocks; nothing in frame identifies Dafen (no studios or paintings visible)"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Artists_at_work_in_Dafen_Oil_Painting_Village.jpg/1280px-Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "caption": "Artists at work in a Dafen studio",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%94%BB%E6%9D%91%E6%B5%AE%E9%9B%95.JPG/1280px-%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%94%BB%E6%9D%91%E6%B5%AE%E9%9B%95.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E8%8A%AC%E6%B2%B9%E7%94%BB%E6%9D%91%E6%B5%AE%E9%9B%95.JPG",
+    "author": "JHH755",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Relief sculpture at Dafen Oil Painting Village",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/2025_in_Dafen_Oil_Painting_Village_01.jpg/1280px-2025_in_Dafen_Oil_Painting_Village_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2025_in_Dafen_Oil_Painting_Village_01.jpg",
+    "author": "Renek78",
+    "licence": "CC0",
+    "caption": "Portraits for sale and an artist at an easel in a Dafen lane, 2025",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html",
+   "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm",
+   "https://en.wikipedia.org/wiki/Dafen_station"
+  ],
+  "missing": [
+   "studio opening hours vary; no official figure",
+   "custom portrait price: no source"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: rejected the aerial (generic blocks); kept artists-at-work and the relief; added a 2025 lane photo with portraits (Commons GPS in the village). Location: reverse geocode gives a lane in Dafen Oil Painting Village; OSM-sourced, WGS-84 (Amap link is the GCJ-02 conversion). Price/status: Dafen Art Museum free and closed Mondays, Tue-Sun 09:30-17:30 per bendibao and Ctrip reviews. Date fit: Fri-Sun fine."
+  }
+ },
+ {
+  "id": "only-shenzhen-19",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "OCT Loft creative park",
+  "name_local": "华侨城创意文化园 (OCT-LOFT)",
+  "why": "Converted factory district of galleries, cafes and live music",
+  "tip": "Weekend markets; B10 Live for gigs; Metro Qiaocheng East",
+  "status": "open",
+  "status_note": "Park open all day; most shops and markets run about 13:00-19:00. B10 Live gig schedule not found. Weekend markets not confirmed by a source. You are there Fri-Sun. Time Out (undated) says creative markets run on the 1st and 3rd weekends; 26-27 Jun 2027 is the 4th weekend.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "OCT-LOFT Creative Culture Park, Overseas Chinese Town (Huaqiaocheng), Nanshan District, Shenzhen (listings give No. 2 Jinxiu North Street; sources differ)",
+   "address_local": "深圳市南山区华侨城 锦绣北街2号 (各来源地址不一)",
+   "lat": 22.541094,
+   "lng": 113.988033,
+   "datum": "WGS-84",
+   "nearest_station": "Qiaocheng East (Line 1), exit A; or Qiaocheng North (Lines 2/8), exit B",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.541094,113.988033",
+   "amap_url": "https://uri.amap.com/marker?position=113.992998,22.538191&name=OCT-LOFT&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free entry to the park; galleries, shows and B10 Live gigs charge separately (prices not found)",
+   "source_url": "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park open 24 h; most shops and markets about 13:00-19:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "only for B10 Live gigs, ticket channel not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "OCT / Overseas Chinese Town",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Old factory blocks turned galleries, cafes and live music",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/OCT_LOFT%2C_SHENZHEN_%286%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%286%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(6).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "OCT-LOFT, Shenzhen",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "generic plaza with a glass building and trees; nothing identifies OCT-LOFT"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/OCT_LOFT%2C_SHENZHEN_%2817%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2817%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(17).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "OCT-LOFT lanes and buildings",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "close-up of a flowering tree only; not the place"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/OCT_LOFT%2C_SHENZHEN_%2840%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2840%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(40).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "OCT-LOFT, Shenzhen",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/OCT_LOFT%2C_SHENZHEN_%2822%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2822%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(22).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "OCT-LOFT lane by the SHENZHEN warehouse wall, 2025",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/OCT_LOFT%2C_SHENZHEN_%289%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%289%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(9).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Old factory block with outside stairs, OCT-LOFT, 2025",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "https://www.littlestepsasia.com/travel/china/shenzhen/oct-loft/",
+   "https://www.octloft.cn"
+  ],
+  "missing": [
+   "B10 Live schedule and ticket price: not found",
+   "exact street address: sources conflict",
+   "price: free entry not confirmed by a second source"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: rejected a generic plaza and a flowering-tree close-up; kept the lit warehouse wall (Commons GPS inside OCT-LOFT); added two Dinkun Chen photos (lane, factory block). Location: reverse geocode gives OCT-LOFT Creative Culture Park; WGS-84. Price: free entry not stated by any second source found (Time Out, sz.gov.cn, trip.com searched); value kept. Status: Time Out (undated, via search snippet) says creative markets run on the 1st and 3rd weekends of the month; 26-27 Jun 2027 is the 4th weekend, so markets are unlikely. Address still conflicts across sources (Jinxiu North St / Shantou St E-2 / Kaiping St)."
+  }
+ },
+ {
+  "id": "only-shenzhen-20",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nightlife",
+  "name": "Futian CBD skyscraper light show",
+  "name_local": "福田中心区夜景灯光秀",
+  "why": "Dozens of towers around Civic Center sync into one giant light show",
+  "tip": "Paused for upgrade in 2026; check WeChat 福田中心区夜景灯光预约 for 2027 dates",
+  "status": "unknown",
+  "status_note": "Paused 30 Apr to 1 Oct 2026 for maintenance and upgrade (Futian urban management bureau notice, 21 Apr 2026); the notice planned a resume on 1 Oct 2026, but no report confirms it resumed; no 2027 schedule found. Before the pause: Fri, Sat and the eve of public holidays, three shows a night (Apr-Oct 19:30, 20:30, 21:30), about 15 min each. You are there Fri 25 and Sat 26 Jun, which would be show nights.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Civic Center and Lianhua Mountain viewing points, Futian CBD, Shenzhen",
+   "address_local": "深圳市福田区市民中心 / 莲花山",
+   "lat": 22.546373,
+   "lng": 114.054522,
+   "datum": "WGS-84",
+   "nearest_station": "Civic Center (Lines 2 and 4), exits A or F",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.546373,114.054522",
+   "amap_url": "https://uri.amap.com/marker?position=114.059632,22.54365&name=Futian%20Civic%20Center&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/10837975"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free; Civic Plaza viewing area needs a free booking, Lianhua Mountain top needs none",
+   "source_url": "https://m.bendibao.com/jingdian/shenshiminzhongxindengguangxiu/price/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "before the pause: Fri, Sat and holiday eves, 19:30 / 20:30 / 21:30 (Apr-Oct)",
+  "closed_days": [
+   "Sun",
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "WeChat mini-program 福田中心区夜景灯光预约导引服务 for the Civic Center plaza (up to 3 people per booking); Lianhua Mountain top and the children centre entrance need no booking; booking opens Mondays 10:00 for that week (bendibao)",
+   "opens_days_before": 4,
+   "book_by": "2027-06-21"
+  },
+  "zone": "Futian CBD / Civic Center",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Futian towers light up together; paused in 2026, 2027 unconfirmed",
+  "photos": [],
+  "sources": [
+   "https://www.sz.gov.cn/en_szgov/news/notices/content/post_12749765.html",
+   "https://m.bendibao.com/show953862.html",
+   "https://m.bendibao.com/news/dengguangxiu/",
+   "https://www.openstreetmap.org/relation/10837975",
+   "https://m.bendibao.com/jingdian/shenshiminzhongxindengguangxiu/price/",
+   "https://news.qq.com/rain/a/20260424A08YQX00"
+  ],
+  "missing": [
+   "2027 schedule and resume date: not announced in sources",
+   "photos: none found on Commons or Openverse",
+   "resumption after the 2026 upgrade: not confirmed by any report"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "corrected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: none, still none. Location: coordinates equal the OSM Civic Center relation 10837975 centroid (WGS-84); source_url switched from the sz.gov.cn page (unreachable in checks) to OSM; station corrected to Civic Center (Lines 2 and 4), exits A or F per bendibao. Price: was null; bendibao lists admission as free, with a free booking for the Civic Plaza area. Status: unknown confirmed; the Apr 2026 notice planned a resume on 1 Oct 2026, but no report confirms it resumed. Booking: per bendibao the mini-program opens each Monday 10:00 for that week, so book on Mon 21 Jun 2027 for Fri 25 / Sat 26 Jun. Date fit: Fri and Sat are show nights."
+  }
+ },
+ {
+  "id": "only-shenzhen-21",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nightlife",
+  "name": "Immersive theatre on the Ancerville ship",
+  "name_local": "明华轮 沉浸肢体剧《交易人生》(The Deal)",
+  "why": "1962 French liner beached at Shekou, now hosting the immersive show The Deal",
+  "tip": "Book The Deal in advance; arrive early for Sea World bars",
+  "status": "open",
+  "status_note": "Running in 2026 (Sept 2026 report: high repeat attendance, UK Immersive Experience Award). 2027 run and performance days not confirmed. Prices are the 2025 launch prices. Feb 2026 schedule (hk01): Wed-Fri 20:00, Sat 15:00/20:00, Sun 15:00.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Minghua Ship (ex-Ancerville), Sea World, Shekou, Nanshan District, Shenzhen",
+   "address_local": "深圳市南山区蛇口海上世界 明华轮 (蛇口兴华路19号)",
+   "lat": 22.486389,
+   "lng": 113.911969,
+   "datum": "WGS-84",
+   "nearest_station": "Sea World (Lines 2 and 12), exit A",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.486389,113.911969",
+   "amap_url": "https://uri.amap.com/marker?position=113.916826,22.483336&name=Minghua%20Ship&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/105683429"
+  },
+  "price": {
+   "min": 498,
+   "max": 680,
+   "currency": "CNY",
+   "unit": "per ticket",
+   "usd_approx": "74–101",
+   "cop_approx": "261,000–357,000",
+   "fx_date": "2026-12-16",
+   "covers": "2025 launch prices: early bird 498; Wed/Thu/Sun evening 580; Sun afternoon and holidays 680; about 120 min; age 14+",
+   "source_url": "https://global.hk01.com/北上广东/60280828/深圳传奇邮轮明华轮焕新-上演中国首部原创沉浸肢体剧-交易人生",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Wed-Fri 20:00; Sat 15:00 and 20:00; Sun 15:00 (Feb 2026 schedule, hk01); about 120 min",
+  "closed_days": [
+   "Mon",
+   "Tue"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "WeChat mini-program One蛇口 (also the 海上世界明华轮 official account)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shekou / Sea World",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 5,
+  "one_liner": "Immersive physical theatre aboard a beached 1962 French liner",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_09.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_09.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_09.jpg",
+    "author": "Hoai Chonag Fornai",
+    "licence": "CC0",
+    "caption": "Minghua Ship beside the Sea World pool",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "April 2025: the ship is hidden behind renovation hoarding; photo shows the pool and towers, not the ship"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_08.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_08.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_MingHua_Ship_April_2025_R12S_08.jpg",
+    "author": "Hoai Chonag Fornai",
+    "licence": "CC0",
+    "caption": "Minghua Ship, Sea World, April 2025",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "same pool, ship wrapped in hoarding and not recognisable; near-duplicate of the first photo"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_April_2025_R12S_10.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_April_2025_R12S_10.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_April_2025_R12S_10.jpg",
+    "author": "Hoai Chonag Fornai",
+    "licence": "CC0",
+    "caption": "Sea World water pool by the ship (no interior photo found)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "pool and a children's play centre; the ship is not in frame"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Minghua_ship_at_Shekou_Seaworld_2018-10-12_1.jpg/1280px-Minghua_ship_at_Shekou_Seaworld_2018-10-12_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Minghua_ship_at_Shekou_Seaworld_2018-10-12_1.jpg",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "caption": "The Minghua (ex-Ancerville) at Sea World, 2018, before the 2025 refit",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Minghua_Ship_of_Shekou_Sea_World_1.jpg/1280px-Minghua_Ship_of_Shekou_Sea_World_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Minghua_Ship_of_Shekou_Sea_World_1.jpg",
+    "author": "そらみみ (Soramimi)",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The Minghua seen side-on from the plaza, 2017",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.sznews.com/news/content/2026-09/24/content_32179391.htm",
+   "https://global.hk01.com/北上广东/60280828/深圳传奇邮轮明华轮焕新-上演中国首部原创沉浸肢体剧-交易人生",
+   "https://en.wikipedia.org/wiki/MS_Ancerville",
+   "https://global.hk01.com/旅游/60317984/深圳南山海上世界明华轮免费开放-登船购物享美食再看一场肢体剧",
+   "https://www.amazingshenzhen.com.cn/content/2026-01/26/content_31916251.htm"
+  ],
+  "missing": [
+   "2027 ticket price and performance days: not found",
+   "book_by: no booking-window source",
+   "photos: no licensed interior or show photo found; all three show the ship area from outside",
+   "price: 498/580/680 not found in the cited hk01 text or any second source"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "corrected",
+   "notes": "Photos: all three rejected (ship hidden by refit hoarding or not in frame); added two Commons photos clearly showing the Minghua (2017, 2018; exterior, before the 2025 refit). Location: reverse geocode gives Cruise Inn, 蛇口兴华路19号, Sea World (the hotel is on the ship); WGS-84. Price: the cited hk01 article (29 Sep 2025) as fetched states no prices; no second source found for 498/580/680; values kept but unconfirmed. Status: running confirmed by hk01 (18 Feb 2026) and Eye Shenzhen (Jan 2026, ages 14+, about 2 h, booking via One蛇口). Hours added from hk01 Feb 2026: Wed-Fri 20:00, Sat 15:00 and 20:00, Sun 15:00. Date fit: Fri 25, Sat 26, Sun 27 all have shows on that schedule."
+  }
+ },
+ {
+  "id": "only-shenzhen-22",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nightlife",
+  "name": "Sea World Shekou fountain and bars",
+  "name_local": "海上世界 (蛇口)",
+  "why": "Expat-heavy bar strip around a land-locked liner with a musical fountain show",
+  "tip": "Fountain shows are evenings; Metro Sea World station",
+  "status": "open",
+  "status_note": "Musical fountain Tue-Sun evenings, closed Mondays per one listing; sources conflict on times. You are there Fri-Sun; Fri and Sat have extra late shows.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Sea World (Shekou), 1128 Wanghai Road, Shekou, Nanshan District, Shenzhen",
+   "address_local": "深圳市南山区蛇口望海路1128号 海上世界",
+   "lat": 22.485006,
+   "lng": 113.912654,
+   "datum": "WGS-84",
+   "nearest_station": "Sea World (Lines 2 and 12), exit A",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.485006,113.912654",
+   "amap_url": "https://uri.amap.com/marker?position=113.917511,22.481954&name=Sea%20World%20Shekou&coordinate=gaode&callnative=1",
+   "source_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "fountain show is free; bars and restaurants charge",
+   "source_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "fountain Tue-Sun 19:30, 20:00, 20:30, plus 21:00 and 21:30 on Fri and Sat (Dec 2024 government guide; other listings start at 19:00); about 10 min each",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shekou / Sea World",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Waterfront bar strip around a beached liner, with a nightly fountain",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Shekou_Marine_World_at_night_3.JPG/1280px-Shekou_Marine_World_at_night_3.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shekou_Marine_World_at_night_3.JPG",
+    "author": "そらみみ (Soramimi)",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shekou Sea World at night",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/SZ_Shenzhen_Nanshan_Shekou_Sea_World_shop_Birol_Bistronomy_Restaurant_April_2025_R12S.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_shop_Birol_Bistronomy_Restaurant_April_2025_R12S.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Nanshan_Shekou_Sea_World_shop_Birol_Bistronomy_Restaurant_April_2025_R12S.jpg",
+    "author": "Hoai Chonag Fornai",
+    "licence": "CC0",
+    "caption": "A restaurant at Sea World, April 2025",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "indoor bakery shopfront inside a mall; not the bar strip or the fountain"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_pink_flower_April_2025_R12S_12.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_pink_flower_April_2025_R12S_12.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_pink_flower_April_2025_R12S_12.jpg",
+    "author": "Hoai Chonag Fornai",
+    "licence": "CC0",
+    "caption": "Sea World water pool, April 2025",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "close-up of a flower; not the place"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Shekou_Marine_World_at_dusk_2.JPG/1280px-Shekou_Marine_World_at_dusk_2.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shekou_Marine_World_at_dusk_2.JPG",
+    "author": "そらみみ (Soramimi)",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Sea World at dusk: the liner and China Merchants Tower, 2016",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html",
+   "https://ph.trip.com/moments/poi-sea-world-10558635",
+   "https://en.wikipedia.org/wiki/Sea_World_(Shenzhen)",
+   "https://m.bendibao.com/mip/875694.html"
+  ],
+  "missing": [
+   "current fountain times: sources conflict (19:00 vs 19:30 start)",
+   "Monday closure comes from one listing only"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: kept the night view with ship and fountain; rejected a mall bakery shopfront and a flower close-up; added a dusk view of the liner. Location: reverse geocode gives Wanghai Road / Sea World South; WGS-84. Price/status: bendibao (2026 National Day roundup and fountain-times page) says free, no booking, behind the Minghua; Mondays off for maintenance. Times differ by source (2026 roundup: Tue-Thu and Sun 19:00-21:00 half-hourly; Fri-Sat to 21:30). Date fit: Fri-Sun fine."
+  }
+ },
+ {
+  "id": "only-shenzhen-23",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nightlife",
+  "name": "Bionic Brew",
+  "name_local": null,
+  "why": "Shenzhen's first craft brewery taproom, with China-wide guest taps",
+  "tip": "Check it is still open before going; taproom in the Baishizhou area",
+  "status": "unknown",
+  "status_note": "Taproom location is unclear: older pages put it in a lane in Baishizhou; a 2021 blog and an undated listing say Shop 71, Nantou Ancient City; coverage from 2017-18 mentions a third taproom in Baishizhou (a 2025 date could not be confirmed). Fodor's (old) says weekends only. Confirm on WeChat or Dianping before going.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Bionic Brew taproom, Baishizhou village (Shahe Jie pedestrian street), Nanshan District, Shenzhen; possibly Nantou Ancient City now",
+   "address_local": "深圳市南山区白石洲沙河街 (或南头古城)",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "Baishizhou, about 5 min walk north of exit A (older listing)",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://globalfromasia.com/reviews/bionic-brew"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Baishizhou / Nantou",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 2,
+  "one_liner": "Shenzhen's first craft brewery taproom; location needs checking",
+  "photos": [],
+  "sources": [
+   "https://globalfromasia.com/reviews/bionic-brew",
+   "https://www.fccihk.com/publications-news/news/n/news/hongkongecho-brewing-across-the-border.html",
+   "https://fodors.fodors.com/world/asia/china/pearl-river-delta/things-to-do/nightlife/reviews/bionic-brewery-611250"
+  ],
+  "missing": [
+   "coordinates: current taproom not confirmed",
+   "hours and price: no recent source",
+   "Chinese name not verified",
+   "photos: none found"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "No photos, no coordinates, no price. Status unknown confirmed: brewery site lists Shahe Jie, Baishizhou; a 2021 blog and a tourism listing say Nantou Ancient City shop 71; nothing from 2025-26 found. The status_note claim of a \"2025 article\" on a third Baishizhou taproom could not be confirmed; search results date that coverage to 2017-18."
+  }
+ },
+ {
+  "id": "only-shenzhen-24",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Guangming roast pigeon",
+  "name_local": "光明乳鸽 (光明招待所)",
+  "why": "Crispy young squab, reportedly first made in Guangming in 1983",
+  "tip": "Eat at Guangming Farm-area restaurants; order with pigeon congee",
+  "status": "open",
+  "status_note": "Lead venue: Guangming Guesthouse (光明招待所) old branch, open per an April 2026 article. Braised-then-fried pigeon; 1983 origin from a Sept 2026 city food-guide report. Not confirmed it is the Guangming Farm area the tip mentions.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Guangming Guesthouse (old branch), 26 Fazheng North Road, Guangming Subdistrict, Guangming District, Shenzhen",
+   "address_local": "深圳市光明区光明街道法政北路26号",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://www.hk01.com/sns/article/60310019"
+  },
+  "price": null,
+  "hours": "10:30-20:30",
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Guangming",
+  "best_time": [
+   "lunch",
+   "dinner"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Braised-then-fried squab, Guangming's signature since the 1980s",
+  "photos": [],
+  "sources": [
+   "https://www.hk01.com/sns/article/60310019",
+   "https://www.sznews.com/news/content/2026-09/24/content_32179943.htm"
+  ],
+  "missing": [
+   "coordinates: not in OSM or any fetched source",
+   "price per head: only found for a different restaurant (80-100 CNY)",
+   "nearest station: not found; Guangming is far from the metro core",
+   "photos: none found with an open licence",
+   "current opening: only one source (hk01, Apr 2026); address and hours not confirmed by a second source"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "rejected",
+   "notes": "No photos, no coordinates, no price. Status: \"open\" rests on one source (hk01, Apr 2026); Tuniu lists 光明招待所 on 法政路, Guangming, but undated and without hours; the 法政北路26号 address and 10:30-20:30 hours were not confirmed by a second source. Values kept."
+  }
+ },
+ {
+  "id": "only-shenzhen-25",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Gongming roast goose",
+  "name_local": "公明烧鹅",
+  "why": "Local lacquered roast goose, said to be roasted over lychee wood",
+  "tip": "Order half a goose for two; pair with plum sauce",
+  "status": "unknown",
+  "status_note": "Gongming roast goose is a documented Shenzhen speciality (known abroad since 1939; notable brand at the 1952 national fair per China Daily) but no current restaurant in Gongming could be confirmed. Lychee wood is not mentioned in the source.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Gongming, Guangming District, Shenzhen (no venue confirmed)",
+   "address_local": "深圳市光明区公明街道",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://govt.chinadaily.com.cn/s/201804/03/WS5b78867c498e855160e8f699/gongming-baked-goose-gong-ming-shao-e-gongmingshaoe.html"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Gongming",
+  "best_time": [
+   "lunch",
+   "dinner"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Shenzhen's own roast goose, from Gongming; pick a venue first",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_11.jpg/1280px-GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_11.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=180714239",
+    "author": "HSOMWEI mATIWM Uatnm LUNGA",
+    "licence": "CC0 1.0",
+    "caption": "Roast goose at a shop in Houjie, Dongguan (nearby city, not Gongming)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "roast goose in Houjie, Dongguan, a different city; not Gongming"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_08.jpg/1280px-GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_food_dinner_December_2025_N13P_08.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=180714231",
+    "author": "HSOMWEI mATIWM Uatnm LUNGA",
+    "licence": "CC0 1.0",
+    "caption": "Roast goose, Houjie, Dongguan",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "same bowl as the previous photo (near-duplicate), Dongguan, not Gongming"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_night_December_2025_N13P_02.jpg/1280px-GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%8E%9A%E8%A1%97_Houjie_shop_%E8%82%A5%E4%BB%94%E5%93%A5%E7%87%92%E9%B5%9D_FeiZaiGe_Roast_Goose_Restaurant_night_December_2025_N13P_02.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=180713772",
+    "author": "HSOMWEI mATIWM Uatnm LUNGA",
+    "licence": "CC0 1.0",
+    "caption": "Roast goose, Houjie, Dongguan",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "shopfront in Dongguan with a chicken poster; not Gongming roast goose"
+   }
+  ],
+  "sources": [
+   "https://govt.chinadaily.com.cn/s/201804/03/WS5b78867c498e855160e8f699/gongming-baked-goose-gong-ming-shao-e-gongmingshaoe.html"
+  ],
+  "missing": [
+   "venue, address, coordinates, hours, price: no reliable source (a Tuniu page lists a 强记烧鹅 in Gongming, not verified)",
+   "photos: none from Gongming; the three shown are generic roast goose from Dongguan",
+   "photos: all rejected (Dongguan, duplicates)"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: all three are from Houjie, Dongguan, not Gongming, and two are the same bowl. No venue, coordinates or price. Status unknown confirmed: no current Gongming venue found."
+  }
+ },
+ {
+  "id": "only-shenzhen-26",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Shajing oysters",
+  "name_local": "沙井蚝",
+  "why": "Oyster farming dating to the Song dynasty; plump oysters known as milk of the sea",
+  "tip": "Fresh season is Nov-Mar; in June try dried oysters or grilled",
+  "status": "unknown",
+  "status_note": "Shajing oyster farming dates to the Northern Song dynasty per Shenzhen government pages; no source found for the fresh season (the tip says Nov-Mar, unconfirmed). Point is the Shajing Ancient Market area, not a specific restaurant. A 2004 Ming Pao report (via Epoch Times) said genuine Shajing oysters had become rare after pollution of the beds.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shajing Ancient Market area, Shajing Subdistrict, Bao'an District, Shenzhen",
+   "address_local": "深圳市宝安区沙井街道沙井古墟",
+   "lat": 22.74723,
+   "lng": 113.803336,
+   "datum": "WGS-84",
+   "nearest_station": "Shajing Ancient Market station",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.74723,113.803336",
+   "amap_url": "https://uri.amap.com/marker?position=113.808427,22.744352&name=Shajing%20Ancient%20Market&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/12446783104"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shajing, Bao'an",
+  "best_time": [
+   "dinner"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Oyster town since the Song dynasty; fresh season may miss June",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Sun_dried_oysters_in_Deep_Bay_Hong_Kong.jpg/1280px-Sun_dried_oysters_in_Deep_Bay_Hong_Kong.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=29773541",
+    "author": "Geographer",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Sun-dried oysters at Deep Bay (Hong Kong side, next to Shenzhen)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Deep Bay on the Hong Kong side (Lau Fau Shan), not Shajing"
+   },
+   {
+    "url": "https://live.staticflickr.com/2578/3761582284_9b281af57a_b.jpg",
+    "source_page": "https://www.flickr.com/photos/76224602@N00/3761582284",
+    "author": "dcmaster",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Road to a Shenzhen oyster farm",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "estuary with oyster rafts, no location given on the Flickr page; cannot be tied to Shajing; non-commercial licence"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/20220423-%E8%BE%9B%E5%85%BB%E9%99%88%E6%B0%8F%E5%A4%A7%E5%AE%97%E7%A5%A0%EF%BC%88%E5%86%85%E6%99%AF%EF%BC%894.jpg/1280px-20220423-%E8%BE%9B%E5%85%BB%E9%99%88%E6%B0%8F%E5%A4%A7%E5%AE%97%E7%A5%A0%EF%BC%88%E5%86%85%E6%99%AF%EF%BC%894.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20220423-%E8%BE%9B%E5%85%BB%E9%99%88%E6%B0%8F%E5%A4%A7%E5%AE%97%E7%A5%A0%EF%BC%88%E5%86%85%E6%99%AF%EF%BC%894.jpg",
+    "author": "BMSBridge",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Interior of Xinyang Chen ancestral hall, Shajing",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "ancestral hall interior; does not show oysters or the food"
+   }
+  ],
+  "sources": [
+   "https://www.sz.gov.cn/szstory/202301/content/post_10394649.html",
+   "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_news/content/post_12772794.html",
+   "https://www.epochtimes.com/gb/4/9/26/n671674.htm"
+  ],
+  "missing": [
+   "restaurant, address, hours, price: no source",
+   "fresh season: not found",
+   "photos: oysters from Deep Bay and a Shenzhen oyster farm (one non-commercial licence), plus a Shajing clan hall; none shows a restaurant",
+   "photos: all rejected; none shows Shajing oysters"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: Hong Kong Deep Bay, an unnamed estuary and an ancestral hall; none shows Shajing oysters. Location: reverse geocode gives the Shajing Ancient Market metro stop; matches the area point, WGS-84. Price: null, no source. Status: unknown confirmed; no source for the fresh season. An old Ming Pao report (2004, via Epoch Times) says genuine Shajing oysters had become rare because the beds were polluted, so oysters sold there may not be local."
+  }
+ },
+ {
+  "id": "only-shenzhen-27",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Nanshan lychee picking",
+  "name_local": "南山荔枝采摘",
+  "why": "GI-protected Nanshan lychees; your dates hit the late-June peak",
+  "tip": "Check which orchards are open; about 15-80 yuan entry; go early, heat",
+  "status": "seasonal",
+  "status_note": "Season runs mid-June to early July by variety (feizixiao early June, guiwei mid-June, nuomici late June). 2025 report: Xili Orchard to 30 Jun, Lishan to 28 Jun, Fuli to 5 Jul, Zijin Farm to 20 Jul. 2026 was a low-yield year; 2027 dates unknown. You are there 25-27 Jun, likely in season.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xili Orchard, 4833 Shahe West Road, Nanshan District, Shenzhen (other orchards: Fuli Farm, Lishan, Zijin Farm)",
+   "address_local": "深圳市南山区沙河西路4833号 西丽果场",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "Xili Lake (Line 7) for Fuli Farm, per an older listing",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://www.newsgd.com/node_c8f73edf09/aa439887fd.shtml"
+  },
+  "price": {
+   "min": 25,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "3.7–12",
+   "cop_approx": "13,000–42,000",
+   "fx_date": "2026-12-16",
+   "covers": "2025 prices: Zijin Farm 25, Fuli 50 (3 h), Xili 60, Lishan 80 for unlimited eating onsite; take-home extra",
+   "source_url": "https://www.newsgd.com/node_c8f73edf09/aa439887fd.shtml",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Xili Orchard 08:30-17:30; Zijin Farm 08:30-20:00 (2025)",
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": "orchard by orchard, check on site or WeChat",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xili / Nanshan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 3,
+  "one_liner": "Pick and eat GI-protected Nanshan lychees at peak season",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/1253/706607173_e46ba28f2b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/32343859@N00/706607173",
+    "author": "sgcrawf",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Picking lychees near Shenzhen (2007, not a specific Nanshan orchard)",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr page gives no place (title only \"Steven picking lychees\", 2007); cannot be tied to a Nanshan orchard; mainly identifiable children"
+   },
+   {
+    "url": "https://live.staticflickr.com/1135/707491598_360eef9055_b.jpg",
+    "source_page": "https://www.flickr.com/photos/32343859@N00/707491598",
+    "author": "sgcrawf",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Students picking and eating lychees, Shenzhen 2007",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "no place on the Flickr page; group of people in an unnamed orchard, 2007"
+   },
+   {
+    "url": "https://live.staticflickr.com/1347/706611837_896d7a4efe_b.jpg",
+    "source_page": "https://www.flickr.com/photos/32343859@N00/706611837",
+    "author": "sgcrawf",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Picking a lychee, Shenzhen 2007",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "no place on the Flickr page; portrait of a person picking lychees, 2007"
+   }
+  ],
+  "sources": [
+   "https://www.newsgd.com/node_c8f73edf09/aa439887fd.shtml",
+   "https://m.mp.oeeee.com/a/BAAFRD0000202606091605299.html",
+   "https://www.hk01.com/旅遊/60248426/深圳南山摘荔枝-4大果園票價最平50元-糯米糍桂味任摘任吃3小時",
+   "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_12822230.html"
+  ],
+  "missing": [
+   "coordinates: no orchard coordinates found",
+   "2027 orchard dates and prices: not announced",
+   "photos: only 2007 Flickr shots (CC BY-NC-ND), not tied to a Nanshan orchard",
+   "photos: all rejected; no place on the Flickr pages"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: 2007 Flickr shots with no place named, mostly identifiable people; cannot be tied to Nanshan. Location: no coordinates. Price: hk01 confirms Fuli 50 (3 h), Xili 60, Lishan 80 (undated in the snippet); Zijin 25 only in newsgd. Status: seasonal confirmed; sz.gov.cn reports 2026 as a low-yield year (feizixiao about 70% of 2025, 30 CNY/500 g). 2027 dates unknown. Date fit: late June is within the 2025 orchard dates."
+  }
+ },
+ {
+  "id": "only-shenzhen-28",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Chaoshan beef hotpot",
+  "name_local": "潮汕牛肉火锅",
+  "why": "Hand-cut fresh beef dipped by cut and second, with hand-beaten beef balls",
+  "tip": "Go at lunch for freshest beef; order by cut (diaolong, xiongkou)",
+  "status": "open",
+  "status_note": "Category, not one venue. Futian leads from a local guide (not verified current): 82汕头牛肉火锅, Yannan Rd 88, Huaqiang East Commercial Centre A2, 10:30 to 02:30; 水木潮汕牛肉馆, Bagua 1st Rd food street bldg 8 no.102, 10:00 to 03:00. 八合里海记 has 20+ branches.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Futian District, Shenzhen: pick a branch (lead: 82 Shantou Beef Hotpot, 88 Yannan Road, Huaqiang East Commercial Centre A2)",
+   "address_local": "深圳市福田区燕南路88号华强东商业中心A2号 (82汕头牛肉火锅, 待核实)",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://m.bendibao.com/wangdian/huoguo/futian/list30.htm"
+  },
+  "price": {
+   "min": 100,
+   "max": 250,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "15–37",
+   "cop_approx": "52,000–131,000",
+   "fx_date": "2026-12-16",
+   "covers": "typical hotpot meal with a beef platter",
+   "source_url": "https://www.chinahighlights.com/shenzhen/food-restaurant.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "lead venues 10:00/10:30 to 02:30/03:00",
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Futian",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Fresh-cut beef dipped for seconds, with hand-beaten beef balls",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_evening_May_2023_Px3_12_Chaoshan_beef_hotpot_Restaurant.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_evening_May_2023_Px3_12_Chaoshan_beef_hotpot_Restaurant.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=132273278",
+    "author": "SYSHLWO MSRPSL SUNGA",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Chaoshan beef hotpot restaurant on Jintian Road, Futian (evening)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%80%81%E8%A1%97_LaoJie_%E6%9D%B1%E9%96%80%E6%AD%A5%E8%A1%8C%E8%A1%97_Donngmen_shop_beef_hotpot_restaurant_May_2024_R12S_02.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%80%81%E8%A1%97_LaoJie_%E6%9D%B1%E9%96%80%E6%AD%A5%E8%A1%8C%E8%A1%97_Donngmen_shop_beef_hotpot_restaurant_May_2024_R12S_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%80%81%E8%A1%97_LaoJie_%E6%9D%B1%E9%96%80%E6%AD%A5%E8%A1%8C%E8%A1%97_Donngmen_shop_beef_hotpot_restaurant_May_2024_R12S_02.jpg",
+    "author": "Mchelm Lgaowmd Wamoui",
+    "licence": "CC0",
+    "caption": "Beef hotpot restaurant at Dongmen pedestrian street, Luohu",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Shantou_Baheli_Haiji_Beef_Hotpot_at_ZGC1_%2820221003125830%29.jpg/1280px-Shantou_Baheli_Haiji_Beef_Hotpot_at_ZGC1_%2820221003125830%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=123708150",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Baheli Haiji beef hotpot branch at Zhongguancun, Beijing (not Shenzhen)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "file name says ZGC (Zhongguancun, Beijing): a Beijing branch building, not Shenzhen and not Shantou as captioned; exterior of an office block"
+   }
+  ],
+  "sources": [
+   "https://www.chinahighlights.com/shenzhen/food-restaurant.htm",
+   "https://m.bendibao.com/wangdian/huoguo/futian/list30.htm",
+   "https://www.hk01.com/旅遊/939828/深圳潮汕牛肉火鍋9間推介-129起任食-近地鐵-必試八合里"
+  ],
+  "missing": [
+   "coordinates: no single venue chosen",
+   "current opening of the Futian leads: not verified",
+   "cut names (diaolong, xiongkou): not checked against a source"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "rejected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: kept two Shenzhen Chaoshan beef hotpot storefronts (Futian, Dongmen), representative of the category, not the lead venue; rejected the third (a Zhongguancun, Beijing branch, mis-captioned as Shantou). Location: no coordinates; category item. Price: 100-250 CNY per person (China Highlights) agrees with a Ctrip review at about 98 per person and hk01 all-you-can-eat from HK$129. Status: category, open; the Futian lead venues are still unverified."
+  }
+ },
+ {
+  "id": "only-shenzhen-29",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Nan'ao dried seafood street",
+  "name_local": "南澳海味街 (海鲜干货街)",
+  "why": "500 m street with 40+ years of dried seafood stalls in a fishing town",
+  "tip": "Sea urchin season ends around Dragon Boat Festival, so late June is unlikely",
+  "status": "unknown",
+  "status_note": "A local guide lists 南澳海味街 in Nan'ao Subdistrict near the Moon Bay inn; the 500 m and 40-year claims could not be confirmed. Sea urchin season runs from the spring equinox to before Dragon Boat (9 Jun 2027), so late June has no fresh urchin; dried seafood stalls are unaffected.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Nan'ao seafood street, Nan'ao Subdistrict, Dapeng New District, Shenzhen (guide gives: near Nan'ao Moon Bay inn)",
+   "address_local": "深圳市大鹏新区南澳街道 南澳海味街 (南澳月亮湾客栈一带)",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://m.bendibao.com/jingdian/nanaohaiweijie/"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nan'ao, Dapeng",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "shop",
+  "uniqueness": 3,
+  "one_liner": "Dried seafood stalls in a Dapeng fishing town, far from the city",
+  "photos": [],
+  "sources": [
+   "https://m.bendibao.com/jingdian/nanaohaiweijie/",
+   "https://news.ycwb.com/2024-03/26/content_52581988.htm",
+   "https://m.sfccn.com/2026/8-12/wOMDE0NzNfMjIwNzIwOQ.html"
+  ],
+  "missing": [
+   "coordinates and exact street: not found (OSM has no match)",
+   "hours and price: not found",
+   "nearest station: none found; far east of the city",
+   "photos: none found"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "No photos, no coordinates, no price. bendibao gives only \"near Nan'ao Moon Bay inn\", which is an inn, not the street. Status unknown confirmed."
+  }
+ },
+ {
+  "id": "only-shenzhen-30",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Food & drink",
+  "name": "Dongmen Old Street night food",
+  "name_local": "东门老街",
+  "why": "Shenzhen's oldest market district, rebuilt as a busy food and shopping street",
+  "tip": "Go after 19:00; Metro Laojie; carry a phone with Alipay",
+  "status": "open",
+  "status_note": "Pedestrian street and food streets in Luohu; no closing day. Metro exits come from a 2021 local guide. You are there Fri-Sun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dongmen Old Street (Dongmen Pedestrian Street), Dongmen Subdistrict, Luohu District, Shenzhen",
+   "address_local": "深圳市罗湖区东门步行街 (东门老街)",
+   "lat": 22.547049,
+   "lng": 114.115859,
+   "datum": "WGS-84",
+   "nearest_station": "Laojie (Lines 1 and 3), exits A or C",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.547049,114.115859",
+   "amap_url": "https://uri.amap.com/marker?position=114.120963,22.544361&name=Dongmen%20Old%20Street&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/673047309"
+  },
+  "price": {
+   "min": 20,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "per snack",
+   "usd_approx": "3.0–7.5",
+   "cop_approx": "10,000–26,000",
+   "fx_date": "2026-12-16",
+   "covers": "street snacks; general range from a guide, not Dongmen specific",
+   "source_url": "https://www.chinahighlights.com/shenzhen/food-restaurant.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Luohu / Dongmen",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Shenzhen's oldest market district, now a food and shopping street",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_06.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_06.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_06.jpg",
+    "author": "HOISAIWIM TUNGWAH",
+    "licence": "CC0",
+    "caption": "Dongmen pedestrian street, July 2025",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "same street corner and building as the second photo (near-duplicate); daytime scooters, no food visible"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_03.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_03.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_03.jpg",
+    "author": "TWMEAU rOEPPOUL",
+    "licence": "CC0",
+    "caption": "Dongmen food street at night, November 2024",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%A7%A3%E6%94%BE%E8%B7%AF_Jiefang_Road_%E6%B9%96%E8%B2%9D%E8%B7%AF_Hubei_Road_%E6%9D%B1%E9%96%80%E4%B8%AD%E8%B7%AF_Dongmen_Middle_Road_evening_February_2024_AcePro360_08.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%A7%A3%E6%94%BE%E8%B7%AF_Jiefang_Road_%E6%B9%96%E8%B2%9D%E8%B7%AF_Hubei_Road_%E6%9D%B1%E9%96%80%E4%B8%AD%E8%B7%AF_Dongmen_Middle_Road_evening_February_2024_AcePro360_08.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%A7%A3%E6%94%BE%E8%B7%AF_Jiefang_Road_%E6%B9%96%E8%B2%9D%E8%B7%AF_Hubei_Road_%E6%9D%B1%E9%96%80%E4%B8%AD%E8%B7%AF_Dongmen_Middle_Road_evening_February_2024_AcePro360_08.jpg",
+    "author": "MSONRP Leempoua",
+    "licence": "CC0",
+    "caption": "Dongmen Middle Road in the evening",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Dongmen Middle Road outside the pedestrian street; crowd by a mall, nothing identifies the food street"
+   }
+  ],
+  "sources": [
+   "https://www.chinahighlights.com/shenzhen/food-restaurant.htm",
+   "https://m.bendibao.com/jingdian/dongmen/",
+   "https://www.openstreetmap.org/way/673047309"
+  ],
+  "missing": [
+   "shop and street hours: no source",
+   "Alipay and 19:00 timing from the tip not verified",
+   "price: 20-50 CNY is a general Shenzhen snack range from one guide; not confirmed for Dongmen"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: kept the evening food-street corner; rejected a daytime near-duplicate of the same corner and a Dongmen Middle Road crowd shot. Location: reverse geocode gives 东门老街, Dongmen Commercial Pedestrian Street; WGS-84. Price: 20-50 CNY is China Highlights' general street-snack range, not Dongmen-specific; no second source; value kept. Status: open, no closing day; date fit fine."
+  }
+ },
+ {
+  "id": "only-shenzhen-31",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Dapeng Fortress",
+  "name_local": "大鹏所城",
+  "why": "Ming coastal garrison town built 1394, still lived in, a national heritage site",
+  "tip": "Allow 2-2.5 hrs; far from metro, taxi or bus; go early",
+  "status": "open",
+  "status_note": "Free; opening hours conflict (09:00-17:30 in a 2023 municipal listing, 24 h in another). Ming garrison built 1394. In 2026 self-drive visitors needed a reservation for the Dapeng peninsula on weekends and holidays (1 May-7 Oct); 2027 rule unknown. You are there Fri-Sun. The 2026 reservation lapsed after the National Day holiday; the 2027 rule is not yet announced (bendibao 2026).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dapeng Fortress, Pengcheng Community, Dapeng Subdistrict, Dapeng New District, Shenzhen",
+   "address_local": "深圳市大鹏新区大鹏街道鹏城社区 大鹏所城",
+   "lat": 22.597874,
+   "lng": 114.507692,
+   "datum": "WGS-84",
+   "nearest_station": "No metro; bus E11 or 833 to Dapeng Center, then M471 to Dapeng Suocheng (per a local guide)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.597874,114.507692",
+   "amap_url": "https://uri.amap.com/marker?position=114.512374,22.594993&name=Dapeng%20Fortress&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/404249608"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "fortress grounds free; some ancestral halls and small museums charge separately",
+   "source_url": "https://sz.bendibao.com/tour/2026430/ly1000783_7.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:30 (2023 municipal listing); another listing says open 24 h",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none for walk-ins; self-drive peninsula reservation applied on 2026 weekends and holidays",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dapeng Peninsula",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "A lived-in Ming coastal garrison town from 1394",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Dapeng_Fortress%2C_Shenzhen_%2853%29.jpg/1280px-Dapeng_Fortress%2C_Shenzhen_%2853%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dapeng_Fortress,_Shenzhen_(53).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Dapeng Fortress, Shenzhen",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/20260407_Tianhou_Gong.jpg/1280px-20260407_Tianhou_Gong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20260407_Tianhou_Gong.jpg",
+    "author": "Yumeto",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tianhou Temple inside Dapeng Fortress",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/20260407_Zhengshi_Sima_Di.jpg/1280px-20260407_Zhengshi_Sima_Di.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20260407_Zhengshi_Sima_Di.jpg",
+    "author": "Yumeto",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Zheng family mansion, Dapeng Fortress",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://sz.bendibao.com/tour/2026430/ly1000783_7.html",
+   "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12361925.html",
+   "https://en.wikipedia.org/wiki/Dapeng_Fortress"
+  ],
+  "missing": [
+   "heritage level: sources only say provincial or state-protected, not confirmed as national",
+   "ticket for inner halls: not found"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: all three in the fortress (Commons categories Tianhou Temple, Dapeng and Zheng-Family Mansion, Dapeng; GPS 22.5979, 114.5077). Location: matches photo GPS and OSM; WGS-84. Price: free entry per bendibao 2026 guide; some halls/museum may charge. Status: open; bendibao says the 2026 weekend self-drive reservation (1 May-7 Oct) lapsed after the National Day holiday and the 2027 rule is not yet announced. Date fit: Fri-Sun fine."
+  }
+ },
+ {
+  "id": "only-shenzhen-32",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Hehu Xinju Hakka walled village",
+  "name_local": "鹤湖新居 (龙岗客家民俗博物馆)",
+  "why": "25,000 sq m Hakka walled village with 179 rooms, now a museum",
+  "tip": "Free or 10 yuan; 8:30-17:30; check hours on holidays",
+  "status": "open",
+  "status_note": "Most sources say closed Mondays, 09:00-17:00 (others 09:30-17:30 or daily); free since 13 Aug 2019 with ID (older pages still say 10 CNY). Fri-Sun are fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Hehu Xinju (Longgang Hakka Folk Museum), 1 Luoruihe North Street, Nanlian Community, Longgang Subdistrict, Longgang District, Shenzhen",
+   "address_local": "深圳市龙岗区龙岗街道南联社区罗瑞合北街1号",
+   "lat": 22.730474,
+   "lng": 114.261218,
+   "datum": "WGS-84",
+   "nearest_station": "Longcheng Square (Line 3), about 1.4 km straight-line (computed, not from a source)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.730474,114.261218",
+   "amap_url": "https://uri.amap.com/marker?position=114.266048,22.727645&name=Hehu%20Xinju&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1088961704"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free with ID since Aug 2019; older pages quote 10 CNY",
+   "source_url": "https://m.bendibao.com/tour/ly717385.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:00 (sources vary to 17:30)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Longgang",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "A Hakka walled village of 179 rooms, now a museum",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg/1280px-Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Crane_Lake_Wei_(Longgang_Museum_of_Hakka_Culture)_2.jpg",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "caption": "Outside of the Longgang Museum of Hakka Culture (Hehu Xinju)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg/1280px-Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Crane_Lake_Wei_(Longgang_Museum_of_Hakka_Culture)_1.jpg",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "caption": "Interior of the Longgang Museum of Hakka Culture",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sugar_extractor_%28Longgang_Museum_of_Hakka_Culture%29.jpg/1280px-Sugar_extractor_%28Longgang_Museum_of_Hakka_Culture%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sugar_extractor_(Longgang_Museum_of_Hakka_Culture).jpg",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "caption": "Sugar extractor on display at the museum",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://m.bendibao.com/tour/ly717385.html",
+   "https://www.lg.gov.cn/zjlg/cylg/jqjd/content/post_1642082.html",
+   "https://m.bendibao.com/jingdian/longgangkejiaminsubowuguan/"
+  ],
+  "missing": [
+   "nearest station: no source; Longcheng Square is the closest Line 3 stop by distance only",
+   "25,000 sq m and 179 rooms: not rechecked"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: gate, courtyard and sugar press, all at the museum. Location: reverse geocode gives Longgang Hakka Culture Museum, 鹤湖新居; address 罗瑞合北街1号 confirmed by bendibao. Price: free with ID since 13 Aug 2019 and \"免费免预约\" (ifeng Longgang free-sights list). Status: closed Mondays (except public holidays), hours vary 09:00/10:00 to 17:00/17:30. Date fit: Fri-Sun fine."
+  }
+ },
+ {
+  "id": "only-shenzhen-33",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Gankeng Hakka Town",
+  "name_local": "甘坑客家小镇 (甘坑古镇)",
+  "why": "Century-old Hakka mansions and a free museum in a restored village",
+  "tip": "Bus M417; half a day; try Hakka dishes in the lanes",
+  "status": "open",
+  "status_note": "Entering the town is free; paid extras include the Xiao Liangmao farm and Phoenix Valley. Opening hours and any museum closing day not found. Bus M417 from the tip not verified.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Gankeng Hakka Town, 18 Ganli Road, Jihua Subdistrict, Longgang District, Shenzhen",
+   "address_local": "深圳市龙岗区吉华街道甘李路18号",
+   "lat": 22.658969,
+   "lng": 114.099585,
+   "datum": "WGS-84",
+   "nearest_station": "Gankeng or Liangmaoshan (Line 10); Gankeng exit B is about 800 m from the south gate",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.658969,114.099585",
+   "amap_url": "https://uri.amap.com/marker?position=114.104715,22.656304&name=Gankeng%20Hakka%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1039077937"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "town and lanes free; some attractions inside are ticketed",
+   "source_url": "https://en.wikivoyage.org/wiki/Shenzhen/East",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": null,
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Gankeng / Longgang",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Restored Hakka mansions and lanes with a free museum",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Gankeng_Historic_Town.jpg/1280px-Gankeng_Historic_Town.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gankeng_Historic_Town.jpg",
+    "author": "Ubahnverleih",
+    "licence": "CC0",
+    "caption": "Gankeng historic Hakka town",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_n_wish_tree_signs_April_2025_R12S_20.jpg/1280px-SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_n_wish_tree_signs_April_2025_R12S_20.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_n_wish_tree_signs_April_2025_R12S_20.jpg",
+    "author": "TIADMEAEYPM",
+    "licence": "CC0",
+    "caption": "Shop with wish-tree signs, Gankeng Ancient Town",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "wish-ribbon wall at a shop; generic, nothing identifies Gankeng"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_food_cakes_April_2025_R12S_02.jpg/1280px-SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_food_cakes_April_2025_R12S_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Longgang_JiHua_18_Ganli_Road_Gankeng_Ancient_Town_shop_food_cakes_April_2025_R12S_02.jpg",
+    "author": "TIADMEAEYPM",
+    "licence": "CC0",
+    "caption": "Cake shop, Gankeng Ancient Town",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "chain pastry shopfront (宫廷桃酥) found in many old towns; nothing Hakka or Gankeng-specific"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Gankeng_Historic_Hakka_Town_%28Shenzhen%29_05.jpg/1280px-Gankeng_Historic_Hakka_Town_%28Shenzhen%29_05.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gankeng_Historic_Hakka_Town_(Shenzhen)_05.jpg",
+    "author": "Ubahnverleih",
+    "licence": "CC0",
+    "caption": "Tiled-roof houses above the lanes of Gankeng",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Shenzhen/East",
+   "https://m.bendibao.com/show766956.html",
+   "https://www.openstreetmap.org/way/1039077937"
+  ],
+  "missing": [
+   "hours: no source",
+   "museum free and its closing day: not confirmed",
+   "M417 bus: not verified"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: kept the town square; rejected a wish-ribbon wall and a chain pastry shop; added Hakka tiled-roof houses (Commons GPS in Gankeng). Location: reverse geocode gives Gankeng Rd, 甘坑, Jihua; WGS-84. Price: bendibao confirms free entry, with paid extras (Xiao Liangmao farm, Phoenix Valley). Hours still unknown."
+  }
+ },
+ {
+  "id": "only-shenzhen-34",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Guanlan Ancient Market and Print Village",
+  "name_local": "观澜古墟 · 观澜版画村",
+  "why": "Qing Hakka market street plus a Hakka village turned printmaking base",
+  "tip": "Stay until dusk for the market light show; Metro Line 4 or 10",
+  "status": "open",
+  "status_note": "Print village (Original Printmaking Base) is free, no booking; China Printmaking Museum nearby is 10:00-17:00, closed Tuesday, free booking needed. Guanlan Ancient Market is about 3.8 km west (22.7225, 114.0493 in OSM). Dusk light show not confirmed. Fri-Sun fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Guanlan Original Printmaking Base (Print Village), 169 Yuxin Road, Niuhu Community, Guanlan Subdistrict, Longhua District, Shenzhen",
+   "address_local": "深圳市龙华区观澜街道牛湖社区裕新路169号",
+   "lat": 22.743912,
+   "lng": 114.086242,
+   "datum": "WGS-84",
+   "nearest_station": "Guanlan (Line 4), exit A then bus M285 to Banhua Jidi, about 5 min walk (another guide: exit B, 9 min walk)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.743912,114.086242",
+   "amap_url": "https://uri.amap.com/marker?position=114.091384,22.741266&name=Guanlan%20Print%20Village&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/12099326769"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "print village free; printmaking museum free with booking",
+   "source_url": "https://m.bendibao.com/jingdian/guanlanbanhuacun/price/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-19:00 (print base); museum 10:00-17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "only the printmaking museum, free booking",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Guanlan / Longhua",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Hakka village turned printmaking base, plus a Qing market street",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_sign_January_2024_R12S_02.jpg/1280px-thumbnail.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_sign_January_2024_R12S_02.jpg",
+    "author": "Singkabee Liam H Tonga",
+    "licence": "CC0",
+    "caption": "Guanlan Original Printmaking Base sign",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "a door with an elderly-service-station sign (老年服务V站); a sign, not the print village"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_05.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_05.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_05.jpg",
+    "author": "Singkabee Liam H Tonga",
+    "licence": "CC0",
+    "caption": "Guanlan Original Printmaking Base, January 2024",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_16.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_16.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_16.jpg",
+    "author": "Singkabee Liam H Tonga",
+    "licence": "CC0",
+    "caption": "Guanlan Original Printmaking Base, January 2024",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://m.bendibao.com/jingdian/guanlanbanhuacun/",
+   "https://m.bendibao.com/jingdian/guanlanbanhuacun/price/",
+   "https://www.openstreetmap.org/way/1284417908"
+  ],
+  "missing": [
+   "Ancient Market hours and dusk light show: no source",
+   "metro line 10 mention in tip: not verified",
+   "photos: no main view of the print village or the Ancient Market (sign photo rejected)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: rejected the elderly-service-station door (a sign); kept the cafe square and the print workshop; no main view of the village left. Location: reverse geocode gives Guanlan Printmaking Village; WGS-84. Price/status: print base free, no booking (bendibao Feb 2024, Ctrip); China Printmaking Museum free with booking, 10:00-17:00, closed Tuesdays. Date fit: Fri-Sun fine."
+  }
+ }
+]

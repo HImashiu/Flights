@@ -1,0 +1,1433 @@
+[
+ {
+  "id": "only-shenzhen-35",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Nantou Ancient City",
+  "name_local": "南头古城",
+  "why": "Walled former county seat for the region, now cafes and exhibits in old lanes",
+  "tip": "Free; Metro Line 12 Nantou Ancient City; go late afternoon",
+  "status": "open",
+  "status_note": "Old town is open all day and free. The Nantou Ancient City Museum is Tue–Sun, closed Mon. You are there Fri–Sun, so nothing is closed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Nanshan Boulevard, Nantou Sub-district, Nanshan District, Shenzhen",
+   "address_local": "深圳市南山区南头街道南山大道 南头古城",
+   "lat": 22.5403527,
+   "lng": 113.9194304,
+   "datum": "WGS-84",
+   "nearest_station": "Nantou Ancient City station (Shenzhen Metro; the app's tip says Line 12); exits A and E3 are about 120 m away",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5403527,113.9194304",
+   "amap_url": "https://uri.amap.com/marker?position=113.92429,22.537306&name=Nantou%20Ancient%20City&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Nantou%20Ancient%20City"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "old town, museum and historic buildings are free",
+   "source_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11889388.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Old town open all day (shops about 11:00–21:00). Museum Tue–Sun 10:00–17:00, last entry 16:30",
+  "closed_days": [
+   "Mon (museum only)"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "None for the old town. One listing says the museum is free but asks for a booking in the 'Nanshan Museum' WeChat mini-program; not confirmed elsewhere",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nantou, Nanshan",
+  "best_time": [
+   "late afternoon",
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Walled former county seat now full of cafes, galleries and a free museum",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg/1280px-%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg",
+    "author": "Iswzo",
+    "licence": "CC BY-SA 4.0",
+    "caption": "South gate of Nantou Ancient City (2022)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/20260203-%E8%A7%82%E9%9F%B3%E9%98%81%E4%BA%95.jpg/1280px-20260203-%E8%A7%82%E9%9F%B3%E9%98%81%E4%BA%95.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20260203-%E8%A7%82%E9%9F%B3%E9%98%81%E4%BA%95.jpg",
+    "author": "BMSBridge",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Guanyin Pavilion well inside the old town (Feb 2026)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%9F%8E%E5%A2%99%E9%81%97%E5%9D%802.jpg/1280px-%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%9F%8E%E5%A2%99%E9%81%97%E5%9D%802.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%9F%8E%E5%A2%99%E9%81%97%E5%9D%802.jpg",
+    "author": "Iswzo",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Remains of the barbican wall and drain",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11889388.html",
+   "https://en.wikivoyage.org/wiki/Shenzhen/Nanshan",
+   "https://commons.wikimedia.org/wiki/Category:Nantou_Ancient_City",
+   "https://www.eyeshenzhen.com/content/2023-05/11/content_30192584.htm"
+  ],
+  "missing": [
+   "hours: sources disagree on old-town hours (all day vs 09:00–22:30)",
+   "metro line number: only the app's tip says Line 12"
+  ]
+ },
+ {
+  "id": "only-shenzhen-36",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Fenghuang Ancient Village",
+  "name_local": "凤凰古村",
+  "why": "Lingnan village of grey-brick houses linked to Song patriot Wen Tianxiang",
+  "tip": "Free; combine with a Bao'an airport run",
+  "status": "open",
+  "status_note": "Village is open all day per a travel listing; no ticket office found. Fri–Sun all fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Fenghuang Village, Fuyong Sub-district, Bao'an District, Shenzhen",
+   "address_local": "深圳市宝安区福永街道凤凰社区 凤凰古村",
+   "lat": 22.6954922,
+   "lng": 113.8322684,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.6954922,113.8322684",
+   "amap_url": "https://uri.amap.com/marker?position=113.83728,22.692546&name=Fenghuang%20Ancient%20Village&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Fenghuang%20Village%20Fuyong"
+  },
+  "price": null,
+  "hours": "Open all day (travel listing; no official hours)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "No booking known",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fuyong, Bao'an",
+  "best_time": [
+   "morning",
+   "late afternoon"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Grey-brick Lingnan village founded by descendants of Wen Tianxiang",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Fenghuang_village_(1).jpg/1280px-Fenghuang_village_(1).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fenghuang_village_(1).jpg",
+    "author": "Wishva de Silva",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Lane in Fenghuang village, Fuyong",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Fenghuang_village_(4).jpg/1280px-Fenghuang_village_(4).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fenghuang_village_(4).jpg",
+    "author": "Wishva de Silva",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Village view",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fenghuang_village_(7).jpg/1280px-Fenghuang_village_(7).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fenghuang_village_(7).jpg",
+    "author": "Wishva de Silva",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Village detail",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fenghuang_Village",
+   "https://gs.ctrip.com/html5/you/sight/26/1509016.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Fenghuang%20Village%20Fuyong"
+  ],
+  "missing": [
+   "price: no official source; guides call it a free walk (not confirmed)",
+   "nearest_station: not verified (Bao'an airport is the nearest big hub)",
+   "coordinates: OSM village place node, not the ancestral hall",
+   "hours: no official source",
+   "photo captions: the three images are the author's series 'Fenghuang village'; which lane/building each shows was not checked"
+  ]
+ },
+ {
+  "id": "only-shenzhen-37",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Lianhuashan Park and Deng Xiaoping statue",
+  "name_local": "莲花山公园 邓小平铜像",
+  "why": "Hilltop statue of the man who created the SEZ, overlooking Futian CBD",
+  "tip": "Climb 30 min at sunset for the CBD view; free",
+  "status": "open",
+  "status_note": "Free park, open daily 06:00–23:00 (last entry 22:30); no booking to enter. Fri–Sun fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Lianhuashan Park, Lianhua Sub-district, Futian District, Shenzhen",
+   "address_local": "深圳市福田区莲花街道莲花山公园",
+   "lat": 22.5566275,
+   "lng": 114.0532386,
+   "datum": "WGS-84",
+   "nearest_station": "Lianhuacun (Lines 3 and 10) exit D, or Children's Palace (Line 4) exit F1, per a local guide",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5566275,114.0532386",
+   "amap_url": "https://uri.amap.com/marker?position=114.058348,22.553903&name=Lianhuashan%20Park%20and%20Deng%20Xiaoping%20statue&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Lianhuashan%20Park%20Shenzhen"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "park entry free; no booking needed to enter",
+   "source_url": "https://m.bendibao.com/jingdian/shenzhenlianhuashangongyuan/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Daily 06:00–23:00 (last entry 22:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "None to enter (only the car park needs booking)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Futian CBD / Lianhuashan",
+  "best_time": [
+   "late afternoon",
+   "sunset"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "6 m Deng Xiaoping statue on a hilltop above the Futian skyline",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Dengxiaoping_lianhuashan.JPG/1280px-Dengxiaoping_lianhuashan.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dengxiaoping_lianhuashan.JPG",
+    "author": "Mengyeyue",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Deng Xiaoping statue on the summit plaza",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Szlianhuashantop.JPG/1280px-Szlianhuashantop.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Szlianhuashantop.JPG",
+    "author": "Chintunglee",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Summit square of Lianhuashan",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Statue_of_Deng_Xiaoping_in_Lianhuashan_Park_Shenzen_China_1310759.jpg/1280px-Statue_of_Deng_Xiaoping_in_Lianhuashan_Park_Shenzen_China_1310759.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Statue_of_Deng_Xiaoping_in_Lianhuashan_Park_Shenzen_China_1310759.jpg",
+    "author": "Ermell",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Statue close view",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/post_10776567.html",
+   "https://m.bendibao.com/jingdian/shenzhenlianhuashangongyuan/",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Lianhuashan%20Park%20Shenzhen"
+  ],
+  "missing": [
+   "coordinates: park centre from OSM; the statue is on the summit, a few hundred metres away",
+   "metro exits: from a local guide, not checked on a map"
+  ]
+ },
+ {
+  "id": "only-shenzhen-38",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Shenzhen Natural History Museum",
+  "name_local": "深圳自然博物馆",
+  "why": "New 105,300 sq m museum (opened July 2026) with dinosaur and meteorite halls",
+  "tip": "Book free tickets on WeChat; long ride to Pingshan, allow a half day",
+  "status": "open",
+  "status_note": "Opened 28 Jul 2026. Tue–Sun 09:30–18:00 (check-in stops 17:30), closed Mon except holidays and school holidays. Fri–Sun you are fine. Real-name booking in the WeChat mini-program is required, even for free tickets.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Wenxiang Road, Maluan Sub-district, Pingshan District, Shenzhen",
+   "address_local": "深圳市坪山区马峦街道文祥路 深圳自然博物馆",
+   "lat": 22.6953664,
+   "lng": 114.358778,
+   "datum": "WGS-84",
+   "nearest_station": "Natural History Museum West station (自然博物馆西站, Shenzhen Metro; named in Commons photo titles, line not verified)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.6953664,114.358778",
+   "amap_url": "https://uri.amap.com/marker?position=114.363711,22.692676&name=Shenzhen%20Natural%20History%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen%20Natural%20History%20Museum"
+  },
+  "price": null,
+  "hours": "Tue–Sun 09:30–18:00, last check-in 17:30",
+  "closed_days": [
+   "Mon (except holidays and school vacations)"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Real-name reservation in the museum's WeChat mini-program (free tickets also need it)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Pingshan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Huge new natural history museum with dinosaur and meteorite halls",
+  "photos": [],
+  "sources": [
+   "https://m.bendibao.com/show1008141.html",
+   "https://sz.bendibao.com/news/202692/1011612.htm",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen%20Natural%20History%20Museum"
+  ],
+  "missing": [
+   "price: the app's tip says free tickets; one unofficial guide says 80 CNY adult / 60 student, with free tickets for eligible groups. No official price found",
+   "photos: no Commons/Openverse photo of the museum itself found (only photos of the metro station 'Natural History Museum West')",
+   "address: OSM label only, no official Chinese address seen",
+   "booking window: days ahead not stated",
+   "metro: line and exit not verified"
+  ]
+ },
+ {
+  "id": "only-shenzhen-39",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Qianhai Museum",
+  "name_local": "深圳前海博物馆",
+  "why": "New waterfront museum, opened Oct 2026, with 3,000+ cultural relics",
+  "tip": "Book on WeChat; pair with the Bay Glory wheel at sunset",
+  "status": "open",
+  "status_note": "Opened to the public 30 Oct 2026. Tue–Sun 10:00–18:00 (last entry 17:00), closed Mon. Fri–Sun fine. Timed real-name slots in the WeChat mini-program, released 7 days ahead at 17:00.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "272 Qianwan 4th Road, Qianhai, Nanshan District, Shenzhen",
+   "address_local": "深圳市南山区前海 前湾四路272号 前海博物馆",
+   "lat": 22.5228191,
+   "lng": 113.878016,
+   "datum": "WGS-84",
+   "nearest_station": "Qianwan Park (Line 5) exit C, then the C60 shuttle bus (2 CNY) to the museum",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5228191,113.878016",
+   "amap_url": "https://uri.amap.com/marker?position=113.882909,22.519777&name=Qianhai%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Qianhai%20Museum"
+  },
+  "price": {
+   "min": 0,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "per exhibition",
+   "usd_approx": "0.0–12",
+   "cop_approx": "0–42,000",
+   "fx_date": "2026-12-16",
+   "covers": "5 exhibitions free; 3 special exhibitions 80 CNY (48 concession); 2-exhibition pass 88, 3-exhibition pass 128",
+   "source_url": "https://www.stheadline.com/zh-hans/ohpama/3630954/深圳前海博物馆1030开幕-预约前往交通懒人包-免费观赏3000件文物海景观景台赏日落",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue–Sun 10:00–18:00, last entry 17:00",
+  "closed_days": [
+   "Mon (except public holidays)"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Real-name timed slot in the 'Qianhai Museum' WeChat mini-program; free exhibitions open 7 days ahead (not counting the day) at 17:00. HK/Macau visitors can use a Home Return Permit; foreign passport use not checked",
+   "opens_days_before": 7,
+   "book_by": "2027-06-18"
+  },
+  "zone": "Qianhai",
+  "best_time": [
+   "late afternoon",
+   "sunset"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "New waterfront museum with 3,000+ relics and a sea-view deck",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_facade_November_2026_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_facade_November_2026_R12S_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_facade_November_2026_R12S_01.jpg",
+    "author": "LGUD dwMWSHUM MWMO",
+    "licence": "CC0",
+    "caption": "Museum facade, Nov 2026",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_visitors_November_2026_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_visitors_November_2026_R12S_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_visitors_November_2026_R12S_01.jpg",
+    "author": "LGUD dwMWSHUM MWMO",
+    "licence": "CC0",
+    "caption": "Visitors at the museum, Nov 2026",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_water_pond_November_2026_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_water_pond_November_2026_R12S_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1_Nanshan_%E5%89%8D%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_Qianhai_Museum_water_pond_November_2026_R12S_01.jpg",
+    "author": "LGUD dwMWSHUM MWMO",
+    "licence": "CC0",
+    "caption": "Water pond beside the museum, Nov 2026",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.stheadline.com/zh-hans/ohpama/3630954/深圳前海博物馆1030开幕-预约前往交通懒人包-免费观赏3000件文物海景观景台赏日落",
+   "https://i.ifeng.com/c/8xLlRhBYZBs",
+   "https://commons.wikimedia.org/wiki/Category:Qianhai_Museum",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Qianhai%20Museum"
+  ],
+  "missing": [
+   "booking for foreign passport holders: not checked",
+   "hours: from the opening-week press (Hong Kong media); may have changed",
+   "price: special-exhibition prices from the Shenzhen Museum site as quoted by press"
+  ]
+ },
+ {
+  "id": "only-shenzhen-40",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nature & views",
+  "name": "Hongfa Temple and Fossil Forest",
+  "name_local": "弘法寺 仙湖植物园化石森林",
+  "why": "Big Buddhist temple inside a botanic garden with 500+ Mesozoic fossil trees",
+  "tip": "15 yuan; Metro Xianhu Road; take the 3-yuan garden shuttle",
+  "status": "open",
+  "status_note": "Garden entry 15 CNY. The Shenzhen Palaeontology Museum inside is closed Mon (fine). An older guide says weekends and holidays have traffic control, with booking to get in or park; check if you go Sat/Sun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Fairylake Botanical Garden, 160 Xianhu Road, Liantang Sub-district, Luohu District, Shenzhen",
+   "address_local": "深圳市罗湖区莲塘街道仙湖路160号 仙湖植物园(弘法寺、化石森林)",
+   "lat": 22.5801848,
+   "lng": 114.1772913,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5801848,114.1772913",
+   "amap_url": "https://uri.amap.com/marker?position=114.182254,22.577406&name=Hongfa%20Temple%20and%20Fossil%20Forest&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q3200921"
+  },
+  "price": {
+   "min": 15,
+   "max": 18,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "2.2–2.7",
+   "cop_approx": "7,900–9,400",
+   "fx_date": "2026-12-16",
+   "covers": "Garden entry 15 CNY adult (5 child/student); in-garden shuttle to Hongfa Temple 3 CNY one way; temple entry not checked",
+   "source_url": "https://m.bendibao.com/jingdian/xianhuzhiwuyuan/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Garden about 06:00–23:00 per an older guide; palaeontology museum 09:00–17:00",
+  "closed_days": [
+   "Mon (palaeontology museum)"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "Weekend/holiday traffic control may need an online booking to enter or park (older guide; not confirmed for 2027)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xianhu, Luohu",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Big Buddhist temple inside a botanic garden with Mesozoic fossil trees",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Hongfa_Temple,_Shenzhen_044.jpg/1280px-Hongfa_Temple,_Shenzhen_044.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hongfa_Temple,_Shenzhen_044.jpg",
+    "author": "Huangdan2060",
+    "licence": "CC BY 4.0",
+    "caption": "Hongfa Temple",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hongfa_Temple,_Shenzhen_009.jpg/1280px-Hongfa_Temple,_Shenzhen_009.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hongfa_Temple,_Shenzhen_009.jpg",
+    "author": "Huangdan2060",
+    "licence": "CC BY 4.0",
+    "caption": "Temple hall",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/HONG_FA_TEMPLE,_SHENZHEN_(7).jpg/1280px-HONG_FA_TEMPLE,_SHENZHEN_(7).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:HONG_FA_TEMPLE,_SHENZHEN_(7).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Temple detail",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://m.bendibao.com/jingdian/xianhuzhiwuyuan/",
+   "https://m.bendibao.com/show715769.html",
+   "https://www.wikidata.org/wiki/Q3200921",
+   "https://commons.wikimedia.org/wiki/Category:Hongfa_Temple_(Shenzhen)"
+  ],
+  "missing": [
+   "nearest_station: the app's tip says 'Xianhu Road' but no source confirms a station name",
+   "price max: the 18 is the 15 garden entry plus the 3 shuttle, a sum not a published price",
+   "photos: none of the fossil forest itself",
+   "hours: garden hours come from an older page"
+  ]
+ },
+ {
+  "id": "only-shenzhen-41",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nature & views",
+  "name": "Futian Mangrove Nature Reserve",
+  "name_local": "福田红树林自然保护区",
+  "why": "Billed as China's only national nature reserve inside a city center",
+  "tip": "Book free slots on WeChat; ecological park next door is easier",
+  "status": "open",
+  "status_note": "Free but only 80 visitors a day; booking opens at midnight three months ahead, so slots for 25 Jun open around 25 Mar 2027. Open 09:30–12:00 and 14:00–17:30, closed Mon (fine, you are there Fri–Sun). Easier fallback: the Futian Mangrove Ecological Park next door (no booking).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1 Hongshulin Road, Futian District, Shenzhen",
+   "address_local": "深圳市福田区红树林路1号 福田红树林自然保护区",
+   "lat": 22.5188451,
+   "lng": 114.0200576,
+   "datum": "WGS-84",
+   "nearest_station": "Zhuzilin (Line 1); exit not specified in the source",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5188451,114.0200576",
+   "amap_url": "https://uri.amap.com/marker?position=114.0251,22.516036&name=Futian%20Mangrove%20Nature%20Reserve&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Futian%20Mangrove%20Nature%20Reserve"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free entry, booking required",
+   "source_url": "https://m.bendibao.com/jingdian/hongshulinziranbaohuqu/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:30–12:00 and 14:00–17:30",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Guangdong protected-area booking platform (real-name, phone login); 80 places a day; slots released at 00:00 for the day three months ahead",
+   "opens_days_before": 92,
+   "book_by": "2027-03-25"
+  },
+  "zone": "Futian coast",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Mangrove boardwalks inside a city, with a daily limit of 80 visitors",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/8349/8285240013_979aeb7315_b.jpg",
+    "source_page": "https://www.flickr.com/photos/18378305@N00/8285240013",
+    "author": "Can Pac Swire",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Futian Mangrove Nature Reserve",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/8049/8078802641_445d9f519b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/76224602@N00/8078802641",
+    "author": "dcmaster",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Coastal Ecological Park next door (not the reserve itself)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://m.bendibao.com/jingdian/hongshulinziranbaohuqu/",
+   "https://global.hk01.com/旅游/60374544/内伶仃福田保护区-深圳最难进公园日限80人-都市中的红树林秘境",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Futian%20Mangrove%20Nature%20Reserve"
+  ],
+  "missing": [
+   "photos: only 2 found (Openverse/Flickr, non-commercial licences); nothing on Commons",
+   "metro exit: not given",
+   "hours: Hong Kong media gives 9:00–12:00 / 14:00–18:00; local guide used",
+   "book_by: derived from 'three months ahead', not checked on the platform"
+  ]
+ },
+ {
+  "id": "only-shenzhen-42",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nature & views",
+  "name": "Wutong Mountain",
+  "name_local": "梧桐山",
+  "why": "Shenzhen's highest peak, about 944 m, with views over the Hong Kong border",
+  "tip": "Start before 7:00 to beat heat; carry 2 L water; avoid storms",
+  "status": "open",
+  "status_note": "Scenic area open about 06:00–19:00. No closure found. Fri–Sun fine; weekends are crowded. Late June is hot and storms are common, as the tip says.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Luosha Road 2076, Luohu District, Shenzhen (scenic area; north gate on Wutong Mountain North Road)",
+   "address_local": "深圳市罗湖区罗沙路2076号 梧桐山风景名胜区",
+   "lat": 22.58228,
+   "lng": 114.21464,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.58228,114.21464",
+   "amap_url": "https://uri.amap.com/marker?position=114.219512,22.579441&name=Wutong%20Mountain&coordinate=gaode&callnative=1",
+   "source_url": "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "mountain access; per Wikivoyage, not confirmed by the scenic-area page",
+   "source_url": "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "06:00–19:00 (scenic area)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "None known for hiking",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Luohu / Wutong",
+  "best_time": [
+   "early morning"
+  ],
+  "duration_min": 300,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Shenzhen's highest peak, about 944 m, with views over the border",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Entrance_of_Mount_Wutong,_picture3.jpg/1280px-Entrance_of_Mount_Wutong,_picture3.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Mount_Wutong,_picture3.jpg",
+    "author": "Huangdan2060",
+    "licence": "CC0",
+    "caption": "Entrance to Wutong Mountain",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2007_%E6%B7%B1%E5%9C%B3_%E6%A2%A7%E6%A1%90%E5%B1%B1_%E5%A5%BD%E6%B1%89%E5%9D%A1_-_panoramio.jpg/1280px-2007_%E6%B7%B1%E5%9C%B3_%E6%A2%A7%E6%A1%90%E5%B1%B1_%E5%A5%BD%E6%B1%89%E5%9D%A1_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2007_%E6%B7%B1%E5%9C%B3_%E6%A2%A7%E6%A1%90%E5%B1%B1_%E5%A5%BD%E6%B1%89%E5%9D%A1_-_panoramio.jpg",
+    "author": "张元柏",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Haohan Slope, the steep stairs on the climb (2007)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/A_WATERFALL_IN_WUTONG_MOUNTAIN_(2).jpg/1280px-A_WATERFALL_IN_WUTONG_MOUNTAIN_(2).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_WATERFALL_IN_WUTONG_MOUNTAIN_(2).jpg",
+    "author": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Waterfall on Wutong Mountain",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.sz.gov.cn/szzt2010/gysz/zrgy/content/post_10776093.html",
+   "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+   "https://commons.wikimedia.org/wiki/Category:Wutong_Mountain"
+  ],
+  "missing": [
+   "price: the scenic-area page lists none; only Wikivoyage says free",
+   "nearest_station: not verified",
+   "coordinates: from the app's catalogue (Wikivoyage), a point on the mountain, not a trailhead",
+   "hours: from the government page, may differ at gates"
+  ]
+ },
+ {
+  "id": "only-shenzhen-43",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nature & views",
+  "name": "Dongchong to Xichong coastal hike",
+  "name_local": "东冲—西冲穿越",
+  "why": "Rugged rock-hopping coast hike, often called Shenzhen's most beautiful trail",
+  "tip": "Only start before 8:00; skip if a typhoon is near; go with a group",
+  "status": "unknown",
+  "status_note": "Informal coastal path along the Dapeng peninsula; no official hours or closure notice found for 2027. Weekend car reservations applied on the peninsula in May–Oct 2026 (private cars only). Typhoon and storm risk in late June; route is rock-hopping and steep in places.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dongchong Beach to Xichong Beach, Nan'ao Sub-district, Dapeng New District, Shenzhen",
+   "address_local": "深圳市大鹏新区南澳街道 东冲—西冲",
+   "lat": 22.4962212,
+   "lng": 114.5692043,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.4962212,114.5692043",
+   "amap_url": "https://uri.amap.com/marker?position=114.573709,22.493189&name=Dongchong%20to%20Xichong%20coastal%20hike&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Dongchong%20Shenzhen"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "hike",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "coastal path itself; beach entry fees at Xichong not confirmed",
+   "source_url": "https://m.bendibao.com/show1000797.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Daylight only; start early",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "None for walking; private cars on weekends and holidays may need a reservation (2026 rule)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dapeng, Nan'ao",
+  "best_time": [
+   "early morning"
+  ],
+  "duration_min": 270,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Rocky coast hike between two beaches, often called Shenzhen's best trail",
+  "photos": [],
+  "sources": [
+   "https://m.bendibao.com/show1000797.html",
+   "https://sz.bendibao.com/tour/2026430/ly1000783_3.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Dongchong%20Shenzhen"
+  ],
+  "missing": [
+   "status: no official source on whether the path is open",
+   "photos: none found for this route (Commons has only generic east-coast images)",
+   "nearest_station: none; public transport is bus E11 to Nan'ao then M23 to Xichong No. 1 beach (about 2 h, a 2026 guide)",
+   "price: path is free; Xichong beach fee amount not found",
+   "coordinates: OSM point for Dongchong village (start)",
+   "duration: guides say 3–6 h"
+  ]
+ },
+ {
+  "id": "only-shenzhen-44",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Nature & views",
+  "name": "Jiaochangwei and Xichong beaches",
+  "name_local": "较场尾与西涌",
+  "why": "Colorful seaside B&B village and Shenzhen's cleanest-looking surf beach",
+  "tip": "Weekdays; swim only at flagged areas; watch typhoon warnings",
+  "status": "open",
+  "status_note": "Both are public beaches. Fri 25 Jun is the only weekday you have; on Sat/Sun private cars into east Dapeng needed a reservation in 2026 (May–Oct weekends and holidays), and Xichong needs a paid entry. Typhoon season.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Jiaochangwei, Dapeng Sub-district, Dapeng New District, Shenzhen (Xichong beaches are about 12 km south-east)",
+   "address_local": "深圳市大鹏新区大鹏街道较场尾 / 南澳街道西涌",
+   "lat": 22.5922831,
+   "lng": 114.5061164,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5922831,114.5061164",
+   "amap_url": "https://uri.amap.com/marker?position=114.510803,22.589406&name=Jiaochangwei%20and%20Xichong%20beaches&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Jiaochangwei%20Shenzhen"
+  },
+  "price": null,
+  "hours": "Beaches: daylight; B&B village open all day",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "Private cars on weekends and holidays (May–Oct) needed a reservation in 2026; walkers and buses did not",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dapeng",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Colourful seaside B&B village and a long surf beach",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/4323/35901011762_c12708395f_b.jpg",
+    "source_page": "https://www.flickr.com/photos/106998088@N03/35901011762",
+    "author": "Andrii Zymohliad",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Sunset near Xichong beach",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/7408/9347093823_f971a7cfbd_b.jpg",
+    "source_page": "https://www.flickr.com/photos/99329680@N08/9347093823",
+    "author": "YoonHoon",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Xichong Beach, Nan'ao",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/7424/9349870456_b956cd7ff8_b.jpg",
+    "source_page": "https://www.flickr.com/photos/99329680@N08/9349870456",
+    "author": "YoonHoon",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Barbecue at Xichong Beach",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://m.bendibao.com/show1000797.html",
+   "https://sz.bendibao.com/tour/2022527/ly890436.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Jiaochangwei%20Shenzhen",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Xichong%20beach%20Shenzhen"
+  ],
+  "missing": [
+   "price: Xichong entry fee amount not found; Jiaochangwei no info",
+   "photos: all three are of Xichong; none of Jiaochangwei found, and all are non-commercial Flickr licences",
+   "nearest_station: none (bus E11 then M23 to Xichong, about 2 h)",
+   "hours: no official source",
+   "coordinates: pin is Jiaochangwei; Xichong beach 1 is at 22.4804, 114.5247 (OSM)"
+  ]
+ },
+ {
+  "id": "only-shenzhen-45",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Day trip",
+  "name": "Chaozhou old town",
+  "name_local": "潮州古城 广济桥",
+  "why": "Song dynasty Guangji Bridge, the earliest known open-close pontoon bridge",
+  "tip": "2 hrs by HSR from Shenzhen North; bus K1 or K2 from Chaoshan station",
+  "status": "open",
+  "status_note": "Old town free and open all year; Guangji Bridge ticket from about 20 CNY (north pavilion under repair per a listing). It is a long day trip, so pick Fri, Sat or Sun by your plan; nothing is closed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Guangji Bridge, Xiangqiao District, Chaozhou, Guangdong",
+   "address_local": "广东省潮州市湘桥区 广济桥(潮州古城)",
+   "lat": 23.665018,
+   "lng": 116.652005,
+   "datum": "WGS-84",
+   "nearest_station": "Chaoshan high-speed station, then a bus or taxi (the app's tip names K1/K2, not verified)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=23.665018,116.652005",
+   "amap_url": "https://uri.amap.com/marker?position=116.656424,23.662312&name=Chaozhou%20old%20town&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Guangji%20Bridge%20Chaozhou"
+  },
+  "price": {
+   "min": 0,
+   "max": 20,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0.0–3.0",
+   "cop_approx": "0–10,500",
+   "fx_date": "2026-12-16",
+   "covers": "Old town free; Guangji Bridge ticket from 20 CNY (Ctrip listing, exact price not confirmed)",
+   "source_url": "https://gs.ctrip.com/html5/you/sight/fengshun2934/56634.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Old town open all day",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "None known",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chaozhou old town",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 300,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Song-era open-and-close pontoon bridge in a walled Teochew old town",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Chaozhou_Guangji_Bridge_20191211.jpg/1280px-Chaozhou_Guangji_Bridge_20191211.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chaozhou_Guangji_Bridge_20191211.jpg",
+    "author": "Akira CA",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Guangji Bridge",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Guangji_Bridge,_China1.jpg/1280px-Guangji_Bridge,_China1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Guangji_Bridge,_China1.jpg",
+    "author": "Luis Evers",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Bridge pavilions",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/20230206_Guangji_Bridge_01.jpg/1280px-20230206_Guangji_Bridge_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20230206_Guangji_Bridge_01.jpg",
+    "author": "Windmemories",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Guangji Bridge (Feb 2023)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/fengshun2934/56634.html",
+   "https://gs.ctrip.com/html5/you/sight/Chaozhou467/145618.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Guangji%20Bridge%20Chaozhou"
+  ],
+  "missing": [
+   "bridge open-close times: not found",
+   "bus K1/K2: not confirmed",
+   "train times and fares from Shenzhen: not checked",
+   "photos: no Commons image of the old-town streets beyond the bridge was selected"
+  ]
+ },
+ {
+  "id": "only-shenzhen-46",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Day trip",
+  "name": "Shenzhen-Zhongshan Link to Zhongshan",
+  "name_local": "深中通道",
+  "why": "24 km sea crossing of bridges, artificial islands and an undersea tunnel",
+  "tip": "Intercity bus from Bao'an Airport or Qianhai; avoid holiday jams",
+  "status": "open",
+  "status_note": "Link opened 30 Jun 2024; cross-city buses run daily. 2026 timetable and the Bao'an airport route were not confirmed. Daily service so any day works.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shenzhen–Zhongshan Link, Shenzhen side (west artificial island), Bao'an District",
+   "address_local": "深圳市宝安区 深中通道 西人工岛",
+   "lat": 22.5731057,
+   "lng": 113.7650242,
+   "datum": "WGS-84",
+   "nearest_station": "Qianhai Bay (前海湾) metro, where the Qianhai–Zhongshan buses leave",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5731057,113.7650242",
+   "amap_url": "https://uri.amap.com/marker?position=113.770176,22.570235&name=Shenzhen-Zhongshan%20Link%20to%20Zhongshan&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen-Zhongshan%20Link"
+  },
+  "price": {
+   "min": 15,
+   "max": 28,
+   "currency": "CNY",
+   "unit": "per person, one way",
+   "usd_approx": "2.2–4.2",
+   "cop_approx": "7,900–14,700",
+   "fx_date": "2026-12-16",
+   "covers": "2024 launch fares: from 15 CNY Qianhai–Zhongshan; 28 CNY Futian express. 2026 fares not confirmed",
+   "source_url": "https://www.stheadline.com/travel/3351964/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Buses about 06:20–21:30 (2024 data)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets via the bus operator's mini-program; booking not required per sources found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Bao'an / Qianhai",
+  "best_time": [
+   "any"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 3,
+  "one_liner": "24 km of sea bridges, artificial islands and an undersea tunnel",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/ShenzhenZhongshanBridge1.jpg/1280px-ShenzhenZhongshanBridge1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:ShenzhenZhongshanBridge1.jpg",
+    "author": "Pulsarwind",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shenzhen-Zhongshan bridge on opening day",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/ShenzhenZhongshanLinkTunnelEntrance.jpg/1280px-ShenzhenZhongshanLinkTunnelEntrance.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:ShenzhenZhongshanLinkTunnelEntrance.jpg",
+    "author": "Pulsarwind",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tunnel entrance",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Shenzhen-Zhongshan_Link_2025.06.jpg/1280px-Shenzhen-Zhongshan_Link_2025.06.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shenzhen-Zhongshan_Link_2025.06.jpg",
+    "author": "Shujianyang",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The link in June 2025",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.stheadline.com/travel/3351964/",
+   "https://m.bendibao.com/show974457.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen-Zhongshan%20Link"
+  ],
+  "missing": [
+   "current bus timetable and fares (2026): not found, figures are from 2024",
+   "Bao'an airport – Zhongshan bus: only planning reports, not confirmed running",
+   "coordinates: a point on the link (west artificial island), not a bus stop",
+   "stheadline URL is the 2024 launch article (price source)"
+  ]
+ },
+ {
+  "id": "only-shenzhen-47",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Day trip",
+  "name": "Canton Tower bubble tram",
+  "name_local": "广州塔 摩天轮",
+  "why": "Ride glass pods circling the top of Guangzhou's 600 m tower",
+  "tip": "30 min HSR to Guangzhou; book the tram for sunset",
+  "status": "open",
+  "status_note": "Bubble Tram runs 10:00–22:30 daily; Mondays open from 15:00 (not your days). Fri–Sun fine. Sunset slots sell first.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Canton Tower, Yuejiang West Road, Haizhu District, Guangzhou",
+   "address_local": "广州市海珠区赤岗街道阅江西路 广州塔",
+   "lat": 23.1090145,
+   "lng": 113.3191477,
+   "datum": "WGS-84",
+   "nearest_station": "Canton Tower station (Guangzhou Metro); lines and exit not verified",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=23.1090145,113.3191477",
+   "amap_url": "https://uri.amap.com/marker?position=113.324558,23.106404&name=Canton%20Tower%20bubble%20tram&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Canton%20Tower%20Guangzhou"
+  },
+  "price": {
+   "min": 255,
+   "max": 298,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "38–44",
+   "cop_approx": "133,900–156,400",
+   "fx_date": "2026-12-16",
+   "covers": "460 m Bubble Tram package: 255 concession, 298 adult (2025 figures from guides)",
+   "source_url": "https://www.thechinajourney.com/guangzhou-canton-tower-guide/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Daily 10:00–22:30; Mon from 15:00 (last Mon of month 17:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "Buy online (official channels or platforms); tip suggests a sunset slot, no sell-out rule found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Haizhu, Guangzhou",
+  "best_time": [
+   "sunset"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 3,
+  "one_liner": "Glass pods circling the top of Guangzhou's 600 m tower",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Canton_Tower,_sunset_-_panoramio.jpg/1280px-Canton_Tower,_sunset_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Canton_Tower,_sunset_-_panoramio.jpg",
+    "author": "Kovacs Bela-Hungary",
+    "licence": "CC BY 3.0",
+    "caption": "Canton Tower at sunset",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Canton_Tower_-_433M_Sightseeing_Observation_Deck.jpg/1280px-Canton_Tower_-_433M_Sightseeing_Observation_Deck.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Canton_Tower_-_433M_Sightseeing_Observation_Deck.jpg",
+    "author": "Renek78",
+    "licence": "CC0",
+    "caption": "Observation deck at 433 m",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Canton_Tower_(48393716672).jpg/1280px-Canton_Tower_(48393716672).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Canton_Tower_(48393716672).jpg",
+    "author": "Raita Futo from Tokyo, Japan",
+    "licence": "CC BY 2.0",
+    "caption": "Canton Tower at night",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.thechinajourney.com/guangzhou-canton-tower-guide/",
+   "https://www.headout.com/canton-tower-guangzhou/canton-tower-bubble-tram-tickets-e-49001/",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Canton%20Tower%20Guangzhou"
+  ],
+  "missing": [
+   "2026 price: only 2025 guide prices found",
+   "photos: none of the bubble tram pods themselves found on Commons",
+   "train time and fare Shenzhen–Guangzhou: not checked",
+   "amap: address is a street, not the official number"
+  ]
+ },
+ {
+  "id": "only-shenzhen-48",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Day trip",
+  "name": "Humen Opium War Museum",
+  "name_local": "虎门鸦片战争博物馆",
+  "why": "Site where Lin Zexu destroyed opium in 1839, sparking the First Opium War",
+  "tip": "About 1 hr by car; combine with the Humen fort ruins",
+  "status": "open",
+  "status_note": "Free; usually 08:30–17:30. Sources disagree on the closed day (Monday per a 2021 China Daily page, Tuesday per a travel note), but you are there Fri–Sun, so both are fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "113 Jiefang Road, Humen Town, Dongguan, Guangdong",
+   "address_local": "广东省东莞市虎门镇解放路113号 鸦片战争博物馆",
+   "lat": 22.8281413,
+   "lng": 113.6545574,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.8281413,113.6545574",
+   "amap_url": "https://uri.amap.com/marker?position=113.659652,22.825212&name=Humen%20Opium%20War%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Humen%20Opium%20War%20Museum"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "general admission free",
+   "source_url": "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "About 08:30–17:30 (ticket stop 17:30)",
+  "closed_days": [
+   "Mon or Tue (sources disagree)"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "Free; some notes mention booking through the museum's WeChat account or at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Humen, Dongguan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Where Lin Zexu destroyed opium in 1839, starting the First Opium War",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Humen-opium-war-museum-weiyuan-fort-and-humen-bridge.jpg/1280px-Humen-opium-war-museum-weiyuan-fort-and-humen-bridge.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Humen-opium-war-museum-weiyuan-fort-and-humen-bridge.jpg",
+    "author": "Guangzhou Private Tours by Janvi",
+    "licence": "CC BY 4.0",
+    "caption": "Aerial view of the museum, Weiyuan Fort and Humen Bridge",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Opium_War_Museum_11426-Humen_(49021746827).jpg/1280px-Opium_War_Museum_11426-Humen_(49021746827).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Opium_War_Museum_11426-Humen_(49021746827).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Opium War Museum, Humen",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Opium_War_Museum_11483-Humen_(49021546471).jpg/1280px-Opium_War_Museum_11483-Humen_(49021546471).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Opium_War_Museum_11483-Humen_(49021546471).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Opium War Museum, Humen (another view)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/humentown120132/23056.html",
+   "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Humen%20Opium%20War%20Museum"
+  ],
+  "missing": [
+   "closed day: Mon vs Tue unresolved",
+   "nearest_station: none checked (Humen high-speed station is the usual rail stop)",
+   "the Lin Zexu memorial (destruction pools) is in the same area; its separate coordinates were not checked"
+  ]
+ },
+ {
+  "id": "only-shenzhen-49",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Culture & history",
+  "name": "Shenzhen International Museum of Art",
+  "name_local": "深圳国际美术馆",
+  "why": "New 2026 art museum in twin ark-like buildings beside the Science Museum",
+  "tip": "Do it the same day as the Science Museum; book on WeChat",
+  "status": "open",
+  "status_note": "Opened 30 May 2026 in Guangming Science City. Advance booking in the official WeChat account is required; opening hours, closed day and ticket prices were not found. Check the closed day before choosing Fri, Sat or Sun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "16 Guanghui Boulevard (corner of Shishan 3rd Street), Xinhu Sub-district, Guangming District, Shenzhen",
+   "address_local": "深圳市光明区新湖街道光辉大道16号 深圳国际美术馆",
+   "lat": 22.7745157,
+   "lng": 113.9345976,
+   "datum": "WGS-84",
+   "nearest_station": "Guangming (Line 6), then bus M549 to the museum stop",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.7745157,113.9345976",
+   "amap_url": "https://uri.amap.com/marker?position=113.93948,22.771534&name=Shenzhen%20International%20Museum%20of%20Art&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen%20International%20Museum%20of%20Art"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Advance booking in the museum's official WeChat account (presale opened 24 May 2026)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Guangming Science City",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "New ark-shaped art museum beside the Science Museum",
+  "photos": [],
+  "sources": [
+   "https://m.bendibao.com/show1002848.html",
+   "https://www.news.cn/shuhua/20260601/867bf4be18e04940b42c41c2da8185f5/c.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Shenzhen%20International%20Museum%20of%20Art"
+  ],
+  "missing": [
+   "price: not found",
+   "hours and closed day: not found",
+   "photos: none; Commons results were for other museums (the app's catalogue hint is the Longhua Shenzhen Art Museum, not this one)",
+   "coordinates: OSM, 'Guanghui Boulevard 16'",
+   "booking window: not found"
+  ]
+ },
+ {
+  "id": "only-shenzhen-50",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Shenzhen",
+  "subsection": "Day trip",
+  "name": "Shuangyue Bay (Double Moon Bay)",
+  "name_local": "双月湾",
+  "why": "Two crescent bays meeting at one headland, seen from a lookout above",
+  "tip": "About 2 hrs by car from Shenzhen; go early, check typhoon warnings",
+  "status": "open",
+  "status_note": "Public coast and lookout; no closure found. Check typhoon warnings. Daylight only.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shuangyue Bay lookout, Daxingshan Road, Gangkou, Pinghai Town, Huidong County, Huizhou, Guangdong",
+   "address_local": "广东省惠州市惠东县平海镇港口 大星山路 双月湾观景台",
+   "lat": 22.5682789,
+   "lng": 114.8982446,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.5682789,114.8982446",
+   "amap_url": "https://uri.amap.com/marker?position=114.902727,22.565235&name=Shuangyue%20Bay%20%28Double%20Moon%20Bay%29&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=%E5%8F%8C%E6%9C%88%E6%B9%BE%E8%A7%82%E6%99%AF%E5%8F%B0"
+  },
+  "price": null,
+  "hours": "Daylight; no official hours found",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "None known",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huidong, Huizhou",
+  "best_time": [
+   "morning",
+   "sunset"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 3,
+  "one_liner": "Two crescent bays meeting at one headland, seen from a high lookout",
+  "photos": [],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/2140870/51020.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=%E5%8F%8C%E6%9C%88%E6%B9%BE%E8%A7%82%E6%99%AF%E5%8F%B0"
+  ],
+  "missing": [
+   "price: lookout and parking charges not found",
+   "photos: none found on Commons or Openverse",
+   "hours: not found",
+   "transport from Shenzhen: not found (a guide says under 2 h by car)"
+  ]
+ }
+]

@@ -1,0 +1,699 @@
+{
+ "only-chongqing-1": {
+  "only-chongqing-01": {
+   "problems": [
+    "coordinates 358 km out (fine only for a day trip)",
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.worldjournal.com/wj/story/121343/9328178": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=%E5%B7%AB%E5%B1%B1+%E7%A5%9E%E5%A5%B3+%E6%89%B6%E6%A2%AF": 206
+   }
+  },
+  "only-chongqing-02": {
+   "problems": [
+    "photo fails: 01908_Signs_to_Lianglukou_Station_at_Huangguan_Escalator.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/%E7%9A%87%E5%86%A0%E5%A4%A7%E6%89%B6%E6%A2%AF.jpg/1280px-%E7%9A%87%E5%86%A0%E5%A4%A7%E6%89%B6%E6%A2%AF.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/201908_Inside_the_Huangguan_Escalator.jpg/1280px-201908_Inside_the_Huangguan_Escalator.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/201908_Signs_to_Lianglukou_Station_at_Huangguan_Escalator.jpg/1280px-201908_Signs_to_Lianglukou_Station_at_Huangguan_Escalator.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinaeducationaltours.com/guide/chongqing-huangguan-escalator.htm": 200
+   }
+  },
+  "only-chongqing-03": {
+   "problems": [
+    "photo fails: gjiang_Cableway.jpg/1280px-Chongqing_Changjiang_Cableway.jpg",
+    "photo fails: /1280px-Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg",
+    "photo fails: g_September_2016_1.jpg/1280px-Chongqing_September_2016_1.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Chongqing_Changjiang_Cableway.jpg/1280px-Chongqing_Changjiang_Cableway.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg/1280px-Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Chongqing_September_2016_1.jpg/1280px-Chongqing_September_2016_1.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.cq.bendibao.com/tour/jingdianbao/detail.php?id=29542": 200
+   }
+  },
+  "only-chongqing-04": {
+   "problems": [
+    "photo fails: hongqing_2019-9.jpg/1280px-Raffles_City_Chongqing_2019-9.jpg",
+    "photo fails: org/wikipedia/commons/7/7d/RafflesCity_Chongqing_Skywalk.jpg",
+    "photo fails: _20260507-1.jpg/1280px-Raffles_City_Chongqing_20260507-1.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Raffles_City_Chongqing_2019-9.jpg/1280px-Raffles_City_Chongqing_2019-9.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7d/RafflesCity_Chongqing_Skywalk.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Raffles_City_Chongqing_20260507-1.jpg/1280px-Raffles_City_Chongqing_20260507-1.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Raffles+City+Chongqing": 206,
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/exploration-deck-viewing-gallery-tickets/": 200
+   }
+  },
+  "only-chongqing-05": {
+   "problems": [
+    "coordinates 308 km out (fine only for a day trip)",
+    "1 photos",
+    "photo fails: /thumb/0/0e/Xiaozhaitiankeng.jpg/1280px-Xiaozhaitiankeng.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Xiaozhaitiankeng.jpg/1280px-Xiaozhaitiankeng.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikipedia.org/wiki/Xiaozhai_Tiankeng": 200,
+    "https://chinatripedia.com/?p=11454": 200
+   }
+  },
+  "only-chongqing-06": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://touch.piao.qunar.com/touch/detail.htm?id=16218": 200,
+    "https://gs.ctrip.com/html5/you/sight/2025226/145560672.html": 200
+   }
+  },
+  "only-chongqing-07": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://touch.piao.qunar.com/touch/detail.htm?id=465828": 200
+   }
+  },
+  "only-chongqing-08": {
+   "problems": [
+    "photo fails: e_2_coming_through_a_residential_building_at_Liziba_2251.jpg",
+    "photo fails: g/1280px-201908_People_Spotting_Trains_at_Liziba_Station.jpg",
+    "photo fails: ziba_Art_Station_Sign.jpg/1280px-Liziba_Art_Station_Sign.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba_2251.jpg/1280px-A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba_2251.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/201908_People_Spotting_Trains_at_Liziba_Station.jpg/1280px-201908_People_Spotting_Trains_at_Liziba_Station.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Liziba_Art_Station_Sign.jpg/1280px-Liziba_Art_Station_Sign.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://sg.trip.com/guide/attraction/liziba-station.html": 206,
+    "https://nominatim.openstreetmap.org/search?format=json&q=%E6%9D%8E%E5%AD%90%E5%9D%9D": 206
+   }
+  },
+  "only-chongqing-09": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://intotravelchina.com/en/attractions/chongqing_attraction/kuixing_tower.html": 206,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Kuixing+Building+Chongqing": 206
+   }
+  },
+  "only-chongqing-10": {
+   "problems": [
+    "2 photos",
+    "photo fails: jpg/1280px-%E9%BB%84%E6%A1%B7%E6%B9%BE%E7%AB%8B%E4%BA%A4.jpg",
+    "photo fails: angjuewan_Interchange.png/1280px-Huangjuewan_Interchange.png"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/%E9%BB%84%E6%A1%B7%E6%B9%BE%E7%AB%8B%E4%BA%A4.jpg/1280px-%E9%BB%84%E6%A1%B7%E6%B9%BE%E7%AB%8B%E4%BA%A4.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Huangjuewan_Interchange.png/1280px-Huangjuewan_Interchange.png": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikipedia.org/wiki/Huangjuewan_interchange": 200
+   }
+  },
+  "only-chongqing-11": {
+   "problems": [
+    "photo fails: ziba_Station.jpg/1280px-Line_2_go_through_Liziba_Station.jpg",
+    "photo fails: E4%BA%A4%E9%80%9A%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99_03.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Line_2_go_through_Liziba_Station.jpg/1280px-Line_2_go_through_Liziba_Station.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/CRT_Line_2_The_8-car_Train_Arriving_at_Liziba_Station_20230704.jpg/1280px-CRT_Line_2_The_8-car_Train_Arriving_at_Liziba_Station_20230704.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/20230624_%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99_03.jpg/1280px-20230624_%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99_03.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=%E6%9D%8E%E5%AD%90%E5%9D%9D": 206
+   }
+  },
+  "only-chongqing-12": {
+   "problems": [
+    "1 photos",
+    "photo fails: F%BC%8C%E9%87%8D%E5%BA%86_ChongQing_19-04-12_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF%EF%BC%8C%E9%87%8D%E5%BA%86_ChongQing_19-04-12_-_panoramio.jpg/1280px-%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF%EF%BC%8C%E9%87%8D%E5%BA%86_ChongQing_19-04-12_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=%E5%87%AF%E6%97%8B%E8%B7%AF%E7%94%B5%E6%A2%AF": 206
+   }
+  },
+  "only-chongqing-13": {
+   "problems": [
+    "photo fails: /commons/thumb/6/66/Huangjueping.jpg/1280px-Huangjueping.jpg",
+    "photo fails: io.jpg/1280px-Huang_Jue_ping_The_Art_Streets_-_panoramio.jpg",
+    "photo fails: gpo,_Huangjueping,_Chongqing,_People's_Republic_of_China.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Huangjueping.jpg/1280px-Huangjueping.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Huang_Jue_ping_The_Art_Streets_-_panoramio.jpg/1280px-Huang_Jue_ping_The_Art_Streets_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Grafitti_Street,_Tuyajie,_Jiulongpo,_Huangjueping,_Chongqing,_People's_Republic_of_China.jpg/1280px-Grafitti_Street,_Tuyajie,_Jiulongpo,_Huangjueping,_Chongqing,_People's_Republic_of_China.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://m.cq.bendibao.com/xiuxian/164480.shtm": 200,
+    "https://gs.ctrip.com/html5/you/sight/158/1834138.html": 200
+   }
+  },
+  "only-chongqing-14": {
+   "problems": [
+    "photo fails: E8%8F%9C%E5%9B%AD%E5%9D%9D%E5%A4%A7%E6%A1%A5_-_panoramio.jpg",
+    "photo fails: 280px-%E9%A3%9E%E9%98%81%E5%A4%96%E5%85%A8%E6%99%AF_2392.jpg",
+    "photo fails: pg/1280px-Panorama_of_Chongqing_from_tower_in_Eling_park.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD%E7%9C%8B%E8%8F%9C%E5%9B%AD%E5%9D%9D%E5%A4%A7%E6%A1%A5_-_panoramio.jpg/1280px-%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD%E7%9C%8B%E8%8F%9C%E5%9B%AD%E5%9D%9D%E5%A4%A7%E6%A1%A5_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%E9%A3%9E%E9%98%81%E5%A4%96%E5%85%A8%E6%99%AF_2392.jpg/1280px-%E9%A3%9E%E9%98%81%E5%A4%96%E5%85%A8%E6%99%AF_2392.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Panorama_of_Chongqing_from_tower_in_Eling_park.jpg/1280px-Panorama_of_Chongqing_from_tower_in_Eling_park.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://gs.ctrip.com/html5/you/sight/158/2491576.html": 200
+   }
+  },
+  "only-chongqing-15": {
+   "problems": [
+    "photo fails: mb/6/63/Chongqing_hotpot_2.jpg/1280px-Chongqing_hotpot_2.jpg",
+    "photo fails: ns/thumb/4/41/Homemade_Hotpot.jpg/1280px-Homemade_Hotpot.jpg",
+    "photo fails: ngchen_Hotpot_Ella_Xu.jpg/1280px-Rongchen_Hotpot_Ella_Xu.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Chongqing_hotpot_2.jpg/1280px-Chongqing_hotpot_2.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Homemade_Hotpot.jpg/1280px-Homemade_Hotpot.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Rongchen_Hotpot_Ella_Xu.jpg/1280px-Rongchen_Hotpot_Ella_Xu.jpg": "bad: status 429, None, None px"
+   },
+   "links": {}
+  },
+  "only-chongqing-16": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://you.ctrip.com/food/158/8641722.html": 200
+   }
+  },
+  "only-chongqing-17": {
+   "problems": [
+    "photo fails: fried_eggs.jpg/1280px-Chongqing_Xiaomian_with_fried_eggs.jpg",
+    "photo fails: jpg/1280px-%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg",
+    "photo fails: mian-20250327.jpg/1280px-Spicy_chicken_xiaomian-20250327.jpg",
+    "link 0: ws.cn/local/20261109/d87f4ce85ce347b7b92b885e48870f1b/c.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Chongqing_Xiaomian_with_fried_eggs.jpg/1280px-Chongqing_Xiaomian_with_fried_eggs.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg/1280px-%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Spicy_chicken_xiaomian-20250327.jpg/1280px-Spicy_chicken_xiaomian-20250327.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.news.cn/local/20261109/d87f4ce85ce347b7b92b885e48870f1b/c.html": 0
+   }
+  }
+ },
+ "only-chongqing-2": {
+  "only-chongqing-18": {
+   "problems": [
+    "photo fails: ://upload.wikimedia.org/wikipedia/commons/c/ca/Suanlafen.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/Suanlafen.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hot_and_sour_noodles_with_pork_intestines.jpg/1280px-Hot_and_sour_noodles_with_pork_intestines.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Shengjianbao_and_Suanlafen_at_Yang%27s_Dumpling_Suzhou_Center-20220709.jpg/1280px-Shengjianbao_and_Suanlafen_at_Yang%27s_Dumpling_Suzhou_Center-20220709.jpg": "ok"
+   },
+   "links": {
+    "https://ae.trip.com/moments/poi-bayihaochijie-10561478": 200,
+    "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/": 200
+   }
+  },
+  "only-chongqing-19": {
+   "problems": [
+    "photo fails: n_%28La-zi-ji%29.jpg/1280px-Spicy_chicken_%28La-zi-ji%29.jpg",
+    "photo fails: 0%E9%B8%A1.jpg/1280px-Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg",
+    "photo fails: 80px-Laziji_at_Beijing_Yibin_Hostel_%2820210625111300%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Spicy_chicken_%28La-zi-ji%29.jpg/1280px-Spicy_chicken_%28La-zi-ji%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg/1280px-Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Laziji_at_Beijing_Yibin_Hostel_%2820210625111300%29.jpg/1280px-Laziji_at_Beijing_Yibin_Hostel_%2820210625111300%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://touch.travel.qunar.com/poi/701935": 200
+   }
+  },
+  "only-chongqing-20": {
+   "problems": [
+    "photo fails: 80px-Chongqing-style_boiled_blood_curd_%28Mao_Xuewang%29.jpg",
+    "photo fails: /commons/thumb/a/aa/Mao_xue_wang.jpg/1280px-Mao_xue_wang.jpg",
+    "photo fails: ommons/thumb/a/a8/Mao_Xuewang_1.jpg/1280px-Mao_Xuewang_1.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Chongqing-style_boiled_blood_curd_%28Mao_Xuewang%29.jpg/1280px-Chongqing-style_boiled_blood_curd_%28Mao_Xuewang%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Mao_xue_wang.jpg/1280px-Mao_xue_wang.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Mao_Xuewang_1.jpg/1280px-Mao_Xuewang_1.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Ciqikou+Chongqing": 206
+   }
+  },
+  "only-chongqing-21": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://en.wikipedia.org/wiki/Chongqing_cuisine": 200
+   }
+  },
+  "only-chongqing-22": {
+   "problems": [
+    "1 photos"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/2/29/%E9%BB%94%E6%B1%9F%E5%9B%BD%E5%BA%86%E9%B8%A1%E6%9D%82.jpg": "ok"
+   },
+   "links": {
+    "https://commons.wikimedia.org/wiki/File:%E9%BB%94%E6%B1%9F%E5%9B%BD%E5%BA%86%E9%B8%A1%E6%9D%82.jpg": 200
+   }
+  },
+  "only-chongqing-23": {
+   "problems": [
+    "photo fails: /b4/Brown_Sugar_Bing_Fen.jpg/1280px-Brown_Sugar_Bing_Fen.jpg",
+    "photo fails: 0px-Bingfen_at_Beijing_Yibin_Hostel_%2820210401113848%29.jpg",
+    "photo fails: treet_Food_Desert.jpg/1280px-Cheng_Du_Street_Food_Desert.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Brown_Sugar_Bing_Fen.jpg/1280px-Brown_Sugar_Bing_Fen.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Bingfen_at_Beijing_Yibin_Hostel_%2820210401113848%29.jpg/1280px-Bingfen_at_Beijing_Yibin_Hostel_%2820210401113848%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Cheng_Du_Street_Food_Desert.jpg/1280px-Cheng_Du_Street_Food_Desert.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg": 200
+   }
+  },
+  "only-chongqing-24": {
+   "problems": [
+    "0 photos",
+    "link 432: .com/restaurant/china/chongqing/detail/chen-jian-ping-378998"
+   ],
+   "photos": {},
+   "links": {
+    "https://uk.trip.com/restaurant/china/chongqing/detail/chen-jian-ping-378998": 432,
+    "https://citiesinsider.com/country/china/chongqing/chongqing-dessert-guide/en": 200
+   }
+  },
+  "only-chongqing-25": {
+   "problems": [
+    "2 photos",
+    "photo fails: /thumb/0/0f/Ciqikou_image_14.jpg/1280px-Ciqikou_image_14.jpg",
+    "photo fails: %99%A8%E5%8F%A3_-_Ciqikou_Old_Town_-_2015.04_-_panoramio.jpg",
+    "link 0: als/explore/PhotoPerfectSpots/202608/t20260810_15912574.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Ciqikou_image_14.jpg/1280px-Ciqikou_image_14.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%A3%81%E5%99%A8%E5%8F%A3_-_Ciqikou_Old_Town_-_2015.04_-_panoramio.jpg/1280px-%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%A3%81%E5%99%A8%E5%8F%A3_-_Ciqikou_Old_Town_-_2015.04_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Ciqikou+Chongqing": 206,
+    "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912574.html": 0
+   }
+  },
+  "only-chongqing-26": {
+   "problems": [
+    "photo fails: _Museum_20260507.jpg/1280px-Three_Gorges_Museum_20260507.jpg",
+    "photo fails: PG/1280px-Atrium_of_the_Three_Gorges_Museum%2C_Chongqing.JPG",
+    "photo fails: hree_Gorges_Dam.JPG/1280px-Model_of_the_Three_Gorges_Dam.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Three_Gorges_Museum_20260507.jpg/1280px-Three_Gorges_Museum_20260507.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Atrium_of_the_Three_Gorges_Museum%2C_Chongqing.JPG/1280px-Atrium_of_the_Three_Gorges_Museum%2C_Chongqing.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Model_of_the_Three_Gorges_Dam.JPG/1280px-Model_of_the_Three_Gorges_Dam.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.chinahighlights.com/chongqing/attraction/three-gorges-museum.htm": 200
+   }
+  },
+  "only-chongqing-27": {
+   "problems": [
+    "photo fails: jpg/1280px-%E5%8F%B2%E8%BF%AA%E5%A8%81%E5%AE%98%E9%82%B8.jpg",
+    "photo fails: -Ambassador_Burns_at_the_Stilwell_Museum_in_Chongqing_02.jpg",
+    "photo fails: mb/d/dc/StilwellMuseumBust.jpg/1280px-StilwellMuseumBust.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/%E5%8F%B2%E8%BF%AA%E5%A8%81%E5%AE%98%E9%82%B8.jpg/1280px-%E5%8F%B2%E8%BF%AA%E5%A8%81%E5%AE%98%E9%82%B8.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Ambassador_Burns_at_the_Stilwell_Museum_in_Chongqing_02.jpg/1280px-Ambassador_Burns_at_the_Stilwell_Museum_in_Chongqing_02.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/StilwellMuseumBust.jpg/1280px-StilwellMuseumBust.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Stilwell+Museum+Chongqing": 206
+   }
+  },
+  "only-chongqing-28": {
+   "problems": [
+    "photo fails: mb/a/ab/ChongqingZhazidong.jpg/1280px-ChongqingZhazidong.jpg",
+    "photo fails: ommons/thumb/e/e9/Zhazidong8034.jpg/1280px-Zhazidong8034.jpg",
+    "photo fails: /44/ChongqingBaigongguan.jpg/1280px-ChongqingBaigongguan.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/ChongqingZhazidong.jpg/1280px-ChongqingZhazidong.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Zhazidong8034.jpg/1280px-Zhazidong8034.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/ChongqingBaigongguan.jpg/1280px-ChongqingBaigongguan.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://touch.travel.qunar.com/poi/701935": 200,
+    "https://m.gmw.cn/2024-09/08/content_1303842386.htm": 200
+   }
+  },
+  "only-chongqing-29": {
+   "problems": [
+    "photo fails: teen_Stairs_20260507.jpg/1280px-Eighteen_Stairs_20260507.jpg",
+    "photo fails: E6%A2%AF%EF%BC%89%2C_Chongqing%2C_2023_%2853547400005%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Eighteen_Stairs_20260507.jpg/1280px-Eighteen_Stairs_20260507.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Shibati_%E5%8D%81%E5%85%AB%E6%A2%AF_2022.1.1.jpg/1280px-Shibati_%E5%8D%81%E5%85%AB%E6%A2%AF_2022.1.1.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Guanyin_Cliff_%E8%A7%82%E9%9F%B3%E5%B2%A9%EF%BC%88%E5%8D%81%E5%85%AB%E6%A2%AF%EF%BC%89%2C_Chongqing%2C_2023_%2853547400005%29.jpg/1280px-Guanyin_Cliff_%E8%A7%82%E9%9F%B3%E5%B2%A9%EF%BC%88%E5%8D%81%E5%85%AB%E6%A2%AF%EF%BC%89%2C_Chongqing%2C_2023_%2853547400005%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://ca.trip.com/moments/poi-chongqing-shibati-traditional-landscape-area-130846449": 200,
+    "https://nominatim.openstreetmap.org/search?format=json&q=Shibati+Chongqing": 206
+   }
+  },
+  "only-chongqing-30": {
+   "problems": [
+    "photo fails: ley%2C_Chongqing.jpg/1280px-Shancheng_Alley%2C_Chongqing.jpg",
+    "photo fails: jpg/1280px-%E5%B1%B1%E5%9F%8E%E5%B7%B7%E4%B8%8A%E5%8C%BA.jpg",
+    "photo fails: A5%E9%81%93%E2%80%94%E2%80%94%E5%B1%B1%E5%9F%8E%E5%B7%B7.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Shancheng_Alley%2C_Chongqing.jpg/1280px-Shancheng_Alley%2C_Chongqing.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/%E5%B1%B1%E5%9F%8E%E5%B7%B7%E4%B8%8A%E5%8C%BA.jpg/1280px-%E5%B1%B1%E5%9F%8E%E5%B7%B7%E4%B8%8A%E5%8C%BA.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/%E5%B1%B1%E5%9F%8E%E6%AD%A5%E9%81%93%E2%80%94%E2%80%94%E5%B1%B1%E5%9F%8E%E5%B7%B7.jpg/1280px-%E5%B1%B1%E5%9F%8E%E6%AD%A5%E9%81%93%E2%80%94%E2%80%94%E5%B1%B1%E5%9F%8E%E5%B7%B7.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=Shancheng+Alley+Chongqing": 206,
+    "https://sg.trip.com/travel-guide/attraction/chongqing/shancheng-lane-historical-and-cultural-area-65963918/": 206
+   }
+  },
+  "only-chongqing-31": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.ichongqing.info/2019/08/23/travel-guide-drink-tea-like-a-local-at-jiaotong-teahouse/amp": 200
+   }
+  },
+  "only-chongqing-32": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://nominatim.openstreetmap.org/search?format=json&q=%E9%87%8D%E5%BA%861949%E5%A4%A7%E5%89%A7%E9%99%A2": 206,
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-1949-show-tickets/": 200
+   }
+  },
+  "only-chongqing-33": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://etripchina.com/ticket/wulong-impression-show.htm": 200
+   }
+  },
+  "only-chongqing-34": {
+   "problems": [
+    "photo fails: n_Chongqing_06.jpg/1280px-September_2025_in_Chongqing_06.jpg",
+    "photo fails: /thumb/4/4a/Jiefangbei_night.jpg/1280px-Jiefangbei_night.jpg",
+    "photo fails: efangbei_CBD_20240721.jpg/1280px-Jiefangbei_CBD_20240721.jpg",
+    "link 0: als/explore/PhotoPerfectSpots/202608/t20260810_15912652.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/September_2025_in_Chongqing_06.jpg/1280px-September_2025_in_Chongqing_06.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Jiefangbei_night.jpg/1280px-Jiefangbei_night.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Jiefangbei_CBD_20240721.jpg/1280px-Jiefangbei_CBD_20240721.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912652.html": 0
+   }
+  }
+ },
+ "only-chongqing-3": {
+  "only-chongqing-35": {
+   "problems": [
+    "photo fails: g/1280px-The_junction_of_Yangtze_River_and_Jialing_River.jpg",
+    "photo fails: /6/67/Chongqing_-_View_01.jpg/1280px-Chongqing_-_View_01.jpg",
+    "photo fails: tview_20240721.jpg/1280px-Chaotianmen_nightview_20240721.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/The_junction_of_Yangtze_River_and_Jialing_River.jpg/1280px-The_junction_of_Yangtze_River_and_Jialing_River.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Chongqing_-_View_01.jpg/1280px-Chongqing_-_View_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Chaotianmen_nightview_20240721.jpg/1280px-Chaotianmen_nightview_20240721.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinatripedia.com/?p=9953": 200,
+    "https://www.openstreetmap.org/way/230583762": 200
+   }
+  },
+  "only-chongqing-36": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/nanshan-one-tree-observation-deck-tickets/": 200,
+    "https://www.openstreetmap.org/way/249650423": 200
+   }
+  },
+  "only-chongqing-37": {
+   "problems": [
+    "photo fails: 8_%281%29.jpg/1280px-Dongshuimen_Bridge_20251028_%281%29.jpg",
+    "photo fails: Bridge_Chongqing.jpg/1280px-Dongshuimen_Bridge_Chongqing.jpg",
+    "photo fails: px-Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Dongshuimen_Bridge_20251028_%281%29.jpg/1280px-Dongshuimen_Bridge_20251028_%281%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Dongshuimen_Bridge_Chongqing.jpg/1280px-Dongshuimen_Bridge_Chongqing.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg/1280px-Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/804790927": 200
+   }
+  },
+  "only-chongqing-38": {
+   "problems": [
+    "coordinates 85 km out (fine only for a day trip)",
+    "2 photos",
+    "photo fails: /thumb/3/3d/Jinfoshan_-_0216.jpg/1280px-Jinfoshan_-_0216.jpg",
+    "photo fails: /thumb/8/85/Jinfoshan_-_0177.jpg/1280px-Jinfoshan_-_0177.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Jinfoshan_-_0216.jpg/1280px-Jinfoshan_-_0216.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Jinfoshan_-_0177.jpg/1280px-Jinfoshan_-_0177.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/3929901978": 200,
+    "https://chinatripedia.com/?p=11228": 200
+   }
+  },
+  "only-chongqing-39": {
+   "problems": [
+    "coordinates 118 km out (fine only for a day trip)",
+    "photo fails: 9%9A%86_%E4%BB%99%E5%A5%B3%E5%B1%B1%E5%85%A8%E6%99%AF_01.jpg",
+    "photo fails: E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg",
+    "photo fails: E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/%E6%AD%A6%E9%9A%86_%E4%BB%99%E5%A5%B3%E5%B1%B1%E5%85%A8%E6%99%AF_01.jpg/1280px-%E6%AD%A6%E9%9A%86_%E4%BB%99%E5%A5%B3%E5%B1%B1%E5%85%A8%E6%99%AF_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg/1280px-%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/%E9%87%8D%E5%BA%86%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg/1280px-%E9%87%8D%E5%BA%86%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/relation/12296618": 200,
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fairy-mountain-national-forest-park-tickets/": 200
+   }
+  },
+  "only-chongqing-40": {
+   "problems": [
+    "photo fails: s_Chongqing.jpg/1280px-Hongyadong_night_lights_Chongqing.jpg",
+    "photo fails: 1280px-202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg",
+    "photo fails: Chongqing.jpg/1280px-2023-06-24_Hongya_Cave%2C_Chongqing.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Hongyadong_night_lights_Chongqing.jpg/1280px-Hongyadong_night_lights_Chongqing.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg/1280px-202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/2023-06-24_Hongya_Cave%2C_Chongqing.jpg/1280px-2023-06-24_Hongya_Cave%2C_Chongqing.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/939578294": 200,
+    "https://chinatripedia.com/?p=9924": 200
+   }
+  },
+  "only-chongqing-41": {
+   "problems": [
+    "photo fails: ongqing_-_Chaotianmen.jpg/1280px-Chongqing_-_Chaotianmen.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Chongqing_-_Chaotianmen.jpg/1280px-Chongqing_-_Chaotianmen.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/7272/6933469314_cd5bfc6f78_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Chongqing_Nightscape.jpg/1280px-Chongqing_Nightscape.jpg": "ok"
+   },
+   "links": {
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/": 200
+   }
+  },
+  "only-chongqing-42": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.openstreetmap.org/relation/20160206": 200
+   }
+  },
+  "only-chongqing-43": {
+   "problems": [
+    "photo fails: Nanbin_Road_Bell_Tower.jpg/1280px-Nanbin_Road_Bell_Tower.jpg",
+    "photo fails: E6%BB%A8%E8%B7%AF.jpg/1280px-%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg",
+    "photo fails: 99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nanbin_Road_Bell_Tower.jpg/1280px-Nanbin_Road_Bell_Tower.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg/1280px-%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG/1280px-%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1488704546": 200,
+    "https://chinatripedia.com/?p=12965": 200
+   }
+  },
+  "only-chongqing-44": {
+   "problems": [
+    "coordinates 120 km out (fine only for a day trip)",
+    "photo fails: Wulongtianshengsanqiao.JPG/1280px-Wulongtianshengsanqiao.JPG",
+    "photo fails: x-Three_Natural_Bridges_-_Sky_Dragon_Bridge_-_first_arch.JPG",
+    "photo fails: e.JPG/1280px-Three_Natural_Bridges_-_Black_Dragon_Bridge.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Wulongtianshengsanqiao.JPG/1280px-Wulongtianshengsanqiao.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Three_Natural_Bridges_-_Sky_Dragon_Bridge_-_first_arch.JPG/1280px-Three_Natural_Bridges_-_Sky_Dragon_Bridge_-_first_arch.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Three_Natural_Bridges_-_Black_Dragon_Bridge.JPG/1280px-Three_Natural_Bridges_-_Black_Dragon_Bridge.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/": 200,
+    "https://www.openstreetmap.org/relation/21669401": 200
+   }
+  },
+  "only-chongqing-45": {
+   "problems": [
+    "coordinates 76 km out (fine only for a day trip)",
+    "photo fails: ng_buddhas.JPG/1280px-Dazu_rock_carvings_baoding_buddhas.JPG",
+    "photo fails: .JPG/1280px-Dazu_rock_carvings_baoding_18_layers_of_hell.JPG",
+    "photo fails: rvings_beishan_1.JPG/1280px-Dazu_rock_carvings_beishan_1.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Dazu_rock_carvings_baoding_buddhas.JPG/1280px-Dazu_rock_carvings_baoding_buddhas.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dazu_rock_carvings_baoding_18_layers_of_hell.JPG/1280px-Dazu_rock_carvings_baoding_18_layers_of_hell.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Dazu_rock_carvings_beishan_1.JPG/1280px-Dazu_rock_carvings_beishan_1.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/baodingshan-scenic-area-tickets/": 200,
+    "https://www.wikidata.org/wiki/Q10949515": 200
+   }
+  },
+  "only-chongqing-46": {
+   "problems": [
+    "coordinates 119 km out (fine only for a day trip)",
+    "photo fails: Ghost_City.JPG/1280px-Gates_of_Hell_at_Fengdu_Ghost_City.JPG",
+    "photo fails: host_City_-_inside.JPG/1280px-Fengdu_Ghost_City_-_inside.JPG",
+    "photo fails: .JPG/1280px-Large_statue_on_hilltop_at_Fengdu_Ghost_City.JPG"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Gates_of_Hell_at_Fengdu_Ghost_City.JPG/1280px-Gates_of_Hell_at_Fengdu_Ghost_City.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Fengdu_Ghost_City_-_inside.JPG/1280px-Fengdu_Ghost_City_-_inside.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Large_statue_on_hilltop_at_Fengdu_Ghost_City.JPG/1280px-Large_statue_on_hilltop_at_Fengdu_Ghost_City.JPG": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wikidata.org/wiki/Q5443419": 200,
+    "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fengdu-mingshan-scenic-section-tickets/": 200
+   }
+  },
+  "only-chongqing-47": {
+   "problems": [
+    "coordinates 83 km out (fine only for a day trip)",
+    "photo fails: nderwater_Museum.JPG/1280px-Baiheliang_Underwater_Museum.JPG",
+    "photo fails: n_the_Yangtze_River_for_the_Baiheliang_Underwater_Museum.JPG",
+    "photo fails: %28153905%29.jpg/1280px-20250522_Baiheliang_%28153905%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Baiheliang_Underwater_Museum.JPG/1280px-Baiheliang_Underwater_Museum.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Escalator_shafts_in_the_Yangtze_River_for_the_Baiheliang_Underwater_Museum.JPG/1280px-Escalator_shafts_in_the_Yangtze_River_for_the_Baiheliang_Underwater_Museum.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/20250522_Baiheliang_%28153905%29.jpg/1280px-20250522_Baiheliang_%28153905%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/463406152": 200,
+    "https://govt.chinadaily.com.cn/s/202108/11/WS6113776a498e6a12c120446d/the-underwater-museum-of-white-crane-ridge.html": 200
+   }
+  },
+  "only-chongqing-48": {
+   "problems": [
+    "photo fails: 017-09-23_01.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_01.jpg",
+    "photo fails: 017-09-23_07.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_07.jpg",
+    "photo fails: 017-09-23_17.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_17.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Diaoyu_Fortress%2C_2017-09-23_01.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Diaoyu_Fortress%2C_2017-09-23_07.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_07.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Diaoyu_Fortress%2C_2017-09-23_17.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_17.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wikidata.org/wiki/Q195821": 200,
+    "https://www.islamichinatravel.com/?p=14376": 200
+   }
+  },
+  "only-chongqing-49": {
+   "problems": [
+    "coordinates 82 km out (fine only for a day trip)",
+    "1 photos",
+    "photo fails: g/1280px-Zhongshan_Ancient_Town%2C_Jiangjin%2C_Chongqing.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Zhongshan_Ancient_Town%2C_Jiangjin%2C_Chongqing.jpg/1280px-Zhongshan_Ancient_Town%2C_Jiangjin%2C_Chongqing.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://chinatripedia.com/?p=12900": 200,
+    "https://www.openstreetmap.org/node/5941154376": 200
+   }
+  },
+  "only-chongqing-50": {
+   "problems": [
+    "coordinates 332 km out (fine only for a day trip)",
+    "photo fails: /wikipedia/commons/thumb/7/78/Kuimen1.jpg/1280px-Kuimen1.jpg",
+    "photo fails: rg/wikipedia/commons/thumb/c/cc/Kuimen.jpg/1280px-Kuimen.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kuimen1.jpg/1280px-Kuimen1.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/3025/3053117073_bfe2a09c70_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Kuimen.jpg/1280px-Kuimen.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/347498410": 200
+   }
+  }
+ }
+}

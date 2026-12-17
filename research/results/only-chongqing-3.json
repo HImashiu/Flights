@@ -1,0 +1,1483 @@
+[
+ {
+  "id": "only-chongqing-35",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nature & views",
+  "name": "Chaotianmen confluence",
+  "name_local": "朝天门广场 两江交汇",
+  "why": "Point where the green Jialing meets the brown Yangtze in a visible line.",
+  "tip": "Colour contrast is weaker in July floods; best Oct-Apr.",
+  "status": "open",
+  "status_note": "Open public square, listed as open all day; no closed day. Visible all your days (Wed-Sun).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Chaotianmen Square, Chaotianmen Subdistrict, Yuzhong District, Chongqing 400013",
+   "address_local": "重庆市渝中区朝天门街道 朝天门广场",
+   "lat": 29.569696,
+   "lng": 106.584078,
+   "datum": "WGS-84",
+   "nearest_station": "Chaotianmen (Line 1), Exit 1, about 150 m north to the square (per a travel guide)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.569696,106.584078",
+   "amap_url": "https://uri.amap.com/marker?position=106.587764,29.566807&name=Chaotianmen%20Square&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/230583762"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to enter (open public square)",
+   "source_url": "https://chinatripedia.com/?p=9953",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open all day (travel guides; no official hours found)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chaotianmen / Yuzhong peninsula tip",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 45,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Green Jialing meets brown Yangtze in a line, at the city tip",
+  "sources": [
+   "https://chinatripedia.com/?p=9953",
+   "https://en.wikipedia.org/wiki/Chaotianmen_station",
+   "https://www.openstreetmap.org/way/230583762",
+   "https://www.wikidata.org/wiki/Q11092528"
+  ],
+  "missing": [
+   "best_time: no source on the colour contrast by season; the tip (weaker in July floods) is unverified",
+   "hours: only travel-guide \"all day\"; no official source"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/The_junction_of_Yangtze_River_and_Jialing_River.jpg/1280px-The_junction_of_Yangtze_River_and_Jialing_River.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:The_junction_of_Yangtze_River_and_Jialing_River.jpg",
+    "author": "Tauno Tõhk / 陶诺",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Jialing River (clear) meeting the Yangtze at Chaotianmen",
+    "view": "main",
+    "width": 1600,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Chongqing_-_View_01.jpg/1280px-Chongqing_-_View_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_-_View_01.jpg",
+    "author": "Ecelan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "View from Chaotianmen over the Jialing River and skyline",
+    "view": "inside",
+    "width": 7840,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Chaotianmen_nightview_20240721.jpg/1280px-Chaotianmen_nightview_20240721.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chaotianmen_nightview_20240721.jpg",
+    "author": "HoweyYuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Chaotianmen at night",
+    "view": "detail",
+    "width": 12032,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-36",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nature & views",
+  "name": "Yikeshu viewing deck",
+  "name_local": "南山一棵树观景台",
+  "why": "Classic night panorama of the whole peninsula lit up between two rivers.",
+  "tip": "Small entry fee; taxi up after 8pm when it's cooler.",
+  "status": "open",
+  "status_note": "Open daily 09:00-22:30, last entry 22:00; no closed day. Night panorama fits any evening Wed-Sun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Yikeshu (One Tree) Viewing Platform, Nanshan, Changshengqiao, Nan'an District, Chongqing 400065",
+   "address_local": "重庆市南岸区南山 一棵树观景台",
+   "lat": 29.547948,
+   "lng": 106.598835,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.547948,106.598835",
+   "amap_url": "https://uri.amap.com/marker?position=106.602523,29.545047&name=Yikeshu%20Viewing%20Platform&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/249650423"
+  },
+  "price": {
+   "min": 15,
+   "max": 15,
+   "currency": "CNY",
+   "unit": "per adult, 1-day admission",
+   "usd_approx": "2.2",
+   "cop_approx": "7,900",
+   "fx_date": "2026-12-16",
+   "covers": "1-day admission (adult); half price 60-64 and students, free under 1.3 m or 65+",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/nanshan-one-tree-observation-deck-tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 09:00-22:30 (last entry 22:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Optional: official WeChat mini-program or Trip.com; not required per the ticket page",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nanshan / Nan'an",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "Classic night panorama of the whole lit peninsula from Nanshan",
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/nanshan-one-tree-observation-deck-tickets/",
+   "https://www.openstreetmap.org/way/249650423"
+  ],
+  "missing": [
+   "nearest_station: none found; no metro source",
+   "address_local: OSM gives the area only (Nanshan, Changshengqiao), no street number",
+   "Trip.com listing showed 14.5; an older guide said 30: official 15 used",
+   "photos: only 0 usable open-licence photo(s) found"
+  ],
+  "photos": []
+ },
+ {
+  "id": "only-chongqing-37",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nature & views",
+  "name": "Dongshuimen Bridge walk",
+  "name_local": "东水门长江大桥",
+  "why": "Walk the bridge's pedestrian lane for head-on views of Hongyadong and the skyline.",
+  "tip": "Free; go at blue hour; pair with Hongyadong after.",
+  "status": "open",
+  "status_note": "Road bridge with two pedestrian walkways (about 3 m wide each, per Structurae); no closed day. Open all your days.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dongshuimen Yangtze River Bridge, linking Yuzhong District (north) and Nan'an District (south), Chongqing",
+   "address_local": "重庆市渝中区-南岸区 东水门长江大桥",
+   "lat": 29.561872,
+   "lng": 106.582755,
+   "datum": "WGS-84",
+   "nearest_station": "Xiaoshizi (Lines 1 and 6), then about 10 min on foot to the promenade (per a travel guide); not confirmed for the bridge head",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.561872,106.582755",
+   "amap_url": "https://uri.amap.com/marker?position=106.586441,29.558981&name=Dongshuimen%20Bridge&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/804790927"
+  },
+  "price": null,
+  "hours": "bridge walkways open all day (no official hours found)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dongshuimen / Yuzhong riverside",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 45,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 3,
+  "one_liner": "Walk the bridge for head-on views of the lit riverbanks",
+  "sources": [
+   "https://structurae.net/en/structures/dongshuimen-bridge",
+   "https://www.ichongqing.info/?p=159917",
+   "https://www.openstreetmap.org/way/804790927"
+  ],
+  "missing": [
+   "price: no source states a fee or says free; walkway of a public road bridge",
+   "views of Hongyadong from the bridge: not confirmed (Hongyadong is about 3 km away by the riverside path)",
+   "nearest_station: only a loose \"10 min from Xiaoshizi\" for the promenade"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Dongshuimen_Bridge_20251028_%281%29.jpg/1280px-Dongshuimen_Bridge_20251028_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Bridge_20251028_(1).jpg",
+    "author": "DvTor8303",
+    "licence": "CC0",
+    "caption": "Dongshuimen Bridge",
+    "view": "main",
+    "width": 4096,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Dongshuimen_Bridge_Chongqing.jpg/1280px-Dongshuimen_Bridge_Chongqing.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Bridge_Chongqing.jpg",
+    "author": "Marym1718",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Dongshuimen Bridge from the riverbank",
+    "view": "inside",
+    "width": 4096,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg/1280px-Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg",
+    "author": "HoweyYuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Bridge with the Huguang Guild Hall in front",
+    "view": "detail",
+    "width": 8400,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-38",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nature & views",
+  "name": "Jinfo Mountain",
+  "name_local": "金佛山(北坡)",
+  "why": "Karst plateau around 2,000 m in the South China Karst World Heritage site.",
+  "tip": "Escape the heat; cable car up; ~3 h from the city.",
+  "status": "open",
+  "status_note": "Open daily; weekdays 08:30-17:00, weekends 08:00-17:30 (last admission earlier). About 2 h by coach from the city, so a full day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Jinfo Mountain (North Slope scenic area), Nanchuan District, Chongqing",
+   "address_local": "重庆市南川区 金佛山风景名胜区(北坡)",
+   "lat": 29.034432,
+   "lng": 107.192686,
+   "datum": "WGS-84",
+   "nearest_station": "None (no rail): coach from Nanping, Caiyuanba or Longtousi station to Nanchuan bus station, then shuttle",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.034432,107.192686",
+   "amap_url": "https://uri.amap.com/marker?position=107.19703,29.031453&name=Jinfo%20Mountain&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/3929901978"
+  },
+  "price": {
+   "min": 140,
+   "max": 170,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "20.9–25.3",
+   "cop_approx": "73,500–89,200",
+   "fx_date": "2026-12-16",
+   "covers": "combined ticket with admission, shuttle bus and cable car: North Entrance 140, West Entrance 170",
+   "source_url": "https://chinatripedia.com/?p=11228",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mon-Fri 08:30-17:00 (last admission 15:30); Sat-Sun 08:00-17:30 (last 16:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets on Trip.com or Klook; not stated as required",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nanchuan (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 480,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 3,
+  "one_liner": "Karst plateau near 2,000 m, cooler than the city in July",
+  "sources": [
+   "https://chinatripedia.com/?p=11228",
+   "https://www.openstreetmap.org/node/3929901978",
+   "https://www.trip.com/travel-guide/attraction/chongqing/jinfo-mountain-north-slope-scenic-area-30767040/"
+  ],
+  "missing": [
+   "price: undated third-party guide, no official 2026 page; Trip.com listing showed other numbers",
+   "coordinates are the summit; entrance and cable car station not located (Trip.com hint coordinates are GCJ-02, not used)",
+   "summer temperature: no source found; \"cooler than the city\" is unverified",
+   "nearest_station: none (no rail)",
+   "address_local: area name only",
+   "photos: only 2 usable open-licence photo(s) found"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Jinfoshan_-_0216.jpg/1280px-Jinfoshan_-_0216.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jinfoshan_-_0216.jpg",
+    "author": "Shallowell",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Jinfoshan karst, South China Karst",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Jinfoshan_-_0177.jpg/1280px-Jinfoshan_-_0177.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jinfoshan_-_0177.jpg",
+    "author": "Shallowell",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Jinfoshan karst",
+    "view": "detail",
+    "width": 3648,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-39",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nature & views",
+  "name": "Xiannu (Fairy) Mountain",
+  "name_local": "仙女山国家森林公园",
+  "why": "High alpine meadows near 2,000 m that stay cool when the city hits 40C.",
+  "tip": "Combine with Wulong bridges; bring a light layer.",
+  "status": "open",
+  "status_note": "Open daily 07:30-17:00. About 3 h by road, or train plus bus, from the city; the park sits at about 1,850-2,030 m.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xiannushan (Fairy Mountain) National Forest Park, Xiannushan Town, Wulong District, Chongqing",
+   "address_local": "重庆市武隆区仙女山镇 仙女山国家森林公园",
+   "lat": 29.430371,
+   "lng": 107.763942,
+   "datum": "WGS-84",
+   "nearest_station": "Wulong railway station (train from Chongqing North about 1.5 h), then bus to the Xiannushan tourist centre (about 1 h)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.430371,107.763942",
+   "amap_url": "https://uri.amap.com/marker?position=107.768368,29.427615&name=Xiannushan&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/12296618"
+  },
+  "price": {
+   "min": 50,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "per adult, 1-day admission",
+   "usd_approx": "7.5",
+   "cop_approx": "26,200",
+   "fx_date": "2026-12-16",
+   "covers": "1-day admission (adult), official channel and Trip.com; Klook 55",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fairy-mountain-national-forest-park-tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 07:30-17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets on official channel or Trip.com; not stated as required",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wulong (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 360,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Alpine meadows near 2,000 m, away from the city heat",
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fairy-mountain-national-forest-park-tickets/",
+   "https://www.openstreetmap.org/relation/12296618",
+   "https://intotravelchina.com/attractions/chongqing-attraction/wulong-fairy-mountain.html"
+  ],
+  "missing": [
+   "a Trip.com guide says 50 peak (May-Oct) and 40 off-season; July is peak so 50",
+   "summer temperature: no source found",
+   "address_local: area name only (no street number)"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/%E6%AD%A6%E9%9A%86_%E4%BB%99%E5%A5%B3%E5%B1%B1%E5%85%A8%E6%99%AF_01.jpg/1280px-%E6%AD%A6%E9%9A%86_%E4%BB%99%E5%A5%B3%E5%B1%B1%E5%85%A8%E6%99%AF_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E9%9A%86_%E4%BB%99%E5%A5%B3%E5%B1%B1%E5%85%A8%E6%99%AF_01.jpg",
+    "author": "Liuxingy",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Panorama of Xiannushan, Wulong",
+    "view": "main",
+    "width": 10240,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg/1280px-%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg",
+    "author": "杨志强Zhiqiang",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Xiannushan meadow and forest",
+    "view": "inside",
+    "width": 3008,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/%E9%87%8D%E5%BA%86%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg/1280px-%E9%87%8D%E5%BA%86%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E6%AD%A6%E9%9A%86%E4%BB%99%E5%A5%B3%E5%B1%B1_-_panoramio.jpg",
+    "author": "杨志强Zhiqiang",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Xiannushan, Wulong",
+    "view": "detail",
+    "width": 3008,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-40",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nightlife",
+  "name": "Hongyadong at night",
+  "name_local": "洪崖洞民俗风貌区",
+  "why": "Stilt-house complex stacked 11 floors up a cliff, lit up like a film set.",
+  "tip": "View from Qiansimen Bridge; arrive by 9pm, very crowded.",
+  "status": "open",
+  "status_note": "Free complex, open about 09:00-23:00; the facade lights up in the evening (about 19:00-20:00, per guides). Very crowded at night.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Hongyadong (Hongya Cave) Folk Custom Scenic Area, No. 88 Binjiang Road, Yuzhong District, Chongqing",
+   "address_local": "重庆市渝中区洪崖洞民俗风貌区",
+   "lat": 29.565074,
+   "lng": 106.575343,
+   "datum": "WGS-84",
+   "nearest_station": "Xiaoshizi (Lines 1 and 6), Exit 6, then about 700 m north along Cangbai Road",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.565074,106.575343",
+   "amap_url": "https://uri.amap.com/marker?position=106.579032,29.56219&name=Hongyadong&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/939578294"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to enter; shops, food and drinks extra",
+   "source_url": "https://chinatripedia.com/?p=9924",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "complex about 09:00-23:00; shops about 10:00-22:00; lights about 19:00-23:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongyadong / Yuzhong",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Stilt-house tower stacked up a cliff, lit gold at night",
+  "sources": [
+   "https://chinatripedia.com/?p=9924",
+   "https://www.trip.com/guide/attraction/hongyadong.html",
+   "https://www.openstreetmap.org/way/939578294",
+   "https://www.wikidata.org/wiki/Q32171478"
+  ],
+  "missing": [
+   "address_local: Chinese street name not verified (English source gives \"No. 88 Binjiang Road\")",
+   "nearest_station: sources name Xiaoshizi; none named a nearer stop",
+   "light-up time: guides disagree (about 19:00 to 20:00 on)",
+   "\"11 floors\": not verified here"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Hongyadong_night_lights_Chongqing.jpg/1280px-Hongyadong_night_lights_Chongqing.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hongyadong_night_lights_Chongqing.jpg",
+    "author": "Lianguanlun",
+    "licence": "CC BY 4.0",
+    "caption": "Hongyadong stilted buildings lit at night",
+    "view": "main",
+    "width": 4128,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg/1280px-202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg",
+    "author": "Jonashtand",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Hongya Cave at night from Qiansimen Bridge",
+    "view": "inside",
+    "width": 3840,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/2023-06-24_Hongya_Cave%2C_Chongqing.jpg/1280px-2023-06-24_Hongya_Cave%2C_Chongqing.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2023-06-24_Hongya_Cave,_Chongqing.jpg",
+    "author": "源義信",
+    "licence": "CC BY 4.0",
+    "caption": "Hongya Cave by day",
+    "view": "detail",
+    "width": 3024,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-41",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nightlife",
+  "name": "Two Rivers night cruise",
+  "name_local": "两江夜游",
+  "why": "Boat loop at the river junction with the neon skyline on both banks.",
+  "tip": "~1 h; book a timed slot; upper deck for photos.",
+  "status": "open",
+  "status_note": "Daily evening departures roughly 19:30-22:00 (operators differ). Any evening Wed-Sun works. Check the pier: Chaotianmen or Hongyadong.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Two Rivers Night Cruise, boarding at Chaotianmen pier or Hongyadong pier, Yuzhong District, Chongqing",
+   "address_local": "重庆市渝中区 两江游 朝天门码头/洪崖洞码头",
+   "lat": 29.569696,
+   "lng": 106.584078,
+   "datum": "WGS-84",
+   "nearest_station": "Chaotianmen (Line 1) for the Chaotianmen pier",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.569696,106.584078",
+   "amap_url": "https://uri.amap.com/marker?position=106.587764,29.566807&name=Two%20Rivers%20Night%20Cruise&coordinate=gaode&callnative=1",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/"
+  },
+  "price": {
+   "min": 128,
+   "max": 138,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "19.1–20.6",
+   "cop_approx": "67,200–72,400",
+   "fx_date": "2026-12-16",
+   "covers": "night cruise ticket (Hongyadong pier): official 138, Trip.com 138, KKday 131, Klook 128; child discounts apply",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "evening departures about 19:30-22:00 (about 60 min)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Timed slot sold on Trip.com, Klook, KKday or at the pier; pick date and ticket type",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chaotianmen / Hongyadong",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "One-hour boat loop under the neon of both riverbanks",
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-two-rivers-night-cruise-tickets/",
+   "https://english.cq.gov.cn/specials/explore/tworivercruise/202607/t20260730_15871678.html",
+   "https://www.klook.com/activity/208846-chongqing-two-rivers-night-cruise/"
+  ],
+  "missing": [
+   "departure times: third-party listings disagree (19:00-22:00; Trip.com 19:50, 20:20, 21:20, 21:50)",
+   "duration: 45-60 min depending on listing",
+   "no official 2026 timetable; booking window not stated",
+   "pier coordinates: Chaotianmen square used, exact berths not located"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Chongqing_-_Chaotianmen.jpg/1280px-Chongqing_-_Chaotianmen.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_-_Chaotianmen.jpg",
+    "author": "Ecelan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Chaotianmen, Chongqing (the boarding area)",
+    "view": "main",
+    "width": 2988,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/7272/6933469314_cd5bfc6f78_b.jpg",
+    "source_page": "https://www.flickr.com/photos/52442953@N05/6933469314",
+    "author": "BohemianTraveler",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Chongqing at night from a boat (Flickr, CC BY-NC-ND)",
+    "view": "inside",
+    "width": 1000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Chongqing_Nightscape.jpg/1280px-Chongqing_Nightscape.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing_Nightscape.jpg",
+    "author": "Jay Huang",
+    "licence": "CC BY 2.0",
+    "caption": "Chongqing night skyline",
+    "view": "detail",
+    "width": 2000,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-42",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nightlife",
+  "name": "Jiujie bar street",
+  "name_local": "九街 (观音桥)",
+  "why": "Chongqing's main clubbing street, busy into the early hours.",
+  "tip": "Weekends liveliest; taxis easy; bars change often.",
+  "status": "open",
+  "status_note": "Nightlife street in the Guanyinqiao business district; a 2026 guide still lists it. Bars change often and hours are venue-specific.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Jiujie (9th Street), Beicheng Tianjie, Guanyinqiao, Jiangbei District, Chongqing",
+   "address_local": "重庆市江北区观音桥 北城天街 九街",
+   "lat": 29.58081,
+   "lng": 106.529857,
+   "datum": "WGS-84",
+   "nearest_station": "Guanyinqiao (Lines 3 and 9), then about 10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.58081,106.529857",
+   "amap_url": "https://uri.amap.com/marker?position=106.533623,29.578018&name=Jiujie&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/20160206"
+  },
+  "price": null,
+  "hours": "bars from evening into the early hours; no fixed hours",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Guanyinqiao / Jiangbei",
+  "best_time": [
+   "night"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 2,
+  "one_liner": "Chongqing's club and bar street in Guanyinqiao",
+  "sources": [
+   "https://www.chinaeducationaltours.com/guide/chongqing-ninth-street.htm",
+   "https://www.ichongqing.info/2022/05/12/night-economy-thrives-on-the-9th-street-chongqings-new-consumption-trends/amp",
+   "https://citiesinsider.com/country/china/chongqing/nightlife/en"
+  ],
+  "missing": [
+   "coordinates: Beicheng Tianjie mall (OSM Apple store node) used as proxy; the exact Jiujie street is not mapped",
+   "price: venue-specific, no entry fee source",
+   "venue hours: none found",
+   "\"weekends liveliest\": not confirmed; Wed-Sun nights may be quieter",
+   "photos: only 0 usable open-licence photo(s) found"
+  ],
+  "photos": []
+ },
+ {
+  "id": "only-chongqing-43",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Nightlife",
+  "name": "Longmenhao old street and Nanbin Road",
+  "name_local": "龙门浩老街 / 南滨路",
+  "why": "Riverside old street and bar strip facing the lit-up Yuzhong peninsula.",
+  "tip": "Grab a riverside drink after 9pm when the heat drops.",
+  "status": "open",
+  "status_note": "Free riverside old street and promenade, open all day; bars and cafes mostly evenings. Best around dusk.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Longmenhao Old Street and Nanbin Road, Nan'an District, Chongqing",
+   "address_local": "重庆市南岸区南滨路 龙门浩老街",
+   "lat": 29.558825,
+   "lng": 106.591205,
+   "datum": "WGS-84",
+   "nearest_station": "Longmenhao (Line 6)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.558825,106.591205",
+   "amap_url": "https://uri.amap.com/marker?position=106.594891,29.555929&name=Longmenhao%20Old%20Street&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1488704546"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to enter; drinks and food extra",
+   "source_url": "https://chinatripedia.com/?p=12965",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "street open all day; restaurants about 10:00-22:00, some bars and cafes later",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nanbin Road / Nan'an",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Old street and riverside bars facing the lit peninsula",
+  "sources": [
+   "https://chinatripedia.com/?p=12965",
+   "https://www.chinaeducationaltours.com/guide/chongqing-nanbin-road.htm",
+   "https://www.openstreetmap.org/way/1488704546"
+  ],
+  "missing": [
+   "bar hours: no official source",
+   "address_local: no street number"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nanbin_Road_Bell_Tower.jpg/1280px-Nanbin_Road_Bell_Tower.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nanbin_Road_Bell_Tower.jpg",
+    "author": "HoweyYuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Nanbin Road, bell tower",
+    "view": "main",
+    "width": 12032,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg/1280px-%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg",
+    "author": "重庆轨交18",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Nanbin Road scenic strip",
+    "view": "inside",
+    "width": 4160,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG/1280px-%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG",
+    "author": "Limingqimonkey",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Yangtze cable car south station at Longmenhao",
+    "view": "detail",
+    "width": 4608,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-44",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Wulong Three Natural Bridges",
+  "name_local": "武隆天生三桥",
+  "why": "Giant karst arches; set of Curse of the Golden Flower and Transformers 4.",
+  "tip": "Add Longshuixia gorge; full day, start early.",
+  "status": "open",
+  "status_note": "Open daily 08:30-16:30, last entry 16:00 (Dec 2026 calendar). About 3 h by road from the city: a full day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tiansheng Three Natural Bridges (Wulong Karst), Xiannushan area, Wulong District, Chongqing",
+   "address_local": "重庆市武隆区 天生三桥 (武隆喀斯特)",
+   "lat": 29.439934,
+   "lng": 107.786329,
+   "datum": "WGS-84",
+   "nearest_station": "Wulong railway station, then bus or taxi; the shuttle and lift run inside the park",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.439934,107.786329",
+   "amap_url": "https://uri.amap.com/marker?position=107.790728,29.437163&name=Three%20Natural%20Bridges&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/21669401"
+  },
+  "price": {
+   "min": 125,
+   "max": 134,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "18.6–20",
+   "cop_approx": "65,600–70,300",
+   "fx_date": "2026-12-16",
+   "covers": "combo ticket with shuttle bus and sightseeing lift: official 125, Trip.com 125, Klook 134; half price for 60-63 and students, free 65+",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 08:30-16:30 (last entry 16:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets on official channel, Trip.com or Klook; not stated as required",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wulong (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 420,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Three giant natural stone arches in a karst gorge",
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/three-natural-bridges-tickets/",
+   "https://www.openstreetmap.org/relation/21669401",
+   "https://chinatripedia.com/three-natural-bridge-wulong-ticket-price-opening-hours-location-and-highlights/comment-page-1"
+  ],
+  "missing": [
+   "film credits (Curse of the Golden Flower, Transformers 4): not checked here",
+   "Longshuixia gorge: separate ticket, not researched",
+   "address_local: no street number"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Wulongtianshengsanqiao.JPG/1280px-Wulongtianshengsanqiao.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Wulongtianshengsanqiao.JPG",
+    "author": "Brookqi",
+    "licence": "Public domain",
+    "caption": "Tiansheng Three Natural Bridges",
+    "view": "main",
+    "width": 1504,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Three_Natural_Bridges_-_Sky_Dragon_Bridge_-_first_arch.JPG/1280px-Three_Natural_Bridges_-_Sky_Dragon_Bridge_-_first_arch.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges_-_Sky_Dragon_Bridge_-_first_arch.JPG",
+    "author": "Gaius Cornelius",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Sky Dragon Bridge, the first of the three",
+    "view": "inside",
+    "width": 3240,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Three_Natural_Bridges_-_Black_Dragon_Bridge.JPG/1280px-Three_Natural_Bridges_-_Black_Dragon_Bridge.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges_-_Black_Dragon_Bridge.JPG",
+    "author": "Gaius Cornelius",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Black Dragon Bridge, the third",
+    "view": "detail",
+    "width": 3240,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-45",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Dazu Rock Carvings",
+  "name_local": "大足石刻 (宝顶山、北山)",
+  "why": "UNESCO-listed Buddhist cliff carvings, mostly Song dynasty, still vivid with paint.",
+  "tip": "Do Baodingshan first; ~1.5-2 h each way; hire an audio guide.",
+  "status": "open",
+  "status_note": "Open daily 08:30-18:00 (government site: 08:30-17:30). No closed day. Baodingshan is the main site; Beishan is a separate hill about 15 km away.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dazu Rock Carvings, Baodingshan Scenic Area, Baoding Town, Dazu District, Chongqing",
+   "address_local": "重庆市大足区宝顶镇 大足石刻 宝顶山",
+   "lat": 29.75437,
+   "lng": 105.794066,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.75437,105.794066",
+   "amap_url": "https://uri.amap.com/marker?position=105.797697,29.75166&name=Dazu%20Baodingshan&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q10949515"
+  },
+  "price": {
+   "min": 100,
+   "max": 120,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "14.9–17.9",
+   "cop_approx": "52,500–63,000",
+   "fx_date": "2026-12-16",
+   "covers": "Baodingshan 100 (official; Trip.com 95, Klook 120); Baodingshan + Beishan combo 120 (official); shuttle sold separately",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/baodingshan-scenic-area-tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 08:30-18:00, last entry about 16:10 (ticket page); government site lists 08:30-17:30",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets on official channel, Trip.com or Klook; not stated as required",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Dazu (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 360,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "UNESCO cliff carvings, still painted, mostly Song dynasty",
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/baodingshan-scenic-area-tickets/",
+   "https://english.cq.gov.cn/aboutchongqing/culture/CulturalHeritage/202606/t20260612_15751040.html",
+   "https://www.wikidata.org/wiki/Q10949515",
+   "https://www.openstreetmap.org/way/739464265"
+  ],
+  "missing": [
+   "nearest_station: not found",
+   "shuttle price: not given by the ticket page",
+   "Beishan coordinates (OSM) 29.714528, 105.707351; the hint coordinates mix both sites and were not used",
+   "audio guide price: not found"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Dazu_rock_carvings_baoding_buddhas.JPG/1280px-Dazu_rock_carvings_baoding_buddhas.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dazu_rock_carvings_baoding_buddhas.JPG",
+    "author": "Truthven",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Baodingshan carved Buddhas",
+    "view": "main",
+    "width": 2032,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dazu_rock_carvings_baoding_18_layers_of_hell.JPG/1280px-Dazu_rock_carvings_baoding_18_layers_of_hell.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dazu_rock_carvings_baoding_18_layers_of_hell.JPG",
+    "author": "Truthven",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Baodingshan: the layers of hell",
+    "view": "inside",
+    "width": 1354,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Dazu_rock_carvings_beishan_1.JPG/1280px-Dazu_rock_carvings_beishan_1.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dazu_rock_carvings_beishan_1.JPG",
+    "author": "Truthven",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Beishan carvings",
+    "view": "detail",
+    "width": 2032,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-46",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Fengdu Ghost City",
+  "name_local": "丰都鬼城 (名山)",
+  "why": "Temple complex devoted to the Chinese afterlife and its underworld trials.",
+  "tip": "Often a cruise stop; ~2 h by road; hot hill climb.",
+  "status": "open",
+  "status_note": "Open daily 08:00-18:00 (ticket page). Usually reached by train about 1.5 h plus a short taxi; a full day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Fengdu Ghost City (Mingshan), Mingshan Subdistrict, Fengdu County, Chongqing",
+   "address_local": "重庆市丰都县名山街道 丰都鬼城",
+   "lat": 29.8895,
+   "lng": 107.722,
+   "datum": "WGS-84",
+   "nearest_station": "Fengdu (high-speed rail from Chongqing about 1.5 h), then taxi about CNY 15 to the gate",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.8895,107.722",
+   "amap_url": "https://uri.amap.com/marker?position=107.726451,29.886848&name=Fengdu%20Ghost%20City&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q5443419"
+  },
+  "price": {
+   "min": 85,
+   "max": 85,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "12.7",
+   "cop_approx": "44,600",
+   "fx_date": "2026-12-16",
+   "covers": "1-day admission; cable car extra 20 one-way or 35 return; students half price",
+   "source_url": "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fengdu-mingshan-scenic-section-tickets/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 08:00-18:00 (varies by season)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Tickets on official channel or ticket platforms; not stated as required",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fengdu (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 300,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Hill of temples about the Chinese afterlife and its trials",
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/fengdu-mingshan-scenic-section-tickets/",
+   "https://www.wikidata.org/wiki/Q5443419",
+   "https://chinatripedia.com/?p=10671"
+  ],
+  "missing": [
+   "hours: guides range 07:30-18:00; the ticket page was used",
+   "\"often a cruise stop\": not checked",
+   "station name: the sources give no exact station"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Gates_of_Hell_at_Fengdu_Ghost_City.JPG/1280px-Gates_of_Hell_at_Fengdu_Ghost_City.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gates_of_Hell_at_Fengdu_Ghost_City.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Gates of Hell at Fengdu Ghost City",
+    "view": "main",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Fengdu_Ghost_City_-_inside.JPG/1280px-Fengdu_Ghost_City_-_inside.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fengdu_Ghost_City_-_inside.JPG",
+    "author": "High Contrast",
+    "licence": "CC BY 3.0 de",
+    "caption": "Inside a hall of Fengdu Ghost City",
+    "view": "inside",
+    "width": 1930,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Large_statue_on_hilltop_at_Fengdu_Ghost_City.JPG/1280px-Large_statue_on_hilltop_at_Fengdu_Ghost_City.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Large_statue_on_hilltop_at_Fengdu_Ghost_City.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Large statue on the hilltop",
+    "view": "detail",
+    "width": 4000,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-47",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Baiheliang Underwater Museum",
+  "name_local": "白鹤梁水下博物馆",
+  "why": "See ancient low-water inscriptions through portholes deep under the Yangtze.",
+  "tip": "Book a day ahead; 9:00-17:00, last entry 16:30.",
+  "status": "open",
+  "status_note": "Closed Mondays; open 09:00-17:00, last admission 16:30. You are in Chongqing Wed-Sun, so no clash.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Baiheliang Underwater Museum, 185 Binjiang Avenue, Chongyi Subdistrict, Fuling District, Chongqing",
+   "address_local": "重庆市涪陵区崇义街道滨江大道185号 白鹤梁水下博物馆",
+   "lat": 29.714711,
+   "lng": 107.387627,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.714711,107.387627",
+   "amap_url": "https://uri.amap.com/marker?position=107.392255,29.712232&name=Baiheliang%20Underwater%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/463406152"
+  },
+  "price": {
+   "min": 50,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "7.5",
+   "cop_approx": "26,200",
+   "fx_date": "2026-12-16",
+   "covers": "general admission",
+   "source_url": "https://govt.chinadaily.com.cn/s/202108/11/WS6113776a498e6a12c120446d/the-underwater-museum-of-white-crane-ridge.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:00, last admission 16:30",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "Trip.com sells tickets; museum phone +86-23-72876888 / 72121211. No source requires booking; the tip says book a day ahead",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fuling (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Walk underwater to Song-era river inscriptions via escalators",
+  "sources": [
+   "https://govt.chinadaily.com.cn/s/202108/11/WS6113776a498e6a12c120446d/the-underwater-museum-of-white-crane-ridge.html",
+   "https://en.wikipedia.org/wiki/Baiheliang_Underwater_Museum",
+   "https://www.openstreetmap.org/way/463406152"
+  ],
+  "missing": [
+   "booking: no source says a reservation is required",
+   "nearest_station: not found",
+   "price source is a 2021 government page; 2026 price unchecked",
+   "coordinates: OSM museum 29.7147,107.3876; Wikipedia gives 29.7122,107.3924 (about 450 m apart)"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Baiheliang_Underwater_Museum.JPG/1280px-Baiheliang_Underwater_Museum.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Baiheliang_Underwater_Museum.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Baiheliang Underwater Museum",
+    "view": "main",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Escalator_shafts_in_the_Yangtze_River_for_the_Baiheliang_Underwater_Museum.JPG/1280px-Escalator_shafts_in_the_Yangtze_River_for_the_Baiheliang_Underwater_Museum.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Escalator_shafts_in_the_Yangtze_River_for_the_Baiheliang_Underwater_Museum.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Escalator shafts down to the underwater museum",
+    "view": "inside",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/20250522_Baiheliang_%28153905%29.jpg/1280px-20250522_Baiheliang_%28153905%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20250522_Baiheliang_(153905).jpg",
+    "author": "Yumeto",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Baiheliang museum (2025)",
+    "view": "detail",
+    "width": 4096,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-48",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Diaoyu Fortress",
+  "name_local": "钓鱼城遗址",
+  "why": "Song-era fortress where Mongol Khan Mongke died in the 1259 siege.",
+  "tip": "~1.5 h north; quiet, few foreigners; bring water.",
+  "status": "open",
+  "status_note": "Open daily about 08:30-17:00 per guides (some say to 18:00 Apr-Oct). No closed day found. About 1.5 h north of the city.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Diaoyu Fortress (Diaoyucheng) site, Hechuan District, Chongqing",
+   "address_local": "重庆市合川区 钓鱼城遗址",
+   "lat": 30.0056104,
+   "lng": 106.3104311,
+   "datum": "WGS-84",
+   "nearest_station": "None found; bus route 111 reaches the scenic area from Hechuan (per a guide)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.0056104,106.3104311",
+   "amap_url": "https://uri.amap.com/marker?position=106.314306,30.003016&name=Diaoyu%20Fortress&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q195821"
+  },
+  "price": {
+   "min": 58,
+   "max": 60,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "8.6–8.9",
+   "cop_approx": "30,400–31,500",
+   "fx_date": "2026-12-16",
+   "covers": "entry fee; children under 1.2 m free",
+   "source_url": "https://www.islamichinatravel.com/?p=14376",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 08:30-17:00 (some guides: 08:00-18:00 Apr-Oct, to 17:00 Nov-Mar)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hechuan (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Song hill fortress that held out against the Mongols",
+  "sources": [
+   "https://www.islamichinatravel.com/?p=14376",
+   "https://offpeaktrip.com/en/guide/chongqing/diaoyucheng-fortress",
+   "https://www.wikidata.org/wiki/Q195821"
+  ],
+  "missing": [
+   "price and hours: undated third-party guides, no official page",
+   "Mongke Khan death in 1259: not verified here",
+   "nearest_station: none found",
+   "address_local: area only"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Diaoyu_Fortress%2C_2017-09-23_01.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Diaoyu_Fortress,_2017-09-23_01.jpg",
+    "author": "Siyuwj",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Diaoyu Fortress (2017)",
+    "view": "main",
+    "width": 6016,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Diaoyu_Fortress%2C_2017-09-23_07.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_07.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Diaoyu_Fortress,_2017-09-23_07.jpg",
+    "author": "Siyuwj",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Diaoyu Fortress (2017)",
+    "view": "inside",
+    "width": 5589,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Diaoyu_Fortress%2C_2017-09-23_17.jpg/1280px-Diaoyu_Fortress%2C_2017-09-23_17.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Diaoyu_Fortress,_2017-09-23_17.jpg",
+    "author": "Siyuwj",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Diaoyu Fortress (2017)",
+    "view": "detail",
+    "width": 6016,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-49",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Zhongshan Ancient Town",
+  "name_local": "中山古镇",
+  "why": "Long riverside street of wooden stilt houses on a jade-green creek.",
+  "tip": "Cooler than downtown; eat river fish by the water.",
+  "status": "open",
+  "status_note": "Free, open all day. About 1.5 h by rural bus from Jiangjin (itself well south of the city); a long day trip.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zhongshan Ancient Town, Zhongshan Town, Jiangjin District, Chongqing",
+   "address_local": "重庆市江津区中山镇 中山古镇",
+   "lat": 28.843969,
+   "lng": 106.326622,
+   "datum": "WGS-84",
+   "nearest_station": "None (no rail): bus to Jiangjin passenger centre, then a minibus to the town",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.843969,106.326622",
+   "amap_url": "https://uri.amap.com/marker?position=106.330467,28.840865&name=Zhongshan%20Ancient%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/5941154376"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to enter; food, boat and shops extra",
+   "source_url": "https://chinatripedia.com/?p=12900",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open 24 hours (travel guide)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jiangjin (day trip)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 3,
+  "one_liner": "Long old riverside street of wooden stilt houses",
+  "sources": [
+   "https://chinatripedia.com/?p=12900",
+   "https://uk.trip.com/travel-guide/chongqing/zhongshan-ancient-town-82091/",
+   "https://www.openstreetmap.org/node/5941154376"
+  ],
+  "missing": [
+   "coordinates: OSM viewpoint near the Baishi bridge; the town runs along a long street",
+   "\"cooler than downtown\" and river fish: not verified",
+   "bus fare about 18 yuan from one guide, unverified",
+   "photos: only 1 usable open-licence photo(s) found"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Zhongshan_Ancient_Town%2C_Jiangjin%2C_Chongqing.jpg/1280px-Zhongshan_Ancient_Town%2C_Jiangjin%2C_Chongqing.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhongshan_Ancient_Town,_Jiangjin,_Chongqing.jpg",
+    "author": "Chen Hualin",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Zhongshan Ancient Town",
+    "view": "main",
+    "width": 2272,
+    "verified_shows_place": null
+   }
+  ]
+ },
+ {
+  "id": "only-chongqing-50",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Day trip",
+  "name": "Three Gorges cruise and Kui Gate",
+  "name_local": "长江三峡游轮 夔门",
+  "why": "Sail the gorges to Kui Gate, the scene on the back of the 10-yuan note.",
+  "tip": "3-4 nights downstream; book months ahead; July is flood season.",
+  "status": "open",
+  "status_note": "Cruises run all year. Chongqing to Yichang is usually 4 days / 3 nights downstream, so it takes most of your 4 nights and ends far from Chengdu: it does not fit this itinerary. July is flood season.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Kuimen (entrance of Qutang Gorge), Baidi, Fengjie County, Chongqing; cruises leave from Chongqing",
+   "address_local": "重庆市奉节县白帝 夔门(瞿塘峡口); 游轮自重庆出发",
+   "lat": 31.038818,
+   "lng": 109.579221,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.038818,109.579221",
+   "amap_url": "https://uri.amap.com/marker?position=109.583927,31.036344&name=Kuimen&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/347498410"
+  },
+  "price": null,
+  "hours": "departure days depend on the operator and ship",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Book with a cruise operator (Yangtze Gold, Victoria, President and others)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yangtze / Three Gorges",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": null,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Multi-day Yangtze cruise to Kuimen, the 10-yuan note view",
+  "sources": [
+   "https://www.asiaodysseytravel.com/yangtze-river-cruise/yangtze-gold-cruises/",
+   "https://www.tourradar.com/t/136948",
+   "https://www.openstreetmap.org/node/347498410"
+  ],
+  "missing": [
+   "price: sources list USD only (about US$412 to US$999 per person for 4-day cruises, by operator), no CNY price",
+   "10-yuan note scene: not confirmed in any source here",
+   "\"book months ahead\": booking lead not stated by operators",
+   "nearest_station: none (river)",
+   "coordinates are Kuimen itself, not the departure pier"
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kuimen1.jpg/1280px-Kuimen1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kuimen1.jpg",
+    "author": "NewSpeaks",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Kuimen, gate of Qutang Gorge, seen from Baidicheng",
+    "view": "main",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/3025/3053117073_bfe2a09c70_b.jpg",
+    "source_page": "https://www.flickr.com/photos/21061651@N08/3053117073",
+    "author": "Ray Devlin",
+    "licence": "CC BY 2.0",
+    "caption": "Cruise boats on the Yangzi at Chongqing (Flickr, CC BY)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Kuimen.jpg/1280px-Kuimen.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kuimen.jpg",
+    "author": "Tomasz Dunn from Lodnon/Durham, UK",
+    "licence": "CC BY 2.0",
+    "caption": "Kuimen",
+    "view": "detail",
+    "width": 3072,
+    "verified_shows_place": null
+   }
+  ]
+ }
+]

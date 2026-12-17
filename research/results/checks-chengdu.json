@@ -1,0 +1,731 @@
+{
+ "only-chengdu-1": {
+  "only-chengdu-01": {
+   "problems": [
+    "photo fails: ch_Base_Eingang.jpg/1280px-Chengdu_Research_Base_Eingang.jpg",
+    "photo fails: a_at_Chengdu_Panda_Base_-_Sichuan,_China_-_16_March_2009.jpg",
+    "photo fails: Panda_Cubs_-_panoramio.jpg/1280px-Panda_Cubs_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Chengdu_Research_Base_Eingang.jpg/1280px-Chengdu_Research_Base_Eingang.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Giant_Panda_at_Chengdu_Panda_Base_-_Sichuan,_China_-_16_March_2009.jpg/1280px-Giant_Panda_at_Chengdu_Panda_Base_-_Sichuan,_China_-_16_March_2009.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Panda_Cubs_-_panoramio.jpg/1280px-Panda_Cubs_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.trip.com/blog/chengdu-panda-base-tickets": 200,
+    "https://www.panda.org.cn/en/service/ticket/": 206
+   }
+  },
+  "only-chengdu-02": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/4168/34640297295_df73ae0373_b.jpg": "ok",
+    "https://live.staticflickr.com/4168/33830516403_18f8db2d26_b.jpg": "ok",
+    "https://live.staticflickr.com/8535/28846404775_cb418d854d_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/412698726": 200,
+    "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dujiangyan-panda-base.htm": 206
+   }
+  },
+  "only-chengdu-03": {
+   "problems": [
+    "photo fails: ntury_Global_Center.jpg/1280px-New_Century_Global_Center.jpg",
+    "photo fails: Global_Center.jpeg/1280px-Hall_of_Chengdu_Global_Center.jpeg",
+    "photo fails: 6/Chengdu_Global_Center.jpg/1280px-Chengdu_Global_Center.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/New_Century_Global_Center.jpg/1280px-New_Century_Global_Center.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Hall_of_Chengdu_Global_Center.jpeg/1280px-Hall_of_Chengdu_Global_Center.jpeg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Chengdu_Global_Center.jpg/1280px-Chengdu_Global_Center.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wikipedia.org/wiki/New_Century_Global_Center": 200
+   }
+  },
+  "only-chengdu-04": {
+   "problems": [
+    "2 photos",
+    "photo fails: Chengdu_Global_Center1.jpg/1280px-Chengdu_Global_Center1.jpg",
+    "photo fails: noramio.jpg/1280px-New_Century_Global_Centre_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Chengdu_Global_Center1.jpg/1280px-Chengdu_Global_Center1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/New_Century_Global_Centre_-_panoramio.jpg/1280px-New_Century_Global_Centre_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dahepiao.com/lvyounews1/20250722522350.html": 200,
+    "https://offpeaktrip.com/en/guide/chengdu/paradise-island-waterpark": 200
+   }
+  },
+  "only-chengdu-05": {
+   "problems": [
+    "photo fails: E6%88%90%E9%83%BD%E7%94%B5%E8%A7%86%E5%A1%94_-_panoramio.jpg",
+    "photo fails: io.jpg/1280px-339%E6%AC%A2%E4%B9%90%E9%A2%82_-_panoramio.jpg",
+    "photo fails: _Chengdu,_Sichuan,_China_-_panoramio_(cropped)_(cropped).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/%E6%88%90%E9%83%BD%E7%94%B5%E8%A7%86%E5%A1%94_-_panoramio.jpg/1280px-%E6%88%90%E9%83%BD%E7%94%B5%E8%A7%86%E5%A1%94_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/339%E6%AC%A2%E4%B9%90%E9%A2%82_-_panoramio.jpg/1280px-339%E6%AC%A2%E4%B9%90%E9%A2%82_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Niushikou,_Jinjiang,_Chengdu,_Sichuan,_China_-_panoramio_(cropped)_(cropped).jpg/1280px-Niushikou,_Jinjiang,_Chengdu,_Sichuan,_China_-_panoramio_(cropped)_(cropped).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1346091164": 200
+   }
+  },
+  "only-chengdu-06": {
+   "problems": [
+    "coordinates 127 km out (fine only for a day trip)",
+    "photo fails: d_Min_River.jpg/1280px-Leshan-Giant-Buddha_and_Min_River.jpg",
+    "photo fails: E6%97%81%E8%BE%B9%E7%9A%84%E6%A2%AF%E9%81%93_-_panoramio.jpg",
+    "photo fails: _(6170331980).jpg/1280px-Leshan,_Big_Buddha_(6170331980).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Leshan-Giant-Buddha_and_Min_River.jpg/1280px-Leshan-Giant-Buddha_and_Min_River.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B%E6%97%81%E8%BE%B9%E7%9A%84%E6%A2%AF%E9%81%93_-_panoramio.jpg/1280px-%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B%E6%97%81%E8%BE%B9%E7%9A%84%E6%A2%AF%E9%81%93_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Leshan,_Big_Buddha_(6170331980).jpg/1280px-Leshan,_Big_Buddha_(6170331980).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://travelchinawith.me/china-travel-blog/leshan-giant-buddha/": 200,
+    "https://www.openstreetmap.org/node/620388": 200
+   }
+  },
+  "only-chengdu-07": {
+   "problems": [
+    "photo fails: /thumb/7/72/Chengdu_Greenway.jpg/1280px-Chengdu_Greenway.jpg",
+    "photo fails: 280px-Dashahe_River_Greenway_-_Chengdu,_China_-_DSC05528.JPG",
+    "photo fails: on_Chengdu_Greenway.jpg/1280px-Heart_on_Chengdu_Greenway.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Chengdu_Greenway.jpg/1280px-Chengdu_Greenway.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dashahe_River_Greenway_-_Chengdu,_China_-_DSC05528.JPG/1280px-Dashahe_River_Greenway_-_Chengdu,_China_-_DSC05528.JPG": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Heart_on_Chengdu_Greenway.jpg/1280px-Heart_on_Chengdu_Greenway.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1297693715": 200
+   }
+  },
+  "only-chengdu-08": {
+   "problems": [
+    "photo fails: 9A%E7%89%A9%E9%A6%86%E8%81%9A%E8%90%BD%E6%AD%A3%E9%97%A8.jpg",
+    "photo fails: 85%E8%89%B2%E5%B9%B4%E4%BB%A3%E9%8F%A1%E9%9D%A2%E9%A4%A8.jpg",
+    "photo fails: museum_fire_truck.jpg/1280px-Jianchuan_museum_fire_truck.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%E5%8D%9A%E7%89%A9%E9%A6%86%E8%81%9A%E8%90%BD%E6%AD%A3%E9%97%A8.jpg/1280px-%E5%8D%9A%E7%89%A9%E9%A6%86%E8%81%9A%E8%90%BD%E6%AD%A3%E9%97%A8.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/%E7%B4%85%E8%89%B2%E5%B9%B4%E4%BB%A3%E9%8F%A1%E9%9D%A2%E9%A4%A8.jpg/1280px-%E7%B4%85%E8%89%B2%E5%B9%B4%E4%BB%A3%E9%8F%A1%E9%9D%A2%E9%A4%A8.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Jianchuan_museum_fire_truck.jpg/1280px-Jianchuan_museum_fire_truck.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.jc-museum.cn/en/": 200,
+    "https://www.jc-museum.cn/en/ticket/": 200
+   }
+  },
+  "only-chengdu-09": {
+   "problems": [
+    "photo fails: nghan.jpg/1280px-A_square_at_Sanxingdui_Museum,_Guanghan.jpg",
+    "photo fails: ze_grand_statue_of_human_figure_in_the_Sanxingdui_Museum.jpg",
+    "photo fails: pg/1280px-20250519_Gold_sceptre_in_the_Sanxingdui_Museum.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/A_square_at_Sanxingdui_Museum,_Guanghan.jpg/1280px-A_square_at_Sanxingdui_Museum,_Guanghan.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/20250519_Bronze_grand_statue_of_human_figure_in_the_Sanxingdui_Museum.jpg/1280px-20250519_Bronze_grand_statue_of_human_figure_in_the_Sanxingdui_Museum.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/20250519_Gold_sceptre_in_the_Sanxingdui_Museum.jpg/1280px-20250519_Gold_sceptre_in_the_Sanxingdui_Museum.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/418286614": 200,
+    "https://chinafortravelers.com/guides/sanxingdui-museum/": 200
+   }
+  },
+  "only-chengdu-10": {
+   "problems": [
+    "photo fails: px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg",
+    "photo fails: /1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio.jpg",
+    "photo fails: 0px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio_(2).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg/1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_Jinsha_Site_2018.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio.jpg/1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio_(2).jpg/1280px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80_-_panoramio_(2).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelchinaguide.com/attraction/sichuan/chengdu/jinsha-site-museum.htm": 206
+   }
+  },
+  "only-chengdu-11": {
+   "problems": [
+    "photo fails: 6%E4%BE%AF%E7%A5%A0-%E6%83%A0%E9%99%B5%E5%B1%B1%E9%97%A8.jpg",
+    "photo fails: A6%E4%BE%AF%E7%A5%A0%E8%AF%B8%E8%91%9B%E4%BA%AE%E6%AE%BF.jpg",
+    "photo fails: 280px-Tomb_of_Liu_Bei,_Temple_of_Marquis_Wu_(9964325825).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/%E6%AD%A6%E4%BE%AF%E7%A5%A0-%E6%83%A0%E9%99%B5%E5%B1%B1%E9%97%A8.jpg/1280px-%E6%AD%A6%E4%BE%AF%E7%A5%A0-%E6%83%A0%E9%99%B5%E5%B1%B1%E9%97%A8.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/%E6%AD%A6%E4%BE%AF%E7%A5%A0%E8%AF%B8%E8%91%9B%E4%BA%AE%E6%AE%BF.jpg/1280px-%E6%AD%A6%E4%BE%AF%E7%A5%A0%E8%AF%B8%E8%91%9B%E4%BA%AE%E6%AE%BF.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Tomb_of_Liu_Bei,_Temple_of_Marquis_Wu_(9964325825).jpg/1280px-Tomb_of_Liu_Bei,_Temple_of_Marquis_Wu_(9964325825).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://en.wuhouci.net.cn/visit-ticket": 200
+   }
+  },
+  "only-chengdu-12": {
+   "problems": [
+    "photo fails: 943).jpg/1280px-Jinli_Street_35208-Chengdu_(49067632943).jpg",
+    "photo fails: 5318713322).jpg/1280px-Jinli_35227-Chengdu_(45318713322).jpg",
+    "photo fails: s_(46042548794).jpg/1280px-Lucky_Wish_Bags_(46042548794).jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Jinli_Street_35208-Chengdu_(49067632943).jpg/1280px-Jinli_Street_35208-Chengdu_(49067632943).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Jinli_35227-Chengdu_(45318713322).jpg/1280px-Jinli_35227-Chengdu_(45318713322).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Lucky_Wish_Bags_(46042548794).jpg/1280px-Lucky_Wish_Bags_(46042548794).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.chinahighlights.com/chengdu/attraction/jinli-old-street.htm": 200,
+    "https://www.openstreetmap.org/way/116428407": 200
+   }
+  },
+  "only-chengdu-13": {
+   "problems": [
+    "photo fails: %90%E9%83%BD_%E5%AF%AC%E7%AA%84%E5%B7%B7_-_panoramio_(2).jpg",
+    "photo fails: at_Kuanzhai_Alleys.jpg/1280px-Arabica_at_Kuanzhai_Alleys.jpg",
+    "photo fails: E5%AE%BD%E5%B7%B7%E5%AD%90%E6%A0%B9%E9%9B%95_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/%E6%88%90%E9%83%BD_%E5%AF%AC%E7%AA%84%E5%B7%B7_-_panoramio_(2).jpg/1280px-%E6%88%90%E9%83%BD_%E5%AF%AC%E7%AA%84%E5%B7%B7_-_panoramio_(2).jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Arabica_at_Kuanzhai_Alleys.jpg/1280px-Arabica_at_Kuanzhai_Alleys.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%E5%AE%BD%E5%B7%B7%E5%AD%90%E6%A0%B9%E9%9B%95_-_panoramio.jpg/1280px-%E5%AE%BD%E5%B7%B7%E5%AD%90%E6%A0%B9%E9%9B%95_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://travelchinaguide.com/attraction/sichuan/chengdu/wide-narrow-alley.htm": 206,
+    "https://www.openstreetmap.org/way/588905842": 200
+   }
+  },
+  "only-chengdu-14": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/2566/4095242538_12acd28abe_b.jpg": "ok",
+    "https://live.staticflickr.com/7476/27214410515_34ca7010cc_b.jpg": "ok",
+    "https://live.staticflickr.com/7532/15885795148_426574d985_b.jpg": "ok"
+   },
+   "links": {
+    "https://chinafortravelers.com/guides/heming-teahouse-chengdu/": 200,
+    "https://www.openstreetmap.org/node/2823785815": 200
+   }
+  },
+  "only-chengdu-15": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/3182/5855398245_dae4702dda_b.jpg": "ok",
+    "https://live.staticflickr.com/2754/5855271417_0a790a8a2a_b.jpg": "ok",
+    "https://live.staticflickr.com/8343/8235095130_d366fdba43_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/103295076": 200,
+    "https://chinafortravelers.com/guides/heming-teahouse-chengdu/": 200
+   }
+  },
+  "only-chengdu-16": {
+   "problems": [
+    "photo fails: BA%E6%B0%91%E5%85%AC%E5%9B%AD%E5%8C%97%E5%A4%A7%E9%97%A8.jpg"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/8319/8039156513_53c6a1f608_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD%E5%8C%97%E5%A4%A7%E9%97%A8.jpg/1280px-%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD%E5%8C%97%E5%A4%A7%E9%97%A8.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/4883/46801136951_16a5c59370_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/103295076": 200
+   }
+  },
+  "only-chengdu-17": {
+   "problems": [
+    "photo fails: amio.jpg/1280px-Chengdu_-_Qintai_Road,_opera_-_panoramio.jpg",
+    "photo fails: era_(45898193155).jpg/1280px-Sichuan_Opera_(45898193155).jpg",
+    "link 404: https://www.openstreetmap.org/way/3064554"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Chengdu_-_Qintai_Road,_opera_-_panoramio.jpg/1280px-Chengdu_-_Qintai_Road,_opera_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/3115/3194321014_37e2d38e14_b.jpg": "ok",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sichuan_Opera_(45898193155).jpg/1280px-Sichuan_Opera_(45898193155).jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dahepiao.com/lvyounews1/20250618517243.html": 200,
+    "https://www.openstreetmap.org/way/3064554": 404
+   }
+  }
+ },
+ "only-chengdu-2": {
+  "only-chengdu-18": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://www.openstreetmap.org/node/2823785815": 200,
+    "https://airial.travel/attractions/china/cheng-du-shi/heming-teahouse-Ad6YmZjW": 200
+   }
+  },
+  "only-chengdu-19": {
+   "problems": [
+    "photo fails: _Teahouse_Entrance.jpg/1280px-Pengzhen_Teahouse_Entrance.jpg",
+    "photo fails: /e/e0/Pengzhen_Teahouse_1.jpg/1280px-Pengzhen_Teahouse_1.jpg",
+    "photo fails: /d/d9/Pengzhen_Teahouse_2.jpg/1280px-Pengzhen_Teahouse_2.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Pengzhen_Teahouse_Entrance.jpg/1280px-Pengzhen_Teahouse_Entrance.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Pengzhen_Teahouse_1.jpg/1280px-Pengzhen_Teahouse_1.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Pengzhen_Teahouse_2.jpg/1280px-Pengzhen_Teahouse_2.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://museumofwander.com/chinese-tea-house-chengdu/": 200,
+    "https://cbgc.scol.com.cn/news/5242458": 200
+   }
+  },
+  "only-chengdu-20": {
+   "problems": [
+    "photo fails: px-Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg",
+    "photo fails: at_hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05111.jpg",
+    "photo fails: ommons/1/14/Offering_burning_at_Wenshu_temple%2C_Chengdu.jpg",
+    "link 202: https://cd.bendibao.com/tour/2026821/212764.shtm"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg/1280px-Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Great_hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05111.jpg/1280px-Great_hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05111.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/1/14/Offering_burning_at_Wenshu_temple%2C_Chengdu.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://cd.bendibao.com/tour/2026821/212764.shtm": 202
+   }
+  },
+  "only-chengdu-21": {
+   "problems": [
+    "photo fails: hatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04953.jpg",
+    "photo fails: hatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04919.jpg",
+    "photo fails: org/wikipedia/commons/5/5a/Du_Fu_Thatched_Cottage_Garden.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Cottage_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04953.jpg/1280px-Cottage_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04953.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Gongbu_Shrine_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04919.jpg/1280px-Gongbu_Shrine_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04919.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/5/5a/Du_Fu_Thatched_Cottage_Garden.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dufu.htm": 206,
+    "https://www.dahepiao.com/lvyounews1/20250412509359.html": 200
+   }
+  },
+  "only-chengdu-22": {
+   "problems": [
+    "1 photos"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/2717/5805932472_be795df124_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.sichuantravelguide.com/chengdu/attractions/tibetan-quarter.html": 200,
+    "https://www.openstreetmap.org/way/28620961": 200
+   }
+  },
+  "only-chengdu-23": {
+   "problems": [
+    "photo fails: _55457207646.jpg/1280px-Shujingfang_Museum_-_55457207646.jpg",
+    "photo fails: _55457374669.jpg/1280px-Shujingfang_Museum_-_55457374669.jpg",
+    "photo fails: _55457210336.jpg/1280px-Shujingfang_Museum_-_55457210336.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Shujingfang_Museum_-_55457207646.jpg/1280px-Shujingfang_Museum_-_55457207646.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Shujingfang_Museum_-_55457374669.jpg/1280px-Shujingfang_Museum_-_55457374669.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Shujingfang_Museum_-_55457210336.jpg/1280px-Shujingfang_Museum_-_55457210336.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1356175214": 200,
+    "https://chinatripedia.com/?p=5986": 200
+   }
+  },
+  "only-chengdu-24": {
+   "problems": [
+    "1 photos",
+    "photo fails: .wikimedia.org/wikipedia/commons/7/75/Pixian_Doubanjiang.png"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/7/75/Pixian_Doubanjiang.png": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/1046859197": 200,
+    "https://www.travelchinaguide.com/cityguides/sichuan/cuisine-museum.htm": 206
+   }
+  },
+  "only-chengdu-25": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/1440/1482960943_3045589271_b.jpg": "ok",
+    "https://live.staticflickr.com/2106/2268560276_ef078caa43_b.jpg": "ok",
+    "https://live.staticflickr.com/3450/3881397682_c9b3a15c45_b.jpg": "ok"
+   },
+   "links": {
+    "https://www.sina.cn/news/article/niknrqz0014965.html": 200,
+    "https://www.openstreetmap.org/node/7553504087": 200
+   }
+  },
+  "only-chengdu-26": {
+   "problems": [
+    "2 photos"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/8171/8050230572_8973b7097b_b.jpg": "ok",
+    "https://live.staticflickr.com/5532/9205255880_0d07b199a2_b.jpg": "ok"
+   },
+   "links": {
+    "https://citiesinsider.com/country/china/chengdu/street-food-guide/en": 200
+   }
+  },
+  "only-chengdu-27": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/2501/4124149405_33b298a79b_b.jpg": "ok",
+    "https://live.staticflickr.com/2769/4124925022_23edbd085b_b.jpg": "ok",
+    "https://live.staticflickr.com/2658/4124157623_2cb3b0d6ab_b.jpg": "ok"
+   },
+   "links": {
+    "https://citiesinsider.com/country/china/chengdu/street-food-guide/en": 200
+   }
+  },
+  "only-chengdu-28": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/2452/3769323240_2a34a945c6_b.jpg": "ok",
+    "https://live.staticflickr.com/2307/1648194463_eeae39e966_b.jpg": "ok",
+    "https://live.staticflickr.com/40/118044368_299f8c5051_b.jpg": "ok"
+   },
+   "links": {}
+  },
+  "only-chengdu-29": {
+   "problems": [],
+   "photos": {
+    "https://live.staticflickr.com/65535/33828944708_83e8aee40c_b.jpg": "ok",
+    "https://live.staticflickr.com/7855/46582031165_5e4525c1f2_b.jpg": "ok",
+    "https://live.staticflickr.com/3381/4623720929_367c4e2d89_b.jpg": "ok"
+   },
+   "links": {
+    "https://citiesinsider.com/country/china/chengdu/street-food-guide/en": 200
+   }
+  },
+  "only-chengdu-30": {
+   "problems": [
+    "photo fails: ia/commons/c/c0/Chengdu_Zhong_Dumpling%28Zhong_Jiaozi%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/c/c0/Chengdu_Zhong_Dumpling%28Zhong_Jiaozi%29.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/2696/4469033381_1793f3364d_b.jpg": "ok",
+    "https://live.staticflickr.com/2695/4194525392_d705270ed8_b.jpg": "ok"
+   },
+   "links": {
+    "https://touch.travel.qunar.com/poi/3292644": 200
+   }
+  },
+  "only-chengdu-31": {
+   "problems": [
+    "2 photos"
+   ],
+   "photos": {
+    "https://live.staticflickr.com/2670/4124114853_02ae7ce75a_b.jpg": "ok",
+    "https://live.staticflickr.com/4054/4486089989_82cc8c2168_b.jpg": "ok"
+   },
+   "links": {
+    "https://citiesinsider.com/country/china/chengdu/street-food-guide/en": 200
+   }
+  },
+  "only-chengdu-32": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://citiesinsider.com/country/china/chengdu/street-food-guide/en": 200
+   }
+  },
+  "only-chengdu-33": {
+   "problems": [
+    "2 photos",
+    "photo fails: iao_Beef_Restaurant_at_360_Plaza%2C_Greenland_Metropolis.jpg",
+    "photo fails: _Beef_of_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant.jpg",
+    "link 404: ripbest/recommend/leshan/best-local-restaurants/100900010641"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/20230323_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant_at_360_Plaza%2C_Greenland_Metropolis.jpg/1280px-20230323_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant_at_360_Plaza%2C_Greenland_Metropolis.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/20230323_Qiaojiao_Beef_of_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant.jpg/1280px-20230323_Qiaojiao_Beef_of_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://au.trip.com/toplist/tripbest/recommend/leshan/best-local-restaurants/100900010641": 404
+   }
+  },
+  "only-chengdu-34": {
+   "problems": [
+    "photo fails: .jpg/1280px-IFS_Chengdu_Tower_and_I_AM_HERE_Panda_Statue.jpg",
+    "photo fails: /1280px-I_Am_Here_-_Panda_Art_at_IFS_Building%2C_Chengdu.jpg",
+    "photo fails: d.jpg/1280px-The_panda_at_IFS_Chengdu_from_Hongxing_Road.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/IFS_Chengdu_Tower_and_I_AM_HERE_Panda_Statue.jpg/1280px-IFS_Chengdu_Tower_and_I_AM_HERE_Panda_Statue.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/I_Am_Here_-_Panda_Art_at_IFS_Building%2C_Chengdu.jpg/1280px-I_Am_Here_-_Panda_Art_at_IFS_Building%2C_Chengdu.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/The_panda_at_IFS_Chengdu_from_Hongxing_Road.jpg/1280px-The_panda_at_IFS_Chengdu_from_Hongxing_Road.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://airial.travel/attractions/china/cheng-du-shi/chengdu-ifs-panda-sculpture-x4qu0gZ2": 200,
+    "https://www.wikidata.org/wiki/Q12255787": 200
+   }
+  }
+ },
+ "only-chengdu-3": {
+  "only-chengdu-35": {
+   "problems": [
+    "photo fails: %29.jpg/1280px-Chengdu_Dongjiao_Memory_%2855562889075%29.jpg",
+    "photo fails: ingmeng_Juyuan.jpg/1280px-20250516_CGT48_Xingmeng_Juyuan.jpg",
+    "photo fails: 27/%E4%B8%9C%E9%83%8A%E8%AE%B0%E5%BF%86_%28123423479%29.jpeg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Chengdu_Dongjiao_Memory_%2855562889075%29.jpg/1280px-Chengdu_Dongjiao_Memory_%2855562889075%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/20250516_CGT48_Xingmeng_Juyuan.jpg/1280px-20250516_CGT48_Xingmeng_Juyuan.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/2/27/%E4%B8%9C%E9%83%8A%E8%AE%B0%E5%BF%86_%28123423479%29.jpeg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.nomadotravel.app/en/attractions/dongjiao-memory": 206,
+    "https://www.openstreetmap.org/way/259715485": 200
+   }
+  },
+  "only-chengdu-36": {
+   "problems": [
+    "photo fails: g/1280px-Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg",
+    "photo fails: 12844%29.jpg/1280px-Chengdu_travel_089_%2835354812844%29.jpg",
+    "photo fails: anoramio.jpg/1280px-Restaurant_sobre_el_pont_-_panoramio.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg/1280px-Anshun_Bridge_Jin_River_Chengdu_night_2026_dllu.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Chengdu_travel_089_%2835354812844%29.jpg/1280px-Chengdu_travel_089_%2835354812844%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Restaurant_sobre_el_pont_-_panoramio.jpg/1280px-Restaurant_sobre_el_pont_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/way/115227281": 200
+   }
+  },
+  "only-chengdu-37": {
+   "problems": [
+    "photo fails: n_of_Yulin_West_Road_and_Yulin_North_Road_20241007194803.jpg",
+    "photo fails: 20241007194923.jpg/1280px-Yulin_East_Road_20241007194923.jpg",
+    "photo fails: 0px-15196_%28Route_153%29_at_Yulin_Donglu_20241007195012.jpg",
+    "link 432: .trip.com/restaurant/china/chengdu/detail/LittleBar-93762501"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Intersection_of_Yulin_West_Road_and_Yulin_North_Road_20241007194803.jpg/1280px-Intersection_of_Yulin_West_Road_and_Yulin_North_Road_20241007194803.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Yulin_East_Road_20241007194923.jpg/1280px-Yulin_East_Road_20241007194923.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/15196_%28Route_153%29_at_Yulin_Donglu_20241007195012.jpg/1280px-15196_%28Route_153%29_at_Yulin_Donglu_20241007195012.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wanderinchina.com/zh/destinations/chengdu/activity/nightlife/": 200,
+    "https://ae.trip.com/restaurant/china/chengdu/detail/LittleBar-93762501": 432
+   }
+  },
+  "only-chengdu-38": {
+   "problems": [
+    "photo fails: 0px-Dongmen_Bridge_and_Dongmen_Pier_%2820250404184300%29.jpg",
+    "photo fails: 04184638%29.jpg/1280px-Dongmen_Pier_%2820250404184638%29.jpg",
+    "photo fails: Night_tour_jin_river_6.jpg/1280px-Night_tour_jin_river_6.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Dongmen_Bridge_and_Dongmen_Pier_%2820250404184300%29.jpg/1280px-Dongmen_Bridge_and_Dongmen_Pier_%2820250404184300%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Dongmen_Pier_%2820250404184638%29.jpg/1280px-Dongmen_Pier_%2820250404184638%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Night_tour_jin_river_6.jpg/1280px-Night_tour_jin_river_6.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/node/9062014951": 200,
+    "https://www.dahepiao.com/lvyounews1/20250805524370.html": 200
+   }
+  },
+  "only-chengdu-39": {
+   "problems": [
+    "photo fails: seum.jpg/1280px-Sunset_at_Chengdu_Science_Fiction_Museum.jpg",
+    "photo fails: alcony.jpg/1280px-Chengdu_Science_Fiction_Museum_balcony.jpg",
+    "photo fails: rporating_elements_from_%22The_Three-Body_Problem%22_-_1.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sunset_at_Chengdu_Science_Fiction_Museum.jpg/1280px-Sunset_at_Chengdu_Science_Fiction_Museum.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Chengdu_Science_Fiction_Museum_balcony.jpg/1280px-Chengdu_Science_Fiction_Museum_balcony.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sculptures_incorporating_elements_from_%22The_Three-Body_Problem%22_-_1.jpg/1280px-Sculptures_incorporating_elements_from_%22The_Three-Body_Problem%22_-_1.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.trip.com/moments/poi-chengdu-science-fiction-museum-144562466/": 200,
+    "https://m.thepaper.cn/newsDetail_forward_28448492": 206
+   }
+  },
+  "only-chengdu-40": {
+   "problems": [
+    "photo fails: y_Museum_01.jpg/1280px-Chengdu_Natural_History_Museum_01.jpg",
+    "photo fails: Dinosaur_skeletons_at_the_Chengdu_Natural_History_Museum.jpg",
+    "photo fails: in_Guangxi.jpg/1280px-Fossils_of_Euryspirifer_in_Guangxi.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Chengdu_Natural_History_Museum_01.jpg/1280px-Chengdu_Natural_History_Museum_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Dinosaur_skeletons_at_the_Chengdu_Natural_History_Museum.jpg/1280px-Dinosaur_skeletons_at_the_Chengdu_Natural_History_Museum.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Fossils_of_Euryspirifer_in_Guangxi.jpg/1280px-Fossils_of_Euryspirifer_in_Guangxi.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.wikidata.org/wiki/Q136766716": 200,
+    "https://nz.trip.com/moments/poi-chengdu-natural-history-museum-38381108": 200
+   }
+  },
+  "only-chengdu-41": {
+   "problems": [
+    "photo fails: wikipedia/commons/5/56/Dujiang_Weir_Baopingkou_and_Lidui.jpg",
+    "photo fails: %B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_04.jpg",
+    "photo fails: %B1%9F%E5%A0%B0%E6%96%97%E7%8A%80%E5%8F%B0_2024-05-01_01.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/5/56/Dujiang_Weir_Baopingkou_and_Lidui.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_04.jpg/1280px-%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_04.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%96%97%E7%8A%80%E5%8F%B0_2024-05-01_01.jpg/1280px-%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%96%97%E7%8A%80%E5%8F%B0_2024-05-01_01.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/search?query=Dujiangyan%20Scenic%20Area": 200,
+    "https://www.sina.cn/news/article/nikfxcf0761360.html": 200
+   }
+  },
+  "only-chengdu-42": {
+   "problems": [
+    "photo fails: 30904077%29.jpg/1280px-Mount_Qingcheng_%2854530904077%29.jpg",
+    "photo fails: 74752%29.jpg/1280px-Chengdu_travel_112_%2836023374752%29.jpg",
+    "photo fails: E5%8D%83%E5%B9%B4%E9%93%B6%E6%9D%8F%E6%A0%91_-_panoramio.jpg",
+    "link 404: travel.sina.cn/2026-06-19/detail-inicxkaz9727629.d.html?vt=4"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Mount_Qingcheng_%2854530904077%29.jpg/1280px-Mount_Qingcheng_%2854530904077%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Chengdu_travel_112_%2836023374752%29.jpg/1280px-Chengdu_travel_112_%2836023374752%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/A6_%E9%9D%92%E5%9F%8E%E5%A4%A9%E4%B8%8B%E5%B9%BD_%E9%97%AE%E9%81%93%E9%9D%92%E5%9F%8E%E5%B1%B1_liuzusai_2012_%E4%B8%89%E5%8D%83%E5%B9%B4%E9%93%B6%E6%9D%8F%E6%A0%91_-_panoramio.jpg/1280px-A6_%E9%9D%92%E5%9F%8E%E5%A4%A9%E4%B8%8B%E5%B9%BD_%E9%97%AE%E9%81%93%E9%9D%92%E5%9F%8E%E5%B1%B1_liuzusai_2012_%E4%B8%89%E5%8D%83%E5%B9%B4%E9%93%B6%E6%9D%8F%E6%A0%91_-_panoramio.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://travel.sina.cn/2026-06-19/detail-inicxkaz9727629.d.html?vt=4": 404,
+    "https://www.openstreetmap.org/search?query=Jianfu%20Palace%20Qingcheng": 200
+   }
+  },
+  "only-chengdu-43": {
+   "problems": [
+    "coordinates 135 km out (fine only for a day trip)",
+    "photo fails: px-China_-_Emei_Shan_9_-_misty_mountains_%28135961844%29.jpg",
+    "photo fails: .jpg/1280px-EmeiShan_-_Along_the_climb%2C_in_a_temple_01.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/China_-_Emei_Shan_9_-_misty_mountains_%28135961844%29.jpg/1280px-China_-_Emei_Shan_9_-_misty_mountains_%28135961844%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/EmeiShan_-_Along_the_climb%2C_in_a_temple_01.jpg/1280px-EmeiShan_-_Along_the_climb%2C_in_a_temple_01.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Emei_shan.jinding.Old_Tibetan_macaque.jpg/1280px-Emei_shan.jinding.Old_Tibetan_macaque.jpg": "ok"
+   },
+   "links": {
+    "https://www.sina.cn/news/article/nikzuyf6194193.html": 200,
+    "https://www.openstreetmap.org/search?query=Baoguo%20Temple%20Emeishan": 200
+   }
+  },
+  "only-chengdu-44": {
+   "problems": [
+    "coordinates 158 km out (fine only for a day trip)",
+    "photo fails: 36.jpg/1280px-Zigong_Dinosaur_Museum_2014.04.24_09-09-36.jpg",
+    "photo fails: 280px-Gisement-fossilif%C3%A8re-_du_mus%C3%A9e_de_Zigong.jpg",
+    "photo fails: 910.jpg/1280px-%E5%8A%B3%E6%B0%8F%E7%81%B5%E9%BE%9904910.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Zigong_Dinosaur_Museum_2014.04.24_09-09-36.jpg/1280px-Zigong_Dinosaur_Museum_2014.04.24_09-09-36.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Gisement-fossilif%C3%A8re-_du_mus%C3%A9e_de_Zigong.jpg/1280px-Gisement-fossilif%C3%A8re-_du_mus%C3%A9e_de_Zigong.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/%E5%8A%B3%E6%B0%8F%E7%81%B5%E9%BE%9904910.jpg/1280px-%E5%8A%B3%E6%B0%8F%E7%81%B5%E9%BE%9904910.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/search?query=Zigong%20Dinosaur%20Museum": 200,
+    "https://cbgc.scol.com.cn/news/7783205": 200
+   }
+  },
+  "only-chengdu-45": {
+   "problems": [
+    "photo fails: tern_Festival%2C_Zigong%2C_Sichuan_-_Flickr_-_preetamrai.jpg",
+    "photo fails: g_International_Dinosaur_Lantern_Fair%2CRabbit_light_set.jpg",
+    "photo fails: edia/commons/d/d8/Colored_Lantern_Park_%2831904445137%29.jpg",
+    "link 0: nhuanet.com/20260124/1c1820a013e3454fa1887a09acf09e7d/c.html"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Zigong_Lantern_Festival%2C_Zigong%2C_Sichuan_-_Flickr_-_preetamrai.jpg/1280px-Zigong_Lantern_Festival%2C_Zigong%2C_Sichuan_-_Flickr_-_preetamrai.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/The_29th_Zigong_International_Dinosaur_Lantern_Fair%2CRabbit_light_set.jpg/1280px-The_29th_Zigong_International_Dinosaur_Lantern_Fair%2CRabbit_light_set.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d8/Colored_Lantern_Park_%2831904445137%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.xinhuanet.com/20260124/1c1820a013e3454fa1887a09acf09e7d/c.html": 0
+   }
+  },
+  "only-chengdu-46": {
+   "problems": [
+    "photo fails: t_Town%2C_Tianfu_New_Area_of_Chengdu%2C_Sichuan%2C_China.jpg",
+    "photo fails: t_Town%2C_Tianfu_District_of_Chengdu%2C_Sichuan%2C_China.jpg",
+    "photo fails: wikimedia.org/wikipedia/commons/c/c1/Lane_of_Huanglongxi.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/0/0e/Entrance_of_Huanglongxi_Ancient_Town%2C_Tianfu_New_Area_of_Chengdu%2C_Sichuan%2C_China.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Bridge%2C_Huanglongxi_Ancient_Town%2C_Tianfu_District_of_Chengdu%2C_Sichuan%2C_China.jpg/1280px-Bridge%2C_Huanglongxi_Ancient_Town%2C_Tianfu_District_of_Chengdu%2C_Sichuan%2C_China.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c1/Lane_of_Huanglongxi.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.openstreetmap.org/search?query=Huanglongxi%20Ancient%20Town": 200,
+    "https://i.ifeng.com/c/8wuqb1yWw97": 200
+   }
+  },
+  "only-chengdu-47": {
+   "problems": [
+    "0 photos"
+   ],
+   "photos": {},
+   "links": {
+    "https://offpeaktrip.com/en/guide/chengdu/daoming-bamboo-village": 200,
+    "https://www.openstreetmap.org/search?query=Daoming%20Bamboo%20Art%20Village": 200
+   }
+  },
+  "only-chengdu-48": {
+   "problems": [
+    "coordinates 83 km out (fine only for a day trip)",
+    "photo fails: ns/3/3e/%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1_-_panoramio.jpg",
+    "link 202: https://cd.bendibao.com/tour/2026821/212768.shtm"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/3/3e/%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1_-_panoramio.jpg": "bad: status 429, None, None px",
+    "https://live.staticflickr.com/65535/52726201118_bca120449e_b.jpg": "ok",
+    "https://live.staticflickr.com/65535/52725978439_e4c62d0854_b.jpg": "ok"
+   },
+   "links": {
+    "https://cd.bendibao.com/tour/2026821/212768.shtm": 202,
+    "https://www.openstreetmap.org/search?query=%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA": 200
+   }
+  },
+  "only-chengdu-49": {
+   "problems": [
+    "photo fails: ia/commons/7/7f/Shufengya_Yun_Teahouse_%2845888593475%29.jpg",
+    "photo fails: g/wikipedia/commons/2/21/Sichuan_Opera_%2845898193155%29.jpg",
+    "photo fails: ia/commons/thumb/4/47/Bian_lian_1.jpg/1280px-Bian_lian_1.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/7/7f/Shufengya_Yun_Teahouse_%2845888593475%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Sichuan_Opera_%2845898193155%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Bian_lian_1.jpg/1280px-Bian_lian_1.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://www.dahepiao.com/lvyounews1/20250618517290.html": 200,
+    "https://gs.ctrip.com/html5/you/sight/chengdu104/138459.html": 200
+   }
+  },
+  "only-chengdu-50": {
+   "problems": [
+    "photo fails: 110930%29.jpg/1280px-20250515_Qingyang_Gong_%28110930%29.jpg",
+    "photo fails: E6%B8%85%E6%AE%BF.jpg/1280px-%E4%B8%89%E6%B8%85%E6%AE%BF.jpg",
+    "photo fails: org/wikipedia/commons/c/cc/Bronze_Goat_%2845907607015%29.jpg"
+   ],
+   "photos": {
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/20250515_Qingyang_Gong_%28110930%29.jpg/1280px-20250515_Qingyang_Gong_%28110930%29.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/%E4%B8%89%E6%B8%85%E6%AE%BF.jpg/1280px-%E4%B8%89%E6%B8%85%E6%AE%BF.jpg": "bad: status 429, None, None px",
+    "https://upload.wikimedia.org/wikipedia/commons/c/cc/Bronze_Goat_%2845907607015%29.jpg": "bad: status 429, None, None px"
+   },
+   "links": {
+    "https://touch.travel.qunar.com/comment/23519590": 200,
+    "https://touch.travel.qunar.com/poi/709450": 200
+   }
+  }
+ }
+}

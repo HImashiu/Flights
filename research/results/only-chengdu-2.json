@@ -1,0 +1,1540 @@
+[
+ {
+  "id": "only-chengdu-18",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Long-spout kettle tea performance",
+  "name_local": "长嘴壶茶艺",
+  "why": "Tea masters pour from metre-long kettle spouts in kung-fu style spins",
+  "tip": "Often part of opera shows or Kuanzhai teahouses; ask before filming",
+  "status": "unknown",
+  "status_note": "No single venue runs it all year as a fixed show. Listings tie the long-spout pour to Heming Teahouse (People's Park) tea service and to the evening Shufeng Yayun Sichuan opera show (listed daily 20:00, Culture Park). Opening days for Mon 5 Jul not confirmed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Heming Teahouse, inside People's Park (Renmin Park), Qingyang District, Chengdu (reference venue)",
+   "address_local": "鹤鸣茶社, 人民公园, 青羊区, 成都",
+   "lat": 30.659358,
+   "lng": 104.055848,
+   "datum": "WGS-84",
+   "nearest_station": "People's Park (Line 2) - station not confirmed in a source",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.659358,104.055848",
+   "amap_url": "https://uri.amap.com/marker?position=104.058335,30.656921&name=Heming%20Teahouse&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/2823785815"
+  },
+  "price": {
+   "min": 18,
+   "max": 58,
+   "currency": "CNY",
+   "unit": "per person for tea at Heming Teahouse",
+   "usd_approx": "2.7–8.6",
+   "cop_approx": "9,000–30,000",
+   "fx_date": "2026-12-16",
+   "covers": "Tea (listed as unlimited refills); the long-spout pour is part of tea service, not a separate ticket. Opera-show packages are priced in USD by resellers (about USD 32) and are not included here.",
+   "source_url": "https://airial.travel/attractions/china/cheng-du-shi/heming-teahouse-Ad6YmZjW",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Teahouse: walk in. Shufeng Yayun show: tickets via resellers (Headout/Expedia) or the venue",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "People's Park / Culture Park",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Metre-long spout tea pours, at teahouses and opera shows",
+  "photos": [],
+  "sources": [
+   "https://airial.travel/attractions/china/cheng-du-shi/heming-teahouse-Ad6YmZjW",
+   "https://www.headout.com/opera/shufeng-yayun-sichuan-opera-ticket-with-tea-e-62781/",
+   "https://www.openstreetmap.org/node/2823785815"
+  ],
+  "missing": [
+   "photos: no openly licensed photo of a long-spout kettle pour in Chengdu found (Openverse/Commons searches empty or unrelated)",
+   "hours: no source for Heming Teahouse hours",
+   "location: performance is citywide; Heming Teahouse (OSM) is only a reference venue",
+   "price: only a tea range from a travel-guide page; no official menu"
+  ]
+ },
+ {
+  "id": "only-chengdu-19",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Culture & history",
+  "name": "Pengzhen Guanyin Pavilion old teahouse",
+  "name_local": "彭镇观音阁老茶馆",
+  "why": "Smoky century-old teahouse, given a UNESCO heritage award in 2024, a photographers' favourite",
+  "tip": "Go 6-9am for old-timers; tea ~10 CNY; ~1 h by taxi from centre",
+  "status": "open",
+  "status_note": "Working teahouse; Chinese press describes it opening from about 04:00-05:00. Open on Sun 4, Mon 5 and Tue 6 Jul as far as sources say (no closed day found). Not on the metro: taxi or car.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Guanyin Pavilion Old Teahouse, Mashiba Street near Jiaotong Road Section 3, Pengzhen, Shuangliu District, Chengdu",
+   "address_local": "双流区彭镇马市坝街近交通路三段 观音阁老茶馆",
+   "lat": 30.585699,
+   "lng": 103.869034,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.585699,103.869034",
+   "amap_url": "https://uri.amap.com/marker?position=103.871124,30.582921&name=Guanyin%20Pavilion%20Old%20Teahouse&coordinate=gaode&callnative=1",
+   "source_url": "https://museumofwander.com/chinese-tea-house-chengdu/"
+  },
+  "price": {
+   "min": 1,
+   "max": 10,
+   "currency": "CNY",
+   "unit": "per cup of tea",
+   "usd_approx": "0.1–1.5",
+   "cop_approx": "500–5,000",
+   "fx_date": "2026-12-16",
+   "covers": "Tea. Chinese reports say regulars pay about 1 CNY a cup (unchanged since 2003); the trip tip says about 10 CNY for visitors. Neither is a current menu.",
+   "source_url": "https://cbgc.scol.com.cn/news/5242458",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 05:00-17:00 (mornings busiest; press says doors open 04:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Pengzhen, Shuangliu (about 1 h from centre)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 5,
+  "one_liner": "Smoky century-old teahouse where regulars gather from before dawn",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Pengzhen_Teahouse_Entrance.jpg/1280px-Pengzhen_Teahouse_Entrance.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=93155186",
+    "author": "Danmen2",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance of Pengzhen Teahouse",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Pengzhen_Teahouse_1.jpg/1280px-Pengzhen_Teahouse_1.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=93155184",
+    "author": "Danmen2",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Inside Pengzhen Teahouse (view 1)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Pengzhen_Teahouse_2.jpg/1280px-Pengzhen_Teahouse_2.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=93155185",
+    "author": "Danmen2",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Pengzhen Teahouse (view 2)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://museumofwander.com/chinese-tea-house-chengdu/",
+   "https://cbgc.scol.com.cn/news/5242458",
+   "https://m.thepaper.cn/newsDetail_forward_25012760",
+   "https://www.openstreetmap.org/node/10915856037"
+  ],
+  "missing": [
+   "price: only press reports and a trip tip, no current menu",
+   "booking/closed days: none stated in sources",
+   "UNESCO 2024 award claim in 'why' not checked",
+   "nearest_station: none, no metro in Pengzhen"
+  ]
+ },
+ {
+  "id": "only-chengdu-20",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Culture & history",
+  "name": "Wenshu Monastery",
+  "name_local": "文殊院",
+  "why": "Chengdu's leading Zen monastery, with a busy temple teahouse and vegetarian canteen",
+  "tip": "Free/cheap entry; eat the vegetarian lunch; dress modestly",
+  "status": "open",
+  "status_note": "Free, open daily; no closed day found. Sources differ on hours (08:00-16:30 or 17:00). Fine on Mon 5 Jul.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Wenshu Monastery, No. 66 Wenshuyuan Street, Qingyang District, Chengdu",
+   "address_local": "成都市青羊区文殊院街66号",
+   "lat": 30.6779,
+   "lng": 104.070206,
+   "datum": "WGS-84",
+   "nearest_station": "Wenshu Monastery station (Line 1), about 300 m walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.6779,104.070206",
+   "amap_url": "https://uri.amap.com/marker?position=104.072722,30.675493&name=Wenshu%20Monastery&coordinate=gaode&callnative=1",
+   "source_url": "https://cd.bendibao.com/tour/2026821/212764.shtm"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Free entry (incense not covered by source); vegetarian canteen and teahouse are paid separately and have no price source.",
+   "source_url": "https://cd.bendibao.com/tour/2026821/212764.shtm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 08:00-16:30 (last entry; Ctrip lists 08:00-17:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "no reservation rule found; walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wenshu Monastery / Wenshufang, Qingyang",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Chengdu's main Zen monastery, with a busy teahouse and vegetarian food",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg/1280px-Hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05213.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=51965064",
+    "author": "Daderot",
+    "licence": "CC0 1.0",
+    "caption": "Hall at Wenshu Monastery",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Great_hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05111.jpg/1280px-Great_hall_-_Wenshu_Monastery_-_Chengdu%2C_China_-_DSC05111.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=51962889",
+    "author": "Daderot",
+    "licence": "CC0 1.0",
+    "caption": "Great hall at Wenshu Monastery",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Offering_burning_at_Wenshu_temple%2C_Chengdu.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=836755",
+    "author": "Paul Louis",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Offering burning at Wenshu Temple",
+    "view": "detail",
+    "width": 800,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://cd.bendibao.com/tour/2026821/212764.shtm",
+   "https://gs.ctrip.com/html5/you/sight/Chengdu104/4341.html",
+   "https://www.openstreetmap.org/way/660894418"
+  ],
+  "missing": [
+   "prices for the teahouse and vegetarian lunch: no source",
+   "booking: no reservation rule found",
+   "coordinates: OSM way centre; catalogue hint (30.675,104.073) is about 400 m off"
+  ]
+ },
+ {
+  "id": "only-chengdu-21",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Culture & history",
+  "name": "Du Fu Thatched Cottage",
+  "name_local": "杜甫草堂",
+  "why": "Garden museum on the site where Tang poet Du Fu lived and wrote hundreds of poems",
+  "tip": "Go early when bamboo groves are cool and quiet; allow 2 h",
+  "status": "open",
+  "status_note": "Open daily per listings; no Monday closure found, but official WeChat not checked. Fine on Sun 4, Mon 5, Tue 6 Jul.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Du Fu Thatched Cottage Museum, Caotang Road, Qingyang District, Chengdu (west of the centre)",
+   "address_local": "成都杜甫草堂博物馆, 青羊区草堂路",
+   "lat": 30.662853,
+   "lng": 104.026229,
+   "datum": "WGS-84",
+   "nearest_station": "Du Fu Thatched Cottage station, exit C2, about 400 m walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.662853,104.026229",
+   "amap_url": "https://uri.amap.com/marker?position=104.02863,30.660348&name=Du%20Fu%20Thatched%20Cottage&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dufu.htm"
+  },
+  "price": {
+   "min": 50,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "7.5",
+   "cop_approx": "26,000",
+   "fx_date": "2026-12-16",
+   "covers": "Entry to the garden museum; children under 1.3 m and 6 and under free; concession 25 CNY (2025 ticket-agency page).",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250412509359.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-18:30 (tickets stop 1 h before closing); other listings say 09:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Advance tickets via official WeChat or Trip.com advised at weekends and holidays; foreigners show passport at the ticket office",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Caotang / Qingyang west",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Bamboo-shaded garden museum on the site of poet Du Fu's home",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Cottage_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04953.jpg/1280px-Cottage_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04953.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=51909126",
+    "author": "Daderot",
+    "licence": "CC0 1.0",
+    "caption": "The cottage at Du Fu Thatched Cottage",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Gongbu_Shrine_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04919.jpg/1280px-Gongbu_Shrine_-_Du_Fu_Thatched_Cottage_-_Chengdu%2C_Sichuan%2C_China_-_DSC04919.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=51908653",
+    "author": "Daderot",
+    "licence": "CC0 1.0",
+    "caption": "Gongbu Shrine, Du Fu Thatched Cottage",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Du_Fu_Thatched_Cottage_Garden.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=17440898",
+    "author": "本本一世",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Garden at Du Fu Thatched Cottage",
+    "view": "detail",
+    "width": 800,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/sichuan/chengdu/dufu.htm",
+   "https://www.dahepiao.com/lvyounews1/20250412509359.html",
+   "https://gs.ctrip.com/html5/you/sight/wenchuan3101/4226.html",
+   "https://www.openstreetmap.org/way/299409723"
+  ],
+  "missing": [
+   "street number and official closed days: not found",
+   "hours differ between sources; official site not reached"
+  ]
+ },
+ {
+  "id": "only-chengdu-22",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Culture & history",
+  "name": "Tibetan Quarter",
+  "name_local": "藏族一条街 / 武侯祠横街",
+  "why": "Chengdu's Tibetan district: monks, prayer flags, yak-butter shops and Tibetan cafes",
+  "tip": "Walk from Wuhou Shrine; try yak yogurt and butter tea",
+  "status": "open",
+  "status_note": "A public street, always walkable; shops keep ordinary shop hours. Wuhou Shrine next door is a separate ticketed site and its closed days were not checked.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Wuhouci Heng Street (Tibetan Quarter, 'Little Lhasa'), Wuhou District, Chengdu",
+   "address_local": "武侯区武侯祠横街",
+   "lat": 30.64353,
+   "lng": 104.045195,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.64353,104.045195",
+   "amap_url": "https://uri.amap.com/marker?position=104.047654,30.641064&name=Wuhouci%20Heng%20Street&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/28620961"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "walking the street",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Free to walk; butter tea, yak yoghurt and shop goods paid separately (no price source).",
+   "source_url": "https://www.sichuantravelguide.com/chengdu/attractions/tibetan-quarter.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "street open all day; shops vary",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wuhou Shrine / Jinli",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Chengdu's Tibetan street: prayer flags, yak butter and Tibetan cafes",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/2717/5805932472_be795df124_b.jpg",
+    "source_page": "https://www.flickr.com/photos/39994175@N00/5805932472",
+    "author": "unkle_sam",
+    "licence": "CC BY 2.0",
+    "caption": "Tibetan quarter in Chengdu",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.sichuantravelguide.com/chengdu/attractions/tibetan-quarter.html",
+   "https://www.fodors.com/world/asia/china/sichuan-and-chongqing/review-588578.html",
+   "https://www.openstreetmap.org/way/28620961"
+  ],
+  "missing": [
+   "photos: only 1 openly licensed photo of the quarter found (2 more needed)",
+   "nearest_station: not confirmed in a source",
+   "shop-level hours and prices: none"
+  ]
+ },
+ {
+  "id": "only-chengdu-23",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Shuijingfang baijiu museum",
+  "name_local": "水井坊博物馆",
+  "why": "Still-working baijiu distillery built over excavated ancient workshops, ending in a tasting",
+  "tip": "Guided tours only, check times ahead; ~1 h; go weekday mornings",
+  "status": "open",
+  "status_note": "Open year-round per guides; a Monday closure is not mentioned anywhere but not ruled out (no official page reached). Call 028-84436999 or check the WeChat account before going.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shuijingfang Museum, Shuijing Street (Lane), Jinjiang District, Chengdu",
+   "address_local": "成都市锦江区水井街 水井坊博物馆",
+   "lat": 30.64745,
+   "lng": 104.083435,
+   "datum": "WGS-84",
+   "nearest_station": "East Gate Bridge (Dongmen Daqiao) station, exit B, about 200 m",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.64745,104.083435",
+   "amap_url": "https://uri.amap.com/marker?position=104.085967,30.645043&name=Shuijingfang%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1356175214"
+  },
+  "price": {
+   "min": 50,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "7.5",
+   "cop_approx": "26,000",
+   "fx_date": "2026-12-16",
+   "covers": "Museum entry with the brewing exhibit. Whether the baijiu tasting is included is not stated.",
+   "source_url": "https://chinatripedia.com/?p=5986",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:00 (last entry 17:00); another guide says 09:00-17:30",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "No booking rule found. Tip says guided tours only: confirm tour times",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jinjiang / East Gate",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Ancient baijiu workshop ruins under a working distillery",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Shujingfang_Museum_-_55457207646.jpg/1280px-Shujingfang_Museum_-_55457207646.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=197583504",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 4.0",
+    "caption": "Shuijingfang Museum (view 1)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Shujingfang_Museum_-_55457374669.jpg/1280px-Shujingfang_Museum_-_55457374669.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=197583522",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 4.0",
+    "caption": "Shuijingfang Museum (view 2)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Shujingfang_Museum_-_55457210336.jpg/1280px-Shujingfang_Museum_-_55457210336.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=197583523",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 4.0",
+    "caption": "Shuijingfang Museum (view 3)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://chinatripedia.com/?p=5986",
+   "https://offpeaktrip.com/en/guide/chengdu/shuijingfang-museum",
+   "https://www.openstreetmap.org/way/1356175214"
+  ],
+  "missing": [
+   "closed days: no source (official page not reached)",
+   "booking and tour times: no source",
+   "whether tasting is in the 50 CNY ticket",
+   "photo views (inside/detail) not checked by eye: all three are from one Flickr set titled Shujingfang Museum"
+  ]
+ },
+ {
+  "id": "only-chengdu-24",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Sichuan Cuisine Museum",
+  "name_local": "川菜博物馆",
+  "why": "Hundreds of sun-fermenting vats of Pixian bean paste, the 'soul of Sichuan food', plus cooking",
+  "tip": "Book cooking class ahead (9:00 or 14:00); ~1 h from centre",
+  "status": "open",
+  "status_note": "Open daily 09:00-18:00 per guides; no closed day found. About 33 km northwest, plan a half day. Cooking class bookable via Klook/Headout (9:00 or 14:00 per tip).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Sichuan Cuisine Museum, 8 Ronghua North Lane, Gucheng Town, Pidu District, Chengdu (old Pixian)",
+   "address_local": "成都市郫都区古城镇 川菜博物馆",
+   "lat": 30.897855,
+   "lng": 103.927874,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.897855,103.927874",
+   "amap_url": "https://uri.amap.com/marker?position=103.92998,30.895224&name=Sichuan%20Cuisine%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1046859197"
+  },
+  "price": {
+   "min": 60,
+   "max": 360,
+   "currency": "CNY",
+   "unit": "entry / entry plus cooking class",
+   "usd_approx": "8.9–54",
+   "cop_approx": "31,000–189,000",
+   "fx_date": "2026-12-16",
+   "covers": "60 CNY entry with free tea; 360 CNY with cooking class (reseller listing).",
+   "source_url": "https://www.travelchinaguide.com/cityguides/sichuan/cuisine-museum.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 09:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Cooking class: book ahead via Klook/Headout/reseller; museum entry walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Pidu / Pixian old town",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Museum of Sichuan food with Pixian bean-paste vats and a cooking class",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Pixian_Doubanjiang.png",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=176169635",
+    "author": "Wikipedian-in-Waiting",
+    "licence": "CC0 1.0",
+    "caption": "Pixian doubanjiang, the bean paste the museum is known for",
+    "view": "detail",
+    "width": 1164,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/cityguides/sichuan/cuisine-museum.htm",
+   "https://www.klook.com/activity/111854-a-journey-to-the-mecca-of-sichuan-culinary-art",
+   "https://www.openstreetmap.org/way/1046859197"
+  ],
+  "missing": [
+   "photos: no openly licensed photo of the museum found; 1 related photo only",
+   "nearest_station: no metro; bus 727, P22, P23 or P50 to Gucheng stop",
+   "official hours/closed days: not reached",
+   "street number from a travel-site snippet, not checked on a map"
+  ]
+ },
+ {
+  "id": "only-chengdu-25",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Mapo tofu at Chen Mapo Tofu",
+  "name_local": "陈麻婆豆腐",
+  "why": "Eat mapo tofu at the restaurant named after the Qing-era woman credited with inventing it",
+  "tip": "Order with rice; ask 'wei la' for milder; cheap, no booking needed",
+  "status": "open",
+  "status_note": "Working restaurant chain, several branches. Michelin Bib Gourmand lists the Qinghua Road branch (No. 10-12, 10 Qinghua Road, Qingyang); the coordinate here is the Donghuamen Street branch from OpenStreetMap. Opening hours not found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Chen Mapo Tofu, 51 Donghuamen Street, Qingyang District, Chengdu (Michelin-listed branch: 10 Qinghua Road)",
+   "address_local": "成都市青羊区东华门街51号 陈麻婆豆腐",
+   "lat": 30.666926,
+   "lng": 104.066584,
+   "datum": "WGS-84",
+   "nearest_station": "not confirmed",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.666926,104.066584",
+   "amap_url": "https://uri.amap.com/marker?position=104.069093,30.66451&name=Chen%20Mapo%20Tofu&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/7553504087"
+  },
+  "price": {
+   "min": 35,
+   "max": 71,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "5.2–11",
+   "cop_approx": "18,000–37,000",
+   "fx_date": "2026-12-16",
+   "covers": "Mapo tofu with rice about 35 CNY at the flagship, up to about 71 CNY per person at the Qinghua Road branch (blog averages).",
+   "source_url": "https://www.sina.cn/news/article/niknrqz0014965.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk in; queues at lunch, arrive before 11:00 on weekdays",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qingyang (Qinghua Road / Donghuamen)",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Mapo tofu at the restaurant tied to the dish's Qing-era origin story",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/1440/1482960943_3045589271_b.jpg",
+    "source_page": "https://www.flickr.com/photos/10559879@N00/1482960943",
+    "author": "avlxyz",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Chen's Gold Medal Mapo Tofu, Chengdu",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2106/2268560276_ef078caa43_b.jpg",
+    "source_page": "https://www.flickr.com/photos/10559879@N00/2268560276",
+    "author": "avlxyz",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Mapo tofu (restaurant dish)",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/3450/3881397682_c9b3a15c45_b.jpg",
+    "source_page": "https://www.flickr.com/photos/10559879@N00/3881397682",
+    "author": "avlxyz",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Mapo tofu on rice",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://guide.michelin.com/en/chengdu-municipality/chengdu/restaurant/chen-mapo-tofu-qinghua-road",
+   "https://www.sina.cn/news/article/niknrqz0014965.html",
+   "https://www.openstreetmap.org/node/7553504087"
+  ],
+  "missing": [
+   "hours: no source",
+   "nearest station: not found",
+   "photos 2 and 3 are mapo tofu from other restaurants (Melbourne), only photo 1 is Chen Mapo Tofu in Chengdu",
+   "blog prices only, no menu"
+  ]
+ },
+ {
+  "id": "only-chengdu-26",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Spicy rabbit heads",
+  "name_local": "麻辣兔头",
+  "why": "Crack open a braised rabbit head, a Chengdu beer-snack obsession rarely found elsewhere",
+  "tip": "Wear the plastic gloves; choose wu xiang (five-spice) if mala is too hot",
+  "status": "open",
+  "status_note": "Street food, sold in snack shops and night stalls citywide all week; no single venue or closed day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": {
+   "min": 12,
+   "max": 20,
+   "currency": "CNY",
+   "unit": "per head",
+   "usd_approx": "1.8–3",
+   "cop_approx": "6,000–10,000",
+   "fx_date": "2026-12-16",
+   "covers": "One braised rabbit head; shops ask more in tourist areas.",
+   "source_url": "https://citiesinsider.com/country/china/chengdu/street-food-guide/en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "citywide",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Crack open a spicy braised rabbit head, a Chengdu beer snack",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/8171/8050230572_8973b7097b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/17021538@N00/8050230572",
+    "author": "sinosplice",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Rabbit heads, Chengdu",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/5532/9205255880_0d07b199a2_b.jpg",
+    "source_page": "https://www.flickr.com/photos/10966121@N00/9205255880",
+    "author": "gpparker",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Rabbit head, Chengdu",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://citiesinsider.com/country/china/chengdu/street-food-guide/en"
+  ],
+  "missing": [
+   "photos: only 2 found, both CC BY-NC",
+   "location: citywide, no single venue",
+   "hours: n/a",
+   "price: travel-guide estimate, not a menu"
+  ]
+ },
+ {
+  "id": "only-chengdu-27",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Chuan chuan xiang skewers",
+  "name_local": "串串香",
+  "why": "Pick skewers from the fridge, cook them in a bubbling communal mala broth, pay per stick",
+  "tip": "Count sticks at the end; go late evening, locals eat this past midnight",
+  "status": "open",
+  "status_note": "Citywide restaurants, many open late. No single venue.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": {
+   "min": 0.6,
+   "max": 1.5,
+   "currency": "CNY",
+   "unit": "per skewer (locals' shops)",
+   "usd_approx": "0.1–0.2",
+   "cop_approx": "300–800",
+   "fx_date": "2026-12-16",
+   "covers": "Each skewer from the fridge; tourist-area shops reportedly 2-5 CNY. Typical spend 30-60 CNY per person.",
+   "source_url": "https://citiesinsider.com/country/china/chengdu/street-food-guide/en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "many open until late night",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "citywide",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Pick skewers from a fridge, cook them in a shared spicy pot",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/2501/4124149405_33b298a79b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/44124445521@N01/4124149405",
+    "author": "mulaohu",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Choosing skewers at a Chengdu chuanchuanxiang shop",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2769/4124925022_23edbd085b_b.jpg",
+    "source_page": "https://www.flickr.com/photos/44124445521@N01/4124925022",
+    "author": "mulaohu",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Split spicy and plain pot, chuanchuanxiang Chengdu",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2658/4124157623_2cb3b0d6ab_b.jpg",
+    "source_page": "https://www.flickr.com/photos/44124445521@N01/4124157623",
+    "author": "mulaohu",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "A haul of skewers, Chengdu",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://citiesinsider.com/country/china/chengdu/street-food-guide/en"
+  ],
+  "missing": [
+   "location: citywide",
+   "photos: all from one Flickr user, CC BY-NC-SA",
+   "price: guide estimates only"
+  ]
+ },
+ {
+  "id": "only-chengdu-28",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Sichuan hotpot with brain flower",
+  "name_local": "脑花火锅",
+  "why": "Dip pig brain, tripe and duck intestine into numbing beef-tallow mala broth",
+  "tip": "Ask for a yuanyang (split) pot; drink soy milk or herbal tea to cool",
+  "status": "open",
+  "status_note": "Hotpot restaurants citywide, open daily and into the evening. No single venue.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Popular places queue in the evening; use the restaurant's mini-programme to take a number",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "citywide",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Mala hotpot with pig brain, tripe and duck intestine in a split pot",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/2452/3769323240_2a34a945c6_b.jpg",
+    "source_page": "https://www.flickr.com/photos/67975030@N00/3769323240",
+    "author": "Bernt Rostad",
+    "licence": "CC BY 2.0",
+    "caption": "Sichuan hot pot, Chengdu",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2307/1648194463_eeae39e966_b.jpg",
+    "source_page": "https://www.flickr.com/photos/10559879@N00/1648194463",
+    "author": "avlxyz",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Mala hotpot broth, Chengdu",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/40/118044368_299f8c5051_b.jpg",
+    "source_page": "https://www.flickr.com/photos/93017142@N00/118044368",
+    "author": "drunkenass",
+    "licence": "CC BY-NC-ND 2.0",
+    "caption": "Pig brains for hotpot",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://citiesinsider.com/country/china/chengdu/street-food-guide/en"
+  ],
+  "missing": [
+   "price: no usable per-person source found",
+   "location: citywide",
+   "hours: none",
+   "booking note about mini-programme is general knowledge, not sourced",
+   "photo 3 is CC BY-NC-ND"
+  ]
+ },
+ {
+  "id": "only-chengdu-29",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Mao cai",
+  "name_local": "冒菜",
+  "why": "Chengdu's 'one-person hotpot': pick ingredients, they're boiled and served in spicy broth",
+  "tip": "Cheap solo lunch ~25-40 CNY; point at what you want",
+  "status": "open",
+  "status_note": "Small shops citywide open daily; no single venue.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": {
+   "min": 15,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "per bowl",
+   "usd_approx": "2.2–4.5",
+   "cop_approx": "8,000–16,000",
+   "fx_date": "2026-12-16",
+   "covers": "One bowl of chosen ingredients boiled in spicy broth.",
+   "source_url": "https://citiesinsider.com/country/china/chengdu/street-food-guide/en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "citywide",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "One-person hotpot: pick ingredients, boiled in spicy broth",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/33828944708_83e8aee40c_b.jpg",
+    "source_page": "https://www.flickr.com/photos/59496030@N02/33828944708",
+    "author": "G.A.I.N",
+    "licence": "CC BY 2.0",
+    "caption": "Maocai, Chengdu",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/7855/46582031165_5e4525c1f2_b.jpg",
+    "source_page": "https://www.flickr.com/photos/59496030@N02/46582031165",
+    "author": "G.A.I.N",
+    "licence": "CC BY 2.0",
+    "caption": "Maocai delivery box, Chengdu",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/3381/4623720929_367c4e2d89_b.jpg",
+    "source_page": "https://www.flickr.com/photos/10559879@N00/4623720929",
+    "author": "avlxyz",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Chicken giblet maocai (a Melbourne restaurant)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://citiesinsider.com/country/china/chengdu/street-food-guide/en"
+  ],
+  "missing": [
+   "location: citywide",
+   "price: guide range; the trip tip says 25-40",
+   "photo 3 is from a Melbourne restaurant"
+  ]
+ },
+ {
+  "id": "only-chengdu-30",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Zhong dumplings & Long chaoshou",
+  "name_local": "钟水饺 / 龙抄手",
+  "why": "Sweet-spicy Zhong shuijiao and Long chaoshou wontons, long-running Chengdu snack names",
+  "tip": "Order a snack set to taste several small Chengdu xiaochi at once",
+  "status": "open",
+  "status_note": "Both are restaurant chains with several Chengdu branches. Location here is Long Chaoshou's Chunxi flagship (OSM: 61 Liansheng Lane; Chinese press lists 63 Chengshou Street). Hours not found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Long Chaoshou flagship, Chengshou Street (OSM: 61 Liansheng Lane), Chunxi Road area, Jinjiang District, Chengdu",
+   "address_local": "龙抄手(春熙路总店) 城守街63号",
+   "lat": 30.656833,
+   "lng": 104.0755,
+   "datum": "WGS-84",
+   "nearest_station": "Chunxi Road station (Lines 2 and 3)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.656833,104.0755",
+   "amap_url": "https://uri.amap.com/marker?position=104.078023,30.654423&name=Long%20Chaoshou&coordinate=gaode&callnative=1",
+   "source_url": "https://touch.travel.qunar.com/poi/3292644"
+  },
+  "price": {
+   "min": 10,
+   "max": 31,
+   "currency": "CNY",
+   "unit": "per portion / per person",
+   "usd_approx": "1.5–4.6",
+   "cop_approx": "5,000–16,000",
+   "fx_date": "2026-12-16",
+   "covers": "Zhong dumplings 10 CNY (pork) or 20 CNY (beef) in an undated review; Long chaoshou meal about 29-31 CNY per person.",
+   "source_url": "https://touch.travel.qunar.com/poi/3292644",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chunxi Road",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Two old Chengdu dumpling names: sweet-spicy Zhong, silky Long wontons",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Chengdu_Zhong_Dumpling%28Zhong_Jiaozi%29.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=147728264",
+    "author": "유신예",
+    "licence": "CC0 1.0",
+    "caption": "Zhong dumplings, Chengdu",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2696/4469033381_1793f3364d_b.jpg",
+    "source_page": "https://www.flickr.com/photos/97249369@N00/4469033381",
+    "author": "kattebelletje",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Long chaoshou wontons",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2695/4194525392_d705270ed8_b.jpg",
+    "source_page": "https://www.flickr.com/photos/49048691@N00/4194525392",
+    "author": "Lewi Hirvela",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Chaoshou in hot and sour soup, Chengdu",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://touch.travel.qunar.com/poi/3292644",
+   "https://www.openstreetmap.org/node/5129797721"
+  ],
+  "missing": [
+   "hours: none",
+   "Zhong shuijiao address: not chosen (several branches; OSM lists e.g. Tonghui Gate Rd)",
+   "address mismatch between OSM and press unresolved",
+   "photos 2 and 3 are NC-licensed"
+  ]
+ },
+ {
+  "id": "only-chengdu-31",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Sweet water noodles & fei chang fen",
+  "name_local": "甜水面 / 肥肠粉",
+  "why": "Thick sugary-spicy tian shui mian and sour-spicy pork-intestine glass noodles",
+  "tip": "Breakfast/lunch at small shops; ~10-20 CNY a bowl",
+  "status": "open",
+  "status_note": "Small noodle shops citywide, breakfast and lunch. No single venue.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": {
+   "min": 8,
+   "max": 18,
+   "currency": "CNY",
+   "unit": "per bowl (sweet water noodles)",
+   "usd_approx": "1.2–2.7",
+   "cop_approx": "4,000–9,000",
+   "fx_date": "2026-12-16",
+   "covers": "One bowl of tian shui mian; fei chang fen has no price source.",
+   "source_url": "https://citiesinsider.com/country/china/chengdu/street-food-guide/en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "citywide",
+  "best_time": [
+   "morning",
+   "lunch"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Sugary-spicy thick noodles and sour-spicy pork-intestine noodles",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/2670/4124114853_02ae7ce75a_b.jpg",
+    "source_page": "https://www.flickr.com/photos/44124445521@N01/4124114853",
+    "author": "mulaohu",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Fei chang fen with pig intestine, Chengdu",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/4054/4486089989_82cc8c2168_b.jpg",
+    "source_page": "https://www.flickr.com/photos/97249369@N00/4486089989",
+    "author": "kattebelletje",
+    "licence": "CC BY-NC 2.0",
+    "caption": "Making sweet potato noodles, Chengdu",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://citiesinsider.com/country/china/chengdu/street-food-guide/en"
+  ],
+  "missing": [
+   "photos: none of tian shui mian; only 2 related, both CC BY-NC",
+   "price for fei chang fen: none",
+   "location: citywide"
+  ]
+ },
+ {
+  "id": "only-chengdu-32",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Bing fen ice jelly",
+  "name_local": "冰粉",
+  "why": "Wobbly Sichuan ice jelly in brown sugar syrup: the local fix for July heat and chili burn",
+  "tip": "~5-10 CNY; add hawthorn or glutinous rice balls",
+  "status": "open",
+  "status_note": "Street stalls and dessert shops citywide in summer; no single venue.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": {
+   "min": 10,
+   "max": 18,
+   "currency": "CNY",
+   "unit": "per bowl",
+   "usd_approx": "1.5–2.7",
+   "cop_approx": "5,000–9,000",
+   "fx_date": "2026-12-16",
+   "covers": "Bowl of ice jelly with toppings (guide); the trip tip says 5-10 CNY at street stalls.",
+   "source_url": "https://citiesinsider.com/country/china/chengdu/street-food-guide/en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "citywide",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 15,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Wobbly ice jelly in brown sugar: the local cure for heat and chilli",
+  "photos": [],
+  "sources": [
+   "https://citiesinsider.com/country/china/chengdu/street-food-guide/en"
+  ],
+  "missing": [
+   "photos: no openly licensed photo of bing fen found",
+   "location: citywide",
+   "price: guide range and the trip tip disagree"
+  ]
+ },
+ {
+  "id": "only-chengdu-33",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Food & drink",
+  "name": "Leshan bobo chicken & Qiaojiao beef",
+  "name_local": "钵钵鸡 / 翘脚牛肉",
+  "why": "Cold skewers soaked in chili oil and offal-rich Qiaojiao beef soup, Leshan's own specialties",
+  "tip": "Eat in Leshan old town after seeing the Buddha",
+  "status": "open",
+  "status_note": "Day trip to Leshan (about 2 h from Chengdu); restaurants open daily. No venue chosen.",
+  "date_conflict": false,
+  "location": {
+   "address_en": null,
+   "address_local": null,
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": {
+   "min": 30,
+   "max": 50,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "4.5–7.5",
+   "cop_approx": "16,000–26,000",
+   "fx_date": "2026-12-16",
+   "covers": "Qiaojiao beef soup meal about 30-50 CNY a head; bobo chicken about 40 per person at one named shop.",
+   "source_url": "https://au.trip.com/toplist/tripbest/recommend/leshan/best-local-restaurants/100900010641",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Leshan old town (day trip)",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Leshan's own cold chilli-oil skewers and offal-rich beef soup",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/20230323_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant_at_360_Plaza%2C_Greenland_Metropolis.jpg/1280px-20230323_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant_at_360_Plaza%2C_Greenland_Metropolis.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=129928216",
+    "author": "Windmemories",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Xiao Si Nu Leshan Qiaojiao Beef restaurant",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/20230323_Qiaojiao_Beef_of_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant.jpg/1280px-20230323_Qiaojiao_Beef_of_Xiao_Si_N%C3%BC_Leshan_Qiaojiao_Beef_Restaurant.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=129928214",
+    "author": "Windmemories",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Qiaojiao beef, Xiao Si Nu Leshan",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://au.trip.com/toplist/tripbest/recommend/leshan/best-local-restaurants/100900010641",
+   "https://chinadiscovery.com/tour-leshan/leshan-food.html"
+  ],
+  "missing": [
+   "location: no venue chosen",
+   "photos: only qiaojiao beef, none of bobo chicken",
+   "hours: none",
+   "price from restaurant-listing snippets"
+  ]
+ },
+ {
+  "id": "only-chengdu-34",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chengdu",
+  "subsection": "Pop culture & quirky",
+  "name": "Panda climbing IFS mall",
+  "name_local": "IFS熊猫 (我在这里)",
+  "why": "Giant panda sculpture 'I Am Here' clambering up the wall of a luxury mall",
+  "tip": "Free; view from the IFS rooftop garden; combine with Taikoo Li",
+  "status": "open",
+  "status_note": "Public sculpture on the outside of IFS (Chengdu International Finance Square), visible at all times per a travel FAQ; no sign it has moved. Rooftop garden hours not checked.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Chengdu IFS (International Finance Square), Hongxing Road section 2 / Chunxi Road, Jinjiang District, Chengdu",
+   "address_local": "成都国际金融中心 (IFS) 熊猫雕塑 锦江区红星路",
+   "lat": 30.657782,
+   "lng": 104.078942,
+   "datum": "WGS-84",
+   "nearest_station": "Chunxi Road station (Lines 2 and 3)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.657782,104.078942",
+   "amap_url": "https://uri.amap.com/marker?position=104.08147,30.655376&name=Chengdu%20IFS%20panda&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q12255787"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "viewing",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "Free to see and photograph from the street (travel-site FAQ).",
+   "source_url": "https://airial.travel/attractions/china/cheng-du-shi/chengdu-ifs-panda-sculpture-x4qu0gZ2",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "visible 24 h from outside",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Chunxi Road / Taikoo Li",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 20,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "A 15 m panda sculpture, 'I Am Here', climbing the mall wall",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/IFS_Chengdu_Tower_and_I_AM_HERE_Panda_Statue.jpg/1280px-IFS_Chengdu_Tower_and_I_AM_HERE_Panda_Statue.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=71392662",
+    "author": "来斤小仓鼠吧, statue created by Lawrence Argent",
+    "licence": "CC BY-SA 4.0",
+    "caption": "IFS Chengdu tower and the I AM HERE panda",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/I_Am_Here_-_Panda_Art_at_IFS_Building%2C_Chengdu.jpg/1280px-I_Am_Here_-_Panda_Art_at_IFS_Building%2C_Chengdu.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=182457203",
+    "author": "Mrsabuydee",
+    "licence": "CC BY 4.0",
+    "caption": "I Am Here panda art at IFS, Chengdu",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/The_panda_at_IFS_Chengdu_from_Hongxing_Road.jpg/1280px-The_panda_at_IFS_Chengdu_from_Hongxing_Road.jpg",
+    "source_page": "https://commons.wikimedia.org/w/index.php?curid=71419112",
+    "author": "David Xuang",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The panda at IFS Chengdu from Hongxing Road",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://airial.travel/attractions/china/cheng-du-shi/chengdu-ifs-panda-sculpture-x4qu0gZ2",
+   "https://www.chinadaily.com.cn/culture/art/2014-03/17/content_17350464.htm",
+   "https://www.wikidata.org/wiki/Q12255787"
+  ],
+  "missing": [
+   "Chunxi Road station not confirmed in a cited source",
+   "rooftop garden hours not checked"
+  ]
+ }
+]

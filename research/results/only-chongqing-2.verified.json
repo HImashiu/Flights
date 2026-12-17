@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "only-chongqing-18",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Suanla fen",
+  "name_local": "酸辣粉",
+  "why": "Hot-and-sour sweet potato glass noodles, the city's signature street snack.",
+  "tip": "About 10 yuan; Bayi Road food street has many stalls.",
+  "status": "open",
+  "status_note": "Everyday street food, no closed days; Bayi Road food street is the usual place to find it (source: Trip.com / guides).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Bayi Road Food Street (Bayi Haochi Jie), near Jiefangbei, Yuzhong District, Chongqing; no exact point verified",
+   "address_local": "重庆市渝中区八一好吃街（解放碑旁）",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "Jiefangbei area: Linjiangmen (Line 2) or Xiaoshizi (Lines 1/6), per the Chongqing government page for Jiefangbei",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://ae.trip.com/moments/poi-bayihaochijie-10561478"
+  },
+  "price": {
+   "min": 7,
+   "max": 22,
+   "currency": "CNY",
+   "unit": "per bowl",
+   "usd_approx": "1.0–3.3",
+   "cop_approx": "3,700–11,500",
+   "fx_date": "2026-12-16",
+   "covers": "one bowl of sweet-potato-noodle suanla fen; about 7-10 at simple stalls, 12-22 with extra meat toppings (guides and reviews, inconsistent)",
+   "source_url": "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "street stalls roughly lunch to late evening; no official hours",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jiefangbei / Bayi Road",
+  "best_time": [
+   "lunch",
+   "evening"
+  ],
+  "duration_min": 20,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Sour-hot sweet-potato noodle bowl, Chongqing's street snack",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Suanlafen.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Suanlafen.jpg",
+    "author": "Ccxk68",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Sichuan-Chongqing style suan la fen (not shot in Chongqing)",
+    "view": "main",
+    "width": 1080,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hot_and_sour_noodles_with_pork_intestines.jpg/1280px-Hot_and_sour_noodles_with_pork_intestines.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hot_and_sour_noodles_with_pork_intestines.jpg",
+    "author": "Jpatokal",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Chengdu-style suan la fen with pork intestines, peanuts and bok choy",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Shengjianbao_and_Suanlafen_at_Yang%27s_Dumpling_Suzhou_Center-20220709.jpg/1280px-Shengjianbao_and_Suanlafen_at_Yang%27s_Dumpling_Suzhou_Center-20220709.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shengjianbao_and_Suanlafen_at_Yang's_Dumpling_Suzhou_Center-20220709.jpg",
+    "author": "Shwangtianyuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Suan la fen next to pan-fried buns (taken in Suzhou)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "shows the Shanghai/Suzhou chain style (thin vermicelli in red soup) beside shengjianbao, which dominate the frame; not the Chongqing dish"
+   }
+  ],
+  "sources": [
+   "https://ae.trip.com/moments/poi-bayihaochijie-10561478",
+   "https://www.eastchinatrip.com/chongqing-traditional-foods-guide/",
+   "https://intotravelchina.com/articles/chongqingtravelguide/1909443436005015553.html",
+   "https://touch.travel.qunar.com/bookElement/5683735/1437199-2"
+  ],
+  "missing": [
+   "coordinates: a dish, not a single venue; no verified stall or Bayi Road point",
+   "photos: no Commons photo of a Chongqing bowl found; all three show the same Sichuan-style dish shot elsewhere",
+   "price: ranges come from guides and reviews, not one official menu",
+   "nearest_station: general Jiefangbei area only",
+   "verifier: price top end (22 CNY) not confirmed by a second source",
+   "verifier: no coordinates (rejected: none to check)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "rejected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Downloaded at 500 px with curl and viewed. The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected. Price: Qunar listing for Haoyoulai Suanla Fen (Jiefangbei branch), Bayi Road Food Street, gives '人均7元' and hours 9:30-22:00, matching the low end; the 22 CNY top end (extra toppings) is only in the researcher's guide. Status: the same Qunar listing shows the stall trading daily. Location: no coordinates (dish, not a venue); left null as found."
+  }
+ },
+ {
+  "id": "only-chongqing-19",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Laziji (chilli chicken)",
+  "name_local": "歌乐山辣子鸡",
+  "why": "Fried chicken bits hidden in a mountain of dried chillies, from Gele Mountain.",
+  "tip": "Pair with a visit to Zhazidong; share a plate, it's huge.",
+  "status": "open",
+  "status_note": "Restaurants on Gele Mountain serve it daily; no closed day. Zhazidong/Baigongguan are closed Mondays but you are there Wed-Sun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Geleshan town (Gele Mountain), Shapingba District, Chongqing; no single verified restaurant",
+   "address_local": "重庆市沙坪坝区歌乐山镇（歌乐山辣子鸡）",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "Ciqikou (Line 1) then bus 210, per Qunar page for the Zhazidong area",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://touch.travel.qunar.com/poi/701935"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in; busy at weekend lunch",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Gele Mountain / Shapingba",
+  "best_time": [
+   "lunch"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Crisp chicken bits buried in dried chillies, from Gele Mountain",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Spicy_chicken_%28La-zi-ji%29.jpg/1280px-Spicy_chicken_%28La-zi-ji%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Spicy_chicken_(La-zi-ji).jpg",
+    "author": "Fumikas Sagisavas",
+    "licence": "CC0",
+    "caption": "Laziji, spicy chicken in chillies",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg/1280px-Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg",
+    "author": "Suginami",
+    "licence": "CC0",
+    "caption": "Laziji at a restaurant, 2025",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "large fried chicken pieces on a plate with only a few chillies; does not show the dish as described (small chicken bits buried in dried chillies) and nothing ties it to Chongqing"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Laziji_at_Beijing_Yibin_Hostel_%2820210625111300%29.jpg/1280px-Laziji_at_Beijing_Yibin_Hostel_%2820210625111300%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Laziji_at_Beijing_Yibin_Hostel_(20210625111300).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "A plate of laziji (taken in Beijing)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://au.trip.com/restaurant/china/chongqing/detail/rest-61345026",
+   "https://touch.travel.qunar.com/poi/701935",
+   "https://allabout.co.jp/gm/gc/459295/"
+  ],
+  "missing": [
+   "coordinates: no verified restaurant or street point",
+   "price: no per-plate price found for Gele Mountain (only a 68 CNY dish at a downtown branch)",
+   "hours: none",
+   "photos: none taken on Gele Mountain; all show the dish elsewhere",
+   "verifier: price still unsourced after search",
+   "verifier: no coordinates (rejected: none to check)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 2 rejected. Status: a second source (All About Japan) names Linzhongle (林中乐) on Gele Mountain serving Geleshan laziji since 1986; no closure found. Price: none found (searched Chinese sources; only packaged snacks); stays null. Location: null as found."
+  }
+ },
+ {
+  "id": "only-chongqing-20",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Mao xue wang",
+  "name_local": "毛血旺",
+  "why": "Spicy offal and duck-blood stew that Ciqikou claims as its birthplace.",
+  "tip": "Order in Ciqikou; share as a group with rice and cold beer.",
+  "status": "open",
+  "status_note": "Served daily in Ciqikou restaurants; no closed day known. Ciqikou's claim to be the birthplace is local lore.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Ciqikou Ancient Town, Ciqikou Zhengjie (main street), Shapingba District, Chongqing (point is the main street; no verified restaurant)",
+   "address_local": "重庆市沙坪坝区磁器口古镇",
+   "lat": 29.582316,
+   "lng": 106.447325,
+   "datum": "WGS-84",
+   "nearest_station": "Ciqikou (Line 1/5/7)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.582316,106.447325",
+   "amap_url": "https://uri.amap.com/marker?position=106.451312,29.57975&name=Ciqikou%20Zhengjie&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/585539548"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ciqikou",
+  "best_time": [
+   "lunch",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Spicy duck-blood and offal stew; Ciqikou says it began here",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Chongqing-style_boiled_blood_curd_%28Mao_Xuewang%29.jpg/1280px-Chongqing-style_boiled_blood_curd_%28Mao_Xuewang%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chongqing-style_boiled_blood_curd_(Mao_Xuewang).jpg",
+    "author": "Fumikas Sagisavas",
+    "licence": "CC0",
+    "caption": "Chongqing-style boiled blood curd (mao xue wang)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Mao_xue_wang.jpg/1280px-Mao_xue_wang.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mao_xue_wang.jpg",
+    "author": "VenusL",
+    "licence": "CC BY-SA 4.0",
+    "caption": "A dish of mao xue wang",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Mao_Xuewang_1.jpg/1280px-Mao_Xuewang_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mao_Xuewang_1.jpg",
+    "author": "Alpha",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Mao xue wang with chilli oil (restaurant in Australia)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "blurry close-up of red chilli oil; the blood curd and offal that identify mao xue wang are not visible, and it was shot in Australia"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mao_xue_wang",
+   "https://www.eastchinatrip.com/chongqing-ciqikou-guide/"
+  ],
+  "missing": [
+   "price: no recent Chongqing price source",
+   "hours: none",
+   "coordinates: area centre only, no restaurant",
+   "photos: not shot in Ciqikou",
+   "origin claim (Ciqikou as birthplace) not independently verified",
+   "verifier: price still unsourced"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected. Location corrected: the old point (29.578238, 106.450666) is the Ciqikou subdistrict office on Guosheng Avenue (OSM reverse), about 560 m south-east of the old town, not a GCJ-02 shift but the wrong feature. Replaced with the OSM footway of Ciqikou Zhengjie (磁器口正街, way 585539548), the old town's main street; reverse of the OSM 'Ciqikou Ancient Town' point (29.58334, 106.446649) confirms the area. Wikidata Q5121327 gives 29.5812, 106.4497 for Ciqikou. Price: none found; stays null. Status: dish served in Ciqikou restaurants (no closure applies)."
+  }
+ },
+ {
+  "id": "only-chongqing-21",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Wanzhou grilled fish",
+  "name_local": "万州烤鱼",
+  "why": "Whole fish grilled then stewed in chilli oil on a tray, a Wanzhou specialty.",
+  "tip": "Order 'mala' or 'garlic' flavour; ~2 people per fish.",
+  "status": "open",
+  "status_note": "Restaurant dish served daily across the city; no closed day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Citywide; no single venue (origin Wanzhou District)",
+   "address_local": "重庆市（万州烤鱼，全市多家）",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://en.wikipedia.org/wiki/Chongqing_cuisine"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Citywide",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Whole grilled fish simmered in chilli oil on a tray",
+  "photos": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chongqing_cuisine"
+  ],
+  "missing": [
+   "photos: no Commons or Openverse photo of Wanzhou grilled fish found",
+   "coordinates: citywide dish, no venue",
+   "price: no source",
+   "hours: none",
+   "nearest_station: n/a"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "No photos to check (none found by the researcher; verifier added none). Location and price null as found, nothing to confirm. Status: a citywide dish, no closure applies."
+  }
+ },
+ {
+  "id": "only-chongqing-22",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Qianjiang chicken offal",
+  "name_local": "黔江鸡杂",
+  "why": "Stir-fried pickled chicken giblets from Qianjiang, a local cult dish.",
+  "tip": "Look for 'Qianjiang jiza' signs; spicy and sour.",
+  "status": "open",
+  "status_note": "Restaurant dish; no closed day. Qianjiang itself is a district far from the city centre; the dish is served in Chongqing restaurants.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Citywide; no single venue (origin Qianjiang District)",
+   "address_local": "重庆市（黔江鸡杂，全市多家）",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E9%BB%94%E6%B1%9F%E5%9B%BD%E5%BA%86%E9%B8%A1%E6%9D%82.jpg"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Citywide",
+  "best_time": [
+   "lunch",
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Chicken giblets stir-fried with pickled chillies, a Qianjiang dish",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/%E9%BB%94%E6%B1%9F%E5%9B%BD%E5%BA%86%E9%B8%A1%E6%9D%82.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%BB%94%E6%B1%9F%E5%9B%BD%E5%BA%86%E9%B8%A1%E6%9D%82.jpg",
+    "author": "Leeinm",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Qianjiang chicken giblets with vegetables and pickled chillies, Qianjiang",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:%E9%BB%94%E6%B1%9F%E5%9B%BD%E5%BA%86%E9%B8%A1%E6%9D%82.jpg"
+  ],
+  "missing": [
+   "photos: only one found (Commons)",
+   "coordinates: citywide dish, no venue",
+   "price: no source",
+   "hours: none"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). Mechanical check: ok. Photo shows chicken giblets with pickled chillies and celery. Only one photo. Location and price null as found."
+  }
+ },
+ {
+  "id": "only-chongqing-23",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Bingfen (ice jelly)",
+  "name_local": "冰粉",
+  "why": "Chilled jelly with brown-sugar syrup, the furnace city's summer cure.",
+  "tip": "3-10 yuan; perfect after hotpot in July heat.",
+  "status": "open",
+  "status_note": "Street dessert sold daily from stalls and shops; no closed day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Citywide stalls and shops; no single venue",
+   "address_local": "重庆市（冰粉，全市多处）",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Citywide",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 15,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 2,
+  "one_liner": "Chilled jelly with brown-sugar syrup for the July heat",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Brown_Sugar_Bing_Fen.jpg/1280px-Brown_Sugar_Bing_Fen.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg",
+    "author": "ZhengZhou",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Brown sugar bing fen",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Bingfen_at_Beijing_Yibin_Hostel_%2820210401113848%29.jpg/1280px-Bingfen_at_Beijing_Yibin_Hostel_%2820210401113848%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bingfen_at_Beijing_Yibin_Hostel_(20210401113848).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "A bowl of bingfen jelly (restaurant in Beijing)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Cheng_Du_Street_Food_Desert.jpg/1280px-Cheng_Du_Street_Food_Desert.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cheng_Du_Street_Food_Desert.jpg",
+    "author": "Evelyncyuzu",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Bingfen at a Chengdu street-food stall",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "a loaded dessert bowl (watermelon, red beans, rice, raisins, mint) where the jelly itself is not visible; file name does not name the dish"
+   }
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg"
+  ],
+  "missing": [
+   "price: the 3-10 yuan in the tip has no source; none found for Chongqing",
+   "coordinates: citywide, no venue",
+   "photos: none shot in Chongqing",
+   "hours: none"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected. Price: searched, no Chongqing per-bowl price found; stays null (the 3-10 yuan in the tip remains unsourced)."
+  }
+ },
+ {
+  "id": "only-chongqing-24",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Food & drink",
+  "name": "Chen Mahua twisted dough",
+  "name_local": "陈麻花",
+  "why": "Crispy fried dough twists in spicy and sweet flavours, Ciqikou's edible souvenir.",
+  "tip": "Many copycats; buy small bags fresh, they travel well.",
+  "status": "open",
+  "status_note": "Shops in Ciqikou open daily; many copycat shops. Listing for Chen Jianping Mahua (Ciqikou Zhengjie 60) gives 08:00-21:00. Not confirmed with the shop.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Ciqikou Zhengjie (old town main street), Shapingba District, Chongqing (point is the main street; Chen Jianping Mahua is listed at 60 Ciqikou Zhengjie, not pinned)",
+   "address_local": "重庆市沙坪坝区磁器口正街（陈麻花）",
+   "lat": 29.582316,
+   "lng": 106.447325,
+   "datum": "WGS-84",
+   "nearest_station": "Ciqikou (Line 1/5/7)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.582316,106.447325",
+   "amap_url": "https://uri.amap.com/marker?position=106.451312,29.57975&name=Ciqikou%20Zhengjie&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/585539548"
+  },
+  "price": {
+   "min": 15,
+   "max": 35,
+   "currency": "CNY",
+   "unit": "per bag",
+   "usd_approx": "2.2–5.2",
+   "cop_approx": "7,900–18,400",
+   "fx_date": "2026-12-16",
+   "covers": "bags by weight or pack; about 15 for a large visitor-reported bag, 15-35 in a 2026 guide",
+   "source_url": "https://citiesinsider.com/country/china/chongqing/chongqing-dessert-guide/en",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00-21:00 (listing for Chen Jianping Mahua, one of several Chen shops)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ciqikou",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 20,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Crisp twisted dough snack, the classic Ciqikou souvenir",
+  "photos": [],
+  "sources": [
+   "https://uk.trip.com/restaurant/china/chongqing/detail/chen-jian-ping-378998",
+   "https://citiesinsider.com/country/china/chongqing/chongqing-dessert-guide/en",
+   "https://www.csair.com/h5/cn/guonei/chongqing/1bgv7c019jrlh.shtml"
+  ],
+  "missing": [
+   "photos: no Commons or Openverse photo of Ciqikou mahua (the Commons '18th Street Mahua' is a Tianjin brand, excluded)",
+   "which shop is the original: sources conflict; unverified",
+   "coordinates: area centre only",
+   "price: guide range, unconfirmed"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "corrected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "No photos to check. Location corrected: the old point (29.578238, 106.450666) is the Ciqikou subdistrict office on Guosheng Avenue (OSM reverse), about 560 m south-east of the old town, not a GCJ-02 shift but the wrong feature. Replaced with the OSM footway of Ciqikou Zhengjie (磁器口正街, way 585539548), the old town's main street; reverse of the OSM 'Ciqikou Ancient Town' point (29.58334, 106.446649) confirms the area. Wikidata Q5121327 gives 29.5812, 106.4497 for Ciqikou. Price: China Southern Airlines travel guide gives about 20 CNY per 500 g, recommended to buy in Ciqikou: inside the 15-35 range. Status: shops listed open daily; not confirmed with a shop."
+  }
+ },
+ {
+  "id": "only-chongqing-25",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Ciqikou Ancient Town",
+  "name_local": "磁器口古镇",
+  "why": "Former porcelain port with Ming and Qing lanes on the Jialing River.",
+  "tip": "Line 1 Ciqikou; go early morning to dodge crowds and heat.",
+  "status": "open",
+  "status_note": "Open all day, free to walk in; some museums and courtyards inside charge. Shops roughly 11:00-21:00. Weekends are crowded; you are there Wed-Sun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Ciqikou Ancient Town, Ciqikou Zhengjie, Shapingba District, Chongqing (point is the main street)",
+   "address_local": "重庆市沙坪坝区磁器口古镇（磁器口正街）",
+   "lat": 29.582316,
+   "lng": 106.447325,
+   "datum": "WGS-84",
+   "nearest_station": "Ciqikou (Line 1, also Lines 5 and 7)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.582316,106.447325",
+   "amap_url": "https://uri.amap.com/marker?position=106.451312,29.57975&name=Ciqikou%20Zhengjie&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/585539548"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "walking in the old town is free; some museums and courtyards charge extra",
+   "source_url": "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912574.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open all day; most shops about 11:00-21:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ciqikou / Shapingba",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Ming-Qing river port lanes, now busy with snack stalls",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Ciqikou_image_14.jpg/1280px-Ciqikou_image_14.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ciqikou_image_14.jpg",
+    "author": "TarnishedPath",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Stepped lane with lanterns in Ciqikou",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%A3%81%E5%99%A8%E5%8F%A3_-_Ciqikou_Old_Town_-_2015.04_-_panoramio.jpg/1280px-%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%A3%81%E5%99%A8%E5%8F%A3_-_Ciqikou_Old_Town_-_2015.04_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%A3%81%E5%99%A8%E5%8F%A3_-_Ciqikou_Old_Town_-_2015.04_-_panoramio.jpg",
+    "author": "rheins",
+    "licence": "CC BY 3.0",
+    "caption": "Ciqikou main street with shops and lanterns, 2015",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912574.html",
+   "https://www.easytourchina.com/scene-v29-ciqikou-ancient-town",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Ciqikou+Chongqing",
+   "https://m.cq.bendibao.com/jingdian/ciqikouguzhen/"
+  ],
+  "missing": [
+   "address: street name varies between sources (1 Cinan Street / Jingnan Street); none official",
+   "'Ming and Qing' dating comes from guides",
+   "photos: only two"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "corrected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Both photos show Ciqikou (stepped lane; main street with lanterns). Location corrected: the old point (29.578238, 106.450666) is the Ciqikou subdistrict office on Guosheng Avenue (OSM reverse), about 560 m south-east of the old town, not a GCJ-02 shift but the wrong feature. Replaced with the OSM footway of Ciqikou Zhengjie (磁器口正街, way 585539548), the old town's main street; reverse of the OSM 'Ciqikou Ancient Town' point (29.58334, 106.446649) confirms the area. Wikidata Q5121327 gives 29.5812, 106.4497 for Ciqikou. Price/status: Chongqing Bendibao says entry free ('免费') and open all day ('24小时开放'). The researcher's english.cq.gov.cn source timed out from here and could not be read."
+  }
+ },
+ {
+  "id": "only-chongqing-26",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Three Gorges Museum",
+  "name_local": "中国三峡博物馆",
+  "why": "Tells the story of the Three Gorges and the towns drowned by the dam.",
+  "tip": "Free with ID/passport booking; closed Mondays; AC haven.",
+  "status": "open",
+  "status_note": "Closed Mondays; you are in Chongqing Wed 30 Jun-Sun 4 Jul, so every day is fine. Free; recent sources say no booking since Oct 2025 (older ones say WeChat booking), so check before you go.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "236 Renmin Road, Yuzhong District, Chongqing (beside the Great Hall of the People, People's Square)",
+   "address_local": "重庆市渝中区人民路236号",
+   "lat": 29.564894,
+   "lng": 106.546558,
+   "datum": "WGS-84",
+   "nearest_station": "Great Hall (Line 10), exit 1",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.564894,106.546558",
+   "amap_url": "https://uri.amap.com/marker?position=106.550285,29.562056&name=Three%20Gorges%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.chinahighlights.com/chongqing/attraction/three-gorges-museum.htm"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free admission",
+   "source_url": "https://www.chinahighlights.com/chongqing/attraction/three-gorges-museum.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00-17:00; last entry 16:00-16:30 (sources differ)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "no booking per recent sources (Oct 2025 change); older sources say register via the museum WeChat account or bring passport",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "People's Square / Yuzhong",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Free museum on the Three Gorges and the drowned towns",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Three_Gorges_Museum_20260507.jpg/1280px-Three_Gorges_Museum_20260507.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Three_Gorges_Museum_20260507.jpg",
+    "author": "Suicasmo",
+    "licence": "CC0",
+    "caption": "Three Gorges Museum, May 2026",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Atrium_of_the_Three_Gorges_Museum%2C_Chongqing.JPG/1280px-Atrium_of_the_Three_Gorges_Museum%2C_Chongqing.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Atrium_of_the_Three_Gorges_Museum,_Chongqing.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Atrium of the Three Gorges Museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Model_of_the_Three_Gorges_Dam.JPG/1280px-Model_of_the_Three_Gorges_Dam.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Model_of_the_Three_Gorges_Dam.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Model of the Three Gorges Dam in the museum",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.chinahighlights.com/chongqing/attraction/three-gorges-museum.htm",
+   "https://english.cq.gov.cn/aboutchongqing/culture/Museums/202606/t20260613_15751582.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Three+Gorges+Museum+Chongqing",
+   "https://www.travelofchina.com/three-gorges-museum/"
+  ],
+  "missing": [
+   "booking rule: sources contradict each other; no official 2026 notice read (official site timed out)",
+   "last-entry time: 16:00 vs 16:30"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Exterior, domed atrium and dam model; the Commons description places the model 'in the Three Gorges Museum, Chongqing'. Location: OSM reverse at the point returns 'Three Gorges Museum, 236 Renmin Road'. Price/status: free and closed Mondays per China for Travelers and Travel of China (no booking since 1 Oct 2025, show ID); not from an official notice."
+  }
+ },
+ {
+  "id": "only-chongqing-27",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Stilwell Museum",
+  "name_local": "史迪威博物馆（史迪威将军旧居）",
+  "why": "WWII HQ of US Gen. Stilwell, with Flying Tigers exhibits from China's wartime capital.",
+  "tip": "Small and quick; combine with Eling Park nearby.",
+  "status": "open",
+  "status_note": "Refurbished and reopened Aug 2023 (Wikipedia). Guides say 09:00-17:00; one says closed Jan-Feb for renovation (not your dates); only one guide mentions a Monday closure, unconfirmed, and you are there Wed-Sun anyway.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "63 Jialing New Road, Huanglongqiao, Yuzhong District, Chongqing (OSM point)",
+   "address_local": "重庆市渝中区嘉陵新路63号",
+   "lat": 29.553371,
+   "lng": 106.529721,
+   "datum": "WGS-84",
+   "nearest_station": "Fotuguan (Line 2), per Travel China Guide; unverified",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.553371,106.529721",
+   "amap_url": "https://uri.amap.com/marker?position=106.533486,29.55057&name=Stilwell%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Stilwell+Museum+Chongqing"
+  },
+  "price": null,
+  "hours": "09:00-17:00 (Ctrip, Trip.com, Travel China Guide)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "unknown; Ctrip has a visit-booking section, rules not read",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huanglongqiao / Yuzhong",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Wartime home of US General Stilwell, with Flying Tigers displays",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/%E5%8F%B2%E8%BF%AA%E5%A8%81%E5%AE%98%E9%82%B8.jpg/1280px-%E5%8F%B2%E8%BF%AA%E5%A8%81%E5%AE%98%E9%82%B8.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8F%B2%E8%BF%AA%E5%A8%81%E5%AE%98%E9%82%B8.jpg",
+    "author": "虹色分子",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The refurbished Stilwell residence, exterior",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Ambassador_Burns_at_the_Stilwell_Museum_in_Chongqing_02.jpg/1280px-Ambassador_Burns_at_the_Stilwell_Museum_in_Chongqing_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Burns_at_the_Stilwell_Museum_in_Chongqing_02.jpg",
+    "author": "Ambassador of the United States of America to the People's Republic of China",
+    "licence": "Public domain",
+    "caption": "Ambassador Burns at the Stilwell Museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "same bronze bust as photo 3 (near-duplicate subject); also outdoors, so not an 'inside' view"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/StilwellMuseumBust.jpg/1280px-StilwellMuseumBust.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:StilwellMuseumBust.jpg",
+    "author": "Terence7",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Bust of General Stilwell at the museum",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Stilwell_Museum",
+   "https://www.travelchinaguide.com/attraction/chongqing/stilwell.htm",
+   "https://gs.ctrip.com/html5/you/sight/Chongqing158/2511328.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Stilwell+Museum+Chongqing",
+   "https://www.trip.com/travel-guide/dalian/stilwell-museum-36583546/"
+  ],
+  "missing": [
+   "price: sources conflict (free, 5, 15 and 20 CNY); none official",
+   "booking: rule not found",
+   "station: Travel China Guide's line numbers look unreliable; verify on a map",
+   "Wikipedia's coordinates differ by about 0.4 km from OSM; OSM used"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 2 rejected. Location: OSM reverse returns 'Joseph Stilwell Museum, Jialing New Road'. Wikipedia's 29.550521, 106.533031 is about 450 m south-east, the exact GCJ-02 offset of the OSM point, so Wikipedia's pin is GCJ-02 and the OSM point (WGS-84) stands. Status: Trip.com lists 09:00-17:00. Price: still conflicting (one review says 15 yuan); stays null."
+  }
+ },
+ {
+  "id": "only-chongqing-28",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Zhazidong and Bai Gongguan prisons",
+  "name_local": "渣滓洞·白公馆",
+  "why": "Wartime prisons that anchor Chongqing's 'Red Crag' history.",
+  "tip": "Free; go early, it's a hilly, hot walk.",
+  "status": "open",
+  "status_note": "Tue-Sun 09:00-17:00, closed Mondays (several guides); you are there Wed-Sun so fine. Reopened 9 Sep 2024 after maintenance. Free; reservation via the Hongyan Museum WeChat account or on the gate (sources vary).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zhazidong, Geleshan, Shapingba District, Chongqing (OSM point; Baigongguan is a separate site on the same hill, point not verified)",
+   "address_local": "重庆市沙坪坝区歌乐山 渣滓洞、白公馆",
+   "lat": 29.588572,
+   "lng": 106.428406,
+   "datum": "WGS-84",
+   "nearest_station": "Ciqikou (Line 1), then bus 210 or tourist bus T198",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.588572,106.428406",
+   "amap_url": "https://uri.amap.com/marker?position=106.43242,29.586038&name=Zhazidong&coordinate=gaode&callnative=1",
+   "source_url": "https://touch.travel.qunar.com/poi/701935"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free for both sites",
+   "source_url": "https://m.gmw.cn/2024-09/08/content_1303842386.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:00-17:00 (official page for the Gele Mountain memorial hall says 09:00-16:30)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "free reservation on the Red Crag (Hongyan) Museum WeChat account the day before or same day, or scan at the gate; bring ID",
+   "opens_days_before": 1,
+   "book_by": null
+  },
+  "zone": "Gele Mountain / Shapingba",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Wartime prisons from the 'Red Crag' story, free to enter",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/ChongqingZhazidong.jpg/1280px-ChongqingZhazidong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:ChongqingZhazidong.jpg",
+    "author": "Fanghong",
+    "licence": "CC BY 2.5",
+    "caption": "Zhazidong, former prison, now a museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Zhazidong8034.jpg/1280px-Zhazidong8034.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhazidong8034.jpg",
+    "author": "Anheizhe",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The two-storey cell block at Zhazidong, with visitors in the yard",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/ChongqingBaigongguan.jpg/1280px-ChongqingBaigongguan.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:ChongqingBaigongguan.jpg",
+    "author": "Fanghong",
+    "licence": "CC BY 2.5",
+    "caption": "Baigongguan, the second prison, now a museum",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://m.gmw.cn/2024-09/08/content_1303842386.htm",
+   "https://touch.travel.qunar.com/poi/701935",
+   "https://www.dahepiao.com/lvyounews1/20240520465172.html",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Zhazidong+Chongqing",
+   "https://gs.ctrip.com/html5/you/sight/chongqing158/18685.html",
+   "https://www.wikidata.org/wiki/Q15931639"
+  ],
+  "missing": [
+   "no 2026 official notice for hours or booking was read",
+   "booking rules: guides disagree on whether a reservation is still required",
+   "Baigongguan: OSM point 29.579211, 106.428027 (way 583826939, Lingyun Road) found by verifier, about 1 km south of Zhazidong; not added as a second pin"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 2 caption corrected (it shows the cell-block exterior, not a prisoner's room). Photo 3 shows the Baigongguan gate (香山别墅). Location: the point is the OSM 'Zhazidong' prison way and matches Wikidata Q15931639 (29.5883, 106.4283); the reverse lookup's 'toilets' is just the nearest feature. Status: Ctrip and Qunar both list Tue-Sun opening (to 17:00 / 16:30), so Monday closed; free with real-name reservation via the Hongyan Museum WeChat account."
+  }
+ },
+ {
+  "id": "only-chongqing-29",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Shibati old steps",
+  "name_local": "十八梯",
+  "why": "Restored 18-step neighbourhood linking the upper and lower old city.",
+  "tip": "Free; evening lights and snack stalls; lots of stairs.",
+  "status": "open",
+  "status_note": "Open all day, free; shops and teahouses keep their own hours. The area was rebuilt around 2020-21, so older photos and reviews do not match it.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Eighteen Stairs (Shibati), Zhongxing Road, Nanjimen, Yuzhong District, Chongqing",
+   "address_local": "重庆市渝中区南纪门街道中兴路 十八梯",
+   "lat": 29.553766,
+   "lng": 106.569624,
+   "datum": "WGS-84",
+   "nearest_station": "Jiaochangkou (Lines 1/2) about 5 min walk; sources vary (also Xiaoshizi)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.553766,106.569624",
+   "amap_url": "https://uri.amap.com/marker?position=106.573317,29.550885&name=Shibati%20Eighteen%20Stairs&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Shibati+Chongqing"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to walk",
+   "source_url": "https://ca.trip.com/moments/poi-chongqing-shibati-traditional-landscape-area-130846449",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open 24 hours; shops about 09:00-21:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shibati / Yuzhong",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Rebuilt old stair-streets linking the upper and lower city",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Eighteen_Stairs_20260507.jpg/1280px-Eighteen_Stairs_20260507.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Eighteen_Stairs_20260507.jpg",
+    "author": "Suicasmo",
+    "licence": "CC0",
+    "caption": "Eighteen Stairs, May 2026",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Shibati_%E5%8D%81%E5%85%AB%E6%A2%AF_2022.1.1.jpg/1280px-Shibati_%E5%8D%81%E5%85%AB%E6%A2%AF_2022.1.1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shibati_%E5%8D%81%E5%85%AB%E6%A2%AF_2022.1.1.jpg",
+    "author": "Daredemodaisuki 114514",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shibati seen from Guanyin Cliff",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Guanyin_Cliff_%E8%A7%82%E9%9F%B3%E5%B2%A9%EF%BC%88%E5%8D%81%E5%85%AB%E6%A2%AF%EF%BC%89%2C_Chongqing%2C_2023_%2853547400005%29.jpg/1280px-Guanyin_Cliff_%E8%A7%82%E9%9F%B3%E5%B2%A9%EF%BC%88%E5%8D%81%E5%85%AB%E6%A2%AF%EF%BC%89%2C_Chongqing%2C_2023_%2853547400005%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Guanyin_Cliff_%E8%A7%82%E9%9F%B3%E5%B2%A9%EF%BC%88%E5%8D%81%E5%85%AB%E6%A2%AF%EF%BC%89,_Chongqing,_2023_(53547400005).jpg",
+    "author": "JL Cogburn",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Guanyin Cliff area at the Eighteen Stairs, 2023",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "close-up of small stone figures under a rock ledge; nothing in the frame identifies the Eighteen Stairs (identity rests only on the Flickr title)"
+   }
+  ],
+  "sources": [
+   "https://ca.trip.com/moments/poi-chongqing-shibati-traditional-landscape-area-130846449",
+   "https://etripchina.com/china-guide/chongqing-shibati-old-street.htm",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Shibati+Chongqing",
+   "https://m.cq.bendibao.com/jingdian/shibati/price/"
+  ],
+  "missing": [
+   "metro exit: no source names a Nanjimen station; stations differ by guide",
+   "'18 steps' count and restoration date come from guides"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected. Photos 1 and 2 are both elevated overviews of the rebuilt lanes (different shots, not crops). Location: within 80 m of Wikidata Q32169345 (29.554345, 106.569094); OSM reverse is a Shibati snack shop in Nanjimen. Price: Chongqing Bendibao says '无需门票'. Status: open all day per Ctrip."
+  }
+ },
+ {
+  "id": "only-chongqing-30",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Shancheng Alley",
+  "name_local": "山城巷",
+  "why": "Cliff-hugging walkway with old houses and a 1900s French mission building.",
+  "tip": "Free; walk it downhill from Lianglukou; sunset is best.",
+  "status": "open",
+  "status_note": "Open all day, free. One guide calls the Zhongxing Road end a steep climb; the downhill direction is easier.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shancheng Alley (Shancheng Lane), Zhongxing Road, Yuzhong District, Chongqing (OSM trail start point)",
+   "address_local": "重庆市渝中区中兴路 山城巷（山城步道）",
+   "lat": 29.555303,
+   "lng": 106.562056,
+   "datum": "WGS-84",
+   "nearest_station": "Qixinggang (Line 1) exit 1, or Jiaochangkou (Lines 1/2) exit 5; sources differ",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.555303,106.562056",
+   "amap_url": "https://uri.amap.com/marker?position=106.565757,29.552433&name=Shancheng%20Alley&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=Shancheng+Alley+Chongqing"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free",
+   "source_url": "https://sg.trip.com/travel-guide/attraction/chongqing/shancheng-lane-historical-and-cultural-area-65963918/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open 24 hours; cafes and shops about 10:00-22:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Shancheng Alley / Yuzhong",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Cliffside stepped lane of old houses, about 1.7 km long",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Shancheng_Alley%2C_Chongqing.jpg/1280px-Shancheng_Alley%2C_Chongqing.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shancheng_Alley,_Chongqing.jpg",
+    "author": "HoweyYuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shancheng Alley",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/%E5%B1%B1%E5%9F%8E%E5%B7%B7%E4%B8%8A%E5%8C%BA.jpg/1280px-%E5%B1%B1%E5%9F%8E%E5%B7%B7%E4%B8%8A%E5%8C%BA.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E5%9F%8E%E5%B7%B7%E4%B8%8A%E5%8C%BA.jpg",
+    "author": "🌈",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Upper section of Shancheng Alley, traditional-style area",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/%E5%B1%B1%E5%9F%8E%E6%AD%A5%E9%81%93%E2%80%94%E2%80%94%E5%B1%B1%E5%9F%8E%E5%B7%B7.jpg/1280px-%E5%B1%B1%E5%9F%8E%E6%AD%A5%E9%81%93%E2%80%94%E2%80%94%E5%B1%B1%E5%9F%8E%E5%B7%B7.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E5%9F%8E%E6%AD%A5%E9%81%93%E2%80%94%E2%80%94%E5%B1%B1%E5%9F%8E%E5%B7%B7.jpg",
+    "author": "kmahyyg",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shancheng trail walkway",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "a brick wall with the '山城巷 Mountain City Alley' sign: a sign, not the place"
+   }
+  ],
+  "sources": [
+   "https://sg.trip.com/travel-guide/attraction/chongqing/shancheng-lane-historical-and-cultural-area-65963918/",
+   "https://donyotravel.com/item/shancheng-alley",
+   "https://nominatim.openstreetmap.org/search?format=json&q=Shancheng+Alley+Chongqing",
+   "https://touch.travel.qunar.com/poi/5741121"
+  ],
+  "missing": [
+   "the 1900s French mission building and a Lianglukou link in the tip were not confirmed",
+   "metro exit: sources disagree",
+   "cafe hours not sourced",
+   "verifier: free entry not confirmed (Qunar lists a 'from 36 CNY' ticket product for the Shancheng Trail)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected. Location: OSM reverse returns 'Mountain Trail (Starting point), Shancheng Lane'. Price: kept at free as found but not confirmed: Qunar's 'Shancheng Trail' page (beside 234 Zhongxing Road) shows '门票今日最低价 ¥36起' (likely a bundled product, unclear) while a 2020 review there says free; no official source. Status: open all day per the same Qunar page."
+  }
+ },
+ {
+  "id": "only-chongqing-31",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Jiaotong Teahouse",
+  "name_local": "交通茶馆",
+  "why": "Unchanged 1980s teahouse where retirees play cards over cheap tuo tea.",
+  "tip": "~8-10 yuan a cup; mornings are liveliest.",
+  "status": "unknown",
+  "status_note": "Listings and 2019-2021 guides show it running daily (a 1987 transport-company canteen turned teahouse); no 2025-26 notice found, and the Huangjueping district has long had demolition rumours. Confirm on Dianping/Amap before going. No weekly closing day found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huangjueping Zheng Street (listings: No. 20; others say No. 4), Jiulongpo District, Chongqing; exact point not verified",
+   "address_local": "重庆市九龙坡区黄桷坪正街（交通茶馆）",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "no metro verified; buses 223, 244, 823, 233, 441 to Huangjueping stop per one listing",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://www.ichongqing.info/2019/08/23/travel-guide-drink-tea-like-a-local-at-jiaotong-teahouse/amp"
+  },
+  "price": {
+   "min": 8,
+   "max": 10,
+   "currency": "CNY",
+   "unit": "per cup of tea",
+   "usd_approx": "1.2–1.5",
+   "cop_approx": "4,200–5,200",
+   "fx_date": "2026-12-16",
+   "covers": "tea in a lidded bowl, refills of hot water included per visitor accounts",
+   "source_url": "https://www.ichongqing.info/2019/08/23/travel-guide-drink-tea-like-a-local-at-jiaotong-teahouse/amp",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "listings conflict: 06:00 or 06:30 to 23:00, 07:00-19:00, 09:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huangjueping / Jiulongpo",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "1980s teahouse where retirees play cards over cheap tea",
+  "photos": [],
+  "sources": [
+   "https://www.ichongqing.info/2019/08/23/travel-guide-drink-tea-like-a-local-at-jiaotong-teahouse/amp",
+   "https://touch.travel.qunar.com/poi/23479278",
+   "https://www.westchinago.com/?p=57256",
+   "https://chinatripedia.com/jiaotong-teahouse-a-timeless-gem-in-chongqing"
+  ],
+  "missing": [
+   "photos: none found on Commons or Openverse",
+   "coordinates: not in OSM or Wikidata; only the Huangjueping bus stop (29.5298, 106.5190) was found, not used",
+   "status: no source newer than 2025 read",
+   "hours: listings conflict",
+   "price: 2019 article plus visitor accounts; 10 yuan in other accounts",
+   "verifier: open status unconfirmed; no 2025-26 source"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "confirmed",
+   "status": "rejected",
+   "notes": "No photos to check. Location null as found. Price: chinatripedia says 'Tea is available at a cost of 10 yuan per person', hours 07:00-19:00, at 4 Huangjueping Main Street; inside 8-10. Status: still no 2025-26 report that it is open (searches return 2015-2021 material and recurring demolition rumours); 'unknown' kept."
+  }
+ },
+ {
+  "id": "only-chongqing-32",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Chongqing 1949 show",
+  "name_local": "《重庆·1949》大剧院",
+  "why": "Immersive wartime drama in a purpose-built theatre with moving stages and wirework.",
+  "tip": "~75 min; book Trip.com; listed shows 14:00/16:00/19:30.",
+  "status": "open",
+  "status_note": "Daily show theatre; listed hours for Dec 2026 are 14:00-21:45 every day and no closed day was found. Showtimes (the tip lists 14:00/16:00/19:30) were not confirmed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Chongqing 1949 Grand Theatre, 999 Jinbi Zheng Street (OSM: Yangshuang Road), inside Ciqikou scenic area, Shapingba District, Chongqing",
+   "address_local": "重庆市沙坪坝区磁器口金碧正街999号 重庆1949大剧院",
+   "lat": 29.583774,
+   "lng": 106.443211,
+   "datum": "WGS-84",
+   "nearest_station": "Ciqikou (Lines 1/5/7), about 500 m south",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.583774,106.443211",
+   "amap_url": "https://uri.amap.com/marker?position=106.447205,29.581216&name=Chongqing%201949%20Grand%20Theater&coordinate=gaode&callnative=1",
+   "source_url": "https://nominatim.openstreetmap.org/search?format=json&q=%E9%87%8D%E5%BA%861949%E5%A4%A7%E5%89%A7%E9%99%A2"
+  },
+  "price": {
+   "min": 179,
+   "max": 533,
+   "currency": "CNY",
+   "unit": "per ticket",
+   "usd_approx": "27–79",
+   "cop_approx": "94,000–279,800",
+   "fx_date": "2026-12-16",
+   "covers": "adult seats: D-zone standard 179, guest 209, VIP 239, A/B honoured 299, C supreme 353, C VIP 533 CNY; seniors 206/350; children under 1.2 m free without a seat (reseller list, Nov 2025)",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20251124538220.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "14:00-21:45 daily in Dec 2026 (reseller calendar); showtimes not confirmed",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "official WeChat mini-program, or Trip.com / Klook / KKday; evening and weekend slots sell out",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Ciqikou",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Immersive wartime show with moving stages, 75 minutes",
+  "photos": [],
+  "sources": [
+   "https://www.eastchinatrip.com/china-attraction-tickets/chongqing/chongqing-1949-show-tickets/",
+   "https://www.trip.com/things-to-do/detail/87587988/",
+   "https://nominatim.openstreetmap.org/search?format=json&q=%E9%87%8D%E5%BA%861949%E5%A4%A7%E5%89%A7%E9%99%A2",
+   "https://www.dahepiao.com/lvyounews1/20251124538220.html",
+   "https://www.kkday.com/en/product/526771"
+  ],
+  "missing": [
+   "photos: no Commons or Openverse photo of the theatre or show found (official/ticket-site images not linked)",
+   "showtimes and 75-minute length: from the item tip, not confirmed",
+   "booking window: no rule found, book_by left null",
+   "price: reseller list (Dahepiao, Nov 2025), not the theatre's own; earlier 2025 list was higher (199-599)"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "No photos to check. Location: OSM reverse at the point returns 'Chongqing 1949 Grand Theater, Yangshuang Road'; KKday gives 999 Jinbizheng Street and Dahepiao '杨双路磁器口古镇景区内': same site. Price corrected from 209-289 to 179-533 CNY: Dahepiao (Nov 2025) lists six seat classes from 179 (D standard) to 533 (C VIP); the researcher's 209/249/289 were only the middle classes. Status: Dahepiao says open all year; showtimes 'as posted at the theatre'."
+  }
+ },
+ {
+  "id": "only-chongqing-33",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Impression Wulong",
+  "name_local": "印象武隆",
+  "why": "Outdoor night show in a gorge built around Yangtze boat-haulers' work chants.",
+  "tip": "Summer show ~20:30; book with Wulong trip, stay overnight.",
+  "status": "open",
+  "status_note": "Night show at Taoyuan Grand Canyon, Xiannüshan, Wulong; runs most of the year (Mar-Dec per ticket sites) with times that shift by season. 2026 schedule not confirmed. Wulong is a full day trip or overnight from Chongqing; it needs a day with an evening return plan. Verifier: Dahepiao lists the season as 1 Mar-31 Dec, show 20:00-21:10, about 70 minutes; times shift with season and weather.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Impression Wulong Theater, Taoyuan Grand Canyon, Xiannüshan Town, Wulong District, Chongqing; exact theatre point not found (OSM gives only the Xiannüshan town centre)",
+   "address_local": "重庆市武隆区仙女山镇桃园大峡谷 印象武隆剧场",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://etripchina.com/ticket/wulong-impression-show.htm"
+  },
+  "price": {
+   "min": 200,
+   "max": 800,
+   "currency": "CNY",
+   "unit": "per ticket",
+   "usd_approx": "30–119",
+   "cop_approx": "105,000–419,900",
+   "fx_date": "2026-12-16",
+   "covers": "A/B/C zones 200, honoured seat 300, VIP 550, presidential 800 CNY; children under 1.2 m free without a seat (reseller list)",
+   "source_url": "https://www.dahepiao.com/lvyounews1/20250313506514.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "summer show about 20:30-21:40, winter 19:30-20:40; another source says 20:00-21:10",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "e-ticket via Trip.com/Klook/KKday or the ticket window; book at least 2 hours ahead, ID needed to collect; non-refundable",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wulong / Xiannüshan (about 2-3 h from Chongqing city)",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 70,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Outdoor gorge show built on boat-haulers' work chants, 70 min",
+  "photos": [],
+  "sources": [
+   "https://etripchina.com/ticket/wulong-impression-show.htm",
+   "https://www.dahepiao.com/lvyounews1/20250313506532.html",
+   "https://www.klook.com/activity/146926-tickets-of-the-real-scenery-show-impression-of-wulong-in-chongqing",
+   "https://www.dahepiao.com/lvyounews1/20250313506514.html"
+  ],
+  "missing": [
+   "photos: none of the show or theatre on Commons or Openverse",
+   "coordinates: theatre point not found",
+   "2026 schedule not confirmed",
+   "nearest_station: none (Wulong has no metro)",
+   "Wulong distance from the city is from general knowledge, not read here",
+   "price: 2025 reseller list (Dahepiao), not official; Trip.com bundles differ"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "No photos to check. Location null as found (theatre point not found). Price corrected from null to 200-800 CNY: Dahepiao's 2025 page lists A/B/C 200, 300, VIP 550, presidential 800 and a group price from 200; a second Dahepiao summary and Qunar agree on 'from 200'. Status/date: season 1 Mar-31 Dec covers 30 Jun-4 Jul, so no date conflict."
+  }
+ },
+ {
+  "id": "only-chongqing-34",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Chongqing",
+  "subsection": "Culture & history",
+  "name": "Jiefangbei Monument",
+  "name_local": "解放碑（人民解放纪念碑）",
+  "why": "1940s WWII victory monument now ringed by Chongqing's busiest shopping streets.",
+  "tip": "Free; go at night; Bayi Road snack street is next door.",
+  "status": "open",
+  "status_note": "Open 24 hours, free. A square in the Jiefangbei pedestrian area, no closed day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "People's Liberation Monument, Jiefangbei Square, where Minzu Road, Minquan Road and Zourong Road meet, Yuzhong District, Chongqing (house number disputed: 177 or 117 Minzu Road)",
+   "address_local": "重庆市渝中区民族路177号 解放碑",
+   "lat": 29.56011,
+   "lng": 106.573357,
+   "datum": "WGS-84",
+   "nearest_station": "Linjiangmen (Line 2) or Xiaoshizi (Lines 1/6), about 500 m walk; exits vary by guide",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.56011,106.573357",
+   "amap_url": "https://uri.amap.com/marker?position=106.577047,29.557227&name=Jiefangbei&coordinate=gaode&callnative=1",
+   "source_url": "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912652.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0.0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free, open 24 hours",
+   "source_url": "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912652.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open 24 hours",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jiefangbei / Yuzhong",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "1940s victory column now ringed by tall shops and snack streets",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/September_2025_in_Chongqing_06.jpg/1280px-September_2025_in_Chongqing_06.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:September_2025_in_Chongqing_06.jpg",
+    "author": "Renek78",
+    "licence": "CC0",
+    "caption": "Jiefangbei Square, September 2025",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Jiefangbei_night.jpg/1280px-Jiefangbei_night.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jiefangbei_night.jpg",
+    "author": "Baycrest",
+    "licence": "CC BY-SA 2.5",
+    "caption": "Jiefangbei at night",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Jiefangbei_CBD_20240721.jpg/1280px-Jiefangbei_CBD_20240721.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg",
+    "author": "HoweyYuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Jiefangbei CBD towers around the monument",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "a pedestrian street with towers; the monument is not in the frame"
+   }
+  ],
+  "sources": [
+   "https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912652.html",
+   "https://en.wikipedia.org/wiki/Liberation_Monument_in_Chongqing",
+   "https://nominatim.openstreetmap.org/search?format=json&q=%E9%87%8D%E5%BA%86%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E7%BA%AA%E5%BF%B5%E7%A2%91",
+   "https://gs.ctrip.com/html5/you/travels/158/4048458.html"
+  ],
+  "missing": [
+   "metro exits: guides disagree",
+   "Bayi Road snack street next door: not verified here (no OSM point)",
+   "address: house number on Minzu Road conflicts (177 per the researcher's gov page, which timed out here; 117 per a Ctrip travelogue)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "corrected",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed at 500 px (curl got Wikimedia 429 'robot policy'; viewed the same thumbnail in the app's browser). The mechanical check's failure for this photo was a 429 rate limit, not a broken file. Photo 3 rejected; only two left. Location: coordinates confirmed (OSM reverse 'Jiefangbei Square'; Nominatim's Jiefangbei node 29.560108, 106.573367). Address corrected to the street junction because the house number conflicts. Price/status: a Ctrip travelogue says open all day and free. The english.cq.gov.cn source timed out from here."
+  }
+ }
+]

@@ -171,7 +171,7 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
 // what the research found and a second agent checked: status, hours, price, address, station, booking
 function gResearch(p){if(!p.rid)return '';const row=(b,t,u)=>t?`<p class="dpord"><b>${b}</b> ${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(gHost(u))}</a>`:''}</p>`:'';
   const st={closed:'Closed',moved:'Moved',seasonal:'Seasonal'}[p.rst];
-  return (st||p.rdc?row(st||'Your dates',p.rsn||''):'')+row('Hours',[p.hrs,p.cd&&p.cd.length?'closed '+p.cd.map(w=>WDN[w]).join(', '):''].filter(Boolean).join(' · '))
+  return (st||p.rdc?row(st||'Your dates',p.rsn||''):p.rsn?row('Note',p.rsn):'')+row('Hours',[p.hrs,p.cd&&p.cd.length?'closed '+p.cd.map(w=>WDN[w]).join(', '):''].filter(Boolean).join(' · '))
     +row('Price',p.pn?p.pn+(p.pseen?' (checked '+new Date(p.pseen+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+')':''):'',p.ps)
     +(p.rbk&&p.rbk.n?row('Book ahead',[p.rbk.h,p.rbk.d!=null?'opens '+p.rbk.d+' days before':''].filter(Boolean).join(' · ')):'')
     +row('Address',[p.ad,p.adl].filter(Boolean).join(' · '))+row('Station',p.sta||'')}

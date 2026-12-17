@@ -1,0 +1,1698 @@
+[
+  {
+    "id": "only-xian-18",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Culture & history",
+    "name": "Qinqiang opera at Yisushe theatre",
+    "name_local": "易俗社 秦腔",
+    "why": "Shaanxi's loud, raw local opera at a troupe founded in 1912.",
+    "tip": "Evening or weekend show; check schedule on WeChat; ~2 h.",
+    "status": "open",
+    "status_note": "Theatre and its open-air stage run most days; no weekday closure found. Show times for 6-7 Jul 2027 are not published yet.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Yisushe Theatre, on West 1st Road (Xiyi Lu; 282 per one listing) at the north edge of the Yisu Cultural Block, Xincheng District, Xi'an. The block runs from Anban Street (east) to North Street (west), East Street (south) to Xiyi Lu (north).",
+      "address_local": "西安市新城区易俗社文化街区（易俗社剧场；案板街26号，另一说西一路282号）",
+      "lat": 34.263065,
+      "lng": 108.944315,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou/Bell Tower (Line 2), exit D, about 10 min walk (per a ticket article; confirm on a map)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263065,108.944315",
+      "amap_url": "https://uri.amap.com/marker?position=108.948977,34.261483&name=Yisushe%20Theatre&coordinate=gaode&callnative=1",
+      "source_url": "https://www.wikidata.org/wiki/Q18574469"
+    },
+    "price": null,
+    "hours": "About nine short shows a day on the open-air stage (China Daily); evening theatre shows usually start about 19:30-20:00 (travel guide); check the WeChat schedule",
+    "closed_days": [],
+    "booking": {
+      "needed": null,
+      "how": "Evening theatre seats via the theatre's WeChat account or Damai/Trip.com resellers; open-air stage shows need no ticket",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Bell Tower / Yisu Cultural Block, Xincheng",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "night",
+    "uniqueness": 5,
+    "one_liner": "Shaanxi opera in a theatre running since 1912, near the Bell Tower.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Xi%27an_Yisushe_Juchang_2014.01.04_10-12-50.jpg/1280px-Xi%27an_Yisushe_Juchang_2014.01.04_10-12-50.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Xi%27an_Yisushe_Juchang_2014.01.04_10-12-50.jpg",
+        "author": "Zhangzhugang",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Yisushe Theatre building, Xi'an",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: theatre frontage with the 易俗社 signboard; Commons GPS 34.2635,108.9449 matches the theatre."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/YisuQing.jpg/1280px-YisuQing.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:YisuQing.jpg",
+        "author": "tfkt12",
+        "licence": "CC BY 2.0",
+        "caption": "Qinqiang performance, Yisushe",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Venue not identified: Commons says only 'Qinqiang in Xi'an' (2009); a lone performer on a dark stage cannot be tied to Yisushe."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/%E6%98%93%E4%BF%97%E7%A4%BE%E5%89%A7%E5%9C%BA2020_%281%29.jpg/1280px-%E6%98%93%E4%BF%97%E7%A4%BE%E5%89%A7%E5%9C%BA2020_%281%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%98%93%E4%BF%97%E7%A4%BE%E5%89%A7%E5%9C%BA2020_(1).jpg",
+        "author": "ScareCriterion12",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Yisushe Theatre frontage in 2020",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://www.wikidata.org/wiki/Q18574469",
+      "https://govt.chinadaily.com.cn/s/202401/29/WS65d56169498ed2d7b7ea7e39/festive-curtain-poised-to-rise-on-shows-with-a-difference.html",
+      "https://en.shaanxi.gov.cn/tourism/culture/fa/201712/t20171208_1594873.html",
+      "https://www.trip.com/things-to-do/detail/102887566/",
+      "https://www.thepaper.cn/newsDetail_forward_21770477",
+      "https://paper.people.com.cn/rmrbwap/html/2024-02/29/nw.D110000renmrb_20240229_1-20.htm"
+    ],
+    "missing": [
+      "price: no official ticket price found, only resellers (Trip.com, Klook)",
+      "hours: no official 2027 schedule; weekly closed day unknown",
+      "nearest_station exit: from one article, unverified",
+      "address: house number 282 Xiyi Lu from one listing only; OSM puts the theatre on Xiyi Lu (West 1st Road), Anban St is the block's east edge (The Paper)",
+      "price (verifier): no official or second source found; still null"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "corrected",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Photos: theatre frontage confirmed; the 2009 'YisuQing' stage shot rejected (venue not stated). Location: OSM reverse geocode of 34.263065,108.944315 returns 易俗社剧场 on West 1st Road, and the 2014 Commons photo GPS (34.2635,108.9449) agrees, so WGS-84 and correct; the address conflict is resolved: the theatre faces Xiyi Lu, Anban St is the block's east edge (The Paper). Price: none found in a second source (searches return only other theatres' Qinqiang prices), stays null. Status: People's Daily (Feb 2024) and live Trip.com listings for the Yisu block show the troupe active; no weekly closure found, so no clash with Tue 6 / Wed 7 Jul."
+    }
+  },
+  {
+    "id": "only-xian-19",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Culture & history",
+    "name": "Bell Tower and Drum Tower",
+    "name_local": "钟楼 · 鼓楼",
+    "why": "Ming towers at the heart of the walled city; the Drum Tower holds drum performances.",
+    "tip": "1 h; climb both; best lit up after dark; check drum show times.",
+    "status": "open",
+    "status_note": "Open daily; you are there Tue 6 and Wed 7 Jul. Winter hours (08:30-18:00) start 11 Oct, so July uses the longer summer hours. Both towers had interior galleries closed for works in Oct-Nov 2026; reopening not confirmed.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Bell Tower (Zhonglou) at the central crossroads, and Drum Tower (Gulou) about 400 m west at the Beiyuanmen entrance, Xi'an",
+      "address_local": "西安市碑林区钟楼盘道（钟楼）；西安市莲湖区北院门74号（鼓楼）",
+      "lat": 34.261012,
+      "lng": 108.942342,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C via the underground passage (some sources say B or 1)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.261012,108.942342",
+      "amap_url": "https://uri.amap.com/marker?position=108.946998,34.259425&name=Bell%20Tower%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/254488435",
+      "drum_tower_lat_lng": [
+        34.261745,
+        108.93901
+      ]
+    },
+    "price": {
+      "min": 30,
+      "max": 50,
+      "currency": "CNY",
+      "unit": "per person: 30 each tower, 50 both (Bell + Drum Tower combo)",
+      "usd_approx": "4.5–7.5",
+      "cop_approx": "15,700–26,200",
+      "fx_date": "2026-12-16",
+      "covers": "entry to the tower platforms and halls; Bell 30, Drum 30, joint ticket 50 (Travel China Guide, updated 26 Nov 2026; China for Travelers agrees). Children/students 15 each, 30 joint. One guide says 35 per tower in peak season (not confirmed).",
+      "source_url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/bell.htm",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "1 Apr-10 Oct 08:30-21:30 (single tickets until 21:00, joint ticket until 20:00); 11 Oct-31 Mar 08:30-18:00. Drum shows: times posted at the entrance; the 2017 government schedule (09:30-16:20 sets) is not confirmed for 2027",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Sold on the day at the gate; bring passport",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Bell Tower / Drum Tower, city centre",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Ming-era towers at the city's crossroads; the Drum Tower plays drums.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Bell_Tower_of_Xi%27an_at_night.jpg/1280px-Bell_Tower_of_Xi%27an_at_night.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bell_Tower_of_Xi%27an_at_night.jpg",
+        "author": "TarnishedPath",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Bell Tower lit up at night",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Xi%27an_Drum_Tower_-_outside_upstairs.jpg/1280px-Xi%27an_Drum_Tower_-_outside_upstairs.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Xi%27an_Drum_Tower_-_outside_upstairs.jpg",
+        "author": "User:Not Samuel Pepys",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Drums on the Drum Tower upper level",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Xi%27an_Drum_Tower_northwest_view.JPG/1280px-Xi%27an_Drum_Tower_northwest_view.JPG",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Xi%27an_Drum_Tower_northwest_view.JPG",
+        "author": "BrokenSphere",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Drum Tower seen from the northwest",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: Drum Tower of Xi'an on its brick base with red lanterns."
+      }
+    ],
+    "sources": [
+      "https://gs.ctrip.com/html5/you/sight/xian7/1410344.html",
+      "https://i.ifeng.com/c/8x6fauBi0Wm",
+      "https://chinafortravelers.com/guides/xian-bell-tower-drum-tower/",
+      "https://www.openstreetmap.org/way/254488435",
+      "https://en.wikipedia.org/wiki/Drum_Tower_of_Xi%27an",
+      "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171215_1595353.html",
+      "https://www.travelchinaguide.com/attraction/shaanxi/xian/bell.htm",
+      "https://intotravelchina.com/attractions/xian-attraction/bell-tower-and-drum-tower.html"
+    ],
+    "missing": [
+      "drum show times: 2017 government page; not confirmed for 2027",
+      "Drum Tower coordinates 34.261745, 108.939010 (Wikipedia) differ from the Bell Tower point used here",
+      "interior works Oct-Nov 2026: only one source (ifeng); not confirmed by Travel China Guide or China for Travelers (both updated Nov 2026, neither mentions works)"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price 30/30/50 confirmed by Travel China Guide (updated 26 Nov 2026), independent of the researcher's China for Travelers source; one older guide (intotravelchina) says 35 per tower in peak season. Hours: July is in the long season (1 Apr-10 Oct, 08:30-21:30), confirmed by Travel China Guide. Location: reverse geocode returns the Bell Tower roundabout; the OSM point and the Drum Tower point are WGS-84 (the amap links carry the GCJ-02 shift). Open daily, so Tue 6 / Wed 7 Jul fit."
+    }
+  },
+  {
+    "id": "only-xian-20",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Pop culture & quirky",
+    "name": "Chang'an Twelve Hours themed block",
+    "name_local": "长安十二时辰主题街区",
+    "why": "Immersive Tang street based on the drama The Longest Day in Chang'an, actors everywhere.",
+    "tip": "2-3 h; open ~10:00-21:30; costumes welcome; go late afternoon into evening.",
+    "status": "open",
+    "status_note": "Listed as open every day 10:00-22:00 on a June 2025 ticket page; no 2026 confirmation found, so check before going. Tue 6 and Wed 7 Jul are normal days.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Chang'an Twelve Hours Theme Block, Manti Plaza F1, 9 Yannan 1st Road, east side of Datang Everbright City, Yanta District, Xi'an",
+      "address_local": "西安市雁塔区雁南一路9号曼蒂广场F1（长安十二时辰主题街区，大唐不夜城东侧）",
+      "lat": 34.213493,
+      "lng": 108.961252,
+      "datum": "WGS-84",
+      "nearest_station": "Datang Furongyuan (Line 4), exit A northwest",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.213493,108.961252",
+      "amap_url": "https://uri.amap.com/marker?position=108.965964,34.211929&name=Chang%27an%20Twelve%20Hours%20block&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/1345439966"
+    },
+    "price": {
+      "min": 68,
+      "max": 68,
+      "currency": "CNY",
+      "unit": "per adult (group-buy from 38; student/child 38; family 174)",
+      "usd_approx": "10.1",
+      "cop_approx": "35,700",
+      "fx_date": "2026-12-16",
+      "covers": "entry to the themed block; what extra shows or costumes cost is not listed",
+      "source_url": "https://www.dahepiao.com/lvyounews1/20250604515533.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Daily 10:00-22:00 (31 Dec to 23:59), June 2025 listing; older pages say 10:00-21:00 or 21:30",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Tickets on Meituan/Ctrip or at the gate; group-buy cheaper",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Qujiang / Datang Everbright City",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 150,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Tang-era street where actors play the TV drama's characters.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_2.jpg/1280px-%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_2.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_2.jpg",
+        "author": "老领导",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Datang Everbright City, the street next to the block (not the block itself)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Shows Datang Everbright City main street, not the Chang'an Twelve Hours block (the researcher's own caption says so)."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_26.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_26.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_26.jpg",
+        "author": "源義信",
+        "licence": "CC BY 4.0",
+        "caption": "Datang Everbright City pedestrian street, Tang-style architecture",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Datang Everbright City street (Commons GPS 34.2140,108.9595, about 160 m west of the block on the main avenue), not the block."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_10.jpg/1280px-2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_10.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:2023-10-10_%E8%A5%BF%E5%AE%89%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E_Great_Tang_All_Day_Mall_10.jpg",
+        "author": "源義信",
+        "licence": "CC BY 4.0",
+        "caption": "Datang Everbright City, street view",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Datang Everbright City street near the pagoda (Commons GPS 34.2232,108.9591, about 1 km north of the block), not the block."
+      }
+    ],
+    "sources": [
+      "https://www.dahepiao.com/lvyounews1/20250604515533.html",
+      "https://www.openstreetmap.org/way/1345439966",
+      "https://touch.piao.qunar.com/touch/detail.htm?id=515005"
+    ],
+    "missing": [
+      "photos: Commons has none of the block itself; the three show the neighbouring Datang Everbright City street",
+      "price: single 2025 ticket-site source, not official; what the ticket covers is not stated",
+      "photos (verifier): all three researcher photos show Datang Everbright City, not the block; rejected, none left",
+      "hours: Qunar page does not show hours; 10:00-22:00 still from the June 2025 listing only"
+    ],
+    "verifier": {
+      "photos": "rejected",
+      "location": "corrected",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price confirmed by Qunar ticketing (adult from 68, child/student from 38), independent of Dahepiao. Status: Qunar still sells tickets (Dec 2026 fetch), so open; hours not shown there. Location: reverse geocode of 34.213493,108.961252 returns 长安十二时辰主题街区 itself (WGS-84 OK); street address added from Qunar (9 Yannan 1st Rd, Manti Plaza F1). Photos: all three are the neighbouring Datang Everbright City street, rejected. No closed day; Tue/Wed fine."
+    }
+  },
+  {
+    "id": "only-xian-21",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Pop culture & quirky",
+    "name": "Tang-dynasty hanfu dress-up and photoshoot",
+    "name_local": "唐风汉服体验与旅拍",
+    "why": "Get styled as a Tang noble with hair, makeup and robes, then shoot at Tang landmarks.",
+    "tip": "2-3 h; book a studio a day ahead; robes are hot, shoot after 6pm.",
+    "status": "open",
+    "status_note": "Many independent studios; nothing weekday-dependent. Open daily around the pagoda and Datang Everbright City.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Hanfu studios around the Big Wild Goose Pagoda and Datang Everbright City, Yanta District, Xi'an (many studios, no single venue; point = Dayan Pagoda North Plaza)",
+      "address_local": "西安市雁塔区大雁塔／大唐不夜城一带汉服体验馆",
+      "lat": 34.222562,
+      "lng": 108.959564,
+      "datum": "WGS-84",
+      "nearest_station": "Dayanta (Lines 3 and 4) / Datang Furongyuan (Line 4): not source-checked",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.222562,108.959564",
+      "amap_url": "https://uri.amap.com/marker?position=108.964271,34.220997&name=Dayan%20Pagoda%20North%20Plaza&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/1416050925"
+    },
+    "price": {
+      "min": 168,
+      "max": 598,
+      "currency": "CNY",
+      "unit": "per person per outfit set",
+      "usd_approx": "25–89.2",
+      "cop_approx": "88,200–313,900",
+      "fx_date": "2026-12-16",
+      "covers": "hair, makeup and costume tiers; photographer and retouching are extra at lower tiers; own hanfu: only about 50-100 for styling",
+      "source_url": "https://post.smzdm.com/p/a4q7wo9k/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Studios typically open from morning to about 21:00-22:00 (varies by studio; not verified)",
+    "closed_days": [],
+    "booking": {
+      "needed": true,
+      "how": "Book a studio the day before on Meituan/Dianping or the studio's WeChat; check retouched photo count and photographer",
+      "opens_days_before": null,
+      "book_by": "2027-07-05"
+    },
+    "zone": "Big Wild Goose Pagoda / Datang Everbright City",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 180,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Dress as a Tang noble and shoot at the pagoda and Tang street.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_01.jpg/1280px-%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_01.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_01.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Hanfu photo shoot near the Bell Tower, Xi'an",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_02.jpg/1280px-%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_02.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC%E4%B8%9C%E5%8D%97%E6%96%B9%E5%90%91%E7%9A%84%E6%B1%89%E6%9C%8D%E6%91%84%E5%BD%B1_02.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Hanfu photo shoot, Xi'an",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Yunjin_Chang%27an_Hanfu_Experience_shopfront_at_night%2C_Xi%27an.jpg/1280px-Yunjin_Chang%27an_Hanfu_Experience_shopfront_at_night%2C_Xi%27an.jpg",
+        "source_page": "https://commons.wikimedia.org/w/index.php?curid=202409516",
+        "author": "Menghongyu",
+        "licence": "CC BY 4.0",
+        "caption": "A Hanfu experience studio shopfront at night, Xi'an",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://post.smzdm.com/p/a4q7wo9k/",
+      "https://post.smzdm.com/p/a4qwe72l/",
+      "https://www.openstreetmap.org/way/1416050925",
+      "https://commons.wikimedia.org/w/index.php?curid=202409516"
+    ],
+    "missing": [
+      "hours: studio hours vary, none confirmed",
+      "nearest_station not source-checked",
+      "price: tiers from consumer-guide articles, not a studio price list",
+      "photos: the two Commons shots are by the Bell Tower, not at the pagoda",
+      "price (verifier): source post.smzdm.com was unreachable to the link check; 2026 Sina guides found by search give roughly 99-299 (costume + styling) up to 300-600 (full day with photos), broadly matching 168-598, but those pages could not be opened to cite"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Status: many studios; a Commons photo of the Yunjin Chang'an hanfu shopfront on Cuihua Lane by Datang Everbright City is dated 6 Oct 2026 (GPS 34.2147,108.9568), so the trade is current. Location: area point at the Dayan Pagoda north plaza fountain (reverse geocode), WGS-84 OK. Price kept as found but not confirmed: the cited page is unreachable and the second-source snippets could not be opened. No weekday dependence; book_by 5 Jul fits."
+    }
+  },
+  {
+    "id": "only-xian-22",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Pop culture & quirky",
+    "name": "Smash a wine bowl (shuai wan jiu)",
+    "name_local": "永兴坊 摔碗酒",
+    "why": "Down a cup of local liquor, then smash the clay bowl on a pile for good luck.",
+    "tip": "15 min; Yongxingfang near the east wall; cashless, use Alipay/WeChat Pay.",
+    "status": "open",
+    "status_note": "Open daily; Tue 6 and Wed 7 Jul fine. Bowl-smashing is a tourist show; opening hours differ by source (09:00 vs 09:30 start).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Yongxingfang Food Street (Yongxingfang Wenhua Jiequ), by the east city wall, Xincheng District, Xi'an",
+      "address_local": "西安市新城区东新街38号／东乐巷15号 永兴坊",
+      "lat": 34.266468,
+      "lng": 108.965429,
+      "datum": "WGS-84",
+      "nearest_station": "nearest metro not confirmed in sources (east city wall area, near Zhongshanmen)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.266468,108.965429",
+      "amap_url": "https://uri.amap.com/marker?position=108.970161,34.264934&name=Yongxingfang&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/376248518"
+    },
+    "price": {
+      "min": 5,
+      "max": 5,
+      "currency": "CNY",
+      "unit": "per bowl of liquor (2020-21 travelogue)",
+      "usd_approx": "0.7",
+      "cop_approx": "2,600",
+      "fx_date": "2026-12-16",
+      "covers": "a clay bowl of rice liquor to drink and smash; older figure",
+      "source_url": "https://touch.travel.qunar.com/comment/6099642",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Daily about 09:00 (or 09:30)-22:30",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Pay by Alipay/WeChat Pay at the stall",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Yongxingfang / east city wall",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 20,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Drink a bowl of local liquor, then smash the bowl for luck.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_01.jpg/1280px-%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_01.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_01.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Yongxingfang food street gate and buildings",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_03.jpg/1280px-%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_03.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E6%B0%B8%E5%85%B4%E5%9D%8A_03.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Yongxingfang street scene",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/%E6%B0%B8%E8%88%88%E5%9D%8A_-_panoramio_-_monicker.jpg/1280px-%E6%B0%B8%E8%88%88%E5%9D%8A_-_panoramio_-_monicker.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E6%B0%B8%E8%88%88%E5%9D%8A_-_panoramio_-_monicker.jpg",
+        "author": "monicker",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Traditional buildings at Yongxingfang under the city wall",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://touch.travel.qunar.com/poi/20961667",
+      "https://touch.travel.qunar.com/comment/6099642",
+      "https://www.openstreetmap.org/way/376248518",
+      "https://sg.trip.com/things-to-do/detail/102853736"
+    ],
+    "missing": [
+      "price: only a 2020-21 travelogue figure (5 per bowl)",
+      "nearest metro station not found",
+      "address: Qunar says Dongxin St 38, Commons caption says Dongle Lane 15; unverified which is the gate",
+      "photos: none shows the bowl smashing",
+      "price (verifier): 5 per bowl only in a 2020-21 Qunar travelogue; no second source found"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Status: a Trip.com tour listing updated Mar 2026 still includes the bowl-smashing wine at Yongxingfang, so it is running; daily hours ~09:00-22:30 (Qunar). Location: reverse geocode of 34.266468,108.965429 lands on Dongxin Street inside Yongxingfang, and the Commons photo GPS (34.2661,108.9653) agrees: WGS-84 OK. Price 5 is a 2020-21 figure with no second source: kept, marked unconfirmed. No closed day; Tue/Wed fine."
+    }
+  },
+  {
+    "id": "only-xian-23",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Pop culture & quirky",
+    "name": "Evening square dancing with locals",
+    "name_local": "大雁塔广场舞",
+    "why": "Hundreds of residents dance in formation under the pagoda; anyone can join in.",
+    "tip": "Evening, free; fits before or after the fountain show.",
+    "status": "unknown",
+    "status_note": "Informal evening gatherings; no organiser or schedule found, and no 2026 source confirming square dancing at the pagoda specifically. Free and open-air, so no closed day applies.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Dayan (Big Wild Goose) Pagoda North Plaza and nearby squares, Yanta District, Xi'an",
+      "address_local": "西安市雁塔区大雁塔北广场一带",
+      "lat": 34.222562,
+      "lng": 108.959564,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.222562,108.959564",
+      "amap_url": "https://uri.amap.com/marker?position=108.964271,34.220997&name=Dayan%20Pagoda%20North%20Plaza&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/1416050925"
+    },
+    "price": null,
+    "hours": "Evenings (informal; fountain-show times for 2027 not found)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Free, just join in",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Big Wild Goose Pagoda",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 45,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "experience",
+    "uniqueness": 3,
+    "one_liner": "Locals dance in formation on the pagoda squares at night.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Giant_Wild_Goose_Pagoda_20240806_14.jpg/1280px-Giant_Wild_Goose_Pagoda_20240806_14.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda_20240806_14.jpg",
+        "author": "沈澄心",
+        "licence": "CC0",
+        "caption": "Big Wild Goose Pagoda",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Guangchangwu_Xi%27an_01.jpg/1280px-Guangchangwu_Xi%27an_01.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203881702",
+        "author": "KQuhen",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Square dancing in Xi'an (location not stated on the file)",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Guangchangwu_Xi%27an_02.jpg/1280px-Guangchangwu_Xi%27an_02.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203881701",
+        "author": "KQuhen",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Square dancing in Xi'an (location not stated on the file)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda_20240806_14.jpg",
+      "https://www.openstreetmap.org/way/1416050925"
+    ],
+    "missing": [
+      "status: no source confirms dancing at the pagoda in 2026",
+      "fountain show times: not found",
+      "nearest_station: not source-checked",
+      "price: free is the item's tip; no source stated it",
+      "status (verifier): no 2025-26 source confirms square dancing at the pagoda squares; only Commons photos from Apr 2016 (Dayanta South Square)"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "rejected",
+      "notes": "Status left 'unknown': searches found no recent source for dancing at the pagoda (only a Xinhua 2025 national feature and a Sept 2026 concert on the north plaza). The two Guangchangwu photos are captioned on Commons as 'People dancing in Dayanta South Square, Xi'an' (21 Apr 2016), so the researcher's 'location not stated' is wrong: the dancing shown is at the SOUTH square, while the pin is the north plaza (both are the pagoda's squares, ~600 m apart). Location point verified by reverse geocode (north plaza fountain). Price null/free: nothing to confirm."
+    }
+  },
+  {
+    "id": "only-xian-24",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Pop culture & quirky",
+    "name": "Spot the 'Eight Oddities of Shaanxi'",
+    "name_local": "陕西八大怪／十大怪",
+    "why": "A local rhyme lists quirks like belt-wide noodles and basin-sized bowls; tick them off.",
+    "tip": "Ongoing; ask locals or a food-tour guide to explain each one.",
+    "status": "open",
+    "status_note": "A set of local sayings, not a venue; always available.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Citywide (best seen in the Muslim Quarter and any noodle shop)",
+      "address_local": "西安市区（回民街及各面馆）",
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": "https://www.ishaanxi.com/c/2025/0702/3458183.shtml"
+    },
+    "price": null,
+    "hours": "n/a",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Citywide",
+    "best_time": [
+      "any"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 3,
+    "one_liner": "A local rhyme of quirks; you can tick several off in one meal.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Beiyuanmen_Snacks_Street%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio.jpg/1280px-Beiyuanmen_Snacks_Street%2C_Xi%27an%2C_Shaanxi%2C_China_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Beiyuanmen_Snacks_Street,_Xi%27an,_Shaanxi,_China_-_panoramio.jpg",
+        "author": "fading",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Beiyuanmen snacks street in the Muslim Quarter",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Steaming_bread_in_Xi%27an%27s_Muslim_Quarter.jpg/1280px-Steaming_bread_in_Xi%27an%27s_Muslim_Quarter.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Steaming_bread_in_Xi%27an%27s_Muslim_Quarter.jpg",
+        "author": "Preston Rhea from Washington, DC, USA",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Steaming bread in Xi'an's Muslim Quarter",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://live.staticflickr.com/4212/34878777393_f17b52e9da_b.jpg",
+        "source_page": "https://www.flickr.com/photos/77742560@N06/34878777393",
+        "author": "shankar s.",
+        "licence": "CC BY 2.0",
+        "caption": "Biangbiang noodle seller, one of the 'oddities'",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "A sign with the biang character at a stall at the Terracotta Warriors entrance piazza (Flickr description), not the noodles or any of the 'oddities' in use; also the same photo as only-xian-26's main."
+      }
+    ],
+    "sources": [
+      "https://www.ishaanxi.com/c/2025/0702/3458183.shtml",
+      "https://www.secretchina.com/news/b5/2005/04/05/91315.html"
+    ],
+    "missing": [
+      "location: citywide, no coordinate",
+      "price: n/a (free to spot them)",
+      "versions of the rhyme vary (eight vs ten oddities)",
+      "source (verifier): ishaanxi.com article was unreachable to the link check",
+      "photos (verifier): none shows any of the oddities; all rejected"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "A folk rhyme, not a venue: no closed days, no price, no coordinate (null is correct). Photos judged on whether they show an oddity: the biang-character stall sign is a sign at the Terracotta Warriors piazza and duplicates only-xian-26's photo; see per-photo reasons."
+    }
+  },
+  {
+    "id": "only-xian-25",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Pop culture & quirky",
+    "name": "White Deer Plain film town (Bailuyuan)",
+    "name_local": "白鹿原影视城",
+    "why": "Village sets from the classic Shaanxi novel and TV series White Deer Plain.",
+    "tip": "Half day; ~1 h from centre; check opening before going.",
+    "status": "open",
+    "status_note": "Listed open every day all year; July is rain season so check the weather. Tue 6 and Wed 7 Jul are normal days.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Bailuyuan Film City, Qianwei Town, Lantian County, Xi'an (S107 Guanzhong Ring Road, 1 km west of the Jiangjunling Tunnel)",
+      "address_local": "陕西省西安市蓝田县前卫镇S107（关中环线）将军岭隧道西1公里处",
+      "lat": 34.077978,
+      "lng": 109.270957,
+      "datum": "WGS-84",
+      "nearest_station": "No metro; about 1 h by car/taxi from the city centre (item tip)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.077978,109.270957",
+      "amap_url": "https://uri.amap.com/marker?position=109.276001,34.076496&name=Bailuyuan%20Film%20City&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/533105129"
+    },
+    "price": {
+      "min": 68,
+      "max": 180,
+      "currency": "CNY",
+      "unit": "per person; 68 group-buy (Dahepiao 2024) up to 180 listed peak-season (Mar-Nov) gate price (intotravelchina)",
+      "usd_approx": "10.1–26.8",
+      "cop_approx": "35,700–94,500",
+      "fx_date": "2026-12-16",
+      "covers": "entry; sources conflict: a 2017 Shaanxi government page and a Trip.com review say entry is free with shows charged; intotravelchina lists 180 peak / 120 off-season and a 260 combo with skiing and shows; Dahepiao 2025 lists a 138 combo with the night light show",
+      "source_url": "https://intotravelchina.com/attractions/xi'an_attraction/bailuyuan-film-and-television-city.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Daily 09:00-20:00 (2024 ticket site; night session 17:30-20:00). A Ctrip page showed 09:00-18:00, last entry 17:30",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "Buy on Ctrip/Meituan or at the gate",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Lantian, Bailuyuan (outside the city)",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 240,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "day-trip",
+    "uniqueness": 3,
+    "one_liner": "Village film sets from the Shaanxi novel and TV series.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_01.jpg/1280px-%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_01.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_01.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Bailuyuan Film City",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: brick gate of the film town with couplets; Commons description 西安市蓝田县白鹿原影视城."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_04.jpg/1280px-%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_04.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_04.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Bailuyuan Film City sets",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_08.jpg/1280px-%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_08.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E9%B9%BF%E5%8E%9F%E5%BD%B1%E8%A7%86%E5%9F%8E_08.jpg",
+        "author": "Liuxingy",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Bailuyuan Film City, town street",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: hazy wide view over the film town's grounds and buildings (Commons: 白鹿原影视城, 2018). Weak but shows the site."
+      }
+    ],
+    "sources": [
+      "https://www.dahepiao.com/lvyounews1/20240325453750.html",
+      "https://www.openstreetmap.org/way/533105129",
+      "https://commons.wikimedia.org/wiki/Category:Bailuyuan_Film_City",
+      "https://intotravelchina.com/attractions/xi'an_attraction/bailuyuan-film-and-television-city.html",
+      "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171208_1595212_wap.html",
+      "https://www.dahepiao.com/lvyounews1/20250928532093.html"
+    ],
+    "missing": [
+      "hours: sources conflict (09:00-20:00 vs 09:00-18:00)",
+      "travel time from centre: only the item's own tip",
+      "one 2024 source shows a stray 6.18 listing, ignored",
+      "price (verifier): sources disagree widely (free entry 2017 / 68 group-buy 2024 / 180 peak gate price); range widened, check on Ctrip/Meituan before going"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Price corrected from 68-68 to 68-180: intotravelchina (2025 content) gives 180 peak-season gate price, 120 off-season, 260 combo; a 2017 government page says entry free with shows extra; Dahepiao 2025 sells a 138 combo incl. the night show. Status: open daily per Dahepiao and Ctrip (09:00-18:00, last entry 17:30); intotravelchina mentions 2025 events. Location: OSM way, reverse geocode on the S107 Guanzhong ring road in Lantian County, matching the address; WGS-84. Tue/Wed fine."
+    }
+  },
+  {
+    "id": "only-xian-26",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Biangbiang noodles",
+    "name_local": "biángbiáng面 / 油泼面",
+    "why": "Belt-wide hand-pulled noodles named with one of the most complex Chinese characters.",
+    "tip": "Any meal; ask for 'you po' (hot oil) style; cheap and filling.",
+    "status": "open",
+    "status_note": "Sold all day in shops across the city and Muslim Quarter; no closed day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.263371,
+      "lng": 108.938929,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263371,108.938929",
+      "amap_url": "https://uri.amap.com/marker?position=108.943576,34.261779&name=Muslim%20Quarter%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/164554515"
+    },
+    "price": {
+      "min": 25,
+      "max": 35,
+      "currency": "CNY",
+      "unit": "per bowl (vegetarian about 20)",
+      "usd_approx": "3.7–5.2",
+      "cop_approx": "13,100–18,400",
+      "fx_date": "2026-12-16",
+      "covers": "one bowl of hand-pulled belt noodles; 2026 street prices from a guide",
+      "source_url": "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Street stalls about 09:00-23:00; shops vary",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter / citywide",
+    "best_time": [
+      "lunch",
+      "dinner"
+    ],
+    "duration_min": 45,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "Belt-wide hand-pulled noodles with chilli oil and a famously hard character.",
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/4212/34878777393_f17b52e9da_b.jpg",
+        "source_page": "https://www.flickr.com/photos/77742560@N06/34878777393",
+        "author": "shankar s.",
+        "licence": "CC BY 2.0",
+        "caption": "Biangbiang noodle seller, Xi'an",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "A stall sign with the biang character at the Terracotta Warriors entrance piazza (Flickr description); a sign, not the noodles, and not in the Muslim Quarter."
+      },
+      {
+        "url": "https://live.staticflickr.com/65535/48254060436_f557091bf6_b.jpg",
+        "source_page": "https://www.flickr.com/photos/68147320@N02/48254060436",
+        "author": "T.Tseng",
+        "licence": "CC BY 2.0",
+        "caption": "Cumin-lamb biangbiang noodles in soup",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "Taken at Xi'an Famous Foods, New York (Flickr description 'Xi'an Famous Foods, New York NY'), not in Xi'an."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Spicy_Cumin_Lamb_Hand-Ripped_Noodles_in_Soup-_biangbiang_wide%2C_hand-ripped_noodles%2C_topped_with_sauteed_spicy_cumin_lamb%2C_in_lamb_broth.jpg",
+        "source_page": "https://commons.wikimedia.org/w/index.php?curid=87636399",
+        "author": "T.Tseng",
+        "licence": "CC BY 2.0",
+        "caption": "Biangbiang noodles, close up",
+        "view": "detail",
+        "width": 4032,
+        "verified_shows_place": false,
+        "rejected_reason": "Same photo as the previous one (Commons copy of the Flickr image), taken in New York: duplicate and wrong place."
+      }
+    ],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "https://www.openstreetmap.org/way/164554515",
+      "https://commons.wikimedia.org/wiki/File:Biang_Biang_noodles,_May_2019.jpg"
+    ],
+    "missing": [
+      "location: a named shop was not chosen; the point is the Muslim Quarter's Beiyuanmen street (catalogue's Nanyuanmen shop is only a lead)",
+      "photos (verifier): all three researcher photos rejected (a sign at the Terracotta Warriors piazza; two copies of one New York photo)",
+      "price (verifier): 25-35 only from China for Travelers (chinafortravlers.pages.dev is a mirror of the same site); no second retrievable source"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Photos: the Flickr 'biang' photo is a stall sign at the Terracotta Warriors entrance piazza; the T.Tseng photo and its Commons copy are from Xi'an Famous Foods, New York, and are the same image. Price not independently confirmed: the pages.dev source is a mirror of chinafortravelers.com (same text, updated 5 Dec 2026); search snippets (Qunar travelogue 20/bowl, a 2026 Sina piece with a 32 youpo mian) could not be opened. Location: Beiyuanmen point confirmed by reverse geocode (Beiyuanmen Pedestrian Street), WGS-84. Sold daily."
+    }
+  },
+  {
+    "id": "only-xian-27",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Roujiamo",
+    "name_local": "肉夹馍",
+    "why": "Stewed meat stuffed in a crisp flatbread, often called the 'Chinese hamburger'.",
+    "tip": "Snack, 10 min; Muslim Quarter versions use beef or lamb.",
+    "status": "open",
+    "status_note": "Sold all day all over the city; avoid tourist-street stalls charging 25-30.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.263371,
+      "lng": 108.938929,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263371,108.938929",
+      "amap_url": "https://uri.amap.com/marker?position=108.943576,34.261779&name=Muslim%20Quarter%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/164554515"
+    },
+    "price": {
+      "min": 10,
+      "max": 20,
+      "currency": "CNY",
+      "unit": "per roujiamo",
+      "usd_approx": "1.5–3",
+      "cop_approx": "5,200–10,500",
+      "fx_date": "2026-12-16",
+      "covers": "one flatbread filled with stewed meat; 10-15 (street-price guide) up to 12-20 (Jul 2026 article); frozen-bread tourist stalls ask 25-30",
+      "source_url": "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Stalls about 09:00-23:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter / citywide",
+    "best_time": [
+      "lunch"
+    ],
+    "duration_min": 15,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "Stewed meat in crisp flatbread; the Chinese 'hamburger'.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/%E5%8F%A4%E5%9F%8E%E6%A8%8A%E6%B0%8F%E8%85%8A%E6%B1%81%E8%82%89%E5%A4%B9%E9%A6%8D1.JPG",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E5%8F%A4%E5%9F%8E%E6%A8%8A%E6%B0%8F%E8%85%8A%E6%B1%81%E8%82%89%E5%A4%B9%E9%A6%8D1.JPG",
+        "author": "Steetsweet",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Fan Shi (Xi'an chain) roujiamo",
+        "view": "main",
+        "width": 929,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: roujiamo from Fan's (古城樊氏腊汁肉夹馍), a Xi'an chain; clearly the dish."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Roujiamo.jpg/1280px-Roujiamo.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Roujiamo.jpg",
+        "author": "Gary Soup",
+        "licence": "CC BY 2.0",
+        "caption": "Chicken roujiamo (photo taken in Beijing)",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Commons: 'Chicken Roujiamo from Tianyaoqiao Lu' (a street in Shanghai; the researcher's caption says Beijing); either way not Xi'an, and chicken with green peppers is not the Xi'an style."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Chinese_roujiamo.jpg/960px-Chinese_roujiamo.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chinese_roujiamo.jpg",
+        "author": "Senqi Ye",
+        "licence": "CC BY-SA 4.0",
+        "caption": "A roujiamo, close up",
+        "view": "detail",
+        "width": 1279,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "https://www.sina.cn/news/article/nimevat3844129.html",
+      "https://www.openstreetmap.org/way/164554515"
+    ],
+    "missing": [
+      "location: area anchor, not a specific stall; catalogue's WangKui shop (34.26385, 108.93914) is unconfirmed",
+      "price (verifier): second source is a search snippet of Lonely Planet (roujiamo ¥15 at a Beiyuanmen restaurant); the page refused direct fetch (403)"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price 10-20 consistent with Lonely Planet's ¥15 roujiamo on Beiyuanmen (search result; page 403 on fetch) and the researcher's Sina 2026 figure 12-20. Photos: Fan's roujiamo confirmed; Roujiamo.jpg is from Tianyaoqiao Lu (Shanghai, not Beijing as the researcher wrote): rejected. Location: Beiyuanmen point, reverse geocode OK. Daily."
+    }
+  },
+  {
+    "id": "only-xian-28",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Yangrou paomo",
+    "name_local": "羊肉泡馍",
+    "why": "You tear flatbread into tiny bits yourself before it is simmered in mutton soup.",
+    "tip": "1 h meal; tear pieces pea-small; eat with pickled garlic.",
+    "status": "open",
+    "status_note": "Sold at lunch and dinner every day; old shops like Lao Sun Jia and Tongshengxiang are around the Muslim Quarter and Bell Tower.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi (Lao Sun Jia is on Xiyangshi lane, shown by OSM at 34.2648, 108.9377)",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.264753,
+      "lng": 108.937689,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.264753,108.937689",
+      "amap_url": "https://uri.amap.com/marker?position=108.942333,34.26316&name=Lao%20Sun%20Jia%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/node/4516288794"
+    },
+    "price": {
+      "min": 35,
+      "max": 50,
+      "currency": "CNY",
+      "unit": "per bowl (old shops: hall bowl about 23-45)",
+      "usd_approx": "5.2–7.5",
+      "cop_approx": "18,400–26,200",
+      "fx_date": "2026-12-16",
+      "covers": "a bowl of mutton paomo with bread to tear; garlic and chilli sauce on the table",
+      "source_url": "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Shops about 10:00-21:00 (varies; not verified)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter / citywide",
+    "best_time": [
+      "lunch",
+      "dinner"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 5,
+    "one_liner": "You tear the bread yourself, then it is simmered in mutton soup.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Xiyang_Shi.jpg/1280px-Xiyang_Shi.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Xiyang_Shi.jpg",
+        "author": "Codas",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Xiyangshi lane in the Muslim Quarter, home of old paomo shops",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Yangrou_Paomo.JPG/1280px-Yangrou_Paomo.JPG",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Yangrou_Paomo.JPG",
+        "author": "Danielinblue",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Yangrou paomo, Xi'an",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: a bowl of yangrou paomo with chilli sauce (Commons: 'Xi'an cuisine, Yangrou Paomo', 2013)."
+      },
+      {
+        "url": "https://live.staticflickr.com/2024/2374314326_fd473e5165_b.jpg",
+        "source_page": "https://www.flickr.com/photos/86725020@N00/2374314326",
+        "author": "Ian Carvell",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "A bowl of paomo at Lao Sun Jia",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: diners tearing bread over paomo bowls; Flickr title 'A bowl of yangrou paomo at Lao Sun Jia'. Licence CC BY-NC-ND 2.0: link only."
+      }
+    ],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "https://www.sina.cn/news/article/nikrrtt1052210.html",
+      "https://www.openstreetmap.org/node/4516288794"
+    ],
+    "missing": [
+      "hours: not verified",
+      "price: ranges differ by shop; the Lao Sun Jia detail photo is NC-ND licensed, link only",
+      "price (verifier): second sources are 2026 Sina shop reviews seen only as search snippets (Lao Sun Jia about 41 per person; general bowls 20-50)"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price 35-50 matches 2026 Sina shop reviews (Lao Sun Jia ~41 per person; better bowls 40-50) seen in search results; pages could not be opened directly. Location: reverse geocode of 34.264753,108.937689 returns 老孙家泡馍 on Xiyangshi, WGS-84 OK. Lao Sun Jia photo (Flickr title) confirmed. Daily."
+    }
+  },
+  {
+    "id": "only-xian-29",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Liangpi cold noodles",
+    "name_local": "凉皮",
+    "why": "Chewy cold wheat or rice-skin noodles in chilli, vinegar and sesame, a Shaanxi staple.",
+    "tip": "Quick lunch; ideal in July heat; pair with a roujiamo.",
+    "status": "open",
+    "status_note": "Sold all day all over the city; no closed day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.263371,
+      "lng": 108.938929,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263371,108.938929",
+      "amap_url": "https://uri.amap.com/marker?position=108.943576,34.261779&name=Muslim%20Quarter%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/164554515"
+    },
+    "price": {
+      "min": 10,
+      "max": 15,
+      "currency": "CNY",
+      "unit": "per bowl or set",
+      "usd_approx": "1.5–2.2",
+      "cop_approx": "5,200–7,900",
+      "fx_date": "2026-12-16",
+      "covers": "a bowl of cold liangpi; combos with roujiamo and Bingfeng soda about 20",
+      "source_url": "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Stalls and shops about 09:00-23:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter / citywide",
+    "best_time": [
+      "lunch"
+    ],
+    "duration_min": 20,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Chewy cold wheat-skin noodles in chilli, vinegar and sesame.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%E9%BA%BB%E9%85%B1%E5%87%89%E7%9A%AE.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E9%BA%BB%E9%85%B1%E5%87%89%E7%9A%AE.jpg",
+        "author": "Steetsweet",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Sesame-paste liangpi from a Xi'an chain",
+        "view": "main",
+        "width": 929,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Shanxi_Liangpi_%E9%99%95%E8%A5%BF_%E5%87%89%E7%9A%AE.jpg/1280px-Shanxi_Liangpi_%E9%99%95%E8%A5%BF_%E5%87%89%E7%9A%AE.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Shanxi_Liangpi_%E9%99%95%E8%A5%BF_%E5%87%89%E7%9A%AE.jpg",
+        "author": "ウィキ太郎 ( Wiki Taro )",
+        "licence": "Public domain",
+        "caption": "Shaanxi liangpi, a plate",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Taken at XIAO WEI YA BO in Shinjuku, Tokyo (Commons description, GPS 35.70,139.70), not in Xi'an."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Liang_pi.jpg/1280px-Liang_pi.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Liang_pi.jpg",
+        "author": "我乃野云鹤",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Liangpi, close up",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "https://www.sina.cn/news/article/nimevat3844129.html"
+    ],
+    "missing": [
+      "location: area anchor, no specific shop",
+      "photos: the last two do not state a city",
+      "price (verifier): second source only via search snippets (Wei Jia liangpi 11 -> 12 from 1 Aug 2026, 36kr); 36kr page blocked by a security check"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Price 10-15 matches the 2026 Wei Jia chain price (12 after the 1 Aug 2026 rise, per 36kr in search results; page could not be opened). Photos: Shanxi_Liangpi is from a restaurant in Shinjuku, Tokyo (Commons GPS): rejected. Location: Beiyuanmen point OK. Daily."
+    }
+  },
+  {
+    "id": "only-xian-30",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Huanggui chou jiu",
+    "name_local": "黄桂稠酒",
+    "why": "A thick, sweet osmanthus-scented rice wine served chilled, a Xi'an specialty.",
+    "tip": "Low alcohol; try a bottle with dinner; often sold beside food stalls.",
+    "status": "open",
+    "status_note": "Sold at stalls and shops around the Muslim Quarter; stalls open about 09:00-23:00.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.263371,
+      "lng": 108.938929,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263371,108.938929",
+      "amap_url": "https://uri.amap.com/marker?position=108.943576,34.261779&name=Muslim%20Quarter%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/164554515"
+    },
+    "price": null,
+    "hours": "Stalls about 09:00-23:00 (general Muslim Quarter hours)",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter / citywide",
+    "best_time": [
+      "dinner"
+    ],
+    "duration_min": 15,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "A sweet chilled rice wine scented with osmanthus.",
+    "photos": [],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "https://www.openstreetmap.org/way/164554515"
+    ],
+    "missing": [
+      "photos: no usable Commons/Openverse image of huanggui chou jiu found",
+      "price: no source (searches only returned online shops)",
+      "alcohol strength not found",
+      "price (verifier): no price found in a second search either; stays null"
+    ],
+    "verifier": {
+      "photos": "rejected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "No photos to check (Commons search for 稠酒 also returns nothing). Price still not found. Travel China Guide's snack page (updated 8 Dec 2026) lists Huanggui Chou Jiu as a Xi'an specialty (at Xi'an Restaurant), consistent with 'open'. Location is the generic Muslim Quarter point; reverse geocode OK."
+    }
+  },
+  {
+    "id": "only-xian-31",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Bingfeng orange soda",
+    "name_local": "冰峰橙味汽水",
+    "why": "Xi'an's own retro orange soda in glass bottles, the local partner to every noodle meal.",
+    "tip": "Grab one with any meal; return the glass bottle at the stall.",
+    "status": "open",
+    "status_note": "Sold in shops and stalls across Xi'an; the brand dates from 1948.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Citywide in Xi'an shops and noodle stalls (Icepeak/Bingfeng is a Xi'an brand)",
+      "address_local": "西安市区各面馆、小店",
+      "lat": null,
+      "lng": null,
+      "datum": null,
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": "https://www.nbd.com.cn/articles/2021-08-11/1871161.html"
+    },
+    "price": null,
+    "hours": "Whenever shops are open",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Citywide",
+    "best_time": [
+      "lunch",
+      "dinner"
+    ],
+    "duration_min": 5,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Xi'an's own orange soda, the usual partner to a noodle meal.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hulutou.jpeg/1280px-Hulutou.jpeg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Hulutou.jpeg",
+        "author": "Acstar",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Hulutou paomo with a bottle of Bingfeng orange soda",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": null,
+        "rejected_reason": "pending"
+      }
+    ],
+    "sources": [
+      "https://www.nbd.com.cn/articles/2021-08-11/1871161.html",
+      "https://www.smzdm.com/p/177584433/"
+    ],
+    "missing": [
+      "photos: only one found; the brand's own pictures not used",
+      "price: no bottle price or bottle deposit found",
+      "location: citywide, no coordinate",
+      "price (verifier): an undated Qunar article gives 1.5 per 200 ml glass bottle; not current, not used"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Brand product, citywide: no coordinate is correct. Status: brand still sold (2024 industry press, 2026 noodle-shop set menus mention Bingfeng). Price stays null: only an undated 1.5/bottle figure found. The only photo is Hulutou paomo with a Bingfeng bottle at Tianfaya, Xi'an (Commons description)."
+    }
+  },
+  {
+    "id": "only-xian-32",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Persimmon cakes (huanggui shibing)",
+    "name_local": "黄桂柿子饼",
+    "why": "Fried persimmon-dough cakes stuffed with sugar, osmanthus and nuts.",
+    "tip": "Street snack, eat hot; filling is molten, bite carefully.",
+    "status": "open",
+    "status_note": "Street snack sold daily in the Muslim Quarter.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.263371,
+      "lng": 108.938929,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263371,108.938929",
+      "amap_url": "https://uri.amap.com/marker?position=108.943576,34.261779&name=Muslim%20Quarter%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/164554515"
+    },
+    "price": {
+      "min": 5,
+      "max": 10,
+      "currency": "CNY",
+      "unit": "per cake",
+      "usd_approx": "0.7–1.5",
+      "cop_approx": "2,600–5,200",
+      "fx_date": "2026-12-16",
+      "covers": "one fried persimmon cake; 2026 street prices",
+      "source_url": "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Stalls about 09:00-23:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 10,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "Fried persimmon-dough cakes filled with sugar and osmanthus.",
+    "photos": [],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/",
+      "https://touch.travel.qunar.com/comment/5810130"
+    ],
+    "missing": [
+      "photos: no usable Commons/Openverse image found",
+      "location: area anchor, no specific stall",
+      "price (verifier): 5-10 only from China for Travelers; a Qunar travelogue says plain cakes once sold for 2 (old); not confirmed"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Price kept as found but unconfirmed: no second current source. Travel China Guide (updated 8 Dec 2026) lists persimmon cakes as a Muslim Quarter snack. Location: generic Beiyuanmen point OK."
+    }
+  },
+  {
+    "id": "only-xian-33",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Jinggao 'mirror cakes'",
+    "name_local": "镜糕",
+    "why": "Tiny steamed rice cakes on a stick, topped with colourful sweet powders.",
+    "tip": "Street snack; a few yuan; good dessert on the food crawl.",
+    "status": "open",
+    "status_note": "Street snack sold daily in the Muslim Quarter.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Muslim Quarter (Beiyuanmen), Lianhu District, Xi'an, Shaanxi",
+      "address_local": "陕西省西安市莲湖区北院门（回民街）",
+      "lat": 34.263371,
+      "lng": 108.938929,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, then walk west under the Drum Tower archway; or Line 6 Guangjijie / Line 1 Sajinqiao for the side lanes",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263371,108.938929",
+      "amap_url": "https://uri.amap.com/marker?position=108.943576,34.261779&name=Muslim%20Quarter%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/way/164554515"
+    },
+    "price": null,
+    "hours": "Stalls about 09:00-23:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": null,
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Muslim Quarter",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 10,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "Small steamed rice cakes on a stick with coloured sweet toppings.",
+    "photos": [],
+    "sources": [
+      "https://chinafortravlers.pages.dev/guides/muslim-quarter-xian-food/"
+    ],
+    "missing": [
+      "photos: no usable image found",
+      "price: not stated in any source found",
+      "location: area anchor, no specific stall",
+      "photos (verifier): Commons search for 镜糕 returns nothing"
+    ],
+    "verifier": {
+      "photos": "rejected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "No photo and no price found in a second search either. Listed as a Muslim Quarter snack by the guide; status kept. Location: generic Beiyuanmen point OK."
+    }
+  },
+  {
+    "id": "only-xian-34",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Xi'an",
+    "subsection": "Food & drink",
+    "name": "Dumpling banquet",
+    "name_local": "德发长饺子宴",
+    "why": "A Xi'an tradition of dozens of dumplings shaped like animals and fruits.",
+    "tip": "Dinner ~1.5 h; confirm the restaurant is still serving the set.",
+    "status": "open",
+    "status_note": "Open daily per guides (about 10:00-22:00); you are there Tue 6 and Wed 7 Jul. The banquet is served on the 2nd floor; call ahead for the full set.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Defachang (Bell Tower branch), 3 West Street (Xi Dajie), Bell and Drum Tower Plaza, Lianhu District, Xi'an. Other branches: 74 Youyi West Road (Small Wild Goose Pagoda branch), Yongning Art Hall B2 (South Street)",
+      "address_local": "西安市莲湖区西大街3号钟鼓楼广场 德发长（钟楼店）",
+      "lat": 34.261867,
+      "lng": 108.940698,
+      "datum": "WGS-84",
+      "nearest_station": "Zhonglou (Line 2), exit C, about 5 min walk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.261867,108.940698",
+      "amap_url": "https://uri.amap.com/marker?position=108.94535,34.260278&name=Defachang%20Xi%27an&coordinate=gaode&callnative=1",
+      "source_url": "https://www.openstreetmap.org/node/4516349189"
+    },
+    "price": {
+      "min": 100,
+      "max": 120,
+      "currency": "CNY",
+      "unit": "average spend per person (Travel China Guide)",
+      "usd_approx": "14.9–17.9",
+      "cop_approx": "52,500–63,000",
+      "fx_date": "2026-12-16",
+      "covers": "average spend; the full banquet set price is not published. Other figures: Ctrip ~69 per person at another branch; reviews 180+ in a private room; tour platforms sell it at about USD 20",
+      "source_url": "https://travelchinaguide.com/cityguides/xian/dumpling-dinner.htm",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Daily about 10:00-22:00 (one guide; Ctrip shows opening at 10:30)",
+    "closed_days": [],
+    "booking": {
+      "needed": null,
+      "how": "Call ahead for the banquet set (one guide); walk-ins get a la carte dumplings downstairs",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Bell Tower / Drum Tower",
+    "best_time": [
+      "dinner"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "A dozens-of-dumplings set shaped like animals and fruit.",
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/5634/23515234651_4a8d22bdc3_b.jpg",
+        "source_page": "https://www.flickr.com/photos/8457200@N02/23515234651",
+        "author": "campbelj45ca",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Dumpling banquet, Xi'an",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "Venue not identified (Flickr title only 'Xi'an Dumpling Banquet'); shows bottles and a hot pot with a text overlay, not clearly dumplings or Defachang."
+      },
+      {
+        "url": "https://live.staticflickr.com/8070/8180583006_2fd419aece_b.jpg",
+        "source_page": "https://www.flickr.com/photos/32400437@N07/8180583006",
+        "author": "mmmyoso",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "Dumplings at De Fa Chang Restaurant",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true,
+        "verifier_note": "Viewed: shaped dumplings in a bamboo steamer; Flickr title 'From the Dumpling Banquet at De Fa Chang Restaurant (德发长) - Xi'an'. Licence CC BY-NC-ND 2.0: link only."
+      },
+      {
+        "url": "https://live.staticflickr.com/6073/6081780107_de77c27618_b.jpg",
+        "source_page": "https://www.flickr.com/photos/41614647@N04/6081780107",
+        "author": "SteFou!",
+        "licence": "CC BY 2.0",
+        "caption": "Dumplings, Xi'an",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "A tour-group banquet hall with a stage (Flickr: 'our first night was a dumpling banquet', venue not named); looks like a dinner-show venue, not Defachang."
+      }
+    ],
+    "sources": [
+      "https://www.openstreetmap.org/node/4516349189",
+      "https://gs.ctrip.com/html5/you/foods/7/18490401.html",
+      "https://www.trvlogue.com/en/xian-dumpling-feast-defachang",
+      "https://travelchinaguide.com/cityguides/xian/dumpling-dinner.htm",
+      "https://wanderlog.com/place/details/2624921/defachang"
+    ],
+    "missing": [
+      "status: item was check:true; restaurant still listed as open in 2026 guides",
+      "photos: Defachang dumpling photos are NC-ND; link only",
+      "price (verifier): 100-120 is an average spend, not the set price; banquet set price still not published",
+      "hours: only one guide (10:00-22:00) and Ctrip (from 10:30)"
+    ],
+    "verifier": {
+      "photos": "pending",
+      "location": "corrected",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Address conflict resolved: Travel China Guide (updated 8 Dec 2026) lists three branches; the Bell Tower one is 3 West Street on Zhonggulou Square, Lianhu District, and 74 Youyi West Rd is the Small Wild Goose Pagoda branch. Reverse geocode of 34.261867,108.940698 returns 'Defachang, 钟鼓楼广场, Lianhu District': WGS-84 OK. Price corrected from null to 100-120 average per person (Travel China Guide). Status: listed with current branches in Dec 2026, open daily; Tue/Wed fine. Photos: only the De Fa Chang dumplings photo (Flickr title) is confirmed."
+    }
+  }
+]

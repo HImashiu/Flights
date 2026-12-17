@@ -1,0 +1,1806 @@
+[
+ {
+  "id": "sh240-places-001",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-01"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "The Bund",
+  "name_local": "外滩",
+  "why": "The 1920s–30s waterfront. Come at dusk, when both banks light up. / The classic Pudong skyline shot; blue hour is best.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open all day, all year; lights on in the evening (May–Oct about 19:00–23:00); you are there Mon 21 – Fri 25 Jun",
+  "date_conflict": false,
+  "location": {
+   "address_en": "The Bund (Zhongshan East 1st Road), Huangpu District, Shanghai",
+   "address_local": "外滩（中山东一路），黄浦区，上海",
+   "lat": 31.235336,
+   "lng": 121.487632,
+   "datum": "WGS-84",
+   "nearest_station": "East Nanjing Road (Lines 2, 10), about 10 min walk east along East Nanjing Road",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.235336,121.487632",
+   "amap_url": "https://uri.amap.com/marker?position=121.492108,31.233356&name=The%20Bund&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/2142077"
+  },
+  "price": null,
+  "hours": "open 24 hours (promenade); light show about 19:00–23:00 in May–Oct",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "The Bund / Huangpu waterfront",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "1920s–30s bank row facing the Pudong skyline; go at dusk",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Shanghai%2C_Bund_-_panoramio.jpg/1280px-Shanghai%2C_Bund_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai,_Bund_-_panoramio.jpg",
+    "author": "Jarosław Baranowski",
+    "licence": "CC BY-SA 3.0",
+    "caption": "The Bund waterfront and the old bank buildings",
+    "view": "main",
+    "width": 2592,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2014.11.15.195634_Bund_at_night_Shanghai.jpg/1280px-2014.11.15.195634_Bund_at_night_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2014.11.15.195634_Bund_at_night_Shanghai.jpg",
+    "author": "Hermann Luyken",
+    "licence": "CC0",
+    "caption": "The Bund at night",
+    "view": "inside",
+    "width": 2736,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Customs_House_20212-Shanghai_%2832203033004%29.jpg/1280px-Customs_House_20212-Shanghai_%2832203033004%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Customs_House_20212-Shanghai_(32203033004).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Customs House, the clock tower on the Bund",
+    "view": "detail",
+    "width": 3000,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/bund.htm",
+   "https://www.openstreetmap.org/relation/2142077"
+  ],
+  "missing": [
+   "price: sources do not state an admission fee for the promenade (none charged in practice, not confirmed in a source)",
+   "station exit: not given by source"
+  ]
+ },
+ {
+  "id": "sh240-places-002",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-03",
+   "only-shanghai-02",
+   "only-shanghai-03"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Tower",
+  "name_local": "上海中心大厦",
+  "why": "China’s tallest building; the observation deck is on floor 118. / Looking down on Jin Mao and the bottle opener. / Deck ~546 m up China's tallest building, reached by ultra-fast lifts in about 55 seconds / 120th-floor restaurant holding Guinness's 'highest restaurant in a building' title",
+  "tip": "~180 RMB; book a timed slot online and go right after a rain shower for clear views / Book days ahead; afternoon tea is the cheapest way to eat at the top",
+  "status": "open",
+  "status_note": "open daily; reseller sources disagree on exact closing time (21:30–22:00); no closed day found",
+  "date_conflict": false,
+  "location": {
+   "address_en": "501 Yincheng Middle Road, Pudong New Area, Shanghai",
+   "address_local": "银城中路501号，浦东新区，上海",
+   "lat": 31.23565,
+   "lng": 121.501254,
+   "datum": "WGS-84",
+   "nearest_station": "Lujiazui (Lines 2, 14), Exit 9 (underground link to B2) or 9A",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.23565,121.501254",
+   "amap_url": "https://uri.amap.com/marker?position=121.505681,31.23363&name=Shanghai%20Tower&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/165792123"
+  },
+  "price": {
+   "min": 180,
+   "max": 298,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "27–44",
+   "cop_approx": "94,000–156,000",
+   "fx_date": "2026-12-16",
+   "covers": "observatory 118F standard 180; with damper show 268; VIP experience 298 (adult; seniors/students 120 with ID; children 1.2–1.4 m 90)",
+   "source_url": "https://www.wanderinchina.com/destinations/shanghai/shanghai-tower/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 08:30–22:00, last entry ~21:30 (sources differ: some say 08:30–21:30 or 10:00–22:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "timed ticket online (Trip.com/Klook or official mini-program); bring the physical passport, ticket name must match",
+   "opens_days_before": null,
+   "book_by": "2027-06-20"
+  },
+  "zone": "Lujiazui, Pudong",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "China's tallest tower; 118F deck and a view of the tuned damper",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Shanghai_Tower_%2840402%29.jpg/1280px-Shanghai_Tower_%2840402%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Tower_(40402).jpg",
+    "author": "Janak Bhatta",
+    "licence": "CC BY 4.0",
+    "caption": "Shanghai Tower from across the river",
+    "view": "main",
+    "width": 4624,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Views_from_the_Shanghai_Tower_03.jpg/1280px-Views_from_the_Shanghai_Tower_03.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Views_from_the_Shanghai_Tower_03.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "View from the observation deck",
+    "view": "inside",
+    "width": 4032,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/20191222%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E9%98%BB%E5%B0%BC%E5%99%A8.jpg/1280px-20191222%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E9%98%BB%E5%B0%BC%E5%99%A8.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20191222%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E9%98%BB%E5%B0%BC%E5%99%A8.jpg",
+    "author": "MasaneMiyaPA",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The eddy-current damper inside the tower",
+    "view": "detail",
+    "width": 2454,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.wanderinchina.com/destinations/shanghai/shanghai-tower/",
+   "https://uk.trip.com/guide/attraction/shanghai-tower-tickets.html",
+   "https://www.openstreetmap.org/way/165792123"
+  ],
+  "missing": [
+   "hours: no official page found; reseller listings conflict",
+   "price: no official ticket page; 180 matches several guides (Trip.com, AAA, Wander in China)"
+  ]
+ },
+ {
+  "id": "sh240-places-003",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "only-shanghai-07"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Oriental Pearl Tower",
+  "name_local": "东方明珠广播电视塔",
+  "why": "The pink-sphered TV tower, with a glass-floor level. / Walk a see-through floor ringing the 1990s space-age tower that defined Shanghai's skyline",
+  "tip": "Go near sunset; combo tickets with the Shanghai history museum inside are cheap",
+  "status": "open",
+  "status_note": "open daily; no closed day found; you can go any day 21–25 Jun",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1 Century Avenue, Lujiazui, Pudong New Area, Shanghai",
+   "address_local": "世纪大道1号，浦东新区，上海",
+   "lat": 31.241946,
+   "lng": 121.49526,
+   "datum": "WGS-84",
+   "nearest_station": "Lujiazui (Lines 2, 14), Exit 2, about 3 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.241946,121.49526",
+   "amap_url": "https://uri.amap.com/marker?position=121.499709,31.239947&name=Oriental%20Pearl%20Tower&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/40778038"
+  },
+  "price": {
+   "min": 199,
+   "max": 299,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "30–45",
+   "cop_approx": "104,000–157,000",
+   "fx_date": "2026-12-16",
+   "covers": "Two-Sphere 199; Three-Sphere 220 (Wander in China) to about 299 (reseller, higher in summer holidays); seniors 65+ half price on site",
+   "source_url": "https://www.wanderinchina.com/nl/destinations/shanghai/skyline-views/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 09:00–21:00, last entry 20:00–20:30 (sources differ)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "tickets on site, or official mini-program / Trip.com to skip the queue",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Lujiazui, Pudong",
+  "best_time": [
+   "sunset",
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Pink-sphere 1990s TV tower with a glass-floor level",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2015_Oriental_Pearl_Tower%2C_Pudong%2C_Shanghai.jpg/1280px-2015_Oriental_Pearl_Tower%2C_Pudong%2C_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2015_Oriental_Pearl_Tower,_Pudong,_Shanghai.jpg",
+    "author": "Gary Todd",
+    "licence": "CC0",
+    "caption": "Oriental Pearl Tower",
+    "view": "main",
+    "width": 3456,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%A1%94%E5%86%85_-_panoramio.jpg/1280px-%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%A1%94%E5%86%85_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%A1%94%E5%86%85_-_panoramio.jpg",
+    "author": "jackiezhang",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Inside the tower",
+    "view": "inside",
+    "width": 1600,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/2010_Shanghai%2C_Viewed_from_Oriental_Pearl_Tower_03.jpg/1280px-2010_Shanghai%2C_Viewed_from_Oriental_Pearl_Tower_03.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2010_Shanghai,_Viewed_from_Oriental_Pearl_Tower_03.jpg",
+    "author": "Gary Lee Todd, Ph.D.",
+    "licence": "CC0",
+    "caption": "View of the city from the tower",
+    "view": "detail",
+    "width": 4752,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.wanderinchina.com/nl/destinations/shanghai/skyline-views/",
+   "https://www.trip.com/guide/attraction/oriental-pearl-tower.html",
+   "https://www.openstreetmap.org/way/40778038"
+  ],
+  "missing": [
+   "hours: no official page; sources differ",
+   "price: sources differ (199–299); no official 2026 price list found",
+   "museum combo price not found"
+  ]
+ },
+ {
+  "id": "sh240-places-004",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai World Financial Center",
+  "name_local": "上海环球金融中心",
+  "why": "The “bottle opener”; its skywalk is on floor 100.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open; Shanghai Daily (Jan 2026) reports the 100F deck reopened; no closed day found",
+  "date_conflict": false,
+  "location": {
+   "address_en": "100 Century Avenue, Lujiazui, Pudong New Area, Shanghai",
+   "address_local": "世纪大道100号，浦东新区，上海",
+   "lat": 31.236577,
+   "lng": 121.503041,
+   "datum": "WGS-84",
+   "nearest_station": "Lujiazui (Lines 2, 14), Exit 8, about 5 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.236577,121.503041",
+   "amap_url": "https://uri.amap.com/marker?position=121.507462,31.234552&name=Shanghai%20World%20Financial%20Center&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/10691100"
+  },
+  "price": {
+   "min": 120,
+   "max": 180,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "18–27",
+   "cop_approx": "63,000–94,000",
+   "fx_date": "2026-12-16",
+   "covers": "94F only 120; combo 94F+97F+100F 180 (adult; undated guide, not checked against an official page)",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/financial-center.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "10:00–22:00, last entry 21:30 (undated guide)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "WeChat mini-program or on site with passport",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Lujiazui, Pudong",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "The 'bottle opener' with a 100F deck and glass walkway",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Night_shot_of_the_Shanghai_World_Financial_Centre.jpg/1280px-Night_shot_of_the_Shanghai_World_Financial_Centre.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Night_shot_of_the_Shanghai_World_Financial_Centre.jpg",
+    "author": "Robpics69",
+    "licence": "Public domain",
+    "caption": "Shanghai World Financial Center at night",
+    "view": "main",
+    "width": 1920,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Interiors_of_the_Shanghai_World_Financial_Center_20150606_174238.jpg/1280px-Interiors_of_the_Shanghai_World_Financial_Center_20150606_174238.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Interiors_of_the_Shanghai_World_Financial_Center_20150606_174238.jpg",
+    "author": "Qa003qa003",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Interior of the building",
+    "view": "inside",
+    "width": 4160,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Flickr_-_Shinrya_-_100th_Floor_of_the_Shanghai_World_Financial_Center.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Shinrya_-_100th_Floor_of_the_Shanghai_World_Financial_Center.jpg",
+    "author": "Pete Stewart from Perth, Australia",
+    "licence": "CC BY-SA 2.0",
+    "caption": "The 100th-floor observatory",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/financial-center.htm",
+   "https://www.citynewsservice.cn/articles/Hai-Guide-Soak-in-breathtaking-views-while-enjoying-the-high-life-znxev36m"
+  ],
+  "missing": [
+   "price/hours: only an undated guide; no official page found",
+   "osm source url for the building is a way id; see osm search 'Shanghai World Financial Center'"
+  ]
+ },
+ {
+  "id": "sh240-places-005",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Jin Mao Tower",
+  "name_local": "金茂大厦",
+  "why": "A pagoda-shaped skyscraper; its hotel atrium is worth a look.",
+  "tip": "",
+  "status": "open",
+  "status_note": "88F deck open daily; the Skywalk is closed on Tuesday mornings (you are there Tue 22 Jun: go in the afternoon or another day)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "88 Century Avenue, Lujiazui, Pudong New Area, Shanghai",
+   "address_local": "世纪大道88号，浦东新区，上海",
+   "lat": 31.23725,
+   "lng": 121.50142,
+   "datum": "WGS-84",
+   "nearest_station": "Lujiazui (Line 2), Exit 6, about 5 min walk south",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.23725,121.50142",
+   "amap_url": "https://uri.amap.com/marker?position=121.505847,31.23523&name=Jin%20Mao%20Tower&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/376075961"
+  },
+  "price": {
+   "min": 120,
+   "max": 368,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "18–55",
+   "cop_approx": "63,000–193,000",
+   "fx_date": "2026-12-16",
+   "covers": "88F deck 120; Skywalk 288–368 including the 88F deck (guide; passport needed)",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/jinmao.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "88F deck 08:30–21:30 (last entry 21:00); Skywalk 09:00–20:30",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "book the Skywalk ahead (resellers need 1 working day); bring passport",
+   "opens_days_before": null,
+   "book_by": "2027-06-20"
+  },
+  "zone": "Lujiazui, Pudong",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Pagoda-shaped tower; 88F deck, outdoor Skywalk, Grand Hyatt atrium",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Jin_Mao_Tower_Close-Up.jpg/1280px-Jin_Mao_Tower_Close-Up.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jin_Mao_Tower_Close-Up.jpg",
+    "author": "Jakob Montrasio",
+    "licence": "CC BY 2.0",
+    "caption": "Jin Mao Tower",
+    "view": "main",
+    "width": 3139,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/View_from_82_to_a_50_floor_%28reception%29_of_hotel_of_Grand_Hyatt%2C_Shanghai_-_panoramio.jpg/1280px-View_from_82_to_a_50_floor_%28reception%29_of_hotel_of_Grand_Hyatt%2C_Shanghai_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:View_from_82_to_a_50_floor_(reception)_of_hotel_of_Grand_Hyatt,_Shanghai_-_panoramio.jpg",
+    "author": "7777777kz",
+    "licence": "CC BY 3.0",
+    "caption": "Atrium of the Grand Hyatt inside the tower",
+    "view": "inside",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/JinMao_observation_deck.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:JinMao_observation_deck.jpg",
+    "author": "Дмитрий Фиронов",
+    "licence": "CC BY 3.0",
+    "caption": "The 88th-floor observation deck",
+    "view": "detail",
+    "width": 800,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/jinmao.htm",
+   "https://www.247tickets.com/t/skywalk-experience-jin-mao/",
+   "https://www.openstreetmap.org/way/376075961"
+  ],
+  "missing": [
+   "price: resellers vary (50–368); no official page found",
+   "hotel atrium photo is from the Grand Hyatt floors, not the lobby"
+  ]
+ },
+ {
+  "id": "sh240-places-006",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Yu Garden",
+  "name_local": "豫园",
+  "why": "A Ming-dynasty garden of rockeries, ponds and pavilions.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open daily per most sources; two listings say closed Mondays, so on Mon 21 Jun confirm; Tue–Fri certainly fine",
+  "date_conflict": false,
+  "location": {
+   "address_en": "218 Anren Street, Huangpu District, Shanghai",
+   "address_local": "安仁街218号，黄浦区，上海",
+   "lat": 31.228927,
+   "lng": 121.487975,
+   "datum": "WGS-84",
+   "nearest_station": "Yuyuan Garden (Lines 10, 14), Exit 1 (Line 10) or Exit 7 (Line 14), 5–6 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.228927,121.487975",
+   "amap_url": "https://uri.amap.com/marker?position=121.492449,31.226943&name=Yu%20Garden&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/40036584"
+  },
+  "price": {
+   "min": 40,
+   "max": 40,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "6.0",
+   "cop_approx": "21,000",
+   "fx_date": "2026-12-16",
+   "covers": "garden entry in June (40 Apr–Nov; 30 Dec–Mar); students half price with ID; children under 1.3 m free",
+   "source_url": "https://us.trip.com/guide/attraction/yu-garden-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00–16:30, last entry 16:00 (some sources 08:30–17:00 seasonal)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "buy at the gate, or reserve online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Old City / Yuyuan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Ming-dynasty garden of rockeries, ponds and pavilions",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Yuyuan_garden_%288373052634%29.jpg/1280px-Yuyuan_garden_%288373052634%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yuyuan_garden_(8373052634).jpg",
+    "author": "Fredrik Rubensson from Stockholm, Sweden",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Yu Garden",
+    "view": "main",
+    "width": 4912,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Tour_of_Yu_Garden_03.jpg/1280px-Tour_of_Yu_Garden_03.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tour_of_Yu_Garden_03.jpg",
+    "author": "Rose Abrams",
+    "licence": "CC BY 4.0",
+    "caption": "Inside the garden",
+    "view": "inside",
+    "width": 4320,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Tour_of_Yu_Garden_09.jpg/1280px-Tour_of_Yu_Garden_09.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tour_of_Yu_Garden_09.jpg",
+    "author": "Rose Abrams",
+    "licence": "CC BY 4.0",
+    "caption": "Garden detail",
+    "view": "detail",
+    "width": 4320,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://us.trip.com/guide/attraction/yu-garden-tickets.html",
+   "https://www.trvlogue.com/en/yu-garden-shanghai-tickets",
+   "https://www.openstreetmap.org/way/40036584"
+  ],
+  "missing": [
+   "hours/closed days: no official page; sources conflict on Mondays",
+   "local-script address from listings, not an official page"
+  ]
+ },
+ {
+  "id": "sh240-places-007",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "City God Temple & Yuyuan Bazaar",
+  "name_local": "城隍庙 / 豫园商城",
+  "why": "A busy temple and snack-street maze next to Yu Garden.",
+  "tip": "",
+  "status": "open",
+  "status_note": "temple open daily; the bazaar streets are open all day; sources conflict on temple fee (free vs 10 CNY)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "249 Middle Fangbang Road, Huangpu District, Shanghai (next to Yu Garden)",
+   "address_local": "方浜中路249号，黄浦区，上海",
+   "lat": 31.227879,
+   "lng": 121.488191,
+   "datum": "WGS-84",
+   "nearest_station": "Yuyuan Garden (Lines 10, 14), Exit 1 or 3",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.227879,121.488191",
+   "amap_url": "https://uri.amap.com/marker?position=121.492664,31.225894&name=City%20God%20Temple%20%26%20Yuyuan%20Bazaar&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/40036659"
+  },
+  "price": {
+   "min": 0,
+   "max": 10,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0.0–1.5",
+   "cop_approx": "0–5,000",
+   "fx_date": "2026-12-16",
+   "covers": "temple entry: one guide says free, another 10 CNY with three incense sticks; the Yuyuan Bazaar streets are free to walk",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/old-city-god-temple.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "temple about 08:30–16:30/17:00 (seasonal; sources differ); bazaar shops about 10:00–21:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Old City / Yuyuan",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Busy temple and snack-street maze beside Yu Garden",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Fangbang_Middle_Road_20231211155528.jpg/1280px-Fangbang_Middle_Road_20231211155528.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fangbang_Middle_Road_20231211155528.jpg",
+    "author": "XiaYZ2023",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Middle Fangbang Road, the street of the temple",
+    "view": "main",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Perle_des_Ostens_und_Teehaus_am_Yu-Garten_-_panoramio.jpg/1280px-Perle_des_Ostens_und_Teehaus_am_Yu-Garten_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Perle_des_Ostens_und_Teehaus_am_Yu-Garten_-_panoramio.jpg",
+    "author": "Immanuel Giel",
+    "licence": "CC BY 3.0",
+    "caption": "Tea house and bazaar roofs by Yu Garden",
+    "view": "inside",
+    "width": 2777,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Yu_Garden_Shanghai_November_2017_006.jpg/1280px-Yu_Garden_Shanghai_November_2017_006.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yu_Garden_Shanghai_November_2017_006.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Yuyuan area roofs",
+    "view": "detail",
+    "width": 5820,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/old-city-god-temple.htm",
+   "https://chinatripedia.com/city-god-temple-shanghai-tickets-highlights-opening-hours-and-tips/",
+   "https://www.openstreetmap.org/way/40036659"
+  ],
+  "missing": [
+   "photos: none confirmed of the temple building itself; these show the street and bazaar next to it",
+   "hours: sources differ",
+   "price: sources conflict",
+   "local-script station exit varies by source",
+   "bazaar shop hours: no source, general expectation only"
+  ]
+ },
+ {
+  "id": "sh240-places-008",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-12"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Nanjing Road East",
+  "name_local": "南京东路步行街",
+  "why": "The neon pedestrian street, lined with flagship stores. / A canyon of neon signs.",
+  "tip": "",
+  "status": "open",
+  "status_note": "public street, always open; shops about 10:00–22:00; best after dark",
+  "date_conflict": false,
+  "location": {
+   "address_en": "East Nanjing Road Pedestrian Street, Huangpu District, Shanghai",
+   "address_local": "南京东路步行街，黄浦区，上海",
+   "lat": 31.23472,
+   "lng": 121.47444,
+   "datum": "WGS-84",
+   "nearest_station": "People's Square (Lines 1, 2, 8) at the west end or East Nanjing Road (Lines 2, 10) at the east end",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.23472,121.47444",
+   "amap_url": "https://uri.amap.com/marker?position=121.478961,31.232778&name=Nanjing%20Road%20East&coordinate=gaode&callnative=1",
+   "source_url": "https://www.wikidata.org/wiki/Q579977"
+  },
+  "price": null,
+  "hours": "open 24 hours (street); shops typically 10:00–22:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Nanjing Road / Huangpu",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Neon-lit pedestrian shopping street from People's Square to the Bund",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Nanjing_Road%2CShanghai_China_-_panoramio.jpg/1280px-Nanjing_Road%2CShanghai_China_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nanjing_Road,Shanghai_China_-_panoramio.jpg",
+    "author": "Xiaotong Gao",
+    "licence": "CC BY-SA 3.0",
+    "caption": "East Nanjing Road shopping street",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Nanjing_Road_at_night%2C_looking_towards_Xinshijie.jpg/1280px-Nanjing_Road_at_night%2C_looking_towards_Xinshijie.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nanjing_Road_at_night,_looking_towards_Xinshijie.jpg",
+    "author": "Benlisquare",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Nanjing Road at night",
+    "view": "inside",
+    "width": 6000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Caitongdetang_at_450_East_Nanjing_Road-20220828.jpg/1280px-Caitongdetang_at_450_East_Nanjing_Road-20220828.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Caitongdetang_at_450_East_Nanjing_Road-20220828.jpg",
+    "author": "Shwangtianyuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Old shop front on East Nanjing Road",
+    "view": "detail",
+    "width": 7296,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.wikidata.org/wiki/Q579977",
+   "https://www.travelchinaguide.com/attraction/shanghai/bund.htm"
+  ],
+  "missing": [
+   "price: no source states entry (a public street)",
+   "coordinates are Wikidata's point for Nanjing Road, at the People's Square end of the pedestrian stretch",
+   "shop hours: no source, general expectation only"
+  ]
+ },
+ {
+  "id": "sh240-places-009",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-19"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Nanjing Road West",
+  "name_local": "南京西路",
+  "why": "The luxury-mall strip, also home to the LV ship. / Gold roofs against glass towers.",
+  "tip": "",
+  "status": "open",
+  "status_note": "public street, always open; mall hours vary (about 10:00–22:00)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "West Nanjing Road, Jing'an District, Shanghai (malls between West Nanjing Road station and Jing'an Temple)",
+   "address_local": "南京西路，静安区，上海",
+   "lat": 31.230467,
+   "lng": 121.457953,
+   "datum": "WGS-84",
+   "nearest_station": "West Nanjing Road (Lines 2, 12, 13); Jing'an Temple (Lines 2, 7, 14) at the west end",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.230467,121.457953",
+   "amap_url": "https://uri.amap.com/marker?position=121.462524,31.228565&name=Nanjing%20Road%20West&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/5306464712"
+  },
+  "price": null,
+  "hours": "open 24 hours (street); malls typically 10:00–22:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jing'an / West Nanjing Road",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Luxury-mall strip of gold roofs against glass towers",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/%E9%9D%99%E5%AE%89%E5%AF%BA_-_panoramio_%284%29.jpg/1280px-%E9%9D%99%E5%AE%89%E5%AF%BA_-_panoramio_%284%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%9D%99%E5%AE%89%E5%AF%BA_-_panoramio_(4).jpg",
+    "author": "Weixi Zeng",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Jing'an Temple roofs among towers at the west end of West Nanjing Road",
+    "view": "main",
+    "width": 4320,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Jing%27an_Temple%2C_Jing%27an%2C_Shanghai%2C_China%2C_200040_-_panoramio_%281%29.jpg/1280px-Jing%27an_Temple%2C_Jing%27an%2C_Shanghai%2C_China%2C_200040_-_panoramio_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jing%27an_Temple,_Jing%27an,_Shanghai,_China,_200040_-_panoramio_(1).jpg",
+    "author": "Haluk Comertel",
+    "licence": "CC BY 3.0",
+    "caption": "Jing'an Temple area on West Nanjing Road",
+    "view": "detail",
+    "width": 3088,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/node/5306464712"
+  ],
+  "missing": [
+   "photos: only 2, both of the Jing'an Temple end; no clear Commons photo of the mall strip or the LV ship found (rate limit)",
+   "price: street, no source",
+   "coordinates are the West Nanjing Road station, not the whole street",
+   "LV ship / mall hours: no source"
+  ]
+ },
+ {
+  "id": "sh240-places-010",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-malls-11"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "People’s Square",
+  "name_local": "人民广场",
+  "why": "The civic heart, with museums, the Grand Theatre and People’s Park. / Central and easy to reach.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open square and park; museums around it have their own closed days (Shanghai Museum closed Mondays)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "People's Square, Huangpu District, Shanghai",
+   "address_local": "人民广场，黄浦区，上海",
+   "lat": 31.233889,
+   "lng": 121.470988,
+   "datum": "WGS-84",
+   "nearest_station": "People's Square (Lines 1, 2, 8)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.233889,121.470988",
+   "amap_url": "https://uri.amap.com/marker?position=121.47552,31.231956&name=People%E2%80%99s%20Square&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/513764717"
+  },
+  "price": null,
+  "hours": "square open all day; People's Park about 06:00–18:00 (not checked)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "People's Square",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 45,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Civic heart: museums, Grand Theatre, fountain and People's Park",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/People%27s_Square_of_Shanghai_City_at_night.jpg/1280px-People%27s_Square_of_Shanghai_City_at_night.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:People%27s_Square_of_Shanghai_City_at_night.jpg",
+    "author": "そらみみ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "People's Square at night",
+    "view": "main",
+    "width": 4032,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Fountain_People%27s_Square_Shanghai_1.jpg/1280px-Fountain_People%27s_Square_Shanghai_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fountain_People%27s_Square_Shanghai_1.jpg",
+    "author": "kallerna",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fountain on the square",
+    "view": "inside",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/People%27s_Square_Shanghai_November_2017_001.jpg/1280px-People%27s_Square_Shanghai_November_2017_001.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:People%27s_Square_Shanghai_November_2017_001.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 4.0",
+    "caption": "People's Square",
+    "view": "detail",
+    "width": 4900,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/513764717"
+  ],
+  "missing": [
+   "price: public square, no source",
+   "park hours: not sourced",
+   "coordinates are OSM's point for the square (station area)"
+  ]
+ },
+ {
+  "id": "sh240-places-011",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-places-012",
+   "sh240-brands-30",
+   "sh240-gems-12",
+   "sh240-gems-20"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Museum (People’s Square)",
+  "name_local": "上海博物馆（人民广场）",
+  "why": "Bronzes, ceramics and calligraphy. Book ahead. / The large newer branch (opened 2024), with the biggest gift shop. / Reproductions and stationery; the East branch shop is biggest. / A glass museum in an old glassworks. / Traditional Chinese medicine history.",
+  "tip": "",
+  "status": "open",
+  "status_note": "People's Square building closed Mondays (you are there Mon 21 Jun: go Tue–Fri); the East branch (Pudong) is closed Tuesdays instead",
+  "date_conflict": false,
+  "location": {
+   "address_en": "201 Renmin Avenue, People's Square, Huangpu District, Shanghai (East branch: 1952 Century Avenue, Pudong)",
+   "address_local": "人民大道201号，黄浦区，上海",
+   "lat": 31.230158,
+   "lng": 121.471,
+   "datum": "WGS-84",
+   "nearest_station": "People's Square (Lines 1, 2, 8), Exit 1; East branch: Science and Technology Museum (Line 2) Exit 8",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.230158,121.471",
+   "amap_url": "https://uri.amap.com/marker?position=121.475532,31.228223&name=Shanghai%20Museum%20%28People%E2%80%99s%20Square%29&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/161090899"
+  },
+  "price": null,
+  "hours": "09:00–17:00, last admission 16:00 (East branch 10:00–18:00, last entry 17:00)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "no reservation for individuals since 1 Sep 2025 (still needed at peak holidays/school breaks and popular exhibitions); bring passport",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "People's Square",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Bronzes, ceramics, calligraphy; closed Mondays",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Shanghai_Museum_%E4%B8%8A%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_-_panoramio_%281%29.jpg/1280px-Shanghai_Museum_%E4%B8%8A%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_-_panoramio_%281%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Museum_%E4%B8%8A%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A4%A8_-_panoramio_(1).jpg",
+    "author": "lienyuan lee",
+    "licence": "CC BY 3.0",
+    "caption": "Shanghai Museum building at People's Square",
+    "view": "main",
+    "width": 3609,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Shanghai_Museum_DSC01336_%284790816440%29.jpg/1280px-Shanghai_Museum_DSC01336_%284790816440%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Museum_DSC01336_(4790816440).jpg",
+    "author": "Lyn Gateley from Silicon Valley, CA, USA",
+    "licence": "CC BY 2.0",
+    "caption": "Gallery inside the museum",
+    "view": "inside",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Shanghai_Museum_20609-Shanghai_%2832914707972%29.jpg/1280px-Shanghai_Museum_20609-Shanghai_%2832914707972%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Museum_20609-Shanghai_(32914707972).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Museum exhibit",
+    "view": "detail",
+    "width": 3000,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-EditorsPick-travelinshanghai/20250828/e77b240fab254a3db8fbadec14645a9d.html",
+   "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250826/3a293fbf5c954b349fb1cd3ca790ca44.html",
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241205/756c96bd7dd940378b9ac056f11429e2.html"
+  ],
+  "missing": [
+   "price: fetched government pages do not state a ticket price for the main building (East branch general admission stated free)",
+   "the bundle's why-text mentions other museums (glass, TCM) not researched here; this record is the People's Square main building",
+   "special-exhibition ticket prices not researched"
+  ]
+ },
+ {
+  "id": "sh240-places-013",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Jing’an Temple",
+  "name_local": "静安寺",
+  "why": "Golden roofs among the skyscrapers.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open daily; no closed day found; ticket 50 CNY",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1686 West Nanjing Road, Jing'an District, Shanghai",
+   "address_local": "南京西路1686号，静安区，上海",
+   "lat": 31.225215,
+   "lng": 121.440792,
+   "datum": "WGS-84",
+   "nearest_station": "Jing'an Temple (Lines 2, 7, 14), Exit 1 per one guide (Commons photos show Exits 8–9)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.225215,121.440792",
+   "amap_url": "https://uri.amap.com/marker?position=121.445403,31.223345&name=Jing%E2%80%99an%20Temple&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/13981430"
+  },
+  "price": {
+   "min": 50,
+   "max": 100,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "7.5–15",
+   "cop_approx": "26,000–52,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry 50 CNY; may rise to 100 on festival days; no discounts per one guide",
+   "source_url": "https://travelchinaguide.com/attraction/shanghai/jingan-temple.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "07:30–17:00 (one guide: to 18:00); incense days 1st/15th lunar month from 04:30",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jing'an Temple",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 45,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Golden-roofed temple among skyscrapers; 50 CNY",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/20090815_Shanghai_Jing%27an_Temple_2843.jpg/1280px-20090815_Shanghai_Jing%27an_Temple_2843.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20090815_Shanghai_Jing%27an_Temple_2843.jpg",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Jing'an Temple",
+    "view": "main",
+    "width": 2000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/2011_Jing%27an_Temple_silver_Buddha.JPG/1280px-2011_Jing%27an_Temple_silver_Buddha.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2011_Jing%27an_Temple_silver_Buddha.JPG",
+    "author": "J. Patrick Fischer",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Silver Buddha hall",
+    "view": "inside",
+    "width": 2848,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2014.11.17.120859_Elephant_ornaments_Jing%27an_Temple_Shanghai.jpg/1280px-2014.11.17.120859_Elephant_ornaments_Jing%27an_Temple_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2014.11.17.120859_Elephant_ornaments_Jing%27an_Temple_Shanghai.jpg",
+    "author": "Hermann Luyken",
+    "licence": "CC0",
+    "caption": "Elephant ornaments at the temple",
+    "view": "detail",
+    "width": 2736,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://travelchinaguide.com/attraction/shanghai/jingan-temple.htm",
+   "https://www.trip.com/t/oDpp5qHXaT2",
+   "https://www.openstreetmap.org/way/13981430"
+  ],
+  "missing": [
+   "hours: guides differ; no official page fetched (shjas.org)"
+  ]
+ },
+ {
+  "id": "sh240-places-014",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Jade Buddha Temple",
+  "name_local": "玉佛寺",
+  "why": "Home to two Burmese white-jade Buddhas.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open daily; entry fee is disputed (20 CNY vs free gate); Jade Buddha hall +10",
+  "date_conflict": false,
+  "location": {
+   "address_en": "170 Anyuan Road, Putuo/Jing'an District, Shanghai",
+   "address_local": "安远路170号，上海",
+   "lat": 31.243687,
+   "lng": 121.439784,
+   "datum": "WGS-84",
+   "nearest_station": "Jiangning Road (Line 13), Exit 4, about 5 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.243687,121.439784",
+   "amap_url": "https://uri.amap.com/marker?position=121.444399,31.241827&name=Jade%20Buddha%20Temple&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/404699628"
+  },
+  "price": {
+   "min": 0,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0.0–4.5",
+   "cop_approx": "0–16,000",
+   "fx_date": "2026-12-16",
+   "covers": "gate 20 per one guide (others say free) plus 10 for the Jade Buddha hall",
+   "source_url": "https://travelchinaguide.com/attraction/shanghai/jade_temple.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "08:00–16:30 daily (last ticket ~16:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Putuo / Anyuan Road",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Temple with two Burmese white-jade Buddhas",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/2015-09-26-111520_-_Shanghai%2C_Jade_Buddha_Tempel_Yufo_Si.jpg/1280px-2015-09-26-111520_-_Shanghai%2C_Jade_Buddha_Tempel_Yufo_Si.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2015-09-26-111520_-_Shanghai,_Jade_Buddha_Tempel_Yufo_Si.jpg",
+    "author": "Zossolino",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Jade Buddha Temple halls",
+    "view": "main",
+    "width": 5472,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/2014.11.17.102732_Buddha_Jade_Buddha_Temple_Shanghai.jpg/1280px-2014.11.17.102732_Buddha_Jade_Buddha_Temple_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2014.11.17.102732_Buddha_Jade_Buddha_Temple_Shanghai.jpg",
+    "author": "Hermann Luyken",
+    "licence": "CC0",
+    "caption": "Buddha figure in the temple",
+    "view": "inside",
+    "width": 2736,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/2014.11.17.101545_Dragon_Jade_Buddha_Temple_Shanghai.jpg/1280px-2014.11.17.101545_Dragon_Jade_Buddha_Temple_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2014.11.17.101545_Dragon_Jade_Buddha_Temple_Shanghai.jpg",
+    "author": "Hermann Luyken",
+    "licence": "CC0",
+    "caption": "Dragon decoration at the temple",
+    "view": "detail",
+    "width": 2736,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://travelchinaguide.com/attraction/shanghai/jade_temple.htm",
+   "https://www.eastchinatrip.com/jade-buddha-temple-shanghai-guide/",
+   "https://www.openstreetmap.org/way/404699628"
+  ],
+  "missing": [
+   "price: sources conflict, no official page (yufotemple.com not fetched)"
+  ]
+ },
+ {
+  "id": "sh240-places-015",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "only-shanghai-32"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Longhua Temple & Pagoda",
+  "name_local": "龙华寺 / 龙华塔",
+  "why": "The city’s oldest temple complex. / Shanghai's largest temple, with a pagoda first rebuilt in the Song dynasty (977 AD)",
+  "tip": "~10 RMB; go on a weekday morning to hear the monks' chanting",
+  "status": "open",
+  "status_note": "open daily; pagoda can be seen from outside only",
+  "date_conflict": false,
+  "location": {
+   "address_en": "2853 Longhua Road, Xuhui District, Shanghai",
+   "address_local": "龙华路2853号，徐汇区，上海",
+   "lat": 31.176792,
+   "lng": 121.44725,
+   "datum": "WGS-84",
+   "nearest_station": "Longhua (Lines 11, 12), Exit 2",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.176792,121.44725",
+   "amap_url": "https://uri.amap.com/marker?position=121.451843,31.174886&name=Longhua%20Temple%20%26%20Pagoda&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/404694432"
+  },
+  "price": {
+   "min": 10,
+   "max": 10,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "1.5",
+   "cop_approx": "5,000",
+   "fx_date": "2026-12-16",
+   "covers": "main halls 10 CNY (grounds free per one guide); pagoda not enterable",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/longhua.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "07:10–16:30 (last entry ~16:00); 1st/15th lunar month from 05:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xuhui / Longhua",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Shanghai's largest temple; 10 CNY; monks' chanting in the morning",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Shanghai_-_Longhua_Tempel_-_0048.jpg/1280px-Shanghai_-_Longhua_Tempel_-_0048.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Longhua_Tempel_-_0048.jpg",
+    "author": "Stefan Fussan",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Longhua Temple",
+    "view": "main",
+    "width": 3180,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Shanghai_Longhua_Si_2016.08.21_09-01-05.jpg/1280px-Shanghai_Longhua_Si_2016.08.21_09-01-05.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Longhua_Si_2016.08.21_09-01-05.jpg",
+    "author": "Zhangzhugang",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Inside the temple grounds",
+    "view": "inside",
+    "width": 5472,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Budha%2C_Longhua_Temple_-_panoramio.jpg/1280px-Budha%2C_Longhua_Temple_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Budha,_Longhua_Temple_-_panoramio.jpg",
+    "author": "Petr Kraumann",
+    "licence": "CC BY 3.0",
+    "caption": "Buddha statue",
+    "view": "detail",
+    "width": 1632,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/longhua.htm",
+   "https://chinaexplorertour.com/2025/blog/shanghai-longhua-temple-tickets-hours-tips-visitor-guide/",
+   "https://www.openstreetmap.org/way/404694432"
+  ],
+  "missing": [
+   "pagoda 977 AD date from search summary only; not confirmed here"
+  ]
+ },
+ {
+  "id": "sh240-places-016",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-malls-08"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Xintiandi",
+  "name_local": "新天地",
+  "why": "Restored shikumen lanes full of restaurants and bars. / Boutiques and designer stores in shikumen lanes.",
+  "tip": "",
+  "status": "open",
+  "status_note": "open lanes, always accessible; restaurants and bars have own hours",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xintiandi, Huangpu District, Shanghai (Madang Road / Taicang Road lanes)",
+   "address_local": "新天地，黄浦区，上海",
+   "lat": 31.221931,
+   "lng": 121.470437,
+   "datum": "WGS-84",
+   "nearest_station": "South Huangpi Road (Line 1) Exit 3; Xintiandi (Lines 10, 13) Exit 6",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.221931,121.470437",
+   "amap_url": "https://uri.amap.com/marker?position=121.47497,31.219994&name=Xintiandi&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/40325255"
+  },
+  "price": null,
+  "hours": "open lanes; shops and restaurants typically about 10:00–23:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xintiandi / Huangpu",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Restored shikumen lanes full of restaurants and bars",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Xintiandi_Style_I%2C_Shanghai%2C_China_-_54272980778.jpg/1280px-Xintiandi_Style_I%2C_Shanghai%2C_China_-_54272980778.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Xintiandi_Style_I,_Shanghai,_China_-_54272980778.jpg",
+    "author": "Juan Antonio Segal",
+    "licence": "CC BY 2.0",
+    "caption": "Xintiandi restored lanes",
+    "view": "main",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/2014.11.17.163022_Fountain_Plaza_Xintiandi_Shanghai.jpg/1280px-2014.11.17.163022_Fountain_Plaza_Xintiandi_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2014.11.17.163022_Fountain_Plaza_Xintiandi_Shanghai.jpg",
+    "author": "Hermann Luyken",
+    "licence": "CC0",
+    "caption": "Fountain plaza in Xintiandi",
+    "view": "inside",
+    "width": 2736,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Peet%27s_Coffee_at_Xintiandi%2C_Shanghai%2C_China_%2854272979833%29.jpg/1280px-Peet%27s_Coffee_at_Xintiandi%2C_Shanghai%2C_China_%2854272979833%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Peet%27s_Coffee_at_Xintiandi,_Shanghai,_China_(54272979833).jpg",
+    "author": "Juan Antonio Segal",
+    "licence": "CC BY 2.0",
+    "caption": "Café in a Xintiandi shikumen",
+    "view": "detail",
+    "width": 6000,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/40325255",
+   "https://exploreshanghai.com/metro/pedia/station/xintiandi"
+  ],
+  "missing": [
+   "price/hours: no source (open lanes)",
+   "station exits from forum-style sources dated 2013–2018"
+  ]
+ },
+ {
+  "id": "sh240-places-017",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Memorial of the First CPC National Congress",
+  "name_local": "中共一大·上海纪念馆 / 中共一大会址纪念馆",
+  "why": "The house where the Communist Party was founded, in 1921.",
+  "tip": "",
+  "status": "open",
+  "status_note": "closed Mondays, open public holidays: you are there Mon 21 Jun, so go Tue–Fri",
+  "date_conflict": false,
+  "location": {
+   "address_en": "76 Xingye Road, Huangpu District, Shanghai (beside Xintiandi)",
+   "address_local": "兴业路76号，黄浦区，上海",
+   "lat": 31.22237,
+   "lng": 121.47049,
+   "datum": "WGS-84",
+   "nearest_station": "South Huangpi Road (Line 1), Exit 2, then along Huangpi South Road to Xingye Road",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.22237,121.47049",
+   "amap_url": "https://uri.amap.com/marker?position=121.475023,31.220433&name=Memorial%20of%20the%20First%20CPC%20National%20Congress&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/site-of-first-national-congress.htm"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free admission",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/site-of-first-national-congress.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "09:00–17:00, no tickets after 16:00",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "2021 report: reserve via WeChat mini-program; passport; current rule not confirmed",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xintiandi / Huangpu",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Where the Communist Party met in 1921; free, closed Mondays",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Shikumen_where_the_First_National_Congress_of_the_CCP_took_place.jpg/1280px-Shikumen_where_the_First_National_Congress_of_the_CCP_took_place.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shikumen_where_the_First_National_Congress_of_the_CCP_took_place.jpg",
+    "author": "Zallaevan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shikumen house of the First Congress",
+    "view": "main",
+    "width": 6000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/%E4%B8%AD%E5%85%B1%E4%B8%80%E5%A4%A7%E4%BC%9A%E5%9D%80%E7%BA%AA%E5%BF%B5%E9%A6%86.jpg/1280px-%E4%B8%AD%E5%85%B1%E4%B8%80%E5%A4%A7%E4%BC%9A%E5%9D%80%E7%BA%AA%E5%BF%B5%E9%A6%86.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%85%B1%E4%B8%80%E5%A4%A7%E4%BC%9A%E5%9D%80%E7%BA%AA%E5%BF%B5%E9%A6%86.jpg",
+    "author": "David290",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The memorial building",
+    "view": "inside",
+    "width": 4608,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Site_of_the_First_CPC_National_Congress_%2820250610163523%29.jpg/1280px-Site_of_the_First_CPC_National_Congress_%2820250610163523%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Site_of_the_First_CPC_National_Congress_(20250610163523).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Memorial site 2025",
+    "view": "detail",
+    "width": 6530,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/site-of-first-national-congress.htm",
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231222/511685f345fb4c798ebd06bf18d2ba01.html"
+  ],
+  "missing": [
+   "coordinates from the app guide, cross-checked only by OSM reverse (Xintiandi block next door); no OSM place found",
+   "reservation rule not confirmed for 2027"
+  ]
+ },
+ {
+  "id": "sh240-places-018",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-17"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Tianzifang",
+  "name_local": "田子坊",
+  "why": "Alley lanes packed with small shops and cafés. / Busy alleys hung with lanterns.",
+  "tip": "",
+  "status": "open",
+  "status_note": "lanes open 24 h (government listing); shops about 10:00–21:00",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Lane 210 Taikang Road, Huangpu District, Shanghai",
+   "address_local": "泰康路210弄，黄浦区，上海",
+   "lat": 31.21034,
+   "lng": 121.464104,
+   "datum": "WGS-84",
+   "nearest_station": "Dapuqiao (Line 9), Exit 1, about 5 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.21034,121.464104",
+   "amap_url": "https://uri.amap.com/marker?position=121.468655,31.208413&name=Tianzifang&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/293829293"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to enter the lanes (Shanghai government tourism listing)",
+   "source_url": "https://english.shanghai.gov.cn/en-ScenicSpots/20250220/07accc0710864d548ccc1edf621c353f.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "lanes open 24 h; shops usually 10:00–21:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Tianzifang / French Concession",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Maze of shikumen alleys packed with small shops and cafés",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/View_in_Tianzifang_Area_1.jpg/1280px-View_in_Tianzifang_Area_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:View_in_Tianzifang_Area_1.jpg",
+    "author": "そらみみ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tianzifang lane",
+    "view": "main",
+    "width": 3957,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tianzifang_alleyway.jpg/1280px-Tianzifang_alleyway.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tianzifang_alleyway.jpg",
+    "author": "Benlisquare",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Alleyway",
+    "view": "inside",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Tianzifang_sign.jpg/1280px-Tianzifang_sign.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tianzifang_sign.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tianzifang sign",
+    "view": "detail",
+    "width": 4284,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-ScenicSpots/20250220/07accc0710864d548ccc1edf621c353f.html",
+   "https://www.openstreetmap.org/way/293829293"
+  ],
+  "missing": [
+   "shop hours: no official source"
+  ]
+ },
+ {
+  "id": "sh240-places-019",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-04"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Wukang Road & Wukang Mansion",
+  "name_local": "武康大楼 / 武康路",
+  "why": "The French Concession’s most famous corner. / The flatiron view; go early to beat the crowds.",
+  "tip": "",
+  "status": "open",
+  "status_note": "exterior always viewable; the building houses a tourist information centre",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Wukang Mansion, Wukang Road at Middle Huaihai Road, Xuhui District, Shanghai",
+   "address_local": null,
+   "lat": 31.206256,
+   "lng": 121.433729,
+   "datum": "WGS-84",
+   "nearest_station": "Jiaotong University (Lines 10, 11), about 10 min walk; also Shanghai Library (Line 10)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.206256,121.433729",
+   "amap_url": "https://uri.amap.com/marker?position=121.438352,31.204387&name=Wukang%20Road%20%26%20Wukang%20Mansion&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/293434151"
+  },
+  "price": null,
+  "hours": "street and exterior: always; cafés and shops vary",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wukang Road / French Concession",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 45,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 3,
+  "one_liner": "The flatiron-style Normandie apartments at a leafy intersection",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Wukang_Mansion%2C_Shanghai%2C_May_2016_01.JPG/1280px-Wukang_Mansion%2C_Shanghai%2C_May_2016_01.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion,_Shanghai,_May_2016_01.JPG",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Wukang Mansion",
+    "view": "main",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wukang_Rd%2C_north_of_Wukang_Mansion%2C_Shanghai%2C_May_2016.JPG/1280px-Wukang_Rd%2C_north_of_Wukang_Mansion%2C_Shanghai%2C_May_2016.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Wukang_Rd,_north_of_Wukang_Mansion,_Shanghai,_May_2016.JPG",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Wukang Road north of the building",
+    "view": "inside",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Wukang_Mansion_20251128.jpg/1280px-Wukang_Mansion_20251128.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20251128.jpg",
+    "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images",
+    "licence": "CC BY 4.0",
+    "caption": "Wukang Mansion in 2025",
+    "view": "detail",
+    "width": 5724,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/293434151",
+   "https://www.wikidata.org/wiki/Q11124219",
+   "https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20231217/b15a12afaa1c4fdcbca0f7638b05727b.html"
+  ],
+  "missing": [
+   "address_local: no source for the exact Chinese street number",
+   "crowd timing ('go early') is the app's tip, not sourced",
+   "price: exterior, none sourced"
+  ]
+ },
+ {
+  "id": "sh240-places-020",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Former French Concession (Hengfu)",
+  "name_local": "衡复风貌区（安福路、复兴西路、湖南路）",
+  "why": "Plane-tree streets: Anfu, Fuxing West and Hunan roads.",
+  "tip": "",
+  "status": "open",
+  "status_note": "public streets, always accessible; Anfu Road shops and cafés open about 10:00–22:00",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Anfu Road / Fuxing West Road / Hunan Road, Xuhui District, Shanghai",
+   "address_local": "安福路、复兴西路、湖南路，徐汇区，上海",
+   "lat": 31.216649,
+   "lng": 121.442273,
+   "datum": "WGS-84",
+   "nearest_station": "Shanghai Library (Line 10) or Jiaotong University (Lines 10, 11); Changshu Road (Lines 1, 7) not checked",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.216649,121.442273",
+   "amap_url": "https://uri.amap.com/marker?position=121.446881,31.214772&name=Former%20French%20Concession%20%28Hengfu%29&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/438516308"
+  },
+  "price": null,
+  "hours": "open streets; shops about 10:00–22:00 (not sourced)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hengfu / French Concession",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Plane-tree streets of villas, cafés and boutiques",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/%E7%BB%BF%E8%8D%AB%E9%9A%A7%E9%81%93_Tunnel%2C_a_green_one_-_panoramio.jpg/1280px-%E7%BB%BF%E8%8D%AB%E9%9A%A7%E9%81%93_Tunnel%2C_a_green_one_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E7%BB%BF%E8%8D%AB%E9%9A%A7%E9%81%93_Tunnel,_a_green_one_-_panoramio.jpg",
+    "author": "Weixi Zeng",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Plane-tree street in the former French Concession",
+    "view": "main",
+    "width": 4320,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/A_brunch_spot_at_Anfu_Rd.jpg/1280px-A_brunch_spot_at_Anfu_Rd.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_brunch_spot_at_Anfu_Rd.jpg",
+    "author": "RunningTurtle8964",
+    "licence": "CC0",
+    "caption": "Café on Anfu Road",
+    "view": "inside",
+    "width": 4284,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Dupleix_Apartments.JPG/1280px-Dupleix_Apartments.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dupleix_Apartments.JPG",
+    "author": "Fayhoo",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Dupleix Apartments, Fuxing West Road",
+    "view": "detail",
+    "width": 2144,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/438516308",
+   "https://www.nomadotravel.app/en/places/former-french-concession"
+  ],
+  "missing": [
+   "coordinates are an Anfu Road point, the area has no single centre",
+   "station exits not sourced",
+   "shop hours not sourced"
+  ]
+ }
+]

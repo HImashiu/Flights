@@ -1,0 +1,1339 @@
+[
+ {
+  "id": "only-zhangjiajie-36",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Xibu Street night snacks",
+  "name_local": "溪布街",
+  "why": "Pedestrian street for Tujia snacks and spicy Hunan bites after dark.",
+  "tip": "Go after 19:00; easy walk from downtown hotels",
+  "status": "open",
+  "status_note": "public pedestrian street, no closing day; shops and stalls vary. Hours differ by source (07:00-23:30 or all night). You are there Sun 27 - Wed 30 Jun. It is in Wulingyuan (park side), not Yongding city.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Xibu Street, Suoxiyu, Wulingyuan District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市武陵源区索溪峪 溪布街",
+   "lat": 29.347245,
+   "lng": 110.552511,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or train; about 2 km southeast of the Zhangjiajie National Forest Park East Gate",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.347245,110.552511",
+   "amap_url": "https://uri.amap.com/marker?position=110.557278,29.344344&name=Xibu%20Street&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1350845340"
+  },
+  "price": null,
+  "hours": "unclear: one guide says 07:00-23:30, another says open all night; evening is when the food stalls run",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wulingyuan / Suoxiyu",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Wulingyuan pedestrian street of bars and Hunan street snacks",
+  "photos": [],
+  "sources": [
+   "https://www.openstreetmap.org/way/1350845340",
+   "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "https://www.zhangjiajieguide.com/attractions/zhangjiajie-niche-attraction/xibu-street.html",
+   "https://tc.trip.com/travel-guide/zhangjiajie/xibu-street-10530168/"
+  ],
+  "missing": [
+   "photos: no Commons or Openverse photo of Xibu Street found",
+   "price: street is free to walk, no source for food prices (a blog gives Wulingyuan street food at about CNY 20-35 a meal, unverified)",
+   "hours: sources conflict",
+   "menu: one guide lists Changsha stinky tofu and Wugang sauced duck, i.e. not strictly Tujia food",
+   "verifier: hours still unconfirmed by any second source; no photo available"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "No photos to check (none supplied; none found by verifier). Reverse geocode of 29.347245,110.552511 returns OSM 溪布街 pedestrian street, Suoxiyu, Wulingyuan: matches address; OSM coordinates, WGS-84. Price null is correct for a pedestrian street (README rule). Status open confirmed by a second listing (Trip.com/Wingon guide lists it as an operating pedestrian street, no hours). Hours still conflict and stay unconfirmed. Date fit: no closed day, Sun 27-Wed 30 Jun fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-37",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Furong Town night show and lit waterfall",
+  "name_local": "芙蓉镇夜景 土家族歌舞表演",
+  "why": "Tujia song-and-dance at night beside a waterfall-town lit up after dark.",
+  "tip": "Falls lit ~19:30-22:30; stay overnight to see it",
+  "status": "open",
+  "status_note": "daily evening show (Nov 2025 listing: 19:30-21:00, 90 min); lights roughly 19:00-22:30. Town is about 2 h from Zhangjiajie city, so a sleep-over is needed. No closed day found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Furong Town Scenic Area, Furong, Yongshun County, Xiangxi Tujia and Miao Autonomous Prefecture, Hunan",
+   "address_local": "湖南省湘西土家族苗族自治州永顺县芙蓉镇景区",
+   "lat": 28.744902,
+   "lng": 109.938979,
+   "datum": "WGS-84",
+   "nearest_station": "Furong Town high-speed station (about 5 km; shuttle CNY 2-5 or taxi CNY 15-25)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.744902,109.938979",
+   "amap_url": "https://uri.amap.com/marker?position=109.943571,28.741529&name=Furong%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/18721200"
+  },
+  "price": {
+   "min": 98,
+   "max": 108,
+   "currency": "CNY",
+   "unit": "per person (gate)",
+   "usd_approx": "14.6–16.1",
+   "cop_approx": "51,400–56,700",
+   "fx_date": "2026-12-16",
+   "covers": "town ticket sold online as \"芙蓉镇门票(含演出)\", i.e. the evening show is included: online CNY 98-100, list/gate about 108; seniors 60-64 and teens 14-17 CNY 54",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=12128",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 08:00-24:00 (sources say 07:30-24:00 or to 23:00); lights on about 19:00-19:30 to 22:30; show 19:30-21:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "buy online (small discount) or at the gate; check show time on arrival",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Furong Town (Yongshun)",
+  "best_time": [
+   "evening",
+   "night"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Tujia song-and-dance and a lit waterfall town after dark",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Furongzhen_nuit.jpg/1280px-Furongzhen_nuit.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Furongzhen_nuit.jpg",
+    "author": "Popolon",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Furong Town at night",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Open_air_theatre%2C_Furong.jpg/1280px-Open_air_theatre%2C_Furong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Open_air_theatre%2C_Furong.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Open-air theatre in Furong Town",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Furongzhen_brume_matinale.jpg/1280px-Furongzhen_brume_matinale.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Furongzhen_brume_matinale.jpg",
+    "author": "Popolon",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Furong Town cliff-side houses in morning mist (daytime view of the town, not the night show)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.trip.com/guide/attraction/furong-ancient-town.html",
+   "https://govt.chinadaily.com.cn/s/202511/13/WS6915826b498e23165e06a727/prosperous-furong-town-bizikas-carnival.html",
+   "https://www.openstreetmap.org/relation/18721200",
+   "https://en.wikipedia.org/wiki/Furong,_Yongshun_County",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=12128"
+  ],
+  "missing": [
+   "show: exact times only from a Nov 2025 government listing; a Trip.com FAQ says 20:00 and 21:00, unconfirmed",
+   "photos: none of the lit waterfall itself, only a general night view"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: all 3 viewed (the mechanical check failures were Wikimedia 429 rate limits, not broken files). 1 = Furong lit cliff houses beside the falls at night; 2 = open-air theatre in Furong (Commons: \"Open air theatre, Furong\"); 3 = Furong cliff houses in mist (caption clarified). Location: reverse geocode of 28.744902,109.938979 = 大瀑布桥, Furong Town Scenic Area (OSM, WGS-84); en.wikipedia gives the town centre 28.7431,109.9462, ~700 m east, consistent. Price: Qunar/Ctrip listing (checked 2026-12-16) sells the town ticket \"含演出\" at CNY 98-100 (list 108): confirms the range and resolves the open question - the show is included; covers corrected. Status: China Daily Nov 2025 listing of the 《花开芙蓉·毕兹卡的狂欢》 show 19:30-21:00 daily matches. Date fit: daily, no closed day; fine for 27-30 Jun."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-38",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Tujia three-pot (san xia guo)",
+  "name_local": "三下锅",
+  "why": "Zhangjiajie's signature dry hotpot of cured meat, tofu, radish and offal.",
+  "tip": "Pick restaurants naming 'san xia guo' on the sign; city beats park canteens",
+  "status": "open",
+  "status_note": "dish served year-round at restaurants; nothing seasonal found. Verify the restaurant on the day",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zhangjiajie city and Wulingyuan restaurants (examples: Zhaisao Dangjia, Xingmin Road, Huatiancheng, Yongding; Tangshifu, Wuling Road, Wulingyuan)",
+   "address_local": "张家界市永定区/武陵源区 土家菜馆 (寨嫂当家 兴民路花田城; 唐师傅湘西名菜馆 武陵路)",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none (restaurants)",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm"
+  },
+  "price": {
+   "min": 48,
+   "max": 70,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "7.2–10.4",
+   "cop_approx": "25,200–36,700",
+   "fx_date": "2026-12-16",
+   "covers": "average spend at restaurants listing it: Yixinyuan 48, Zhaisao Dangjia 49, Gongpopo 51, Tangshifu 70",
+   "source_url": "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yongding city / Wulingyuan",
+  "best_time": [
+   "lunch",
+   "dinner"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Dry hotpot of cured pork, offal and tofu, the local signature",
+  "photos": [],
+  "sources": [
+   "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/best-restaurants.htm",
+   "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "https://gs.ctrip.com/html5/you/foods/23.html"
+  ],
+  "missing": [
+   "coordinates: a dish, not one venue; no single restaurant chosen",
+   "hours: no source for the restaurants",
+   "photos: no Commons or Openverse photo of san xia guo found",
+   "sign text: sources write it 三下锅 (san xia guo)",
+   "verifier: no photo of san xia guo available"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "No photos supplied or found. Location null is correct (a dish, several restaurants). Price CNY 48-70 per person confirmed by a second source: Ctrip food listings for Zhangjiajie show san xia guo restaurants at about CNY 49-68 per person (e.g. Gongpopo ~49, Xiangjian ~68, Yinxiang Laozaotai ~66). Status: dish served year-round; Qunar Tujia food guide also lists it. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-39",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Tujia vinegared sour fish",
+  "name_local": "酸鱼 (土家酸鱼)",
+  "why": "Fermented sour fish, a Tujia and Miao specialty of this region.",
+  "tip": "Order it at Tujia restaurants; ask for medium spice",
+  "status": "open",
+  "status_note": "Qunar Zhangjiajie Tujia food guide lists 酸炸鱼 (fermented sour fish) as a Tujia and Miao dish; no single restaurant checked, so ask at Tujia restaurants. Not date-dependent.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tujia restaurants in Zhangjiajie and Wulingyuan",
+   "address_local": "张家界 土家菜馆",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none (restaurants)",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie area",
+  "best_time": [
+   "lunch",
+   "dinner"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Fermented sour fish, a Tujia and Miao regional dish",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Guzhang_xian.Tujia_cai.yu.jpg/1280px-Guzhang_xian.Tujia_cai.yu.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Guzhang_xian.Tujia_cai.yu.jpg",
+    "author": "Popolon",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fish plate made by Tujia friends in a hamlet in Guzhang county, Hunan (a Tujia fish dish; not confirmed to be sour fish)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Shows a plate of small dry-fried fish with chilli and spring onion from Guzhang county; nothing identifies it as fermented sour fish (酸鱼/酸鲊鱼), and the Commons description says only \"fish plate\". Not this dish."
+   }
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Guzhang_xian.Tujia_cai.yu.jpg",
+   "https://touch.travel.qunar.com/bookElement/5683735/753700-18"
+  ],
+  "missing": [
+   "coordinates: a dish, no single venue",
+   "price: no recent source",
+   "photos: only 1, a Tujia fish dish not confirmed as sour fish",
+   "status: no source describes the dish; \"ask for medium spice\" is unverified",
+   "verifier: price still unsourced; no valid photo of the dish"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "corrected",
+   "notes": "Photo rejected (generic fried small fish, not identifiable as sour fish). Location null correct (dish). Price null: no source found by verifier either. Status corrected unknown -> open: the Qunar Zhangjiajie Tujia food guide describes 酸炸鱼 as a Tujia/Miao dish (other guides: small fish coated in rice flour, fermented 3-5 days, fried in tea oil). The \"ask for medium spice\" tip is still unverified. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-40",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "La rou (smoked cured pork)",
+  "name_local": "土家腊肉",
+  "why": "Tujia wood-smoked bacon, the core ingredient of local cooking.",
+  "tip": "Try it stir-fried with garlic shoots; vacuum packs make good gifts",
+  "status": "open",
+  "status_note": "sold and cooked year-round; vacuum packs sold in town shops (unverified)",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Restaurants and shops across Zhangjiajie",
+   "address_local": "张家界各土家菜馆与特产店",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie area",
+  "best_time": [
+   "lunch",
+   "dinner"
+  ],
+  "duration_min": 45,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Wood-smoked Tujia bacon, the base of local cooking",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Hunan_Cured_Ham.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hunan_Cured_Ham.jpg",
+    "author": "Prince Roy",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Hunanese cured pork (la rou) stir-fried with pickled cowpeas - Hunan la rou, not shot in Zhangjiajie",
+    "view": "main",
+    "width": 800,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/7371/9270893264_be04345ac8_b.jpg",
+    "source_page": "https://www.flickr.com/photos/91105352@N05/9270893264",
+    "author": "Fernando Medrano",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Hunan bacon with garlic shoots, home-cooked",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": false,
+    "rejected_reason": "Flickr page title is \"Cheater's Hunan Bacon with Garlic Scapes\" and the author says to use German-style smoked bacon instead of Hunan bacon; the photo shows a bowl of Sichuan peppercorns, chillies and a packet of bacon - not Tujia la rou. Also NC licence."
+   }
+  ],
+  "sources": [
+   "https://www.chinahighlights.com/zhangjiajie/food-restaurant.htm",
+   "https://commons.wikimedia.org/wiki/File:Hunan_Cured_Ham.jpg",
+   "https://touch.travel.qunar.com/bookElement/5683735/753700-18"
+  ],
+  "missing": [
+   "coordinates: a food, no venue",
+   "price: no dish or shop price found",
+   "photos: only 2, neither shot in Zhangjiajie; the first is cured ham, the second NC-licensed",
+   "hours: n/a",
+   "verifier: only 1 valid photo; price unsourced"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photo 1 accepted (Commons: \"Typical example of Hunanese cured ham with pickled cowpeas\" = Hunan la rou; 800 px wide, at the limit). Photo 2 rejected (substitute German bacon, ingredients shot). Location null correct (food). Price null: no source found. Status: Tujia cured meats (腊菜/腊肉) listed in the Qunar Zhangjiajie Tujia food guide; year-round. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-41",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Xue doufu (blood tofu)",
+  "name_local": "血豆腐",
+  "why": "Smoked cakes of tofu and pork blood, a Tujia pantry staple.",
+  "tip": "Often tucked into san xia guo; order a side plate to try it",
+  "status": "open",
+  "status_note": "Qunar Zhangjiajie Tujia food guide: 血豆腐 \"是土家特色菜\" (a Tujia specialty); no single restaurant checked.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tujia restaurants in Zhangjiajie",
+   "address_local": "张家界 土家菜馆",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie area",
+  "best_time": [
+   "lunch",
+   "dinner"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 3,
+  "one_liner": "Smoked pork-blood tofu cakes, often added to three-pot",
+  "photos": [],
+  "sources": [
+   "https://touch.travel.qunar.com/bookElement/5683735/753700-18"
+  ],
+  "missing": [
+   "photos: none found",
+   "price: none",
+   "coordinates: dish, no venue",
+   "verifier: dish confirmed as a Tujia specialty by one guide; whether it is put in san xia guo (the tip) is unverified"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "corrected",
+   "notes": "No photos supplied or found. Location null correct (dish). Price null: none found. Status corrected unknown -> open: the Qunar Zhangjiajie Tujia food guide lists 血豆腐 as a Tujia speciality (pork blood mixed with tofu and pork, cured/smoked). Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-42",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Furong Town rice tofu",
+  "name_local": "芙蓉镇米豆腐",
+  "why": "Rice tofu made famous by the 1986 film 'Hibiscus Town' shot here.",
+  "tip": "Eat at a busy stall; skip pre-packed versions",
+  "status": "open",
+  "status_note": "stalls in Furong Town, open with the town (about 08:00-24:00). Furong is about 2 h from Zhangjiajie city",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Furong Town Scenic Area, Furong, Yongshun County, Hunan (stalls in the old street)",
+   "address_local": "湖南省湘西州永顺县芙蓉镇景区",
+   "lat": 28.744902,
+   "lng": 109.938979,
+   "datum": "WGS-84",
+   "nearest_station": "Furong Town high-speed station (about 5 km)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.744902,109.938979",
+   "amap_url": "https://uri.amap.com/marker?position=109.943571,28.741529&name=Furong%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/18721200"
+  },
+  "price": null,
+  "hours": "with the town, about 08:00-24:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in; town ticket about CNY 98-108",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Furong Town (Yongshun)",
+  "best_time": [
+   "midday",
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Rice tofu from the \"Hibiscus Town\" film village",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/1_furong_panorama_2012.jpg/1280px-1_furong_panorama_2012.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:1_furong_panorama_2012.jpg",
+    "author": "chensiyuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Furong Town panorama (the town, not a food photo)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Shows the Furong Town waterfall panorama, not rice tofu; the item is the dish. (Photo is valid for the town record only-zhangjiajie-49.)"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Entrance_in_old_village_of_Furong.jpg/1280px-Entrance_in_old_village_of_Furong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Entrance_in_old_village_of_Furong.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance to the old village of Furong",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Shows the old-village gate of Furong at dusk, not rice tofu. Also used in only-zhangjiajie-49 (duplicate across records)."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Furong,_Yongshun_County",
+   "https://www.trip.com/guide/attraction/furong-ancient-town.html"
+  ],
+  "missing": [
+   "price: no source for rice tofu price",
+   "photos: none of the rice tofu itself; the two shown are of the town",
+   "specific stall: none identified",
+   "coordinates: scenic-area centre, not a stall",
+   "verifier: no valid photo of rice tofu; stall price unsourced"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Both photos show the town, not the dish: rejected for this record. Location: 28.744902,109.938979 reverse-geocodes to Furong Town Scenic Area (OSM, WGS-84); scenic-area point, not a stall, as the researcher noted. Price null: no source. Status: Furong Town confirmed open daily (Qunar sells tickets 2026-12-16); rice tofu stalls themselves not independently confirmed. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-43",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Tujia oil tea soup",
+  "name_local": "土家油茶汤",
+  "why": "Savoury fried tea broth topped with puffed rice and peanuts, a Tujia breakfast.",
+  "tip": "Ask at local breakfast stalls or Tujia restaurants",
+  "status": "unknown",
+  "status_note": "no source found about oil tea in Zhangjiajie; tip not confirmed",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tujia restaurants and breakfast stalls in Zhangjiajie",
+   "address_local": "张家界 土家早餐摊/土家菜馆",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie area",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "food",
+  "uniqueness": 4,
+  "one_liner": "Savoury fried-tea broth with puffed rice, a Tujia breakfast",
+  "photos": [],
+  "sources": [],
+  "missing": [
+   "all facts: nothing found in the guides searched",
+   "photos: none",
+   "price: none",
+   "hours: none",
+   "coordinates: dish, no venue",
+   "verifier: no second source mentions oil tea soup in Zhangjiajie; all facts unconfirmed"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "rejected",
+   "notes": "Nothing to confirm: no photos, no price, no venue. Verifier search (Ctrip Zhangjiajie food lists, Qunar Tujia food guide) also found no mention of 油茶汤 in Zhangjiajie. Status left as unknown. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-44",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Food & drink",
+  "name": "Zhangjiajie vine tea (meicha)",
+  "name_local": "莓茶 (藤茶)",
+  "why": "Herbal tea from a wild mountain vine, a regional product of Zhangjiajie.",
+  "tip": "Buy loose leaf in town shops; cheaper than at scenic areas",
+  "status": "open",
+  "status_note": "Zhangjiajie meicha is a major local product: Yongding District is its origin and main producing area (China Daily, Feb 2026). Shops not checked individually.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tea and specialty shops in Zhangjiajie city and Wulingyuan",
+   "address_local": "张家界 特产店/茶叶店",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": null
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie city",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "shop",
+  "uniqueness": 4,
+  "one_liner": "Herbal tea from wild vine leaves, a Zhangjiajie product",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Moyeam%27s_plant.JPG/1280px-Moyeam%27s_plant.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moyeam%27s_plant.JPG",
+    "author": "Netkero",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fresh vine-tea (moyeam, Ampelopsis grossedentata) shoots; not confirmed as shot in Zhangjiajie",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Tea_Liquor.JPG/1280px-Tea_Liquor.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tea_Liquor.JPG",
+    "author": "Netkero",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Brewed vine tea",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Plain cup of orange tea; Commons description is only \"Deep orange\", no category - nothing shows it is vine tea."
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Moyeam_Product.jpg/1280px-Moyeam_Product.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moyeam_Product.jpg",
+    "author": "Netkero",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Dried vine tea with its white frost (moyeam product)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/Category:Ampelopsis_grossedentata",
+   "https://cn.chinadaily.com.cn/a/202602/12/WS698d85ada310942cc499f79b.html",
+   "https://news.qq.com/rain/a/20260526A05DJ000"
+  ],
+  "missing": [
+   "price: no recent price source",
+   "shop: no specific shop identified",
+   "coordinates: no single venue",
+   "photos: not taken in Zhangjiajie",
+   "\"cheaper in town than at scenic areas\" is unverified",
+   "verifier: price unsourced; \"cheaper in town\" unverified"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "corrected",
+   "notes": "Photos: 1 (vine plant) and 3 (dried frosted meicha, the product) accepted as showing the product; 2 rejected (generic cup of tea). None shot in Zhangjiajie. Location null correct. Price null: verifier found no current per-jin price either. Status corrected unknown -> open: China Daily (Feb 2026) and a May 2026 report describe Zhangjiajie/Yongding meicha as a large local industry sold in shops and online. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-45",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Fenghuang Ancient Town",
+  "name_local": "凤凰古城",
+  "why": "Riverside Miao/Tujia town of stilted houses lining the Tuo River.",
+  "tip": "~1 hr by high-speed train from Zhangjiajie West, ~CNY 65-93; stay for night lights",
+  "status": "open",
+  "status_note": "old town has no gate or closing time; paid sites inside use a combo ticket. 1 h each way by train from Zhangjiajie West. The catalogue coordinates (28.02, 109.60) are the high-speed station, not the old town.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Fenghuang Ancient Town, Fenghuang County, Xiangxi Tujia and Miao Autonomous Prefecture, Hunan",
+   "address_local": "湖南省湘西土家族苗族自治州凤凰县凤凰古城",
+   "lat": 27.950864,
+   "lng": 109.599783,
+   "datum": "WGS-84",
+   "nearest_station": "Fenghuang Gucheng (凤凰古城) high-speed station, about 10 km; shuttle bus CNY 7, taxi about CNY 30",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=27.950864,109.599783",
+   "amap_url": "https://uri.amap.com/marker?position=109.604267,27.947315&name=Fenghuang%20Ancient%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1375371709"
+  },
+  "price": {
+   "min": 128,
+   "max": 128,
+   "currency": "CNY",
+   "unit": "per person (nine-site combo ticket)",
+   "usd_approx": "19.1",
+   "cop_approx": "67,200",
+   "fx_date": "2026-12-16",
+   "covers": "core nine sites: Shen Congwen residence, Tuo River boat, Wanshou Palace, Xiong Xiling residence, Yang ancestral hall, Hong Bridge, Chongde Hall, town museum, East Gate tower. Walking the town is free. Tuo River night cruise about CNY 80 extra. Train fare not re-checked",
+   "source_url": "https://travel.sina.cn/2026-03-24/detail-inhrzivi3776678.d.html?vt=4",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "old town open all day, all year; ticketed sites 08:00-18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "train tickets on 12306 or Trip.com with passport; combo ticket on site",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fenghuang (Xiangxi)",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 480,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Stilt-house town on the Tuo River, lit after dark",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Fenghuang_old_town.JPG/1280px-Fenghuang_old_town.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fenghuang_old_town.JPG",
+    "author": "韩笃一",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Fenghuang old town and the Tuo River",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/1_fenghuang_ancient_town_hunan_china_2.jpg/1280px-1_fenghuang_ancient_town_hunan_china_2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:1_fenghuang_ancient_town_hunan_china_2.jpg",
+    "author": "chensiyuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fenghuang ancient town, 2012",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://live.staticflickr.com/6038/5887991556_a5f233ce21_b.jpg",
+    "source_page": "https://www.flickr.com/photos/95572727@N00/5887991556",
+    "author": "Trey Ratcliff",
+    "licence": "CC BY-NC-SA 2.0",
+    "caption": "Fenghuang at night",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.babagoeschina.com/fenghuang-ancient-town/",
+   "https://www.openstreetmap.org/way/1375371709",
+   "https://my.trip.com/guide/attraction/fenghuang-ancient-town-guide.html",
+   "https://travel.sina.cn/2026-03-24/detail-inhrzivi3776678.d.html?vt=4"
+  ],
+  "missing": [
+   "combo price is from one 2026 guide (a CNY 208 bundle with the night boat also exists); train fares from the same guide, not 12306",
+   "third photo is NC-licensed"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: all 3 viewed and show Fenghuang (Commons category Fenghuang Ancient Town for 1 and 2; Flickr 3 is titled \"Night Settles In Feung Huang\", NC licence). Location: 27.950864,109.599783 reverse-geocodes inside Fenghuang Ancient Town (OSM, WGS-84). Price: Sina travel (Mar 2026) gives the nine-site ticket at CNY 128, matching the low end; no source for 148, so max corrected 148 -> 128 and the site list replaced. Hours added from the same source (sites 08:00-18:00). Status: open, no gate. Date fit: no conflict."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-46",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Aizhai Bridge and cliff glass walkway",
+  "name_local": "矮寨大桥 玻璃栈道",
+  "why": "Suspension bridge ~330 m above a canyon, with a 1.6 km cliff walkway and glass section.",
+  "tip": "Visitors capped in peak season; check the glass sections are open that day",
+  "status": "open",
+  "status_note": "scenic area open daily 08:30-17:30 (last entry 17:20) per Klook; the glass walkway can close in heavy rain, wind or ice. No closed day found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Aizhai Bridge and Aizhai Wonder scenic area, Aizhai Town, Jishou, Xiangxi, Hunan",
+   "address_local": "湖南省湘西州吉首市矮寨镇 矮寨大桥(矮寨奇观景区)",
+   "lat": 28.333305,
+   "lng": 109.5968,
+   "datum": "WGS-84",
+   "nearest_station": "no metro; nearest rail town is Jishou; go by tour or taxi",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.333305,109.5968",
+   "amap_url": "https://uri.amap.com/marker?position=109.601309,28.329732&name=Aizhai%20Bridge&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/668587797"
+  },
+  "price": {
+   "min": 120,
+   "max": 180,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "17.9–26.8",
+   "cop_approx": "63,000–94,500",
+   "fx_date": "2026-12-16",
+   "covers": "3-day all-area ticket (Aizhai Bridge + cliff walkway + Dehang canyon) CNY 120; transport pass (sightseeing lifts, carts, shuttles) CNY 60 extra. Sold separately: bridge CNY 95, cliff walkway (1.5 km with ~100 m glass section) CNY 78",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=192217",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 08:30-17:30, last entry 17:20 (Klook); other sources 09:00-17:30",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "tickets online (Trip.com, Klook) or at the gate; peak-season visitor caps not confirmed",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jishou (Xiangxi)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Suspension bridge 336 m over a canyon with cliff walkway",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Aizhai_Bridge-1.jpg/1280px-Aizhai_Bridge-1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aizhai_Bridge-1.jpg",
+    "author": "Glabb",
+    "licence": "CC BY-SA 3.0",
+    "caption": "The Aizhai Bridge near Jishou",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Aizhai_Bridge_%28view_from_east_looking_west_on_the_bridge%29_2012-04-16_04.24.34.jpg/1280px-Aizhai_Bridge_(view_from_east_looking_west_on_the_bridge)_2012-04-16_04.24.34.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aizhai_Bridge_(view_from_east_looking_west_on_the_bridge)_2012-04-16_04.24.34.jpg",
+    "author": "Gareth Jones",
+    "licence": "CC BY-SA 3.0",
+    "caption": "The bridge deck and west tower seen from the east end",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Aizhai_Bridge-4.jpg/1280px-Aizhai_Bridge-4.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aizhai_Bridge-4.jpg",
+    "author": "Glabb",
+    "licence": "CC BY-SA 3.0",
+    "caption": "The bridge and the Three Sisters peaks",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aizhai_Bridge",
+   "https://www.klook.com/activity/226156-aizhai-bridge/",
+   "https://www.openstreetmap.org/way/668587797",
+   "https://enghunan.gov.cn/hneng/Tourism/TourHunan/xiangxi_1/TouristAttractions_13/202508/t20250806_33979485.html",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=192217",
+   "https://www.dahepiao.com/lvyounews1/20250113501833.html"
+  ],
+  "missing": [
+   "photos: none shows the glass walkway itself",
+   "drive time from Zhangjiajie not checked",
+   "verifier: whether the transport pass is required to reach the bridge deck is not confirmed"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Photos: all 3 viewed, all Commons category \"Aizhai Bridge\"; caption of 2 corrected (view of the deck from the east end, not along it). Location: 28.333305,109.5968 reverse-geocodes to Aizhai Bridge (OSM); en.wikipedia 28.331,109.5974 is ~250 m away; WGS-84. Price corrected: current Qunar/Ctrip listing (2026-12-16) sells bridge 95, cliff walkway 78 (dahepiao Jan 2025 also 78, glass section ~100 m), all-area 3-day ticket 120 and transport pass 60; the old 115/125/168 figures are replaced. Hours 08:30-17:30 confirmed by Ctrip and dahepiao. Date fit: open daily; fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-47",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Dehang Miao village",
+  "name_local": "德夯苗寨",
+  "why": "Miao village in a karst canyon with a long ribbon-like waterfall.",
+  "tip": "Pair with Aizhai Bridge in one day tour; June rain boosts the waterfall",
+  "status": "open",
+  "status_note": "scenic area open daily about 09:00-17:30 (village page 07:30-17:30); performances 10:30-15:00. No closed day found. Waterfall flow varies with rain.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Dehang Miao Village, Dehang Grand Canyon scenic area, Aizhai Town, Jishou, Xiangxi, Hunan",
+   "address_local": "湖南省湘西州吉首市矮寨镇 德夯苗寨 (矮寨·十八洞·德夯大峡谷景区)",
+   "lat": 28.347497,
+   "lng": 109.582526,
+   "datum": "WGS-84",
+   "nearest_station": "no metro; about 30 min by taxi from downtown Jishou",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.347497,109.582526",
+   "amap_url": "https://uri.amap.com/marker?position=109.587039,28.343931&name=Dehang%20Miao%20Village&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1353433800"
+  },
+  "price": {
+   "min": 80,
+   "max": 80,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "11.9",
+   "cop_approx": "42,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry covers Liusha Waterfall, viewing platform, Jidou Miao village, Yuquan Gate and Miao performances; teens 14-17 and seniors 60-64 CNY 40. Combo with Aizhai Bridge + cliff walkway: 3-day ticket CNY 120; transport pass CNY 60",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=41083",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 09:00-17:30 (village listing 07:30-17:30)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "tickets online or at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Jishou (Xiangxi)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Miao canyon village under the Liusha Waterfall",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Dehang_-_panoramio.jpg/1280px-Dehang_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dehang_-_panoramio.jpg",
+    "author": "Raki_Man",
+    "licence": "CC BY 3.0",
+    "caption": "Dehang",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/%E8%8B%97%E5%AF%A8-%E6%B5%81%E6%B5%AA%E7%9A%84%E7%8B%97%E7%8B%97_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E8%8B%97%E5%AF%A8-%E6%B5%81%E6%B5%AA%E7%9A%84%E7%8B%97%E7%8B%97_-_panoramio.jpg",
+    "author": "aisccd",
+    "licence": "CC BY 3.0",
+    "caption": "Miao village near Dehang",
+    "view": "inside",
+    "width": 975,
+    "verified_shows_place": false,
+    "rejected_reason": "Geotagged 28.3078,109.5486 - about 5 km south-west of Dehang, in another part of Jishou; an unnamed Miao village (\"苗寨-流浪的狗狗\"), not Dehang. Also only 975 px."
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Mountains_at_Dehang_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mountains_at_Dehang_-_panoramio.jpg",
+    "author": "Raki_Man",
+    "licence": "CC BY 3.0",
+    "caption": "Mountains at Dehang",
+    "view": "detail",
+    "width": 1200,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.klook.com/activity/226163-dehang-canyon/",
+   "https://gs.ctrip.com/html5/you/sight/jishou865/145708965.html",
+   "https://www.openstreetmap.org/way/1353433800",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=41083"
+  ],
+  "missing": [
+   "price: aggregator pages, not the ticket office; one page lists the waterfall as free",
+   "coordinates: scenic-area centre from OpenStreetMap, not the village gate",
+   "photos: none of the Liusha Waterfall",
+   "the June waterfall claim is unverified"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: 1 and 3 geotagged at Dehang (28.3476,109.5805) and show the karst peaks there; 2 rejected (geotagged ~5 km away, not Dehang). Location: 28.347497,109.582526 reverse-geocodes to 德夯苗寨 (OSM, WGS-84), ~200 m from the photo GPS. Price CNY 80 confirmed by Qunar/Ctrip (2026-12-16); the researcher's \"combos about CNY 180\" corrected to the 120 all-area ticket in covers. Hours 09:00-17:30 confirmed by Ctrip. Date fit: open daily; fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-48",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Laosicheng Tusi site",
+  "name_local": "老司城遗址",
+  "why": "UNESCO World Heritage ruins of a Tujia chieftain capital.",
+  "tip": "Bus to Yongshun, then local transfer; combine with Furong Town",
+  "status": "open",
+  "status_note": "UNESCO site open to visitors (opens 09:00 per Ctrip). Closing time and any weekly closed day not found, and you would be there Mon 28 Jun: confirm. About 20 km east of Yongshun town.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Laosicheng Tusi Site, Laosicheng Village, Lingxi Town, Yongshun County, Xiangxi, Hunan",
+   "address_local": "湖南省湘西州永顺县灵溪镇老司城村 老司城遗址",
+   "lat": 28.99797,
+   "lng": 109.969396,
+   "datum": "WGS-84",
+   "nearest_station": "none; Yongshun is the nearest town (bus or car, about 20 km)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.99797,109.969396",
+   "amap_url": "https://uri.amap.com/marker?position=109.97408,28.994853&name=Laosicheng&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1356179319"
+  },
+  "price": {
+   "min": 68.5,
+   "max": 97,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "10.2–14.5",
+   "cop_approx": "36,000–50,900",
+   "fx_date": "2026-12-16",
+   "covers": "ticket plus eco-bus (several resellers on Qunar/Ctrip: 68.5, 69.7, 88, 97); electronic guide CNY 9 extra",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=10463",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "sources differ: opens 08:00 or 09:00, closes 17:00 or 18:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "tickets on Ctrip or Qunar or at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yongshun (Xiangxi)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "UNESCO ruins of a Tujia chieftain capital near Yongshun",
+  "photos": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tusi_Sites",
+   "https://www.openstreetmap.org/way/1356179319",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=10463",
+   "https://gs.ctrip.com/html5/you/sight/47371.html",
+   "https://touch.travel.qunar.com/poi/3864381",
+   "https://en.wikipedia.org/wiki/Laosicheng"
+  ],
+  "missing": [
+   "photos: no Commons or Openverse photo found",
+   "hours and closed days: not found, check Mondays",
+   "price: two Ctrip/Qunar pages differ (87 vs 82.5)",
+   "\"combine with Furong Town\" (same county) not checked",
+   "verifier: closing time and Monday status still unconfirmed"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "No photos supplied; verifier found none on Commons (Wikidata's image for Laosicheng is actually the Furong panorama, so not usable). Location: 28.99797,109.969396 reverse-geocodes to the Laosicheng village museum (OSM); en.wikipedia/UNESCO 28.99861,109.96694 is ~250 m away; WGS-84 confirmed. (Wikidata's 29.0158,109.9353 is ~4 km off and was not used.) Price corrected: the same Qunar page on 2026-12-16 lists ticket+eco-bus from CNY 68.5 to 97 across resellers, not 82.5-87. Status: open, tickets on sale; CCTV 2025 report on the site. Closing time still unconfirmed and no weekly closed day found in any source; even if Mondays were closed, Sun 27, Tue 29 and Wed 30 Jun remain, so date_conflict false is correct."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-49",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Furong Town waterfall village",
+  "name_local": "芙蓉镇 瀑布古镇",
+  "why": "Tujia town built on cliffs over a waterfall you can walk behind.",
+  "tip": "On the high-speed line towards Fenghuang; ticket was ~CNY 108",
+  "status": "open",
+  "status_note": "open daily about 08:00-24:00; no closed day found. About 2 h from Zhangjiajie city; waterfall flow varies with rain.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Furong Town Scenic Area, Furong, Yongshun County, Xiangxi Tujia and Miao Autonomous Prefecture, Hunan",
+   "address_local": "湖南省湘西土家族苗族自治州永顺县芙蓉镇景区",
+   "lat": 28.744902,
+   "lng": 109.938979,
+   "datum": "WGS-84",
+   "nearest_station": "Furong Town high-speed station (about 5 km; shuttle CNY 2-5 or taxi CNY 15-25)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=28.744902,109.938979",
+   "amap_url": "https://uri.amap.com/marker?position=109.943571,28.741529&name=Furong%20Town&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/18721200"
+  },
+  "price": {
+   "min": 98,
+   "max": 108,
+   "currency": "CNY",
+   "unit": "per person (gate)",
+   "usd_approx": "14.6–16.1",
+   "cop_approx": "51,400–56,700",
+   "fx_date": "2026-12-16",
+   "covers": "town ticket including the evening show (\"芙蓉镇门票(含演出)\"): online CNY 98-100, list/gate about 108; seniors 60-64 and teens 14-17 CNY 54",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=12128",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 08:00-24:00 (sources vary: 07:30-24:00, 08:00-23:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "buy online (small discount) or at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Furong Town (Yongshun)",
+  "best_time": [
+   "morning",
+   "evening"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Cliff-side Tujia town over a waterfall, film village",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/1_furong_panorama_2012.jpg/1280px-1_furong_panorama_2012.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:1_furong_panorama_2012.jpg",
+    "author": "chensiyuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Furong Town: houses on the cliff above the waterfall",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Wv_Furong_banner.jpg/1280px-Wv_Furong_banner.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Wv_Furong_banner.jpg",
+    "author": "chensiyuan",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Panorama of the waterfall and cliff-side houses of Furong Town",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": false,
+    "rejected_reason": "Wikivoyage banner (9746 x 1392): the 1280 px version is a 1280 x 183 strip, and it is a crop of the same 2012 panorama by chensiyuan (1_furong_panorama_2012.jpg)."
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Entrance_in_old_village_of_Furong.jpg/1280px-Entrance_in_old_village_of_Furong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Entrance_in_old_village_of_Furong.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance to the old village of Furong",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Building_in_Furong_1.jpg/1280px-Building_in_Furong_1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Building_in_Furong_1.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Building in Furong old village",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.trip.com/guide/attraction/furong-ancient-town.html",
+   "https://en.wikipedia.org/wiki/Furong,_Yongshun_County",
+   "https://www.openstreetmap.org/relation/18721200",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=12128"
+  ],
+  "missing": [
+   "\"walk behind the waterfall\" not confirmed by any source found",
+   "train fare and time from Zhangjiajie not checked"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Photos: banner strip rejected (crop of the panorama, unusable 1280x183); replaced by the full panorama (viewed; shows the falls and cliff houses). Entrance (GPS 28.7463,109.9427) and building (GPS 28.7439,109.9408) are geotagged in Furong and accepted. Location: OSM point at 大瀑布桥, Furong Town Scenic Area, WGS-84. Price 98-108 confirmed on Qunar/Ctrip 2026-12-16 (ticket includes the show). Status: open daily. Date fit: fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-50",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Day trip",
+  "name": "Jiutian Cave",
+  "name_local": "茅岩河九天洞景区",
+  "why": "Vast karst cave system in a remote county west of Zhangjiajie.",
+  "tip": "Long drive; check it's open before you go",
+  "status": "open",
+  "status_note": "open daily; 15 Mar-31 Oct 08:00-17:00 per one ticket site (Ctrip shows 08:00-16:30). No closed day found. In Sangzhi County, 28 km from Zhangjiajie city.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Maoyanhe Jiutian Cave Scenic Area, Shuidong Village, Lifuta Town, Sangzhi County, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市桑植县利福塔镇水洞村 茅岩河九天洞景区",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": "none; about 28 km from Zhangjiajie city, 17 km from Sangzhi seat",
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://gs.ctrip.com/html5/you/sight/23/8366.html"
+  },
+  "price": {
+   "min": 75,
+   "max": 128,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "11.2–19.1",
+   "cop_approx": "39,400–67,200",
+   "fx_date": "2026-12-16",
+   "covers": "cave + eco-bus CNY 75 (Qunar) to 85 (dahepiao Aug 2025); cave + lake boat + eco-bus CNY 128; boat alone 75-78",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=16194",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "15 Mar-31 Oct 08:00-17:00; 1 Nov-14 Mar 08:00-16:30",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "tickets on Ctrip or at the gate",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Sangzhi County",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Huge karst cave system west of Zhangjiajie, with lake boat",
+  "photos": [],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/23/8366.html",
+   "https://www.dahepiao.com/lvyounews1/20250816526048.html",
+   "https://m.bendibao.com/show448285.html",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=16194"
+  ],
+  "missing": [
+   "coordinates: no source found (OpenStreetMap does not list it); Lifuta town centre is 29.34387, 110.079489, not the cave",
+   "photos: none found on Commons or Openverse",
+   "price and hours: ticket-agent pages, not official",
+   "ticket CNY 55 is for local residents only",
+   "verifier: coordinates still not found in any WGS-84 source"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "No photos supplied; none found. Location: coordinates null; verifier OSM search found no Jiutian Cave in Sangzhi (only an unrelated 九天洞 in Shandong) and no Wikidata item, so it stays null; the address (Shuidong Village, Lifuta, Sangzhi) is confirmed by dahepiao and Qunar. Price corrected: dahepiao (Aug 2025) gives cave+bus 85 and boat 78 with no 120 combo; Qunar (2026-12-16) lists cave+bus 75 and cave+boat+bus 128, so max 120 -> 128. Status: open; hours 08:00-17:00 (15 Mar-31 Oct) confirmed by dahepiao. Date fit: open daily; fine."
+  }
+ }
+]

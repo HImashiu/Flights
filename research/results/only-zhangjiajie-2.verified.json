@@ -1,0 +1,1571 @@
+[
+ {
+  "id": "only-zhangjiajie-18",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Ten-Mile Gallery tram",
+  "name_local": "十里画廊 小火车",
+  "why": "Mini sightseeing train through a valley lined with oddly shaped stone pillars.",
+  "tip": "~CNY 38 one way; walking it (~3 km return) is free and quieter",
+  "status": "open",
+  "status_note": "Part of the Wulingyuan park; train and walking path run with the park, no closed day. Sun 27 – Wed 30 Jun are all fine. Train operating hours are not published in the sources found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Ten-Mile Gallery (Shili Huahang) trailhead and little-train station, Suoxiyu, Wulingyuan District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市武陵源区十里画廊",
+   "lat": 29.361919,
+   "lng": 110.488665,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail in Wulingyuan; reached by park eco-bus or taxi from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.361919,110.488665",
+   "amap_url": "https://uri.amap.com/marker?position=110.493599,29.3592&name=Ten-Mile%20Gallery&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/12525847750"
+  },
+  "price": {
+   "min": 38,
+   "max": 38,
+   "currency": "CNY",
+   "unit": "one way per adult (CNY 19 reduced)",
+   "usd_approx": "6",
+   "cop_approx": "19,900",
+   "fx_date": "2026-12-16",
+   "covers": "Ten-Mile Gallery rubber-tyre train, one way; the walk itself is covered by the park pass (CNY 239, valid 4 days)",
+   "source_url": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park 06:30–17:00 (last entry 17:00; another guide says ticket stations 07:30–17:00); train about 07:00–17:00/19:00 by crowd level (travelchinaguide)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Park pass is real-name (passport); buy at the gate or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wulingyuan / Ten-Mile Gallery",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Little train or easy walk through a valley of stone pillars",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/China_IMG_3575_(29629289102).jpg/1280px-China_IMG_3575_(29629289102).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3575_(29629289102).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Mouth of the Ten-Mile Gallery valley with sandstone pillars (Commons, geotagged 29.3617, 110.4888)",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/China_IMG_3582_(29740954175).jpg/1280px-China_IMG_3582_(29740954175).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3582_(29740954175).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "The Ten-Mile Gallery rubber-tyre train at its covered station",
+    "view": "inside",
+    "width": 3648,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/China_IMG_3580_(29740942695).jpg/1280px-China_IMG_3580_(29740942695).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3580_(29740942695).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Along the gallery path (Commons, geotagged 29.3626, 110.4882)",
+    "view": "detail",
+    "width": 3648,
+    "verified_shows_place": false,
+    "rejected_reason": "generic hazy pillar skyline through trees; nothing identifies the Ten-Mile Gallery (only the geotag does)"
+   }
+  ],
+  "sources": [
+   "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "https://www.openstreetmap.org/way/484638629",
+   "https://commons.wikimedia.org/wiki/Category:Transports_in_Wulingyuan"
+  ],
+  "missing": [
+   "the catalogue photo for this item shows a train in Guilin/Yangshuo, not Zhangjiajie: not used",
+   "train hours: travelchinaguide (May 2026) says 07:00-17:00/19:00 by crowd level; no official source"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photos 1-2 show the valley mouth and the little train; photo 3 rejected as unidentifiable. Location: OSM node 12525847750 (十里画廊) is exactly at the given point; reverse geocode = 十里画廊, Wulingyuan; Kuruman photo geotags (phone GPS) fall within 30 m, so WGS-84, not GCJ-02; Amap link is the correct GCJ-02 shift. Price: chinadiscovery (Jul 2026: 239 incl. eco-bus and insurance; Bailong 65, Huangshizhai 65, Yangjiajie 76, Ten-Mile train 38) matches chinasurvivalkit.com (updated 7 Nov 2026, from an official notice of 7 Sep 2026: rides 65/65/76/38 one way; pass given as 240, other operator pages 236) — the 1 CNY spread is insurance/rounding, value kept. travelchinaguide (May 2026) also gives CNY 38 single and train hours 07:00-17:00/19:00 depending on crowds. Status: park open per Nov 2026 guides. Date fit: no closed day, Sun 27-Wed 30 Jun fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-19",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Yangjiajie 'Natural Great Wall'",
+  "name_local": "杨家界 天然长城",
+  "why": "Ridge of stacked rock that looks like a natural Great Wall, with a cliff-edge hike.",
+  "tip": "Less crowded corner of the park; reach via its own cableway, confirm it's open",
+  "status": "open",
+  "status_note": "Inside the Wulingyuan park, no closed day. Cable car maintenance is usually scheduled Nov–Mar, not June. Sun 27 – Wed 30 Jun are all fine; confirm the cableway is running on the day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Natural Great Wall, Yangjiajie, Wulingyuan, Zhangjiajie, Hunan (geotag of the Commons photo; about 500 m from the cableway top station)",
+   "address_local": "湖南省张家界市武陵源区杨家界 天然长城",
+   "lat": 29.361897,
+   "lng": 110.418083,
+   "datum": "WGS-84",
+   "nearest_station": "Yangjiajie bus station (OSM 29.3561, 110.3916); no metro or rail in Wulingyuan; reached by park eco-bus or taxi from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.361897,110.418083",
+   "amap_url": "https://uri.amap.com/marker?position=110.423153,29.359322&name=Natural%20Great%20Wall%20Yangjiajie&coordinate=gaode&callnative=1",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Natural_great_wall_01.jpg"
+  },
+  "price": {
+   "min": 239,
+   "max": 315,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "36–47",
+   "cop_approx": "125,500–165,300",
+   "fx_date": "2026-12-16",
+   "covers": "Park pass CNY 239 (4 days) plus Yangjiajie cable car CNY 76 one way (optional; 38 for ages 14–17 and 60+); walking only needs the pass",
+   "source_url": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 07:00–17:00 (park hours)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Park pass is real-name (passport); buy at the gate or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yangjiajie (north-west Wulingyuan)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Quiet ridge of stacked rock like a wall, with cliff-edge paths",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Natural_great_wall_01.jpg/1280px-Natural_great_wall_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Natural_great_wall_01.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Natural Great Wall ridge at Yangjiajie (Commons, geotagged 29.3619, 110.4181)",
+    "view": "main",
+    "width": 5712,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Natural_great_wall_02.jpg/1280px-Natural_great_wall_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Natural_great_wall_02.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Panorama from the Natural Great Wall viewpoint (same spot, wider view)",
+    "view": "inside",
+    "width": 7836,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Natural_great_wall_04.jpg/1280px-Natural_great_wall_04.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Natural_great_wall_04.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Natural Great Wall, closer view (Commons, 2024-10-24)",
+    "view": "detail",
+    "width": 5712,
+    "verified_shows_place": false,
+    "rejected_reason": "near-identical to photo 1: same viewpoint and framing, taken 2 minutes later"
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yangjiajie.htm",
+   "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "https://www.openstreetmap.org/way/346082405"
+  ],
+  "missing": [
+   "2027 cable car status: not published yet",
+   "price max = pass 239 plus one cable car ride 76"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photos 1 and 3 are near-identical (same spot, 2 min apart): 3 rejected; 2 kept as the wide panorama. Location: Commons geotag of Natural_great_wall_01 (29.361897, 110.418083) reverse-geocodes to \"Natural Great Wall Observatory\" in OSM; phone GPS = WGS-84; Amap shift correct. Price: chinadiscovery (Jul 2026: 239 incl. eco-bus and insurance; Bailong 65, Huangshizhai 65, Yangjiajie 76, Ten-Mile train 38) matches chinasurvivalkit.com (updated 7 Nov 2026, from an official notice of 7 Sep 2026: rides 65/65/76/38 one way; pass given as 240, other operator pages 236) — the 1 CNY spread is insurance/rounding, value kept. Status: park open; Yangjiajie cable car listed at 76 in a Nov 2026 guide (running in 2026). Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-20",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Huangshi Village viewpoint",
+  "name_local": "黄石寨",
+  "why": "Flat-topped mesa with 360-degree views over the pillar forest, classic sunrise spot.",
+  "tip": "Cableway up saves ~1 hr of stairs; go early before afternoon thunderstorms",
+  "status": "open",
+  "status_note": "Inside Zhangjiajie National Forest Park, no closed day; Sun 27 – Wed 30 Jun are fine. Go early: June afternoons bring thunderstorms.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Huangshizhai (Yellow Stone Village), Zhangjiajie National Forest Park, Wulingyuan District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市武陵源区张家界国家森林公园黄石寨",
+   "lat": 29.332799,
+   "lng": 110.426205,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail in Wulingyuan; reached by park eco-bus or taxi from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.332799,110.426205",
+   "amap_url": "https://uri.amap.com/marker?position=110.431268,29.330199&name=Huangshizhai&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/12525847753"
+  },
+  "price": {
+   "min": 239,
+   "max": 304,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "36–45",
+   "cop_approx": "125,500–159,600",
+   "fx_date": "2026-12-16",
+   "covers": "Park pass CNY 239 (4 days) plus Huangshizhai cableway CNY 65 one way (33 for ages 14–17 and 60+); the stairs are free with the pass",
+   "source_url": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park 06:30–17:00 (last entry 17:00); another guide says 07:00–17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Park pass is real-name (passport); buy at the gate or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie National Forest Park (Huangshizhai)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Flat-topped mesa with 360-degree views over the pillar forest",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Yellow_Stone_Village_37946-Zhangjiajie_(49047320541).jpg/1280px-Yellow_Stone_Village_37946-Zhangjiajie_(49047320541).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yellow_Stone_Village_37946-Zhangjiajie_(49047320541).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Sandstone pillars seen from Huangshizhai (Commons, geotagged 29.3349, 110.4266)",
+    "view": "main",
+    "width": 3000,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Yellow_Stone_Village_38036-Zhangjiajie_(49047321111).jpg/1280px-Yellow_Stone_Village_38036-Zhangjiajie_(49047321111).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yellow_Stone_Village_38036-Zhangjiajie_(49047321111).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Yellow Stone Village, pillars from the viewing area (Commons, 29.3364, 110.4285)",
+    "view": "inside",
+    "width": 3000,
+    "verified_shows_place": false,
+    "rejected_reason": "shows two macaque monkeys on a wall, not the viewpoint or the pillars (researcher caption was wrong)"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Yellow_Stone_Village_37794-Zhangjiajie_(49047532252).jpg/1280px-Yellow_Stone_Village_37794-Zhangjiajie_(49047532252).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yellow_Stone_Village_37794-Zhangjiajie_(49047532252).jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 2.0",
+    "caption": "Liuqi Pavilion (六奇阁, name board visible) on the Huangshizhai summit",
+    "view": "inside",
+    "width": 3000,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "https://www.openstreetmap.org/node/12525847753",
+   "https://commons.wikimedia.org/wiki/Category:Huangshizhai"
+  ],
+  "missing": [
+   "sunrise: the park opens 06:30, so a true sunrise visit is doubtful",
+   "cableway operating hours: no source",
+   "only two usable photos (one researcher photo showed monkeys)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photo 2 shows monkeys (rejected; the caption claimed pillars). Photo 3 is the Liuqi Pavilion on Huangshizhai (caption corrected). Location: OSM node 12525847753 (黄石寨) = given point; reverse geocode = 黄石寨, Huangshizai; photo geotags within 400 m; WGS-84. Price: chinadiscovery (Jul 2026: 239 incl. eco-bus and insurance; Bailong 65, Huangshizhai 65, Yangjiajie 76, Ten-Mile train 38) matches chinasurvivalkit.com (updated 7 Nov 2026, from an official notice of 7 Sep 2026: rides 65/65/76/38 one way; pass given as 240, other operator pages 236) — the 1 CNY spread is insurance/rounding, value kept. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-21",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Mihuntai sea of clouds",
+  "name_local": "迷魂台（袁家界）",
+  "why": "Lookout where fog pours between hundreds of pillars, best on misty June mornings.",
+  "tip": "Foggy days are a bonus here; go right after rain clears for the cloud sea",
+  "status": "open",
+  "status_note": "Inside the park, no closed day; Sun 27 – Wed 30 Jun fine. The sea of clouds depends on the weather, usually after rain.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Mihuntai (Enchanting Terrace), Yuanjiajie, Zhangjiajie National Forest Park, Wulingyuan District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市武陵源区袁家界 迷魂台",
+   "lat": 29.346195,
+   "lng": 110.439023,
+   "datum": "WGS-84",
+   "nearest_station": "Bailong Elevator upper station is about 2 km away; no metro or rail in Wulingyuan; reached by park eco-bus or taxi from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.346195,110.439023",
+   "amap_url": "https://uri.amap.com/marker?position=110.444072,29.343586&name=Mihuntai&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/2393040742"
+  },
+  "price": {
+   "min": 239,
+   "max": 304,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "36–45",
+   "cop_approx": "125,500–159,600",
+   "fx_date": "2026-12-16",
+   "covers": "Park pass CNY 239 (4 days); Bailong Elevator CNY 65 one way is extra (33 for ages 14–17 and 60+)",
+   "source_url": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park 06:30–17:00 (last entry 17:00); another guide says 07:00–17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Park pass is real-name (passport); buy at the gate or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yuanjiajie (Avatar area)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "Classic lookout over packed pillars; best when mist drifts in",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/China_IMG_3684_(29742284085).jpg/1280px-China_IMG_3684_(29742284085).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3684_(29742284085).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Viewpoint at Mihuntai (Commons, geotagged 29.3463, 110.4389)",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": false,
+    "rejected_reason": "shows an inscribed stone sign (\"Peak Forest and Gorges\"), not the view"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/China_IMG_3688_(29742314345).jpg/1280px-China_IMG_3688_(29742314345).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3688_(29742314345).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Pillars seen from Mihuntai (Commons, geotagged 29.3464, 110.4391)",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/China_IMG_3698_(29742364205).jpg/1280px-China_IMG_3698_(29742364205).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3698_(29742364205).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Valley of pillars from the Mihuntai lookout (Commons, geotagged 29.3462, 110.4389)",
+    "view": "inside",
+    "width": 3648,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yuanjiajie.htm",
+   "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "https://www.openstreetmap.org/node/2393040742"
+  ],
+  "missing": [
+   "only two usable photos; no misty sea-of-clouds shot"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photo 1 is a stone sign (rejected); 2-3 are pillar views geotagged at the lookout. Location: OSM node 2393040742 (迷魂台 / Enchanting Terrace) = given point; reverse geocode = Enchanting Terrace; Kuruman geotags within 15 m, so WGS-84. Price: chinadiscovery (Jul 2026: 239 incl. eco-bus and insurance; Bailong 65, Huangshizhai 65, Yangjiajie 76, Ten-Mile train 38) matches chinasurvivalkit.com (updated 7 Nov 2026, from an official notice of 7 Sep 2026: rides 65/65/76/38 one way; pass given as 240, other operator pages 236) — the 1 CNY spread is insurance/rounding, value kept. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-22",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "First Bridge Under Heaven",
+  "name_local": "天下第一桥",
+  "why": "A natural stone arch linking two pillar tops hundreds of metres above the valley.",
+  "tip": "Short walk from the Bailong Elevator top; combine with Hallelujah Mountain",
+  "status": "open",
+  "status_note": "Inside the park, no closed day; Sun 27 – Wed 30 Jun fine. On-site sign: natural rock bridge about 2 m wide, 5 m thick, span about 50 m, nearly 400 m above the valley (researcher had \"about 25 m long\").",
+  "date_conflict": false,
+  "location": {
+   "address_en": "First Bridge Under Heaven (No.1 Bridge), Yuanjiajie, Zhangjiajie National Forest Park, Wulingyuan, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市武陵源区袁家界 天下第一桥",
+   "lat": 29.347517,
+   "lng": 110.433181,
+   "datum": "WGS-84",
+   "nearest_station": "Bailong Elevator upper station, then eco-bus or walk; no metro or rail in Wulingyuan; reached by park eco-bus or taxi from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.347517,110.433181",
+   "amap_url": "https://uri.amap.com/marker?position=110.438238,29.344918&name=First%20Bridge%20Under%20Heaven&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/843078029"
+  },
+  "price": {
+   "min": 239,
+   "max": 304,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "36–45",
+   "cop_approx": "125,500–159,600",
+   "fx_date": "2026-12-16",
+   "covers": "Park pass CNY 239 (4 days); Bailong Elevator CNY 65 one way is extra",
+   "source_url": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park 06:30–17:00 (last entry 17:00); another guide says 07:00–17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Park pass is real-name (passport); buy at the gate or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yuanjiajie (Avatar area)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Natural stone arch linking two pillars high over the valley",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/China_IMG_3762_%2829451110800%29.jpg/1280px-China_IMG_3762_%2829451110800%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3762_(29451110800).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "The natural rock arch from the side, with the drop beneath it (Commons description: 天下第一橋; geotagged 29.3472, 110.4335)",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yuanjiajie.htm",
+   "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "https://www.openstreetmap.org/way/843078029"
+  ],
+  "missing": [
+   "photos: only one usable open-licence photo found"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Added one photo found and viewed by the verifier (Kuruman, CC BY 2.0, geotagged 10 m from the bridge, description 天下第一橋; shows the arch from the side). Other nearby Commons files were rejected as rain-hidden views, a 360 crowd shot or a sign. The sign (File:China_IMG_3761_(29451105810).jpg, read by the verifier) gives span about 50 m, not 25 m: status_note corrected. Location: OSM way 843078029 (天下第一桥 / First Bridge in the World) centroid = given point; reverse geocode = First Bridge in the World; WGS-84 (photo geotags agree). Price: chinadiscovery (Jul 2026: 239 incl. eco-bus and insurance; Bailong 65, Huangshizhai 65, Yangjiajie 76, Ten-Mile train 38) matches chinasurvivalkit.com (updated 7 Nov 2026, from an official notice of 7 Sep 2026: rides 65/65/76/38 one way; pass given as 240, other operator pages 236) — the 1 CNY spread is insurance/rounding, value kept. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-23",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Tianbo Mansion lookout",
+  "name_local": "天波府",
+  "why": "Pavilion perched on top of a lone pillar, reached by steep iron ladders.",
+  "tip": "Not for vertigo; skip in thunderstorms, rails get slippery",
+  "status": "open",
+  "status_note": "Inside the park, no closed day; Sun 27 – Wed 30 Jun fine. The top needs a near-vertical iron ladder and an iron suspension bridge; skip in storms. A 2016 photo caption says one hanging bridge was closed, so confirm on the day.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tianbo Mansion (Tianbofu), Wulong Village, Yangjiajie, Wulingyuan, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市武陵源区杨家界 天波府",
+   "lat": 29.360939,
+   "lng": 110.416634,
+   "datum": "WGS-84",
+   "nearest_station": "Yangjiajie bus station or Yangjiajie cableway; no metro or rail in Wulingyuan; reached by park eco-bus or taxi from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.360939,110.416634",
+   "amap_url": "https://uri.amap.com/marker?position=110.421705,29.358365&name=Tianbo%20Mansion&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/3336746535"
+  },
+  "price": {
+   "min": 239,
+   "max": 239,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "36",
+   "cop_approx": "125,500",
+   "fx_date": "2026-12-16",
+   "covers": "Park pass CNY 239 (4 days); no separate fee found for the lookout (Yangjiajie cable car CNY 76 one way is optional)",
+   "source_url": "https://www.chinadiscovery.com/hunan/zhangjiajie/zhangjiajie-national-forest-park/guide-to-tickets.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 07:00–17:00 (park hours)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Park pass is real-name (passport); buy at the gate or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yangjiajie (Wulong Village)",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 4,
+  "one_liner": "Lookout on a lone rock pillar, reached by a steep iron ladder",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/China_IMG_3885_(29451476320).jpg/1280px-China_IMG_3885_(29451476320).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3885_(29451476320).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Visitors on the steep rock climb and iron ladder up Tianbo Mansion (Commons, geotagged 29.3606, 110.4165)",
+    "view": "main",
+    "width": 2736,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/China_IMG_3889_(29451480440).jpg/1280px-China_IMG_3889_(29451480440).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3889_(29451480440).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "View over the pillars from the Tianbo Mansion rock (Commons, geotagged 29.3610, 110.4162)",
+    "view": "inside",
+    "width": 2736,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/China_IMG_3883_(29661250391).jpg/1280px-China_IMG_3883_(29661250391).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3883_(29661250391).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Suspension bridge behind a tree near the lookout (Commons caption: closed in 2016)",
+    "view": "detail",
+    "width": 2736,
+    "verified_shows_place": false,
+    "rejected_reason": "mostly pine trees; the suspension bridge is not visible enough to show anything"
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yangjiajie.htm",
+   "https://www.openstreetmap.org/node/3336746535",
+   "https://commons.wikimedia.org/wiki/Category:Yuanjiajie"
+  ],
+  "missing": [
+   "current state of ladder and bridge: no 2026 source"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photo 1 shows the ladder climb (matches the Commons description), photo 2 the view; photo 3 rejected (trees only). Location: OSM node 3336746535 (天波府 / Tianbo Mansion, viewpoint) = given point; reverse geocode = Tianbo Mansion; Kuruman geotags within 40 m; WGS-84. Price: chinadiscovery (Jul 2026: 239 incl. eco-bus and insurance; Bailong 65, Huangshizhai 65, Yangjiajie 76, Ten-Mile train 38) matches chinasurvivalkit.com (updated 7 Nov 2026, from an official notice of 7 Sep 2026: rides 65/65/76/38 one way; pass given as 240, other operator pages 236) — the 1 CNY spread is insurance/rounding, value kept. No separate fee found in any source. Status: park open; ladder and bridge state in 2026 not found in any source (kept in missing). Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-24",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Baofeng Lake boat ride",
+  "name_local": "宝峰湖 游船",
+  "why": "Boat across an emerald gorge lake where Tujia singers serenade you from the shore.",
+  "tip": "Ride is ~20-50 min; commentary is Chinese only, enjoy the songs",
+  "status": "open",
+  "status_note": "Open daily, no closed day mentioned; Sun 27 – Wed 30 Jun fine. Separate ticket, not in the park pass.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Baofeng Lake, Wulingyuan District, Zhangjiajie, Hunan (about 1.5 km south of Wulingyuan town)",
+   "address_local": "湖南省张家界市武陵源区宝峰湖景区",
+   "lat": 29.325758,
+   "lng": 110.54692,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail in Wulingyuan; taxi or bus from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.325758,110.54692",
+   "amap_url": "https://uri.amap.com/marker?position=110.551695,29.322855&name=Baofeng%20Lake&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/12885872"
+  },
+  "price": {
+   "min": 110,
+   "max": 110,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "16",
+   "cop_approx": "57,700",
+   "fx_date": "2026-12-16",
+   "covers": "CNY 110 = entry 30 + boat 60 + return shuttle 20 (chinahighlights / chinafortravelers); travelchinaguide (Jul 2026): 110 for ages 18–59 incl. entrance, boat and round-trip eco-bus, 55 for ages 14–18 and 60–65, free under 14 and 65+; not in the park pass",
+   "source_url": "https://www.chinahighlights.com/zhangjiajie/attraction/baofeng-lake.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Apr–Oct 07:00–18:00 (last entry 17:40); Nov–Mar 07:30–17:30 (last entry 17:00) per travelchinaguide (Jul 2026)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Buy at the gate; resellers sell the same ticket",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Baofeng Lake (Wulingyuan east)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Boat on an emerald gorge lake with Tujia singers on the shore",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Baofeng_Lake.jpg/1280px-Baofeng_Lake.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Baofeng_Lake.jpg",
+    "author": "Yoo Chung",
+    "licence": "CC BY-SA 2.5",
+    "caption": "Baofeng Lake with its rock islet between forested cliffs",
+    "view": "main",
+    "width": 2560,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg/1280px-%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD-%E5%AE%9D%E5%B3%B0%E6%B9%96_-_panoramio.jpg",
+    "author": "欧治",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Cliffs above Baofeng Lake from the water (Commons title 张家界国家森林公园-宝峰湖)",
+    "view": "inside",
+    "width": 1600,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Baofeng_lake_enterance_marker.jpg/1280px-Baofeng_lake_enterance_marker.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Baofeng_lake_enterance_marker.jpg",
+    "author": "Meiloorun",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance marker of Baofeng Lake",
+    "view": "detail",
+    "width": 1540,
+    "verified_shows_place": false,
+    "rejected_reason": "entrance marker stone with the name carved on it: a sign, not the lake or the boat ride"
+   }
+  ],
+  "sources": [
+   "https://www.chinahighlights.com/zhangjiajie/attraction/baofeng-lake.htm",
+   "https://www.openstreetmap.org/relation/12885872",
+   "https://commons.wikimedia.org/wiki/Category:Baofeng_Lake"
+  ],
+  "missing": [
+   "boat length: guides say 20–25 min, up to 50 min elsewhere",
+   "Tujia singers: seen only in guides, no schedule"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photos 1-2 show the lake; photo 3 is an entrance sign stone (rejected). Location: point lies inside OSM relation 12885872 (宝峰湖, extent 29.320-29.331 N, 110.545-110.550 E); reverse geocode only returns the nearby road; WGS-84. Price: travelchinaguide (updated 2 Jul 2026) independently gives CNY 110 adult incl. boat and eco-bus (also chinafortravelers 110); a Nov 2026 guide quoting 121 and an older 96 were not adopted. Hours corrected to travelchinaguide (Nov-Mar opens 07:30, not 07:00; June unaffected). Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-25",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nature & views",
+  "name": "Grand Canyon waterfalls and canyon boat",
+  "name_local": "张家界大峡谷 瀑布与峡谷游船",
+  "why": "Descend into the canyon below the glass bridge past waterfalls, then exit by boat.",
+  "tip": "Included in fuller canyon combos; June rain makes the falls stronger",
+  "status": "open",
+  "status_note": "Open daily, no closed day found; Sun 27 – Wed 30 Jun fine. Timed real-name tickets; closes in storms or strong wind. Not in the Wulingyuan park pass; in Cili County, about 2 hr from Wulingyuan.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zhangjiajie Grand Canyon scenic area, Sanguansi Tujia Township, Cili County, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市慈利县三官寺土家族乡 张家界大峡谷",
+   "lat": 29.411932,
+   "lng": 110.693662,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail; shuttle or bus from Wulingyuan or Zhangjiajie West station",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.411932,110.693662",
+   "amap_url": "https://uri.amap.com/marker?position=110.698623,29.409156&name=Zhangjiajie%20Grand%20Canyon&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1352953746"
+  },
+  "price": {
+   "min": 219,
+   "max": 219,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "33",
+   "cop_approx": "115,000",
+   "fx_date": "2026-12-16",
+   "covers": "B line (bridge + canyon walk + boat) 219 per Sina Aug 2026; the canyon-only A line is 53. Another guide quotes 178 for the B line",
+   "source_url": "https://www.sina.cn/news/article/nikzuyf6159805.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 08:00–16:00, timed slots",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Real-name timed ticket from the official site or partners; bring the passport; sales open about 30 days ahead",
+   "opens_days_before": 30,
+   "book_by": "2027-06-24"
+  },
+  "zone": "Zhangjiajie Grand Canyon (Cili County)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 300,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "nature",
+  "uniqueness": 3,
+  "one_liner": "Walk down the canyon past waterfalls, leave by boat",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Zhangjiajie_Grand_Canyon_05.jpg/1280px-Zhangjiajie_Grand_Canyon_05.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_Grand_Canyon_05.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Jade-green canyon stream and boardwalk on the canyon floor (Commons, geotagged 29.4042, 110.6959)",
+    "view": "main",
+    "width": 4284,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Elevators_in_Zhangjiajie_Grand_Canyon.jpg/1280px-Elevators_in_Zhangjiajie_Grand_Canyon.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Elevators_in_Zhangjiajie_Grand_Canyon.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The canyon from above, with the cliff lifts on the right",
+    "view": "inside",
+    "width": 4284,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Zhangjiajie_Grand_Canyon_01.jpg/1280px-Zhangjiajie_Grand_Canyon_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_Grand_Canyon_01.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Boardwalk bridge and floating boat landing over the canyon stream",
+    "view": "detail",
+    "width": 4284,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/1352953746",
+   "https://commons.wikimedia.org/wiki/Category:Zhangjiajie_Grand_Canyon",
+   "https://www.sina.cn/news/article/nikzuyf6159805.html"
+  ],
+  "missing": [
+   "no confirmed photo of the waterfalls or the boat; the three are canyon views",
+   "canyon route and boat: from the earlier batch only (Sina and travelchinaguide)",
+   "booking window \"about 30 days ahead\": not confirmed by a second source"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). All three show the Grand Canyon (stream, lifts from above, boardwalk and boat landing); still no waterfall shot. Location: point lies inside OSM way 1352953746 (张家界大峡谷, extent 29.393-29.432 N); reverse geocode = Swallow Rock, Zhangjiajie Grand Canyon Skywalk; Commons phone geotag 29.404,110.696 agrees; WGS-84. Price: a June 2026 Sina travel article gives 219 peak for canyon + glass bridge, another 2026 article 219-259 for the combo incl. boat; Ctrip lists the canyon-only ticket from 53 (matches). Status: 2026 summer articles describe it operating with online pre-booking. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-26",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Pop culture & quirky",
+  "name": "Yellow Dragon Cave and its 'insured' stalagmite",
+  "name_local": "黄龙洞（定海神针）",
+  "why": "Huge cave with an underground river boat; its 19 m needle stalagmite was insured for 100m yuan.",
+  "tip": "Cave stays cool; perfect on a hot or rainy June day",
+  "status": "open",
+  "status_note": "Open daily, no closed day stated; Sun 27 – Wed 30 Jun fine. Peak-season boat queues can reach two hours: arrive at opening.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Yellow Dragon Cave (Huanglong Cave), Suoxiyu, Wulingyuan District, Zhangjiajie, Hunan (9.3 km from the park east gate)",
+   "address_local": "湖南省张家界市武陵源区黄龙洞景区",
+   "lat": 29.368031,
+   "lng": 110.614667,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail in Wulingyuan; taxi or bus from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.368031,110.614667",
+   "amap_url": "https://uri.amap.com/marker?position=110.619427,29.365104&name=Yellow%20Dragon%20Cave&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/2694283944"
+  },
+  "price": {
+   "min": 118,
+   "max": 125,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "18–19",
+   "cop_approx": "61,900–65,600",
+   "fx_date": "2026-12-16",
+   "covers": "Entry plus 8-minute underground boat (CNY 118 per travelchinaguide; other 2026 guides 121–125); child 73, on site only",
+   "source_url": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yellow-dragon-cave.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Mar–Oct 08:00–18:00; Nov–Feb 08:30–17:30 (another source: admission stops about 16:00 in peak)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Official WeChat mini programme (Chinese only) or the gate; resellers also sell it",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huanglongdong (Suoxiyu)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Huge cave with an underground river and a 19 m stalagmite",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/20120410_YD_cave_0001_01.jpg/1280px-20120410_YD_cave_0001_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20120410_YD_cave_0001_01.jpg",
+    "author": "Dimain69",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Lit cave hall in Yellow Dragon Cave (Commons, 2012)",
+    "view": "main",
+    "width": 1400,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/20120410_YD_cave_0001_07.jpg/1280px-20120410_YD_cave_0001_07.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20120410_YD_cave_0001_07.jpg",
+    "author": "Dimain69",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Flowstone walls inside Yellow Dragon Cave (Commons, 2012)",
+    "view": "inside",
+    "width": 1400,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/%E9%BB%84%E9%BE%99%E6%B4%9E-%E5%AE%9A%E6%B5%B7%E7%A5%9E%E9%92%88_-_panoramio.jpg/1280px-%E9%BB%84%E9%BE%99%E6%B4%9E-%E5%AE%9A%E6%B5%B7%E7%A5%9E%E9%92%88_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E9%BE%99%E6%B4%9E-%E5%AE%9A%E6%B5%B7%E7%A5%9E%E9%92%88_-_panoramio.jpg",
+    "author": "欧治",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Dinghai Shenzhen, the slender needle stalagmite (Commons title 黄龙洞-定海神针; dark photo)",
+    "view": "detail",
+    "width": 1200,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yellow-dragon-cave.htm",
+   "https://www.openstreetmap.org/node/2694283944",
+   "https://commons.wikimedia.org/wiki/Category:Huanglong_Cave"
+  ],
+  "missing": [
+   "insured value (about CNY 100 million): only travelchinaguide, no independent source",
+   "opening hours differ between sources"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). All three show the cave; the needle stalagmite photo is dark but recognisable. Location: OSM node 2694283944 (黄龙洞, cave entrance) = given point; reverse geocode = Huanglong Cave Entrance; WGS-84. Price: other 2026 guides give 121 (citing Hunan Daily, Jun 2026) and 125 adult, inside the 118-125 range. Status: open per 2026 guides. Hours differ between sources (kept). Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-28",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Culture & history",
+  "name": "Tujia Folk Customs Park",
+  "name_local": "土家风情园",
+  "why": "Tujia stilted halls with demos of Xilankapu brocade weaving and folk singing.",
+  "tip": "Quick visit near downtown; ask about weaving demos on arrival",
+  "status": "unknown",
+  "status_note": "Open status and hours not confirmed for 2027; no closed day found. Downtown Zhangjiajie (Yongding), a quick stop; a travelogue ties the dance and drum shows to the morning.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tujia Folk Customs Park, Wuzupo, Nanzhuangping Subdistrict, Yongding District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市永定区南庄坪街道五组坡 土家风情园",
+   "lat": 29.127487,
+   "lng": 110.458185,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail; city bus stop 土家风情园 at the park (OSM)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.127487,110.458185",
+   "amap_url": "https://uri.amap.com/marker?position=110.463182,29.124685&name=Tujia%20Folk%20Customs%20Park&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/572304726"
+  },
+  "price": {
+   "min": 17,
+   "max": 17,
+   "currency": "CNY",
+   "unit": "per adult, reseller listing",
+   "usd_approx": "3",
+   "cop_approx": "8,900",
+   "fx_date": "2026-12-16",
+   "covers": "Reseller (Ctrip/Qunar) adult from CNY 17, discount about 10; older sources quote a CNY 120 sticker price and CNY 2: the official price is not confirmed",
+   "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=15858",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Buy at the gate or via resellers",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie city (Nanzhuangping)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Tujia stilted halls with morning dance and drum shows",
+  "photos": [],
+  "sources": [
+   "https://www.openstreetmap.org/way/572304726",
+   "https://touch.piao.qunar.com/touch/detail.htm?id=15858",
+   "https://touch.travel.qunar.com/comment/5651386"
+  ],
+  "missing": [
+   "hours: no 2026 source",
+   "official price: reseller list price only",
+   "photos: only Flickr CC BY-NC-ND shots whose content was not checked; not used",
+   "weaving demos: not confirmed in any source",
+   "price and status: no independent 2026 source (verifier)",
+   "name: OSM and maps also call it 张家界土司城 (Tusi City)"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "rejected",
+   "notes": "Photos: none supplied; the only Commons photos within 200 m (Kuruman 2016) show construction hoarding by a road, not the park, so none added. Location: OSM way 572304726 (土家风情园, leisure=park) centroid matches; reverse geocode names the same spot 张家界土司城 (Tusi City), the park's other name; WGS-84. Price: the only sources are the researcher's own (Qunar listing 17, travelogue 120/2); no independent source found, so 17 stays but is unconfirmed. Status: no 2026 source confirms it is open (OTA listings only), stays unknown. Date fit: no closed day known."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-29",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Culture & history",
+  "name": "Baishou (hand-waving) dance",
+  "name_local": "摆手舞",
+  "why": "Join the circle for a ~500-year-old Tujia group dance still performed at festivals and shows.",
+  "tip": "Often included at evening shows and scenic areas; visitors are invited in",
+  "status": "unknown",
+  "status_note": "No fixed venue. A travelogue puts a daily Baishou dance at the Baishou Hall plaza of Tujia Folk Customs Park around 10:00, and Charming Xiangxi invites guests into the dance. 2027 schedules not published.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tujia Folk Customs Park, Nanzhuangping, Yongding District, Zhangjiajie (the one venue named for a daily Baishou show); the dance is also staged at Charming Xiangxi, Wulingyuan",
+   "address_local": "湖南省张家界市永定区南庄坪街道五组坡 土家风情园 摆手堂",
+   "lat": 29.127487,
+   "lng": 110.458185,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail; city bus stop at the park (OSM)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.127487,110.458185",
+   "amap_url": "https://uri.amap.com/marker?position=110.463182,29.124685&name=Tujia%20Folk%20Customs%20Park%20Baishou&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/572304726"
+  },
+  "price": null,
+  "hours": "about 10:00 at the park (travelogue, undated)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Part of park entry or the Charming Xiangxi ticket; no separate booking found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie city / Wulingyuan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "experience",
+  "uniqueness": 4,
+  "one_liner": "Join the circle of a Tujia group dance with ancestral roots",
+  "photos": [],
+  "sources": [
+   "https://touch.travel.qunar.com/comment/5651386",
+   "https://www.ihchina.cn/project_details/12922.html",
+   "https://m.voc.com.cn/xhn/news/202505/29331882.html"
+  ],
+  "missing": [
+   "price: part of other tickets, no own price",
+   "photos: no open-licence photo found",
+   "2027 show times: not published",
+   "the \"500 years\" claim is unconfirmed: sources say Baishou grew out of ancestor rites, about a thousand years old"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "rejected",
+   "notes": "Photos: none supplied, none found. Location: same OSM park as item 28 (confirmed). Price: null is correct (part of other tickets). Status: the daily 10:00 Baishou dance at the park comes from one undated Qunar travelogue only; no independent source, stays unknown. Date fit: no conflict known."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-30",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Culture & history",
+  "name": "He Long's former residence",
+  "name_local": "贺龙故居（桑植 洪家关）",
+  "why": "Birthplace and memorial of Marshal He Long, a founding Red Army commander.",
+  "tip": "About 2 hrs by road; pair with Jiutian Cave in Sangzhi",
+  "status": "open",
+  "status_note": "Memorial hours given as 09:00–17:30 (Ctrip, last entry 17:00) or 08:00–17:00. Closed days and fee not found. You are in the city on Mon 28 Jun and many Chinese memorials close on Mondays, so pick Sun 27, Tue 29 or Wed 30 unless confirmed. About 2 hr by road.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Former Residence of He Long, Hongjiaguan, Sangzhi County, Zhangjiajie, Hunan (memorial hall 13 km from Sangzhi town)",
+   "address_local": "湖南省张家界市桑植县洪家关乡 贺龙故居 / 贺龙纪念馆",
+   "lat": 29.477471,
+   "lng": 110.163627,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail; bus or car from Sangzhi town",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.477471,110.163627",
+   "amap_url": "https://uri.amap.com/marker?position=110.168575,29.474884&name=He%20Long%20Former%20Residence&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1520733746"
+  },
+  "price": null,
+  "hours": "09:00–17:30, last entry 17:00 (Ctrip); another listing 08:00–17:00",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "Not found; check the memorial official account",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Sangzhi County (Hongjiaguan)",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Birthplace home and memorial of Marshal He Long, 2 hrs away",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/He_Long_in_traditional_Tujia_attire.jpg/1280px-He_Long_in_traditional_Tujia_attire.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:He_Long_in_traditional_Tujia_attire.jpg",
+    "author": "unknown",
+    "licence": "Public domain",
+    "caption": "He Long in Tujia dress (historic photo, not of the site)",
+    "view": "detail",
+    "width": 1040,
+    "verified_shows_place": false,
+    "rejected_reason": "historic portrait of He Long, not the residence or memorial"
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/1520733746",
+   "https://gs.ctrip.com/html5/you/sight/23/1412624.html",
+   "https://commons.wikimedia.org/wiki/Category:He_Long"
+  ],
+  "missing": [
+   "price: no source (may be free, not verified)",
+   "closed days: not found, Monday unconfirmed",
+   "photos of the residence: none on Commons (the Wulingyuan He Long park photos show a different site)",
+   "only one photo and it is a historic portrait",
+   "photos: no photo of the residence found"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). The only photo is a portrait (rejected); Commons search near the residence found nothing. Location: OSM way 1520733746 (贺龙故居 / Former Residence of He Long, museum) centroid = given point; reverse geocode = Former Residence of He Long, Hongjiaguan; WGS-84. Price: no source found by researcher or verifier, stays null. Status/hours: maigoo encyclopedia entry gives 08:00-17:00 and the Hongjiaguan location 13 km from Sangzhi town (matches); Monday closing not found anywhere. Date fit: not every day is a possible closed day, so false is right."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-31",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Tianmen Fox Fairy show",
+  "name_local": "天门狐仙·新刘海砍樵 实景演出",
+  "why": "Huge outdoor musical staged in a real mountain gorge, about a fox spirit and a woodcutter.",
+  "tip": "CNY 178-398, starts ~20:20; refunded if heavy rain cancels it",
+  "status": "seasonal",
+  "status_note": "Runs mid-March to mid-December (winter break Jan–Feb); late June falls inside the season, but the 2027 season is not announced. Daily 20:20; cancelled and refunded in heavy rain, lightning or wind. Sun 27 – Wed 30 Jun all fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Tianmen Fairy Fox Theatre, Tongtian Avenue, Guanliping, Yongding District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市永定区通天大道 天门狐仙大剧院",
+   "lat": 29.06899,
+   "lng": 110.471408,
+   "datum": "WGS-84",
+   "nearest_station": "no metro; free shuttle from the Tianmen Mountain cableway lower station at 19:30 (about 15 min); taxi CNY 20–30 from downtown",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.06899,110.471408",
+   "amap_url": "https://uri.amap.com/marker?position=110.476368,29.066109&name=Tianmen%20Fox%20Fairy%20Show&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1338361746"
+  },
+  "price": {
+   "min": 178,
+   "max": 398,
+   "currency": "CNY",
+   "unit": "per seat",
+   "usd_approx": "27–59",
+   "cop_approx": "93,400–208,900",
+   "fx_date": "2026-12-16",
+   "covers": "A/B 178, ordinary VIP 198, VIP B 288, VIP A 398 (first rows); child under 1.2 m free without a seat",
+   "source_url": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/tianmen-fox-fairy-show.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "gates 19:30, show 20:20, about 65–90 min; mid-Mar to mid-Dec",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Apr–Oct: buy ahead on the show official WeChat account (sells out at weekends and holidays); otherwise the theatre ticket office or cableway lower station; collect the paper ticket 30 min early",
+   "opens_days_before": null,
+   "book_by": "2027-06-25"
+  },
+  "zone": "Tianmen Mountain (Yongding)",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Open-air musical staged in a real mountain gorge",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tianmen_Fairy_Fox_Show.jpg/1280px-Tianmen_Fairy_Fox_Show.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tianmen_Fairy_Fox_Show.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Tianmen Fox Fairy open-air theatre: stepped seating, stage pavilion and the white fox statue (Commons, 2024)",
+    "view": "main",
+    "width": 5712,
+    "verified_shows_place": true
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/tianmen-fox-fairy-show.htm",
+   "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/",
+   "https://www.openstreetmap.org/way/1338361746"
+  ],
+  "missing": [
+   "photos: only one open-licence image found, no stage or night shots",
+   "the catalogue coordinates (27.86, 111.01) are wrong; the OSM theatre point is used",
+   "2027 season start: not announced"
+  ],
+  "verifier": {
+   "photos": "confirmed",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). The photo shows the gorge theatre with its fox statue. Location: OSM way 1338361746 (天门狐仙秀, theatre) centroid = given point; reverse geocode = Tianmen Fairy Fox Show, Tongtian Avenue; WGS-84. Price: dahepiao.com ticket pages (2025) list ordinary A/B 178, VIP 198, VIP B 288, VIP A 398 (same as researcher). Status: dahepiao gives the season as 1 Mar-31 Dec, 20:20-21:25 (researcher: mid-Mar to mid-Dec); late June is in season either way. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-32",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Charming Xiangxi show",
+  "name_local": "魅力湘西",
+  "why": "Evening show of Tujia and Miao songs, dances and folk rituals of western Hunan.",
+  "tip": "~CNY 168-308; summer show ~20:20 near Wulingyuan entrance",
+  "status": "open",
+  "status_note": "Year-round, no closed day listed; standard start 19:30 (extra sessions 21:00 and 22:30 in peak summer). About 80 min, indoor and outdoor parts. Sun 27 – Wed 30 Jun all fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Charming Xiangxi Theatre, International Cultural Plaza, Gaoyun Road, Wulingyuan District, Zhangjiajie (next to the Pullman hotel)",
+   "address_local": "湖南省张家界市武陵源区高云路 魅力湘西大剧院",
+   "lat": 29.347878,
+   "lng": 110.537273,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail in Wulingyuan; taxi or bus from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.347878,110.537273",
+   "amap_url": "https://uri.amap.com/marker?position=110.54207,29.345011&name=Charming%20Xiangxi&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/14309060101"
+  },
+  "price": {
+   "min": 168,
+   "max": 248,
+   "currency": "CNY",
+   "unit": "per seat",
+   "usd_approx": "25–37",
+   "cop_approx": "88,200–130,200",
+   "fx_date": "2026-12-16",
+   "covers": "C 168, VIP B 198, super VIP A 228; green channel +20; child 1.2 m and under free",
+   "source_url": "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "evening shows; start times differ by source: 19:30 (+21:00, 22:30 in peak summer) per travelchinawith.me; 18:40 and 20:00 per a reseller listing; venue open about 17:30–22:00 (Trip.com). Confirm when booking",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Book via resellers or the theatre; better seats sell out in summer",
+   "opens_days_before": null,
+   "book_by": "2027-06-25"
+  },
+  "zone": "Wulingyuan town",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Evening show of Tujia and Miao songs, dances and rituals",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/China_IMG_3848_%2829631099722%29.jpg/1280px-China_IMG_3848_%2829631099722%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_IMG_3848_(29631099722).jpg",
+    "author": "Kuruman (Kuruman from Tokyo, Japan)",
+    "licence": "CC BY 2.0",
+    "caption": "Charming Xiangxi theatre at dusk, its name 魅力湘西 lit on the roof (Commons, 2016, geotagged 30 m from the theatre)",
+    "view": "main",
+    "width": 3648,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/",
+   "https://www.openstreetmap.org/node/14309060101"
+  ],
+  "missing": [
+   "price max 248 = super VIP A 228 + 20 green channel; resale sites quote 158–208",
+   "show times: sources disagree (19:30; 18:40/20:00; 17:40/19:00/20:20)"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "confirmed",
+   "status": "confirmed",
+   "notes": "Added one photo found and viewed by the verifier (theatre exterior with its lit name). Location: OSM node 14309060101 (Charming Xiangxi Show) = given point; reverse geocode = Charming Xiangxi Show, Gaoyun Road; a 2016 phone-GPS photo of the theatre is 30 m away, so WGS-84 (Trip.com gives the address as 20 Guihua Road). Price: Klook lists standard / VIP / super VIP at about EUR 20.8 / 23.8 / 25.3 (about CNY 165-200), consistent with 168-228 + 20; kept. Status: listed and selling on several platforms in 2026. Hours corrected to show the conflicting start times. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-33",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Zhangjiajie Qianguqing (Eternal Love) show",
+  "name_local": "张家界千古情",
+  "why": "Theme park plus big indoor show retelling Zhangjiajie legends and Tujia history.",
+  "tip": "Park opens ~15:00, show ~19:00-20:00; confirm 2027 schedule",
+  "status": "open",
+  "status_note": "Year-round, no closed day listed; park opens about 15:00, main show 19:00–20:00 depending on the season. 2027 timetable not published. Sun 27 – Wed 30 Jun all fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zhangjiajie Qianguqing (Romance of Zhangjiajie) theme park and theatre, Wuling Road, Suoxiyu, Wulingyuan District, Zhangjiajie",
+   "address_local": "湖南省张家界市武陵源区索溪峪武陵路 张家界千古情景区",
+   "lat": 29.349559,
+   "lng": 110.567309,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail in Wulingyuan; taxi or bus from Wulingyuan town (Zhangjiajie West station is about 40 km away)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.349559,110.567309",
+   "amap_url": "https://uri.amap.com/marker?position=110.572056,29.346635&name=Zhangjiajie%20Qianguqing&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1355314668"
+  },
+  "price": {
+   "min": 158,
+   "max": 480,
+   "currency": "CNY",
+   "unit": "per ticket",
+   "usd_approx": "24–72",
+   "cop_approx": "82,900–252,000",
+   "fx_date": "2026-12-16",
+   "covers": "Seat classes per dahepiao.com (2024–25): audience 158, VIP 178, honoured guest 198, luxury 480 (researcher had super VIP 228 from travelchinawith.me); free for under 6 or 1.2 m",
+   "source_url": "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park about 15:00–20:50, closes 30 min after the last show; show about 1 hr (dahepiao.com; summer slots may change)",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "Resellers or the park; pick the show time when buying",
+   "opens_days_before": null,
+   "book_by": "2027-06-25"
+  },
+  "zone": "Suoxiyu (Wulingyuan east)",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Theme park and big indoor show on Zhangjiajie legends",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Zhangjiajie_Qianguqing_Scenic_Spot_02.jpg/1280px-Zhangjiajie_Qianguqing_Scenic_Spot_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_Qianguqing_Scenic_Spot_02.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance gate of Zhangjiajie Qianguqing (Romance Park) with its giant statue (Commons, 2024)",
+    "view": "main",
+    "width": 4032,
+    "verified_shows_place": true,
+    "added_by_verifier": true
+   }
+  ],
+  "sources": [
+   "https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-night-shows/",
+   "https://www.openstreetmap.org/way/1355314668"
+  ],
+  "missing": [
+   "2027 schedule: not published",
+   "photos: only one open-licence photo found"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "corrected",
+   "status": "confirmed",
+   "notes": "Added one photo found and viewed by the verifier (entrance gate with the 张家界千古情景区 name). Location: OSM way 1355314668 (张家界千古情景区, theme park), point within the polygon; reverse geocode = 张家界千古情景区, Wuling Road; Commons photo geotag 120 m away; WGS-84. Price: dahepiao.com lists 158 / 178 / 198 / 480: min and max confirmed, the middle class corrected from 228 to 198 in covers. Hours: dahepiao gives 15:00-20:50 (consistent). Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-34",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Pop culture & quirky",
+  "name": "72 Qilou at night",
+  "name_local": "七十二奇楼",
+  "why": "109.9 m tower built as a giant Tujia stilted house, lit up with projections after dark.",
+  "tip": "~CNY 48; enter before 16:30, stay for the light show ~19:30-19:50",
+  "status": "open",
+  "status_note": "Open daily (Ctrip: day area to 16:25, night area 16:30–23:00, last entry 22:30). Price not confirmed. The light-show times in the tip (19:30–19:50) are unverified. Sun 27 – Wed 30 Jun all fine.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "72 Wonder Tower scenic area, 1 Wulingshan Avenue, Yongding District, Zhangjiajie, Hunan",
+   "address_local": "湖南省张家界市永定区武陵山大道1号 七十二奇楼",
+   "lat": 29.147573,
+   "lng": 110.450769,
+   "datum": "WGS-84",
+   "nearest_station": "no metro or rail; city taxi or bus",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=29.147573,110.450769",
+   "amap_url": "https://uri.amap.com/marker?position=110.455783,29.144803&name=72%20Qilou&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1352953735"
+  },
+  "price": null,
+  "hours": "08:00–16:25 and 16:30–23:00 (last entry 22:30), per Ctrip",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Gate or resellers; a Tujia park + 72 Qilou night combo was listed from about CNY 105",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Zhangjiajie city (Yongding)",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 4,
+  "one_liner": "Tower built as a giant Tujia stilt house, lit up after dark",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_01.jpg/1280px-%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_01.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "72 Qilou: the tower built as stacked Tujia stilt houses, by day from the road (Commons, geotagged 29.1470, 110.4523)",
+    "view": "main",
+    "width": 4284,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_04.jpg/1280px-%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_04.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_04.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Lit tower at night, with the 七十二奇楼 billboard on the left (Commons, 2024)",
+    "view": "inside",
+    "width": 5712,
+    "verified_shows_place": true
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_03.jpg/1280px-%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_03.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%83%E5%8D%81%E4%BA%8C%E5%A5%87%E6%A5%BC%E6%99%AF%E5%8C%BA_03.jpg",
+    "author": "Codas",
+    "licence": "CC BY-SA 4.0",
+    "caption": "72 Wonder Tower scenic area, detail (Commons)",
+    "view": "detail",
+    "width": 4032,
+    "verified_shows_place": false,
+    "rejected_reason": "near-identical to photo 2: same lit tower from the same moving car, 25 seconds apart"
+   }
+  ],
+  "sources": [
+   "https://gs.ctrip.com/html5/you/sight/enshicity1446196/135452452.html",
+   "https://www.openstreetmap.org/way/1352953735",
+   "https://commons.wikimedia.org/wiki/Category:Seventy-two_Wonderful_Towers_Scenic_Area"
+  ],
+  "missing": [
+   "price: the tip says about CNY 48 but reviewers disagree (tens of yuan, or free); no official source",
+   "light-show times: not verified",
+   "price: dahepiao 2024 group-buy from 20; Ctrip 48 / night 88 seen only in search snippets, not opened"
+  ],
+  "verifier": {
+   "photos": "corrected",
+   "location": "confirmed",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Viewed by the verifier (Commons thumb.php 500 px; upload.wikimedia.org returned HTTP 429 robot-policy errors, which is why the mechanical check marked every photo as failing). Photos 1-2 kept (day and night views); photo 3 rejected as a near-duplicate of photo 2. Location: OSM way 1352953735 (72奇楼文旅小镇 / 72 wonder tower, theme park) centroid matches; reverse geocode only names a road and toilets nearby (point inside the area); Codas phone geotag 150 m east; WGS-84. Price: no official price found; dahepiao (2024) lists group-buy from CNY 20 and free entry for local residents only; search snippets of Ctrip show a 48 ticket and an 88 night ticket but the page could not be opened; stays null. Height 109.9 m is confirmed by dahepiao. Status: open per Ctrip hours; dahepiao (2024) gives 10:00-22:00. Date fit fine."
+  }
+ },
+ {
+  "id": "only-zhangjiajie-35",
+  "lists": [
+   "only-here"
+  ],
+  "also": [],
+  "section": "Zhangjiajie",
+  "subsection": "Nightlife",
+  "name": "Suoxi River light and drone show",
+  "name_local": "索溪河 无人机灯光秀",
+  "why": "Water, light and drone show over the river through Wulingyuan town.",
+  "tip": "Held in late 2025; check if it runs in June 2027",
+  "status": "unknown",
+  "status_note": "Started 28 Jul 2026 and runs on weekends and holidays (about 40 shows by mid-Oct, 1,500 drones, 15 min each; the district plan is 50+ days a year). Of your days only Sun 27 Jun is a weekend; Mon–Wed likely have no show. June 2027 not announced. A June 2026 district tender (reported in search results) plans 2 shows a day on May Day, summer holiday, National Day and Spring Festival, at least 50 show days a year; China's summer school holiday normally starts in July, so late June probably counts only on the weekend.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Along the Suoxi River, Wulingyuan town, Wulingyuan District, Zhangjiajie (exact viewing point not found)",
+   "address_local": "湖南省张家界市武陵源区索溪河畔",
+   "lat": null,
+   "lng": null,
+   "datum": null,
+   "nearest_station": null,
+   "google_maps_url": null,
+   "amap_url": null,
+   "source_url": "https://m.voc.com.cn/rmt/article/18181366.html"
+  },
+  "price": null,
+  "hours": "evening, 15 minutes per show (start time not published; 19:30 reported for a Nov 2025 show)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "Unknown; not found",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Wulingyuan town (Suoxi River)",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "night",
+  "uniqueness": 2,
+  "one_liner": "Drone and light show over the river, weekends and holidays only",
+  "photos": [],
+  "sources": [
+   "https://m.voc.com.cn/rmt/article/18181366.html",
+   "https://m.voc.com.cn/rmt/article/18096485.html"
+  ],
+  "missing": [
+   "coordinates: no viewing point named in sources",
+   "price: not stated",
+   "photos: none under open licence",
+   "2027 schedule: not published",
+   "the water part of the batch text: only the drone show was found"
+  ],
+  "verifier": {
+   "photos": "rejected",
+   "location": "rejected",
+   "price": "rejected",
+   "status": "confirmed",
+   "notes": "Photos: none supplied, none found. Location: no viewing point in any source; both articles only say the Suoxi River bank in Wulingyuan; stays null. Price: none stated anywhere (likely free public show, not confirmed); stays null. Status: voc.com.cn (17 Oct 2026) confirms the shows began 28 Jul 2026 on weekends and holidays, 1,500 drones, 15 min each, 40 shows; Hunan Today reported a 25 Nov 2025 show on the Suoxi River, so the \"started 2026\" claim means the regular series. Date fit: Sun 27 Jun is a weekend, so date_conflict false is right; Mon-Wed probably no show."
+  }
+ }
+]

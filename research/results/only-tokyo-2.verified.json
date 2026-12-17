@@ -1,0 +1,1821 @@
+[
+  {
+    "id": "only-tokyo-18",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Toyosu Market tuna auction",
+    "name_local": "豊洲市場 マグロ競り見学",
+    "why": "Watch the famous pre-dawn tuna auction at Tokyo's giant wholesale fish market.",
+    "tip": "Enter the deck lottery a month ahead; the upper gallery is free. Closed Sundays.",
+    "status": "open",
+    "status_note": "Market closed Sundays, national holidays and most Wednesdays; 2027 closing calendar not yet published (2026 one found), so Wed 16 Jun 2027 may be closed. Tue 15, Thu 17, Fri 18 and Sat 19 Jun are the likely auction days.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Toyosu Market, Toyosu 6-chome, Koto-ku, Tokyo 135-0061 (Management Facilities Building is 6-6-17 Toyosu per a Tokyo Cheapo listing)",
+      "address_local": "東京都江東区豊洲6丁目 豊洲市場",
+      "lat": 35.64417,
+      "lng": 139.78361,
+      "datum": "WGS-84",
+      "nearest_station": "Shijomae (Yurikamome Line), covered walkway to the market; first train from Toyosu 05:15 so the auction is hard to reach without a taxi or a night nearby",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.64417,139.78361",
+      "amap_url": null,
+      "source_url": "https://tokyocheapo.com/entertainment/sightseeing/toyosu-fish-market-what-to-know/"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "JPY",
+      "unit": "per person",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "upper gallery (no booking) and the lottery-only deck tour are both free per Tokyo Cheapo; market entry free",
+      "source_url": "https://tokyocheapo.com/entertainment/sightseeing/toyosu-fish-market-what-to-know/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "auction bell about 05:30, ends about 06:30; upper gallery open from about 05:00; lottery deck tour 05:45–06:25 (meet 05:30, Management Facilities Building 3rd floor)",
+    "closed_days": [
+      "Sun",
+      "public holidays",
+      "most Wed"
+    ],
+    "booking": {
+      "needed": true,
+      "how": "Deck (100 people a day): free online lottery on the official Toyosu site, groups up to 5, passport for everyone, applications open about one week early in the month before your visit (2026 windows: 5–12 Aug for Sept, 2–8 Sept for Oct). The upper gallery needs no booking.",
+      "opens_days_before": 40,
+      "book_by": "2027-05-12"
+    },
+    "zone": "Toyosu / Shijomae",
+    "best_time": [
+      "pre-dawn"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Tuna auction at 5:30 from a free gallery; the deck needs a lottery",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Toyosu_fish_market%2C_at_Toyosu%2C_Koto%2C_Tokyo_%282019-01-01%29_02.jpg/1280px-Toyosu_fish_market%2C_at_Toyosu%2C_Koto%2C_Tokyo_%282019-01-01%29_02.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Toyosu_fish_market,_at_Toyosu,_Koto,_Tokyo_(2019-01-01)_02.jpg",
+        "author": "Lombroso",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Toyosu Market buildings",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Toshimashijyo_maguroseri01.jpg/1280px-Toshimashijyo_maguroseri01.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Toshimashijyo_maguroseri01.jpg",
+        "author": "武藏",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Tuna auction seen from the visitor deck",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Toshimashijyo_maguroseri02.jpg/1280px-Toshimashijyo_maguroseri02.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Toshimashijyo_maguroseri02.jpg",
+        "author": "武藏",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Visitor deck of the seafood wholesale building",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://tokyocheapo.com/entertainment/sightseeing/toyosu-fish-market-what-to-know/",
+      "https://www.english.metro.tokyo.lg.jp/w/000-101-000115",
+      "https://www.english.metro.tokyo.lg.jp/documents/d/english/businessdaycalendar2026-pdf",
+      "https://www.english.metro.tokyo.lg.jp/documents/d/english/faq-english-pdf"
+    ],
+    "missing": [
+      "2027 market closing days: only the 2026 calendar was found",
+      "June 2027 lottery window dates: not published; book_by is estimated from the 2026 pattern (check the official lottery site in early May 2027)",
+      "official fee statement: free is from Tokyo Cheapo, not the Tokyo government page",
+      "photo of the auction was taken on a visit; viewing conditions on the day vary"
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: 0 = Management Facilities Building (Commons category), 1 = tuna auction from the visitor deck (file description), 2 = visitor deck of the Fisheries Wholesale Building with visitors at the window. mechanical check 'bad' was HTTP 429 (rate limit), not a broken file; re-downloaded via Commons Special:FilePath and size checked with the Commons API. Location: reverse geocode gives Toyosu 6-chome, Koto, matching the address; WGS-84 (Japan). The auction photo geotag (35.6425, 139.7822) is about 200 m SW in the Fisheries Wholesale Building, where the deck is. Price: free confirmed by the Tokyo Metropolitan Government FAQ/page (100 free deck tickets a day by lottery; non-winners can watch from the 2nd-floor walkway). Status: 2027 market calendar still not published (searched 16 Dec 2026); no June 2027 public holidays, so only Wed is at risk. Date fit: Tue/Thu/Fri/Sat fine, no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-19",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Tsukiji Outer Market",
+    "name_local": "築地場外市場",
+    "why": "Hundreds of old stalls survived the inner market's move: tamagoyaki, uni, knives.",
+    "tip": "Go 8-11am; many stalls close Sundays and some Wednesdays; eat at the stall.",
+    "status": "open",
+    "status_note": "Closed Sundays, national holidays and some Wednesdays (follows the Tokyo wholesale market calendar; individual shops set their own days). Wed 16 Jun 2027 may be closed; Tue, Thu, Fri, Sat are fine.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Tsukiji 4-chome, Chuo-ku, Tokyo 104-0045",
+      "address_local": "東京都中央区築地4丁目 築地場外市場",
+      "lat": 35.665388,
+      "lng": 139.770473,
+      "datum": "WGS-84",
+      "nearest_station": "Tsukiji (Hibiya Line) or Tsukijishijo (Toei Oedo Line), short walk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.665388,139.770473",
+      "amap_url": null,
+      "source_url": "https://www.openstreetmap.org/way/606978548"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "JPY",
+      "unit": "entry",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "free to enter (no admission fee); food and goods are extra, a snack budget of about 2,000–4,000 per person is an unpriced estimate",
+      "source_url": "https://www.japan-guide.com/e/e3021.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "shop-dependent: most about 05:00–14:00; public buying hours 09:00–14:00; restaurants usually open about 07:00 and close by early afternoon",
+    "closed_days": [
+      "Sun",
+      "public holidays",
+      "some Wed"
+    ],
+    "booking": {
+      "needed": false,
+      "how": "walk-in",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Tsukiji",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Old stalls for tamagoyaki, uni and knives; eat at the stall",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Tsukiji_Outer_Market_-06.jpg/1280px-Tsukiji_Outer_Market_-06.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-06.jpg",
+        "author": "Aimaimyi",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Tsukiji Outer Market street",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Mercado_de_pescado_de_Tokio_02.jpg/1280px-Mercado_de_pescado_de_Tokio_02.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mercado_de_pescado_de_Tokio_02.jpg",
+        "author": "ProtoplasmaKid",
+        "licence": "CC BY 4.0",
+        "caption": "Stall in the Tsukiji Outer Market",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows only a tray of bagged vegetables with price cards; nothing identifies Tsukiji Outer Market or a stall (Commons category alone)"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Grilled_eel_at_Tsukiji_fish_market_in_Tokyo%2C_Japan_in_July_2026.jpg/1280px-Grilled_eel_at_Tsukiji_fish_market_in_Tokyo%2C_Japan_in_July_2026.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Grilled_eel_at_Tsukiji_fish_market_in_Tokyo,_Japan_in_July_2026.jpg",
+        "author": "Gatorfan252525",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Grilled eel at a Tsukiji stall (July 2026)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.japan-guide.com/e/e3021.html",
+      "https://www.tsukiji.or.jp/english/calendar",
+      "https://www.gotokyo.org/en/story/guide/tsukijioutermarket/"
+    ],
+    "missing": [
+      "2027 closing calendar: linked PDF could not be read",
+      "catalogue coordinate 35.66139,139.76972 looks off; used the OSM marketplace polygon, which matches the photo geotags",
+      "photos: inside/stall view rejected by verifier, no replacement found (Commons search rate-limited)"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: 0 confirmed (Tsukiji Naka-dori street, Commons category); 1 rejected (generic produce); 2 accepted as a food detail (Commons category Tsukiji Outer Market, July 2026). mechanical check 'bad' was HTTP 429 (rate limit), not a broken file; re-downloaded via Commons Special:FilePath and size checked with the Commons API. Location: reverse geocode = Sushi Zanmai, Tsukiji 4-chome, Chuo, matches address. Price: free entry confirmed (Go Tokyo guide; Plat Tsukiji info centre 08:00-14:00). Status: Sun/holidays/some Wed pattern confirmed by Go Tokyo and tsukiji.or.jp calendar page; 2027 calendar not found. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-20",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Monjayaki on Monja Street",
+    "name_local": "月島もんじゃストリート（西仲通り商店街）",
+    "why": "Monjayaki, Tokyo's own runny griddle dish, cooked at your table in some 70 shops.",
+    "tip": "Try mentaiko-mochi-cheese; staff will show you how; evenings get queues.",
+    "status": "open",
+    "status_note": "About 70–80 monjayaki shops; each sets its own hours and closing day, many open daily. Fine any day Tue–Sat.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Nishi-Nakadori shopping street, Tsukishima 1-chome, Chuo-ku, Tokyo 104-0052",
+      "address_local": "東京都中央区月島1丁目 西仲通り商店街（もんじゃストリート）",
+      "lat": 35.664285,
+      "lng": 139.782458,
+      "datum": "WGS-84",
+      "nearest_station": "Tsukishima (Toei Oedo / Yurakucho Line), exit 7 leads straight onto the street",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.664285,139.782458",
+      "amap_url": null,
+      "source_url": "https://www.gotokyo.org/en/spot/85/index.html"
+    },
+    "price": {
+      "min": 1000,
+      "max": 5500,
+      "currency": "JPY",
+      "unit": "per person",
+      "usd_approx": "6.2–34",
+      "cop_approx": "21,700–119,600",
+      "fx_date": "2026-12-16",
+      "covers": "one guide's typical meal range; a Tabelog listing shows a shop at 2,000–2,999; the street itself is free to walk",
+      "source_url": "https://www.gotokyo.org/en/spot/85/index.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "varies by shop; the promotion association lists 11:00–20:00 as a general guide, many shops stay open to about 22:00–23:00",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "walk-in; evenings queue, no booking needed",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Tsukishima",
+    "best_time": [
+      "evening",
+      "lunch"
+    ],
+    "duration_min": 90,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 4,
+    "one_liner": "Cook runny monjayaki yourself at one of 70-plus griddle shops",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Straight_Sunlight_%28179876789%29.jpeg/1280px-Straight_Sunlight_%28179876789%29.jpeg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Straight_Sunlight_(179876789).jpeg",
+        "author": "Joon Kyu Park",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Monja Street, Tsukishima",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://live.staticflickr.com/8220/8344511753_3300058044_b.jpg",
+        "source_page": "https://www.flickr.com/photos/47626742@N07/8344511753",
+        "author": "t-mizo",
+        "licence": "CC BY 2.0",
+        "caption": "Cooking monja at a Tsukishima table",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Monjayaki_dish_from_Tsukishima%2C_Tokyo%2C_Japan%3B_January_2013.jpg/1280px-Monjayaki_dish_from_Tsukishima%2C_Tokyo%2C_Japan%3B_January_2013.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Monjayaki_dish_from_Tsukishima,_Tokyo,_Japan;_January_2013.jpg",
+        "author": "t-mizo from Japan",
+        "licence": "CC BY 2.0",
+        "caption": "Monjayaki served in Tsukishima",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.gotokyo.org/en/spot/85/index.html",
+      "https://www.timeout.com/tokyo/restaurants/tsukishima-monja-street"
+    ],
+    "missing": [
+      "price: no single official price; range is a guide figure"
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: 0 = Monja Street per the 500px description and geotag 35.6631,139.7817 (backlit, shops shut, but the street); 1 = Flickr \"MONJA! (Tsukishima, Tokyo, Japan)\"; 2 = uncooked monja bowls, Tsukishima geotag. 0 and 2 had 429 mechanical failures (rate limit). Location: reverse geocode = Tsukishima Monja Street, Tsukishima 1-chome. Price: second sources give about 1,500-3,000 per person (2026 Tokyo guide; Warashibe and Daruma listings 2,000-2,999), inside the 1,000-5,500 range given. Status: shops set their own days; no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-21",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Higashi-Ikebukuro Taishoken tsukemen",
+    "name_local": "東池袋大勝軒 本店（つけ麺）",
+    "why": "Founded by Kazuo Yamagishi, credited with inventing tsukemen dipping noodles.",
+    "tip": "Expect a lunch queue; buy your ticket from the machine; cash.",
+    "status": "open",
+    "status_note": "Two listings (Time Out, Japan 47 GO) give the same address, hours and Wednesday closure, but neither is dated and nothing from 2026 confirms it. A separate branch (Minami-Ikebukuro 2-27-16) has different hours and closes Tuesdays, so check you go to 2-42-8. Wed 16 Jun 2027 is closed; Tue, Thu, Fri, Sat are fine.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "2-42-8 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022",
+      "address_local": "東京都豊島区南池袋2-42-8",
+      "lat": 35.725979,
+      "lng": 139.718706,
+      "datum": "WGS-84",
+      "nearest_station": "Higashi-Ikebukuro (Yurakucho Line), a short walk (Japan 47 GO says about 7 min); Ikebukuro Station central east exit also listed",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.725979,139.718706",
+      "amap_url": null,
+      "source_url": "https://timeout.com/tokyo/restaurants/taishoken-honten-higashi-ikebukuro"
+    },
+    "price": {
+      "min": 700,
+      "max": 700,
+      "currency": "JPY",
+      "unit": "per bowl",
+      "usd_approx": "4.3",
+      "cop_approx": "15,200",
+      "fx_date": "2026-12-16",
+      "covers": "morisoba or chuka soba bowl, from an undated Time Out listing; tsukemen portion sizes and extras not priced",
+      "source_url": "https://timeout.com/tokyo/restaurants/taishoken-honten-higashi-ikebukuro",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "11:00–22:00 (Time Out, Japan 47 GO)",
+    "closed_days": [
+      "Wed"
+    ],
+    "booking": {
+      "needed": false,
+      "how": "walk-in; the tip says a ticket machine and cash, not confirmed by a source",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Higashi-Ikebukuro",
+    "best_time": [
+      "lunch"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Shop tied to Kazuo Yamagishi, credited with inventing tsukemen",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tsukemen_noodles_being_dipped.jpg",
+        "source_page": "https://commons.wikimedia.org/w/index.php?curid=56501766",
+        "author": "City Foodsters",
+        "licence": "CC BY 2.0",
+        "caption": "Tsukemen: noodles being dipped (generic, not this shop)",
+        "view": "detail",
+        "width": 4104,
+        "verified_shows_place": false,
+        "rejected_reason": "generic tsukemen photographed at Rokurinsha (file description), not this shop; caption itself says generic"
+      },
+      {
+        "url": "https://live.staticflickr.com/3869/14874036785_1a9b0dc865_b.jpg",
+        "source_page": "https://www.flickr.com/photos/49399018@N00/14874036785",
+        "author": "amanderson2",
+        "licence": "CC BY 2.0",
+        "caption": "Tsukemen dipping noodles at a Tokyo ramen street (generic, not this shop)",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "generic tsukemen at another Tokyo ramen street shop; caption itself says not this shop"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/%E5%A4%A7%E5%8B%9D%E8%BB%92%28Taishouken%29.jpg/1280px-%E5%A4%A7%E5%8B%9D%E8%BB%92%28Taishouken%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%8B%9D%E8%BB%92(Taishouken).jpg",
+        "author": "ジョンドウ",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Higashi-Ikebukuro Taishoken shopfront with its 大勝軒 sign (March 2024; a parked motorbike in front)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true,
+        "added_by_verifier": true
+      }
+    ],
+    "sources": [
+      "https://timeout.com/tokyo/restaurants/taishoken-honten-higashi-ikebukuro",
+      "https://www.japan47go.travel/en/detail/6205a536-6593-4614-a65c-42fd9fcd67a9",
+      "https://www.openstreetmap.org/node/9459338240"
+    ],
+    "missing": [
+      "tsukemen price and size options: not listed",
+      "ticket machine and cash only: not confirmed",
+      "status: no 2026 confirmation (item was already check:true)",
+      "photos: only one photo of the shop itself (Commons category Higashi-Ikebukuro Taishoken has just two files; the other shows the pre-2007 old shop)",
+      "price: 700 yen is from an undated Time Out listing; no current menu price found (verifier searched Retty, Japanese news)"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Photos: both researcher photos rejected (generic tsukemen, not this shop); added a 2024 Commons photo of the shopfront from category Higashi-Ikebukuro Taishoken, viewed. Location: reverse geocode = Taishoken, Minami-Ikebukuro 2, matches 2-42-8. Price: could not confirm 700 yen anywhere current; kept as found but unverified. Status: Retty listing (undated) also gives 11:00-22:00, closed Wednesdays, matching Time Out. Date fit: Wed 16 Jun closed, other days fine, no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-22",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Sembikiya fruit parlour",
+    "name_local": "千疋屋総本店 フルーツパーラー（日本橋）",
+    "why": "Fruit shop since 1834, famous for gift melons costing over 10,000 yen.",
+    "tip": "The fruit parlour serves parfaits for far less than a whole melon.",
+    "status": "open",
+    "status_note": "Parlour in Nihonbashi Mitsui Tower; hours conflict between listings (Time Out 11:00–22:00 Mon–Sat, 11:00–21:00 Sun/holidays; another 11:00–21:00 L.O. 20:30, irregular holidays). A 2026-07-19 Commons photo shows the Nihonbashi main store trading. Fine any day Tue–Sat.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "2-1-2 Nihonbashi-Muromachi (Nihonbashi Mitsui Tower, 2nd floor), Chuo-ku, Tokyo 103-0022",
+      "address_local": "東京都中央区日本橋室町2-1-2 日本橋三井タワー",
+      "lat": 35.686859,
+      "lng": 139.773338,
+      "datum": "WGS-84",
+      "nearest_station": "Mitsukoshimae (Ginza / Hanzomon Line), about 117 m per Tabelog",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.686859,139.773338",
+      "amap_url": null,
+      "source_url": "https://www.openstreetmap.org/node/2800403118"
+    },
+    "price": null,
+    "hours": "fruit parlour 11:00-21:00, last order 20:30 (Gurunavi); Time Out gives 11:00-22:00 Mon-Sat; sources conflict",
+    "closed_days": [
+      "1 Jan",
+      "one annual Mitsui Tower inspection day"
+    ],
+    "booking": {
+      "needed": null,
+      "how": "TableCheck online reservation exists; walk-in not confirmed",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Nihonbashi",
+    "best_time": [
+      "afternoon"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Fruit shop since 1834; parfaits cost far less than a gift melon",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sembikiya_Fruits_Nihonbashi_main_strore_%281%29_2026-07-19.jpg/1280px-Sembikiya_Fruits_Nihonbashi_main_strore_%281%29_2026-07-19.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sembikiya_Fruits_Nihonbashi_main_strore_(1)_2026-07-19.jpg",
+        "author": "Asanagi",
+        "licence": "CC0",
+        "caption": "Sembikiya Nihonbashi main store (July 2026)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Melon_Parfait%2C_Senbikiya_%286639281023%29.jpg/1280px-Melon_Parfait%2C_Senbikiya_%286639281023%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Melon_Parfait,_Senbikiya_(6639281023).jpg",
+        "author": "Naotake Murayama from San Francisco, CA, USA",
+        "licence": "CC BY 2.0",
+        "caption": "Sembikiya melon parfait",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "\"Senbikiya\" parfait at an unnamed branch (2011, no location data); Sembikiya Sohonten, Kyobashi Sembikiya and Ginza Sembikiya are separate companies, so it cannot be tied to the Nihonbashi parlour"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Strawberry_Parfait%2C_Senbikiya_%286639279479%29.jpg/1280px-Strawberry_Parfait%2C_Senbikiya_%286639279479%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Strawberry_Parfait,_Senbikiya_(6639279479).jpg",
+        "author": "Naotake Murayama from San Francisco, CA, USA",
+        "licence": "CC BY 2.0",
+        "caption": "Sembikiya strawberry parfait",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "\"Senbikiya\" parfait at an unnamed branch (2011, no location data); Sembikiya Sohonten, Kyobashi Sembikiya and Ginza Sembikiya are separate companies, so it cannot be tied to the Nihonbashi parlour"
+      }
+    ],
+    "sources": [
+      "https://www.timeout.com/tokyo/restaurants/sembikiya-nihonbashi-fruit-parlour-restaurant",
+      "https://tablecheck.com/en/shops/sembikiya-furuit-parlour/reserve",
+      "https://www.openstreetmap.org/node/2800403118",
+      "https://r.gnavi.co.jp/e761900/"
+    ],
+    "missing": [
+      "price: no parfait price found; only reservation set menus (lunch 12,100, dinner 19,800 incl. tax) which are not the casual parfait",
+      "hours: sources conflict",
+      "1834 founding date not checked here (taken from the item text)",
+      "photos: inside and detail views rejected by verifier (branch not identifiable); no replacement found"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "corrected",
+      "notes": "Photos: 0 confirmed (千疋屋総本店 sign, Nihonbashi main store, July 2026); 1 and 2 rejected (branch unknown). mechanical check 'bad' was HTTP 429 (rate limit), not a broken file; re-downloaded via Commons Special:FilePath and size checked with the Commons API. Location: reverse geocode = Sembikiya Headquarters, Nihonbashi-Muromachi 2, matches. Price: null; no single-parfait price found by the verifier either (only courses from about 7,150 and a fruit sandwich at 1,155 in an undated Rurubu article). Status: Gurunavi gives 11:00-21:00 (L.O. 20:30), closed 1 Jan and one annual Mitsui Tower inspection day: closed_days changed from [] to those. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-23",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Kimuraya anpan",
+    "name_local": "銀座木村家（木村屋總本店）あんぱん",
+    "why": "The bakery that invented anpan, the sweet bean-paste bun, in 1874; still in Ginza.",
+    "tip": "Sakura anpan is the classic; buy a mix of small buns at the ground-floor shop.",
+    "status": "open",
+    "status_note": "Open daily; the only closures listed are 31 Dec and 1 Jan. Fine any day. (Time Out and the official Ginza site differ on closing time.)",
+    "date_conflict": false,
+    "location": {
+      "address_en": "4-5-7 Ginza, Chuo-ku, Tokyo 104-0061 (shop on floors 1–2; cafe-restaurant above)",
+      "address_local": "東京都中央区銀座4-5-7",
+      "lat": 35.671707,
+      "lng": 139.76522,
+      "datum": "WGS-84",
+      "nearest_station": "Ginza (Ginza / Marunouchi / Hibiya Lines), exit A9",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.671707,139.76522",
+      "amap_url": null,
+      "source_url": "https://www.gltjp.com/en/directory/item/10415/"
+    },
+    "price": null,
+    "hours": "floors 1-2: 10:00-21:00 (official Ginza site); other listings 10:00-20:00 (2F cafe last order 19:00-19:30)",
+    "closed_days": [
+      "31 Dec",
+      "1 Jan"
+    ],
+    "booking": {
+      "needed": false,
+      "how": "walk-in",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Ginza",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 30,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Bakery that created the anpan bean-paste bun in 1874",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Ginza_Kimuraya_Sohonten_2022-11-16.jpg/1280px-Ginza_Kimuraya_Sohonten_2022-11-16.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ginza_Kimuraya_Sohonten_2022-11-16.jpg",
+        "author": "Asanagi",
+        "licence": "CC0 1.0",
+        "caption": "Ginza Kimuraya Sohonten (Nov 2022)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://live.staticflickr.com/5467/8803864450_fb55a67190_b.jpg",
+        "source_page": "https://www.flickr.com/photos/87284921@N00/8803864450",
+        "author": "HAMACHI!",
+        "licence": "CC BY-NC-ND 2.0",
+        "caption": "Framed 木村家 calligraphy inside a Kimuraya dining room (same lettering as the Ginza shopfront sign)",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ginza-Kimuraya-Sakura-Anpan---2023-11-28_002.jpg/1280px-Ginza-Kimuraya-Sakura-Anpan---2023-11-28_002.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ginza-Kimuraya-Sakura-Anpan---2023-11-28_002.jpg",
+        "author": "RuinDig/Yuki Uchida",
+        "licence": "CC BY 4.0",
+        "caption": "Sakura anpan from Ginza Kimuraya",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.gltjp.com/en/directory/item/10415/",
+      "https://www.ginza.jp/en/?p=932",
+      "https://www.japan.travel/en/gastronomy/article-bread-evolved-in-japan/",
+      "https://www.openstreetmap.org/way/449618283"
+    ],
+    "missing": [
+      "price: none; individual buns not priced",
+      "1874 anpan date: sources vary on the founding year (1869 also given), 1874 for the first anpan is the commonly cited date",
+      "coordinates are the OSM bakery marker for Ginza 4-chome block 7"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Photos: all three show the place; 0 and 2 linked the full-size originals (4031 and 3648 px), changed to the 1280px thumbnails with Commons source pages; 1 caption corrected (it is an interior with framed calligraphy, not a sign and window; Flickr title \"Kimuraya\"). mechanical check 'bad' was HTTP 429 (rate limit), not a broken file; re-downloaded via Commons Special:FilePath and size checked with the Commons API. Location: reverse geocode = Kimuraya bakery, Ginza 4-chome block 7, matches 4-5-7. Price: still null; verifier found only a boxed 5-piece gosiki anpan from 1,600 yen (Impress Watch), not a single-bun price. Status: open daily except New Year (Gurunavi cafe listing, san-tatsu); closing time 20:00 vs 21:00 conflicts. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-24",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Food & drink",
+    "name": "Chanko nabe in sumo town",
+    "name_local": "ちゃんこ鍋（両国）",
+    "why": "Eat chanko nabe, the hotpot sumo wrestlers bulk up on, in sumo's home district.",
+    "tip": "Several spots are run by ex-wrestlers near Ryogoku Station; lunch is cheaper.",
+    "status": "open",
+    "status_note": "District item: many chanko restaurants around Ryogoku. Example checked: Chanko Kirishima (2-13-7 Ryogoku), lunch 11:30-15:00 (last order 14:00), dinner 17:00-22:00. Closed Mondays, and Mondays AND Tuesdays in June-August (GLTJP; san-tatsu also says Mon-Tue), open through Tokyo tournaments. So Kirishima is shut on Tue 15 Jun; Wed-Sat fine, and other chanko shops are open.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Ryogoku, Sumida-ku, Tokyo (example restaurant: Chanko Kirishima, 2-13-7 Ryogoku, 130-0026)",
+      "address_local": "東京都墨田区両国（例：ちゃんこ霧島 両国本店 両国2-13-7）",
+      "lat": 35.696002,
+      "lng": 139.792755,
+      "datum": "WGS-84",
+      "nearest_station": "Ryogoku (JR Sobu Line; Toei Oedo Line A3/A4 exits)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.696002,139.792755",
+      "amap_url": null,
+      "source_url": "https://www.openstreetmap.org/way/157050778"
+    },
+    "price": {
+      "min": 1500,
+      "max": 5000,
+      "currency": "JPY",
+      "unit": "per person",
+      "usd_approx": "9.3–30.9",
+      "cop_approx": "32,600–108,700",
+      "fx_date": "2026-12-16",
+      "covers": "average spend at Chanko Kirishima per Gurunavi: about 1,500 at lunch, about 5,000 at dinner; Tomoegata lunch is listed higher (about 4,000)",
+      "source_url": "https://gurunavi.com/en/e625300/rst",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "example: lunch 11:30–15:00, dinner 17:00–22:00",
+    "closed_days": [
+      "Mon",
+      "Tue (June-August) at Chanko Kirishima"
+    ],
+    "booking": {
+      "needed": false,
+      "how": "walk-in at lunch; dinner reservation optional",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Ryogoku",
+    "best_time": [
+      "lunch"
+    ],
+    "duration_min": 75,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "food",
+    "uniqueness": 3,
+    "one_liner": "Sumo wrestlers' hotpot eaten next to the sumo hall; lunch is cheaper",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/1_Chome-3_Yokoami%2C_Sumida-ku%2C_T%C5%8Dky%C5%8D-to_130-0015%2C_Japan_-_panoramio_%282%29.jpg/1280px-1_Chome-3_Yokoami%2C_Sumida-ku%2C_T%C5%8Dky%C5%8D-to_130-0015%2C_Japan_-_panoramio_%282%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:1_Chome-3_Yokoami,_Sumida-ku,_T%C5%8Dky%C5%8D-to_130-0015,_Japan_-_panoramio_(2).jpg",
+        "author": "shikabane taro",
+        "licence": "CC BY 3.0",
+        "caption": "Ryogoku area by the Kokugikan (photo geotagged at Yokoami 1-3)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "shows a pro-wrestling ring inside Ryogoku Kokugikan, not chanko or the restaurant district"
+      },
+      {
+        "url": "https://live.staticflickr.com/3559/3495108185_22aa5def98_b.jpg",
+        "source_page": "https://www.flickr.com/photos/25983237@N08/3495108185",
+        "author": "etsuko.nakamura",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Chanko at Chanko Kirishima, Ryogoku",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://live.staticflickr.com/3349/3495108887_db674f53dd_b.jpg",
+        "source_page": "https://www.flickr.com/photos/25983237@N08/3495108887",
+        "author": "etsuko.nakamura",
+        "licence": "CC BY-NC-SA 2.0",
+        "caption": "Sumo croquette at Chanko Kirishima",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://gurunavi.com/en/e625300/rst",
+      "https://gurunavi.com/en/g396900/rst",
+      "https://www.timeout.com/tokyo/restaurants/tomoegata",
+      "https://www.gltjp.com/ja/directory/item/10466/"
+    ],
+    "missing": [
+      "\"run by ex-wrestlers\" claim: not verified for any specific restaurant",
+      "coordinates are Ryogoku Station as the district anchor, not a single restaurant",
+      "closing days differ across listings and branches",
+      "photos: main (district/exterior) view rejected by verifier; no replacement found"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "corrected",
+      "notes": "Photos: 0 rejected; 1 and 2 confirmed by Flickr titles (\"chanko, chanko kirishima, ryogoku\" and \"sumo croquette at chanko kirishima\"). 0 had a 429 mechanical failure. Location: point is JR Ryogoku Station (reverse geocode), stated as a district anchor; Kirishima is 1 min from the west exit. Price: Gurunavi lunch average 1,500 and GLTJP lunch 1,000-2,000 agree. Status corrected: Kirishima also closes Tuesdays in June-August (GLTJP), so Tue 15 Jun is out for that shop; no conflict for the district."
+    }
+  },
+  {
+    "id": "only-tokyo-25",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Senso-ji",
+    "name_local": "浅草寺",
+    "why": "Tokyo's oldest temple, said to date from 628, reached via the Nakamise shopping street.",
+    "tip": "Go before 8am or after dark when it's lit and quiet; omikuji fortune 100 yen.",
+    "status": "open",
+    "status_note": "Grounds open 24 hours; main hall about 06:00–17:00 (April–September); Nakamise shops mostly close soon after the hall. No closed days. Fine any day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "2-3-1 Asakusa, Taito-ku, Tokyo 111-0032",
+      "address_local": "東京都台東区浅草2-3-1",
+      "lat": 35.71472,
+      "lng": 139.79675,
+      "datum": "WGS-84",
+      "nearest_station": "Asakusa (Ginza / Asakusa Lines, Tobu, Tsukuba Express), about 5 min on foot",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.71472,139.79675",
+      "amap_url": null,
+      "source_url": "https://en.japantravel.com/places/japan/sensoji-temple/5"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "JPY",
+      "unit": "entry",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "temple grounds free (Japan Guide listing); fortune slips and food extra",
+      "source_url": "https://www.japan-guide.com/e/e3001.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "grounds open 24 h; main hall 06:00–17:00 (Apr–Sep); Nakamise shops vary",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "walk-in",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Asakusa",
+    "best_time": [
+      "early morning",
+      "after dark"
+    ],
+    "duration_min": 75,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Tokyo's oldest temple, reached along the Nakamise shopping street",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Cloudy_Sens%C5%8D-ji.jpg/1280px-Cloudy_Sens%C5%8D-ji.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Cloudy_Sens%C5%8D-ji.jpg",
+        "author": "jreysp",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Hozomon gate and five-storey pagoda",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Sensoji_hondo.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sensoji_hondo.jpg",
+        "author": "kimmc",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Main hall of Senso-ji",
+        "view": "inside",
+        "width": 1040,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Fortune_%2831993880298%29.jpg/1280px-Fortune_%2831993880298%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Fortune_(31993880298).jpg",
+        "author": "Benh LIEU SONG from Torcy, France",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Drawer of omikuji fortune papers at Senso-ji",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://en.japantravel.com/places/japan/sensoji-temple/5",
+      "https://www.japan-guide.com/e/e3001.html",
+      "https://www.openstreetmap.org/way/173154847"
+    ],
+    "missing": [
+      "omikuji 100 yen: not confirmed by any source found",
+      "winter main-hall opening time (06:30) from one source only; irrelevant for June",
+      "street number 2-3-1 from general knowledge, matches OSM block Asakusa 2"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: all show Senso-ji (Hozomon and pagoda; main hall; omikuji drawers). Photo 1 links the original file, which is 1040 px wide, not 1280: width corrected. mechanical check 'bad' was HTTP 429 (rate limit), not a broken file; re-downloaded via Commons Special:FilePath and size checked with the Commons API. Location: reverse geocode = Asakusa 2-chome inside the temple precinct. Price: free grounds and main hall confirmed (GLTJP and others). Status: main hall 06:00-17:00 Apr-Sep confirmed (GLTJP). Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-26",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Meiji Jingu and its iris garden",
+    "name_local": "明治神宮・御苑（花菖蒲）",
+    "why": "Forest shrine to Emperor Meiji; its inner garden's iris beds peak in mid-June.",
+    "tip": "Inner garden has a small fee; weekend mornings may bring a Shinto wedding.",
+    "status": "open",
+    "status_note": "Shrine free and open daily; the Inner Garden (Gyoen) has a separate fee and is where the irises are (about 1,500 plants of 150 varieties, full bloom in June). June hours 08:00–17:00, weekends to 18:00. Mid-June dates fit your Tue 15 – Sat 19 Jun stay.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Meiji Jingu Inner Garden, 1-1 Yoyogikamizonocho, Shibuya-ku, Tokyo 151-8557",
+      "address_local": "東京都渋谷区代々木神園町1-1 明治神宮御苑",
+      "lat": 35.673791,
+      "lng": 139.700291,
+      "datum": "WGS-84",
+      "nearest_station": "Harajuku (JR) or Meiji-jingumae (Chiyoda / Fukutoshin Lines); the garden entrance is inside the shrine grounds",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.673791,139.700291",
+      "amap_url": null,
+      "source_url": "https://www.openstreetmap.org/node/12056604669"
+    },
+    "price": {
+      "min": 500,
+      "max": 500,
+      "currency": "JPY",
+      "unit": "Inner Garden entry",
+      "usd_approx": "3.1",
+      "cop_approx": "10,900",
+      "fx_date": "2026-12-16",
+      "covers": "Inner Garden (Gyoen) separate fee; shrine grounds free",
+      "source_url": "https://www.mlit.go.jp/tagengo-db/en/H30-00517.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "Inner Garden in June: 08:00–17:00, Sat–Sun to 18:00 (MLIT / JapanTravel); other months 09:00–16:30",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "walk-in; buy the garden ticket at the gate",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Harajuku / Yoyogi",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Forest shrine plus an inner garden whose irises peak mid-June",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Meiji_Shrine_-_Main_building.jpg/1280px-Meiji_Shrine_-_Main_building.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Meiji_Shrine_-_Main_building.jpg",
+        "author": "Stéfan Le Dû from Nantes, France",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Main building of Meiji Jingu",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://live.staticflickr.com/7086/26993640093_a9cb83877e_b.jpg",
+        "source_page": "https://www.flickr.com/photos/97189192@N00/26993640093",
+        "author": "isapisa",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Iris garden, Meiji Jingu",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://live.staticflickr.com/7377/27568719616_1ef92d5107_b.jpg",
+        "source_page": "https://www.flickr.com/photos/97189192@N00/27568719616",
+        "author": "isapisa",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Irises in the Meiji Jingu iris garden",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "near-identical to photo 1: another close-up of iris blooms from the same Flickr set and day"
+      }
+    ],
+    "sources": [
+      "https://www.mlit.go.jp/tagengo-db/en/H30-00517.html",
+      "https://en.jal.japantravel.com/tokyo/meiji-jingu-s-inner-gardens/7207",
+      "https://www.openstreetmap.org/node/12056604669"
+    ],
+    "missing": [
+      "Inner Garden weekly closed days: not found (sources list none)",
+      "official Meiji Jingu page for 2027 hours not reached; June hours from MLIT and JapanTravel",
+      "bloom timing for June 2027 depends on the year"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: 0 = Naihaiden of Meiji Shrine (Commons category); 1 = irises, Flickr \"Meiji Jingu, Iris Garden\"; 2 rejected as a near-duplicate. 0 had a 429 mechanical failure. Location: reverse geocode = Meiji Jingu Inner Garden ticket point. Price: 500 yen maintenance fee confirmed (Japan Experience, Time Out, JapanVisitor). Status: open daily; the June 08:00-17:00 / weekends 18:00 hours come from MLIT/JapanTravel only, other guides say 09:00-16:30 extended in mid-June; no official 2027 page. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-27",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Kabuki-za single-act ticket",
+    "name_local": "歌舞伎座 一幕見席",
+    "why": "Kabuki's flagship theatre; a single-act ticket gives a cheap taste of 400-year-old drama.",
+    "tip": "Single-act (hitomakumi) seats on the top floor; rent the English guide.",
+    "status": "open",
+    "status_note": "Theatre runs month-long programmes with matinee and evening shows; the June 2027 programme and any dark days are not published yet. Single-act tickets are sold on the day at the box office, so any show day Tue–Sat works.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "4-12-15 Ginza, Chuo-ku, Tokyo 104-0061",
+      "address_local": "東京都中央区銀座4-12-15 歌舞伎座",
+      "lat": 35.669657,
+      "lng": 139.768111,
+      "datum": "WGS-84",
+      "nearest_station": "Higashi-Ginza (Hibiya / Toei Asakusa Lines), directly under the theatre; Ginza Station also close",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.669657,139.768111",
+      "amap_url": null,
+      "source_url": "https://en.japantravel.com/tokyo/single-act-enjoyment-at-kabukiza/45060"
+    },
+    "price": {
+      "min": 2000,
+      "max": 3500,
+      "currency": "JPY",
+      "unit": "per single act",
+      "usd_approx": "12.4–21.6",
+      "cop_approx": "43,500–76,100",
+      "fx_date": "2026-12-16",
+      "covers": "one act, 4th-floor single-act seats; August 2026 programme range across six acts; prices reset monthly; +110 yen system fee on online reserved single-act seats; same-day seats cash at face value",
+      "source_url": "https://watabi.org/en/articles/japan-kabuki-guide",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "depends on the act; sales open about 2–3 hours before the act (older guide) or 10:00 on the day (a 2026 guide)",
+    "closed_days": null,
+    "booking": {
+      "needed": false,
+      "how": "two routes (Watabi guide, Aug 2026, updated Nov 2026): reserved single-act seats online by credit card from 12:00 the day before (+110 yen fee); unreserved seats at the box office from 10:00 on the day, cash. Check KABUKI WEB for the June 2027 programme.",
+      "opens_days_before": 1,
+      "book_by": null
+    },
+    "zone": "Ginza / Higashi-Ginza",
+    "best_time": [
+      "afternoon",
+      "evening"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 5,
+    "one_liner": "One act of kabuki from the top floor for a few hundred yen",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Kabuki-za_Theatre_2013_0328.jpg/1280px-Kabuki-za_Theatre_2013_0328.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Kabuki-za_Theatre_2013_0328.jpg",
+        "author": "Tak1701d",
+        "licence": "Public domain",
+        "caption": "Kabuki-za theatre, Ginza",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Kabuki-za_Tower_Level_5_Roof_garden_2019.jpg/1280px-Kabuki-za_Tower_Level_5_Roof_garden_2019.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Kabuki-za_Tower_Level_5_Roof_garden_2019.jpg",
+        "author": "Wpcpey",
+        "licence": "CC BY 4.0",
+        "caption": "Roof garden of the Kabukiza Tower",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89_%2852995375775%29.jpg/1280px-%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89_%2852995375775%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89_(52995375775).jpg",
+        "author": "Dick Thomas Johnson from Tokyo, Japan",
+        "licence": "CC BY 2.0",
+        "caption": "Earphone guide rental at the Kabuki-za",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://en.japantravel.com/tokyo/single-act-enjoyment-at-kabukiza/45060",
+      "https://japanroyalservice.com/blog/kabuki-single-act-tickets-tokyo",
+      "https://www.openstreetmap.org/relation/4859313",
+      "https://watabi.org/en/articles/japan-kabuki-guide"
+    ],
+    "missing": [
+      "June 2027 programme, show times and dark days: not published",
+      "earphone guide price not found",
+      "June 2027 single-act prices: not published; 2,000-3,500 is the August 2026 range"
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "corrected",
+      "status": "confirmed",
+      "notes": "Photos: 0 Kabuki-za facade; 1 Kabukiza Tower roof garden (part of the complex, not the auditorium); 2 earphone-guide rental at Kabuki-za (Commons category). All had 429 mechanical failures only. Location: reverse geocode = Kobikicho Square, Ginza 4-chome 15 (the theatre basement plaza), matches 4-12-15. Price corrected: 600-2,000 was an older guide figure; Watabi (published 9 Aug 2026, updated 30 Nov 2026) gives 2,000-3,500 per act for August 2026, reset monthly. Status: both sale routes now confirmed by the same Watabi guide; June 2027 programme not out. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-28",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Sumo stable morning practice",
+    "name_local": "相撲部屋 朝稽古見学（両国）",
+    "why": "Watch wrestlers train at dawn inside a real sumo stable, a world few outsiders see.",
+    "tip": "No Tokyo tournament in June, but guided tours run; total silence required.",
+    "status": "open",
+    "status_note": "No Tokyo grand tournament in June (those are January, May, September), so stables practise normally. Morning practice tours run from Ryogoku; which weekdays a given stable practises and which tours run 15–19 Jun 2027 is not confirmed (operator calendars only run to 31 Dec 2026).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Tour meeting point: Ryogoku Station Toei Oedo Line, exit A-2, Sumida-ku, Tokyo (stable addresses are not published)",
+      "address_local": "東京都墨田区両国 両国駅 A-2出口（集合）",
+      "lat": 35.696002,
+      "lng": 139.792755,
+      "datum": "WGS-84",
+      "nearest_station": "Ryogoku (JR Sobu; Toei Oedo Line), tours meet at exit A-2",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.696002,139.792755",
+      "amap_url": null,
+      "source_url": "https://www.veltra.com/en/asia/japan/tokyo/a/208019"
+    },
+    "price": {
+      "min": 111.23,
+      "max": 111.23,
+      "currency": "USD",
+      "unit": "per adult (guided tour)",
+      "usd_approx": "111.23",
+      "cop_approx": "391,600",
+      "fx_date": "2026-12-16",
+      "covers": "Veltra tour with expert reporter and English guide: practice admission fee included; priced in USD, not JPY (about 18,000 JPY at today's rate, derived not listed). Other operators from about 58 to 110 USD.",
+      "source_url": "https://www.veltra.com/en/asia/japan/tokyo/a/208019",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "tour starts 07:30, practice from about 07:45, Q&A and photos until about 10:00",
+    "closed_days": null,
+    "booking": {
+      "needed": true,
+      "how": "book a guided tour online (Veltra, Rakuten Experiences, etc.); the stable visit is by arrangement, not walk-in; Veltra cancellation is 100% charged from confirmation",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Ryogoku",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 150,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 5,
+    "one_liner": "Silent dawn training session inside a working sumo stable",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Oshima_sumo_stable_building.jpg/1280px-Oshima_sumo_stable_building.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Oshima_sumo_stable_building.jpg",
+        "author": "FourTildes",
+        "licence": "CC0",
+        "caption": "Outside a sumo stable (Oshima stable)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Sumo_stable_training%2C_Tokyo_2014-08-19.jpg/1280px-Sumo_stable_training%2C_Tokyo_2014-08-19.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sumo_stable_training,_Tokyo_2014-08-19.jpg",
+        "author": "tjabeljan",
+        "licence": "CC BY 2.0",
+        "caption": "Wrestlers training at a Tokyo sumo stable (2014)",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "near-identical to photo 2 (same room, same session 10 minutes apart, through glass with heavy reflections); photo 2 is the clearer frame"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Sumo_stable_training%2C_Tokyo_2014-08-19_3.jpg/1280px-Sumo_stable_training%2C_Tokyo_2014-08-19_3.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sumo_stable_training,_Tokyo_2014-08-19_3.jpg",
+        "author": "tjabeljan",
+        "licence": "CC BY 2.0",
+        "caption": "Another view of practice at a Tokyo stable (2014)",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.veltra.com/en/asia/japan/tokyo/a/208019",
+      "https://experiences.travel.rakuten.com/experiences/21415",
+      "https://www.openstreetmap.org/way/157050778"
+    ],
+    "missing": [
+      "weekdays practice runs and June 2027 tour dates: not published",
+      "JPY price: listing shows USD only",
+      "lead time and booking deadline: not stated",
+      "the individual stable cannot be named (tour operators assign it)",
+      "tip says total silence required: not re-verified"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: 0 = Oshima stable building (a real Tokyo stable; tours assign the stable, so it is representative, not the guaranteed one); 2 = practice at a Tokyo stable; 1 rejected as a near-duplicate. All had 429 mechanical failures only. Location: Ryogoku Station meeting point; Veltra page re-fetched: meet at exit A-2, ground level, 1-8-5 Kamezawa. Price: Veltra page re-fetched, \"from USD 111.23\" (same source); independent listings: Klook 14,800 JPY, AAA from USD 97.77, Expedia USD 139.86, so the figure is in range. Status: Veltra shows dates only until 31 Dec 2026; no June 2027 schedule. Date fit: no tournament conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-29",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Edo-Tokyo Museum",
+    "name_local": "江戸東京博物館",
+    "why": "Reopened March 2026 after 4 years, with a full-size Nihonbashi bridge replica and Edo models.",
+    "tip": "Permanent exhibit 800 yen; next to the Kokugikan sumo hall; check closing days.",
+    "status": "open",
+    "status_note": "Reopened 31 Mar 2026 after four years. Closed Mondays and New Year; you are there Tue–Sat so no clash. Saturday opens late (to 19:30).",
+    "date_conflict": false,
+    "location": {
+      "address_en": "1-4-1 Yokoami, Sumida-ku, Tokyo 130-0015",
+      "address_local": "東京都墨田区横網1-4-1",
+      "lat": 35.696445,
+      "lng": 139.796078,
+      "datum": "WGS-84",
+      "nearest_station": "Ryogoku: Toei Oedo Line exits A3/A4 about 1 min; JR Sobu Line west exit about 3 min",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.696445,139.796078",
+      "amap_url": null,
+      "source_url": "https://www.gotokyo.org/en/spot/1745/index.html"
+    },
+    "price": {
+      "min": 800,
+      "max": 800,
+      "currency": "JPY",
+      "unit": "adult, permanent exhibition",
+      "usd_approx": "4.9",
+      "cop_approx": "17,400",
+      "fx_date": "2026-12-16",
+      "covers": "permanent exhibition, adult; university students 480, 65 and over 400 (official site); special exhibitions about 1,300",
+      "source_url": "https://www.edo-tokyo-museum.or.jp/en/information/guide/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "09:30–17:30 Tue–Fri, Sun, holidays; Sat 09:30–19:30; last entry 30 min before closing",
+    "closed_days": [
+      "Mon",
+      "New Year"
+    ],
+    "booking": {
+      "needed": false,
+      "how": "no advance booking mentioned; tickets at the door (cash and major cards)",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Ryogoku",
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "duration_min": 120,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Edo-era Tokyo life-size and in models; reopened March 2026",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Edo-Tokyo_museum_building_-_Dec_3_2021_various_16_29_55_544000.jpeg/1280px-Edo-Tokyo_museum_building_-_Dec_3_2021_various_16_29_55_544000.jpeg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Edo-Tokyo_museum_building_-_Dec_3_2021_various_16_29_55_544000.jpeg",
+        "author": "Nesnad",
+        "licence": "CC BY-SA 4.0",
+        "caption": "The museum's covered red escalator up to the main floors (Dec 2021)",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Exhibits_at_Edo_Tokyo_Museum_-_Dec_3_2021_various_20_56_22_676000.jpeg/1280px-Exhibits_at_Edo_Tokyo_Museum_-_Dec_3_2021_various_20_56_22_676000.jpeg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Exhibits_at_Edo_Tokyo_Museum_-_Dec_3_2021_various_20_56_22_676000.jpeg",
+        "author": "Nesnad",
+        "licence": "CC BY 4.0",
+        "caption": "Exhibits seen in Dec 2021; the reopened displays differ",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "a single Space Invaders table cabinet; nothing identifies the museum, and the pre-2022 displays were redone in the 2022-26 renovation"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Jomon_artifacts_-_Edo_Tokyo_museum_-_Dec_3_2021_16_17_55_897000.jpeg/1280px-Jomon_artifacts_-_Edo_Tokyo_museum_-_Dec_3_2021_16_17_55_897000.jpeg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jomon_artifacts_-_Edo_Tokyo_museum_-_Dec_3_2021_16_17_55_897000.jpeg",
+        "author": "Nesnad",
+        "licence": "CC BY 4.0",
+        "caption": "Jomon artefacts displayed in Dec 2021",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "Jomon artefacts from the temporary 2021 special exhibition \"Jomon 2021\" (Commons category), not a permanent display; not identifiable as the museum"
+      }
+    ],
+    "sources": [
+      "https://www.gotokyo.org/en/spot/1745/index.html",
+      "https://www.japan-guide.com/blog/thomas/260325.html",
+      "https://metropolisjapan.com/edo-tokyo-museum/",
+      "https://www.edo-tokyo-museum.or.jp/en/information/guide/"
+    ],
+    "missing": [
+      "photos are from Dec 2021, before the museum closed for renovation; none of the reopened 2026 galleries on Commons yet",
+      "full-size Nihonbashi bridge replica: not re-checked in a post-2026 source here",
+      "official site edo-tokyo-museum.or.jp not fetched",
+      "photos: inside and detail views rejected by verifier; no post-2026 gallery photo found (Commons search rate-limited)"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: 0 accepted (the museum's distinctive escalator tube, Commons category Edo-Tokyo Museum; caption made specific); 1 and 2 rejected. All had 429 mechanical failures only. Location: reverse geocode = Edo Tokyo Museum, Yokoami 1. Price: 800 adult confirmed on the official site; covers updated with official student/senior prices (senior 400). Status: reopened 31 Mar 2026 (nippon.com, Japan Guide); closed Mondays (GLTJP, JapanTravel); Sat to 19:30 (JapanTravel). Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-30",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Tokyo National Museum",
+    "name_local": "東京国立博物館",
+    "why": "Japan's oldest museum (1872), with samurai armour, swords and many national treasures.",
+    "tip": "Honkan galleries rotate often; closed most Mondays.",
+    "status": "open",
+    "status_note": "Closed Mondays (open on a holiday Monday, closed the next day). 09:30-17:00, Fri and Sat to 20:00 (official tnm.jp). Fine Tue 15 - Sat 19 Jun.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "13-9 Ueno Park, Taito-ku, Tokyo 110-8712",
+      "address_local": "東京都台東区上野公園13-9",
+      "lat": 35.719045,
+      "lng": 139.775968,
+      "datum": "WGS-84",
+      "nearest_station": "Ueno (JR, Park exit) or Uguisudani, about 10 min walk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.719045,139.775968",
+      "amap_url": null,
+      "source_url": "https://www.tnm.jp/?lang=en"
+    },
+    "price": {
+      "min": 1000,
+      "max": 1000,
+      "currency": "JPY",
+      "unit": "adult, collection galleries",
+      "usd_approx": "6.2",
+      "cop_approx": "21,700",
+      "fx_date": "2026-12-16",
+      "covers": "TNM Collection Exhibitions; university students 500, under 18 and over 70 free with proof of age (official); special exhibitions extra and include the collection galleries",
+      "source_url": "https://www.tnm.jp/modules/r_free_page/index.php?id=113&lang=en",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "09:30-17:00; Fri, Sat (and Sun before a Monday holiday) to 20:00; last entry 30 min before closing (official)",
+    "closed_days": [
+      "Mon"
+    ],
+    "booking": {
+      "needed": false,
+      "how": "tickets at the door; online tickets exist for special exhibitions",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Ueno",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 150,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Japan's oldest museum: samurai armour, swords, national treasures",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg/1280px-Tokyo_National_Museum%2C_Honkan_2010.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Tokyo_National_Museum,_Honkan_2010.jpg",
+        "author": "Wiiii",
+        "licence": "CC BY-SA 3.0",
+        "caption": "Honkan (main building), Tokyo National Museum",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Painting_in_the_Japanese_national_museum.jpg/1280px-Painting_in_the_Japanese_national_museum.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Painting_in_the_Japanese_national_museum.jpg",
+        "author": "Immanuelle",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Portrait of Tokugawa Ieyasu, hanging scroll in the Tokyo National Museum",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Kimono_%28mus%C3%A9e_national_de_Tokyo%2C_Japon%29_%2842591706710%29.jpg/1280px-Kimono_%28mus%C3%A9e_national_de_Tokyo%2C_Japon%29_%2842591706710%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Kimono_(mus%C3%A9e_national_de_Tokyo,_Japon)_(42591706710).jpg",
+        "author": "Jean-Pierre Dalbéra from Paris, France",
+        "licence": "CC BY 2.0",
+        "caption": "Uchikake kimono in the collection",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.tnm.jp/?lang=en",
+      "https://www.japan-travel-kit.com/guides/attractions/tokyo-national-museum-tickets",
+      "https://www.openstreetmap.org/way/33439660",
+      "https://www.tnm.jp/modules/r_free_page/index.php?id=113&lang=en"
+    ],
+    "missing": [
+      "which Honkan rooms show armour and swords on 15–19 Jun 2027: galleries rotate, no schedule yet"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: all show the museum or its collection (Honkan; Ieyasu portrait scroll, caption corrected from \"painting gallery\"; uchikake kimono). All had 429 mechanical failures only. Location: reverse geocode = Honkan, Ueno Park. Price: 1,000 adult confirmed on the official tnm.jp visitor page; source switched to it. Status: Monday closure and Fri/Sat 20:00 late opening confirmed on tnm.jp. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-31",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Yanaka old town",
+    "name_local": "谷中（谷中銀座・夕やけだんだん）",
+    "why": "Old-Tokyo neighbourhood that escaped wartime bombing: temples, cats, wooden shops.",
+    "tip": "Walk from Nippori to Yanaka Ginza; sunset from the Yuyake Dandan steps.",
+    "status": "open",
+    "status_note": "Open streets; shops keep their own hours and some close on Mondays or Wednesdays. Fine Tue–Sat.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Yanaka Ginza, Yanaka 3-chome, Taito-ku, Tokyo 110-0001 (Yuyake Dandan steps at its west end)",
+      "address_local": "東京都台東区谷中3丁目 谷中銀座商店街・夕やけだんだん",
+      "lat": 35.727669,
+      "lng": 139.765317,
+      "datum": "WGS-84",
+      "nearest_station": "Nippori (JR Yamanote / Keihin-Tohoku; west exit), about 5 min to the steps",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.727669,139.765317",
+      "amap_url": null,
+      "source_url": "https://www.openstreetmap.org/way/737745076"
+    },
+    "price": null,
+    "hours": "street always open; shops vary, Yanaka Cemetery office 08:30–17:30, open to walkers 24 h",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "none",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Yanaka / Nippori",
+    "best_time": [
+      "afternoon",
+      "sunset"
+    ],
+    "duration_min": 150,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 3,
+    "one_liner": "Prewar-style lanes, temples, street food and the sunset steps",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Y%C5%AByake_Dandan.jpg/1280px-Y%C5%AByake_Dandan.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Y%C5%AByake_Dandan.jpg",
+        "author": "Christophe95",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Yuyake Dandan and Yanaka Ginza",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Yanaka_Ginza_1.jpg/1280px-Yanaka_Ginza_1.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_1.jpg",
+        "author": "Christophe95",
+        "licence": "CC BY-SA 4.0",
+        "caption": "Yanaka Ginza shopping street",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Beckoning_Cats_%284041690481%29.jpg/1280px-Beckoning_Cats_%284041690481%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Beckoning_Cats_(4041690481).jpg",
+        "author": "Yoshikazu TAKADA from Tokyo, Japan",
+        "licence": "CC BY 2.0",
+        "caption": "Beckoning cats on Yanaka Ginza",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.gotokyo.org/en/destinations/northern-tokyo/yanaka-and-nezu/",
+      "https://tokyocheapo.com/place/yanaka-ginza",
+      "https://www.openstreetmap.org/way/737745076"
+    ],
+    "missing": [
+      "price: public streets, nothing to price",
+      "cat numbers vary; one guide notes fewer cats than before",
+      "wartime-bombing claim not re-verified"
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: Yuyake Dandan steps, Yanaka Ginza street, beckoning cats on Yanaka Ginza (descriptions and geotags all within 200 m of the point). All had 429 mechanical failures only. Location: reverse geocode = Yanaka Ginza, Yanaka 3. Price: null is right for public streets. Status: open streets; no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-32",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Gotokuji temple",
+    "name_local": "豪徳寺（招き猫）",
+    "why": "Temple claiming to be the birthplace of the maneki-neko, with thousands of cat figurines.",
+    "tip": "Buy a small cat at the office; Odakyu line to Gotokuji station.",
+    "status": "open",
+    "status_note": "Open daily; no closed days found. Fine any day.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Gotokuji 2-chome, Setagaya-ku, Tokyo 154-0021",
+      "address_local": "東京都世田谷区豪徳寺2丁目 豪徳寺",
+      "lat": 35.64878,
+      "lng": 139.64742,
+      "datum": "WGS-84",
+      "nearest_station": "Miyanosaka (Tokyu Setagaya Line), 3–5 min; Gotokuji (Odakyu Line) is the other option",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.64878,139.64742",
+      "amap_url": null,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gotoku-ji_Temple_09.jpg"
+    },
+    "price": {
+      "min": 0,
+      "max": 0,
+      "currency": "JPY",
+      "unit": "entry",
+      "usd_approx": "0",
+      "cop_approx": "0",
+      "fx_date": "2026-12-16",
+      "covers": "grounds free; maneki-neko figurines sold at the temple office",
+      "source_url": "https://www.gltjp.com/en/article/item/21460/",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "about 06:00–17:00 (one guide: to 18:00 from end of March, to 17:00 from end of September); temple office has shorter hours",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "walk-in",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Setagaya",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 60,
+    "rain_ok": false,
+    "indoor": false,
+    "type": "sight",
+    "uniqueness": 4,
+    "one_liner": "Temple said to be the birthplace of the maneki-neko lucky cat",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Gotoku-ji_Temple_09.jpg/1280px-Gotoku-ji_Temple_09.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Gotoku-ji_Temple_09.jpg",
+        "author": "Higa4",
+        "licence": "CC0",
+        "caption": "Gotokuji grounds",
+        "view": "main",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/PagodeGotokuji.jpg/1280px-PagodeGotokuji.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:PagodeGotokuji.jpg",
+        "author": "LeLaisserPasserA38",
+        "licence": "CC0",
+        "caption": "Three-storey pagoda at Gotokuji",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Maneki-neko_%28Japanese_Lucky_Cat%29_Statues_at_Gotokuji_Temple%2C_Tokyo.jpg/1280px-Maneki-neko_%28Japanese_Lucky_Cat%29_Statues_at_Gotokuji_Temple%2C_Tokyo.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Maneki-neko_(Japanese_Lucky_Cat)_Statues_at_Gotokuji_Temple,_Tokyo.jpg",
+        "author": "Niwrat",
+        "licence": "CC0",
+        "caption": "Dedicated maneki-neko at Gotokuji",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": true
+      }
+    ],
+    "sources": [
+      "https://www.gltjp.com/en/article/item/21460/",
+      "https://en.japantravel.com/places/japan/gotokuji-temple/288",
+      "https://commons.wikimedia.org/wiki/File:Gotoku-ji_Temple_09.jpg"
+    ],
+    "missing": [
+      "price of a small cat figurine: not found",
+      "Odakyu station walking time not confirmed",
+      "coordinate from the catalogue, cross-checked with nearby geotagged Commons photos"
+    ],
+    "verifier": {
+      "photos": "confirmed",
+      "location": "confirmed",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: Shofuku-den hall, three-storey pagoda, maneki-neko offerings (Commons categories under Gotokuji). All had 429 mechanical failures only. Location: reverse geocode = Maneki-neko sculpture, Gotokuji 2-chome. Price: free confirmed (Tripadvisor, GLTJP, JRailPass blog). Status: 06:00-17:00 grounds (GLTJP directory, Tripadvisor); office 08:00-15:00. Date fit: no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-33",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Culture & history",
+    "name": "Sento with a Mt Fuji mural",
+    "name_local": "銭湯（富士山のペンキ絵）",
+    "why": "Neighbourhood bathhouses with huge painted Mt Fuji murals, a Tokyo-born bathing tradition.",
+    "tip": "Entry around 550 yen; bring a towel; tattoos are usually fine at public sento.",
+    "status": "open",
+    "status_note": "About 400 bathhouses in Tokyo; each has its own weekly closing day. Adult price is a city-wide fixed rate: 600 yen from 1 Aug 2026 (the tip says 550, which was the Aug 2024 to July 2026 rate). Tattoo rules are not uniform: guides say they have eased but staff may still refuse.",
+    "date_conflict": false,
+    "location": {
+      "address_en": "Citywide (no single address; pick a bathhouse with a painted Mt Fuji mural)",
+      "address_local": "東京都内各所",
+      "lat": null,
+      "lng": null,
+      "datum": "WGS-84",
+      "nearest_station": null,
+      "google_maps_url": null,
+      "amap_url": null,
+      "source_url": "https://soranews24.com/2026/07/30/maximum-entry-fee-for-sento-public-baths-in-tokyo-increases-slightly-for-adults-next-month/"
+    },
+    "price": {
+      "min": 600,
+      "max": 600,
+      "currency": "JPY",
+      "unit": "adult (12+), per entry",
+      "usd_approx": "3.7",
+      "cop_approx": "13,000",
+      "fx_date": "2026-12-16",
+      "covers": "city-wide fixed entry rate from 1 Aug 2026 (Nerima notice, SoraNews24); children 6–11 200; saunas extra, typically 300–500; towel and soap extra",
+      "source_url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/event/sonota/yokuzyou/nyuuyokuryoukinn.html",
+      "checked_on": "2026-12-16"
+    },
+    "hours": "varies; typically afternoon to about 23:00",
+    "closed_days": null,
+    "booking": {
+      "needed": false,
+      "how": "walk-in",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "citywide",
+    "best_time": [
+      "evening"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": true,
+    "type": "experience",
+    "uniqueness": 4,
+    "one_liner": "Neighbourhood public bath with a painted Mt Fuji wall, 600 yen",
+    "photos": [
+      {
+        "url": "https://live.staticflickr.com/5612/15760300116_107b32da30_b.jpg",
+        "source_page": "https://www.flickr.com/photos/7943225@N02/15760300116",
+        "author": "Joe Mabel",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Tokyo sento (bathhouse)",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "close-up of the gable of the same bathhouse as photo 1 (a detail of it); no Mt Fuji mural shown"
+      },
+      {
+        "url": "https://live.staticflickr.com/7491/15598825637_287cfc7817_b.jpg",
+        "source_page": "https://www.flickr.com/photos/7943225@N02/15598825637",
+        "author": "Joe Mabel",
+        "licence": "CC BY-SA 2.0",
+        "caption": "Tokyo sento (bathhouse) interior",
+        "view": "inside",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "exterior of an unnamed bathhouse (captioned \"interior\" but it is the outside); no Mt Fuji mural shown or confirmable"
+      },
+      {
+        "url": "https://live.staticflickr.com/5287/5210334540_c446be4b97_b.jpg",
+        "source_page": "https://www.flickr.com/photos/88664052@N00/5210334540",
+        "author": "non-euclidean photography",
+        "licence": "CC BY-NC 2.0",
+        "caption": "Painted mural at Kodakara-yu bathhouse",
+        "view": "detail",
+        "width": 1024,
+        "verified_shows_place": false,
+        "rejected_reason": "tiled mural of the Monkey and Crab folk tale, not Mt Fuji; Kodakara-yu is a preserved bathhouse in the Edo-Tokyo Open Air Architectural Museum, not a working sento"
+      }
+    ],
+    "sources": [
+      "https://soranews24.com/2026/07/30/maximum-entry-fee-for-sento-public-baths-in-tokyo-increases-slightly-for-adults-next-month/",
+      "https://www.city.nerima.tokyo.jp/kankomoyoshi/event/sonota/yokuzyou/nyuuyokuryoukinn.html",
+      "https://watabi.org/en/articles/japan-sento-guide",
+      "https://www.city.bunkyo.lg.jp/b026/p003047/index.html"
+    ],
+    "missing": [
+      "coordinates, station, address: citywide item, no single place was chosen",
+      "which bathhouses still have a Fuji mural today: Kikai-yu (first mural, 1912) is gone; no specific bathhouse hours or mural confirmed",
+      "hours and closing day: per bathhouse",
+      "photos are generic bathhouse pictures, not tied to one place",
+      "typical hours (afternoon to 23:00) are a general guide statement",
+      "photos: all three rejected by verifier; no Mt Fuji mural photo found (Commons search rate-limited)"
+    ],
+    "verifier": {
+      "photos": "rejected",
+      "location": "rejected",
+      "price": "confirmed",
+      "status": "confirmed",
+      "notes": "Photos: none shows a sento Fuji mural; all rejected. Location: null kept; citywide item with no single bathhouse chosen, so nothing to check. Price: 600 yen adult from 1 Aug 2026 confirmed by Bunkyo City (Tokyo notice of 21 Jul 2026; middle 200, small 100) and Edogawa City; 10-ticket books 5,400. Status: per-bathhouse closing days; no conflict."
+    }
+  },
+  {
+    "id": "only-tokyo-34",
+    "lists": [
+      "only-here"
+    ],
+    "also": [],
+    "section": "Tokyo",
+    "subsection": "Nature & views",
+    "name": "Bunkyo Hydrangea Festival at Hakusan Shrine",
+    "name_local": "文京あじさいまつり（白山神社）",
+    "why": "About 3,000 hydrangeas, and a tiny Fuji mound opened only during the festival.",
+    "tip": "Seasonal: usually early to mid-June; 2027 dates not yet announced.",
+    "status": "seasonal",
+    "status_note": "2026 edition ran 6–14 Jun (2025: 7–15 Jun); 2027 dates not announced. Both recent runs ended on the second Sunday of June, which points to about 5–13 Jun 2027, i.e. before you arrive on Tue 15 Jun. Hydrangeas may still be in bloom, but the festival events and the Fuji mound opening probably will not be running.",
+    "date_conflict": true,
+    "location": {
+      "address_en": "Hakusan Shrine, 5-31-26 Hakusan, Bunkyo-ku, Tokyo 112-0001",
+      "address_local": "東京都文京区白山5-31-26 白山神社",
+      "lat": 35.721897,
+      "lng": 139.750577,
+      "datum": "WGS-84",
+      "nearest_station": "Hakusan (Toei Mita Line), exit A3, about 2 min",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.721897,139.750577",
+      "amap_url": null,
+      "source_url": "https://www.gotokyo.org/en/spot/ev031/index.html"
+    },
+    "price": null,
+    "hours": "festival hours not listed; stage events and potted-plant sales on weekends only",
+    "closed_days": [],
+    "booking": {
+      "needed": false,
+      "how": "none",
+      "opens_days_before": null,
+      "book_by": null
+    },
+    "zone": "Hakusan / Bunkyo",
+    "best_time": [
+      "morning"
+    ],
+    "duration_min": 60,
+    "rain_ok": true,
+    "indoor": false,
+    "type": "nature",
+    "uniqueness": 3,
+    "one_liner": "About 3,000 hydrangeas at a shrine; festival usually early June",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%E7%99%BD%E5%B1%B1%E7%A5%9E%E7%A4%BE_Hakusan_jinja_-_panoramio.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E5%B1%B1%E7%A5%9E%E7%A4%BE_Hakusan_jinja_-_panoramio.jpg",
+        "author": "yamai36",
+        "licence": "CC BY 3.0",
+        "caption": "Hakusan Shrine",
+        "view": "main",
+        "width": 1024,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Hakusan_Shrine_Ajisai_%2851925752976%29.jpg/1280px-Hakusan_Shrine_Ajisai_%2851925752976%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Hakusan_Shrine_Ajisai_(51925752976).jpg",
+        "author": "Raita Futo from Tokyo, Japan",
+        "licence": "CC BY 2.0",
+        "caption": "Hydrangeas at Hakusan Shrine",
+        "view": "inside",
+        "width": 1280,
+        "verified_shows_place": true
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Tokyo_Hydrangea_%2851926099879%29.jpg/1280px-Tokyo_Hydrangea_%2851926099879%29.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Tokyo_Hydrangea_(51926099879).jpg",
+        "author": "Raita Futo from Tokyo, Japan",
+        "licence": "CC BY 2.0",
+        "caption": "Hydrangea blooms at Hakusan Shrine",
+        "view": "detail",
+        "width": 1280,
+        "verified_shows_place": false,
+        "rejected_reason": "near-identical to photo 1: another hydrangea close-up from the same photographer and day; Commons files it under \"Unidentified locations in Tokyo\""
+      }
+    ],
+    "sources": [
+      "https://www.gotokyo.org/en/spot/ev031/index.html",
+      "https://www.tokyoweekender.com/?p=293894",
+      "https://tokyocheapo.com/events/bunkyo-ajisai-festival/",
+      "https://www.city.bunkyo.lg.jp/bunka/kanko/event/matsuri/ajisai.html"
+    ],
+    "missing": [
+      "2027 festival dates: not announced",
+      "admission: the Go Tokyo page is silent; one summary said free, not confirmed on an official page",
+      "Fuji mound (Hakusan Fuji) opening only during the festival: not confirmed by a source",
+      "the 2027 end date estimate is a pattern guess, not a fact"
+    ],
+    "verifier": {
+      "photos": "corrected",
+      "location": "confirmed",
+      "price": "rejected",
+      "status": "confirmed",
+      "notes": "Photos: 0 = Hakusan Shrine approach (Commons category Hakusan-jinja (Bunkyo); taken in April, hydrangeas not in bloom; original is 1024 px, width corrected); 1 = hydrangeas at Hakusan Shrine (category); 2 rejected as near-duplicate. All had 429 mechanical failures only. Location: reverse geocode = Hakusan Shrine, Hakusan 5-chome 26, matches 5-31-26. Price: null; free entry still not confirmed on an official page. Status: 2026 festival 6-14 Jun confirmed on the Bunkyo City site; 2027 not announced. Date fit: date_conflict true kept, but it rests on the second-Sunday pattern (estimate about 5-13 Jun 2027), not on announced dates."
+    }
+  }
+]

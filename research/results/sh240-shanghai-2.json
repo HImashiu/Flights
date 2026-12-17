@@ -1,0 +1,1819 @@
+[
+ {
+  "id": "sh240-places-021",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-16",
+   "sh240-malls-15"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Zhangyuan",
+  "why": "A restored shikumen compound off Nanjing West Road. / Stone-gate (shikumen) doorways and brickwork. / Heritage lanes with luxury flagships.",
+  "tip": "",
+  "name_local": "张园",
+  "status": "open",
+  "status_note": "Open; the east section's first phase opened 30 Jun 2026. Public lanes with shops, no single official opening hours found. No weekday closure for the lanes.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Zhangyuan, Lane 188 North Maoming Road (entrances also on Weihai Road and Nanjing West Road), Jing'an",
+   "address_local": "上海市静安区茂名北路188弄 张园",
+   "lat": 31.2304,
+   "lng": 121.4561,
+   "datum": "WGS-84",
+   "nearest_station": "West Nanjing Road (Lines 2, 12, 13)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2304,121.4561",
+   "amap_url": "https://uri.amap.com/marker?position=121.460676,31.228502&name=Zhangyuan&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20231217/d28295bbb6184960a50d46598e802e82.html"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "West Nanjing Road / Jing'an",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 60,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Restored shikumen lanes turned into a luxury shopping quarter",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266880%29.jpg/1280px-Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266880%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266880%29.jpg",
+    "author": "Juan Antonio Segal",
+    "licence": "CC BY 2.0",
+    "caption": "Zhangyuan, 2024",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266535%29.jpg/1280px-Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266535%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266535%29.jpg",
+    "author": "Juan Antonio Segal",
+    "licence": "CC BY 2.0",
+    "caption": "Zhangyuan, 2024, a second view",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/%E5%A8%81%E6%B5%B7%E8%B7%AF590%E5%BC%8477%E5%8F%B7.jpg/1280px-%E5%A8%81%E6%B5%B7%E8%B7%AF590%E5%BC%8477%E5%8F%B7.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%A8%81%E6%B5%B7%E8%B7%AF590%E5%BC%8477%E5%8F%B7.jpg",
+    "author": "Antigng",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Lane 590 Weihai Road, the Zhangyuan lane (caption from file name)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20231217/d28295bbb6184960a50d46598e802e82.html",
+   "https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20260703/9f135bc472af47448dc7face360a6acc.html",
+   "https://www.openstreetmap.org/way/475007709"
+  ],
+  "missing": [
+   "price: no source says whether entering the lanes is free (public lanes, shops only)",
+   "hours: no official hours for the lanes; the mall next door is 10:00-22:00 per a 2023 city listing, not confirmed for Zhangyuan",
+   "coordinates: OSM point 'Zhang Garden' on Nanjing West Road, centre of the compound only approximate"
+  ]
+ },
+ {
+  "id": "sh240-places-022",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-15"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Columbia Circle",
+  "why": "1920s villas and a pool, now shops and cafés. / Spanish-revival villa and pool.",
+  "tip": "",
+  "name_local": "上生新所 (哥伦比亚公园)",
+  "status": "open",
+  "status_note": "Open daily as a shops-and-cafes complex; the Sun Ke villa exhibition is closed Mondays (you arrive Mon 21 Jun, other days fine).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Columbia Circle, 1262 West Yan'an Road (south entrance Lane 222 Panyu Road), Changning",
+   "address_local": "上海市长宁区延安西路1262号 上生新所",
+   "lat": 31.2102,
+   "lng": 121.4235,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2102,121.4235",
+   "amap_url": "https://uri.amap.com/marker?position=121.428137,31.208345&name=Columbia%20Circle&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20231217/5e5702d0882c44249166a0471a4541c8.html"
+  },
+  "price": null,
+  "hours": "Complex open daily; shops vary (Tsutaya Books 10:00-23:00); Sun Ke villa exhibition 10:00-17:00, closed Mon",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Sun Ke villa exhibition: reserve via the Columbia Circle WeChat mini-program (per a city listing); the complex itself needs none",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Yan'an West Road / Changning",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "1920s country-club villas now cafes, bookshop and shops",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%E4%B8%8A%E7%94%9F%E6%96%B0%E6%89%80%E7%85%A7%E7%89%87%E5%A2%99.jpg/1280px-%E4%B8%8A%E7%94%9F%E6%96%B0%E6%89%80%E7%85%A7%E7%89%87%E5%A2%99.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E7%94%9F%E6%96%B0%E6%89%80%E7%85%A7%E7%89%87%E5%A2%99.jpg",
+    "author": "WQL",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Photo wall at Columbia Circle (Shangsheng Xinsuo)",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20231217/5e5702d0882c44249166a0471a4541c8.html",
+   "https://www.smartshanghai.com/venue/15414/columbia_circle",
+   "https://www.openstreetmap.org/way/765939973"
+  ],
+  "missing": [
+   "photos: only 1 free-licence photo found (Commons search was rate-limited; others were NC-only)",
+   "price: no source for entry; grounds appear public but not stated",
+   "nearest_station: no source found",
+   "coordinates: OSM way, not the catalogue point (31.203, 121.429), which lies about 1 km away"
+  ]
+ },
+ {
+  "id": "sh240-places-023",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Duolun Road Culture Street",
+  "why": "A short historic street of writers’ homes.",
+  "tip": "",
+  "name_local": "多伦路文化名人街",
+  "status": "open",
+  "status_note": "Public street, always open. The museums along it (Duolun Museum of Modern Art, Left-Wing Writers museum) are closed Mondays; you reach Shanghai on Mon 21, so go Tue-Fri.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Duolun Road Cultural Celebrities Street, Hongkou",
+   "address_local": "上海市虹口区多伦路文化名人街",
+   "lat": 31.2644,
+   "lng": 121.4772,
+   "datum": "WGS-84",
+   "nearest_station": "Dongbaoxing Road (Line 3), exit 1, about 500 m; also Hongkou Football Stadium (Lines 3, 8)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2644,121.4772",
+   "amap_url": "https://uri.amap.com/marker?position=121.481714,31.262463&name=Duolun%20Road%20Culture%20Street&coordinate=gaode&callnative=1",
+   "source_url": "https://au.trip.com/moments/poi-duolun-road-cultural-street-80285"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "street",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "walking the street; museums and residences along it charge separately",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/duolun-road.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "street open all day; museums on it closed Mon",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongkou / Duolun Road",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Short lane of writers' homes, old shops and a Chinese-style church",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Duolun_Famous-Cultural-Person_Street%2CShanghai%E5%A4%9A%E5%80%AB%E8%B7%AF%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E8%A1%97_-_panoramio_%283%29.jpg/1280px-Duolun_Famous-Cultural-Person_Street%2CShanghai%E5%A4%9A%E5%80%AB%E8%B7%AF%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E8%A1%97_-_panoramio_%283%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Duolun_Famous-Cultural-Person_Street%2CShanghai%E5%A4%9A%E5%80%AB%E8%B7%AF%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E8%A1%97_-_panoramio_%283%29.jpg",
+    "author": "ktanaka",
+    "licence": "CC BY 3.0",
+    "caption": "Duolun Cultural Celebrities Street",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Stained_glass_of_Hongde_Tang_20260328_02.jpg/1280px-Stained_glass_of_Hongde_Tang_20260328_02.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Stained_glass_of_Hongde_Tang_20260328_02.jpg",
+    "author": "Nat4Eben",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Stained glass inside Hongde Church on Duolun Road, March 2026",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/20240107_Xishi_Clocktower_on_Duolun_Road.jpg/1280px-20240107_Xishi_Clocktower_on_Duolun_Road.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240107_Xishi_Clocktower_on_Duolun_Road.jpg",
+    "author": "Windmemories",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Xishi clock tower on Duolun Road",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://au.trip.com/moments/poi-duolun-road-cultural-street-80285",
+   "https://www.travelchinaguide.com/attraction/shanghai/duolun-road.htm",
+   "https://www.openstreetmap.org/way/24474804"
+  ],
+  "missing": [
+   "coordinates: OSM centre point of the street (a few hundred metres long)"
+  ]
+ },
+ {
+  "id": "sh240-places-024",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Lu Xun Park & Memorial Hall",
+  "why": "Lu Xun’s tomb and museum, plus morning park life.",
+  "tip": "",
+  "name_local": "鲁迅公园与鲁迅纪念馆",
+  "status": "open",
+  "status_note": "Park open daily. The Lu Xun Museum inside has no hours found; museums in Shanghai often close Mondays, so go Tue-Fri.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Lu Xun Park, 2288 North Sichuan Road, Hongkou",
+   "address_local": "上海市虹口区四川北路2288号 鲁迅公园",
+   "lat": 31.274,
+   "lng": 121.4782,
+   "datum": "WGS-84",
+   "nearest_station": "Hongkou Football Stadium (Lines 3, 8), about 300 m",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.274,121.4782",
+   "amap_url": "https://uri.amap.com/marker?position=121.482712,31.272065&name=Lu%20Xun%20Park%20%26%20Memorial%20Hall&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-ScenicSpots/20250321/4c723d5d75064d0da60ae2be855ac702.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "park entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free entry; boats and rides extra (Wikivoyage)",
+   "source_url": "https://english.shanghai.gov.cn/en-ScenicSpots/20250321/4c723d5d75064d0da60ae2be855ac702.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "park 05:00-21:00 (05:00-22:00 June-Oct)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongkou / Lu Xun Park",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Lu Xun's tomb and museum inside a lively local park",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Lu_Hsun_park%2CShanghai_%E9%AD%AF%E8%BF%85%E5%85%AC%E5%9C%92_%E4%B8%8A%E6%B5%B7_-_panoramio_%282%29.jpg/1280px-Lu_Hsun_park%2CShanghai_%E9%AD%AF%E8%BF%85%E5%85%AC%E5%9C%92_%E4%B8%8A%E6%B5%B7_-_panoramio_%282%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lu_Hsun_park%2CShanghai_%E9%AD%AF%E8%BF%85%E5%85%AC%E5%9C%92_%E4%B8%8A%E6%B5%B7_-_panoramio_%282%29.jpg",
+    "author": "ktanaka",
+    "licence": "CC BY 3.0",
+    "caption": "Lu Xun Park",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shanghai_-_Lu_Xun%27s_tomb_2.jpg/1280px-Shanghai_-_Lu_Xun%27s_tomb_2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Lu_Xun%27s_tomb_2.jpg",
+    "author": "see file page",
+    "licence": "CC BY 3.0",
+    "caption": "Tomb of Lu Xun",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/2581/3931162414_ccf0a101cd_b.jpg",
+    "source_page": "https://www.flickr.com/photos/67975030@N00/3931162414",
+    "author": "Bernt Rostad",
+    "licence": "CC BY 2.0",
+    "caption": "Inside Lu Xun Park",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-ScenicSpots/20250321/4c723d5d75064d0da60ae2be855ac702.html",
+   "https://en.wikivoyage.org/wiki/Shanghai/Hongkou",
+   "https://www.openstreetmap.org/relation/6262915"
+  ],
+  "missing": [
+   "Lu Xun Museum: opening hours and any ticket not found",
+   "station distance is from photo geotags and OSM, not an official source"
+  ]
+ },
+ {
+  "id": "sh240-places-025",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "only-shanghai-31"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Jewish Refugees Museum",
+  "why": "In the old Ohel Moishe synagogue, Tilanqiao. / Ohel Moshe synagogue telling how ~20,000 Jews escaped the Nazis to Shanghai's ghetto",
+  "tip": "Walk the old Tilanqiao lanes nearby afterwards; bring passport",
+  "name_local": "上海犹太难民纪念馆",
+  "status": "open",
+  "status_note": "Closed Mondays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Jewish Refugees Museum, 62 Changyang Road, Hongkou",
+   "address_local": "上海市虹口区长阳路62号 上海犹太难民纪念馆 (摩西会堂)",
+   "lat": 31.2561,
+   "lng": 121.5048,
+   "datum": "WGS-84",
+   "nearest_station": "Tilanqiao (Line 12), about 10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2561,121.5048",
+   "amap_url": "https://uri.amap.com/marker?position=121.509216,31.254078&name=Shanghai%20Jewish%20Refugees%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231226/760c2fc185754169bbda2e197147fdc5.html"
+  },
+  "price": {
+   "min": 20,
+   "max": 20,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "3",
+   "cop_approx": "10,500",
+   "fx_date": "2026-12-16",
+   "covers": "museum admission; students about 10 CNY",
+   "source_url": "https://www.smartshanghai.com/venue/5003/Jewish_Refugee_Museum",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:00-17:00, last entry 16:00",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Tickets via the museum's official WeChat account (sjrm62); bring your passport",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongkou / Tilanqiao",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Former Ohel Moshe synagogue telling the Shanghai refuge story",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Shanghai_Jewish_Refugees_Museum%2C_Refurbished_2020.jpg/1280px-Shanghai_Jewish_Refugees_Museum%2C_Refurbished_2020.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Jewish_Refugees_Museum%2C_Refurbished_2020.jpg",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The museum after its 2020 refurbishment",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Shanghai_Jewish_Refugees_Museum_courtyard.jpg/1280px-Shanghai_Jewish_Refugees_Museum_courtyard.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Jewish_Refugees_Museum_courtyard.jpg",
+    "author": "Difference engine",
+    "licence": "CC BY-SA 4.0",
+    "caption": "View from the museum courtyard",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Ho_Feng_Shan_plaque_%28Shanghai_Jewish_Refugees_Museum%29.jpg/1280px-Ho_Feng_Shan_plaque_%28Shanghai_Jewish_Refugees_Museum%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ho_Feng_Shan_plaque_%28Shanghai_Jewish_Refugees_Museum%29.jpg",
+    "author": "HBarrison",
+    "licence": "CC BY-SA 3.0 us",
+    "caption": "Plaque for Ho Feng Shan at the museum",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.smartshanghai.com/venue/5003/Jewish_Refugee_Museum",
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231226/760c2fc185754169bbda2e197147fdc5.html",
+   "https://www.openstreetmap.org/way/206608461"
+  ],
+  "missing": [
+   "booking window: when WeChat tickets open was not found, so book_by is null; whether walk-in tickets exist is unclear",
+   "hours: sources differ on last entry (16:00 vs 16:30)",
+   "catalogue point (31.254, 121.509) was about 0.4 km off; OSM point used"
+  ]
+ },
+ {
+  "id": "sh240-places-026",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Sun Yat-sen’s Former Residence",
+  "why": "A quiet villa museum on Xiangshan Road.",
+  "tip": "",
+  "name_local": "孙中山故居纪念馆",
+  "status": "open",
+  "status_note": "Closed Mondays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun. Listings say 09:00-16:30 or 09:00-17:00.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Museum of Sun Yat-sen's Former Residence, 7 Xiangshan Road, Huangpu",
+   "address_local": "上海市黄浦区香山路7号 孙中山故居纪念馆",
+   "lat": 31.218,
+   "lng": 121.4632,
+   "datum": "WGS-84",
+   "nearest_station": "Xintiandi (Lines 10, 13), exit 6, about 700 m",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.218,121.4632",
+   "amap_url": "https://uri.amap.com/marker?position=121.467755,31.216079&name=Sun%20Yat-sen%E2%80%99s%20Former%20Residence&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20240717/c12d1b709741429ebcada33563c3623f.html"
+  },
+  "price": {
+   "min": 20,
+   "max": 20,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "3",
+   "cop_approx": "10,500",
+   "fx_date": "2026-12-16",
+   "covers": "museum admission; students and seniors about 10 CNY",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/former-residence-of-sun-yat-sen-tickets-booking.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:00-16:30 (some listings 17:00); last entry about 16:30",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "No booking rule found; check the museum's WeChat before going",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fuxing Park / Xiangshan Road",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Quiet villa where Sun Yat-sen lived, near Fuxing Park",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Former_Residence_of_Sun_Yat-sen%2C_Shanghai.JPG/1280px-Former_Residence_of_Sun_Yat-sen%2C_Shanghai.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Former_Residence_of_Sun_Yat-sen%2C_Shanghai.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Former Residence of Sun Yat-sen",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Statue_at_Former_Residence_of_Sun_Yat-sen%2C_Shanghai.JPG/1280px-Statue_at_Former_Residence_of_Sun_Yat-sen%2C_Shanghai.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Statue_at_Former_Residence_of_Sun_Yat-sen%2C_Shanghai.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Statue at the residence",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Protection_Sign%2C_Former_Residence_of_Sun_Yat-Sen%2C_Shanghai.jpg/1280px-Protection_Sign%2C_Former_Residence_of_Sun_Yat-Sen%2C_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Protection_Sign%2C_Former_Residence_of_Sun_Yat-Sen%2C_Shanghai.jpg",
+    "author": "Siyuwj",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Heritage protection sign",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20240717/c12d1b709741429ebcada33563c3623f.html",
+   "https://www.travelchinaguide.com/attraction/shanghai/former-residence-of-sun-yat-sen-tickets-booking.htm",
+   "https://www.openstreetmap.org/way/206603275"
+  ],
+  "missing": [
+   "price: from a third-party listing; official 2026 price not seen",
+   "hours: sources differ on closing time",
+   "no interior photo found"
+  ]
+ },
+ {
+  "id": "sh240-places-027",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Soong Ching-ling’s Former Residence",
+  "why": "Her preserved home on Huaihai Road.",
+  "tip": "",
+  "name_local": "宋庆龄故居纪念馆",
+  "status": "open",
+  "status_note": "Closed Mondays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Soong Ching-ling Memorial Residence, 1843 Middle Huaihai Road, Xuhui",
+   "address_local": "上海市徐汇区淮海中路1843号 宋庆龄故居纪念馆",
+   "lat": 31.2058,
+   "lng": 121.4344,
+   "datum": "WGS-84",
+   "nearest_station": "Shanghai Jiaotong University (Lines 10, 11)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2058,121.4344",
+   "amap_url": "https://uri.amap.com/marker?position=121.439022,31.203930&name=Soong%20Ching-ling%E2%80%99s%20Former%20Residence&coordinate=gaode&callnative=1",
+   "source_url": "https://shsoong-chingling.com/list-canguanyuyue.html"
+  },
+  "price": {
+   "min": 20,
+   "max": 20,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "3",
+   "cop_approx": "10,500",
+   "fx_date": "2026-12-16",
+   "covers": "residence admission; students 10 CNY (Wikivoyage); official mini-program price not seen",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/former-residence-of-songqingling.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:00-17:00, last entry 16:30 (official site)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Official site recommends buying through the museum's WeChat mini-program; code checked at entry; free groups collect a ticket with ID",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Former French Concession / Huaihai Road",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Soong Ching-ling's preserved home with a quiet garden",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Soong_Ching-ling_Memorial_Residence_-_Main_Building_02.JPG/1280px-Soong_Ching-ling_Memorial_Residence_-_Main_Building_02.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Soong_Ching-ling_Memorial_Residence_-_Main_Building_02.JPG",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Main building of the residence",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Soong_Ching-ling_Memorial_Residence_-_Garden.JPG/1280px-Soong_Ching-ling_Memorial_Residence_-_Garden.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Soong_Ching-ling_Memorial_Residence_-_Garden.JPG",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Garden of the residence",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Soong_Ching-ling_Memorial_Residence_entrance_and_statue.JPG/1280px-Soong_Ching-ling_Memorial_Residence_entrance_and_statue.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Soong_Ching-ling_Memorial_Residence_entrance_and_statue.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance and statue",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://shsoong-chingling.com/list-canguanyuyue.html",
+   "https://www.travelchinaguide.com/attraction/shanghai/former-residence-of-songqingling.htm",
+   "https://www.openstreetmap.org/way/490214455"
+  ],
+  "missing": [
+   "price: official mini-program price not seen; 20 CNY is from a third-party guide and Wikivoyage",
+   "booking window not found, book_by null",
+   "catalogue point (31.203, 121.439) was about 0.5 km off; OSM point used"
+  ]
+ },
+ {
+  "id": "sh240-places-028",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Moller Villa",
+  "why": "A turreted Scandinavian-style fairy-tale mansion, now a hotel.",
+  "tip": "",
+  "name_local": "马勒别墅",
+  "status": "open",
+  "status_note": "A working hotel and restaurant. Whether non-guests may walk in to see the interior was not confirmed; the outside can be seen from the street.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Moller Villa, 30 South Shaanxi Road, Jing'an",
+   "address_local": "上海市静安区陕西南路30号 马勒别墅",
+   "lat": 31.2247,
+   "lng": 121.4519,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2247,121.4519",
+   "amap_url": "https://uri.amap.com/marker?position=121.456486,31.222808&name=Moller%20Villa&coordinate=gaode&callnative=1",
+   "source_url": "https://www.meet-in-shanghai.net/en/jingan-district/moller-villa-394938"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Former French Concession / South Shaanxi Road",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Fairy-tale Scandinavian-style mansion that is now a hotel",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Moller_Villa%2C_Shanghai.jpg/1280px-Moller_Villa%2C_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moller_Villa%2C_Shanghai.jpg",
+    "author": "Legolas1024",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Moller Villa",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Moller_Villa_pic_2.jpg/1280px-Moller_Villa_pic_2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moller_Villa_pic_2.jpg",
+    "author": "dawvon",
+    "licence": "CC BY 2.0",
+    "caption": "Moller Villa, second view",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Moller_Villa_lions.JPG/1280px-Moller_Villa_lions.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moller_Villa_lions.JPG",
+    "author": "Pvt pauline",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Stone lions at Moller Villa",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.meet-in-shanghai.net/en/jingan-district/moller-villa-394938",
+   "https://en.wikipedia.org/wiki/Moller_Villa",
+   "https://www.openstreetmap.org/way/488786528"
+  ],
+  "missing": [
+   "price: no entry fee found; only hotel and restaurant prices",
+   "hours and non-guest access: not found",
+   "nearest_station: no source found",
+   "no interior photo"
+  ]
+ },
+ {
+  "id": "sh240-places-029",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "St. Ignatius Cathedral",
+  "why": "A twin-spired Gothic cathedral in Xujiahui.",
+  "tip": "",
+  "name_local": "徐家汇天主堂 (圣依纳爵主教座堂)",
+  "status": "open",
+  "status_note": "Working cathedral, reported reopened after renovation (date not found). Visiting hours around Mass not confirmed; check on arrival.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "St. Ignatius Cathedral (Xujiahui Cathedral), 158 Puxi Road, Xuhui",
+   "address_local": "上海市徐汇区蒲西路158号 徐家汇天主堂",
+   "lat": 31.193,
+   "lng": 121.4315,
+   "datum": "WGS-84",
+   "nearest_station": "Xujiahui (Lines 1, 9, 11)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.193,121.4315",
+   "amap_url": "https://uri.amap.com/marker?position=121.436125,31.191128&name=St.%20Ignatius%20Cathedral&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/22308873"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free to enter (Wikivoyage; a 2023 visitor report says walk in)",
+   "source_url": "https://en.wikivoyage.org/wiki/Shanghai/French_Concession",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xujiahui",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 30,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Twin-spired Gothic cathedral beside Xujiahui's malls",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/%E5%BE%90%E5%AE%B6%E6%B1%87%E5%A4%A9%E4%B8%BB%E5%A0%822024.6.jpg/1280px-%E5%BE%90%E5%AE%B6%E6%B1%87%E5%A4%A9%E4%B8%BB%E5%A0%822024.6.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E5%A4%A9%E4%B8%BB%E5%A0%822024.6.jpg",
+    "author": "ScareCriterion12",
+    "licence": "CC0 1.0",
+    "caption": "Xujiahui Cathedral, June 2024",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/St._Ignatius_Cathedral_Xujiahui%2C_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:St._Ignatius_Cathedral_Xujiahui%2C_Shanghai.jpg",
+    "author": "Onedesign23",
+    "licence": "CC BY-SA 4.0",
+    "caption": "St. Ignatius Cathedral",
+    "view": "main",
+    "width": 1074,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/3063/4567828317_0e73ec4a62_b.jpg",
+    "source_page": "https://www.flickr.com/photos/35468134321@N01/4567828317",
+    "author": "Micah Sittig",
+    "licence": "CC BY 2.0",
+    "caption": "Stained glass at St. Ignatius Cathedral",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/relation/22308873",
+   "https://en.wikivoyage.org/wiki/Shanghai/French_Concession",
+   "https://www.thepaper.cn/newsDetail_forward_31353050"
+  ],
+  "missing": [
+   "hours: no current source",
+   "free entry rests on Wikivoyage and one visitor note, not an official page",
+   "station lines are from general knowledge, not a source page"
+  ]
+ },
+ {
+  "id": "sh240-places-030",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Bibliotheca Zi-Ka-Wei",
+  "why": "A historic Jesuit library with an old reading room.",
+  "tip": "",
+  "name_local": "徐家汇藏书楼",
+  "status": "unknown",
+  "status_note": "An older article says visits are by reservation Tue-Sun at 10:00 and 14:00, closed Mondays; no 2026 confirmation. You arrive Mon 21 Jun, so aim for Tue-Fri.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Bibliotheca Zi-Ka-Wei (Xujiahui Library), 80 North Caoxi Road, Xuhui",
+   "address_local": "上海市徐汇区漕溪北路80号 徐家汇藏书楼",
+   "lat": 31.1939,
+   "lng": 121.4329,
+   "datum": "WGS-84",
+   "nearest_station": "Xujiahui (Lines 1, 9, 11)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.1939,121.4329",
+   "amap_url": "https://uri.amap.com/marker?position=121.437523,31.192027&name=Bibliotheca%20Zi-Ka-Wei&coordinate=gaode&callnative=1",
+   "source_url": "https://www.thepaper.cn/newsDetail_forward_17029204"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "visit",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free (older article)",
+   "source_url": "https://www.thepaper.cn/newsDetail_forward_17029204",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun, guided slots 10:00 and 14:00 (older article)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Reservation reportedly required (older article); channel not confirmed",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Xujiahui",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 45,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Jesuit library of old Chinese and Western books at Xujiahui",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%E5%BE%90%E5%AE%B6%E6%B1%87%E8%97%8F%E4%B9%A6%E6%A5%BC-1.JPG/1280px-%E5%BE%90%E5%AE%B6%E6%B1%87%E8%97%8F%E4%B9%A6%E6%A5%BC-1.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E8%97%8F%E4%B9%A6%E6%A5%BC-1.JPG",
+    "author": "JuneAugust",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Bibliotheca Zi-Ka-Wei building",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/%E5%BE%90%E5%AE%B6%E6%B1%87%E8%97%8F%E4%B9%A6%E6%A5%BC%E4%B8%80%E6%A5%BC%E5%86%85%E9%83%A8%E8%B5%B0%E5%BB%8A.JPG/1280px-%E5%BE%90%E5%AE%B6%E6%B1%87%E8%97%8F%E4%B9%A6%E6%A5%BC%E4%B8%80%E6%A5%BC%E5%86%85%E9%83%A8%E8%B5%B0%E5%BB%8A.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E8%97%8F%E4%B9%A6%E6%A5%BC%E4%B8%80%E6%A5%BC%E5%86%85%E9%83%A8%E8%B5%B0%E5%BB%8A.JPG",
+    "author": "JuneAugust",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Ground-floor corridor inside the library",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.thepaper.cn/newsDetail_forward_17029204",
+   "https://www.openstreetmap.org/way/293862126"
+  ],
+  "missing": [
+   "status, hours, booking: only an older article, no 2026 source",
+   "a third photo (detail) not found",
+   "station lines from general knowledge"
+  ]
+ },
+ {
+  "id": "sh240-places-031",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Fairmont Peace Hotel",
+  "why": "An Art Deco icon on the Bund, home to the Old Jazz Band.",
+  "tip": "",
+  "name_local": "和平饭店",
+  "status": "open",
+  "status_note": "Open. Jazz Bar listed daily from 18:00 (18+ only); hotel heritage tour said to need no reservation. Check the bar's own page for the current band schedule.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Fairmont Peace Hotel, 20 East Nanjing Road, The Bund, Huangpu",
+   "address_local": "上海市黄浦区南京东路20号 和平饭店",
+   "lat": 31.2411,
+   "lng": 121.4851,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2411,121.4851",
+   "amap_url": "https://uri.amap.com/marker?position=121.489585,31.239130&name=Fairmont%20Peace%20Hotel&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/relation/2376366"
+  },
+  "price": null,
+  "hours": "Jazz Bar daily 18:00-02:00 (SmartShanghai, may be dated)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "Heritage tour: no reservation (hotel offer terms); Jazz Bar: phone the hotel +86 21 6138 6950 if you want a table",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "The Bund",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Art Deco Bund landmark; old jazz band plays nightly",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%8C%97%E6%A5%BC%C2%B7%E5%8D%8E%E6%87%8B%E9%A5%AD%E5%BA%97%C2%B7%E4%B8%8A%E6%B5%B7.jpg/1280px-%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%8C%97%E6%A5%BC%C2%B7%E5%8D%8E%E6%87%8B%E9%A5%AD%E5%BA%97%C2%B7%E4%B8%8A%E6%B5%B7.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%8C%97%E6%A5%BC%C2%B7%E5%8D%8E%E6%87%8B%E9%A5%AD%E5%BA%97%C2%B7%E4%B8%8A%E6%B5%B7.jpg",
+    "author": "Legolas1024",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Peace Hotel north building",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/%E4%B8%8A%E6%B5%B7%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%A4%A7%E5%8E%85%E4%B9%8B%E7%AA%97_-_Shanghai_Peace_Hotel_Lobby_Window_-_panoramio.jpg/1280px-%E4%B8%8A%E6%B5%B7%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%A4%A7%E5%8E%85%E4%B9%8B%E7%AA%97_-_Shanghai_Peace_Hotel_Lobby_Window_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%A4%A7%E5%8E%85%E4%B9%8B%E7%AA%97_-_Shanghai_Peace_Hotel_Lobby_Window_-_panoramio.jpg",
+    "author": "Aaron Zhu",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Lobby window inside the Peace Hotel",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/%E4%B8%8A%E6%B5%B7%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97_-_panoramio.jpg/1280px-%E4%B8%8A%E6%B5%B7%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97_-_panoramio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97_-_panoramio.jpg",
+    "author": "xiawilliams",
+    "licence": "CC BY 3.0",
+    "caption": "Peace Hotel facade",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel/dining/the-jazz-bar.bar.html",
+   "https://www.smartshanghai.com/venue/5651/Peace_Hotel_Jazz_Bar",
+   "https://www.openstreetmap.org/relation/2376366"
+  ],
+  "missing": [
+   "price: no cover charge or drink prices found",
+   "nearest_station: no source found",
+   "Jazz Bar hours from an unverified listing"
+  ]
+ },
+ {
+  "id": "sh240-places-032",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-05"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Waibaidu Bridge",
+  "why": "The steel bridge where Suzhou Creek meets the Huangpu. / Steel trusses with Broadway Mansions behind.",
+  "tip": "",
+  "name_local": "外白渡桥",
+  "status": "open",
+  "status_note": "Public bridge, open around the clock.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Waibaidu Bridge (Garden Bridge), over Suzhou Creek at the north end of the Bund",
+   "address_local": "上海市黄浦区 外白渡桥",
+   "lat": 31.2453,
+   "lng": 121.4857,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2453,121.4857",
+   "amap_url": "https://uri.amap.com/marker?position=121.490184,31.243331&name=Waibaidu%20Bridge&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/815631996"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "walking the bridge",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "public bridge",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/waibaidu-bridge.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "open all day",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": null,
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "The Bund / Suzhou Creek",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 30,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 3,
+  "one_liner": "1907 steel truss bridge with the Bund skyline behind",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Waibaidu_Bridge_Shanghai.jpg/1280px-Waibaidu_Bridge_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Waibaidu_Bridge_Shanghai.jpg",
+    "author": "kallerna",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Waibaidu Bridge",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Suzhou_Creek_from_Waibaidu_Bridge%2C_Shanghai.jpg/1280px-Suzhou_Creek_from_Waibaidu_Bridge%2C_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Suzhou_Creek_from_Waibaidu_Bridge%2C_Shanghai.jpg",
+    "author": "Daniel Case",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Suzhou Creek seen from the bridge",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Night_View_from_Waibaidu_Bridge%2C_Shanghai_%28Oct_2019%29.jpg/1280px-Night_View_from_Waibaidu_Bridge%2C_Shanghai_%28Oct_2019%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Night_View_from_Waibaidu_Bridge%2C_Shanghai_%28Oct_2019%29.jpg",
+    "author": "Leiem",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Night view from the bridge",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/waibaidu-bridge.htm",
+   "https://www.openstreetmap.org/way/815631996"
+  ],
+  "missing": [
+   "nearest_station: no source found",
+   "catalogue point (31.243, 121.490) was about 0.4 km off; OSM point used"
+  ]
+ },
+ {
+  "id": "sh240-places-033",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Postal Museum",
+  "why": "A grand post office with a rooftop garden.",
+  "tip": "",
+  "name_local": "上海邮政博物馆",
+  "status": "open",
+  "status_note": "Open only Wed, Thu, Sat, Sun after its Dec 2024 reopening. In Shanghai Mon 21-Fri 25 Jun you can go Wed 23 or Thu 24 Jun only.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Postal Museum, 2F General Post Office Building, 395 Tiantong Road (entrance 258 North Suzhou Road Wed/Thu/Sat), Hongkou",
+   "address_local": "上海市虹口区天潼路395号2楼 上海邮政博物馆 (北苏州路258号入口)",
+   "lat": 31.2464,
+   "lng": 121.4808,
+   "datum": "WGS-84",
+   "nearest_station": "Tiantong Road (Lines 10, 12)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2464,121.4808",
+   "amap_url": "https://uri.amap.com/marker?position=121.485301,31.244445&name=Shanghai%20Postal%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free for all visitors, no reservation (city notice)",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Wed, Thu, Sat, Sun 09:00-17:00, last entry 16:00",
+  "closed_days": [
+   "Mon",
+   "Tue",
+   "Fri"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "No reservation needed (city notice)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongkou / Suzhou Creek",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Grand 1924 post office with a postal-history museum upstairs",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Shanghai_Postal_Museum_in_May_2016.jpg/1280px-Shanghai_Postal_Museum_in_May_2016.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Postal_Museum_in_May_2016.jpg",
+    "author": "Windmemories",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Postal museum building, 2016 (before the 2024 refit)",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/%E4%B8%8A%E6%B5%B7%E9%82%AE%E6%94%BF%E5%8D%9A%E7%89%A9%E9%A6%863.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E9%82%AE%E6%94%BF%E5%8D%9A%E7%89%A9%E9%A6%863.jpg",
+    "author": "蟋有的蟀",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Postal Museum exhibit",
+    "view": "inside",
+    "width": 800,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/%E4%B8%8A%E6%B5%B7%E9%82%AE%E6%94%BF%E5%8D%9A%E7%89%A9%E9%A6%867.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E9%82%AE%E6%94%BF%E5%8D%9A%E7%89%A9%E9%A6%867.jpg",
+    "author": "蟋有的蟀",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Postal Museum exhibit",
+    "view": "detail",
+    "width": 800,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html",
+   "https://chinatripedia.com/?p=4139",
+   "https://www.openstreetmap.org/node/4443278690"
+  ],
+  "missing": [
+   "rooftop garden mentioned in the brief was not confirmed in any source",
+   "the two interior photos are 800 px wide and from before the 2024 refit"
+  ]
+ },
+ {
+  "id": "sh240-places-034",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-tours-04"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Literature Museum",
+  "why": "Opened Aug 2026 at 418 North Jiangxi Rd. Free; closed Mondays. / Jing’an — An acrobatics show at Shanghai Circus World.",
+  "tip": "",
+  "name_local": "上海文学馆",
+  "status": "open",
+  "status_note": "Opened 27 Aug 2026. Closed Mondays except public holidays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Literature Museum, 418 North Jiangxi Road (second entrance 455 Wujin Road), Hongkou",
+   "address_local": "上海市虹口区江西北路418号 上海文学馆 (武进路455号入口)",
+   "lat": 31.2527,
+   "lng": 121.4778,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2527,121.4778",
+   "amap_url": "https://uri.amap.com/marker?position=121.482311,31.250756&name=Shanghai%20Literature%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20260903/aa40197ac022441887608d8bbd0b5613.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "entry",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free admission",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20260903/aa40197ac022441887608d8bbd0b5613.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:30-17:30, last entry 17:00",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "Booking rule not found; check the museum's WeChat",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongkou / Wujin Road",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "New free museum of Shanghai writing, in new and old buildings",
+  "photos": [],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20260903/aa40197ac022441887608d8bbd0b5613.html",
+   "https://www.news.cn/culture/20260828/08194d13d3024040aa5b86df381a8892/c.html",
+   "https://www.openstreetmap.org/way/1482845685"
+  ],
+  "missing": [
+   "photos: none found with a free licence (opened Aug 2026)",
+   "nearest_station: no source found",
+   "booking: not mentioned in sources"
+  ]
+ },
+ {
+  "id": "sh240-places-035",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-places-095"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Natural History Museum",
+  "why": "Dinosaurs in a spiral building in the sculpture park. / In the old racecourse clubhouse.",
+  "tip": "",
+  "name_local": "上海自然博物馆",
+  "status": "open",
+  "status_note": "Since 3 Mar 2026 the weekly closing day is Tuesday, not Monday. You can go Mon 21 Jun, Wed-Fri; avoid Tue 22. Saturdays open to 20:00.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Natural History Museum, 510 West Beijing Road (Jing'an Sculpture Park), Jing'an",
+   "address_local": "上海市静安区北京西路510号 上海自然博物馆",
+   "lat": 31.2369,
+   "lng": 121.4577,
+   "datum": "WGS-84",
+   "nearest_station": "Shanghai Natural History Museum (Line 13)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2369,121.4577",
+   "amap_url": "https://uri.amap.com/marker?position=121.462272,31.235001&name=Shanghai%20Natural%20History%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.thepaper.cn/newsDetail_forward_32574698"
+  },
+  "price": {
+   "min": 30,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "4",
+   "cop_approx": "15,700",
+   "fx_date": "2026-12-16",
+   "covers": "general admission; children under 1.3 m and over-70s free; special exhibitions extra",
+   "source_url": "https://www.eastchinatrip.com/shanghai-natural-history-museum-guide/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Wed-Mon 09:00-17:00 (Sat and holidays to 20:00); closed Tue",
+  "closed_days": [
+   "Tue"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Real-name tickets on the Shanghai Science & Technology Museum WeChat mini-program; bring your passport; sales open 7 days ahead",
+   "opens_days_before": 7,
+   "book_by": "2027-06-20"
+  },
+  "zone": "Jing'an Sculpture Park",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Dinosaurs and a spiral-shaped museum in a sculpture park",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Shanghai_Natural_History_Museum_%28New%29_01.JPG/1280px-Shanghai_Natural_History_Museum_%28New%29_01.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Natural_History_Museum_%28New%29_01.JPG",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shanghai Natural History Museum building",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Shanghai_Natural_History_Museum_%28New%29_04.JPG/1280px-Shanghai_Natural_History_Museum_%28New%29_04.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Natural_History_Museum_%28New%29_04.JPG",
+    "author": "SSYoung",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shanghai Natural History Museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/%E4%B8%8A%E6%B5%B7%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86%E7%9A%84%E9%B8%AD%E5%98%B4%E5%85%BD%E6%A0%87%E6%9C%AC.jpg/1280px-%E4%B8%8A%E6%B5%B7%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86%E7%9A%84%E9%B8%AD%E5%98%B4%E5%85%BD%E6%A0%87%E6%9C%AC.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86%E7%9A%84%E9%B8%AD%E5%98%B4%E5%85%BD%E6%A0%87%E6%9C%AC.jpg",
+    "author": "向史公哲曰",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Platypus specimen in the museum",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.thepaper.cn/newsDetail_forward_32574698",
+   "https://www.eastchinatrip.com/shanghai-natural-history-museum-guide/",
+   "https://www.openstreetmap.org/way/425762388"
+  ],
+  "missing": [
+   "price: 2025 third-party guides; official 2026 price not seen",
+   "book_by assumes the 7-day sales window reported for the Science & Technology Museum group; first possible day is Mon 21 Jun",
+   "catalogue entry pointed to the Shanghai History Museum; ignored",
+   "station line from general knowledge"
+  ]
+ },
+ {
+  "id": "sh240-places-036",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Science & Technology Museum",
+  "why": "Reopened in 2026 after a three-year renovation.",
+  "tip": "",
+  "name_local": "上海科技馆",
+  "status": "open",
+  "status_note": "Reopened Feb 2026 after nearly three years of renovation. Open Tue-Sun, so Monday closed: go Tue 22 to Fri 25 Jun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Science and Technology Museum, 2000 Century Avenue, Pudong",
+   "address_local": "上海市浦东新区世纪大道2000号 上海科技馆",
+   "lat": 31.2206,
+   "lng": 121.5367,
+   "datum": "WGS-84",
+   "nearest_station": "Science & Technology Museum (Line 2)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2206,121.5367",
+   "amap_url": "https://uri.amap.com/marker?position=121.541005,31.218473&name=Shanghai%20Science%20%26%20Technology%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.smartshanghai.com/articles/arts-and-stage/reopened-shanghai-science-and-technology-museum-and-here-s-what-you-need-to-know"
+  },
+  "price": {
+   "min": 45,
+   "max": 45,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "7",
+   "cop_approx": "23,600",
+   "fx_date": "2026-12-16",
+   "covers": "entry; students 22 CNY; some areas (Mini World, theatres) need separate reservations or tickets",
+   "source_url": "https://www.smartshanghai.com/articles/arts-and-stage/reopened-shanghai-science-and-technology-museum-and-here-s-what-you-need-to-know",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:00-17:00",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Real-name tickets on WeChat official account 'Shanghai Science and Technology Museum' (sstm01); bring your passport; book up to a week ahead",
+   "opens_days_before": 7,
+   "book_by": "2027-06-21"
+  },
+  "zone": "Lujiazui / Century Park",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 180,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Big science museum, reopened in 2026 after a full renovation",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/5294/5556017362_777e1f3b6e_b.jpg",
+    "source_page": "https://www.flickr.com/photos/28477708@N04/5556017362",
+    "author": "gstrosaker",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Entrance of the museum (before the renovation)",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/20090829_Robot_in_Shanghai_Science_and_Technology_Museum_3985.jpg/1280px-20090829_Robot_in_Shanghai_Science_and_Technology_Museum_3985.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20090829_Robot_in_Shanghai_Science_and_Technology_Museum_3985.jpg",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Robot exhibit (2009, before the renovation)",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/5299/5555432933_02bfb0fd1a_b.jpg",
+    "source_page": "https://www.flickr.com/photos/28477708@N04/5555432933",
+    "author": "gstrosaker",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Museum plaza (before the renovation)",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.smartshanghai.com/articles/arts-and-stage/reopened-shanghai-science-and-technology-museum-and-here-s-what-you-need-to-know",
+   "https://www.thepaper.cn/newsDetail_forward_32574698",
+   "https://www.openstreetmap.org/way/43927496"
+  ],
+  "missing": [
+   "Monday closure is implied by the 'Tue-Sun' wording in a Feb 2026 news report, not stated outright",
+   "photos predate the 2026 renovation",
+   "station line from general knowledge"
+  ]
+ },
+ {
+  "id": "sh240-places-037",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "only-shanghai-30"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Astronomy Museum",
+  "why": "A huge planetarium museum in Lingang; half a day’s trip. / Billed as the world's largest planetarium by building scale, with meteorites and dome shows",
+  "tip": "~30 RMB; book via WeChat mini-program with passport; closed Mondays",
+  "name_local": "上海天文馆",
+  "status": "open",
+  "status_note": "Closed Mondays except holidays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun. A long metro ride from the centre.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Astronomy Museum, 380 Lingang Avenue, Pudong (Lingang)",
+   "address_local": "上海市浦东新区临港大道380号 上海天文馆",
+   "lat": 30.9151,
+   "lng": 121.9226,
+   "datum": "WGS-84",
+   "nearest_station": "Dishui Lake (Line 16), then a short walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.9151,121.9226",
+   "amap_url": "https://uri.amap.com/marker?position=121.926684,30.912737&name=Shanghai%20Astronomy%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://www.meet-in-shanghai.net/en/museums/shanghai-astronomy-museum-branch-of-shanghai-science-and-technology-museum-907177/"
+  },
+  "price": {
+   "min": 30,
+   "max": 30,
+   "currency": "CNY",
+   "unit": "adult ticket",
+   "usd_approx": "4",
+   "cop_approx": "15,700",
+   "fx_date": "2026-12-16",
+   "covers": "general admission; students 15 CNY; dome-theatre shows need separate reservations",
+   "source_url": "https://www.meet-in-shanghai.net/en/museums/shanghai-astronomy-museum-branch-of-shanghai-science-and-technology-museum-907177/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 09:30-17:00 (closing moved from 16:00 to 17:00 on 8 Oct 2025; Sat to 20:00)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Real-name tickets on the Shanghai Science & Technology Museum / Natural History Museum / Astronomy Museum WeChat mini-program; bring your passport; sales open 7 days ahead",
+   "opens_days_before": 7,
+   "book_by": "2027-06-21"
+  },
+  "zone": "Lingang / Dishui Lake",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 240,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "day-trip",
+  "uniqueness": 5,
+  "one_liner": "Huge planetarium museum on Dishui Lake, a half-day trip",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Shanghai_Astronomy_Museum_2.jpg/1280px-Shanghai_Astronomy_Museum_2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Astronomy_Museum_2.jpg",
+    "author": "钉钉",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Shanghai Astronomy Museum",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Meteorites_exhibited_in_Shanghai_Astronomy_Museum.jpg/1280px-Meteorites_exhibited_in_Shanghai_Astronomy_Museum.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Meteorites_exhibited_in_Shanghai_Astronomy_Museum.jpg",
+    "author": "钉钉",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Meteorites on show",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Saturn_Model_in_Shanghai_Astronomy_Museum.jpg/1280px-Saturn_Model_in_Shanghai_Astronomy_Museum.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Saturn_Model_in_Shanghai_Astronomy_Museum.jpg",
+    "author": "钉钉",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Saturn model",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.meet-in-shanghai.net/en/museums/shanghai-astronomy-museum-branch-of-shanghai-science-and-technology-museum-907177/",
+   "https://www.thepaper.cn/newsDetail_forward_32574698",
+   "https://www.openstreetmap.org/way/610744664"
+  ],
+  "missing": [
+   "opening time 09:30 from one listing; another says 09:00",
+   "station: Line 16 per a China Daily summary, exact stop and exit not confirmed",
+   "travel time from the centre not sourced"
+  ]
+ },
+ {
+  "id": "sh240-places-038",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-24"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "China Art Museum",
+  "why": "The red Expo 2010 China Pavilion. / The red “crown” against the evening sky.",
+  "tip": "",
+  "name_local": "中华艺术宫",
+  "status": "open",
+  "status_note": "Closed Mondays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "China Art Museum (former China Pavilion), 205 Shangnan Road, Pudong",
+   "address_local": "上海市浦东新区上南路205号 中华艺术宫",
+   "lat": 31.1865,
+   "lng": 121.4899,
+   "datum": "WGS-84",
+   "nearest_station": "China Art Museum (Line 8), exit 3",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.1865,121.4899",
+   "amap_url": "https://uri.amap.com/marker?position=121.494364,31.184490&name=China%20Art%20Museum&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241018/dfda779aa5f644f48f99e89ffb745703.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "permanent exhibition",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free permanent collection; special exhibitions about 20 CNY at the door (travel site)",
+   "source_url": "https://govt.chinadaily.com.cn/s/201712/05/WS5b78449b498e855160e8ce35/china-art-museum.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 10:00-18:00, last entry 17:00 (one listing says 09:00-17:00)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "Sources disagree: a Chinese listing points to WeChat reservation 'China Art Museum', an English one says none needed; bring passport",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Expo Park / Pudong",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "The red Expo 2010 China Pavilion, now a big art museum",
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/8058/8270040910_d06547dd51_b.jpg",
+    "source_page": "https://www.flickr.com/photos/75816597@N07/8270040910",
+    "author": "Ningbo Ningbo",
+    "licence": "CC BY 2.0",
+    "caption": "China Art Museum, the former China Pavilion",
+    "view": "main",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/China_Art_Museum%2C_Shanghai_interior.jpg/1280px-China_Art_Museum%2C_Shanghai_interior.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:China_Art_Museum%2C_Shanghai_interior.jpg",
+    "author": "DavidXiaoDaShan",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Interior of the China Art Museum",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/4150/4991646158_b60aa84e09_b.jpg",
+    "source_page": "https://www.flickr.com/photos/59328895@N00/4991646158",
+    "author": "George Lu",
+    "licence": "CC BY 2.0",
+    "caption": "The China Pavilion at Expo 2010",
+    "view": "detail",
+    "width": 1024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241018/dfda779aa5f644f48f99e89ffb745703.html",
+   "https://govt.chinadaily.com.cn/s/201712/05/WS5b78449b498e855160e8ce35/china-art-museum.html",
+   "https://www.openstreetmap.org/way/206382288"
+  ],
+  "missing": [
+   "hours: sources differ (10:00-18:00 vs 09:00-17:00); the China Daily page is from 2017",
+   "booking: sources disagree",
+   "special exhibition price is from a travel site, not the museum"
+  ]
+ },
+ {
+  "id": "sh240-places-039",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Power Station of Art",
+  "why": "Contemporary art in a former power plant.",
+  "tip": "",
+  "name_local": "上海当代艺术博物馆 (PSA)",
+  "status": "open",
+  "status_note": "Closed Mondays except holidays: you arrive Mon 21 Jun, so go Tue 22 to Fri 25 Jun.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Power Station of Art, 678 Miaojiang Road (also 200 Huayuangang Road), Huangpu",
+   "address_local": "上海市黄浦区苗江路678号 (花园港路200号) 上海当代艺术博物馆",
+   "lat": 31.2031,
+   "lng": 121.4939,
+   "datum": "WGS-84",
+   "nearest_station": "South Xizang Road (Lines 4, 8), exit 2, about 15 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.2031,121.4939",
+   "amap_url": "https://uri.amap.com/marker?position=121.498351,31.201087&name=Power%20Station%20of%20Art&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/f3f7d8b68813419ba06863142ffb6bf9.html"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "general admission",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "free entry to the building; special exhibitions are paid (one 2026 biennale ticket was 60 CNY)",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/f3f7d8b68813419ba06863142ffb6bf9.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 11:00-19:00, last entry 18:00",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "Free entry; special exhibitions are ticketed through the museum's WeChat",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Huangpu riverside / former Expo site",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Contemporary art inside a former power plant with a tall chimney",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Power_Station_of_Art%2C_Shanghai%2C_China_%28Unsplash%29.jpg/1280px-Power_Station_of_Art%2C_Shanghai%2C_China_%28Unsplash%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Power_Station_of_Art%2C_Shanghai%2C_China_%28Unsplash%29.jpg",
+    "author": "Jingyi Wang jingyi",
+    "licence": "CC0 1.0",
+    "caption": "Power Station of Art",
+    "view": "main",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Interior_of_Power_Station_of_Art.jpg/1280px-Interior_of_Power_Station_of_Art.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Interior_of_Power_Station_of_Art.jpg",
+    "author": "Iswzo",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Inside the Power Station of Art",
+    "view": "inside",
+    "width": 1280,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/The_chimney_of_the_Power_Station_of_Art.jpg/1280px-The_chimney_of_the_Power_Station_of_Art.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:The_chimney_of_the_Power_Station_of_Art.jpg",
+    "author": "Wyanhache",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The chimney",
+    "view": "detail",
+    "width": 1280,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/f3f7d8b68813419ba06863142ffb6bf9.html",
+   "https://www.smartshanghai.com/venue/7871/shanghai_contemporary_art_museum",
+   "https://www.openstreetmap.org/way/298132744"
+  ],
+  "missing": [
+   "the special-exhibition programme for June 2027 is unknown",
+   "catalogue point (31.2027, 121.4947) was about 0.1 km off; OSM point used"
+  ]
+ }
+]

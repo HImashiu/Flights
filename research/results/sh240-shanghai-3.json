@@ -1,0 +1,1715 @@
+[
+ {
+  "id": "sh240-places-040",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-places-042"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Long Museum West Bund",
+  "name_local": "龙美术馆(西岸馆)",
+  "why": "A private art museum built around an old coal hopper. / Runs a long partnership with the Centre Pompidou.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Closed Mondays (Mon 21 Jun is shut); Tue-Fri 22-25 Jun are fine. Hours and prices vary by exhibition. The catalogue hint (West Bund Museum) is a different museum.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "3398 Longteng Avenue, Xuhui District, Shanghai",
+   "address_local": "上海市徐汇区龙腾大道3398号",
+   "lat": 31.185916,
+   "lng": 121.460193,
+   "datum": "WGS-84",
+   "nearest_station": "Yunjin Road (Line 11), about 10 min walk (exit not verified)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.185916,121.460193",
+   "amap_url": "https://uri.amap.com/marker?position=121.464754,31.183987&name=3398%20Longteng%20Avenue&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/node/3126004579"
+  },
+  "price": null,
+  "hours": "Tue-Sun about 10:00-18:00 (last ticket ~17:00); Fri-Sun open to 21:00 in summer 2026",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "walk-in accepted per a 2026 guide; official WeChat mini-program also sells tickets",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "West Bund / Xuhui",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Private art museum with a concrete coal-hopper wall by the river",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/20251129_Long_Museum_West_Bund.jpg/1280px-20251129_Long_Museum_West_Bund.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20251129_Long_Museum_West_Bund.jpg",
+    "author": "Supanut Arunoprayote",
+    "licence": "CC BY 4.0",
+    "caption": "Long Museum West Bund, exterior",
+    "view": "main",
+    "width": 6466,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/CONTINUOUS_2012_Coll._Long_Museum_West_Bund_-_Shanghai_-_China_WEB.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CONTINUOUS_2012_Coll._Long_Museum_West_Bund_-_Shanghai_-_China_WEB.jpg",
+    "author": "Bert van Loo",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Collection display inside the museum, 2012",
+    "view": "inside",
+    "width": 800,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/20251129_Long_Museum_West_Bund_%28II%29.jpg/1280px-20251129_Long_Museum_West_Bund_%28II%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20251129_Long_Museum_West_Bund_(II).jpg",
+    "author": "Supanut Arunoprayote",
+    "licence": "CC BY 4.0",
+    "caption": "The building from another angle",
+    "view": "detail",
+    "width": 6270,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-ArtExhibitions/20260724/707611bdee9046e9af73f0cc0d328e93.html",
+   "https://en.wikipedia.org/wiki/Long_Museum",
+   "https://www.openstreetmap.org/node/3126004579"
+  ],
+  "missing": [
+   "price: no official or dated source (secondary guides quote about 150-260 CNY, varies by exhibition)",
+   "hours: official regular hours not confirmed (guides conflict)",
+   "nearest_station exit"
+  ]
+ },
+ {
+  "id": "sh240-places-041",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Yuz Museum",
+  "name_local": "余德耀美术馆(蟠龙新馆)",
+  "why": "Big-name contemporary shows in an old aircraft hangar.",
+  "tip": "",
+  "status": "moved",
+  "status_note": "The West Bund hangar (35 Fenggu Road) closed in 2023; the museum now sits in Panlong Ancient Town, Qingpu, far west of the centre. Closed Mondays; Tue-Fri fine. The \"old aircraft hangar\" in the item text no longer applies.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 8, Lane 123, Panding Road, Panlong Ancient Town, Qingpu District, Shanghai",
+   "address_local": "上海市青浦区蟠鼎路123弄8号",
+   "lat": 31.1914,
+   "lng": 121.273079,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.1914,121.273079",
+   "amap_url": "https://uri.amap.com/marker?position=121.277516,31.189369&name=No.%208&coordinate=gaode&callnative=1",
+   "source_url": "https://www.shio.gov.cn/TrueCMS/shxwbgs/voices/content/20240118001123748.htm"
+  },
+  "price": null,
+  "hours": "11:00-19:00 (2024 report)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "unknown; check the museum WeChat account",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Qingpu / Panlong Ancient Town",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 90,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Moved 2023 to a Jiangnan-style building in Panlong, far from the city",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Yuz_Museum_appearance%2C_shot_in_August_2017_in_Shanghai.jpg/1280px-Yuz_Museum_appearance%2C_shot_in_August_2017_in_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Yuz_Museum_appearance,_shot_in_August_2017_in_Shanghai.jpg",
+    "author": "Ciikoa",
+    "licence": "CC BY-SA 4.0",
+    "caption": "FORMER West Bund building (closed 2023), August 2017",
+    "view": "main",
+    "width": 2448,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Image_about_Will-We_Must_in_Yuz_museum.jpg/1280px-Image_about_Will-We_Must_in_Yuz_museum.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Image_about_Will-We_Must_in_Yuz_museum.jpg",
+    "author": "Ciikoa",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Exhibit at the FORMER West Bund venue, 2017",
+    "view": "inside",
+    "width": 2448,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.shio.gov.cn/TrueCMS/shxwbgs/voices/content/20240118001123748.htm",
+   "https://en.wikipedia.org/wiki/Yuz_Museum_Shanghai",
+   "https://www.openstreetmap.org/way/1447170303"
+  ],
+  "missing": [
+   "price: no official or recent source",
+   "photos: none found of the new Panlong building; the two shown are of the closed West Bund venue",
+   "nearest_station",
+   "booking rules",
+   "2026 hours not re-confirmed (2024 source)"
+  ]
+ },
+ {
+  "id": "sh240-places-043",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Museum of Art Pudong (MAP)",
+  "name_local": "浦东美术馆",
+  "why": "A Jean Nouvel museum facing the Bund.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Official Shanghai page says open daily 10:00-21:00; some guides say one weekday closure (Mon or Tue), so check before going. Fixed-date tickets.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 2777 Binjiang Avenue, Pudong New Area, Shanghai",
+   "address_local": "上海市浦东新区滨江大道2777号",
+   "lat": 31.240309,
+   "lng": 121.491972,
+   "datum": "WGS-84",
+   "nearest_station": "Lujiazui (Line 2), exit 2",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.240309,121.491972",
+   "amap_url": "https://uri.amap.com/marker?position=121.496433,31.238319&name=No.%202777%20Binjiang%20Avenue&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/d5a8dc18e1854e5ea373a192845889b6.html"
+  },
+  "price": {
+   "min": 100,
+   "max": 150,
+   "currency": "CNY",
+   "unit": "per adult, fixed-date ticket",
+   "usd_approx": "15–22",
+   "cop_approx": "52,500–78,700",
+   "fx_date": "2026-12-16",
+   "covers": "standard ticket: 100 weekdays, 150 weekends/holidays; after 17:00 80/120; special shows may differ",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/d5a8dc18e1854e5ea373a192845889b6.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 10:00-21:00, last entry 20:00",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "date-specific ticket by QR code / official WeChat mini-program",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Lujiazui riverfront",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Jean Nouvel museum on the Pudong riverfront facing the Bund",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/%E6%B5%A6%E4%B8%9C%E7%BE%8E%E6%9C%AF%E9%A6%86.jpg/1280px-%E6%B5%A6%E4%B8%9C%E7%BE%8E%E6%9C%AF%E9%A6%86.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%B5%A6%E4%B8%9C%E7%BE%8E%E6%9C%AF%E9%A6%86.jpg",
+    "author": "Lt2818",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Museum seen from the Oriental Pearl Tower",
+    "view": "main",
+    "width": 9504,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Rooftop_Museum_of_Art_Pudong.jpg/1280px-Rooftop_Museum_of_Art_Pudong.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rooftop_Museum_of_Art_Pudong.jpg",
+    "author": "Simon Wade",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Rooftop terrace overlooking the Bund and Lujiazui",
+    "view": "inside",
+    "width": 3024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Museum_of_Art_Pudong_from_the_Bund.jpg/1280px-Museum_of_Art_Pudong_from_the_Bund.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Museum_of_Art_Pudong_from_the_Bund.jpg",
+    "author": "Simon Wade",
+    "licence": "CC BY-SA 4.0",
+    "caption": "View across the river from the Bund",
+    "view": "detail",
+    "width": 4032,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20231229/d5a8dc18e1854e5ea373a192845889b6.html",
+   "https://www.openstreetmap.org/way/803292747",
+   "https://museumofartpd.org.cn/en/index"
+  ],
+  "missing": [
+   "closed day: sources conflict",
+   "booking lead time",
+   "Jean Nouvel attribution not confirmed by the pages read (comes from the item text)"
+  ]
+ },
+ {
+  "id": "sh240-places-044",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Rockbund Art Museum",
+  "name_local": "上海外滩美术馆",
+  "why": "Contemporary art in an Art Deco building behind the Bund.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Open Wed-Sun 11:00-18:00; Tuesday is members only; closed Mon. Group can go Wed 23, Thu 24 or Fri 25 Jun (not Mon 21 or Tue 22). Free since May 2025 with timed online entry.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "20 Huqiu Road, Huangpu District, Shanghai",
+   "address_local": "上海市黄浦区虎丘路20号",
+   "lat": 31.243175,
+   "lng": 121.48302,
+   "datum": "WGS-84",
+   "nearest_station": "East Nanjing Road (Lines 2, 10), exit 6, about 10 min walk",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.243175,121.48302",
+   "amap_url": "https://uri.amap.com/marker?position=121.487513,31.241212&name=20%20Huqiu%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.rockbundartmuseum.org/visit"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "all exhibitions free since 2 May 2025; timed entry reserved online",
+   "source_url": "https://www.rockbundartmuseum.org/visit",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Wed-Sun 11:00-18:00 (last admission 17:30); Tue members only 12:00-18:00",
+  "closed_days": [
+   "Mon",
+   "Tue"
+  ],
+  "booking": {
+   "needed": true,
+   "how": "free timed-entry reservation online (policy changed in 2025; walk-in reported from June 2025, recheck)",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Bund / Yuanmingyuan Road",
+  "best_time": [
+   "morning",
+   "afternoon"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Free contemporary art in a 1930s Art Deco building behind the Bund",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Rockbund_Art_Museum%2C_Shanghai.JPG/1280px-Rockbund_Art_Museum%2C_Shanghai.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rockbund_Art_Museum,_Shanghai.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Facade of the museum",
+    "view": "main",
+    "width": 3216,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Inside_the_Rockbund_Art_Museum%2C_Shanghai.JPG/1280px-Inside_the_Rockbund_Art_Museum%2C_Shanghai.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Inside_the_Rockbund_Art_Museum,_Shanghai.JPG",
+    "author": "Jpbowen",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Inside the museum",
+    "view": "inside",
+    "width": 4288,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Moderne_Redigieren.jpg/1280px-Moderne_Redigieren.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moderne_Redigieren.jpg",
+    "author": "Andreas Mayer-Brennenstuhl",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Installation \"Moderne Redigieren\"",
+    "view": "detail",
+    "width": 1476,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.rockbundartmuseum.org/visit",
+   "https://english.shanghai.gov.cn/en-ArtExhibitions/20250507/235d2c8cf82243e6a1033f81fb4f7c73.html",
+   "https://www.openstreetmap.org/node/3750123105"
+  ],
+  "missing": [
+   "booking lead time"
+  ]
+ },
+ {
+  "id": "sh240-places-045",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "M50",
+  "name_local": "M50创意园",
+  "why": "A gallery district in old textile mills.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Most galleries close on Mondays (Mon 21 Jun mostly shut); Tue-Fri fine. Each gallery sets its own hours, usually 10:00-18:00.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "50 Moganshan Road, Putuo District, Shanghai",
+   "address_local": "上海市普陀区莫干山路50号",
+   "lat": 31.249426,
+   "lng": 121.444124,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.249426,121.444124",
+   "amap_url": "https://uri.amap.com/marker?position=121.448731,31.247561&name=50%20Moganshan%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/206601794"
+  },
+  "price": null,
+  "hours": "galleries usually 10:00-18:00, each sets its own",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": false,
+   "how": "walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Suzhou Creek / Putuo",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Old textile mills turned into galleries and studios",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/M50_Entrance.jpg/1280px-M50_Entrance.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:M50_Entrance.jpg",
+    "author": "Marshmack",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Entrance of 50 Moganshan Road",
+    "view": "main",
+    "width": 3456,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/M50_Art_District%2C_Moganshan_Road%2C_Shanghai%2C_China_%289740638092%29.jpg/1280px-M50_Art_District%2C_Moganshan_Road%2C_Shanghai%2C_China_%289740638092%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:M50_Art_District,_Moganshan_Road,_Shanghai,_China_(9740638092).jpg",
+    "author": "Fabio Achilli from Milano, Italy",
+    "licence": "CC BY 2.0",
+    "caption": "Inside the M50 compound",
+    "view": "inside",
+    "width": 4608,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/M50_Art_District%2C_Moganshan_Road%2C_Shanghai%2C_China_%289740638100%29.jpg/1280px-M50_Art_District%2C_Moganshan_Road%2C_Shanghai%2C_China_%289740638100%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:M50_Art_District,_Moganshan_Road,_Shanghai,_China_(9740638100).jpg",
+    "author": "Fabio Achilli from Milano, Italy",
+    "licence": "CC BY 2.0",
+    "caption": "Courtyard of M50",
+    "view": "detail",
+    "width": 4472,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://shanghaiatlas.pages.dev/articles/m50-art-district",
+   "https://www.lonelyplanet.com/pois/1242142",
+   "https://en.wikipedia.org/wiki/50_Moganshan_Road"
+  ],
+  "missing": [
+   "price: no source says entry is free",
+   "nearest_station",
+   "official hours page"
+  ]
+ },
+ {
+  "id": "sh240-places-046",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-10"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "1000 Trees",
+  "name_local": "天安千树",
+  "why": "Heatherwick’s terraced “hanging gardens” complex on Suzhou Creek. / The planted columns, best at dusk.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Open daily as a mall (about 10:00-22:00, shops vary). Rooftop terrace access unconfirmed for 2026; the planted columns are visible from outside.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "600 Moganshan Road, Putuo District, Shanghai",
+   "address_local": "上海市普陀区莫干山路600号",
+   "lat": 31.250871,
+   "lng": 121.440889,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.250871,121.440889",
+   "amap_url": "https://uri.amap.com/marker?position=121.445502,31.249012&name=600%20Moganshan%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1078943456"
+  },
+  "price": null,
+  "hours": "about 10:00-22:00 daily (shops set their own)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Suzhou Creek / Putuo",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "Heatherwick mall of planted columns on Suzhou Creek, next to M50",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/201806_1000_Trees_Heatherwick_Shanghai.jpg/1280px-201806_1000_Trees_Heatherwick_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:201806_1000_Trees_Heatherwick_Shanghai.jpg",
+    "author": "MNXANL",
+    "licence": "CC BY-SA 4.0",
+    "caption": "1000 Trees, June 2018",
+    "view": "main",
+    "width": 4912,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/1000_Trees_20251127_%28II%29.jpg/1280px-1000_Trees_20251127_%28II%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:1000_Trees_20251127_(II).jpg",
+    "author": "Supanut Arunoprayote",
+    "licence": "CC BY 4.0",
+    "caption": "View of the complex, November 2025",
+    "view": "inside",
+    "width": 6277,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/1000_Trees_20251127.jpg/1280px-1000_Trees_20251127.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:1000_Trees_20251127.jpg",
+    "author": "Supanut Arunoprayote",
+    "licence": "CC BY 4.0",
+    "caption": "The planted columns, November 2025",
+    "view": "detail",
+    "width": 4001,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelofchina.com/1000-trees-shanghai/",
+   "https://www.wikidata.org/wiki/Q116985598",
+   "https://www.openstreetmap.org/way/1078943456"
+  ],
+  "missing": [
+   "price (no admission info)",
+   "terrace access 2026",
+   "nearest_station",
+   "official hours",
+   "the \"inside\" photo is another view of the complex, not an interior"
+  ]
+ },
+ {
+  "id": "sh240-places-047",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Urban Planning Exhibition Center",
+  "name_local": "上海城市规划展示馆",
+  "why": "The city's planning museum. Its giant scale model was partly removed, so check what is on show.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Closed Wednesdays except national holidays, so the group cannot go Wed 23 Jun; Mon, Tue, Thu, Fri are fine. The giant city model was reported partly removed; the atrium still has a rotating Lujiazui model in older photos.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 100 Renmin Avenue (People's Avenue), Huangpu District, Shanghai",
+   "address_local": "上海市黄浦区人民大道100号",
+   "lat": 31.233371,
+   "lng": 121.470882,
+   "datum": "WGS-84",
+   "nearest_station": "People's Square (Lines 1, 2, 8)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.233371,121.470882",
+   "amap_url": "https://uri.amap.com/marker?position=121.475414,31.231438&name=No.%20100%20Renmin%20Avenue%20%28People%27s%20Avenue%29&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20240220/f15d15315c7c4d0083d76d821f3eaa17.html"
+  },
+  "price": null,
+  "hours": "09:00-17:00, last ticket 16:00",
+  "closed_days": [
+   "Wed"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "a 2022 report said free WeChat reservation up to 7 days ahead; recheck",
+   "opens_days_before": 7,
+   "book_by": null
+  },
+  "zone": "People's Square",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Shanghai planning museum; giant model partly removed",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Shanghai_Urban_Planning_Exhibition_Center_from_northeast.jpg/1280px-Shanghai_Urban_Planning_Exhibition_Center_from_northeast.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Urban_Planning_Exhibition_Center_from_northeast.jpg",
+    "author": "Daniel Case",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Exterior from the northeast",
+    "view": "main",
+    "width": 3980,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Atrium_of_Shanghai_Urban_Planning_Exhibition_Center.jpg/1280px-Atrium_of_Shanghai_Urban_Planning_Exhibition_Center.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Atrium_of_Shanghai_Urban_Planning_Exhibition_Center.jpg",
+    "author": "Daniel Case",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Atrium with a rotating model of Lujiazui",
+    "view": "inside",
+    "width": 3216,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Urban_planning_museum_Shanghai.jpg/1280px-Urban_planning_museum_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Urban_planning_museum_Shanghai.jpg",
+    "author": "Ekrem Canli",
+    "licence": "CC BY-SA 3.0",
+    "caption": "City model inside (older photo, before part was removed)",
+    "view": "detail",
+    "width": 3888,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-MuseumsGalleries/20240220/f15d15315c7c4d0083d76d821f3eaa17.html",
+   "https://en.wikivoyage.org/wiki/Shanghai/Huangpu",
+   "https://www.openstreetmap.org/way/39763847"
+  ],
+  "missing": [
+   "price: conflicting (Wikivoyage 30 CNY adult / 15 student; a 2022 report said free with reservation)",
+   "2026 hours not re-confirmed (2024 source)"
+  ]
+ },
+ {
+  "id": "sh240-places-048",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Fosun Foundation",
+  "name_local": "复星艺术中心",
+  "why": "A gallery with a moving curtain façade near the Bund.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Tue-Sun 11:00-19:00 (2026 listing), closed Mondays: Mon 21 Jun shut, Tue-Fri fine. Show and price change with each exhibition.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "600 East Zhongshan No. 2 Road, Huangpu District, Shanghai",
+   "address_local": "上海市黄浦区中山东二路600号",
+   "lat": 31.228881,
+   "lng": 121.493579,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.228881,121.493579",
+   "amap_url": "https://uri.amap.com/marker?position=121.498033,31.226881&name=600%20East%20Zhongshan%20No.%202%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/5202147"
+  },
+  "price": {
+   "min": 48,
+   "max": 78,
+   "currency": "CNY",
+   "unit": "per ticket, summer 2026 exhibition",
+   "usd_approx": "7–12",
+   "cop_approx": "25,200–40,900",
+   "fx_date": "2026-12-16",
+   "covers": "early-bird 48, regular 78 for the July-Aug 2026 show; later shows will differ",
+   "source_url": "https://www.247tickets.com/t/design-real-world",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "Tue-Sun 11:00-19:00, last entry 18:30 (2026 listing)",
+  "closed_days": [
+   "Mon"
+  ],
+  "booking": {
+   "needed": null,
+   "how": "tickets via official WeChat / resellers",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Bund Finance Center",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Gallery in the Bund Finance Center with a moving curtain facade",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Fundaci%C3%B3n_Fosun_en_Shangh%C3%A1i.jpg/1280px-Fundaci%C3%B3n_Fosun_en_Shangh%C3%A1i.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fundaci%C3%B3n_Fosun_en_Shangh%C3%A1i.jpg",
+    "author": "Agomga14",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fosun Foundation building",
+    "view": "main",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Fosun_Art_Center_2.jpg/1280px-Fosun_Art_Center_2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fosun_Art_Center_2.jpg",
+    "author": "钉钉",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fosun Art Center",
+    "view": "detail",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/The_Bund_Finance_Center_in_Shanghai.jpg/1280px-The_Bund_Finance_Center_in_Shanghai.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:The_Bund_Finance_Center_in_Shanghai.jpg",
+    "author": "GillyBerlin",
+    "licence": "CC BY 2.0",
+    "caption": "Bund Finance Center, home of the Fosun Foundation",
+    "view": "inside",
+    "width": 5212,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.247tickets.com/t/design-real-world",
+   "https://english.shanghai.gov.cn/en-ArtExhibitions/20260724/707611bdee9046e9af73f0cc0d328e93.html",
+   "https://www.openstreetmap.org/way/5202147"
+  ],
+  "missing": [
+   "nearest_station",
+   "price for the June 2027 show (unknown)",
+   "no photo of the moving curtain; the \"inside\" photo shows the Bund Finance Center, not the gallery interior"
+  ]
+ },
+ {
+  "id": "sh240-places-049",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-09"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "1933 Laoyangfang",
+  "name_local": "1933老场坊",
+  "why": "A former slaughterhouse full of concrete ramps. / Concrete stairs and bridges, Escher-style.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Open daily; walking the building is free. Shops and restaurants keep their own hours (about 10:00-22:00).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "611 Liyang Road, Hongkou District, Shanghai",
+   "address_local": "上海市虹口区溧阳路611号",
+   "lat": 31.256466,
+   "lng": 121.487161,
+   "datum": "WGS-84",
+   "nearest_station": "Hailun Road (Lines 4, 10), exit 3, about 650 m",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.256466,121.487161",
+   "amap_url": "https://uri.amap.com/marker?position=121.49164,31.254497&name=611%20Liyang%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/1933-old-millfun.htm"
+  },
+  "price": {
+   "min": 0,
+   "max": 0,
+   "currency": "CNY",
+   "unit": "per person",
+   "usd_approx": "0",
+   "cop_approx": "0",
+   "fx_date": "2026-12-16",
+   "covers": "walking the building is free; events inside may charge",
+   "source_url": "https://www.travelchinaguide.com/attraction/shanghai/1933-old-millfun.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "building roughly 09:00-22:00 (sources differ); shops about 10:00-22:00",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk in",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Hongkou / North Bund",
+  "best_time": [
+   "afternoon",
+   "evening"
+  ],
+  "duration_min": 75,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "photo",
+  "uniqueness": 4,
+  "one_liner": "1933 slaughterhouse with concrete bridges and spiral stairs",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/1933_Old_Millfun_20251127.jpg/1280px-1933_Old_Millfun_20251127.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:1933_Old_Millfun_20251127.jpg",
+    "author": "Supanut Arunoprayote",
+    "licence": "CC BY 4.0",
+    "caption": "1933 Old Millfun, November 2025",
+    "view": "main",
+    "width": 6633,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Staircases_and_walkways_at_1933_Old_Millfun.jpg/1280px-Staircases_and_walkways_at_1933_Old_Millfun.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Staircases_and_walkways_at_1933_Old_Millfun.jpg",
+    "author": "Lloyd Tudor",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Staircases and walkways inside",
+    "view": "inside",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_03.jpg/1280px-2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_03.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_1933_Old_Millfun_(Old_Slaughterhouse)_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_03.jpg",
+    "author": "Chainwit.",
+    "licence": "CC BY 4.0",
+    "caption": "At night, April 2024",
+    "view": "detail",
+    "width": 3024,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.travelchinaguide.com/attraction/shanghai/1933-old-millfun.htm",
+   "https://us.trip.com/moments/poi-1933-old-millfun-87849",
+   "https://www.openstreetmap.org/node/5410190721"
+  ],
+  "missing": [
+   "coordinate is the OSM point for the 611 Liyang Road address (good to about 50 m)",
+   "hours: sources conflict"
+  ]
+ },
+ {
+  "id": "sh240-places-050",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-20"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Library East",
+  "name_local": "上海图书馆东馆",
+  "why": "A striking new library by Century Park. / Glass, light and stacked shelves.",
+  "tip": "",
+  "status": "open",
+  "status_note": "In test operation since 2022; hours, reservation rules and closed day not confirmed (one reading room is closed Mondays and needs a WeChat reservation). The catalogue hint (Shanghai Museum East) is a different building.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 300 Yingchun Road, Pudong New Area, Shanghai",
+   "address_local": "上海市浦东新区迎春路300号",
+   "lat": 31.22213,
+   "lng": 121.542632,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.22213,121.542632",
+   "amap_url": "https://uri.amap.com/marker?position=121.54692,31.21999&name=No.%20300%20Yingchun%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/8d396938a6ab43ac87fc29e7288aa393.html"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "check the Shanghai Library WeChat account for entry and reading-room reservations",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Century Park / Huamu",
+  "best_time": [
+   "afternoon"
+  ],
+  "duration_min": 60,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 3,
+  "one_liner": "Largest single-building library in China, by Century Park",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Shanghai_Library_East-Exterior_East-20250506.jpg/1280px-Shanghai_Library_East-Exterior_East-20250506.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Library_East-Exterior_East-20250506.jpg",
+    "author": "纳瓦拉的亨利",
+    "licence": "CC BY-SA 4.0",
+    "caption": "East exterior of the Shanghai Library East Hall",
+    "view": "main",
+    "width": 4096,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/8d396938a6ab43ac87fc29e7288aa393.html",
+   "https://www.meet-in-shanghai.net/en/news/shanghai-library-opens-unique-reading-room-for-teens-646352/",
+   "https://www.openstreetmap.org/way/1221220076"
+  ],
+  "missing": [
+   "hours and closed days",
+   "entry rules",
+   "nearest_station",
+   "photos: only one found (no interior)",
+   "price (public library, no source on fees)"
+  ]
+ },
+ {
+  "id": "sh240-places-051",
+  "lists": [
+   "sh240"
+  ],
+  "also": [
+   "sh240-photo-25",
+   "sh240-tours-07"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Grand Opera House",
+  "name_local": "上海大歌剧院",
+  "why": "Snøhetta’s spiral-roofed opera house; opened Oct 2026. / Walk up the spiral roof; opened Oct 2026. / Opera and ballet in the new house.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Opened October 2026 (about 17 Oct per Designboom). The spiral roof is described as a public staircase and viewing platform; its hours and any fee were not found.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shibo Avenue, Expo Culture Park, Pudong New Area, Shanghai",
+   "address_local": "上海市浦东新区世博大道(世博文化公园)",
+   "lat": 31.180607,
+   "lng": 121.466378,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.180607,121.466378",
+   "amap_url": "https://uri.amap.com/marker?position=121.47092,31.17866&name=Shibo%20Avenue&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1316877742"
+  },
+  "price": null,
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "performance tickets on sale (inaugural season to 20 Feb 2027); roof access rules unknown",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Expo Culture Park / Huangpu River",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 90,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "sight",
+  "uniqueness": 4,
+  "one_liner": "Snohetta opera house with a public spiral roof, opened Oct 2026",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Shanghai_Grand_Opera_House.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Grand_Opera_House.jpg",
+    "author": "Jordiventura96",
+    "licence": "CC BY 4.0",
+    "caption": "Shanghai Grand Opera House",
+    "view": "main",
+    "width": 900,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.designboom.com/architecture/snohetta-shanghai-grand-opera-house-spiraling-staircase-public-rooftop/",
+   "https://www.snohetta.com/projects/shanghai-grand-opera-house",
+   "https://english.shanghai.gov.cn/en-CulturalPerformances/20260728/11d4152ea8e54706912d28b20a34a8f3.html",
+   "https://www.openstreetmap.org/way/1316877742"
+  ],
+  "missing": [
+   "hours, price and roof access rules",
+   "nearest_station",
+   "photos: only one (Commons has little of the new building; 900 px wide, exact content not checked)",
+   "address in Chinese approximate (no street number found)",
+   "catalogue hint was the People's Square Grand Theatre, a different building"
+  ]
+ },
+ {
+  "id": "sh240-places-052",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Grand Theatre",
+  "name_local": "上海大剧院",
+  "why": "The classic People’s Square venue.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Performance venue; open on show days (check the programme). Backstage tours are not confirmed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 300 Renmin Avenue (also listed as 300 North Huangpi Road), Huangpu District, Shanghai",
+   "address_local": "上海市黄浦区人民大道300号",
+   "lat": 31.231494,
+   "lng": 121.467311,
+   "datum": "WGS-84",
+   "nearest_station": "People's Square (Lines 1, 2, 8)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.231494,121.467311",
+   "amap_url": "https://uri.amap.com/marker?position=121.471854,31.229569&name=No.%20300%20Renmin%20Avenue%20%28also%20listed%20as%20300%20North%20Huangpi%20Road%29&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/39763758"
+  },
+  "price": null,
+  "hours": "performances only; box office hours not confirmed",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "buy show tickets via the Shanghai Grand Theatre official WeChat/website",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "People's Square",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "People's Square's curved-roof 1998 theatre, best seen at night",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Shanghaigrandtheatre.jpg/1280px-Shanghaigrandtheatre.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghaigrandtheatre.jpg",
+    "author": "Coolcaesar",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Exterior of the Shanghai Grand Theatre",
+    "view": "main",
+    "width": 5184,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Shanghai_Grand_Theatre%2C_May_28%2C_2023.jpg/1280px-Shanghai_Grand_Theatre%2C_May_28%2C_2023.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Grand_Theatre,_May_28,_2023.jpg",
+    "author": "xiquinhosilva",
+    "licence": "CC BY 4.0",
+    "caption": "Shanghai Grand Theatre, 28 May 2023",
+    "view": "inside",
+    "width": 2560,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Shanghai_Grand_Theater_at_Night.jpg/1280px-Shanghai_Grand_Theater_at_Night.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Grand_Theater_at_Night.jpg",
+    "author": "Dargasea",
+    "licence": "CC BY-SA 4.0",
+    "caption": "At night, Renmin Avenue entrance",
+    "view": "detail",
+    "width": 6000,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-Theaters/20231227/d5ecad8071fe468d86d7776a0b784de3.html",
+   "https://en.wikipedia.org/wiki/Shanghai_Grand_Theatre",
+   "https://www.openstreetmap.org/way/39763758"
+  ],
+  "missing": [
+   "price (depends on show)",
+   "box office hours",
+   "the \"inside\" photo: whether it shows the interior was not checked",
+   "1998 opening year from general knowledge, not a fetched source"
+  ]
+ },
+ {
+  "id": "sh240-places-053",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Symphony Hall",
+  "name_local": "上海交响乐团音乐厅",
+  "why": "The orchestra’s acoustic gem.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Concert venue; open on performance days. Not the Shanghai Concert Hall at 523 East Yan'an Road.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 1380 Middle Fuxing Road, Xuhui District, Shanghai",
+   "address_local": "上海市徐汇区复兴中路1380号",
+   "lat": 31.213391,
+   "lng": 121.447103,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.213391,121.447103",
+   "amap_url": "https://uri.amap.com/marker?position=121.4517,31.211504&name=No.%201380%20Middle%20Fuxing%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/430115768"
+  },
+  "price": {
+   "min": 80,
+   "max": 480,
+   "currency": "CNY",
+   "unit": "per ticket, typical symphony/classical concert",
+   "usd_approx": "12–72",
+   "cop_approx": "42,000–252,000",
+   "fx_date": "2026-12-16",
+   "covers": "depends on the concert; the New Year concert reached 1,580",
+   "source_url": "https://english.shanghai.gov.cn/en-Theaters/20231207/8ad4b1623f6b4db3bec4e941cffbcf28.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "performances only; box office hours not confirmed",
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "tickets via the hall website, Shanghai Symphony Orchestra WeChat or authorised sellers",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Former French Concession / Hunan Road",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 120,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "Home hall of the Shanghai Symphony Orchestra, on Fuxing Road",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Shanghai_Symphony_Hall_%2820191021080658%29.jpg/1280px-Shanghai_Symphony_Hall_%2820191021080658%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Symphony_Hall_(20191021080658).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Exterior, October 2019",
+    "view": "main",
+    "width": 3996,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Concert_hall_of_Shanghai_Symphony_Hall_%2820180101195858%29.jpg/1280px-Concert_hall_of_Shanghai_Symphony_Hall_%2820180101195858%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Concert_hall_of_Shanghai_Symphony_Hall_(20180101195858).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "The concert hall",
+    "view": "inside",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Concert_hall_entrance_of_Shanghai_Symphony_Hall_%2820170908194355%29.jpg/1280px-Concert_hall_entrance_of_Shanghai_Symphony_Hall_%2820170908194355%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Concert_hall_entrance_of_Shanghai_Symphony_Hall_(20170908194355).jpg",
+    "author": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Concert hall entrance",
+    "view": "detail",
+    "width": 3146,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-Theaters/20231207/8ad4b1623f6b4db3bec4e941cffbcf28.html",
+   "https://www.openstreetmap.org/way/430115768",
+   "https://bachtrack.com/venue/jaguar-shanghai-symphony-hall"
+  ],
+  "missing": [
+   "nearest_station",
+   "box office hours",
+   "price range comes from a secondary 2026 guide"
+  ]
+ },
+ {
+  "id": "sh240-places-054",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "West Bund Grand Theatre",
+  "name_local": "上海西岸大剧院",
+  "why": "A musical-theatre venue that opened in 2025.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Opened in 2025 as a musical-theatre venue (listed as West Bund Theatre); programmed through 2026. Open on show days.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "2290 Longteng Avenue, Xuhui District, Shanghai",
+   "address_local": "上海市徐汇区龙腾大道2290号",
+   "lat": 31.16528,
+   "lng": 121.461225,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.16528,121.461225",
+   "amap_url": "https://uri.amap.com/marker?position=121.465781,31.163338&name=2290%20Longteng%20Avenue&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/863990759"
+  },
+  "price": null,
+  "hours": "performances only",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "show tickets via the theatre / Shanghai Grand Theatre Art Centre channels",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "West Bund / Xuhui",
+  "best_time": [
+   "evening"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "night",
+  "uniqueness": 3,
+  "one_liner": "West Bund venue built for big musicals, opened 2025",
+  "photos": [],
+  "sources": [
+   "https://www.smartshanghai.com/venue/33458/west_bund_theatre",
+   "https://perkinswill.com/project/west-bund-grand-theatre/",
+   "https://english.shanghai.gov.cn/en-CulturalPerformances/20260313/723605a42e9448e7beed17506f871417.html",
+   "https://www.openstreetmap.org/way/863990759"
+  ],
+  "missing": [
+   "photos: none found on Commons/Openverse",
+   "price (depends on show)",
+   "exact opening date (March vs May 2025 in sources)",
+   "nearest_station",
+   "address 2290 Longteng Ave comes from one guide"
+  ]
+ },
+ {
+  "id": "sh240-places-055",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "only-shanghai-09"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Disneyland",
+  "name_local": "上海迪士尼乐园",
+  "why": "Celebrating its 10th anniversary through 2026, with a Zootopia land. / World's first Zootopia-themed land; the trackless Hot Pursuit ride exists only here",
+  "tip": "Buy Premier Access for Hot Pursuit or rope-drop it; pack a poncho for June",
+  "status": "open",
+  "status_note": "Open daily. No free photo of the Zootopia land or Hot Pursuit ride was found; ticket price is date-based.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "Shanghai Disney Resort, Pudong New Area, Shanghai (North Shendi Road entrance)",
+   "address_local": "上海市浦东新区川沙新镇(上海迪士尼度假区)",
+   "lat": 31.146252,
+   "lng": 121.656283,
+   "datum": "WGS-84",
+   "nearest_station": "Disney Resort (Line 11)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.146252,121.656283",
+   "amap_url": "https://uri.amap.com/marker?position=121.660536,31.14407&name=Shanghai%20Disney%20Resort&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/494725605"
+  },
+  "price": {
+   "min": 475,
+   "max": 799,
+   "currency": "CNY",
+   "unit": "per adult, one-day, by date",
+   "usd_approx": "71–119",
+   "cop_approx": "249,300–419,400",
+   "fx_date": "2026-12-16",
+   "covers": "one-day adult ticket; Premier Access extra",
+   "source_url": "https://www.trvlogue.com/en/shanghai-disneyland-tickets-guide-2026",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "date-specific ticket via the Shanghai Disney Resort app/official site; Premier Access sold separately",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Disney Resort / Chuansha",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 600,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "Zootopia land with the trackless Hot Pursuit ride, only here",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Shanghai_disneyland_castle.jpg/1280px-Shanghai_disneyland_castle.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_disneyland_castle.jpg",
+    "author": "Jeremy Thompson",
+    "licence": "CC BY 2.0",
+    "caption": "Enchanted Storybook Castle",
+    "view": "main",
+    "width": 2736,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Rex%E2%80%99s_Racer%2C_Shanghai_Disneyland_%2853854711247%29.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rex%E2%80%99s_Racer,_Shanghai_Disneyland_(53854711247).jpg",
+    "author": "Martin Lewison",
+    "licence": "CC BY 2.0",
+    "caption": "Rex's Racer ride",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Shanghai_Disney_Resort.jpg/1280px-Shanghai_Disney_Resort.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Disney_Resort.jpg",
+    "author": "Rolljoyaya",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Fireworks over the resort",
+    "view": "detail",
+    "width": 3520,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.trvlogue.com/en/shanghai-disneyland-tickets-guide-2026",
+   "https://www.openstreetmap.org/way/494725605"
+  ],
+  "missing": [
+   "hours: no source",
+   "address_local: street number not verified",
+   "Zootopia/Hot Pursuit: no free photo",
+   "official price page not reached (reseller/blog range)"
+  ]
+ },
+ {
+  "id": "sh240-places-056",
+  "lists": [
+   "only-here",
+   "sh240"
+  ],
+  "also": [
+   "sh240-brands-09",
+   "only-shanghai-10"
+  ],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "LEGOLAND Shanghai",
+  "name_local": "上海乐高乐园度假区",
+  "why": "China’s first Legoland (July 2025); new Monkie Kid area. / A Nanjing Road East flagship with play zones. / China's first Legoland, the world's largest at its July 2025 opening, built from 85M+ bricks",
+  "tip": "Weekdays are calmer; book online and check the Fengjing shuttle/metro options",
+  "status": "open",
+  "status_note": "Opened July 2025 in Fengjing, Jinshan, over an hour from central Shanghai; weekdays calmer. Hours and closed days not confirmed.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "LEGOLAND Shanghai Resort, Fengjing Town, Jinshan District, Shanghai",
+   "address_local": "上海市金山区枫泾镇上海乐高乐园度假区",
+   "lat": 30.886362,
+   "lng": 121.093874,
+   "datum": "WGS-84",
+   "nearest_station": "Jinshan North railway station (taxi); a shuttle from People's Square is reported",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.886362,121.093874",
+   "amap_url": "https://uri.amap.com/marker?position=121.09846,30.88433&name=LEGOLAND%20Shanghai%20Resort&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/1384508697"
+  },
+  "price": {
+   "min": 319,
+   "max": 599,
+   "currency": "CNY",
+   "unit": "per adult, one-day, by tier",
+   "usd_approx": "48–89",
+   "cop_approx": "167,400–314,400",
+   "fx_date": "2026-12-16",
+   "covers": "six price tiers; low season 319 to peak days 599 (April 2025 announcement)",
+   "source_url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250402/f4795a31f6da4c648da21c1a54dba0ac.html",
+   "checked_on": "2026-12-16"
+  },
+  "hours": null,
+  "closed_days": [],
+  "booking": {
+   "needed": true,
+   "how": "dynamic-priced tickets via the official site or WeChat mini-program",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Fengjing / Jinshan",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 480,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 4,
+  "one_liner": "China's first Legoland, opened July 2025 in Jinshan",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Legoland_Shanghai_Entrance_20260322.jpg/1280px-Legoland_Shanghai_Entrance_20260322.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Legoland_Shanghai_Entrance_20260322.jpg",
+    "author": "4084470 0.smil",
+    "licence": "CC BY 4.0",
+    "caption": "Resort entrance, March 2026",
+    "view": "main",
+    "width": 4096,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Legoland_Shanghai_April_2025.jpeg/1280px-Legoland_Shanghai_April_2025.jpeg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Legoland_Shanghai_April_2025.jpeg",
+    "author": "中日韩越的汉字",
+    "licence": "CC BY-SA 4.0",
+    "caption": "Scene at Legoland Shanghai, April 2025",
+    "view": "inside",
+    "width": 2497,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Legoland_Shanghai_Hotel_20260322.jpg/1280px-Legoland_Shanghai_Hotel_20260322.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Legoland_Shanghai_Hotel_20260322.jpg",
+    "author": "4084470 0.smil",
+    "licence": "CC BY 4.0",
+    "caption": "Themed hotel at the resort",
+    "view": "detail",
+    "width": 4096,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250402/f4795a31f6da4c648da21c1a54dba0ac.html",
+   "https://www.openstreetmap.org/way/1384508697",
+   "https://www.chinaxiantour.com/shanghai-attractions/legoland"
+  ],
+  "missing": [
+   "hours and closed days",
+   "2027 price (these are 2025 figures)",
+   "exact station/shuttle details",
+   "street number (a guide says 999 Lebin Road; unverified)"
+  ]
+ },
+ {
+  "id": "sh240-places-057",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Haichang Ocean Park",
+  "name_local": "上海海昌海洋公园",
+  "why": "A marine park in Lingang.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Open daily (hours vary by season). Far out in Lingang, about 1.5 hours from the centre.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "No. 166 Yinfei Road, Nanhui New Town, Pudong New Area, Shanghai",
+   "address_local": "上海市浦东新区南汇新城银飞路166号",
+   "lat": 30.915778,
+   "lng": 121.900466,
+   "datum": "WGS-84",
+   "nearest_station": "Lingang Avenue (Line 16), then park shuttle",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.915778,121.900466",
+   "amap_url": "https://uri.amap.com/marker?position=121.904548,30.913405&name=No.%20166%20Yinfei%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://english.shanghai.gov.cn/en-Parks/20240618/91679073e79a4376a90edb76414836d4.html"
+  },
+  "price": {
+   "min": 299,
+   "max": 360,
+   "currency": "CNY",
+   "unit": "per adult, usual vs peak days",
+   "usd_approx": "45–54",
+   "cop_approx": "157,000–189,000",
+   "fx_date": "2026-12-16",
+   "covers": "one-day entry; varies by date",
+   "source_url": "https://travelchinaguide.com/package/shanghai-ocean-parks.htm",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "about 09:00-20:00 (sources differ: to 20:30 weekends, or 09:30-20:00)",
+  "closed_days": [],
+  "booking": {
+   "needed": null,
+   "how": "tickets online via resellers or official channels",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Lingang / Dishui Lake",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 360,
+  "rain_ok": true,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 2,
+  "one_liner": "Big marine park by Dishui Lake, far from downtown",
+  "photos": [],
+  "sources": [
+   "https://travelchinaguide.com/package/shanghai-ocean-parks.htm",
+   "https://english.shanghai.gov.cn/en-Parks/20240618/91679073e79a4376a90edb76414836d4.html",
+   "https://www.openstreetmap.org/relation/14742744"
+  ],
+  "missing": [
+   "photos: none found on Commons/Openverse (the catalogue photo is a Trip.com CDN image, not usable)",
+   "hours conflict between guides",
+   "price from a guide, not official"
+  ]
+ },
+ {
+  "id": "sh240-places-058",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Ocean Aquarium",
+  "name_local": "上海海洋水族馆",
+  "why": "Lujiazui’s aquarium, with a long underwater tunnel.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Open daily about 09:00-18:00 outside July-Aug (last entry about 17:30).",
+  "date_conflict": false,
+  "location": {
+   "address_en": "1388 Lujiazui Ring Road, Pudong New Area, Shanghai",
+   "address_local": "上海市浦东新区陆家嘴环路1388号",
+   "lat": 31.242646,
+   "lng": 121.497282,
+   "datum": "WGS-84",
+   "nearest_station": "Lujiazui (Line 2)",
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.242646,121.497282",
+   "amap_url": "https://uri.amap.com/marker?position=121.501724,31.240641&name=1388%20Lujiazui%20Ring%20Road&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/404676268"
+  },
+  "price": {
+   "min": 155,
+   "max": 160,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "23–24",
+   "cop_approx": "81,400–84,000",
+   "fx_date": "2026-12-16",
+   "covers": "entry; children 1-1.4 m about 105-110",
+   "source_url": "https://chinaexplorertour.com/2025/blog/shanghai-ocean-aquarium-ticket-prices-hours-location-guide/",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "daily 09:00-18:00, last entry about 17:30; to 21:00 in July-August",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Lujiazui",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 150,
+  "rain_ok": true,
+  "indoor": true,
+  "type": "sight",
+  "uniqueness": 2,
+  "one_liner": "Lujiazui aquarium with a long underwater tunnel",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Shanghai_Ocean_Aquarium.jpg/1280px-Shanghai_Ocean_Aquarium.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Ocean_Aquarium.jpg",
+    "author": "Peter Potrowl",
+    "licence": "CC BY 3.0",
+    "caption": "Exterior of the aquarium",
+    "view": "main",
+    "width": 1824,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://live.staticflickr.com/149/427124229_18757e9227_b.jpg",
+    "source_page": "https://www.flickr.com/photos/39952962@N00/427124229",
+    "author": "decade_null",
+    "licence": "CC BY 2.0",
+    "caption": "Aquarium interior (\"Shanghai memories 5: Aquarium\")",
+    "view": "inside",
+    "width": 1024,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Ducks_in_Shanghai_Ocean_Aquarium.jpg/1280px-Ducks_in_Shanghai_Ocean_Aquarium.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ducks_in_Shanghai_Ocean_Aquarium.jpg",
+    "author": "Aapo Haapanen",
+    "licence": "CC BY-SA 2.0",
+    "caption": "Mallard ducks at the aquarium",
+    "view": "detail",
+    "width": 2272,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://chinaexplorertour.com/2025/blog/shanghai-ocean-aquarium-ticket-prices-hours-location-guide/",
+   "https://www.travelchinaguide.com/attraction/shanghai/ocean-aquarium.htm",
+   "https://www.openstreetmap.org/way/404676268"
+  ],
+  "missing": [
+   "price/hours from secondary guides (no official page reached)",
+   "nearest_station exit"
+  ]
+ },
+ {
+  "id": "sh240-places-059",
+  "lists": [
+   "sh240"
+  ],
+  "also": [],
+  "section": "Shanghai",
+  "subsection": "Tourist places",
+  "name": "Shanghai Wild Animal Park",
+  "name_local": "上海野生动物园",
+  "why": "A drive-through safari park.",
+  "tip": "",
+  "status": "open",
+  "status_note": "Open daily; weekday hours about 09:00-17:00 (longer on weekends). Far out in Pudong; drive-through safari area plus walk-through zoo.",
+  "date_conflict": false,
+  "location": {
+   "address_en": "178 Nanliu Highway, Pudong New Area, Shanghai",
+   "address_local": "上海市浦东新区南六公路178号",
+   "lat": 31.057382,
+   "lng": 121.716636,
+   "datum": "WGS-84",
+   "nearest_station": null,
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.057382,121.716636",
+   "amap_url": "https://uri.amap.com/marker?position=121.720985,31.055255&name=178%20Nanliu%20Highway&coordinate=gaode&callnative=1",
+   "source_url": "https://www.openstreetmap.org/way/182969057"
+  },
+  "price": {
+   "min": 165,
+   "max": 165,
+   "currency": "CNY",
+   "unit": "per adult",
+   "usd_approx": "25",
+   "cop_approx": "86,600",
+   "fx_date": "2026-12-16",
+   "covers": "park entry as of March 2026; children 6-18 and students 82; under 6 / 1.3 m free; VIP feeding bus extra",
+   "source_url": "https://www.nomadotravel.app/en/attractions/shanghai-wild-animal-park",
+   "checked_on": "2026-12-16"
+  },
+  "hours": "weekdays about 09:00-17:00; weekends/holidays about 08:30-18:00 (sources differ)",
+  "closed_days": [],
+  "booking": {
+   "needed": false,
+   "how": "walk-in or online",
+   "opens_days_before": null,
+   "book_by": null
+  },
+  "zone": "Pudong / Nanliu",
+  "best_time": [
+   "morning"
+  ],
+  "duration_min": 300,
+  "rain_ok": false,
+  "indoor": false,
+  "type": "day-trip",
+  "uniqueness": 2,
+  "one_liner": "Drive-through safari and walk-through zoo in far Pudong",
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Shanghai_Wild_Animal_Park_Main_Entrance.jpg/1280px-Shanghai_Wild_Animal_Park_Main_Entrance.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Wild_Animal_Park_Main_Entrance.jpg",
+    "author": "周一楠 (Eland Zhou)",
+    "licence": "CC BY-SA 3.0",
+    "caption": "Main entrance gate",
+    "view": "main",
+    "width": 3264,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Shanghai_Wild_Animal_Park.JPG/1280px-Shanghai_Wild_Animal_Park.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shanghai_Wild_Animal_Park.JPG",
+    "author": "上海三五牌闹钟",
+    "licence": "CC BY-SA 3.0",
+    "caption": "General view of the park",
+    "view": "inside",
+    "width": 4000,
+    "verified_shows_place": null
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%E4%B8%8A%E6%B5%B7%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%87%8C%E5%90%91%E4%B8%AA%E7%86%8A.jpg/1280px-%E4%B8%8A%E6%B5%B7%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%87%8C%E5%90%91%E4%B8%AA%E7%86%8A.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD%E9%87%8C%E5%90%91%E4%B8%AA%E7%86%8A.jpg",
+    "author": "Lt2818",
+    "licence": "CC BY 4.0",
+    "caption": "A bear inside the park",
+    "view": "detail",
+    "width": 9504,
+    "verified_shows_place": null
+   }
+  ],
+  "sources": [
+   "https://www.nomadotravel.app/en/attractions/shanghai-wild-animal-park",
+   "https://www.chinabound.cn/s/202605/08/WS69fda1f2498e36855033c63b/shanghai-wild-animal-park.html",
+   "https://www.openstreetmap.org/way/182969057"
+  ],
+  "missing": [
+   "nearest_station",
+   "hours conflict between guides",
+   "price from one guide, not official"
+  ]
+ }
+]

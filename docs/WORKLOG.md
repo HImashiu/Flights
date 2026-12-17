@@ -504,3 +504,10 @@ everything pending".
 - Map: the tree pattern drawn over parks and woods when zoomed in (opaque grey-green circles) is gone; parks are plain green.
 - Map: the trip's own pins while Explore is open were faded, icon-less dots (a washed-out mauve circle); they are now small pins in
   their full colour with their icon. Photo pins there are a little smaller instead of faded.
+- Research (branch places/one-record): 37 batches parsed from the brief (634 places after merging 56 Shanghai repeats); a
+  workflow of Sonnet researchers, Haiku link and image checks and Opus verifiers ran until stopped. 16 batches were verified
+  (269 places): 114 filled in guide places, 113 were added, 42 had no confirmed position and stayed out. Only what a verifier
+  confirmed goes in (photos it looked at, a location and price not rejected). Results stay in research/results; the 10
+  researched but unverified batches and the 11 not researched (mostly Shanghai) can be verified later. research/REPORT.json
+  lists complete and partial places with what is missing. A closure found for part of a place (the Tianmen main cableway)
+  shows as a note on the place, not as the place closed.
