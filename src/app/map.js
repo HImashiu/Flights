@@ -335,9 +335,9 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
-      if(H.mode==='metro'){const N=H.R.N,xy=i=>scr(N.st[i].lon,N.st[i].lat),pcs=[];let at=P[k-1];
-        for(const r of H.R.rides){const q=r.stops.map(xy);pcs.push({walk:1,pts:[at,q[0]]},{col:lineInk(N.lines[r.line].col||'#475569'),pts:q,ln:N.lines[r.line].n,ref:N.lines[r.line].ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]});at=q[q.length-1]}
-        pcs.push({walk:1,pts:[at,P[k]]});HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
+      if(H.mode==='metro'){const N=H.R.N,xy=ll=>ll.map(p=>scr(p[0],p[1])),pcs=hopPieces(H,a,b).map(pc=>{if(pc.walk)return {walk:1,pts:xy(pc.ll)};const r=pc.r,L=N.lines[r.line];
+          return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
+        HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
       const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
     for(const Q of HOP)for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}
     quiet=P.length>1;

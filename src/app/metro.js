@@ -71,13 +71,44 @@ function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*
   return {mode,auto,chosen:!!b.go,noMetro:want==='metro'&&!R&&!!MX,min:mode==='walk'?walkMin:mode==='metro'?Math.round(R.total):carMin,km:k,R,walkMin,carMin,jp:!!(c&&c.country==='Japan'),c}}
 // a metro hop door to door: the walk to the station, the lines, the walk from the last one ("walk 9 min, Line 14, walk 6 min")
 const hopWalks=R=>`walk ${R.walkIn.min} min, ${R.rides.map(r=>R.N.lines[r.line].n).join(', ')}, walk ${R.walkOut.min} min`;
-// one hop drawn on the map the way it is travelled: a metro ride station to station in each line's colour with a dotted walk at each end,
+// a ride along its line's own track (data/metro.json, the lines the map draws), station to station. Between two stations the track
+// is cut from the line's piece that runs past both; straight only where no shape is known (a city with no line shapes yet, or a
+// station too far from its line). [[lon,lat],...]; kept on the ride once the shapes have loaded
+function mxTrack(net,ref){if(!METRO||!METRO.cities)return null;const k=net+'|'+ref;if(mxTrack.c.has(k))return mxTrack.c.get(k);
+  const C=METRO.cities[net],L=C&&(C.lines||[]).find(l=>String(l.ref)===String(ref));
+  const ps=L?(L.c||[]).map(p=>{const q=[];let x=0,y=0;for(let i=0;i<p.length;i+=2){x+=p[i];y+=p[i+1];q.push([x/1e5,y/1e5])}return q}).filter(q=>q.length>1):[];
+  mxTrack.c.set(k,ps);return ps}
+mxTrack.c=new Map();
+// where a point falls on a polyline: the segment, the point on it, metres off it and metres along it
+function mxProj(q,p){const kx=111320*Math.cos(p[1]*Math.PI/180),ky=110574;let best=null,acc=0;
+  for(let i=1;i<q.length;i++){const A=q[i-1],B=q[i],ax=(B[0]-A[0])*kx,ay=(B[1]-A[1])*ky,px=(p[0]-A[0])*kx,py=(p[1]-A[1])*ky,L2=ax*ax+ay*ay,t=L2?Math.max(0,Math.min(1,(px*ax+py*ay)/L2)):0,d=Math.hypot(px-ax*t,py-ay*t),sl=Math.sqrt(L2);
+    if(!best||d<best.d)best={i,d,s:acc+sl*t,pt:[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]};acc+=sl}
+  if(best)best.len=acc;return best}
+// the track between two stations on one piece of line, the short way round on a loop
+function mxCut(q,a,b){const n=q.length,loop=gdist(q[0],q[n-1])<40,fw=Math.abs(b.s-a.s);let pts;
+  if(loop&&a.len-fw<fw)pts=a.s>b.s?[a.pt,...q.slice(a.i),...q.slice(1,b.i),b.pt]:[a.pt,...q.slice(0,a.i).reverse(),...q.slice(b.i,n-1).reverse(),b.pt];
+  else pts=a.s<=b.s?[a.pt,...q.slice(a.i,b.i),b.pt]:[a.pt,...q.slice(b.i,a.i).reverse(),b.pt];
+  let m=0;for(let k=1;k<pts.length;k++)m+=gdist(pts[k-1],pts[k]);return {pts,m}}
+function mxShape(N,r){if(r.geo)return r.geo;const L=N.lines[r.line],S=r.stops.map(i=>N.st[i]),parts=mxTrack(S[0].net,L.ref);
+  const out=[];for(let j=1;j<S.length;j++){const p=[S[j-1].lon,S[j-1].lat],q=[S[j].lon,S[j].lat],direct=gdist(p,q);let best=null;
+    for(const part of parts||[]){const a=mxProj(part,p),b=mxProj(part,q);if(!a||!b||a.d>300||b.d>300)continue;const c=mxCut(part,a,b);
+      if(c.m>direct*3+800)continue;const sc=a.d+b.d+c.m*.05;if(!best||sc<best.sc)best={sc,pts:c.pts}}
+    const seg=best?best.pts:[p,q];out.push(...(out.length?seg.slice(1):seg))}
+  if(parts)r.geo=out;return out}
+// a walk at either end of a metro hop (or between two stations): along the streets once they have loaded, straight until then
+function mxWalk(p,q){if(gdist(p,q)<80)return [p,q];const rt=typeof hopRoute==='function'?hopRoute({lon:p[0],lat:p[1]},{lon:q[0],lat:q[1]},'foot'):null;return rt?rt.pts:[p,q]}
+// a metro hop as the pieces it is travelled in, [lon,lat] points: walk to the first station, each ride along its track,
+// a walk between two rides when the change is on foot, and the walk from the last station
+function hopPieces(H,a,b){const N=H.R.N,out=[];let at=[a.lon,a.lat];
+  for(const r of H.R.rides){const g=mxShape(N,r),s0=N.st[r.stops[0]],w=mxWalk(at,[s0.lon,s0.lat]);out.push({walk:1,ll:[...w,g[0]]},{r,ll:g});at=g[g.length-1]}
+  const z=N.st[H.R.rides[H.R.rides.length-1].stops.slice(-1)[0]],w=mxWalk([z.lon,z.lat],[b.lon,b.lat]);out.push({walk:1,ll:[at,...w]});return out}
+// one hop drawn on the map the way it is travelled: a metro ride along its line's track in the line's colour with a dotted walk at each end,
 // a walk along the streets (dotted), a DiDi along the roads; straight only until the streets have loaded. scr(lon,lat) gives screen points
 function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.length<2)return '';const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
     return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="0.1 6.5"':''}/>`};
   const A=scr(a.lon,a.lat),B=scr(b.lon,b.lat);
-  if(H.mode==='metro'){const N=H.R.N,xy=i=>scr(N.st[i].lon,N.st[i].lat);let at=A,s='';
-    for(const r of H.R.rides){const q=r.stops.map(xy);s+=line([at,q[0]],col,3.2,1)+line(q,N.lines[r.line].col||'#475569',4.6);at=q[q.length-1]}return s+line([at,B],col,3.2,1)}
+  if(H.mode==='metro'){const N=H.R.N;let s='';
+    for(const pc of hopPieces(H,a,b)){const q=pc.ll.map(p=>scr(p[0],p[1]));s+=pc.walk?line(q,col,3.2,1):line(q,N.lines[pc.r.line].col||'#475569',4.6)}return s}
   const rt=typeof hopRoute==='function'?hopRoute(a,b,H.mode==='walk'?'foot':'car'):null;
   return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
