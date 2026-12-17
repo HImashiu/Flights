@@ -111,6 +111,24 @@ function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.l
     for(const pc of hopPieces(H,a,b)){const q=pc.ll.map(p=>scr(p[0],p[1]));s+=pc.walk?line(q,col,3.2,1):line(q,N.lines[pc.r.line].col||'#475569',4.6)}return s}
   const rt=typeof hopRoute==='function'?hopRoute(a,b,H.mode==='walk'?'foot':'car'):null;
   return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
+// ---------- the day's metro rides as costs in the Trip sheet ----------
+// The stops of a day in time order, as the map joins them (the same filter as the day route in map.js)
+function dayStopsOf(d){return T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999))}
+// each hop the plan takes by metro (chosen, or suggested by hopPlan) with its single fare for one person: the fare table's band
+// for the distance ridden, or, where a city publishes only a range (Kyoto), the middle of it as an estimate. A hop whose ride
+// was already saved as an item of the day (Save to Day) is left out, so nothing counts twice
+function dayMetro(d){const ds=dayStopsOf(d),out=[];
+  for(let k=1;k<ds.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b);if(H.mode!=='metro'||!H.R)continue;
+    if(T.items.some(i=>i.kind==='ride'&&i.legOf===b.id&&dayOfItem(i)===d))continue;
+    let f=H.R.fare,est=false;if(!f){const s=MX&&MX.fares&&MX.fares[H.R.N.st[H.R.walkIn.st].net],S=s&&s.single;if(S&&S.min!=null){f={p:Math.round((S.min+(S.max||S.min))/2),cur:s.cur};est=true}}
+    out.push({a,b,H,fare:f,est,cop:f?toCOP(f.p,f.cur):null})}
+  return out}
+const metroDayEach=d=>dayMetro(d).reduce((s,x)=>s+(x.cop||0),0);
+function metroCityEach(c){const s=cityStarts()[c.id];if(s==null||c.travel||c.open)return 0;let v=0;for(let d=s;d<=s+Math.max(0,c.nights);d++)if(cityOnDay(d)===c)v+=metroDayEach(d);return v}
+function metroEach(){let v=0;for(let d=1;d<=tripDays();d++)v+=metroDayEach(d);return v}
+// one metro hop as a row of the sheet: from and to, the lines, the fare in its own money
+function metroRow(x){const H=x.H,lines=H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '),sym=x.fare?(x.fare.cur==='JPY'||x.fare.cur==='CNY'?'¥':x.fare.cur+' '):'';
+  return {name:'Metro · '+x.a.title+' → '+x.b.title,sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"

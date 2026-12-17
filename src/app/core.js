@@ -278,11 +278,13 @@ function refFare(a,b){const sa=CITY_STA[a.name],sb=CITY_STA[b.name];const pr=x=>
   if(a.lat){const d=km(a,b);return {cop:Math.round((250000+d*180)/1000)*1000,label:'Flight · ≈ '+Math.round(d)+' km · rough estimate',min:Math.round(d/700*60+90),mode:'flight'}}
   return null}
 // Whole trip for one person (ME): moves between cities, stays, food, and everything else in the plan
-function tripEach(who=ME){const r={moves:0,stays:0,food:foodEach(),other:0,est:0,unpriced:0};
+function tripEach(who=ME){const r={moves:0,stays:0,food:foodEach(),other:0,est:0,unpriced:0,metro:0};
   for(const c of T.cities){const L=legInto(c);if(L.v!=null){if(L.est)r.est+=L.v;else r.moves+=L.v}else if(!L.est||c.travel)r.unpriced++;
     r.stays+=stayEach(c).v}
   for(const i of T.items){if(!inPlan(i)||isMove(i)||i.kind==='stay')continue;if(!sharers(i).includes(who))continue;const e=eachCost(i);if(e==null){r.unpriced++;continue}r.other+=e}
-  r.total=r.moves+r.stays+r.food+r.other+r.est;return r}
+  // the metro rides between the day's stops, at their single fares (metro.js): one ride a person, shared by nobody
+  r.metro=typeof metroEach==='function'?metroEach():0;
+  r.total=r.moves+r.stays+r.food+r.other+r.est+r.metro;return r}
 function confirmedEach(who=ME){return T.items.filter(i=>confirmed(i)&&sharers(i).includes(who)).reduce((s,i)=>s+(eachCost(i)||0),0)}
 // ---------- days without a city yet: "open" blocks, and putting a city on any day ----------
 const isOpen=c=>!!(c&&c.open);
