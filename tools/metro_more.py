@@ -8,7 +8,8 @@ from shapely.geometry import LineString, MultiLineString, Point
 from shapely.ops import linemerge, unary_union
 from shapely.prepared import prep
 
-URL = 'https://overpass-api.de/api/interpreter'
+# the main Overpass server, then two public mirrors: a busy server answers 429 or 504 to a large city
+URLS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
 UA = 'flights-planner-metro-build'
 SCALE, SIMPLIFY, ST_NEAR = 100000, 0.0002, 0.002
 OUT, TRANSIT = 'src/metro.json', 'src/transit.json'
@@ -29,15 +30,16 @@ def fetch(cid, c):
     s, w, n, e = c['bbox']; bb = f'({s},{w},{n},{e})'
     q = (f'[out:json][timeout:300];rel["type"="route"]["route"~"^(subway|light_rail|monorail)$"]{bb}->.r;.r out geom;'
          f'node["railway"~"^(station|halt)$"]{bb};out;')
-    for attempt in range(4):
+    for attempt in range(6):
+        url = URLS[attempt % len(URLS)]
         try:
-            req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA})
+            req = urllib.request.Request(url, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA})
             els = json.load(urllib.request.urlopen(req, timeout=400))['elements']
             if cf: os.makedirs(cf, exist_ok=True); json.dump(els, open(f'{cf}/more-{cid}.json', 'w', encoding='utf-8'))
             return els
         except Exception as ex:
-            print(cid, 'attempt', attempt, ex, file=sys.stderr); time.sleep(60)
-    raise SystemExit('Overpass failed for ' + cid)
+            print(cid, 'attempt', attempt, url.split('/')[2], str(ex)[:120], flush=True); time.sleep(20)
+    return None
 
 def encode(coords):
     pts = [(round(x * SCALE), round(y * SCALE)) for x, y in coords]
@@ -93,7 +95,9 @@ def main():
         want = {r: l for r, l in tl.items() if r in c['only']} if 'only' in c else tl
         if not want: print(cid, 'no lines in', TRANSIT); continue
         if i and not os.environ.get('METRO_CACHE_ONLY'): time.sleep(5)
-        got, found = build(cid, c, want, fetch(cid, c))
+        els = fetch(cid, c)
+        if els is None: print(f'{cid}: Overpass did not answer, left as it was', flush=True); continue
+        got, found = build(cid, c, want, els)
         miss = sorted(set(want) - found)
         if 'only' in c:  # add to the city already there, replacing an earlier copy of the same line
             have = mj['cities'].setdefault(cid, {'lines': [], 'st': []})
@@ -102,7 +106,7 @@ def main():
             have['st'] = sorted(have['st'] + [s for s in got['st'] if s[0] not in names], key=lambda s: (s[0], s[1], s[2]))
         else:
             mj['cities'][cid] = got
-        print(f'{cid}: {len(got["lines"])} of {len(want)} lines, {len(got["st"])} stations' + (f'; missing {miss}' if miss else ''))
+        print(f'{cid}: {len(got["lines"])} of {len(want)} lines, {len(got["st"])} stations' + (f'; missing {miss}' if miss else ''), flush=True)
     json.dump(mj, open(OUT, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     print('wrote', OUT, os.path.getsize(OUT), 'bytes')
 
