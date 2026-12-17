@@ -189,8 +189,13 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target;if(!q.value.trim()){shake(q.closest('.qin'));return}quickAdd(q.value);dissolve(q)}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
     if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.draw=false;$('.pill').classList.remove('open');UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
-  document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const f=[...(e.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));
-    if(f.length){e.preventDefault();addPhotoFiles(f,null)}else{const t=(e.clipboardData||{}).getData&&e.clipboardData.getData('text');if(t){quickAdd(t)}}});
+  // a pasted picture is taken even while a text box has focus (a box cannot hold one), so a phone can paste with a long press in any field.
+  // Text pasted outside a box is a quick add, as before
+  document.addEventListener('paste',e=>{const cd=e.clipboardData||{};let f=[...(cd.files||[])].filter(x=>x.type&&x.type.startsWith('image/'));
+    if(!f.length&&cd.items)f=[...cd.items].filter(x=>x.kind==='file'&&x.type&&x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);
+    if(f.length){e.preventDefault();pastePhotos(f);return}
+    const a=document.activeElement;if(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable))return;
+    const t=cd.getData&&cd.getData('text');if(t){quickAdd(t)}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   {const BUILD='__BUILD__';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();

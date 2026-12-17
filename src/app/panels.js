@@ -569,7 +569,7 @@ Object.assign(ACT,{
 // ---------- PHOTOS ----------
 PANELS.photo=()=>{const c=cityOnDay(UI.day);return phd('cam','#FDF2F8','#BE185D','Add photos','')+`<div class="pbody">
   ${UI.form.phPick?`<div class="cardb phpick"><img src="${UI.form.phPick.url}" alt=""><div class="xbtns"><button class="pri" data-act="phkeep">Add to the trip</button><button class="sec" data-act="phwhat">${ic('camera',14,2.2)} What's this?</button></div></div>`:
-  `<label class="cardb" style="align-items:center;text-align:center;cursor:pointer;padding:28px 12px;background:#FDF2F8">${ic('upload',26)}<b>Choose photos</b><span class="k">or paste them anywhere on the page · they are made smaller to keep the trip light</span><input type="file" accept="image/*" multiple class="hide" id="phin"></label>`}
+  `<label class="cardb" style="align-items:center;text-align:center;cursor:pointer;padding:28px 12px;background:#FDF2F8">${ic('upload',26)}<b>Choose photos</b><span class="k">or paste them anywhere, even in a text box · they are made smaller to keep the trip light</span><input type="file" accept="image/*" multiple class="hide" id="phin"></label>`}
   <div class="frow">${fd('Attach to',`<select data-f="pfor"><option value="">The city · ${esc(c&&!c.travel?c.name:'')}</option>${T.items.filter(i=>i.lat||i.kind==='place'||i.kind==='stay').map(i=>`<option value="${i.id}">${esc(i.title)}</option>`).join('')}</select>`)}</div>
   <div class="frow">${fd('Or a photo link',`<input data-f="purl" placeholder="https://…jpg">`)}<button class="sec" data-act="purl" style="align-self:stretch">Add</button></div></div>`};
 // one photo picked: add it, or ask what it shows; several go straight in
@@ -581,6 +581,12 @@ Object.assign(ACT,{phkeep:()=>{const p=UI.form.phPick;if(!p)return;UI.form.phPic
   menurpopen:t=>{UI.menu=false;ACT.rpopen(t)}});
 ACT.purl=()=>{const u=UI.form.purl;if(!u)return;attachPhotos([u],UI.form.pfor||null)};
 function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(img.src)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
+// pasted pictures go where the person is: What's this asks about the first one; the Photos panel shows a single one first, to keep
+// or ask about, and adds several to what its "Attach to" names; with a stop open in the editor they join that stop; else a new
+// photo set for the day's city
+function pastePhotos(f){if(UI.panel==='whatsthis'){whatsThis(f[0]);return}
+  if(UI.panel==='photo'){if(f.length===1){UI.form.phPick={file:f[0],url:URL.createObjectURL(f[0])};render();return}addPhotoFiles(f,UI.form.pfor||null);return}
+  const ec=$('#ecard');addPhotoFiles(f,UI.edit&&ec&&!ec.classList.contains('hide')?UI.edit:null)}
 async function addPhotoFiles(files,forId){const out=[];for(const f of files.slice(0,12)){const d=await shrink(f);if(d)out.push(d)}if(out.length)attachPhotos(out,forId)}
 function attachPhotos(srcs,forId){let it=forId&&T.items.find(i=>i.id===forId);
   change(()=>{if(!it){const c=cityOnDay(UI.day);it=newItem({kind:'photo',title:'Photos · '+(c?c.name:''),city:c&&!c.travel?c.id:null,lat:c&&c.lat,lon:c&&c.lon});T.items.push(it)}it.photos=[...(it.photos||[]),...srcs]},{text:'added '+srcs.length+' photo'+(srcs.length>1?'s':''),ref:null});toast('Added '+srcs.length+' photo'+(srcs.length>1?'s':''))}
