@@ -124,8 +124,22 @@ function dayMetro(d){const ds=dayStopsOf(d),out=[];
     out.push({a,b,H,fare:f,est,cop:f?toCOP(f.p,f.cur):null})}
   return out}
 const metroDayEach=d=>dayMetro(d).reduce((s,x)=>s+(x.cop||0),0);
-function metroCityEach(c){const s=cityStarts()[c.id];if(s==null||c.travel||c.open)return 0;let v=0;for(let d=s;d<=s+Math.max(0,c.nights);d++)if(cityOnDay(d)===c)v+=metroDayEach(d);return v}
-function metroEach(){let v=0;for(let d=1;d<=tripDays();d++)v+=metroDayEach(d);return v}
+// a day in a city with nothing planned yet still has metro rides: MX_DAY rides at the fare of a typical ride (MX_KM km on the
+// city's own fare table, or the middle of its range where it publishes only a range), counted as an estimate until the day
+// has stops. A city with no metro (Zhangjiajie) has none
+const MX_DAY=4,MX_KM=7;
+function metroTypical(c){if(!MX||!c||c.travel||c.open)return null;const N=mxNet(c);if(!N)return null;
+  const cen=k=>{const s=MX.cities[k].st;let la=0,lo=0;for(const x of s){la+=x[2];lo+=x[3]}return {lat:la/s.length,lon:lo/s.length}};
+  const k=N.ids.slice().sort((a,b)=>km(c,cen(a))-km(c,cen(b)))[0],f=MX.fares&&MX.fares[k],S=f&&f.single;if(!S)return null;
+  let fr=mxFare(k,MX_KM);if(!fr&&S.min!=null)fr={p:Math.round((S.min+(S.max||S.min))/2),cur:f.cur};if(!fr)return null;
+  return {...fr,net:k,cop:toCOP(fr.p,fr.cur)}}
+function metroEstDays(c){const s=cityStarts()[c.id];if(s==null||c.travel||c.open)return 0;let n=0;for(let d=s;d<s+Math.max(0,c.nights);d++)if(cityOnDay(d)===c&&!dayStopsOf(d).length)n++;return n}
+function metroCityEst(c){const t=metroTypical(c);return t&&t.cop?metroEstDays(c)*MX_DAY*t.cop:0}
+function metroCityEach(c){const s=cityStarts()[c.id];if(s==null||c.travel||c.open)return 0;let v=metroCityEst(c);for(let d=s;d<=s+Math.max(0,c.nights);d++)if(cityOnDay(d)===c)v+=metroDayEach(d);return v}
+function metroEach(){let v=0;for(let d=1;d<=tripDays();d++)v+=metroDayEach(d);for(const c of T.cities)v+=metroCityEst(c);return v}
+// the estimate in words: "4 rides a day · 2 days · about ¥210 each · estimate"
+function metroEstSub(c){const t=metroTypical(c),n=metroEstDays(c);if(!t||!n)return '';const sym=t.cur==='JPY'||t.cur==='CNY'?'¥':t.cur+' ';
+  return `${MX_DAY} rides a day · ${n} day${n>1?'s':''} with nothing planned · about ${sym}${fmtN(t.p)} each · estimate`}
 // one metro hop as a row of the sheet: from and to, the lines, the fare in its own money
 function metroRow(x){const H=x.H,lines=H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '),sym=x.fare?(x.fare.cur==='JPY'||x.fare.cur==='CNY'?'¥':x.fare.cur+' '):'';
   return {name:'Metro · '+x.a.title+' → '+x.b.title,sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
