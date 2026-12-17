@@ -97,8 +97,10 @@ function sheetKind(){let h=wholeTripRow();const te=tripEach();
       bar:(()=>{const kb=(T.kindBudget||{})[n];return kb?`<span data-act="setkb" data-k="${n}" style="cursor:pointer">${tbar(tot/kb*100,fmtK(kb),tot>kb)}</span>`:`<span class="tbcol nobud" data-act="setkb" data-k="${n}" title="Set a budget for ${n}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`})()});
     if(UI.fold[k])its.forEach(i=>h+=itemRow(i,2))}
   {const all=[];for(let d=1;d<=tripDays();d++)for(const x of dayMetro(d))all.push([d,x]);
-   h+=srow(1,{name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+' between the day\'s stops · single fares',icn:'metro',fold:all.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:'<span></span>'});
-   if(UI.fold['k:Metro'])all.forEach(([d,x])=>{const r=metroRow(x);h+=srow(2,{name:r.name,sub:esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'})+' · '+r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})})}
+   const est=T.cities.map(c=>[c,metroCityEst(c)]).filter(x=>x[1]),ed=est.reduce((a,[c])=>a+metroEstDays(c),0);
+   h+=srow(1,{name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+' between the day\'s stops · single fares'+(ed?' · '+ed+' day'+(ed>1?'s':'')+' with nothing planned estimated':''),icn:'metro',fold:all.length||est.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:'<span></span>'});
+   if(UI.fold['k:Metro']){all.forEach(([d,x])=>{const r=metroRow(x);h+=srow(2,{name:r.name,sub:esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'})+' · '+r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})});
+     est.forEach(([c,v])=>h+=srow(2,{name:'Metro · '+c.name,sub:esc(metroEstSub(c)),icn:'metro',each:fmtN(v)}))}}
   const f=T.food,{cn,jp}=foodDays();
   h+=srow(1,{name:'Food',sub:f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day, plus planned meals',icn:'food',each:fmtN(te.food),bar:'<span></span>'});
   h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
@@ -214,6 +216,7 @@ function foodSub(c){const f=T.food,jp=c.country==='Japan';return (f.mode==='day'
 function lkEst(c){if(c.travel||c.open||!c.nights)return '';const S=stayEach(c),f=T.food,jp=c.country==='Japan',F=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d);
   const ch=[];if(S.est)ch.push(`<button class="chip" data-act="panel" data-p="stay" data-arg="${c.id}" title="No stay chosen yet: ${c.nights} night${c.nights>1?'s':''} at the typical price for ${esc(c.country||'')} count until one is · tap to compare stays">${ic('bed',13,2.2)}<span>Typical stay</span><b>≈ ${fmtN(S.v)}</b></button>`);
   if(F)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(foodSub(c))} · change it under Kind">${ic('food',13,2.2)}<span>Food</span><b>≈ ${fmtN(F)}</b></button>`);
+  const M=metroCityEst(c);if(M)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(metroEstSub(c))}">${ic('metro',13,2.2)}<span>Metro</span><b>≈ ${fmtN(M)}</b></button>`);
   return ch.length?`<div class="lkest splleg">${ch.join('')}</div>`:''}
 function lkCityHead(c,s,e,its){const n=tripDays();const own=!c.travel&&!c.open&&c.nights;const tot=its.filter(i=>!own||i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0)+(own?stayEach(c).v+cityFood(c)+metroCityEach(c):0),np=its.filter(i=>i.price==null||i.price==='').length;
   const dates=esc(fmtDay(s,{weekday:'short',day:'numeric'}))+(e>s?' – '+esc(fmtDay(e,{weekday:'short',day:'numeric',month:'short'})):' '+esc(fmtDay(s,{month:'short'})));
