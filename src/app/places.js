@@ -19,7 +19,8 @@ function itemCity(i){if(i.city&&cityById(i.city)&&!cityById(i.city).travel)retur
 const PL={};
 // the catalogue by trip city, and the guide's places by name, worked out once for each version of the guide and the cities
 function plCat(cid){const key=T.cities.map(c=>c.id+(c.lat||'')).join();if(PL.key!==key||PL.gd!==GD){PL.key=key;PL.gd=GD;PL.tg={};PL.by={};PL.nm=new Map();PL.wd={};
-    for(const p of GD.places){if(p.ll){const n=p.n.toLowerCase();if(!PL.nm.has(n))PL.nm.set(n,[]);PL.nm.get(n).push(p)}if(p.k==='hotel'||!p.ll)continue;const t=plTripOfG(p.c);if(t)(PL.by[t]=PL.by[t]||[]).push(p)}}
+    for(const p of GD.places){if(p.ll){const n=p.n.toLowerCase();if(!PL.nm.has(n))PL.nm.set(n,[]);PL.nm.get(n).push(p)}if(p.k==='hotel'||!p.ll)continue;const t=plTripOfG(p.c);if(t)(PL.by[t]=PL.by[t]||[]).push(p)}
+    for(const p of GD.loose||[]){const t=plTripOfG(p.c);if(t)(PL.by[t]=PL.by[t]||[]).push(p)}}
   return PL.by[cid]||[]}
 // the trip items each catalogue place is saved as (an old id finds its place through the aliases)
 // a saved place's catalogue record: by its id, else by its name near its position (by name alone when it has none and only one place has it)
@@ -96,7 +97,7 @@ function plActs(i,c){const t=tierOf(i),cc=c||null,d=UI.pld&&UI.pld.id===i.id?UI.
 // the Library: every place of the city, by zone, each zone folded until opened
 function plLibrary(c,zs,ix,mine){const rows=new Map();const add=(z,r)=>{if(!rows.has(z))rows.set(z,[]);rows.get(z).push(r)};
   for(const i of mine)if(!/must|want/.test(tierOf(i))&&plPass(plPlaceOf(i),i,c))add(plZoneOf(i,zs),{i});
-  for(const p of plCat(c.id))if(!ix.has(p.id)&&plPass(p,null,c))add(p.z||'',{p});
+  for(const p of plCat(c.id))if(!ix.has(p.id)&&plPass(p,null,c))add(p.z||(p.ll?'':'~'),{p});
   const zn=id=>{const z=zs.find(z=>z.id===id);return z?z.n:id==='~'?'No position yet':'Further out'};
   const ord=[...rows.keys()].sort((a,b)=>rows.get(b).length-rows.get(a).length);
   return `<div class="pllib">${ord.map(z=>{const L=rows.get(z),open=(UI.plzo||'')===z;

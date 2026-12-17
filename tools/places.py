@@ -259,7 +259,7 @@ def add_research(g):
     for p in g['places']:
         for n in (p.get('wt'), p.get('n')):
             if n: byname.setdefault(nk(n), []).append(p)
-    n_new = n_upd = n_noloc = 0
+    n_new = n_upd = n_noloc = n_nopin = 0
     for r in recs:
         v = r.get('verifier') or {}
         loc = r.get('location') or {}
@@ -270,17 +270,18 @@ def add_research(g):
             p = next((q for q in byname.get(nk(r.get('name', '')), []) if q.get('ll') and km(q['ll'], ll) < 1.5), None)
         new = p is None
         if new:
-            if not ll:
-                n_noloc += 1
-                continue
+            # with no confirmed position (a citywide food, a tour with no one meeting point) a place still goes in when a
+            # verifier confirmed at least one photo of it: it sits in its city with no pin, under "No position yet"
+            shown = any(x.get('verified_shows_place') is True and x.get('url') for x in r.get('photos') or [])
             cand = [cities[c] for c in CAND.get(r.get('city') or it.get('city'), [r.get('city') or it.get('city')]) if c in cities]
-            if not cand:
+            if not cand or not (ll or shown):
                 n_noloc += 1
                 continue
-            c = min(cand, key=lambda c: km(ll, c['ll']))
-            p = {'id': 'r-' + r['id'], 'c': c['id'], 'k': RK.get(r.get('type'), 'sight'), 'n': r.get('name'), 'll': ll, 'y': r.get('one_liner') or r.get('why') or ''}
+            c = min(cand, key=lambda c: km(ll, c['ll'])) if ll else cand[0]
+            p = {k: x for k, x in {'id': 'r-' + r['id'], 'c': c['id'], 'k': RK.get(r.get('type'), 'sight'), 'n': r.get('name'), 'll': ll, 'y': r.get('one_liner') or r.get('why') or ''}.items() if x is not None}
             g['places'].append(p); P[p['id']] = p
             n_new += 1
+            if not ll: n_nopin += 1
         else:
             n_upd += 1
             if ll and not p.get('ll'): p['ll'] = ll
@@ -328,7 +329,7 @@ def add_research(g):
             if not p['g']: p.pop('g')
         src = [x for x in (r.get('sources') or []) if isinstance(x, str)][:6]
         if src: p['srcs'] = list(dict.fromkeys((p.get('srcs') or []) + src)) if isinstance(p.get('srcs'), list) else src
-    return {'research': len(recs), 'research_new': n_new, 'research_matched': n_upd, 'research_no_location': n_noloc}
+    return {'research': len(recs), 'research_new': n_new, 'research_matched': n_upd, 'research_no_pin': n_nopin, 'research_left_out': n_noloc}
 
 
 def unify(g, explore=None):

@@ -511,3 +511,6 @@ everything pending".
   researched but unverified batches and the 11 not researched (mostly Shanghai) can be verified later. research/REPORT.json
   lists complete and partial places with what is missing. A closure found for part of a place (the Tianmen main cableway)
   shows as a note on the place, not as the place closed.
+- Research: a researched place with no confirmed position still goes in when a verifier confirmed at least one photo of it
+  (17, mostly citywide foods such as Chengdu's rabbit heads and Chongqing's xiaomian). It has no pin; it sorts, saves and
+  shows in its city under "No position yet", and its Maps button searches by name and city. 25 with neither stay out.

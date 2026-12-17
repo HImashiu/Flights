@@ -2,7 +2,7 @@
 // data/guide.json comes from tools/guide.py (the lists in tools/guide/*.txt, with Wikipedia's photos and coordinates)
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
-  for(const p of d.places)GD.P[p.id]=p;for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;for(const [a,k] of Object.entries(d.alias||{}))if(GD.P[k])GD.P[a]=GD.P[k];
+  for(const p of d.places)GD.P[p.id]=p;GD.loose=d.places.filter(p=>!p.ll);d.places=GD.places=d.places.filter(p=>p.ll);for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;for(const [a,k] of Object.entries(d.alias||{}))if(GD.P[k])GD.P[a]=GD.P[k];
   if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender();if(UI.scope==='ideas')render()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],tech:['Tech','chip'],food:['Food','food'],hotel:['Stay','bed'],walk:['Walk','walk']};
@@ -14,7 +14,8 @@ const GTC={classic:'#111827',morning:'#D97706',afternoon:'#0284C7',evening:'#7C3
 const GW={am:'Morning',pm:'Afternoon',eve:'Evening',night:'Night',any:'Any time'};
 const gHours=h=>h==null?'':h<1?Math.round(h*60)+' min':(h%1?h.toFixed(1).replace('.5','½'):h)+' h';
 const gYen=p=>p?'¥'.repeat(p):'';
-const gLL=p=>({lat:p.ll[0],lon:p.ll[1]});
+// a place with no position (a citywide food) measures as nowhere: every distance to it is NaN, so no near-by list takes it
+const gLL=p=>p.ll?{lat:p.ll[0],lon:p.ll[1]}:{lat:NaN,lon:NaN};
 const gImg=(u,w)=>u?(w?u.replace('/500px-','/'+w+'px-'):u):'';
 const gDock=()=>innerWidth>820&&UI.xdock==='side';
 UI.xdock=localStorage.xdock||'';
@@ -160,7 +161,7 @@ function gDetail(o){const [k,id]=o.split(':'),c=GD.C[UI.xg];const back=`<div cla
       ${p.top?gStay(p,1):''}
       ${p.b&&GD.B[p.b]?`<button class="ghostb gtob" data-act="gopen" data-g="b:${p.b}">${ic('bag',14,2.2)} ${esc(GD.B[p.b].n)}: prices and stores${ic('chev',14,2.4)}</button>`:''}${dDetail(p)}${gUsed(p)}
       <div class="xbtns">${on?`<button class="xdone" data-act="gsave" data-g="${p.id}">${ic('check',14,2.6)} Saved</button>`:`<button class="pri" data-act="gsave" data-g="${p.id}">${ic('plus',14,2.6)} ${t?'Save to '+esc(t.name.split(' · ')[0]):'Save as an idea'}</button>`}
-        ${p.wt?`<a class="sec" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(p.wt.replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${!p.wt&&(p.book||p.src)?`<a class="sec" href="${esc(p.book||p.src)}" target="_blank" rel="noopener">${esc(gHost(p.book||p.src))}</a>`:''}<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Maps</a>${p.am?`<a class="sec" href="${esc(p.am)}" target="_blank" rel="noopener">Amap</a>`:''}</div></div>`}
+        ${p.wt?`<a class="sec" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(p.wt.replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${!p.wt&&(p.book||p.src)?`<a class="sec" href="${esc(p.book||p.src)}" target="_blank" rel="noopener">${esc(gHost(p.book||p.src))}</a>`:''}<a class="sec" href="https://www.google.com/maps/search/?api=1&query=${p.ll?p.ll[0]+','+p.ll[1]:esc(encodeURIComponent(p.n+' '+((GD.C[p.c]||{}).n||'')))}" target="_blank" rel="noopener">Maps</a>${p.am?`<a class="sec" href="${esc(p.am)}" target="_blank" rel="noopener">Amap</a>`:''}</div></div>`}
   if(k==='b')return gBrand(GD.B[id],c,back);
   if(k==='r'){const r=GD.R[id];if(!r)return '';const A=GD.C[r.f],B=GD.C[r.to];
     return `<div class="xpl gdl">${back}<i class="gtag" style="background:#2F64E0">${esc(gMode(r.m))}</i><h3>${esc(r.n)}</h3><p>${esc(r.y)}</p><div class="gchip2"><span>${ic('clock',13,2.2)}${esc(r.d)}</span><span>${r.s.length} stops on the way</span></div>
@@ -211,7 +212,7 @@ ACT.gfill=()=>{const M=T.items.filter(i=>inPlan(i)).map(i=>[i,gPriceFor(i)]).fil
 // ---- into the trip, only when asked ----
 function gItem(p,o={}){const t=exNear(gLL(p))||exNear(gLL(p),400);
   const pr=p.k!=='hotel'&&!p.pinc&&p.pr!=null&&p.pc?{price:p.pr,cur:p.pc,per:'each'}:{};
-  return newItem(Object.assign({kind:p.k==='food'?'food':p.k==='hotel'?'stay':'place',title:p.n,sub:p.y,city:t?t.id:null,lat:p.ll[0],lon:p.ll[1],photos:p.img?[p.img]:[],gp:p.id,wiki:p.wt||undefined,dur:Math.round((p.h||1)*60)},pr,o))}
+  return newItem(Object.assign({kind:p.k==='food'?'food':p.k==='hotel'?'stay':'place',title:p.n,sub:p.y,city:t?t.id:p.ll?null:plTripOf(p),lat:p.ll?p.ll[0]:undefined,lon:p.ll?p.ll[1]:undefined,photos:p.img?[p.img]:[],gp:p.id,wiki:p.wt||undefined,dur:Math.round((p.h||1)*60)},pr,o))}
 function gSave(p){if(gIn(p)){const gone=T.items.filter(i=>i.gp===p.id||(i.title||'').toLowerCase()===p.n.toLowerCase());change(()=>{T.items=T.items.filter(i=>!gone.includes(i))},{text:'took '+p.n+' out of the ideas'});toast('Taken out',true);return}
   const it=gItem(p);change(()=>T.items.push(it),{text:'saved '+p.n+' from Explore',ref:it.id});const c=T.cities.find(x=>x.id===it.city);toast(c?'Saved to No date yet in '+c.name.split(' · ')[0]:'Saved to ideas',true)}
 function gSaveAll(d){const S=d.s.map(s=>GD.P[s[1]]).filter(p=>!gIn(p));if(!S.length)return;const its=S.map(p=>gItem(p));change(()=>T.items.push(...its),{text:'saved the stops of '+d.n});toast(its.length+' stops saved as ideas',true)}
@@ -229,7 +230,7 @@ function fitFree(lls,maxZ=15){if(!MAP.el||!lls.length)return;const F=exFree(),pt
   const z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1e-9),h/((y1-y0)*256||1e-9))),3,maxZ),W=256*Math.pow(2,z);
   camTo(z,(x0+x1)/2-((F.x0+F.x1)/2-F.r.width/2)/W,(y0+y1)/2-((F.y0+F.y1)/2+10-F.r.height/2)/W)}
 // what is on the map: the open day, place or route; else what the tab lists
-function gFocus(o){if(!o)return null;const [k,id]=o.split(':');return k==='d'?GD.D[id]&&{k,d:GD.D[id]}:k==='p'?GD.P[id]&&{k,p:GD.P[id]}:k==='r'?GD.R[id]&&{k,r:GD.R[id]}:k==='b'?GD.B&&GD.B[id]&&{k,b:GD.B[id]}:null}
+function gFocus(o){if(!o)return null;const [k,id]=o.split(':');return k==='d'?GD.D[id]&&{k,d:GD.D[id]}:k==='p'?GD.P[id]&&GD.P[id].ll&&{k,p:GD.P[id]}:k==='r'?GD.R[id]&&{k,r:GD.R[id]}:k==='b'?GD.B&&GD.B[id]&&{k,b:GD.B[id]}:null}
 function gFit(o){if(!GD||!exOn()||!UI.xg)return;if(UI.xg==='@top'){const ts=gTops(UI.xc);return fitFree(ts.map(t=>t.ll),6)}const f=gFocus(o===undefined?UI.xd:o);
   if(f&&f.k==='p'){const p=f.p,z=clamp(Math.max(MAP.z,14),3,16);const F=exFree(),W=256*Math.pow(2,z),[x,y]=wxy(p.ll[1],p.ll[0]);camTo(z,x-((F.x0+F.x1)/2-F.r.width/2)/W,y-((F.y0+F.y1)/2+30-F.r.height/2)/W);return}
   if(!f&&dpOn()){const d=GD.D['@plan'];if(d&&d.c===UI.xg&&d.s.length)return fitFree(d.s.map(s=>GD.P[s[1]].ll),15.5)}
