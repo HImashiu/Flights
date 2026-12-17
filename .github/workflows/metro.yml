@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install shapely
-      - run: python tools/metro_more.py 2>&1 | tee metro_more.out
+      - run: METRO_CITIES=chongqing,xian,beijing python tools/metro_more.py 2>&1 | tee metro_more.out
       - run: python build.py
       - name: Commit
         run: |
