@@ -18,7 +18,7 @@ OUT, TRANSIT = 'src/metro.json', 'src/transit.json'
 CITIES = {
     'chongqing': {'bbox': (29.35, 106.30, 29.80, 106.80), 'nets': r'重庆轨道交通|Chongqing Rail Transit|CRT', 'loose': r'重庆|Chongqing', 'tiles': 2},
     'chengdu':   {'bbox': (30.45, 103.85, 30.85, 104.30), 'nets': r'成都地铁|成都轨道交通|Chengdu Metro', 'loose': r'成都|Chengdu'},
-    'xian':      {'bbox': (34.15, 108.65, 34.50, 109.20), 'nets': r'西安地铁|西安轨道交通|Xi.an Metro', 'loose': r'西安|Xi.an'},
+    'xian':      {'bbox': (34.15, 108.65, 34.50, 109.20), 'nets': r'西安地铁|西安轨道交通|Xi.an Metro', 'loose': r'西安|Xi.an', 'tiles': 2},
     'beijing':   {'bbox': (39.70, 116.10, 40.15, 116.75), 'nets': r'北京地铁|北京轨道交通|京港地铁|Beijing Subway|北京市轨道交通', 'loose': r'北京|Beijing', 'tiles': 3},
     # a city already in src/metro.json: only these refs are added to it
     'tokyo':     {'bbox': (35.70, 139.74, 35.84, 139.80), 'nets': r'日暮里・舎人ライナー|東京都交通局|Nippori', 'only': {'NT'}},
