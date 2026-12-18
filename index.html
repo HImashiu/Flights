@@ -4021,7 +4021,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='36080e04e306';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='48ecf2cc9d2e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -7193,7 +7193,7 @@ function metroEstSub(c){const t=metroTypical(c),n=metroEstDays(c);if(!t||!n)retu
   return `${MX_DAY} rides a day · ${n} day${n>1?'s':''} with nothing planned · about ${sym}${fmtN(t.p)} each · estimate`}
 // one metro hop as a row of the sheet: from and to, the lines, the fare in its own money
 function metroRow(x){const H=x.H,lines=H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '),sym=x.fare?(x.fare.cur==='JPY'||x.fare.cur==='CNY'?'¥':x.fare.cur+' '):'';
-  return {name:'Metro · '+x.a.title+' → '+x.b.title,sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
+  const nm=i=>i.kind==='stay'?String(i.title).split(' · ★')[0].split(' | ')[0].split(' · ')[0]:i.title;return {name:'Metro · '+nm(x.a)+' → '+nm(x.b),sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"
