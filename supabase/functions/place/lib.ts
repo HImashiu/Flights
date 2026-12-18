@@ -13,7 +13,8 @@ export type Spot = {
 
 export const NOMINATIM = "https://nominatim.openstreetmap.org/search";
 // Nominatim asks every app to name itself and to send at most one request a second
-export const UA = "trip-planner-place/1.0 (Supabase Edge Function)";
+export const UA = "trip-planner-place/1.1 (+https://github.com/HImashiu/Flights)";
+export const PHOTON = "https://photon.komoot.io/api/";
 const LODGING = /^(hotel|hostel|guest_house|motel|apartment|chalet|resort)$/;
 const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
 
@@ -74,6 +75,35 @@ export function pickSpot(rows: Row[], asked: string, lat: number, lon: number): 
     kind: r.type ? String(r.type) : null,
     osm: r.osm_type && r.osm_id ? `${r.osm_type}/${r.osm_id}` : null,
   };
+}
+
+/** The same search on Photon (komoot's OpenStreetMap search), tried when Nominatim turns the server away. */
+export function photonUrl(q: string, lat: number, lon: number): string {
+  const d = 0.35;
+  const u = new URL(PHOTON);
+  u.searchParams.set("q", q);
+  u.searchParams.set("lat", lat.toFixed(4));
+  u.searchParams.set("lon", lon.toFixed(4));
+  u.searchParams.set("limit", "8");
+  u.searchParams.set("bbox", [lon - d, lat - d, lon + d, lat + d].map((x) => x.toFixed(4)).join(","));
+  return u.toString();
+}
+
+/** Photon's GeoJSON answers as rows shaped like Nominatim's, so pickSpot reads both. */
+// deno-lint-ignore no-explicit-any
+export function photonRows(js: any): Record<string, any>[] {
+  const fs = js && Array.isArray(js.features) ? js.features : [];
+  // deno-lint-ignore no-explicit-any
+  return fs.map((f: any) => {
+    const p = f.properties || {}, c = (f.geometry && f.geometry.coordinates) || [];
+    const t = { N: "node", W: "way", R: "relation" } as Record<string, string>;
+    return {
+      name: p.name, lat: c[1], lon: c[0], category: p.osm_key, type: p.osm_value,
+      namedetails: {},
+      address: { house_number: p.housenumber, road: p.street, suburb: p.district || p.locality, city: p.city },
+      osm_type: t[p.osm_type] || null, osm_id: p.osm_id || null,
+    };
+  });
 }
 
 /** Reads ?q=&lat=&lon= and checks them. */
