@@ -190,8 +190,8 @@ function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return f
 // (the day starts at the airport or station) nor on a day with a train or flight (the day is spent moving)
 function dayHome(d){const c=cityOnDay(d);if(!c||c.travel)return null;const s=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&hasSpot(i));
   if(!s||dayOfItem(s)===d)return null;if(T.items.some(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d))return null;return s}
-// a day's stops in time order, as the map joins them, starting from the stay it sets out from
-function dayStops(d){const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+// a day's stops in time order, as the map joins them, starting from the stay it sets out from (dayStops in city.js is the city view's own list)
+function dayRoute(d){const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const h=dayHome(d);return h&&!ds.includes(h)?[h,...ds]:ds}
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
   if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];

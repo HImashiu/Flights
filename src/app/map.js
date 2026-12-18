@@ -329,7 +329,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();let quiet=false;
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
-    const ds=dayStops(UI.day),home=dayHome(UI.day)===ds[0]?ds[0]:null;
+    const ds=dayRoute(UI.day),home=dayHome(UI.day)===ds[0]?ds[0]:null;
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
