@@ -241,7 +241,7 @@ function stKey(i){if(i.grp&&!isChosen(i))return 'option';if(i.grp&&isChosen(i)&&
 function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities){if(c.travel)continue;const n=Math.max(c.nights,0)+(c===T.cities[T.cities.length-2]?1:0);if(c.country==='Japan')jp+=c.nights;else cn+=c.nights}return {cn,jp}}
 // Each day in a city counts the daily allowance (or its three meals). Meals added to a day as items are paid from that
 // allowance, so they count only for what they spend beyond it that day; a meal with no day counts whole
-function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open||d>=cityStarts()[c.id]+c.nights)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
+function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
 const foodItemsDay=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d);
 function foodOver(d){const s=foodItemsDay(d).reduce((a,i)=>a+(eachCost(i)||0),0);return Math.max(0,s-foodDayBudget(d))}
 const foodLoose=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)==null&&(!c||i.city===c.id)).reduce((a,i)=>a+(eachCost(i)||0),0);

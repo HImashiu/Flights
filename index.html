@@ -3003,7 +3003,7 @@ function stKey(i){if(i.grp&&!isChosen(i))return 'option';if(i.grp&&isChosen(i)&&
 function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities){if(c.travel)continue;const n=Math.max(c.nights,0)+(c===T.cities[T.cities.length-2]?1:0);if(c.country==='Japan')jp+=c.nights;else cn+=c.nights}return {cn,jp}}
 // Each day in a city counts the daily allowance (or its three meals). Meals added to a day as items are paid from that
 // allowance, so they count only for what they spend beyond it that day; a meal with no day counts whole
-function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open||d>=cityStarts()[c.id]+c.nights)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
+function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
 const foodItemsDay=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d);
 function foodOver(d){const s=foodItemsDay(d).reduce((a,i)=>a+(eachCost(i)||0),0);return Math.max(0,s-foodDayBudget(d))}
 const foodLoose=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)==null&&(!c||i.city===c.id)).reduce((a,i)=>a+(eachCost(i)||0),0);
@@ -3979,7 +3979,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='2aa845cba747';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='0d6b24ea9401';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4055,7 +4055,7 @@ function wholeTripRow(){const te=tripEach();return srow(0,{name:'Whole trip',sub
 // Tapping a card opens its days, as before.
 const SPL=[['moves','Flights and trains',KIND.flight.fg],['stays','Stays',KIND.stay.fg],['food','Food',KIND.food.fg],['todo','Things to do',KIND.place.fg],['metro','Metro',KIND.ride.fg]];
 function cityFood(c){if(c.travel||!c.nights)return 0;const f=T.food,jp=c.country==='Japan';const base=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d);
-  const st=cityStarts()[c.id];let over=0;for(let d=st;d<st+c.nights;d++)if(cityOnDay(d)===c)over+=foodOver(d);return base+over+foodLoose(c)}
+  let over=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c)over+=foodOver(d);return base+over+foodLoose(c)}
 function cityParts(c){const S=stayEach(c),todo=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0);
   return {stays:S.v,stayEst:S.est,food:cityFood(c),todo,metro:typeof metroCityEach==='function'?metroCityEach(c):0}}
 function splBar(parts,whole){return `<span class="splbar">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<i style="width:${clamp(parts[k]/whole*100,0,100)}%;background:${col}" title="${n} · ${fmtN(parts[k])}"></i>`).join('')}</span>`}
