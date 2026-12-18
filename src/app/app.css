@@ -1301,6 +1301,7 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
 @keyframes rdraw{to{stroke-dashoffset:0}}@keyframes rfade{to{opacity:1}}
 .rpill.gipill{pointer-events:auto;cursor:pointer;color:var(--accent-ink)}.rpill.gipill:hover{background:var(--bg-muted)}
 .ipin.tipx{border-radius:50%;border:0;background:var(--kc);color:var(--bg);width:24px;height:24px;margin:-12px 0 0 -12px;box-shadow:0 0 0 2px var(--bg),0 1px 5px rgba(16,24,40,.28)}
+.ipin.hotel{border-radius:7px;border:0;background:var(--kc);color:#fff;width:24px;height:24px;margin:-12px 0 0 -12px;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(16,24,40,.3);z-index:3}.ipin.hotel.big{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:9px}
 .ipin.tipx.big{width:30px;height:30px;margin:-15px 0 0 -15px}
 /* with a day's route up, what is not on the day steps back */
 /* the trip's own pins while Explore is open: smaller, in their full colour with their icon, never a faded dot */

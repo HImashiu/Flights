@@ -343,11 +343,30 @@ const LOCT=new Set();let stayQ=Promise.resolve();
 const stayHasPlace=i=>{if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)};
 function stayLocate(i,again){if(!i||i.kind!=='stay'||stayHasPlace(i)||!again&&LOCT.has(i.id))return;LOCT.add(i.id);stayQ=stayQ.then(()=>stayFind(i.id)).catch(()=>{})}
 function stayLocateAll(){for(const i of T.items)if(i.kind==='stay')stayLocate(i)}
+// the name to look a stay up by: a listing's title loses its rating and selling points, and a bare "Rental unit in Tokyo" has no name to find
+const stayName=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim();return /^(rental unit|vivienda|entire|private room|apartment|condo|room|habitaci[oó]n|casa|loft|home)\b/i.test(s)?'':s.slice(0,150)};
+const looksAddr=s=>!!s&&/\d/.test(s)&&s.includes(',')&&s.length<200;
+const LODGE=/^(hotel|hostel|guest_house|motel|apartment|chalet|resort)$/;
+const nmWords=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g,' ').trim().split(' ').filter(w=>w&&!/^(the|hotel|hotels|inn|by|and|de|of)$/.test(w));
+const nmScore=(a,g)=>{const A=nmWords(a),G=new Set(nmWords(g));return A.length?A.filter(w=>G.has(w)).length/A.length:0};
+// the same search from this browser, for when the server's searches are turned away: Photon, then Nominatim, near the city
+async function browserFind(q,c,addr){const d=.35,bb=[c.lon-d,c.lat-d,c.lon+d,c.lat+d].map(x=>x.toFixed(4)),rows=[];
+  try{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lat='+c.lat+'&lon='+c.lon+'&limit=8&bbox='+bb.join(','));
+    if(r.ok)((await r.json()).features||[]).forEach(f=>{const p=f.properties||{},g=(f.geometry&&f.geometry.coordinates)||[];
+      rows.push({name:p.name||'',lat:+g[1],lon:+g[0],lodge:p.osm_key==='tourism'&&LODGE.test(p.osm_value),address:[p.street&&((p.housenumber?p.housenumber+' ':'')+p.street),p.district||p.locality,p.city].filter(Boolean).join(', ')})})}catch(_){}
+  if(!rows.length)try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&q='+encodeURIComponent(q)+'&viewbox='+[bb[0],bb[3],bb[2],bb[1]].join(',')+'&bounded=1');
+    if(r.ok)(await r.json()).forEach(x=>rows.push({name:x.name||'',lat:+x.lat,lon:+x.lon,lodge:x.category==='tourism'&&LODGE.test(x.type),address:String(x.display_name||'').split(', ').slice(0,3).join(', ')}))}catch(_){}
+  const ok=rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&km(c,r)<60);if(addr)return ok[0]||null;
+  const sc=ok.map(r=>({r,s:nmScore(q,r.name)})).filter(x=>x.s>=.5&&(x.r.lodge||x.s>=.99)).sort((a,b)=>(b.r.lodge-a.r.lodge)||(b.s-a.s));return sc.length?sc[0].r:null}
 async function stayFind(id){const i=T.items.find(x=>x.id===id),c=i&&cityById(i.city);if(!i||!c||c.lat==null)return;let s=null,src='';
   const get=async u=>{try{const r=await fetch(u,{headers:FN_H});return r.ok?await r.json():null}catch(_){return null}};
   if(i.link&&/^https?:\/\//.test(i.link)){const j=await get(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link)),h=j&&j.hotel;
     if(h&&h.lat!=null&&h.lon!=null&&km(c,{lat:h.lat,lon:h.lon})<80){s={lat:h.lat,lon:h.lon,address:h.address};src=stayHost(i.link)}}
-  if(!s&&(i.title||'').trim()){const j=await get(FN_BASE+'/place?q='+encodeURIComponent(i.title.trim())+'&lat='+c.lat+'&lon='+c.lon);if(j&&j.spot){s=j.spot;src='OpenStreetMap'}}
+  const nm=stayName(i.title);
+  if(!s&&nm){const j=await get(FN_BASE+'/place?q='+encodeURIComponent(nm)+'&lat='+c.lat+'&lon='+c.lon);if(j&&j.spot){s=j.spot;src='OpenStreetMap'}}
+  if(!s&&nm){const r=await browserFind(nm,c);if(r){s=r;src='OpenStreetMap'}}
+  // no name to find, or not found by name: its address, when the stay has one
+  if(!s&&looksAddr(i.sub)){const r=await browserFind(i.sub.replace(/\b\d{3}-\d{4}\b,?\s*/,''),c,true);if(r){s={lat:r.lat,lon:r.lon};src='OpenStreetMap, by its address'}}
   const cur=T.items.find(x=>x.id===id);if(!s||!cur||stayHasPlace(cur))return;
   change(()=>{cur.lat=s.lat;cur.lon=s.lon;if(!cur.sub&&s.address)cur.sub=s.address;if(!cur.local&&s.local)cur.local=s.local;cur.locFrom=src},{text:'found '+cur.title+' on the map',ref:cur.id});
   toast('Found '+cur.title+' on the map')}
