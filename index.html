@@ -255,7 +255,10 @@ svg{display:block}
 .splleg .chip{max-width:100%;height:32px;gap:6px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}.splleg .chip span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tbchip{height:22px;font-size:var(--fs-11)}
 .lksgh{display:flex;align-items:baseline;gap:8px;padding:var(--sp-2) var(--sp-3) 2px;font-size:var(--fs-12);color:var(--ink-3)}.lksgh b{font-size:var(--fs-12);color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
-.lksg{opacity:.78;border-left:2px dashed var(--line);margin-left:var(--sp-3)}.lksg:hover{opacity:1}.lksga{margin-left:6px;flex:none}
+.lksg{opacity:.78;border-left:2px dashed var(--line);margin-left:var(--sp-3)}.lksg.on{opacity:.92}.lksg:hover{opacity:1}.lksga{flex:none}
+.lkr.lksg{grid-template-columns:auto 1fr auto auto}.lksgx{display:flex;align-items:center;gap:6px}
+.lksgc{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 4px;font:inherit;font-size:var(--fs-12);color:var(--ink-3);cursor:pointer}
+.lksgc i{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-style:normal}.lksgc.on i{background:var(--ink-2);border-color:var(--ink-2);color:var(--bg)}.lksgc.on{color:var(--ink-2)}
 .lkfb{padding:0 16px 10px 52px}.lkfd{padding:0 var(--sp-3) var(--sp-2)}
 .fdbar{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-12);color:var(--ink-3)}
 .fdbar .fdt{display:flex;align-items:baseline;gap:6px}.fdbar .fdt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2888,7 +2891,7 @@ function seedTrip(){
     rates:{COP:1,CNY:560,JPY:27,USD:4000,EUR:4650},fxManual:{},
     people:[{id:'A',name:'A'},{id:'B',name:'B'},{id:'C',name:'C'}],maybe:2,
     cities,items,todos,choice:{out:'A',bjsh:'A','stay-sh':'A'},
-    food:{mode:'day',perDay:120000,perDayJp:180000,meals:{b:15000,l:35000,d:70000}},
+    food:{mode:'day',perDay:120000,perDayJp:120000,meals:{b:15000,l:35000,d:70000}},
     stayRate:{China:150000,Japan:300000},
     activity:[{by:'C',at:Date.now()-12e4,text:'proposed a stay',ref:null},{by:'A',at:Date.now()-108e5,text:'moved Bund at night to Day 3'}],
     drawings:[],notes:[],seen:{}}
@@ -3027,20 +3030,26 @@ function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities)
 // Each day in a city counts the daily allowance (or its three meals). Meals added as items are paid from the city's
 // whole allowance (allowance a day x its days), so what one day leaves over covers another day in the same city; only
 // what a city's meals spend beyond its whole allowance counts on top. Day totals leave meals out for the same reason.
-function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
+// one daily food allowance for every city, Japan too (the group's rule: 120,000 COP a day each); perDayJp is no longer used
+const foodRate=()=>{const f=T.food;return f.mode==='day'?f.perDay:f.meals.b+f.meals.l+f.meals.d};
+function foodDayBudget(d){const c=cityOnDay(d);if(!c||c.travel||c.open)return 0;return foodRate()}
 const foodItemCity=i=>{const d=dayOfItem(i);return d!=null?cityOnDay(d):cityById(i.city)};
-const foodMeals=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&foodItemCity(i)===c).reduce((a,i)=>a+(eachCost(i)||0),0);
+const foodMeals=c=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&foodItemCity(i)===c)||(sugCounts(i)&&cityOnDay(sugDayOf(i))===c)).reduce((a,i)=>a+(eachCost(i)||0),0);
 function foodCityBase(c){let s=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c)s+=foodDayBudget(d);return s}
 // a food suggestion: an idea kept off the itinerary, with the day and time it would fit (sugDOff, sugT); it costs nothing until put on its day
 function sugDayOf(i){if(i.city==null||i.sugDOff==null||i.sugDOff===''||i.dOff!=null)return null;const s=cityStarts()[i.city];return s==null?null:s+(+i.sugDOff)}
 const daySugs=d=>T.items.filter(i=>i.status==='idea'&&!i.grp&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
+// a food suggestion counts in the food budget unless its box is unticked (sugOn false). When several suggestions share
+// a day and a time they are options for one meal, so only the first counts until another is ticked (sugOn true)
+function sugCounts(i){if(i.kind!=='food'||i.status!=='idea'||i.grp)return false;const d=sugDayOf(i);if(d==null)return false;if(i.sugOn===true)return true;if(i.sugOn===false)return false;
+  const f=daySugs(d).find(x=>x.kind==='food'&&x.sugOn!==false&&(x.sugT||'')===(i.sugT||''));return f===i}
 // what a day's planned meals spend (ideas not on a day are suggestions and do not count until put on one)
-const foodDayMeals=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d).reduce((a,i)=>a+(eachCost(i)||0),0);
+const foodDayMeals=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).reduce((a,i)=>a+(eachCost(i)||0),0);
 const foodCityOver=c=>realCity(c)?Math.max(0,foodMeals(c)-foodCityBase(c)):0;
 const foodOverAll=()=>T.cities.filter(realCity).reduce((a,c)=>a+foodCityOver(c),0)+T.items.filter(i=>i.kind==='food'&&inPlan(i)&&!realCity(foodItemCity(i))).reduce((a,i)=>a+(eachCost(i)||0),0);
 // a day's cost: its items, leaving meals out (they come from the city's food allowance)
 const dayItemsCost=(its,d)=>its.filter(i=>inPlan(i)&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0);
-function foodEach(){const f=T.food,{cn,jp}=foodDays(),base=f.mode==='day'?cn*f.perDay+jp*f.perDayJp:(cn+jp)*(f.meals.b+f.meals.l+f.meals.d);
+function foodEach(){const {cn,jp}=foodDays(),base=(cn+jp)*foodRate();
   return base+foodOverAll()}
 // Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
 // A night's stay differs by city, not only by country. The group sets a typical price per country (Settings);
@@ -4022,7 +4031,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
   setTimeout(()=>{const i=T.items.find(x=>x.kind==='stay'&&x.grp&&isChosen(x));if(i&&i.lat==null){i.lat=35.6962;i.lon=139.7963}render()},2500);
-  {const BUILD='c6c0a2a7888d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='6024d01e15d1';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4097,7 +4106,7 @@ function wholeTripRow(){const te=tripEach();return srow(0,{name:'Whole trip',sub
 // its price, and each stop as a photo card with its total, its cost a night and a bar of stays, food and things to do.
 // Tapping a card opens its days, as before.
 const SPL=[['moves','Flights and trains',KIND.flight.fg],['stays','Stays',KIND.stay.fg],['food','Food',KIND.food.fg],['todo','Things to do',KIND.place.fg],['metro','Metro',KIND.ride.fg]];
-function cityFood(c){if(c.travel||!c.nights)return 0;const f=T.food,jp=c.country==='Japan';const base=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d);
+function cityFood(c){if(c.travel||!c.nights)return 0;const base=c.nights*foodRate();
   return base+foodCityOver(c)}
 function cityParts(c){const S=stayEach(c),todo=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0);
   return {stays:S.v,stayEst:S.est,food:cityFood(c),todo,metro:typeof metroCityEach==='function'?metroCityEach(c):0}}
@@ -4156,10 +4165,10 @@ function sheetKind(){let h=wholeTripRow();const te=tripEach();
    if(UI.fold['k:Metro']){all.forEach(([d,x])=>{const r=metroRow(x);h+=srow(2,{name:r.name,sub:esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'})+' · '+r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})});
      est.forEach(([c,v])=>h+=srow(2,{name:'Metro · '+c.name,sub:esc(metroEstSub(c)),icn:'metro',each:fmtN(v)}))}}
   const f=T.food,{cn,jp}=foodDays();
-  {let ov=foodOverAll();var fsub=(f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day')+' · planned meals count only beyond it'+(ov?' · '+fmtN(ov)+' over':'')}
+  {let ov=foodOverAll();var fsub=(f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day')+' · planned meals and ticked suggestions count only beyond it'+(ov?' · '+fmtN(ov)+' over':'')}
   h+=srow(1,{name:'Food',sub:fsub,icn:'food',each:fmtN(te.food),bar:'<span></span>'});
   h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
-  ${f.mode==='day'?`<div class="fdl"><span>Each person, each day in China · ${cn} days</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div><div class="fdl"><span>Each day in Japan · ${jp} days</span><input data-food="perDayJp" value="${fmtN(f.perDayJp)}"></div>`
+  ${f.mode==='day'?`<div class="fdl"><span>Each person, each day · ${cn+jp} days in every city</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div>`
   :`<div class="fdl"><span>Each person, each meal · ${cn+jp} days of 3 meals</span></div><div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
   return h}
 // settle up: who paid, who owes
@@ -4263,16 +4272,18 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
   const mrow=x=>{const r=metroRow(x);return `<div class="lkr lkmx"><span class="ii" style="--k:${KIND.ride.fg}">${ic('metro',14)}</span><span class="lkrx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="lkpr">${r.each==null?'<span class="np">no fare</span>':fmtN(r.each)}</span></div>`};
   return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkdh" data-act="goday" data-d="${d}"><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b>${tot&&its.filter(i=>eachCost(i)).length+mx.length>1?`<span>${fmtN(tot)}</span>`:''}</div>
     ${(()=>{const b=foodDayBudget(d);return b?`<div class="lkfd">${foodBar(foodDayMeals(d),b,'Food today · each')}</div>`:''})()}
-    ${its.map(i=>(mto.has(i.id)?mrow(mto.get(i.id)):'')+row(i)).join('')}
-    ${(()=>{const sg=daySugs(d);if(!sg.length)return '';const sum=sg.reduce((a,i)=>a+(eachCost(i)||0),0);
-      return `<div class="lksgh"><b>Suggestions</b><small>not counted until you add one${sum?' · ≈ '+fmtN(sum)+' if you went to all':''}</small></div>`+sg.map(i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i);
-        return `<div class="lkr lksg" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}</span><span class="lkpr">${e?'≈ '+fmtN(e):''}</span><button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></div>`}).join('')})()}
+    ${(()=>{const sg=daySugs(d),key=x=>(x.dayShift||0)*1440+(toMin(x.t)??1439),sk=x=>toMin(x.sugT)??1439;
+      const srow=i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i),on=sugCounts(i),fd=i.kind==='food';
+        return `<div class="lkr lksg${on?' on':''}" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}${esc(i.title)}</b><small>Suggestion${fd?(on?' · counts in the food budget':' · not counted'):''}${i.sub?' · '+esc(i.sub):''}</small></span><span class="lkpr">${e?(on?'':'≈ ')+fmtN(e):''}</span><span class="lksgx">${fd?`<button class="lksgc${on?' on':''}" role="checkbox" aria-checked="${on}" data-act="sugon" data-id="${i.id}" title="${on?'Untick to leave it out of the food budget':'Tick to count it in the food budget'}"><i>${on?ic('check',11,3):''}</i><span>Count</span></button>`:''}<button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></span></div>`};
+      // each suggestion sits among the day's plans at its time, before anything planned at the same minute or later
+      let out='',k=0;its.forEach(i=>{while(k<sg.length&&sk(sg[k])<key(i)){out+=srow(sg[k]);k++}out+=(mto.has(i.id)?mrow(mto.get(i.id)):'')+row(i)});
+      while(k<sg.length){out+=srow(sg[k]);k++}return out})()}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div>`}
 function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
   return `<button class="lkfree2${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}" data-act="${open?'cityday':'goday'}" data-d="${d}"><span><b>${esc(cnt>1?fmtSpan(d,e):fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b><small>${open?'No city yet':'Nothing planned yet'}</small></span>${ic('plus',14,2.6)}</button>`}
 // a city's typical stay price and its food allowance are in the total, so they are shown under the city, one tap from changing them
-function foodSub(c){const f=T.food,jp=c.country==='Japan',base=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d),ov=Math.max(0,cityFood(c)-base);
-  return (f.mode==='day'?fmtN(jp?f.perDayJp:f.perDay)+' a day each':'breakfast, lunch and dinner each')+' · planned meals come out of it'+(ov?' · '+fmtN(ov)+' over it':'')+' · estimate'}
+function foodSub(c){const f=T.food,base=c.nights*foodRate(),ov=Math.max(0,cityFood(c)-base);
+  return (f.mode==='day'?fmtN(f.perDay)+' a day each':'breakfast, lunch and dinner each')+' · planned meals come out of it'+(ov?' · '+fmtN(ov)+' over it':'')+' · estimate'}
 // the food allowance as a bar: what the planned meals use of it, and what is left (or how far over)
 function foodBar(used,budget,label){const left=budget-used,pct=budget?Math.min(100,used/budget*100):100;
   return `<div class="fdbar${left<0?' over':''}"><div class="fdt"><span>${label}</span><b>${fmtN(used)} <small>of ${fmtN(budget)}</small></b><em>${left>=0?fmtN(left)+' left':fmtN(-left)+' over'}</em></div><i><s style="width:${pct.toFixed(1)}%"></s></i></div>`}
@@ -4311,7 +4322,8 @@ function look4(){const H=lkHead();const n=tripDays();let b='<div class="splroute
   setTimeout(()=>{const b=$('#sbody');if(!b)return;const r=[...b.querySelectorAll('[data-sd]')].find(x=>+x.dataset.sd<=d&&d<=+(x.dataset.sd2||x.dataset.sd))||[...b.querySelectorAll('[data-sd]')].filter(x=>+x.dataset.sd<=d).pop();if(r)b.scrollTo({top:r.offsetTop-b.offsetTop,behavior:'smooth'})},40)}}
 
 // a suggestion goes onto its day at its time, and from then on counts like any planned meal
-Object.assign(ACT,{sugadd:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i||i.sugDOff==null)return;const ti=i.title;
+Object.assign(ACT,{sugon:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const was=sugCounts(i),ti=i.title;
+  change(()=>{i.sugOn=!was},{text:(was?'left out of the food budget: ':'counted in the food budget: ')+ti,ref:i.id});render()},sugadd:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i||i.sugDOff==null)return;const ti=i.title;
   change(()=>{i.dOff=+i.sugDOff;if(i.sugT&&!i.t)i.t=i.sugT;i.status='chosen'},{text:'added '+ti+' to its day'});render();toast(ti+' is on the day now')}});
 
 // ===== itin.js =====
