@@ -245,10 +245,13 @@ function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)
 const foodItemsDay=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d);
 function foodOver(d){const s=foodItemsDay(d).reduce((a,i)=>a+(eachCost(i)||0),0);return Math.max(0,s-foodDayBudget(d))}
 const foodLoose=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)==null&&(!c||i.city===c.id)).reduce((a,i)=>a+(eachCost(i)||0),0);
+function foodSlack(c){let s=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c){const x=foodItemsDay(d).reduce((a,i)=>a+(eachCost(i)||0),0);s+=Math.max(0,foodDayBudget(d)-x)}return s}
+const foodLooseOver=c=>Math.max(0,foodLoose(c)-foodSlack(c));
+const foodLooseAll=()=>T.cities.filter(realCity).reduce((a,c)=>a+foodLooseOver(c),0)+T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)==null&&!realCity(cityById(i.city))).reduce((a,i)=>a+(eachCost(i)||0),0);
 // a day's cost: its items, with its meals counted as above
 const dayItemsCost=(its,d)=>its.filter(i=>inPlan(i)&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0)+foodOver(d);
 function foodEach(){const f=T.food,{cn,jp}=foodDays(),base=f.mode==='day'?cn*f.perDay+jp*f.perDayJp:(cn+jp)*(f.meals.b+f.meals.l+f.meals.d);
-  let over=0;for(let d=1;d<=tripDays();d++)over+=foodOver(d);return base+over+foodLoose()}
+  let over=0;for(let d=1;d<=tripDays();d++)over+=foodOver(d);return base+over+foodLooseAll()}
 // Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
 // A night's stay differs by city, not only by country. The group sets a typical price per country (Settings);
 // each city is that times how dear it usually is against the rest of its country (an estimate: Tokyo and Kyoto
