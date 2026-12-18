@@ -339,9 +339,9 @@ const stayHost=u=>{try{return new URL(u).hostname.replace(/^(www|m|us|uk|au|sg|e
 // its name looked up on OpenStreetMap near the city. The address and the name for taxi drivers come along where they were
 // empty. Every stay without a place of its own is looked up once a session, one at a time; a stay that sits on the city's
 // own point counts as having none ----
-const LOCT=new Set();let locQ=Promise.resolve();
+const LOCT=new Set();let stayQ=Promise.resolve();
 const stayHasPlace=i=>{if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)};
-function stayLocate(i,again){if(!i||i.kind!=='stay'||stayHasPlace(i)||!again&&LOCT.has(i.id))return;LOCT.add(i.id);locQ=locQ.then(()=>stayFind(i.id)).catch(()=>{})}
+function stayLocate(i,again){if(!i||i.kind!=='stay'||stayHasPlace(i)||!again&&LOCT.has(i.id))return;LOCT.add(i.id);stayQ=stayQ.then(()=>stayFind(i.id)).catch(()=>{})}
 function stayLocateAll(){for(const i of T.items)if(i.kind==='stay')stayLocate(i)}
 async function stayFind(id){const i=T.items.find(x=>x.id===id),c=i&&cityById(i.city);if(!i||!c||c.lat==null)return;let s=null,src='';
   const get=async u=>{try{const r=await fetch(u,{headers:FN_H});return r.ok?await r.json():null}catch(_){return null}};
