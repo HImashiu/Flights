@@ -120,7 +120,7 @@ function seedTrip(){
 }
 
 // ---------- state ----------
-const LS='trip-planner-v2-pvfix1', LSME='trip-planner-me';
+const LS='trip-planner-v2-pvfix2', LSME='trip-planner-me';
 let T=null; // the trip
 let ME=localStorage.getItem(LSME)||'A';
 const UNDO=[];
