@@ -184,6 +184,13 @@ function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // las
 const cityById=id=>T.cities.find(c=>c.id===id);
 function dayOfItem(i){if(i.city==null||i.dOff==null)return null;const s=cityStarts()[i.city];return s==null?null:s+i.dOff}
 function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities){if(st[c.id]<=n)cur=c}return cur}
+// the stay a day sets out from: the chosen stay of the city that day, once it has a spot of its own; not on its check-in day
+// (the day starts at the airport or station) nor on a day with a train or flight (the day is spent moving)
+function dayHome(d){const c=cityOnDay(d);if(!c||c.travel)return null;const s=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&typeof stayHasPlace==='function'&&stayHasPlace(i));
+  if(!s||dayOfItem(s)===d)return null;if(T.items.some(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d))return null;return s}
+// a day's stops in time order, as the map joins them, starting from the stay it sets out from
+function dayStops(d){const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  const h=dayHome(d);return h&&!ds.includes(h)?[h,...ds]:ds}
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
   if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];
     // still flying: an overnight flight that lands on a later day is the day's name

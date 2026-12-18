@@ -2495,3 +2495,7 @@ span.prow{cursor:default}
 .wstop{position:absolute;top:7px;bottom:7px;width:5px;margin-left:-2px;border-radius:var(--r-pill);background:var(--bg);opacity:.7;pointer-events:none}
 /* the time on the ground at a layover is a pale stretch inside the bar; the bar's words stay on top of it */
 .wb>span{position:relative;z-index:1}
+/* a stay's name and photo open its booking page */
+a.sph{display:block;overflow:hidden;padding:0}a.sph img{width:100%;height:100%;object-fit:cover;display:block}
+a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline}
+.ilbl a.stl{display:block;font-size:var(--fs-12);overflow:hidden;text-overflow:ellipsis;font-weight:700;color:inherit;text-decoration:none;pointer-events:auto}.ilbl a.stl:hover{text-decoration:underline}

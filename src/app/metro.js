@@ -113,7 +113,7 @@ function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.l
   return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
 // ---------- the day's metro rides as costs in the Trip sheet ----------
 // The stops of a day in time order, as the map joins them (the same filter as the day route in map.js)
-function dayStopsOf(d){return T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999))}
+function dayStopsOf(d){return dayStops(d)}
 // each hop the plan takes by metro (chosen, or suggested by hopPlan) with its single fare for one person: the fare table's band
 // for the distance ridden, or, where a city publishes only a range (Kyoto), the middle of it as an estimate. A hop whose ride
 // was already saved as an item of the day (Save to Day) is left out, so nothing counts twice
