@@ -380,6 +380,12 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   metroQuiet(quiet);
+  // the day's city: every hotel option shows, a bed pin with its name, its option letter and price, even when the day's route dims the rest
+  if(LAYERS.places&&MAP.z>=9&&UI.day)for(const i of dayStays(UI.day)){if(dayIds.has(i.id))continue;const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;dayIds.add(i.id);const K=KIND.stay;
+    placed.push([x-16,y-16,x+16,y+16]);html+=`<span class="ipin tipx big" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,15,2.4)}</span>`;
+    const e=eachCost(i),sub=[i.grp?'Option '+i.alt+(isChosen(i)?' · chosen':''):'',e?fmtN(e)+' each':''].filter(Boolean).join(' · '),w=Math.min(190,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
+    const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2],side=R[2]<W||L[0]<0?'r':'l';placed.push(side==='r'?R:L);
+    html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
   if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;// the room a photo can grow into: between the tool column on the left and the sheet or panel on the right

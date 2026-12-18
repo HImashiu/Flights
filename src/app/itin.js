@@ -134,9 +134,14 @@ function svpFix(){$$('.svp').forEach(vp=>{const k=vp.querySelector('.strk');if(!
   let x=UI.sxl==null?0:UI.sxl;const o=k.offsetLeft-16,a=o+(s-1)*CW,b=o+(s-1+len)*CW+32,vw=vp.clientWidth;if(a<x||b>x+vw)x=len*CW>vw?a:(a+b)/2-vw/2;vp.scrollLeft=x;UI.sxl=vp.scrollLeft})}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('svp'))UI.sxl=t.scrollLeft},true);
 // desktop: when the Route sheet opens on a day, or the day changes, the map frames that day's stops above the sheet
-function dayFrame(){if(innerWidth<=820||!UI.open||UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'&&rpCur())||!['day','week'].includes(UI.scope))return;const k=UI.scope+UI.day;if(UI._fd===k)return;UI._fd=k;
-  const c=cityOnDay(UI.day),ps=T.items.filter(i=>dayOfItem(i)===UI.day&&i.lat!=null&&(!i.grp||isChosen(i))&&i.kind!=='flight');
-  setTimeout(()=>{if(UI.scope==='week'){const cs=[];for(let d=UI.day;d<UI.day+7&&d<=tripDays();d++){const x=cityOnDay(d);if(x&&!cs.includes(x))cs.push(x)}bandFit(cs)}else if(ps.length>1)bandFit(ps,14);else if(c&&!c.travel&&!c.open)bandFit([ps[0]||c],ps.length?14:11)},60)}
+function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'&&rpCur()))return;const pill=!UI.open;
+  if(!pill&&(innerWidth<=820||!['day','week'].includes(UI.scope)))return;const k=(pill?'p':UI.scope)+UI.day;
+  // with the sheet closed, picking a day in the strip zooms into that day's city; the first draw keeps the whole trip in view
+  if(pill){if(UI._fp===undefined){UI._fp=k;return}if(UI._fp===k)return;UI._fp=k}else{if(UI._fd===k)return;UI._fd=k}
+  const c=cityOnDay(UI.day),ps=T.items.filter(i=>dayOfItem(i)===UI.day&&i.lat!=null&&(!i.grp||isChosen(i))&&i.kind!=='flight'&&i.kind!=='train'),all=[...ps,...dayStays(UI.day).filter(i=>!ps.includes(i))];
+  setTimeout(()=>{if(!pill&&UI.scope==='week'){const cs=[];for(let d=UI.day;d<UI.day+7&&d<=tripDays();d++){const x=cityOnDay(d);if(x&&!cs.includes(x))cs.push(x)}bandFit(cs)}else if(all.length>1)bandFit(all,14);else if(c&&!c.travel&&!c.open)bandFit([all[0]||c],all.length?14:12)},60)}
+// the hotel options of a day's city that have a real spot on the map (see stayLocate)
+function dayStays(d){const c=cityOnDay(d);if(!c||c.travel||c.open)return [];return T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&typeof stayHasPlace==='function'&&stayHasPlace(i))}
 function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSync);dayFrame();if(!UI.open)UI._fd=null;const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
   if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
     pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'#e5e7eb'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${fmtDay(k+1,{day:'numeric'})}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
