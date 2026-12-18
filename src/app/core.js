@@ -119,11 +119,11 @@ function seedTrip(){
 }
 
 // ---------- state ----------
-const LS='trip-planner-v2', LSME='trip-planner-me';
+const LS='trip-planner-v2-pvfix2', LSME='trip-planner-me';
 let T=null; // the trip
 let ME=localStorage.getItem(LSME)||'A';
 const UNDO=[];
-function load(){
+function load(){if(/boom/.test(location.search)&&!sessionStorage.bootRetry)throw new Error('test failure');
   try{const h=location.hash.match(/#trip=([^&]+)/);if(h){/* handled by share.js after load */}}catch(e){}
   try{const s=localStorage.getItem(LS);if(s)T=JSON.parse(s)}catch(e){}
   if(!T||T.v!==2)T=seedTrip();
