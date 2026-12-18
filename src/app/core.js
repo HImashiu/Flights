@@ -246,6 +246,9 @@ function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)
 const foodItemCity=i=>{const d=dayOfItem(i);return d!=null?cityOnDay(d):cityById(i.city)};
 const foodMeals=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&foodItemCity(i)===c).reduce((a,i)=>a+(eachCost(i)||0),0);
 function foodCityBase(c){let s=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c)s+=foodDayBudget(d);return s}
+// a food suggestion: an idea kept off the itinerary, with the day and time it would fit (sugDOff, sugT); it costs nothing until put on its day
+function sugDayOf(i){if(i.city==null||i.sugDOff==null||i.sugDOff===''||i.dOff!=null)return null;const s=cityStarts()[i.city];return s==null?null:s+(+i.sugDOff)}
+const daySugs=d=>T.items.filter(i=>i.status==='idea'&&!i.grp&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
 // what a day's planned meals spend (ideas not on a day are suggestions and do not count until put on one)
 const foodDayMeals=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d).reduce((a,i)=>a+(eachCost(i)||0),0);
 const foodCityOver=c=>realCity(c)?Math.max(0,foodMeals(c)-foodCityBase(c)):0;

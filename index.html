@@ -254,6 +254,8 @@ svg{display:block}
 .spldot{position:absolute;left:-22px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3.5px var(--c)}
 .splleg .chip{max-width:100%;height:32px;gap:6px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}.splleg .chip span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tbchip{height:22px;font-size:var(--fs-11)}
+.lksgh{display:flex;align-items:baseline;gap:8px;padding:var(--sp-2) var(--sp-3) 2px;font-size:var(--fs-12);color:var(--ink-3)}.lksgh b{font-size:var(--fs-12);color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.lksg{opacity:.78;border-left:2px dashed var(--line);margin-left:var(--sp-3)}.lksg:hover{opacity:1}.lksga{margin-left:6px;flex:none}
 .lkfb{padding:0 16px 10px 52px}.lkfd{padding:0 var(--sp-3) var(--sp-2)}
 .fdbar{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-12);color:var(--ink-3)}
 .fdbar .fdt{display:flex;align-items:baseline;gap:6px}.fdbar .fdt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3015,6 +3017,9 @@ function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)
 const foodItemCity=i=>{const d=dayOfItem(i);return d!=null?cityOnDay(d):cityById(i.city)};
 const foodMeals=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&foodItemCity(i)===c).reduce((a,i)=>a+(eachCost(i)||0),0);
 function foodCityBase(c){let s=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c)s+=foodDayBudget(d);return s}
+// a food suggestion: an idea kept off the itinerary, with the day and time it would fit (sugDOff, sugT); it costs nothing until put on its day
+function sugDayOf(i){if(i.city==null||i.sugDOff==null||i.sugDOff===''||i.dOff!=null)return null;const s=cityStarts()[i.city];return s==null?null:s+(+i.sugDOff)}
+const daySugs=d=>T.items.filter(i=>i.status==='idea'&&!i.grp&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
 // what a day's planned meals spend (ideas not on a day are suggestions and do not count until put on one)
 const foodDayMeals=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d).reduce((a,i)=>a+(eachCost(i)||0),0);
 const foodCityOver=c=>realCity(c)?Math.max(0,foodMeals(c)-foodCityBase(c)):0;
@@ -3997,7 +4002,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='798d7e9a2c49';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='4ab3db20b88c';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4239,6 +4244,9 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
   return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkdh" data-act="goday" data-d="${d}"><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b>${tot&&its.filter(i=>eachCost(i)).length+mx.length>1?`<span>${fmtN(tot)}</span>`:''}</div>
     ${(()=>{const b=foodDayBudget(d);return b?`<div class="lkfd">${foodBar(foodDayMeals(d),b,'Food today · each')}</div>`:''})()}
     ${its.map(i=>(mto.has(i.id)?mrow(mto.get(i.id)):'')+row(i)).join('')}
+    ${(()=>{const sg=daySugs(d);if(!sg.length)return '';const sum=sg.reduce((a,i)=>a+(eachCost(i)||0),0);
+      return `<div class="lksgh"><b>Suggestions</b><small>not counted until you add one${sum?' · ≈ '+fmtN(sum)+' if you went to all':''}</small></div>`+sg.map(i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i);
+        return `<div class="lkr lksg" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}</span><span class="lkpr">${e?'≈ '+fmtN(e):''}</span><button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></div>`}).join('')})()}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div>`}
 function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
   return `<button class="lkfree2${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}" data-act="${open?'cityday':'goday'}" data-d="${d}"><span><b>${esc(cnt>1?fmtSpan(d,e):fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b><small>${open?'No city yet':'Nothing planned yet'}</small></span>${ic('plus',14,2.6)}</button>`}
@@ -4273,7 +4281,7 @@ function look4(){const H=lkHead();const n=tripDays();let b='<div class="splroute
         <em class="splph" style="${ph?`background-image:url('${esc(ph)}')`:''}"></em>
         <div class="splrow"><span><b>${esc(cName(c))}</b><small>${esc(cityWhen(c))}</small></span><span class="splsum"><b>${fmtN(tot)}</b><small>${c.nights?fmtN(tot/c.nights)+' a night':''}</small></span></div>
         ${tot?splBar(P,tot):''}</div></div>${lkEst(c)}`}
-    let k=d;while(k<=e){if(lkDayItems(k).length){b+=lkDay(k);k++}else{let z=k;while(z<e&&!lkDayItems(z+1).length)z++;b+=lkOpen(k,z,c);k=z+1}}
+    const busy=x=>lkDayItems(x).length||daySugs(x).length;let k=d;while(k<=e){if(busy(k)){b+=lkDay(k);k++}else{let z=k;while(z<e&&!busy(z+1))z++;b+=lkOpen(k,z,c);k=z+1}}
     d=e+1}
   b+='</div>';
   return `<div class="inner lk">${H.html}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():b+lkNoDate()}</div></div>`}
@@ -4281,6 +4289,10 @@ function look4(){const H=lkHead();const n=tripDays();let b='<div class="splroute
 // in the sheet, picking a day scrolls the sheet to it
 {const g=ACT.goday;ACT.goday=t=>{g(t);if(!(UI.sheet&&UI.sv==='T'&&t.closest&&t.closest('#side')))return;const d=+t.dataset.d;
   setTimeout(()=>{const b=$('#sbody');if(!b)return;const r=[...b.querySelectorAll('[data-sd]')].find(x=>+x.dataset.sd<=d&&d<=+(x.dataset.sd2||x.dataset.sd))||[...b.querySelectorAll('[data-sd]')].filter(x=>+x.dataset.sd<=d).pop();if(r)b.scrollTo({top:r.offsetTop-b.offsetTop,behavior:'smooth'})},40)}}
+
+// a suggestion goes onto its day at its time, and from then on counts like any planned meal
+Object.assign(ACT,{sugadd:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i||i.sugDOff==null)return;const ti=i.title;
+  change(()=>{i.dOff=+i.sugDOff;if(i.sugT&&!i.t)i.t=i.sugT;i.status='chosen'},{text:'added '+ti+' to its day'});render();toast(ti+' is on the day now')}});
 
 // ===== itin.js =====
 // ---------- itinerary ----------

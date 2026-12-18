@@ -210,6 +210,9 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
   return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkdh" data-act="goday" data-d="${d}"><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b>${tot&&its.filter(i=>eachCost(i)).length+mx.length>1?`<span>${fmtN(tot)}</span>`:''}</div>
     ${(()=>{const b=foodDayBudget(d);return b?`<div class="lkfd">${foodBar(foodDayMeals(d),b,'Food today · each')}</div>`:''})()}
     ${its.map(i=>(mto.has(i.id)?mrow(mto.get(i.id)):'')+row(i)).join('')}
+    ${(()=>{const sg=daySugs(d);if(!sg.length)return '';const sum=sg.reduce((a,i)=>a+(eachCost(i)||0),0);
+      return `<div class="lksgh"><b>Suggestions</b><small>not counted until you add one${sum?' · ≈ '+fmtN(sum)+' if you went to all':''}</small></div>`+sg.map(i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i);
+        return `<div class="lkr lksg" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}</span><span class="lkpr">${e?'≈ '+fmtN(e):''}</span><button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></div>`}).join('')})()}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div>`}
 function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
   return `<button class="lkfree2${UI.day>=d&&UI.day<=e?' cur':''}" data-sd="${d}" data-sd2="${e}" data-act="${open?'cityday':'goday'}" data-d="${d}"><span><b>${esc(cnt>1?fmtSpan(d,e):fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b><small>${open?'No city yet':'Nothing planned yet'}</small></span>${ic('plus',14,2.6)}</button>`}
@@ -244,7 +247,7 @@ function look4(){const H=lkHead();const n=tripDays();let b='<div class="splroute
         <em class="splph" style="${ph?`background-image:url('${esc(ph)}')`:''}"></em>
         <div class="splrow"><span><b>${esc(cName(c))}</b><small>${esc(cityWhen(c))}</small></span><span class="splsum"><b>${fmtN(tot)}</b><small>${c.nights?fmtN(tot/c.nights)+' a night':''}</small></span></div>
         ${tot?splBar(P,tot):''}</div></div>${lkEst(c)}`}
-    let k=d;while(k<=e){if(lkDayItems(k).length){b+=lkDay(k);k++}else{let z=k;while(z<e&&!lkDayItems(z+1).length)z++;b+=lkOpen(k,z,c);k=z+1}}
+    const busy=x=>lkDayItems(x).length||daySugs(x).length;let k=d;while(k<=e){if(busy(k)){b+=lkDay(k);k++}else{let z=k;while(z<e&&!busy(z+1))z++;b+=lkOpen(k,z,c);k=z+1}}
     d=e+1}
   b+='</div>';
   return `<div class="inner lk">${H.html}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():b+lkNoDate()}</div></div>`}
@@ -252,3 +255,7 @@ function look4(){const H=lkHead();const n=tripDays();let b='<div class="splroute
 // in the sheet, picking a day scrolls the sheet to it
 {const g=ACT.goday;ACT.goday=t=>{g(t);if(!(UI.sheet&&UI.sv==='T'&&t.closest&&t.closest('#side')))return;const d=+t.dataset.d;
   setTimeout(()=>{const b=$('#sbody');if(!b)return;const r=[...b.querySelectorAll('[data-sd]')].find(x=>+x.dataset.sd<=d&&d<=+(x.dataset.sd2||x.dataset.sd))||[...b.querySelectorAll('[data-sd]')].filter(x=>+x.dataset.sd<=d).pop();if(r)b.scrollTo({top:r.offsetTop-b.offsetTop,behavior:'smooth'})},40)}}
+
+// a suggestion goes onto its day at its time, and from then on counts like any planned meal
+Object.assign(ACT,{sugadd:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i||i.sugDOff==null)return;const ti=i.title;
+  change(()=>{i.dOff=+i.sugDOff;if(i.sugT&&!i.t)i.t=i.sugT;i.status='chosen'},{text:'added '+ti+' to its day'});render();toast(ti+' is on the day now')}});
