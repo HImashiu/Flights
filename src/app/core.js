@@ -112,7 +112,7 @@ function seedTrip(){
     rates:{COP:1,CNY:560,JPY:27,USD:4000,EUR:4650},fxManual:{},
     people:[{id:'A',name:'A'},{id:'B',name:'B'},{id:'C',name:'C'}],maybe:2,
     cities,items,todos,choice:{out:'A',bjsh:'A','stay-sh':'A'},
-    food:{mode:'day',perDay:120000,perDayJp:120000,meals:{b:15000,l:35000,d:70000}},
+    food:{mode:'day',perDay:120000,perDayJp:180000,meals:{b:15000,l:35000,d:70000}},
     stayRate:{China:150000,Japan:300000},
     activity:[{by:'C',at:Date.now()-12e4,text:'proposed a stay',ref:null},{by:'A',at:Date.now()-108e5,text:'moved Bund at night to Day 3'}],
     drawings:[],notes:[],seen:{}}
@@ -184,15 +184,6 @@ function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // las
 const cityById=id=>T.cities.find(c=>c.id===id);
 function dayOfItem(i){if(i.city==null||i.dOff==null)return null;const s=cityStarts()[i.city];return s==null?null:s+i.dOff}
 function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities){if(st[c.id]<=n)cur=c}return cur}
-// a stay has a spot of its own when it has coordinates that are not just its city's point (the same test as stayHasPlace)
-function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)}
-// the stay a day sets out from: the chosen stay of the city that day, once it has a spot of its own; not on its check-in day
-// (the day starts at the airport or station) nor on a day with a train or flight (the day is spent moving)
-function dayHome(d){const c=cityOnDay(d);if(!c||c.travel)return null;const s=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&hasSpot(i));
-  if(!s||dayOfItem(s)===d)return null;if(T.items.some(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d))return null;return s}
-// a day's stops in time order, as the map joins them, starting from the stay it sets out from (dayStops in city.js is the city view's own list)
-function dayRoute(d){const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
-  const h=dayHome(d);return h&&!ds.includes(h)?[h,...ds]:ds}
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
   if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];
     // still flying: an overnight flight that lands on a later day is the day's name
@@ -251,29 +242,20 @@ function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities)
 // Each day in a city counts the daily allowance (or its three meals). Meals added as items are paid from the city's
 // whole allowance (allowance a day x its days), so what one day leaves over covers another day in the same city; only
 // what a city's meals spend beyond its whole allowance counts on top. Day totals leave meals out for the same reason.
-// one daily food allowance for every city, Japan too (the group's rule: 120,000 COP a day each); perDayJp is no longer used
-const foodRate=()=>{const f=T.food;return f.mode==='day'?f.perDay:f.meals.b+f.meals.l+f.meals.d};
-function foodDayBudget(d){const c=cityOnDay(d);if(!c||c.travel||c.open)return 0;return foodRate()}
+function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
 const foodItemCity=i=>{const d=dayOfItem(i);return d!=null?cityOnDay(d):cityById(i.city)};
-const foodMeals=c=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&foodItemCity(i)===c)||(sugCounts(i)&&cityOnDay(sugDayOf(i))===c)).reduce((a,i)=>a+(eachCost(i)||0),0);
+const foodMeals=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&foodItemCity(i)===c).reduce((a,i)=>a+(eachCost(i)||0),0);
 function foodCityBase(c){let s=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c)s+=foodDayBudget(d);return s}
 // a food suggestion: an idea kept off the itinerary, with the day and time it would fit (sugDOff, sugT); it costs nothing until put on its day
 function sugDayOf(i){if(i.city==null||i.sugDOff==null||i.sugDOff===''||i.dOff!=null)return null;const s=cityStarts()[i.city];return s==null?null:s+(+i.sugDOff)}
-const daySugs=d=>T.items.filter(i=>i.status==='idea'&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
-// a food suggestion counts in the food budget unless its box is unticked (sugOn false). Suggestions that are options for
-// one meal (the same group, or else the same day and time) count one at a time: the group's chosen one, else the first,
-// until another is ticked (sugOn true)
-const sugSlot=i=>i.grp||('t'+(i.sugT||''));
-function sugCounts(i){if(i.kind!=='food'||i.status!=='idea')return false;const d=sugDayOf(i);if(d==null)return false;if(i.sugOn===true)return true;if(i.sugOn===false)return false;
-  const ch=i.grp&&T.choice[i.grp];if(ch)return i.alt===ch;
-  const f=daySugs(d).find(x=>x.kind==='food'&&x.sugOn!==false&&sugSlot(x)===sugSlot(i));return f===i}
+const daySugs=d=>T.items.filter(i=>i.status==='idea'&&!i.grp&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
 // what a day's planned meals spend (ideas not on a day are suggestions and do not count until put on one)
-const foodDayMeals=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).reduce((a,i)=>a+(eachCost(i)||0),0);
+const foodDayMeals=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d).reduce((a,i)=>a+(eachCost(i)||0),0);
 const foodCityOver=c=>realCity(c)?Math.max(0,foodMeals(c)-foodCityBase(c)):0;
 const foodOverAll=()=>T.cities.filter(realCity).reduce((a,c)=>a+foodCityOver(c),0)+T.items.filter(i=>i.kind==='food'&&inPlan(i)&&!realCity(foodItemCity(i))).reduce((a,i)=>a+(eachCost(i)||0),0);
 // a day's cost: its items, leaving meals out (they come from the city's food allowance)
 const dayItemsCost=(its,d)=>its.filter(i=>inPlan(i)&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0);
-function foodEach(){const {cn,jp}=foodDays(),base=(cn+jp)*foodRate();
+function foodEach(){const f=T.food,{cn,jp}=foodDays(),base=f.mode==='day'?cn*f.perDay+jp*f.perDayJp:(cn+jp)*(f.meals.b+f.meals.l+f.meals.d);
   return base+foodOverAll()}
 // Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
 // A night's stay differs by city, not only by country. The group sets a typical price per country (Settings);
