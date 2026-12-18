@@ -255,17 +255,20 @@ function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities)
 const foodRate=()=>{const f=T.food;return f.mode==='day'?f.perDay:f.meals.b+f.meals.l+f.meals.d};
 function foodDayBudget(d){const c=cityOnDay(d);if(!c||c.travel||c.open)return 0;return foodRate()}
 const foodItemCity=i=>{const d=dayOfItem(i);return d!=null?cityOnDay(d):cityById(i.city)};
-const foodMeals=c=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&foodItemCity(i)===c)||(sugCounts(i)&&cityOnDay(sugDayOf(i))===c)).reduce((a,i)=>a+(eachCost(i)||0),0);
+const foodMeals=c=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&foodItemCity(i)===c)||(sugCounts(i)&&cityOnDay(sugDayOf(i))===c)).reduce((a,i)=>a+(eachCost(i)||0),0);
 function foodCityBase(c){let s=0;for(let d=1;d<=tripDays();d++)if(cityOnDay(d)===c)s+=foodDayBudget(d);return s}
 // a food suggestion: an idea kept off the itinerary, with the day and time it would fit (sugDOff, sugT); it costs nothing until put on its day
 function sugDayOf(i){if(i.city==null||i.sugDOff==null||i.sugDOff===''||i.dOff!=null)return null;const s=cityStarts()[i.city];return s==null?null:s+(+i.sugDOff)}
-const daySugs=d=>T.items.filter(i=>i.status==='idea'&&!i.grp&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
-// a food suggestion counts in the food budget unless its box is unticked (sugOn false). When several suggestions share
-// a day and a time they are options for one meal, so only the first counts until another is ticked (sugOn true)
-function sugCounts(i){if(i.kind!=='food'||i.status!=='idea'||i.grp)return false;const d=sugDayOf(i);if(d==null)return false;if(i.sugOn===true)return true;if(i.sugOn===false)return false;
-  const f=daySugs(d).find(x=>x.kind==='food'&&x.sugOn!==false&&(x.sugT||'')===(i.sugT||''));return f===i}
+const daySugs=d=>T.items.filter(i=>i.status==='idea'&&sugDayOf(i)===d).sort((a,b)=>(toMin(a.sugT)??9999)-(toMin(b.sugT)??9999));
+// a food suggestion counts in the food budget unless its box is unticked (sugOn false). Suggestions that are options for
+// one meal (the same group, or else the same day and time) count one at a time: the group's chosen one, else the first,
+// until another is ticked (sugOn true)
+const sugSlot=i=>i.grp||('t'+(i.sugT||''));
+function sugCounts(i){if(i.kind!=='food'||i.status!=='idea')return false;const d=sugDayOf(i);if(d==null)return false;if(i.sugOn===true)return true;if(i.sugOn===false)return false;
+  const ch=i.grp&&T.choice[i.grp];if(ch)return i.alt===ch;
+  const f=daySugs(d).find(x=>x.kind==='food'&&x.sugOn!==false&&sugSlot(x)===sugSlot(i));return f===i}
 // what a day's planned meals spend (ideas not on a day are suggestions and do not count until put on one)
-const foodDayMeals=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).reduce((a,i)=>a+(eachCost(i)||0),0);
+const foodDayMeals=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).reduce((a,i)=>a+(eachCost(i)||0),0);
 const foodCityOver=c=>realCity(c)?Math.max(0,foodMeals(c)-foodCityBase(c)):0;
 const foodOverAll=()=>T.cities.filter(realCity).reduce((a,c)=>a+foodCityOver(c),0)+T.items.filter(i=>i.kind==='food'&&inPlan(i)&&!realCity(foodItemCity(i))).reduce((a,i)=>a+(eachCost(i)||0),0);
 // a day's cost: its items, leaving meals out (they come from the city's food allowance)
