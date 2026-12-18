@@ -335,6 +335,22 @@ function stayCityOf(addr,name){const a=stayNorm(addr),n=stayNorm(name);
 // where the address says it is, for the note: the town and region, without the country
 const stayWhere=a=>{const p=String(a||'').split(',').map(s=>s.trim()).filter(Boolean);if(p.length>1&&/^(china|japan|people's republic of china)$/i.test(p[p.length-1]))p.pop();return p.slice(-2).join(', ')};
 const stayHost=u=>{try{return new URL(u).hostname.replace(/^(www|m|us|uk|au|sg|en)\./,'')}catch(e){return 'link'}};
+// ---- a stay's place: the point its booking page gives (Trip.com, Booking and most hotel sites carry one) or, failing that,
+// its name looked up on OpenStreetMap near the city. The address and the name for taxi drivers come along where they were
+// empty. Every stay without a place of its own is looked up once a session, one at a time; a stay that sits on the city's
+// own point counts as having none ----
+const LOCT=new Set();let locQ=Promise.resolve();
+const stayHasPlace=i=>{if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)};
+function stayLocate(i,again){if(!i||i.kind!=='stay'||stayHasPlace(i)||!again&&LOCT.has(i.id))return;LOCT.add(i.id);locQ=locQ.then(()=>stayFind(i.id)).catch(()=>{})}
+function stayLocateAll(){for(const i of T.items)if(i.kind==='stay')stayLocate(i)}
+async function stayFind(id){const i=T.items.find(x=>x.id===id),c=i&&cityById(i.city);if(!i||!c||c.lat==null)return;let s=null,src='';
+  const get=async u=>{try{const r=await fetch(u,{headers:FN_H});return r.ok?await r.json():null}catch(_){return null}};
+  if(i.link&&/^https?:\/\//.test(i.link)){const j=await get(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link)),h=j&&j.hotel;
+    if(h&&h.lat!=null&&h.lon!=null&&km(c,{lat:h.lat,lon:h.lon})<80){s={lat:h.lat,lon:h.lon,address:h.address};src=stayHost(i.link)}}
+  if(!s&&(i.title||'').trim()){const j=await get(FN_BASE+'/place?q='+encodeURIComponent(i.title.trim())+'&lat='+c.lat+'&lon='+c.lon);if(j&&j.spot){s=j.spot;src='OpenStreetMap'}}
+  const cur=T.items.find(x=>x.id===id);if(!s||!cur||stayHasPlace(cur))return;
+  change(()=>{cur.lat=s.lat;cur.lon=s.lon;if(!cur.sub&&s.address)cur.sub=s.address;if(!cur.local&&s.local)cur.local=s.local;cur.locFrom=src},{text:'found '+cur.title+' on the map',ref:cur.id});
+  toast('Found '+cur.title+' on the map')}
 function stayForm(c){const f=UI.form,ph=f.sphotos||[],cur0=c.country==='Japan'?'JPY':'CNY';
   const prev=f.sload?`<div class="sread"><span class="shim">Reading ${esc(stayHost(f.slink))}…</span></div>`
     :f.serr?`<div class="hint keep">${ic('info',13)}<span>${esc(f.serr)}</span></div>`
@@ -370,7 +386,7 @@ Object.assign(ACT,{
       grp:g,alt:nextAlt(g),status:'option'});
     // the page's "from" price, kept as it was read: it says where and when it came from
     if(f.sfrom&&it.price===f.sfromv&&cur===f.sfromc)it.psrc='from '+f.ssite+', '+f.sdate;
-    change(()=>{T.items.push(it);if(!T.choice[g])T.choice[g]=it.alt},{text:'proposed a stay '+it.title,ref:it.id});UI.form={city:c.id,stab:'cmp'};render();toast('Proposed '+it.title+' for '+c.name.split(' · ')[0],true)}});
+    change(()=>{T.items.push(it);if(!T.choice[g])T.choice[g]=it.alt},{text:'proposed a stay '+it.title,ref:it.id});stayLocate(it);UI.form={city:c.id,stab:'cmp'};render();toast('Proposed '+it.title+' for '+c.name.split(' · ')[0],true)}});
 document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel==='stay'){const c=cityById(UI.form.city);const v=parseAmt(e.target.value);if(typeof v==='number'&&v!==stayRateOf(c))change(()=>{T.stayRate=Object.assign({},T.stayRate,{[cityKey(c)]:v})},{text:'changed the typical stay price in '+cityKey(c)})}
   if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
 

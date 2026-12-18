@@ -198,6 +198,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     const t=cd.getData&&cd.getData('text');if(t){quickAdd(t)}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
+  setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
   {const BUILD='__BUILD__';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}

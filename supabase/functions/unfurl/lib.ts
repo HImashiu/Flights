@@ -28,6 +28,9 @@ export type Hotel = {
   reviews: number | null;
   price: { text: string; v: number | null; cur: string | null } | null;
   photos: string[];
+  /** where the page puts the hotel: schema.org geo, or the centre of its map link */
+  lat?: number | null;
+  lon?: number | null;
 };
 
 const cache = new Map<string, { at: number; card: Card }>();
@@ -301,6 +304,7 @@ export function parseHotel(html: string, pageUrl: string): Hotel | null {
     }
   }
   const price = priceText ? parsePrice(priceText.replace(/^from\s*/i, "")) : null;
+  const geo = hotelGeo(h);
   if (price && /^from/i.test(priceText)) price.text = priceText;
   return {
     name: clip(String(h.name || ""), 160),
@@ -310,7 +314,28 @@ export function parseHotel(html: string, pageUrl: string): Hotel | null {
     reviews: num(ar.reviewCount),
     price,
     photos: imgs.slice(0, 8),
+    lat: geo ? geo[0] : null,
+    lon: geo ? geo[1] : null,
   };
+}
+
+/** The hotel's place from its schema.org data: geo (GeoCoordinates), latitude/longitude, or a map link's centre. */
+export function hotelGeo(h: Record<string, unknown>): [number, number] | null {
+  const ok = (a: unknown, b: unknown): [number, number] | null => {
+    const la = Number(a), lo = Number(b);
+    return a != null && b != null && a !== "" && b !== "" && Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 &&
+        Math.abs(lo) <= 180 && !(la === 0 && lo === 0)
+      ? [Math.round(la * 1e5) / 1e5, Math.round(lo * 1e5) / 1e5]
+      : null;
+  };
+  const g = (Array.isArray(h.geo) ? h.geo[0] : h.geo) as Record<string, unknown> | undefined;
+  const fromGeo = g && ok(g.latitude, g.longitude);
+  if (fromGeo) return fromGeo;
+  const direct = ok(h.latitude, h.longitude);
+  if (direct) return direct;
+  const map = String(h.hasMap || "");
+  const m = map.match(/[?&](?:center|ll|q)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+  return m ? ok(m[1], m[2]) : null;
 }
 
 // ---------- providers ----------

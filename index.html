@@ -3970,7 +3970,8 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     const t=cd.getData&&cd.getData('text');if(t){quickAdd(t)}});
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
-  {const BUILD='736b512ef43a';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
+  {const BUILD='d6239fe4702f';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5306,6 +5307,22 @@ function stayCityOf(addr,name){const a=stayNorm(addr),n=stayNorm(name);
 // where the address says it is, for the note: the town and region, without the country
 const stayWhere=a=>{const p=String(a||'').split(',').map(s=>s.trim()).filter(Boolean);if(p.length>1&&/^(china|japan|people's republic of china)$/i.test(p[p.length-1]))p.pop();return p.slice(-2).join(', ')};
 const stayHost=u=>{try{return new URL(u).hostname.replace(/^(www|m|us|uk|au|sg|en)\./,'')}catch(e){return 'link'}};
+// ---- a stay's place: the point its booking page gives (Trip.com, Booking and most hotel sites carry one) or, failing that,
+// its name looked up on OpenStreetMap near the city. The address and the name for taxi drivers come along where they were
+// empty. Every stay without a place of its own is looked up once a session, one at a time; a stay that sits on the city's
+// own point counts as having none ----
+const LOCT=new Set();let locQ=Promise.resolve();
+const stayHasPlace=i=>{if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)};
+function stayLocate(i,again){if(!i||i.kind!=='stay'||stayHasPlace(i)||!again&&LOCT.has(i.id))return;LOCT.add(i.id);locQ=locQ.then(()=>stayFind(i.id)).catch(()=>{})}
+function stayLocateAll(){for(const i of T.items)if(i.kind==='stay')stayLocate(i)}
+async function stayFind(id){const i=T.items.find(x=>x.id===id),c=i&&cityById(i.city);if(!i||!c||c.lat==null)return;let s=null,src='';
+  const get=async u=>{try{const r=await fetch(u,{headers:FN_H});return r.ok?await r.json():null}catch(_){return null}};
+  if(i.link&&/^https?:\/\//.test(i.link)){const j=await get(FN_BASE+'/unfurl?url='+encodeURIComponent(i.link)),h=j&&j.hotel;
+    if(h&&h.lat!=null&&h.lon!=null&&km(c,{lat:h.lat,lon:h.lon})<80){s={lat:h.lat,lon:h.lon,address:h.address};src=stayHost(i.link)}}
+  if(!s&&(i.title||'').trim()){const j=await get(FN_BASE+'/place?q='+encodeURIComponent(i.title.trim())+'&lat='+c.lat+'&lon='+c.lon);if(j&&j.spot){s=j.spot;src='OpenStreetMap'}}
+  const cur=T.items.find(x=>x.id===id);if(!s||!cur||stayHasPlace(cur))return;
+  change(()=>{cur.lat=s.lat;cur.lon=s.lon;if(!cur.sub&&s.address)cur.sub=s.address;if(!cur.local&&s.local)cur.local=s.local;cur.locFrom=src},{text:'found '+cur.title+' on the map',ref:cur.id});
+  toast('Found '+cur.title+' on the map')}
 function stayForm(c){const f=UI.form,ph=f.sphotos||[],cur0=c.country==='Japan'?'JPY':'CNY';
   const prev=f.sload?`<div class="sread"><span class="shim">Reading ${esc(stayHost(f.slink))}…</span></div>`
     :f.serr?`<div class="hint keep">${ic('info',13)}<span>${esc(f.serr)}</span></div>`
@@ -5341,7 +5358,7 @@ Object.assign(ACT,{
       grp:g,alt:nextAlt(g),status:'option'});
     // the page's "from" price, kept as it was read: it says where and when it came from
     if(f.sfrom&&it.price===f.sfromv&&cur===f.sfromc)it.psrc='from '+f.ssite+', '+f.sdate;
-    change(()=>{T.items.push(it);if(!T.choice[g])T.choice[g]=it.alt},{text:'proposed a stay '+it.title,ref:it.id});UI.form={city:c.id,stab:'cmp'};render();toast('Proposed '+it.title+' for '+c.name.split(' · ')[0],true)}});
+    change(()=>{T.items.push(it);if(!T.choice[g])T.choice[g]=it.alt},{text:'proposed a stay '+it.title,ref:it.id});stayLocate(it);UI.form={city:c.id,stab:'cmp'};render();toast('Proposed '+it.title+' for '+c.name.split(' · ')[0],true)}});
 document.addEventListener('change',e=>{if(e.target.dataset.f==='rate'&&UI.panel==='stay'){const c=cityById(UI.form.city);const v=parseAmt(e.target.value);if(typeof v==='number'&&v!==stayRateOf(c))change(()=>{T.stayRate=Object.assign({},T.stayRate,{[cityKey(c)]:v})},{text:'changed the typical stay price in '+cityKey(c)})}
   if(e.target.dataset.photofor){addPhotoFiles([...e.target.files],e.target.dataset.photofor)}});
 
@@ -5629,7 +5646,9 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
     else if(k==='day'){if(!v){i.dOff=null}else{const c=cityOnDay(+v);i.city=c.id;i.dOff=+v-cityStarts()[c.id];if(!i.t)i.t=freeSlot(+v,i.dur,i.id)}}
     else if(k==='city'){i.city=v||null;if(!v)i.dOff=null;else if(i.dOff!=null){const c=cityById(v);i.dOff=Math.min(i.dOff,c.nights)}}
     else if(k==='dur'){const h=v.match(/(\d+(?:\.\d+)?)\s*h/),m=v.match(/(\d+)\s*m/),n=v.match(/^\s*(\d+)\s*$/);i.dur=Math.round((h?+h[1]*60:0)+(m?+m[1]:0)+(n?+n[1]:0))||60}
-    else if(k==='t')i.t=v||null;else if(k==='note'){i.note=v;if(i.sub&&!i.note)i.sub=''}else i[k]=v},{text:'edited '+i.title,ref:i.id})});
+    else if(k==='t')i.t=v||null;else if(k==='note'){i.note=v;if(i.sub&&!i.note)i.sub=''}else i[k]=v},{text:'edited '+i.title,ref:i.id});
+  // a stay given a new link, name or city is looked up on the map again
+  if(i.kind==='stay'&&/^(link|title|city|kind)$/.test(k)&&typeof stayLocate==='function')stayLocate(i,true)});
 document.addEventListener('keydown',e=>{if(e.target.id==='ecmt'&&e.key==='Enter'&&e.target.value.trim()){const i=T.items.find(x=>x.id===UI.edit);const v=e.target.value.trim();change(()=>{i.comments=i.comments||[];i.comments.push({by:ME,at:Date.now(),text:v})},{text:'commented on '+i.title,ref:i.id})}
   if(e.target.dataset&&e.target.dataset.e==='title'&&e.key==='Enter')e.target.blur()});
 Object.assign(ACT,{

@@ -1,14 +1,15 @@
 # Edge Functions
 
-These are two small server endpoints in the trip's Supabase project (`cuiutfjnqqoczwhvteyk`). Any key they need
+These are three small server endpoints in the trip's Supabase project (`cuiutfjnqqoczwhvteyk`). Any key they need
 stays in Supabase, so it never appears in the page.
 
 | Function    | Call                                                 | Answer                                                         |
 | ----------- | ---------------------------------------------------- | -------------------------------------------------------------- |
 | `unfurl`    | `GET /functions/v1/unfurl?url=<link>`                | `{title, image, author, caption, provider, url, embed, hotel}` |
 | `whatsthis` | `POST /functions/v1/whatsthis` `{image, lat?, lon?}` | `{name, local_name, what, why_it_matters, confidence, model}` |
+| `place`     | `GET /functions/v1/place?q=<hotel>&lat=<city>&lon=<city>` | `{spot: {name, lat, lon, address, local, kind, osm} \| null}` |
 
-Both functions:
+All three functions:
 
 - answer only `https://himashiu.github.io` and `http://localhost:8765`. Any other page, or a call with no `Origin`,
   gets 403.
@@ -180,3 +181,14 @@ async function whatsThis(file, lat, lon) {
 - **Not tested:** a real Anthropic call (no key was used), `supabase functions serve` (no Supabase CLI or Docker on
   this machine) and the deployed functions. A real TikTok short link and a public Xiaohongshu post were not tried
   either: the links used were made up. Check these after you deploy and set the key.
+
+## place
+
+- Finds a stay on the map from its name and its city's point: OpenStreetMap's Nominatim, searched within about 40 km
+  of the city. The answer is a place to stay (`tourism=hotel`, `hostel`, `guest_house`, …) whose name has at least half
+  of the asked words, nearest the city on a tie, or `null` when none fits. `local` is its Japanese or Chinese name, for
+  taxi drivers.
+- Nominatim's usage policy asks for an app name and at most one request a second: the function sends
+  `trip-planner-place/1.0` and waits between requests. Answers are kept for a day. 20 calls a minute per IP.
+- The app calls it for a stay with no place of its own, after the stay's link (`unfurl`, which now also returns the
+  page's own `hotel.lat`/`hotel.lon`) gave none.

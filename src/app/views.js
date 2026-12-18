@@ -45,7 +45,9 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
     else if(k==='day'){if(!v){i.dOff=null}else{const c=cityOnDay(+v);i.city=c.id;i.dOff=+v-cityStarts()[c.id];if(!i.t)i.t=freeSlot(+v,i.dur,i.id)}}
     else if(k==='city'){i.city=v||null;if(!v)i.dOff=null;else if(i.dOff!=null){const c=cityById(v);i.dOff=Math.min(i.dOff,c.nights)}}
     else if(k==='dur'){const h=v.match(/(\d+(?:\.\d+)?)\s*h/),m=v.match(/(\d+)\s*m/),n=v.match(/^\s*(\d+)\s*$/);i.dur=Math.round((h?+h[1]*60:0)+(m?+m[1]:0)+(n?+n[1]:0))||60}
-    else if(k==='t')i.t=v||null;else if(k==='note'){i.note=v;if(i.sub&&!i.note)i.sub=''}else i[k]=v},{text:'edited '+i.title,ref:i.id})});
+    else if(k==='t')i.t=v||null;else if(k==='note'){i.note=v;if(i.sub&&!i.note)i.sub=''}else i[k]=v},{text:'edited '+i.title,ref:i.id});
+  // a stay given a new link, name or city is looked up on the map again
+  if(i.kind==='stay'&&/^(link|title|city|kind)$/.test(k)&&typeof stayLocate==='function')stayLocate(i,true)});
 document.addEventListener('keydown',e=>{if(e.target.id==='ecmt'&&e.key==='Enter'&&e.target.value.trim()){const i=T.items.find(x=>x.id===UI.edit);const v=e.target.value.trim();change(()=>{i.comments=i.comments||[];i.comments.push({by:ME,at:Date.now(),text:v})},{text:'commented on '+i.title,ref:i.id})}
   if(e.target.dataset&&e.target.dataset.e==='title'&&e.key==='Enter')e.target.blur()});
 Object.assign(ACT,{

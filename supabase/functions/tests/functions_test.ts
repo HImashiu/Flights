@@ -2,9 +2,10 @@
 // Run: deno test supabase/functions/tests/   (no network, no key)
 
 import { assert, assertEquals, assertRejects } from "jsr:@std/assert@1";
-import { assertPublic, Blocked, embedFor, isPrivateIp, parseHotel, parseMeta, parsePrice, providerOf, tripHotelUrl } from "../unfurl/lib.ts";
+import { assertPublic, Blocked, embedFor, hotelGeo, isPrivateIp, parseHotel, parseMeta, parsePrice, providerOf, tripHotelUrl } from "../unfurl/lib.ts";
 import { readImage, readPlace, tidyAnswer } from "../whatsthis/lib.ts";
 import { gate, makeRateLimiter } from "../_shared/http.ts";
+import { nameScore, pickSpot, readQuery, searchUrl } from "../place/lib.ts";
 
 Deno.test("private and loopback addresses are refused", () => {
   for (
@@ -159,4 +160,38 @@ Deno.test("prices and a page's Hotel data", () => {
   assertEquals(h.price, { text: "From US$323", v: 323, cur: "USD" });
   assertEquals(h.photos.length, 2);
   assertEquals(parseHotel("<p>no data</p>", "https://example.com/"), null);
+});
+
+Deno.test("a hotel page's own place: geo, latitude/longitude, or its map link", () => {
+  assertEquals(hotelGeo({ geo: { "@type": "GeoCoordinates", latitude: "35.7303", longitude: 139.7122 } }), [35.7303, 139.7122]);
+  assertEquals(hotelGeo({ latitude: 31.2304, longitude: 121.4737 }), [31.2304, 121.4737]);
+  assertEquals(hotelGeo({ hasMap: "https://maps.example.com/?center=39.9042,116.4074&zoom=15" }), [39.9042, 116.4074]);
+  assertEquals(hotelGeo({ geo: { latitude: 0, longitude: 0 } }), null);
+  assertEquals(hotelGeo({ name: "No place" }), null);
+});
+
+Deno.test("place: the hotel that the name means, near the city", () => {
+  const rows = [
+    { lat: "35.70", lon: "139.75", name: "Sakura Cafe", category: "amenity", type: "cafe", namedetails: { name: "サクラカフェ" } },
+    {
+      lat: "35.72718",
+      lon: "139.71061",
+      name: "Sakura Hotel Ikebukuro",
+      category: "tourism",
+      type: "hotel",
+      osm_type: "node",
+      osm_id: 42,
+      namedetails: { name: "サクラホテル池袋", "name:en": "Sakura Hotel Ikebukuro" },
+      address: { house_number: "2-40-7", road: "Ikebukuro", suburb: "Toshima", city: "Tokyo" },
+    },
+  ];
+  const s = pickSpot(rows, "Sakura Hotel Ikebukuro", 35.68, 139.76)!;
+  assertEquals(s.lat, 35.72718);
+  assertEquals(s.local, "サクラホテル池袋");
+  assertEquals(s.osm, "node/42");
+  assert(s.address!.includes("Toshima"));
+  assertEquals(pickSpot(rows, "Park Hyatt", 35.68, 139.76), null);
+  assert(nameScore("Hotel Sakura Ikebukuro", "Sakura Hotel Ikebukuro") === 1);
+  assert(searchUrl("Sakura Hotel", 35.68, 139.76).includes("bounded=1"));
+  assert("error" in readQuery(new URL("https://x/place?q=&lat=1&lon=2")));
 });
