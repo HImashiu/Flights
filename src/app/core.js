@@ -184,9 +184,11 @@ function tripDays(){let d=1;for(const c of T.cities)d+=c.nights;return d} // las
 const cityById=id=>T.cities.find(c=>c.id===id);
 function dayOfItem(i){if(i.city==null||i.dOff==null)return null;const s=cityStarts()[i.city];return s==null?null:s+i.dOff}
 function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities){if(st[c.id]<=n)cur=c}return cur}
+// a stay has a spot of its own when it has coordinates that are not just its city's point (the same test as stayHasPlace)
+function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)}
 // the stay a day sets out from: the chosen stay of the city that day, once it has a spot of its own; not on its check-in day
 // (the day starts at the airport or station) nor on a day with a train or flight (the day is spent moving)
-function dayHome(d){const c=cityOnDay(d);if(!c||c.travel)return null;const s=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&typeof stayHasPlace==='function'&&stayHasPlace(i));
+function dayHome(d){const c=cityOnDay(d);if(!c||c.travel)return null;const s=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&hasSpot(i));
   if(!s||dayOfItem(s)===d)return null;if(T.items.some(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d))return null;return s}
 // a day's stops in time order, as the map joins them, starting from the stay it sets out from
 function dayStops(d){const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
