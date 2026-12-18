@@ -208,6 +208,7 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
     return `<div class="lkr" data-item="${i.id}" data-hov="${i.id}">${ph?`<span class="lkph" style="background-image:url('${esc(String(ph).replace(/\/\d+px-/,'/120px-'))}')"></span>`:`<span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span>`}<span class="lkrx"><b>${i.t?`<i>${esc(i.t)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${esc(nm)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${lkPrice(i)}</div>`};
   const mrow=x=>{const r=metroRow(x);return `<div class="lkr lkmx"><span class="ii" style="--k:${KIND.ride.fg}">${ic('metro',14)}</span><span class="lkrx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="lkpr">${r.each==null?'<span class="np">no fare</span>':fmtN(r.each)}</span></div>`};
   return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkdh" data-act="goday" data-d="${d}"><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b>${tot&&its.filter(i=>eachCost(i)).length+mx.length>1?`<span>${fmtN(tot)}</span>`:''}</div>
+    ${(()=>{const b=foodDayBudget(d);return b?`<div class="lkfd">${foodBar(foodDayMeals(d),b,'Food today · each')}</div>`:''})()}
     ${its.map(i=>(mto.has(i.id)?mrow(mto.get(i.id)):'')+row(i)).join('')}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div>`}
 function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
@@ -215,11 +216,15 @@ function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
 // a city's typical stay price and its food allowance are in the total, so they are shown under the city, one tap from changing them
 function foodSub(c){const f=T.food,jp=c.country==='Japan',base=f.mode==='day'?c.nights*(jp?f.perDayJp:f.perDay):c.nights*(f.meals.b+f.meals.l+f.meals.d),ov=Math.max(0,cityFood(c)-base);
   return (f.mode==='day'?fmtN(jp?f.perDayJp:f.perDay)+' a day each':'breakfast, lunch and dinner each')+' · planned meals come out of it'+(ov?' · '+fmtN(ov)+' over it':'')+' · estimate'}
+// the food allowance as a bar: what the planned meals use of it, and what is left (or how far over)
+function foodBar(used,budget,label){const left=budget-used,pct=budget?Math.min(100,used/budget*100):100;
+  return `<div class="fdbar${left<0?' over':''}"><div class="fdt"><span>${label}</span><b>${fmtN(used)} <small>of ${fmtN(budget)}</small></b><em>${left>=0?fmtN(left)+' left':fmtN(-left)+' over'}</em></div><i><s style="width:${pct.toFixed(1)}%"></s></i></div>`}
 function lkEst(c){if(c.travel||c.open||!c.nights)return '';const S=stayEach(c),F=cityFood(c);
   const ch=[];if(S.est)ch.push(`<button class="chip" data-act="panel" data-p="stay" data-arg="${c.id}" title="No stay chosen yet: ${c.nights} night${c.nights>1?'s':''} at the typical price for ${esc(c.country||'')} count until one is · tap to compare stays">${ic('bed',13,2.2)}<span>Typical stay</span><b>≈ ${fmtN(S.v)}</b></button>`);
   if(F)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(foodSub(c))} · change it under Kind">${ic('food',13,2.2)}<span>Food</span><b>≈ ${fmtN(F)}</b></button>`);
   const M=metroCityEst(c);if(M)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(metroEstSub(c))}">${ic('metro',13,2.2)}<span>Metro</span><b>≈ ${fmtN(M)}</b></button>`);
-  return ch.length?`<div class="lkest splleg">${ch.join('')}</div>`:''}
+  const fb=T.food&&foodCityBase(c)?foodBar(foodMeals(c),foodCityBase(c),'Food budget · '+esc(c.name.split(' · ')[0])+' · each'):'';
+  return ch.length||fb?`<div class="lkest splleg">${ch.join('')}</div>${fb?`<div class="lkfb">${fb}</div>`:''}`:''}
 function lkCityHead(c,s,e,its){const n=tripDays();const own=!c.travel&&!c.open&&c.nights;const tot=its.filter(i=>!own||i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0)+(own?stayEach(c).v+cityFood(c)+metroCityEach(c):0),np=its.filter(i=>i.price==null||i.price==='').length;
   const dates=esc(fmtDay(s,{weekday:'short',day:'numeric'}))+(e>s?' – '+esc(fmtDay(e,{weekday:'short',day:'numeric',month:'short'})):' '+esc(fmtDay(s,{month:'short'})));
   const act=c.open?`data-act="cityday" data-d="${s}"`:c.travel&&!c.fixed?`data-act="goday" data-d="${s}"`:`data-act="citycard" data-id="${c.id}" data-d="${s}"`;
