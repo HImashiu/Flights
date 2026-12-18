@@ -113,7 +113,7 @@ function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.l
   return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
 // ---------- the day's metro rides as costs in the Trip sheet ----------
 // The stops of a day in time order, as the map joins them (the same filter as the day route in map.js)
-function dayStopsOf(d){return T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999))}
+function dayStopsOf(d){return dayRoute(d)}
 // each hop the plan takes by metro (chosen, or suggested by hopPlan) with its single fare for one person: the fare table's band
 // for the distance ridden, or, where a city publishes only a range (Kyoto), the middle of it as an estimate. A hop whose ride
 // was already saved as an item of the day (Save to Day) is left out, so nothing counts twice
@@ -142,7 +142,7 @@ function metroEstSub(c){const t=metroTypical(c),n=metroEstDays(c);if(!t||!n)retu
   return `${MX_DAY} rides a day · ${n} day${n>1?'s':''} with nothing planned · about ${sym}${fmtN(t.p)} each · estimate`}
 // one metro hop as a row of the sheet: from and to, the lines, the fare in its own money
 function metroRow(x){const H=x.H,lines=H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '),sym=x.fare?(x.fare.cur==='JPY'||x.fare.cur==='CNY'?'¥':x.fare.cur+' '):'';
-  return {name:'Metro · '+x.a.title+' → '+x.b.title,sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
+  const nm=i=>i.kind==='stay'?String(i.title).split(' · ★')[0].split(' | ')[0].split(' · ')[0]:i.title;return {name:'Metro · '+nm(x.a)+' → '+nm(x.b),sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"

@@ -329,7 +329,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();let quiet=false;
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
-    const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===UI.day&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+    const ds=dayRoute(UI.day),home=dayHome(UI.day)===ds[0]?ds[0]:null;
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
@@ -374,8 +374,12 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
       const rk=UI.day+':'+ds.map(i=>i.id+(i.go||'')).join(),now=performance.now();if(MAP.rk!==rk){MAP.rk=rk;MAP.rt0=now}
       const el=(now-MAP.rt0)/1000;svg+=`<g class="droute${el<1.2&&!RMQ.matches?' rin':''}" style="--rd:${(-el).toFixed(2)}s">${rs}</g>`}
-    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;
-      html+=`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${k+1}</i></span>`;
+    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;const hm=i===home;
+      // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
+      html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
+        :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${home?k:k+1}</i></span>`;
+      if(hm){const nm=String(i.title).split(' · ★')[0].split(' | ')[0],w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.id}">${stayNameLink(i,nm)}<small>Start of the day</small></span>`}return}
       const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
@@ -386,7 +390,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     placed.push([x-16,y-16,x+16,y+16]);html+=`<span class="ipin hotel${lab?' big':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(K.icon,lab?16:13,2.4)}</span>`;
     if(!lab)continue;const e=eachCost(i),nm=String(i.title).split(' · ★')[0].split(' | ')[0],sub=[i.grp?'Option '+i.alt+(isChosen(i)?' · chosen':''):'',e?fmtN(e)+' each':''].filter(Boolean).join(' · '),w=Math.min(190,Math.max(nm.length,sub.length)*6.3+20),lh=sub?34:24;
     const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2],side=R[2]<W||L[0]<0?'r':'l';placed.push(side==='r'?R:L);
-    html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}"><b>${esc(nm)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}}
+    html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}">${stayNameLink(i,nm)}${sub?`<small>${esc(sub)}</small>`:''}</span>`}}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
   if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;// the room a photo can grow into: between the tool column on the left and the sheet or panel on the right
