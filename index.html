@@ -2777,6 +2777,7 @@ const CHEAP=[
 ['KYO','OSA',580,'JPY','JR Special Rapid',29],['KYO','HIJ',4500,'JPY','highway bus',360],['KYO','FUK',6000,'JPY','overnight bus',600],['OSA','HIJ',4000,'JPY','highway bus',300],['OSA','FUK',5500,'JPY','overnight bus',570],['HIJ','FUK',4300,'JPY','highway bus',270]];
 
 // ===== core.js =====
+window.addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno;const d=document.createElement('pre');d.id='pverr';d.textContent='ERR '+e.message+'\n'+(e.error&&e.error.stack||'');d.style.cssText='position:fixed;z-index:99999;top:0;left:0;right:0;background:#fee;font-size:11px;white-space:pre-wrap';document.body&&document.body.appendChild(d)});
 // ---------- small helpers ----------
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2898,7 +2899,7 @@ function seedTrip(){
 }
 
 // ---------- state ----------
-const LS='trip-planner-v2', LSME='trip-planner-me';
+const LS='trip-planner-v2-pv'+Date.now(), LSME='trip-planner-me';
 let T=null; // the trip
 let ME=localStorage.getItem(LSME)||'A';
 const UNDO=[];
@@ -4033,7 +4034,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='38dd044f25a6';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='9cdc12c89923';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -7525,7 +7526,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
-  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
+  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\]|raw\.githack\.com)$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
   // never sends without first taking the server's copy in: a failed read sends nothing (a copy that missed others' edits would
   // overwrite them). A save while a send is under way goes out right after it, not never.
   async flush(skipPull){if(!navigator.onLine||SYNC.readOnly())return;if(SYNC.busy){SYNC.again=1;return}SYNC.busy=true;SYNC.again=0;

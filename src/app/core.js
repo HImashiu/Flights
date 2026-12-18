@@ -1,3 +1,4 @@
+window.addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno;const d=document.createElement('pre');d.id='pverr';d.textContent='ERR '+e.message+'\n'+(e.error&&e.error.stack||'');d.style.cssText='position:fixed;z-index:99999;top:0;left:0;right:0;background:#fee;font-size:11px;white-space:pre-wrap';document.body&&document.body.appendChild(d)});
 // ---------- small helpers ----------
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -119,7 +120,7 @@ function seedTrip(){
 }
 
 // ---------- state ----------
-const LS='trip-planner-v2', LSME='trip-planner-me';
+const LS='trip-planner-v2-pv'+Date.now(), LSME='trip-planner-me';
 let T=null; // the trip
 let ME=localStorage.getItem(LSME)||'A';
 const UNDO=[];
