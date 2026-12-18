@@ -239,8 +239,16 @@ function stKey(i){if(i.grp&&!isChosen(i))return 'option';if(i.grp&&isChosen(i)&&
 
 // Food, auto: allowance a day, or each meal
 function foodDays(){const st=cityStarts();let cn=0,jp=0;for(const c of T.cities){if(c.travel)continue;const n=Math.max(c.nights,0)+(c===T.cities[T.cities.length-2]?1:0);if(c.country==='Japan')jp+=c.nights;else cn+=c.nights}return {cn,jp}}
-function foodEach(){const f=T.food,{cn,jp}=foodDays();if(f.mode==='day')return cn*f.perDay+jp*f.perDayJp;
-  const m=f.meals;const base=(cn+jp)*(m.b+m.l+m.d);const planned=T.items.filter(i=>i.kind==='food'&&dayOfItem(i)&&i.price!=null).reduce((s,i)=>s+Math.max(0,(eachCost(i)||0)-m.d),0);return base+planned}
+// Each day in a city counts the daily allowance (or its three meals). Meals added to a day as items are paid from that
+// allowance, so they count only for what they spend beyond it that day; a meal with no day counts whole
+function foodDayBudget(d){const c=cityOnDay(d),f=T.food;if(!c||c.travel||c.open||d>=cityStarts()[c.id]+c.nights)return 0;return f.mode==='day'?(c.country==='Japan'?f.perDayJp:f.perDay):f.meals.b+f.meals.l+f.meals.d}
+const foodItemsDay=d=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)===d);
+function foodOver(d){const s=foodItemsDay(d).reduce((a,i)=>a+(eachCost(i)||0),0);return Math.max(0,s-foodDayBudget(d))}
+const foodLoose=c=>T.items.filter(i=>i.kind==='food'&&inPlan(i)&&dayOfItem(i)==null&&(!c||i.city===c.id)).reduce((a,i)=>a+(eachCost(i)||0),0);
+// a day's cost: its items, with its meals counted as above
+const dayItemsCost=(its,d)=>its.filter(i=>inPlan(i)&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0)+foodOver(d);
+function foodEach(){const f=T.food,{cn,jp}=foodDays(),base=f.mode==='day'?cn*f.perDay+jp*f.perDayJp:(cn+jp)*(f.meals.b+f.meals.l+f.meals.d);
+  let over=0;for(let d=1;d<=tripDays();d++)over+=foodOver(d);return base+over+foodLoose()}
 // Stays: chosen stay items, else the city's typical rate (an estimate shown as such)
 // A night's stay differs by city, not only by country. The group sets a typical price per country (Settings);
 // each city is that times how dear it usually is against the rest of its country (an estimate: Tokyo and Kyoto
@@ -281,7 +289,7 @@ function refFare(a,b){const sa=CITY_STA[a.name],sb=CITY_STA[b.name];const pr=x=>
 function tripEach(who=ME){const r={moves:0,stays:0,food:foodEach(),other:0,est:0,unpriced:0,metro:0};
   for(const c of T.cities){const L=legInto(c);if(L.v!=null){if(L.est)r.est+=L.v;else r.moves+=L.v}else if(!L.est||c.travel)r.unpriced++;
     r.stays+=stayEach(c).v}
-  for(const i of T.items){if(!inPlan(i)||isMove(i)||i.kind==='stay')continue;if(!sharers(i).includes(who))continue;const e=eachCost(i);if(e==null){r.unpriced++;continue}r.other+=e}
+  for(const i of T.items){if(!inPlan(i)||isMove(i)||i.kind==='stay'||i.kind==='food')continue;if(!sharers(i).includes(who))continue;const e=eachCost(i);if(e==null){r.unpriced++;continue}r.other+=e}
   // the metro rides between the day's stops, at their single fares (metro.js): one ride a person, shared by nobody
   r.metro=typeof metroEach==='function'?metroEach():0;
   r.total=r.moves+r.stays+r.food+r.other+r.est+r.metro;return r}
