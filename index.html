@@ -4189,7 +4189,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='5b0432bd6e39';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='8f77049723e0';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -8012,7 +8012,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
-  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
+  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\]|raw\.githack\.com)$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
   // never sends without first taking the server's copy in: a failed read sends nothing (a copy that missed others' edits would
   // overwrite them). A save while a send is under way goes out right after it, not never.
   async flush(skipPull){if(!navigator.onLine||SYNC.readOnly())return;if(SYNC.busy){SYNC.again=1;return}SYNC.busy=true;SYNC.again=0;
