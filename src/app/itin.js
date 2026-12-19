@@ -140,7 +140,7 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   if(pill){if(UI._fp===undefined){UI._fp=k;return}if(UI._fp===k)return;UI._fp=k}else{if(UI._fd===k)return;UI._fd=k}
   // the camera frames the path you follow: the day's stops from its hotel to its hotel (on a travel day, the part in the city you arrive in),
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
-  const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));return own.length?own:R};
+  const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}return own.length?own:R};
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
   setTimeout(()=>{if(!pill&&UI.scope==='week'){const cs=[];for(let d=UI.day;d<UI.day+7&&d<=tripDays();d++){const x=cityOnDay(d);if(x&&!cs.includes(x))cs.push(x)}camFit(()=>bandFit(cs))}
     else if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},60)}
