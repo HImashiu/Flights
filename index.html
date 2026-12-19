@@ -2077,7 +2077,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .ghov{position:fixed;z-index:90;width:300px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .ghov.on{opacity:1;transform:none}
 .ghi{display:block;height:190px;background:var(--line-soft)}.ghi img{width:100%;height:100%;object-fit:cover;display:block}
-.ght{display:flex;flex-direction:column;gap:4px;padding:10px 13px 12px}.ght i{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--muted)}.ght b{font-size:var(--fs-15)}.ght span{font-size:var(--fs-13);line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ght .ghr{display:flex;align-items:flex-start;gap:var(--sp-1);font-style:normal;font-size:var(--fs-12);line-height:1.35;color:var(--ink-2)}.ght .ghr svg{flex:none;margin-top:2px}
+.ght{display:flex;flex-direction:column;gap:4px;padding:10px 13px 12px}.ght i{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--muted)}.ght b{font-size:var(--fs-15)}.ght span{font-size:var(--fs-13);line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ght .ghrow{display:flex;align-items:flex-start;gap:var(--sp-1);font-style:normal;font-size:var(--fs-12);line-height:1.35;color:var(--ink-2)}.ght .ghrow svg{flex:none;margin-top:2px}
 @media (max-width:820px){
   .gchips{margin:0 -12px 4px;padding:2px 12px 6px}
   /* the filter stays in reach at the end of the tabs */
@@ -4035,7 +4035,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='104b347579d7';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='faa33c489e1f';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -6476,8 +6476,8 @@ function hovRows(i,d){const out=[],e=eachCost(i);if(e!=null)out.push([/^(CNY|JPY
 // ---- a photo card on the map when the pointer rests on a pin ----
 (()=>{let card=null,cur=null,dn=0;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
   const show=(el,o)=>{if(!card){card=document.createElement('div');card.className='ghov';document.body.appendChild(card)}
-    card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}${(o.rows||[]).map(([n,t])=>`<em class="ghr">${ic(n,12,2.2)}${esc(t)}</em>`).join('')}</span>`;
-    const b=el.getBoundingClientRect(),w=300,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';card.style.top=clamp(b.top+b.height/2-90,140,innerHeight-260)+'px';card.classList.add('on')};
+    card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}${(o.rows||[]).map(([n,t])=>`<em class="ghrow">${ic(n,12,2.2)}${esc(t)}</em>`).join('')}</span>`;
+    const b=el.getBoundingClientRect(),w=300,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';const h=card.offsetHeight||260;card.style.top=Math.max(72,Math.min(b.top+b.height/2-90,innerHeight-h-8))+'px';card.classList.add('on')};
   document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt],#ov [data-wp],#ov .ipin[data-item],#ov .xpin[data-item],#ibody .wb[data-item],#ibody .dpc[data-item],#ibody .lkr[data-item]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
     // the pin just clicked is already open in its own card
     if(Date.now()-dn<700||(t.dataset.wp&&typeof NEAR!=='undefined'&&+t.dataset.wp===NEAR.sel)||(t.dataset.item&&t.dataset.item===UI.edit&&!$('#ecard').classList.contains('hide')))return;
