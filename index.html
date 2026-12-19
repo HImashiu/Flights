@@ -2519,6 +2519,28 @@ a.sph{display:block;overflow:hidden;padding:0}a.sph img{width:100%;height:100%;o
 a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline}
 .ilbl a.stl{display:block;font-size:var(--fs-12);overflow:hidden;text-overflow:ellipsis;font-weight:700;color:inherit;text-decoration:none;pointer-events:auto}.ilbl a.stl:hover{text-decoration:underline}
 
+.dpc .tlph{height:76px}
+.dpmeta{display:block;font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpgap{overflow:hidden}
+.dpgap>span{max-width:calc(100% - 12px)}
+.dpgap .dpft{overflow:hidden;text-overflow:ellipsis}
+
+.tear{width:calc(28px*var(--pz,1));height:calc(28px*var(--pz,1));margin:calc(-36px*var(--pz,1)) 0 0 calc(-14px*var(--pz,1));transform-origin:50% calc(36px*var(--pz,1))}
+.tear i{font-size:max(10px,calc(12px*var(--pz,1)))}
+.tear.cty{width:26px;height:26px;margin:-34px 0 0 -13px;transform-origin:50% 34px}
+.ipin.tipx,.ipin.hotel{width:calc(24px*var(--pz,1));height:calc(24px*var(--pz,1));margin:calc(-12px*var(--pz,1)) 0 0 calc(-12px*var(--pz,1))}
+.ipin.tipx.big,.ipin.hotel.big{width:calc(30px*var(--pz,1));height:calc(30px*var(--pz,1));margin:calc(-15px*var(--pz,1)) 0 0 calc(-15px*var(--pz,1))}
+.ipin.dim{width:calc(20px*var(--pz,1));height:calc(20px*var(--pz,1));margin:calc(-10px*var(--pz,1)) 0 0 calc(-10px*var(--pz,1))}
+.tgrp{position:absolute;transform:translate(-50%,calc(-100% - 6px));pointer-events:auto;cursor:pointer;z-index:4;padding:2px 8px;border-radius:var(--r-pill);background:var(--pc);border:2.5px solid var(--bg);box-shadow:0 2px 5px rgba(16,24,40,.3);white-space:nowrap}
+.tgrp::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-4px;border:4px solid transparent;border-top:5px solid var(--pc)}
+.tgrp i{font-style:normal;color:var(--bg);font-size:var(--fs-12);font-weight:var(--fw-heavy);font-variant-numeric:tabular-nums}
+.tgrp:hover{filter:brightness(1.08)}
+.ghov.sm{width:240px}
+.ghov.sm .ghi{height:120px}
+.ghov.sm .ght{gap:3px;padding:8px 11px 10px}
+.ghov.sm .ght b{font-size:14px}
+.ghov.sm .ght span{font-size:var(--fs-12);-webkit-line-clamp:2}
+
 </style>
 </head>
 <body>
@@ -3195,7 +3217,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.ov=$('#ov');MAP.edges=$('#edges');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.tgrp,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -3365,6 +3387,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
   const close=MAP.z>=10.6,legF=clamp((10.6-MAP.z)/1.2,0,1),pinF=clamp((MAP.z-9.4)/1.2,0,1);
+  // in a city, pins grow with the zoom: about two thirds size with the whole city in view, full size at street level
+  const PZ=MAP.pz=clamp(.62+.12*(MAP.z-11),.62,1);MAP.el.style.setProperty('--pz',PZ.toFixed(3));
   // drawings
   if(LAYERS.drawings)for(const d of T.drawings){
     if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
@@ -3479,7 +3503,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=dayRoute(UI.day),home=dayHome(UI.day)===ds[0]?ds[0]:null;
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
-    P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
+    P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
+    // stops that would sit on top of each other share one pin: it lists their numbers, and a click zooms in until they part
+    const CL=[];ds.forEach((i,k)=>{if(i===home)return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
+    const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
@@ -3522,13 +3549,18 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
       const rk=UI.day+':'+ds.map(i=>i.id+(i.go||'')).join(),now=performance.now();if(MAP.rk!==rk){MAP.rk=rk;MAP.rt0=now}
       const el=(now-MAP.rt0)/1000;svg+=`<g class="droute${el<1.2&&!RMQ.matches?' rin':''}" style="--rd:${(-el).toFixed(2)}s">${rs}</g>`}
-    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;const hm=i===home;
+    for(const c of CL){if(c.k.length<2||!on(c.x,c.y))continue;const its=c.k.map(k=>ds[k]),nums=c.k.map(k=>home?k:k+1),lab=nums.length<=3?nums.join(' · '):nums[0]+'–'+nums[nums.length-1];
+      html+=`<span class="tgrp" style="left:${c.x}px;top:${c.y}px;--pc:${dc.color}" data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}" title="${esc(its.map(i=>i.title).join(', '))} · click to zoom in"><i>${lab}</i></span>`;
+      const b=its[0].title+(its.length>1?' +'+(its.length-1):''),sub=its.map(i=>i.t).filter(Boolean).join(' · '),w=Math.min(190,Math.max(b.length,sub.length)*6.3+20),cy=c.y-17,lh=34;
+      const R=[c.x+18,cy-lh/2,c.x+18+w,cy+lh/2],L=[c.x-18-w,cy-lh/2,c.x-18,cy+lh/2],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${c.x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"><b>${esc(b)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}
+    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y)||inCl.has(k))return;const hm=i===home;
       // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
       html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
         :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${home?k:k+1}</i></span>`;
       if(hm){const nm=String(i.title).split(' · ★')[0].split(' | ')[0],w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.id}">${stayNameLink(i,nm)}<small>Start of the day</small></span>`}return}
-      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17;
+      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   metroQuiet(quiet);
@@ -3547,11 +3579,12 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44/MS);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
+    if(quiet&&MAP.z<13.2)grp.length=0;
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}if(!free(r))continue;placed.push(r);html+=quiet?photoPin(its,x,y).replace('class="phm','class="phm dim'):photoPin(its,x,y)}}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     // a place's tier shows on its pin: Must ringed, Maybe faint, Skip not drawn
     const tr=typeof isPlaceItem==='function'&&isPlaceItem(i)?tierOf(i):'';if(tr==='skip')continue;
-    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5&&!quiet,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!quiet&&!free(r))continue;if(!quiet)placed.push(r);const K=KIND[i.kind]||KIND.other;
+    if(quiet&&MAP.z<13.2)continue;const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5&&!quiet,h=(big?16:quiet?11:14)*PZ;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
     html+=`<span class="ipin tipx${big?' big':''}${quiet||tr==='maybe'?' dim':''}${tr==='must'?' must':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:12,2.4)}</span>`;
     if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';
@@ -4035,7 +4068,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='12483144137e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='c392ba9e96a2';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4560,7 +4593,14 @@ function dzSet(k,mx){const w=$('.dpw');if(!w)return;mx=mx??w.clientWidth/2;const
 document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!e.target.closest)return;const w=e.target.closest('#itin .dpw');if(!w)return;
   e.preventDefault();dzSet((UI.dz||1)*Math.exp(-e.deltaY*(e.deltaMode?.05:.0025)),e.clientX-w.getBoundingClientRect().left)},{passive:false});
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#itin .dpru'))dzSet((UI.dz||1)>1.01||(UI.dz||1)<.99?1:2,e.clientX-$('.dpw').getBoundingClientRect().left)});
-const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
+// The day line keeps time in order but gives every stop room to read: a short stop widens to a card you can read and a
+// gap with a ride in it widens to fit the ride, so the scale stretches in places. DT.K holds the knots [minute, x].
+function dtX(m){const K=DT.K,P=DT.PXH;if(!K||!K.length)return (m-DT.B0)/60*P;if(m<=K[0][0])return K[0][1]+(m-K[0][0])/60*P;
+  for(let j=1;j<K.length;j++)if(m<=K[j][0]){const [a,xa]=K[j-1],[b,xb]=K[j];return b===a?xa:xa+(m-a)/(b-a)*(xb-xa)}const [z,xz]=K[K.length-1];return xz+(m-z)/60*P}
+function dtM(x){const K=DT.K,P=DT.PXH;if(!K||!K.length)return x/P*60+DT.B0;if(x<=K[0][1])return K[0][0]+(x-K[0][1])/P*60;
+  for(let j=1;j<K.length;j++)if(x<=K[j][1]){const [a,xa]=K[j-1],[b,xb]=K[j];return xb===xa?a:a+(x-xa)/(xb-xa)*(b-a)}const [z,xz]=K[K.length-1];return z+(x-xz)/P*60}
+// a stop's card is never narrower than this, and a gap with a ride shown in it never narrower than DT.GW
+DT.CW=176;DT.GW=136;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const H=hopPlan(p,{...q,go:b.go,city:b.city},cityById(b.city)||cityById(a.city));
   return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H),ft:H.R&&H.mode==='metro'?`${H.R.walkIn.min} + ${H.R.walkOut.min} min walk`:'',both:k>=1.2?hopBoth(H):null}}
@@ -4608,17 +4648,27 @@ function mvArr(i){const s=toMin(i.t);if(s==null)return null;let e=s+(i.dur||60);
   if(i.kind==='flight'&&typeof fTz==='function'){const d=dayOfItem(i)||1,a=fTz(i.from,d),b=fTz(i.to,d);if(a!=null&&b!=null)e=e-a+b}
   const dp=Math.floor(e/1440);return {e,dp,t:toHHMM(((e%1440)+1440)%1440)}}
 function dtArr(i){const a=mvArr(i);return a?a.t+(a.dp>0?`<sup>+${a.dp}</sup>`:''):''}
-function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
+// under a stop's name: when it ends, how long it takes and what it costs each
+function dpMeta(i){if(i.kind==='train'||i.kind==='flight')return '';const s=toMin(i.t),e=eachCost(i),p=[];if(s!=null&&i.dur)p.push(toHHMM((s+i.dur)%1440)+' · '+durTxt(i.dur));
+  if(e!=null)p.push(e===0?'free':fmtN(e));return p.length?`<span class="dpmeta">${p.join(' · ')}</span>`:''}
+function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH,Kkeep=DT.K;DT.K=null;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride'),tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
   let B0=8*60+30,B1=23*60;for(const i of tm){B0=Math.min(B0,Math.floor((st(i)-30)/60)*60+30);B1=Math.max(B1,Math.min(24*60,en(i)+60))}B0=Math.max(0,B0);DT.B0=B0;
+  // the knots: every start and end on the day, spaced by time, then widened where a card or a ride needs room
+  {const ts=[...new Set([B0,B1,...tm.map(st),...tm.map(i=>Math.min(en(i),24*60))])].filter(t=>t>=B0&&t<=B1).sort((a,b)=>a-b),W=ts.slice(1).map((t,j)=>(t-ts[j])/60*P),ix=t=>ts.indexOf(t);
+    for(const i of tm){const a=ix(st(i)),b=ix(Math.min(en(i),24*60,B1));if(a<0||b<=a)continue;let c=0;for(let j=a;j<b;j++)c+=W[j];const need=DT.CW+G;if(c<need)for(let j=a;j<b;j++)W[j]*=need/c}
+    tm.forEach((i,k)=>{const n=tm[k+1];if(!n||st(n)<=en(i))return;if(tm.some(x=>x!==i&&x!==n&&st(x)<st(n)&&en(x)>en(i)))return;const a=ix(en(i));if(a<0||ts[a+1]!==st(n))return;
+      const hp=dtHop(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&hp.both?DT.GW:hp?104:96)});
+    if(!PL&&tm.length){const z=ix(Math.min(en(tm[tm.length-1]),24*60));if(z>=0&&z<W.length)W[z]=Math.max(W[z],150)}
+    let x=0;DT.K=ts.map((t,j)=>{const k=[t,x];x+=W[j]||0;return k})}
   // stops that overlap share the card band, one lane each
   const lane=new Map();for(let a=0;a<tm.length;){let b=a,e=en(tm[a]);while(b+1<tm.length&&st(tm[b+1])<e){b++;e=Math.max(e,en(tm[b]))}
     const L=[];for(let k=a;k<=b;k++){let j=0;while(L[j]!=null&&L[j]>st(tm[k]))j++;L[j]=en(tm[k]);lane.set(tm[k].id,j)}for(let k=a;k<=b;k++)lane.set(tm[k].id+'n',L.length);a=b+1}
   const tkFace=i=>{const K=KIND[i.kind]||KIND.other;return `<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`};
   const air=PL?[]:landOn(d).filter(o=>o.end>B0),airEnd=air.reduce((m,o)=>Math.max(m,Math.min(o.end,B1)),0);
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
-  let capEnd=false;tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,(Math.min(en(i),24*60)-st(i))/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
+  let capEnd=false;tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,dtX(Math.min(en(i),24*60))-x-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
     const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
     const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
     // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
@@ -4628,7 +4678,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     const room=(nx0&&st(nx0)>=en(i)?dtX(st(nx0)):!nx0?dtX(B1):x+w)-(x+w),cap=w<96&&!txt&&room>=72?Math.min(200,room-2*G):0;if(k===tm.length-1)capEnd=!!cap;
     h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${w<96&&th&&!cap?' nc':''}${nl>1?' cmp':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
       <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" ${PL?'':'data-drag="dmove"'} tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
-      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
+      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${dpMeta(i)}${sub?`<p>${esc(sub)}</p>`:''}</div></div>
       ${cap?`<div class="dpcap" style="top:${top}px;width:${cap}px"><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div>`:''}
       ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
@@ -4648,7 +4698,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   let ru='';const rs=P<30?180:P<48?120:60;for(let m=Math.ceil(B0/rs)*rs;m<=B1;m+=rs)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
-  const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep}
+  const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep;DT.K=Kkeep}
   return `${PL||d==null?'':dayTools(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
@@ -4856,11 +4906,11 @@ function initItinDrag(){let D=null;
      M.ev=e;const dx=dx0+(M.w?M.w.scrollLeft-M.sl0:0);const P=DT.PXH,tb=M.box.querySelector('.dph b');
      // over a date in the route bar: that day, same time
      const nd=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('[data-nbd]')).find(Boolean);$$('.nbt .drop').forEach(x=>x!==nd&&x.classList.remove('drop'));M.day=M.kind==='dmove'&&nd?+nd.dataset.nbd:null;if(M.day)nd.classList.add('drop');
-     if(M.kind==='dz'){let s=M.s0,u=M.d0;if(M.edge==='r')u=Math.max(15,r5(M.d0+dx/P*60));else{const e2=M.s0+M.d0;s=Math.min(e2-15,r5(M.s0+dx/P*60));u=e2-s}M.s=s;M.u=u;
-       M.box.style.left=dtX(s)+'px';M.box.style.width=Math.max(30,u/60*P-DT.GAP)+'px';if(tb)tb.textContent=toHHMM(s)+' – '+toHHMM((s+u)%1440);return}
+     if(M.kind==='dz'){let s=M.s0,u=M.d0;if(M.edge==='r')u=Math.max(15,r5(dtM(dtX(M.s0+M.d0)+dx)-M.s0));else{const e2=M.s0+M.d0;s=Math.min(e2-15,r5(dtM(dtX(M.s0)+dx)));u=e2-s}M.s=s;M.u=u;
+       M.box.style.left=dtX(s)+'px';M.box.style.width=Math.max(DT.CW,dtX(s+u)-dtX(s)-DT.GAP)+'px';if(tb)tb.textContent=toHHMM(s)+' – '+toHHMM((s+u)%1440);return}
      if(M.chip){M.box.style.transform=`translate(${dx0}px,${dy}px)`;const r=M.pin.getBoundingClientRect();const over=e.clientY>r.top-20&&e.clientY<r.bottom;let mk=M.pin.querySelector('.dpmark');
        if(over&&!M.day){M.s=clamp(r5(dtM(e.clientX-r.left)),0,24*60-M.d0);if(!mk){mk=document.createElement('i');mk.className='dpmark';M.pin.appendChild(mk)}mk.style.left=dtX(M.s)+'px';mk.innerHTML=`<b>${toHHMM(M.s)}</b>`}else{M.s=null;mk&&mk.remove()}return}
-     const s=clamp(r5(M.s0+dx/P*60),0,24*60-M.d0);M.s=s;const fx=clamp(M.l0+dx,dtX(0),dtX(24*60-M.d0));
+     const s=clamp(r5(dtM(M.l0+dx)),0,24*60-M.d0);M.s=s;const fx=clamp(M.l0+dx,dtX(0),dtX(24*60-M.d0));
      M.box.style.left=fx+'px';M.box.style.transform=M.day?`translateY(${dy}px)`:'';M.grp.forEach(g=>g.el.style.left=g.l0+fx-M.l0+'px');
      let sl=M.pin.querySelector('.dpslot'),tl=M.box.querySelector('.tlpl');if(!sl){sl=document.createElement('i');sl.className='dpslot';M.pin.appendChild(sl)}
      sl.style.cssText=M.day?'display:none':`left:${dtX(s)}px;top:${tl.style.top};height:${tl.style.height};width:${M.box.offsetWidth}px`;
@@ -6476,8 +6526,8 @@ function hovRows(i,d){const out=[],e=eachCost(i);if(e!=null)out.push([/^(CNY|JPY
 // ---- a photo card on the map when the pointer rests on a pin ----
 (()=>{let card=null,cur=null,dn=0;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
   const show=(el,o)=>{if(!card){card=document.createElement('div');card.className='ghov';document.body.appendChild(card)}
-    card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}${(o.rows||[]).map(([n,t])=>`<em class="ghrow">${ic(n,12,2.2)}${esc(t)}</em>`).join('')}</span>`;
-    const b=el.getBoundingClientRect(),w=300,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';const h=card.offsetHeight||260;card.style.top=Math.max(72,Math.min(b.top+b.height/2-90,innerHeight-h-8))+'px';card.classList.add('on')};
+    card.classList.toggle('sm',!!el.closest('#ov'));card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}${(o.rows||[]).map(([n,t])=>`<em class="ghrow">${ic(n,12,2.2)}${esc(t)}</em>`).join('')}</span>`;
+    const b=el.getBoundingClientRect(),w=card.classList.contains('sm')?240:300,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';const h=card.offsetHeight||260;card.style.top=Math.max(72,Math.min(b.top+b.height/2-90,innerHeight-h-8))+'px';card.classList.add('on')};
   document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt],#ov [data-wp],#ov .ipin[data-item],#ov .xpin[data-item],#ibody .wb[data-item],#ibody .dpc[data-item],#ibody .lkr[data-item]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
     // the pin just clicked is already open in its own card
     if(Date.now()-dn<700||(t.dataset.wp&&typeof NEAR!=='undefined'&&+t.dataset.wp===NEAR.sel)||(t.dataset.item&&t.dataset.item===UI.edit&&!$('#ecard').classList.contains('hide')))return;

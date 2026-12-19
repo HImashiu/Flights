@@ -47,7 +47,7 @@ const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.ov=$('#ov');MAP.edges=$('#edges');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.tgrp,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -217,6 +217,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const on=(x,y,m=60)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   // at street level the cities and the lines between them step aside: neighbours wait at the screen edge instead
   const close=MAP.z>=10.6,legF=clamp((10.6-MAP.z)/1.2,0,1),pinF=clamp((MAP.z-9.4)/1.2,0,1);
+  // in a city, pins grow with the zoom: about two thirds size with the whole city in view, full size at street level
+  const PZ=MAP.pz=clamp(.62+.12*(MAP.z-11),.62,1);MAP.el.style.setProperty('--pz',PZ.toFixed(3));
   // drawings
   if(LAYERS.drawings)for(const d of T.drawings){
     if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
@@ -331,7 +333,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=dayRoute(UI.day),home=dayHome(UI.day)===ds[0]?ds[0]:null;
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
-    P.forEach(([x,y])=>placed.push([x-14,y-34,x+14,y]));
+    P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
+    // stops that would sit on top of each other share one pin: it lists their numbers, and a click zooms in until they part
+    const CL=[];ds.forEach((i,k)=>{if(i===home)return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
+    const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
@@ -374,13 +379,18 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
       const rk=UI.day+':'+ds.map(i=>i.id+(i.go||'')).join(),now=performance.now();if(MAP.rk!==rk){MAP.rk=rk;MAP.rt0=now}
       const el=(now-MAP.rt0)/1000;svg+=`<g class="droute${el<1.2&&!RMQ.matches?' rin':''}" style="--rd:${(-el).toFixed(2)}s">${rs}</g>`}
-    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y))return;const hm=i===home;
+    for(const c of CL){if(c.k.length<2||!on(c.x,c.y))continue;const its=c.k.map(k=>ds[k]),nums=c.k.map(k=>home?k:k+1),lab=nums.length<=3?nums.join(' · '):nums[0]+'–'+nums[nums.length-1];
+      html+=`<span class="tgrp" style="left:${c.x}px;top:${c.y}px;--pc:${dc.color}" data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}" title="${esc(its.map(i=>i.title).join(', '))} · click to zoom in"><i>${lab}</i></span>`;
+      const b=its[0].title+(its.length>1?' +'+(its.length-1):''),sub=its.map(i=>i.t).filter(Boolean).join(' · '),w=Math.min(190,Math.max(b.length,sub.length)*6.3+20),cy=c.y-17,lh=34;
+      const R=[c.x+18,cy-lh/2,c.x+18+w,cy+lh/2],L=[c.x-18-w,cy-lh/2,c.x-18,cy+lh/2],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${c.x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"><b>${esc(b)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}
+    ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(!on(x,y)||inCl.has(k))return;const hm=i===home;
       // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
       html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
         :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${home?k:k+1}</i></span>`;
       if(hm){const nm=String(i.title).split(' · ★')[0].split(' | ')[0],w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.id}">${stayNameLink(i,nm)}<small>Start of the day</small></span>`}return}
-      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17;
+      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
   metroQuiet(quiet);
@@ -399,11 +409,12 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     photoPin.w=W;photoPin.top=Math.max(0,...[...document.querySelectorAll('header.top,nav.nav,#mtabs,.gtabs,.xchips')].map(e=>{const b=e.getBoundingClientRect();return b.height&&b.bottom-mt<mh/2?b.bottom-mt:0}));
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44/MS);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
+    if(quiet&&MAP.z<13.2)grp.length=0;
     for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}if(!free(r))continue;placed.push(r);html+=quiet?photoPin(its,x,y).replace('class="phm','class="phm dim'):photoPin(its,x,y)}}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     // a place's tier shows on its pin: Must ringed, Maybe faint, Skip not drawn
     const tr=typeof isPlaceItem==='function'&&isPlaceItem(i)?tierOf(i):'';if(tr==='skip')continue;
-    const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5&&!quiet,h=big?16:14;const r=[x-h,y-h,x+h,y+h];if(!quiet&&!free(r))continue;if(!quiet)placed.push(r);const K=KIND[i.kind]||KIND.other;
+    if(quiet&&MAP.z<13.2)continue;const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;const big=MAP.z>=10.5&&!quiet,h=(big?16:quiet?11:14)*PZ;const r=[x-h,y-h,x+h,y+h];if(!free(r))continue;placed.push(r);const K=KIND[i.kind]||KIND.other;
     html+=`<span class="ipin tipx${big?' big':''}${quiet||tr==='maybe'?' dim':''}${tr==='must'?' must':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}">${ic(K.icon,big?15:12,2.4)}</span>`;
     if(big){const d=dayOfItem(i);const sub=[d?'Day '+d:'',i.t||''].filter(Boolean).join(' · ');const w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24;
       const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2];const side=free(R)&&R[2]<MAP.el.clientWidth?'r':free(L)&&L[0]>0?'l':'';

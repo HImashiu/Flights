@@ -227,7 +227,14 @@ function dzSet(k,mx){const w=$('.dpw');if(!w)return;mx=mx??w.clientWidth/2;const
 document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!e.target.closest)return;const w=e.target.closest('#itin .dpw');if(!w)return;
   e.preventDefault();dzSet((UI.dz||1)*Math.exp(-e.deltaY*(e.deltaMode?.05:.0025)),e.clientX-w.getBoundingClientRect().left)},{passive:false});
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#itin .dpru'))dzSet((UI.dz||1)>1.01||(UI.dz||1)<.99?1:2,e.clientX-$('.dpw').getBoundingClientRect().left)});
-const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
+// The day line keeps time in order but gives every stop room to read: a short stop widens to a card you can read and a
+// gap with a ride in it widens to fit the ride, so the scale stretches in places. DT.K holds the knots [minute, x].
+function dtX(m){const K=DT.K,P=DT.PXH;if(!K||!K.length)return (m-DT.B0)/60*P;if(m<=K[0][0])return K[0][1]+(m-K[0][0])/60*P;
+  for(let j=1;j<K.length;j++)if(m<=K[j][0]){const [a,xa]=K[j-1],[b,xb]=K[j];return b===a?xa:xa+(m-a)/(b-a)*(xb-xa)}const [z,xz]=K[K.length-1];return xz+(m-z)/60*P}
+function dtM(x){const K=DT.K,P=DT.PXH;if(!K||!K.length)return x/P*60+DT.B0;if(x<=K[0][1])return K[0][0]+(x-K[0][1])/P*60;
+  for(let j=1;j<K.length;j++)if(x<=K[j][1]){const [a,xa]=K[j-1],[b,xb]=K[j];return xb===xa?a:a+(x-xa)/(xb-xa)*(b-a)}const [z,xz]=K[K.length-1];return z+(x-xz)/P*60}
+// a stop's card is never narrower than this, and a gap with a ride shown in it never narrower than DT.GW
+DT.CW=176;DT.GW=136;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const H=hopPlan(p,{...q,go:b.go,city:b.city},cityById(b.city)||cityById(a.city));
   return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H),ft:H.R&&H.mode==='metro'?`${H.R.walkIn.min} + ${H.R.walkOut.min} min walk`:'',both:k>=1.2?hopBoth(H):null}}
@@ -275,17 +282,27 @@ function mvArr(i){const s=toMin(i.t);if(s==null)return null;let e=s+(i.dur||60);
   if(i.kind==='flight'&&typeof fTz==='function'){const d=dayOfItem(i)||1,a=fTz(i.from,d),b=fTz(i.to,d);if(a!=null&&b!=null)e=e-a+b}
   const dp=Math.floor(e/1440);return {e,dp,t:toHHMM(((e%1440)+1440)%1440)}}
 function dtArr(i){const a=mvArr(i);return a?a.t+(a.dp>0?`<sup>+${a.dp}</sup>`:''):''}
-function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
+// under a stop's name: when it ends, how long it takes and what it costs each
+function dpMeta(i){if(i.kind==='train'||i.kind==='flight')return '';const s=toMin(i.t),e=eachCost(i),p=[];if(s!=null&&i.dur)p.push(toHHMM((s+i.dur)%1440)+' · '+durTxt(i.dur));
+  if(e!=null)p.push(e===0?'free':fmtN(e));return p.length?`<span class="dpmeta">${p.join(' · ')}</span>`:''}
+function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH,Kkeep=DT.K;DT.K=null;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride'),tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
   let B0=8*60+30,B1=23*60;for(const i of tm){B0=Math.min(B0,Math.floor((st(i)-30)/60)*60+30);B1=Math.max(B1,Math.min(24*60,en(i)+60))}B0=Math.max(0,B0);DT.B0=B0;
+  // the knots: every start and end on the day, spaced by time, then widened where a card or a ride needs room
+  {const ts=[...new Set([B0,B1,...tm.map(st),...tm.map(i=>Math.min(en(i),24*60))])].filter(t=>t>=B0&&t<=B1).sort((a,b)=>a-b),W=ts.slice(1).map((t,j)=>(t-ts[j])/60*P),ix=t=>ts.indexOf(t);
+    for(const i of tm){const a=ix(st(i)),b=ix(Math.min(en(i),24*60,B1));if(a<0||b<=a)continue;let c=0;for(let j=a;j<b;j++)c+=W[j];const need=DT.CW+G;if(c<need)for(let j=a;j<b;j++)W[j]*=need/c}
+    tm.forEach((i,k)=>{const n=tm[k+1];if(!n||st(n)<=en(i))return;if(tm.some(x=>x!==i&&x!==n&&st(x)<st(n)&&en(x)>en(i)))return;const a=ix(en(i));if(a<0||ts[a+1]!==st(n))return;
+      const hp=dtHop(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&hp.both?DT.GW:hp?104:96)});
+    if(!PL&&tm.length){const z=ix(Math.min(en(tm[tm.length-1]),24*60));if(z>=0&&z<W.length)W[z]=Math.max(W[z],150)}
+    let x=0;DT.K=ts.map((t,j)=>{const k=[t,x];x+=W[j]||0;return k})}
   // stops that overlap share the card band, one lane each
   const lane=new Map();for(let a=0;a<tm.length;){let b=a,e=en(tm[a]);while(b+1<tm.length&&st(tm[b+1])<e){b++;e=Math.max(e,en(tm[b]))}
     const L=[];for(let k=a;k<=b;k++){let j=0;while(L[j]!=null&&L[j]>st(tm[k]))j++;L[j]=en(tm[k]);lane.set(tm[k].id,j)}for(let k=a;k<=b;k++)lane.set(tm[k].id+'n',L.length);a=b+1}
   const tkFace=i=>{const K=KIND[i.kind]||KIND.other;return `<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`};
   const air=PL?[]:landOn(d).filter(o=>o.end>B0),airEnd=air.reduce((m,o)=>Math.max(m,Math.min(o.end,B1)),0);
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
-  let capEnd=false;tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,(Math.min(en(i),24*60)-st(i))/60*P-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
+  let capEnd=false;tm.forEach((i,k)=>{const K=KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,dtX(Math.min(en(i),24*60))-x-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
     const th=i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
     const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
     // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
@@ -295,7 +312,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     const room=(nx0&&st(nx0)>=en(i)?dtX(st(nx0)):!nx0?dtX(B1):x+w)-(x+w),cap=w<96&&!txt&&room>=72?Math.min(200,room-2*G):0;if(k===tm.length-1)capEnd=!!cap;
     h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${w<96&&th&&!cap?' nc':''}${nl>1?' cmp':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
       <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" ${PL?'':'data-drag="dmove"'} tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
-      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div>
+      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${dpMeta(i)}${sub?`<p>${esc(sub)}</p>`:''}</div></div>
       ${cap?`<div class="dpcap" style="top:${top}px;width:${cap}px"><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div>`:''}
       ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
@@ -315,7 +332,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   let ru='';const rs=P<30?180:P<48?120:60;for(let m=Math.ceil(B0/rs)*rs;m<=B1;m+=rs)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
-  const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep}
+  const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep;DT.K=Kkeep}
   return `${PL||d==null?'':dayTools(d)}<div class="dpw"><div class="dpin" style="width:${wd}px">${h}<div class="dpru">${ru}</div></div></div>${ntH}`}
 // the line keeps where you scrolled it while you stay on the same day; a new day opens at its first stop
 function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc');if(UI.dpd===UI.day&&UI.dpsx!=null)w.scrollLeft=UI.dpsx;else{w.scrollLeft=f?Math.max(0,f.offsetLeft-24):0;UI.dpd=UI.day}UI.dpsx=w.scrollLeft}
@@ -523,11 +540,11 @@ function initItinDrag(){let D=null;
      M.ev=e;const dx=dx0+(M.w?M.w.scrollLeft-M.sl0:0);const P=DT.PXH,tb=M.box.querySelector('.dph b');
      // over a date in the route bar: that day, same time
      const nd=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('[data-nbd]')).find(Boolean);$$('.nbt .drop').forEach(x=>x!==nd&&x.classList.remove('drop'));M.day=M.kind==='dmove'&&nd?+nd.dataset.nbd:null;if(M.day)nd.classList.add('drop');
-     if(M.kind==='dz'){let s=M.s0,u=M.d0;if(M.edge==='r')u=Math.max(15,r5(M.d0+dx/P*60));else{const e2=M.s0+M.d0;s=Math.min(e2-15,r5(M.s0+dx/P*60));u=e2-s}M.s=s;M.u=u;
-       M.box.style.left=dtX(s)+'px';M.box.style.width=Math.max(30,u/60*P-DT.GAP)+'px';if(tb)tb.textContent=toHHMM(s)+' – '+toHHMM((s+u)%1440);return}
+     if(M.kind==='dz'){let s=M.s0,u=M.d0;if(M.edge==='r')u=Math.max(15,r5(dtM(dtX(M.s0+M.d0)+dx)-M.s0));else{const e2=M.s0+M.d0;s=Math.min(e2-15,r5(dtM(dtX(M.s0)+dx)));u=e2-s}M.s=s;M.u=u;
+       M.box.style.left=dtX(s)+'px';M.box.style.width=Math.max(DT.CW,dtX(s+u)-dtX(s)-DT.GAP)+'px';if(tb)tb.textContent=toHHMM(s)+' – '+toHHMM((s+u)%1440);return}
      if(M.chip){M.box.style.transform=`translate(${dx0}px,${dy}px)`;const r=M.pin.getBoundingClientRect();const over=e.clientY>r.top-20&&e.clientY<r.bottom;let mk=M.pin.querySelector('.dpmark');
        if(over&&!M.day){M.s=clamp(r5(dtM(e.clientX-r.left)),0,24*60-M.d0);if(!mk){mk=document.createElement('i');mk.className='dpmark';M.pin.appendChild(mk)}mk.style.left=dtX(M.s)+'px';mk.innerHTML=`<b>${toHHMM(M.s)}</b>`}else{M.s=null;mk&&mk.remove()}return}
-     const s=clamp(r5(M.s0+dx/P*60),0,24*60-M.d0);M.s=s;const fx=clamp(M.l0+dx,dtX(0),dtX(24*60-M.d0));
+     const s=clamp(r5(dtM(M.l0+dx)),0,24*60-M.d0);M.s=s;const fx=clamp(M.l0+dx,dtX(0),dtX(24*60-M.d0));
      M.box.style.left=fx+'px';M.box.style.transform=M.day?`translateY(${dy}px)`:'';M.grp.forEach(g=>g.el.style.left=g.l0+fx-M.l0+'px');
      let sl=M.pin.querySelector('.dpslot'),tl=M.box.querySelector('.tlpl');if(!sl){sl=document.createElement('i');sl.className='dpslot';M.pin.appendChild(sl)}
      sl.style.cssText=M.day?'display:none':`left:${dtX(s)}px;top:${tl.style.top};height:${tl.style.height};width:${M.box.offsetWidth}px`;
