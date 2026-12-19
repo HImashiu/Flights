@@ -198,5 +198,22 @@
     "note": "Secondary (Trip.com), per-line first/last: L1 04:57/23:33, L2 05:03/23:41, L4 04:58/22:48, L5 04:59/23:10, L10 04:35/00:22, L13 05:34/23:54; Capital Airport Express 05:56/22:26; Daxing Airport Express 05:41/23:00. Times vary by direction. The operator site was not reachable, and the beijing.gov.cn pages I read give no hours or headways. Headways not found."
    }
   ]
+ },
+ "guangzhou": {
+  "ops": [
+   {
+    "n": null,
+    "first": "06:00",
+    "last": "23:00",
+    "peak": null,
+    "off": null,
+    "late": null,
+    "u": [
+     "https://uk.trip.com/guide/transport/guangzhou-metro-map.html"
+    ],
+    "seen": "2026-12-19",
+    "note": "Secondary (travel guide): roughly 06:00 to 23:00-23:30 depending on line and direction (Line 2 about 23:30, Line 3 up to about 00:13). Not checked on an official page."
+   }
+  ]
  }
 }

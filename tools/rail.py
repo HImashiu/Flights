@@ -1,4 +1,4 @@
-# Downloads high-speed rail track from OpenStreetMap (Overpass API) and writes src/rail.json:
+# Downloads high-speed rail track (tagged highspeed=yes, or with a top speed of 200 km/h and more: newer Chinese lines often carry only that) from OpenStreetMap (Overpass API) and writes src/rail.json:
 # simplified polylines, {"lines": [[lon0, lat0, dlon1, dlat1, ...] (x1000, deltas)], "attribution": ...}
 # Run by .github/workflows/rail.yml. Data (c) OpenStreetMap contributors, ODbL.
 import json, time, urllib.request, urllib.parse
@@ -6,11 +6,12 @@ from shapely.geometry import LineString, MultiLineString
 from shapely.ops import linemerge
 
 AREAS = ['CN', 'HK', 'JP', 'ES']
-URL = 'https://overpass-api.de/api/interpreter'
+URLS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
 
 def fetch(cc):
-    q = f'[out:json][timeout:900];area["ISO3166-1"="{cc}"][admin_level=2]->.a;way(area.a)["railway"="rail"]["highspeed"="yes"];out geom;'
-    for attempt in range(4):
+    q = f'[out:json][timeout:900];area["ISO3166-1"="{cc}"][admin_level=2]->.a;(way(area.a)["railway"="rail"]["highspeed"="yes"];way(area.a)["railway"="rail"]["maxspeed"~"^(2[0-9][0-9]|3[0-9][0-9])$"];);out geom;'
+    for attempt in range(6):
+        URL = URLS[attempt % len(URLS)]
         try:
             req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': 'flights-planner-rail-build'})
             return json.load(urllib.request.urlopen(req, timeout=1000))['elements']

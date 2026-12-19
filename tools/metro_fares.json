@@ -647,5 +647,75 @@
   "pay": "Official (Beijing municipal government English site): since 13 Sep 2024 all stations accept foreign bank cards (Visa/Mastercard, via card or NFC phone) for ticket machines and gate entry. Another official page (2022): Tap to Ride on all subway lines and the airport lines; Alipay metro QR code works if a Chinese or international card is linked. Ticket machines take WeChat/Alipay; some machines only take Visa/Mastercard and others only UnionPay. Chinadaily (2025) adds JCB and American Express.",
   "pay_u": "https://english.beijing.gov.cn/contactus/faqs/list/202602/t20260209_4502729.html",
   "seen": "2026-12-15"
+ },
+ "guangzhou": {
+  "cur": "CNY",
+  "single": {
+   "min": 2,
+   "max": null,
+   "how": "By distance: 2 yuan up to 4 km, then +1 yuan per 4 km (4-12 km), per 6 km (12-24 km) and per 8 km beyond 24 km. APM line flat 2 yuan. No maximum published.",
+   "u": "https://m.gz.bendibao.com/jt/354423.html",
+   "note": "Guangzhou planned a fare-system change by December 2026; no details found yet, so the bands may differ in June 2027.",
+   "bands": [
+    [
+     4,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     24,
+     6
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     48,
+     9
+    ],
+    [
+     56,
+     10
+    ],
+    [
+     64,
+     11
+    ]
+   ]
+  },
+  "eg": [],
+  "pass": [
+   {
+    "n": "1-day pass",
+    "pr": 20
+   },
+   {
+    "n": "3-day pass",
+    "pr": 50
+   }
+  ],
+  "pay": "Foreign contactless Visa, Mastercard, JCB and Amex cards tap at gates with the card logo (since October 2025); Alipay and WeChat metro QR codes also work; tokens from station machines with English menus.",
+  "pay_u": [
+   "https://govt.chinadaily.com.cn/s/202510/15/WS68ef6d62498e23165e069183/guangzhou-metro-adds-contactless-payment-for-foreign-cards.html"
+  ],
+  "air": [],
+  "gaps": "Day-pass prices and hours from a travel guide (trip.com), not an operator page.",
+  "seen": "2026-12-19"
  }
 }
