@@ -53,6 +53,8 @@ function landOn(d){const out=[];for(const i of T.items){if(!isMove(i)||(i.grp&&!
   const A=mvArr(i).e,k=d-d0;if(A>k*1440)out.push({i,end:Math.min(A-k*1440,1440),last:A<=(k+1)*1440,first:k===1})}return out}
 // an empty day's button starts after an overnight flight lands
 const wx0=d=>landOn(d).reduce((m,x)=>Math.max(m,tX(x.end)+(x.last&&tX(x.end)-LB()<240?196:8)),LB());
+// sunset on a week row: a thin dashed line at its time
+const wSun=d=>{const ss=sunsetOn(d);return ss!=null&&ss>H0&&ss<H1?`<i class="wsun" style="left:${tX(ss)}px" title="Sunset ${toHHMM(ss)}"></i>`:''};
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
   const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t).map(i=>i.kind==='stay'?{...i,t:checkInAt(i)}:i),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options&&!(PH()&&UI.scope==='week'));
   // a flight still landing from the night before holds the top lane only until it lands; what comes after shares it
@@ -78,8 +80,8 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   if(!its.length&&c&&!c.travel&&!c.open){const ideas=T.items.filter(i=>i.city===c.id&&i.dOff==null).slice(0,3);
     h+=`<div class="wempty" style="left:${wx0(d)}px;top:8px${PH()&&landOn(d).length?`;margin-left:${wx0(d)-LB()+8}px`:''}">${UI.planDay===d?`<button data-act="tpl" data-d="${d}" data-k="slow">Slow day</button><button data-act="tpl" data-d="${d}" data-k="packed">Packed day</button>${ideas.map(i=>`<button data-act="putday" data-id="${i.id}" data-d="${d}">+ ${esc(i.title)}</button>`).join('')}<button data-act="panel" data-p="place" data-arg="${c.id}">Find places</button>`:`<button class="wpday" data-act="planday" data-d="${d}">${ic('plus',12,2.4)} Plan this day</button>`}</div>`;y=40}
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
-  if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${h}</div>`;
-  return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px${zd()?`;width:${LB()+ixW()+12}px`:''}"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${h}</div>`}
+  if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#9ca3af'}"></i></div>${wSun(d)}${h}</div>`;
+  return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px${zd()?`;width:${LB()+ixW()+12}px`:''}"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="background:${c?c.color:'#9ca3af'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<em class="wmore">${n} other option${n>1?'s':''}</em>`:''}</span></div>${wSun(d)}${h}</div>`}
 function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(!its.length)return `<div class="empty">${ic('cal',22)}<b>Day ${d} is empty</b>Add something with the + button, or drop an idea from No date yet.</div>`;
   let h='<div class="mins">',prev=null;
@@ -191,7 +193,7 @@ function dayDesk(d){const c=cityOnDay(d);
   const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind)),main=its.filter(i=>!i.grp||isChosen(i)),opts=its.filter(i=>i.grp&&!isChosen(i));
   const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))],ck=dayCheck(d),ow=onTheWay(d);
   const tiles=dayTiles(d);
-  const hero=`<div class="agh2 dhero ddhero${ph?'':' none'}"${ph?` style="background-image:url('${esc(ph)}')"`:''}><small class="dhl" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">Day ${d} · ${esc(dayLabel(d))}</small><h3>${esc(fmtDay(d))}</h3></div>`;
+  const hero=`<div class="agh2 dhero ddhero${ph?'':' none'}"${ph?` style="background-image:url('${esc(ph)}')"`:''}><small class="dhl" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">Day ${d} · ${esc(dayLabel(d))}${sunsetOn(d)!=null?` · ${ic('sun',12,2.4)} Sunset ${toHHMM(sunsetOn(d))}`:''}</small><h3>${esc(fmtDay(d))}</h3></div>`;
   const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
     return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].kind==='stay'?'Other stay · '+stayShort(gi[0]):gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
   const more=(ck.length?`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`:'')
@@ -365,6 +367,8 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     h=`<div class="dpc dpcont${sel?' sel':''}" data-item="${i.id}" style="left:${x0}px;width:${w}px"><div class="dph"><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><b>${last?'Lands '+toHHMM(end%1440):'In the air'}</b><small>Left ${esc(fmtDay(dayOfItem(i),{weekday:'short'}))} ${i.t}</small></div>
       <div class="tlpl" style="top:40px;height:156px" title="${esc(i.title)}">${tkFace(i)}<div><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div></div></div>`+h}
   let ru='';const rs=P<30?180:P<48?120:60;for(let m=Math.ceil(B0/rs)*rs;m<=B1;m+=rs)ru+=`<span style="left:${dtX(m)}px">${String(m/60%24).padStart(2,'0')}:00</span>`;
+  // sunset: a dashed line across the day and its time on the hour line
+  {const ss=d!=null&&!PL?sunsetOn(d):null;if(ss!=null&&ss>=B0&&ss<=B1){h=`<i class="dpsunl" style="left:${dtX(ss)}px" title="Sunset ${toHHMM(ss)}"></i>`+h;ru+=`<span class="dpsun" style="left:${dtX(ss)}px">${ic('sun',11,2.4)}Sunset ${toHHMM(ss)}</span>`}}
   const ntH=nt.length?`<div class="dpnt"><span class="sl">No time yet · drag onto the line</span>${nt.map(i=>{const K=KIND[i.kind]||KIND.other;return `<span class="wchip" data-item="${i.id}" data-id="${i.id}"><span class="dpnk" data-drag="dmove" title="Drag onto the line to give it a time" style="color:${K.fg}">${ic(K.icon,14,2.2)}</span>${esc(i.title)}</span>`}).join('')}</div>`:'';
   loadThumbs(tm.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   const wd=dtX(B1);if(PL){DT.B0=B0keep;DT.PXH=PXkeep;DT.K=Kkeep}
@@ -374,7 +378,7 @@ function dtScroll(){const w=$('.dpw');if(!w)return;const f=w.querySelector('.dpc
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dpw'))UI.dpsx=t.scrollLeft},true);
 // ---------- phone: the days as an agenda, one card a day ----------
 // The day's header: the city's photo with the date on it; a plain heading when the day has no city photo
-function dayHead(d,c){const ph=c&&!c.travel&&!c.open&&!UI.nbmin?cityPhoto(c):'',lbl=esc(dayLabel(d)),dt=esc(fmtDay(d));
+function dayHead(d,c){const ph=c&&!c.travel&&!c.open&&!UI.nbmin?cityPhoto(c):'',ss=sunsetOn(d),sun=ss!=null?` · ${ic('sun',12,2.4)} Sunset ${toHHMM(ss)}`:'',lbl=esc(dayLabel(d))+sun,dt=esc(fmtDay(d));
   if(ph)return `<div class="agh2 dhero" data-act="goday" data-d="${d}" style="background-image:url('${esc(ph)}')"><small class="dhl" data-act="citycard" data-d="${d}">Day ${d} · ${lbl}</small><h3>${dt}</h3><button class="nbmin ph on" data-act="nbmin" title="Hide the photo so the map has more room">${ic('up',12,2.6)}Smaller</button></div>`;
   return `<div class="agh2" data-act="goday" data-d="${d}"><h3>${dt}</h3><span>Day ${d}</span>${UI.nbmin&&c&&!c.travel&&!c.open&&cityPhoto(c)?`<button class="nbmin ph" data-act="nbmin">${ic('down',12,2.6)}Photo</button>`:''}</div><div class="dsub" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${lbl}</div>`}
 // ---------- clearing a day ----------

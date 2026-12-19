@@ -2562,3 +2562,8 @@ button.nbmin:hover{background:var(--line-soft)}
 .sstate{font-size:11px;font-weight:600;color:#6b7280;margin-bottom:2px;display:flex;align-items:center;gap:3px}.sstate.on{color:#15803D}
 .schosen{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:#F3F4F6;color:#374151;font-size:13px;margin-bottom:10px}.schosen.on{background:#F0FDF4;color:#166534}
 .undob:disabled{opacity:.35;cursor:default}
+
+.dpsunl{position:absolute;top:0;bottom:22px;width:0;border-left:2px dashed #F59E0B;opacity:.7;pointer-events:none;z-index:0}
+.dpru .dpsun{color:#B45309;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;top:-2px;background:var(--bg,#fff);padding:5px 4px 0}
+.dpru .dpsun::before{display:none}
+.wrow{position:relative}.wsun{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed #F59E0B;opacity:.55;pointer-events:none;z-index:0}

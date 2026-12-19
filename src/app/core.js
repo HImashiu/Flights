@@ -236,6 +236,14 @@ function dayRoute(d){const H=dayHomes(d);
   if(H.a&&!(ds[0]&&ds[0].hm&&ds[0].stay.id===H.a.id&&!toMin(ds[0].t)))ds.unshift({...H.a,hm:'a',stay:H.a,t:null});
   const L=ds[ds.length-1];if(H.b&&ds.some(i=>!i.hm)&&!(L&&L.hm&&L.stay.id===H.b.id))ds.push({...H.b,hm:'b',stay:H.b,t:null});
   return ds}
+// sunset on a day, where you are that evening (the city of that day), in its local time: the NOAA sunrise/sunset formula,
+// with the zone's offset on that date (China +8, Japan +9; elsewhere from the longitude). Minutes from midnight, or null.
+function sunsetOn(d){const c=cityOnDay(d);if(!c||c.travel||c.lat==null||c.lon==null)return null;const dt=dateOf(d),y=dt.getFullYear(),mo=dt.getMonth()+1,da=dt.getDate();
+  let tz=Math.round(c.lon/15)*60;const z=typeof FTZ!=='undefined'&&FTZ[c.country];if(z)try{const u=new Date(Date.UTC(y,mo-1,da,12)),p=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(u),g=t=>+p.find(x=>x.type===t).value;tz=Math.round((Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-u.getTime())/6e4)}catch(e){}
+  const r=Math.PI/180,lat=+c.lat,lh=+c.lon/15,N=Math.floor(275*mo/9)-Math.floor((mo+9)/12)*(1+Math.floor((y-4*Math.floor(y/4)+2)/3))+da-30,t=N+(18-lh)/24,M=0.9856*t-3.289;
+  let L=(M+1.916*Math.sin(M*r)+0.020*Math.sin(2*M*r)+282.634+360)%360,RA=(Math.atan(0.91764*Math.tan(L*r))/r+360)%360;RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;
+  const sd=0.39782*Math.sin(L*r),cd=Math.cos(Math.asin(sd)),ch=(Math.cos(90.833*r)-sd*Math.sin(lat*r))/(cd*Math.cos(lat*r));if(ch>1||ch<-1)return null;
+  const UT=((Math.acos(ch)/r)/15+RA-0.06571*t-6.622-lh+48)%24;return Math.round((UT*60+tz+1440)%1440)}
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
   if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];
     // still flying: an overnight flight that lands on a later day is the day's name
