@@ -2169,7 +2169,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .icput button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .ictx .ibsub{-webkit-line-clamp:3;color:var(--muted)}
 .ibfound{display:flex;flex-direction:column;gap:6px;padding:4px 12px 6px}.ibwait{font-size:var(--fs-12);color:var(--muted)}
-.iblk{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.iblk .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ibgs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,82%);gap:var(--sp-2);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--sp-1)}.ibgs .gcard{scroll-snap-align:start;min-width:0}.ibg .gcb{padding:9px 12px 12px}.ibg .gwhy{-webkit-line-clamp:2}
 .ibf{display:flex;align-items:center;gap:8px;min-height:40px}.ibat{flex:none;min-width:34px;font-size:var(--fs-12);font-weight:var(--fw-bold);color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .ibfn{flex:1;min-width:0;display:flex;flex-direction:column}.ibfn b{font-size:var(--fs-13)}.ibfn small{font-size:var(--fs-11);color:var(--muted)}
 /* a tip from someone who knows the cities: one card over everything */
