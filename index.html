@@ -2558,17 +2558,17 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .tli.hm .tlstay{background:#F5F3FF;border:1.5px dashed #C4B5FD}.tli.hm .tlstay.none{background:var(--bg);border-color:var(--line-strong)}
 .tli.hm .tlt small{color:#6D28D9}
 /* the city bar, made smaller: a thin strip in each city's colour and a lower date row */
-.nbmin{position:absolute;right:0;top:-26px;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border:0;border-radius:var(--r-pill);background:var(--bg-subtle);color:var(--ink-2);font:inherit;font-size:12px;font-weight:var(--fw-semibold);cursor:pointer}
-.nbmin:hover{background:var(--line-soft)}
+button.nbmin{position:absolute;right:0;top:-26px;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border:0;border-radius:var(--r-pill);background:var(--bg-subtle);color:var(--ink-2);font:inherit;font-size:12px;font-weight:var(--fw-semibold);cursor:pointer}
+button.nbmin:hover{background:var(--line-soft)}
 .nbar{margin-top:6px}
 .nbar.min .nbsegs{height:20px}
 .nbar.min .nbs{background-image:none!important;background-color:var(--c,var(--ink-2));justify-content:center;padding:0 var(--sp-2);border-radius:var(--r-sm)}
 .nbar.min .nbs::before{display:none}.nbar.min .nbs small{display:none}.nbar.min .nbs b{font-size:11.5px}
 .nbar.min .nbs.tr{background:var(--bg-muted)}.nbar.min .nbs.tr svg{width:12px;height:12px}
 .nbar.min .nbt{height:24px;margin-top:3px}.nbar.min .nbh i{height:16px}
-.bsheet.nbmin{height:calc(var(--ih,clamp(240px,calc((100vh - 72px)*.5),480px)) - 40px)}
-.bsheet.nbmin.dayv{height:calc(var(--ih,clamp(300px,calc((100vh - 72px)*.66),560px)) - 40px)}
-.bsheet.nbmin.wkv{height:calc(var(--ih,clamp(300px,calc((100vh - 72px)*.72),620px)) - 40px)}
+@media (min-width:821px){.bsheet.nbmin{height:calc(var(--ih,clamp(240px,calc((100vh - 72px)*.5),480px)) - 40px)}}
+@media (min-width:821px){.bsheet.nbmin.dayv{height:calc(var(--ih,clamp(300px,calc((100vh - 72px)*.66),560px)) - 40px)}}
+@media (min-width:821px){.bsheet.nbmin.wkv{height:calc(var(--ih,clamp(300px,calc((100vh - 72px)*.72),620px)) - 40px)}}
 .agh2 .nbmin.ph,.dhero .nbmin.ph{position:static;margin-left:auto;padding:2px 8px;font-size:11.5px}
 .dhero .nbmin.ph{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.88)}
 /* a station or airport where the day's train or flight leaves or lands */
@@ -4158,7 +4158,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='f1e683c0d99c';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='0d6b55cf9e1f';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
