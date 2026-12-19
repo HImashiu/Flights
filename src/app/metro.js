@@ -142,7 +142,7 @@ function metroEstSub(c){const t=metroTypical(c),n=metroEstDays(c);if(!t||!n)retu
   return `${MX_DAY} rides a day · ${n} day${n>1?'s':''} with nothing planned · about ${sym}${fmtN(t.p)} each · estimate`}
 // one metro hop as a row of the sheet: from and to, the lines, the fare in its own money
 function metroRow(x){const H=x.H,lines=H.R.rides.map(r=>H.R.N.lines[r.line].n).join(', '),sym=x.fare?(x.fare.cur==='JPY'||x.fare.cur==='CNY'?'¥':x.fare.cur+' '):'';
-  const nm=i=>i.kind==='stay'?String(i.title).split(' · ★')[0].split(' | ')[0].split(' · ')[0]:i.title;return {name:'Metro · '+nm(x.a)+' → '+nm(x.b),sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
+  const nm=i=>i.kind==='stay'?stayShort(i):i.title;return {name:'Metro · '+nm(x.a)+' → '+nm(x.b),sub:lines+(x.fare?' · '+(x.est?'about ':'')+sym+fmtN(x.fare.p)+' each':' · fare not known'),each:x.cop}}
 const hopIcon=m=>m==='walk'?'walk':m==='metro'?'metro':'taxi';
 const hopName=(m,jp)=>m==='walk'?'Walk':m==='metro'?'Metro':jp?'Taxi':'DiDi';
 // the hop in words: "12 min walk · 0.9 km", "Metro 19 min · Line 2, Line 10", "DiDi 14 min · 5 km"
