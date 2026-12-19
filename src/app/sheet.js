@@ -7,11 +7,11 @@ function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,stat
   const mid=bar||(status?status:'<span></span>');
   const ev=each==null?`<span class="np" ${item?`data-act="price" data-id="${item}"`:''}>add price</span>`:each;
   return `<div class="tr l${level} ${cls}" ${item?`data-item="${item}" data-hov="${item}"`:''} ${id?`id="${id}"`:''}><span class="tn">${car}${lead}<span class="tx"><b>${esc(name)}</b><small>${sub||''}</small></span></span>${mid}<span class="te" ${item?`data-act="price" data-id="${item}"`:''}>${ev}</span></div>`}
-function itemRow(i,level=3){const e=eachCost(i);const sty=i.kind==='stay';const tm=sty?(i.t?'Check in '+checkInAt(i)+' · ':''):i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
+function itemRow(i,level=3,showDay){const e=eachCost(i);const sty=i.kind==='stay';const tm=sty?(i.t?'Check in '+checkInAt(i)+' · ':''):i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
   const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='each'||!i.per?'':perShort(i)):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
   // a flat list across the trip (search, to price, to book, only mine) says which day each row is on
-  const dd=level===1&&dayOfItem(i),day=dd?fmtDay(dd,{weekday:'short',day:'numeric',month:'short'}):'';
+  const dd=(level===1||showDay)&&dayOfItem(i),day=dd?fmtDay(dd,{weekday:'short',day:'numeric',month:'short'}):'';
   return srow(level,{name:tm+(sty?stayShort(i):i.title),sub:esc([day,sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
@@ -103,13 +103,19 @@ function sheetDay(){let h=wholeTripRow();const n=tripDays();
     if(UI.fold[dk]){di.sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999)).forEach(i=>h+=itemRow(i,2));mx.forEach(x=>{const r=metroRow(x);h+=srow(2,{name:r.name,sub:esc(r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})})}}
   const nd=T.items.filter(i=>i.dOff==null);h+=srow(1,{name:'No date yet',sub:ndSub(nd),dot:'#e5e7eb',fold:'ndall',each:ndEach(nd)});if(UI.fold.ndall)nd.forEach(i=>h+=itemRow(i,2));
   return h}
+// a kind's rows: what is in the itinerary first, by day (these make the total), then the ideas without a day folded under one row that says they don't count
+function kindRows(its,k){const on=its.filter(inPlan).sort((a,b)=>(dayOfItem(a)??999)-(dayOfItem(b)??999)||(toMin(a.t)??9999)-(toMin(b.t)??9999)),off=its.filter(i=>!inPlan(i)),kx=k+':x';
+  let h=on.map(i=>itemRow(i,2,true)).join('');
+  if(off.length){h+=srow(2,{name:'Not in the itinerary',sub:off.length+' idea'+(off.length===1?'':'s')+' without a day · not in the total',icn:'idea',fold:kx,each:'<span class="np">not counted</span>',cls:'idea'});
+    if(UI.fold[kx])h+=off.map(i=>{const r=itemRow(i,3);return r.replace('class="tr l3 ','class="tr l3 idea ')}).join('')}
+  return h}
 function sheetKind(){let h=wholeTripRow();const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
   const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl),i=>isMove(i)&&i.kind!=='flight'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
   for(const [n,icn,fixed,f] of groups){const its=T.items.filter(f);const tot=fixed!=null?fixed:its.filter(i=>inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);const k='k:'+n;
-    h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():its.length+' items · '+its.filter(inPlan).length+' in the plan')+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
+    h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():(()=>{const on=its.filter(inPlan).length,off=its.length-on;return on+' in the itinerary'+(off?' · '+off+' idea'+(off===1?'':'s')+' not counted':'')})())+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
       bar:(()=>{const kb=(T.kindBudget||{})[n];return kb?`<span data-act="setkb" data-k="${n}" style="cursor:pointer">${tbar(tot/kb*100,fmtK(kb),tot>kb)}</span>`:`<span class="tbcol nobud" data-act="setkb" data-k="${n}" title="Set a budget for ${n}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`})()});
-    if(UI.fold[k])h+=n==='Stays'?stayRows():its.map(i=>itemRow(i,2)).join('')}
+    if(UI.fold[k])h+=n==='Stays'?stayRows():kindRows(its,k)}
   {const all=[];for(let d=1;d<=tripDays();d++)for(const x of dayMetro(d))all.push([d,x]);
    const est=T.cities.map(c=>[c,metroCityEst(c)]).filter(x=>x[1]),ed=est.reduce((a,[c])=>a+metroEstDays(c),0);
    h+=srow(1,{name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+' between the day\'s stops · single fares'+(ed?' · '+ed+' day'+(ed>1?'s':'')+' with nothing planned estimated':''),icn:'metro',fold:all.length||est.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:'<span></span>'});
