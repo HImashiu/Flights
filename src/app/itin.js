@@ -312,7 +312,7 @@ function hmEntries(d,main){const R=dayRoute(d),back=new Map(),add=[];for(const r
 const hmB=(d,t,w)=>w>=120&&homeAt(d,t)?`<span class="dphb" role="button" tabindex="0" data-act="hmback" data-d="${d}" data-t="${t}" title="Go back to the hotel at ${t}">${ic('bed',12,2.3)}Hotel</span>`:'';
 ACT.hmback=t=>{const d=+t.dataset.d,c=cityOnDay(d),it=newItem({kind:'place',home:1,title:'Back to the hotel',city:c.id,t:t.dataset.t,dur:60,status:'chosen'});placeOnDay(it,d);it.city=c.id;
   change(()=>T.items.push(it),{text:'went back to the hotel on Day '+d+' at '+t.dataset.t});toast('Back to the hotel at '+t.dataset.t+' · drag it to change the time',true)};
-function hmCard(i,x,w,top,bh){const nm=String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,lab=i.hm==='a'?'Leave '+i.t:'Back about '+i.t;
+function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,lab=i.hm==='a'?'Leave '+i.t:'Back about '+i.t;
   const sub=!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Start of the day':'End of the day';
   const act=i.stay?`data-item="${i.stay.id}"`:`data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`;
   return `<div class="dpc dphm${i.stay?'':' none'}" ${act} style="left:${x}px;width:${w}px"><div class="dph"><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><b>${lab}</b></div>
