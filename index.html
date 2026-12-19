@@ -2576,6 +2576,7 @@ button.nbmin:hover{background:var(--line-soft)}
 .tr.stay .stch{color:#15803D;font-weight:700}.tr.stay.on b{font-weight:700}
 .sstate{font-size:11px;font-weight:600;color:#6b7280;margin-bottom:2px;display:flex;align-items:center;gap:3px}.sstate.on{color:#15803D}
 .schosen{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:#F3F4F6;color:#374151;font-size:13px;margin-bottom:10px}.schosen.on{background:#F0FDF4;color:#166534}
+.undob:disabled{opacity:.35;cursor:default}
 
 </style>
 </head>
@@ -2996,8 +2997,10 @@ function save(why){
 }
 // Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
 function change(fn,log){if(T.seed)delete T.seed;
-  UNDO.push(JSON.stringify(T));if(UNDO.length>60)UNDO.shift();
-  fn();const moved=fitItems();if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
+  const before=JSON.stringify(T);
+  fn();const moved=fitItems();
+  UNDO.push({b:before,a:JSON.stringify(T),text:log&&log.text||''});if(UNDO.length>60)UNDO.shift();
+  if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
   if(T.activity.length>200)T.activity.length=200;
   save();render();
   if(moved.length)toast(moved.length===1?moved[0]+' moved to No date yet':moved.length+' things moved to No date yet',true);
@@ -3006,7 +3009,17 @@ function change(fn,log){if(T.seed)delete T.seed;
 // (the day after the last night stays: that is the day you leave)
 function fitItems(){const out=[];for(const i of T.items){if(i.dOff==null||i.city==null)continue;const c=cityById(i.city);
   if(realCity(c)&&i.dOff>c.nights){i.dOff=null;out.push(i.title||'1 thing')}}return out}
-function undo(){if(!UNDO.length)return;T=JSON.parse(UNDO.pop());save();render();toast('Undone')}
+// Undo puts back only what the last change touched (each thing as it was before), so what the others changed in the meantime stays.
+// A thing changed again since (by anyone) is left as it is now.
+function undo(){const st=UNDO.pop();if(!st)return;const B=JSON.parse(st.b),A=JSON.parse(st.a);let n=0;
+  for(const k of STAMP_LISTS){const bb=new Map((B[k]||[]).filter(x=>x&&x.id).map(x=>[x.id,x])),aa=new Map((A[k]||[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
+    const cur=T[k]=T[k]||[],nu=x=>{const{u,...r}=x||{};return JSON.stringify(r)};
+    for(const id of new Set([...bb.keys(),...aa.keys()])){const b=bb.get(id),a=aa.get(id);if(nu(b)===nu(a))continue;const ix=cur.findIndex(x=>x&&x.id===id);
+      if(a&&ix>=0&&nu(cur[ix])!==nu(a))continue;
+      if(!b){if(ix>=0){cur.splice(ix,1);n++}continue}
+      if(ix>=0)cur[ix]=b;else{const at=(B[k]||[]).findIndex(x=>x&&x.id===id);cur.splice(Math.min(at,cur.length),0,b)}n++}}
+  for(const k of [...STAMP_KEYS,'routes']){const b=JSON.stringify(B[k]),a=JSON.stringify(A[k]);if(b===a||JSON.stringify(T[k])!==a)continue;if(B[k]===undefined)delete T[k];else T[k]=JSON.parse(b);n++}
+  save();render();toast(n?'Undone'+(st.text?': '+st.text:''):'Nothing to undo: it was already changed again')}
 
 // ---------- derived: days, dates, money ----------
 const D0=()=>new Date(T.start+'T00:00:00Z');
@@ -3036,8 +3049,9 @@ function dayHomes(d,spot=true){const st=T.items.filter(i=>dayOfItem(i)===d&&!['t
   const mv=dayMoves(d),lm=mv[mv.length-1];
   if(lm&&toMin(lm.t)>=lastStop){const r=typeof mvArr==='function'&&mvArr(lm);b=r&&r.dp>0?null:cityStay(cityOnDay(d),spot)}else b=cityStay(cityOnDay(d),spot);
   return {a,b}}
-// the hotel a stop marked "back to the hotel" goes to: before the day's train or flight, the one you slept in; after it, the new one
-function homeAt(d,t){const H=dayHomes(d),m=toMin(t);if(dayMoves(d).some(x=>toMin(x.t)>m))return H.a||H.b;return H.b||H.a}
+// the hotel a stop marked "back to the hotel" goes to: before the day's first train or flight, the one you slept in; after it, the new one.
+// Before you leave it is never the next city's hotel (a morning stay with no address yet has no pin, it isn't swapped for Shanghai's)
+function homeAt(d,t,spot=true){const H=dayHomes(d,spot),m=toMin(t),mv=dayMoves(d);if(mv.length&&m!=null&&m<toMin(mv[0].t))return H.a;return H.b||H.a}
 function dayHome(d){return dayHomes(d).a}
 // when you really reach a hotel on the day you arrive: a check-in time from before you land (the 14:00 a new stay starts with)
 // counts as about an hour and a half after landing, so the day's path goes airport → hotel, not hotel → airport
@@ -4010,8 +4024,10 @@ function navHTML(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.re
 const DRAW=['pen','route','area','text','note'];
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
 // four tools: select, drop a place, one Draw menu (by hand, route, area, text, note) and photos
+// the last change, one press back (Ctrl+Z does the same); greyed out when there is nothing to undo
+function undoB(cls){const l=UNDO[UNDO.length-1],t=l?'Undo'+(l.text?': '+l.text:' the last change'):'Nothing to undo';return `<button class="${cls} undob" data-act="undo" aria-label="${esc(t)}" title="${esc(t)}"${l?'':' disabled'}>${ic('undo',18)}</button>`}
 function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`,T8=k=>TOOLS.find(x=>x[0]===k),dk=DRAW.includes(MAP.tool)?MAP.tool:'pen';
-  $('#tcol').innerHTML=tb(T8('sel'))+tb(T8('pin'))+`<button class="tb ${DRAW.includes(MAP.tool)||UI.draw?'on':''}" data-act="drawmenu" id="bDraw" aria-label="Draw" title="Draw: by hand, a route, an area, text or a note" aria-expanded="${!!UI.draw}">${ic(T8(dk)[1],18)}</button>`+tb(T8('cam'));
+  $('#tcol').innerHTML=tb(T8('sel'))+tb(T8('pin'))+`<button class="tb ${DRAW.includes(MAP.tool)||UI.draw?'on':''}" data-act="drawmenu" id="bDraw" aria-label="Draw" title="Draw: by hand, a route, an area, text or a note" aria-expanded="${!!UI.draw}">${ic(T8(dk)[1],18)}</button>`+tb(T8('cam'))+undoB('tb');
   $('#dpop').classList.toggle('hide',!UI.draw);
   if(UI.draw)$('#dpop').innerHTML='<div class="mlbl">Draw</div>'+DRAW.map(k=>{const t=T8(k);return `<div class="swr${MAP.tool===k?' on':''}" data-tool="${k}">${ic(t[1],16)} ${t[2].replace(/:.*/,'')}</div>`}).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');
@@ -4158,7 +4174,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='e1b3d854f8bf';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='dcdb34ff07cb';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4641,7 +4657,7 @@ function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSy
   const days=winDays();const rng=UI.scope==='trip'?`${fmtSpan(1,n)} · ${n} days`:fmtSpan(days[0],days[days.length-1])+' · '+days.length+' day'+(days.length>1?'s':'');
   it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
 <div class="ihd"><div><b style="font-size:var(--fs-20)">Itinerary</b><div class="wleg">${wk?`<span><i style="background:#E8590C"></i>The plan</span><span><i style="background:var(--line-soft)"></i>Option</span><span><i style="background:repeating-linear-gradient(135deg,#EFF6FF 0 3px,#DBEAFE 3px 6px)"></i>Time not set</span>`:`<span>${routeSum()}</span>`}</div></div>
-<div class="scope"><div class="segs">${scopes}</div>${ideasB}${UI.scope==='day'&&innerWidth>820?`<button class="ib${UI.mins?' on':''}" data-act="mins" data-v="${UI.mins?0:1}" aria-pressed="${!!UI.mins}" title="${UI.mins?'Back to the hour line':'As a list, minute by minute'}">${ic('list',17,2.2)}</button>`:''}${UI.scope==='day'&&!UI.mins&&innerWidth>820?`<span class="izm"><button class="ib" data-act="dzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${(UI.dz||1)>DZ[0]+.01?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="dzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.dz||1)<DZ[1]-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${wk&&innerWidth>820?`<span class="izm"><button class="ib" data-act="hzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${zd()?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="hzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.hzd||1)<HZD-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'||UI.scope==='day'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope"><div class="segs">${scopes}</div>${ideasB}${UNDO.length?undoB('ib'):''}${UI.scope==='day'&&innerWidth>820?`<button class="ib${UI.mins?' on':''}" data-act="mins" data-v="${UI.mins?0:1}" aria-pressed="${!!UI.mins}" title="${UI.mins?'Back to the hour line':'As a list, minute by minute'}">${ic('list',17,2.2)}</button>`:''}${UI.scope==='day'&&!UI.mins&&innerWidth>820?`<span class="izm"><button class="ib" data-act="dzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${(UI.dz||1)>DZ[0]+.01?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="dzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.dz||1)<DZ[1]-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${wk&&innerWidth>820?`<span class="izm"><button class="ib" data-act="hzd" data-v="-1" aria-label="Zoom out" title="Zoom out · Ctrl and scroll, or pinch" ${zd()?'':'disabled'}>${ic('minus',15,2.4)}</button><button class="ib" data-act="hzd" data-v="1" aria-label="Zoom in" title="Zoom in · Ctrl and scroll, or pinch" ${(UI.hzd||1)<HZD-.01?'':'disabled'}>${ic('plus',15,2.4)}</button></span>`:''}${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'?(innerWidth>820?tripDates():''):UI.scope==='ideas'||UI.scope==='day'?'':`<span class="rng">${rng}</span>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 <div class="scrub" id="scrub"></div>
 <div class="ibody" id="ibody"></div>`;
   const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(Math.max(260,(sc.clientWidth>100?sc.clientWidth:innerWidth)-32))):nightsBar();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
@@ -4776,6 +4792,8 @@ function dpMeta(i){if(i.kind==='train'||i.kind==='flight')return '';const s=toMi
 const HMD=10;
 function hmEntries(d,main){const R=dayRoute(d),back=new Map(),add=[];for(const r of R)if(r.hm==='back')back.set(r.id,{...r.src,lat:r.lat,lon:r.lon,stay:r.stay,hm:'back'});
   for(const i of main)if(i.kind==='stay'&&!i.syn){const t=checkInAt(i);if(t!==i.t)back.set(i.id,{...i,t})}
+  // a stop back at a hotel that has no address yet: it still names that hotel on the day line, with no pin on the map
+  for(const i of main)if(i.home&&!back.has(i.id)){const s=homeAt(d,i.t,false);if(s)back.set(i.id,{...i,lat:null,lon:null,stay:s,hm:'back'})}
   const tm=main.map(i=>back.get(i.id)||i).filter(i=>toMin(i.t)!=null&&i.kind!=='ride').sort((a,b)=>toMin(a.t)-toMin(b.t));if(!tm.length)return {back,add};
   const H=dayHomes(d,false),y=d>1?cityOnDay(d-1):null,over=d>1&&dayMoves(d-1).some(m=>{const r=mvArr(m);return r&&r.dp>0});
   const ll=s=>s&&hasSpot(s)?{lat:s.lat,lon:s.lon}:{lat:null,lon:null},hp=(a,b)=>a.lat!=null&&b.lat!=null?dtHop(a,b):null;
@@ -4786,8 +4804,8 @@ function hmEntries(d,main){const R=dayRoute(d),back=new Map(),add=[];for(const r
   if(H.b&&!(last.hm==='back')&&!(last.kind==='stay'&&last.id===H.b.id)&&end(last)<24*60-20){const b=syn(H.b,'b',0,c),g=hp(last,b);b.t=toHHMM(Math.min(24*60-HMD,Math.ceil((end(last)+(g?g.min:0))/5)*5));add.push(b)}
   return {back,add}}
 // in a free gap: go back to the hotel then (to rest, change or leave the bags)
-const hmB=(d,t,w)=>w>=120&&homeAt(d,t)?`<span class="dphb" role="button" tabindex="0" data-act="hmback" data-d="${d}" data-t="${t}" title="Go back to the hotel at ${t}">${ic('bed',12,2.3)}Hotel</span>`:'';
-ACT.hmback=t=>{const d=+t.dataset.d,c=cityOnDay(d),it=newItem({kind:'place',home:1,title:'Back to the hotel',city:c.id,t:t.dataset.t,dur:60,status:'chosen'});placeOnDay(it,d);it.city=c.id;
+const hmB=(d,t,w)=>w>=120&&homeAt(d,t,false)?`<span class="dphb" role="button" tabindex="0" data-act="hmback" data-d="${d}" data-t="${t}" title="Go back to the hotel at ${t}">${ic('bed',12,2.3)}Hotel</span>`:'';
+ACT.hmback=t=>{const d=+t.dataset.d,mv=dayMoves(d),pre=d>1&&mv.length&&toMin(t.dataset.t)<toMin(mv[0].t),c=pre?cityOnDay(d-1):cityOnDay(d),it=newItem({kind:'place',home:1,title:'Back to the hotel',city:c.id,t:t.dataset.t,dur:60,status:'chosen'});placeOnDay(it,d);it.city=c.id;it.dOff=d-cityStarts()[c.id];
   change(()=>T.items.push(it),{text:'went back to the hotel on Day '+d+' at '+t.dataset.t});toast('Back to the hotel at '+t.dataset.t+' · drag it to change the time',true)};
 function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,lab=i.hm==='a'?'Leave '+i.t:'Back about '+i.t;
   const sub=!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Start of the day':'End of the day';

@@ -51,8 +51,10 @@ function navHTML(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.re
 const DRAW=['pen','route','area','text','note'];
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
 // four tools: select, drop a place, one Draw menu (by hand, route, area, text, note) and photos
+// the last change, one press back (Ctrl+Z does the same); greyed out when there is nothing to undo
+function undoB(cls){const l=UNDO[UNDO.length-1],t=l?'Undo'+(l.text?': '+l.text:' the last change'):'Nothing to undo';return `<button class="${cls} undob" data-act="undo" aria-label="${esc(t)}" title="${esc(t)}"${l?'':' disabled'}>${ic('undo',18)}</button>`}
 function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'on':''}" data-tool="${k}" aria-label="${t}" title="${t}">${ic(icn,18)}</button>`,T8=k=>TOOLS.find(x=>x[0]===k),dk=DRAW.includes(MAP.tool)?MAP.tool:'pen';
-  $('#tcol').innerHTML=tb(T8('sel'))+tb(T8('pin'))+`<button class="tb ${DRAW.includes(MAP.tool)||UI.draw?'on':''}" data-act="drawmenu" id="bDraw" aria-label="Draw" title="Draw: by hand, a route, an area, text or a note" aria-expanded="${!!UI.draw}">${ic(T8(dk)[1],18)}</button>`+tb(T8('cam'));
+  $('#tcol').innerHTML=tb(T8('sel'))+tb(T8('pin'))+`<button class="tb ${DRAW.includes(MAP.tool)||UI.draw?'on':''}" data-act="drawmenu" id="bDraw" aria-label="Draw" title="Draw: by hand, a route, an area, text or a note" aria-expanded="${!!UI.draw}">${ic(T8(dk)[1],18)}</button>`+tb(T8('cam'))+undoB('tb');
   $('#dpop').classList.toggle('hide',!UI.draw);
   if(UI.draw)$('#dpop').innerHTML='<div class="mlbl">Draw</div>'+DRAW.map(k=>{const t=T8(k);return `<div class="swr${MAP.tool===k?' on':''}" data-tool="${k}">${ic(t[1],16)} ${t[2].replace(/:.*/,'')}</div>`}).join('');
   $('#map').classList.toggle('pen',MAP.tool!=='sel');

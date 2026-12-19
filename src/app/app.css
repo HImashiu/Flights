@@ -2561,3 +2561,4 @@ button.nbmin:hover{background:var(--line-soft)}
 .tr.stay .stch{color:#15803D;font-weight:700}.tr.stay.on b{font-weight:700}
 .sstate{font-size:11px;font-weight:600;color:#6b7280;margin-bottom:2px;display:flex;align-items:center;gap:3px}.sstate.on{color:#15803D}
 .schosen{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:#F3F4F6;color:#374151;font-size:13px;margin-bottom:10px}.schosen.on{background:#F0FDF4;color:#166534}
+.undob:disabled{opacity:.35;cursor:default}

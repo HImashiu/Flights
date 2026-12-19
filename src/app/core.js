@@ -157,8 +157,10 @@ function save(why){
 }
 // Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
 function change(fn,log){if(T.seed)delete T.seed;
-  UNDO.push(JSON.stringify(T));if(UNDO.length>60)UNDO.shift();
-  fn();const moved=fitItems();if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
+  const before=JSON.stringify(T);
+  fn();const moved=fitItems();
+  UNDO.push({b:before,a:JSON.stringify(T),text:log&&log.text||''});if(UNDO.length>60)UNDO.shift();
+  if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
   if(T.activity.length>200)T.activity.length=200;
   save();render();
   if(moved.length)toast(moved.length===1?moved[0]+' moved to No date yet':moved.length+' things moved to No date yet',true);
@@ -167,7 +169,17 @@ function change(fn,log){if(T.seed)delete T.seed;
 // (the day after the last night stays: that is the day you leave)
 function fitItems(){const out=[];for(const i of T.items){if(i.dOff==null||i.city==null)continue;const c=cityById(i.city);
   if(realCity(c)&&i.dOff>c.nights){i.dOff=null;out.push(i.title||'1 thing')}}return out}
-function undo(){if(!UNDO.length)return;T=JSON.parse(UNDO.pop());save();render();toast('Undone')}
+// Undo puts back only what the last change touched (each thing as it was before), so what the others changed in the meantime stays.
+// A thing changed again since (by anyone) is left as it is now.
+function undo(){const st=UNDO.pop();if(!st)return;const B=JSON.parse(st.b),A=JSON.parse(st.a);let n=0;
+  for(const k of STAMP_LISTS){const bb=new Map((B[k]||[]).filter(x=>x&&x.id).map(x=>[x.id,x])),aa=new Map((A[k]||[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
+    const cur=T[k]=T[k]||[],nu=x=>{const{u,...r}=x||{};return JSON.stringify(r)};
+    for(const id of new Set([...bb.keys(),...aa.keys()])){const b=bb.get(id),a=aa.get(id);if(nu(b)===nu(a))continue;const ix=cur.findIndex(x=>x&&x.id===id);
+      if(a&&ix>=0&&nu(cur[ix])!==nu(a))continue;
+      if(!b){if(ix>=0){cur.splice(ix,1);n++}continue}
+      if(ix>=0)cur[ix]=b;else{const at=(B[k]||[]).findIndex(x=>x&&x.id===id);cur.splice(Math.min(at,cur.length),0,b)}n++}}
+  for(const k of [...STAMP_KEYS,'routes']){const b=JSON.stringify(B[k]),a=JSON.stringify(A[k]);if(b===a||JSON.stringify(T[k])!==a)continue;if(B[k]===undefined)delete T[k];else T[k]=JSON.parse(b);n++}
+  save();render();toast(n?'Undone'+(st.text?': '+st.text:''):'Nothing to undo: it was already changed again')}
 
 // ---------- derived: days, dates, money ----------
 const D0=()=>new Date(T.start+'T00:00:00Z');
@@ -197,8 +209,9 @@ function dayHomes(d,spot=true){const st=T.items.filter(i=>dayOfItem(i)===d&&!['t
   const mv=dayMoves(d),lm=mv[mv.length-1];
   if(lm&&toMin(lm.t)>=lastStop){const r=typeof mvArr==='function'&&mvArr(lm);b=r&&r.dp>0?null:cityStay(cityOnDay(d),spot)}else b=cityStay(cityOnDay(d),spot);
   return {a,b}}
-// the hotel a stop marked "back to the hotel" goes to: before the day's train or flight, the one you slept in; after it, the new one
-function homeAt(d,t){const H=dayHomes(d),m=toMin(t);if(dayMoves(d).some(x=>toMin(x.t)>m))return H.a||H.b;return H.b||H.a}
+// the hotel a stop marked "back to the hotel" goes to: before the day's first train or flight, the one you slept in; after it, the new one.
+// Before you leave it is never the next city's hotel (a morning stay with no address yet has no pin, it isn't swapped for Shanghai's)
+function homeAt(d,t,spot=true){const H=dayHomes(d,spot),m=toMin(t),mv=dayMoves(d);if(mv.length&&m!=null&&m<toMin(mv[0].t))return H.a;return H.b||H.a}
 function dayHome(d){return dayHomes(d).a}
 // when you really reach a hotel on the day you arrive: a check-in time from before you land (the 14:00 a new stay starts with)
 // counts as about an hour and a half after landing, so the day's path goes airport → hotel, not hotel → airport
