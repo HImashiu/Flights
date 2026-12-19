@@ -4158,7 +4158,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='0ba824803b30';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='4bd11086dea1';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4612,8 +4612,9 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
   const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}return own.length?own:R};
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
-  setTimeout(()=>{if(!pill&&UI.scope==='week'){const cs=[];for(let d=UI.day;d<UI.day+7&&d<=tripDays();d++){const x=cityOnDay(d);if(x&&!cs.includes(x))cs.push(x)}camFit(()=>bandFit(cs))}
-    else if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},60)}
+  // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
+  const wait=UI._fo!==UI.open?380:60;UI._fo=UI.open;
+  setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}
 // work out a view with fn (which sets the camera), then glide there instead of jumping
 function camFit(fn){const a=[MAP.z,MAP.cx,MAP.cy],dm=drawMap;drawMap=()=>{};try{fn()}finally{drawMap=dm}const b=[MAP.z,MAP.cx,MAP.cy];[MAP.z,MAP.cx,MAP.cy]=a;
   if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<1e-7&&Math.abs(a[2]-b[2])<1e-7)return;camTo(...b)}
@@ -8156,8 +8157,8 @@ function rpFrame(){const r=rpCur();if(!r||!r.cs.length||UI.view!=='map'||typeof 
   bandFit([...(from?[from]:[]),...r.cs])}
 // frame places in the band of map left between the top bar and the sheet; one place alone opens at street level (max zoom 14)
 function bandFit(ps,zmax=8){const xs=ps.filter(c=>c&&c.lat!=null).map(c=>wxy(c.lon,c.lat));if(!xs.length||!MAP.el)return;
-  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,bt=(ph?130:90)-mr.top+40,bb=(it&&!it.classList.contains('hide')?it.getBoundingClientRect().top:innerHeight-90)-mr.top-48;
-  if(bb-bt<80)return;
+  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,hd=document.querySelector('header.top'),bt=(ph?130:Math.max(hd?hd.getBoundingClientRect().bottom+24:90,90))-mr.top+(ph?40:0),bb=(it&&!it.classList.contains('hide')?it.getBoundingClientRect().top:innerHeight-90)-mr.top-36;
+  if(bb-bt<60)return;
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
   // the open side panel or sheet covers the right of the map on a computer: fit and centre in the part left of it
   const sd=$('#side'),sr=!ph&&sd&&!sd.classList.contains('hide')?sd.getBoundingClientRect():null,bl=ph?30:90,br=sr&&sr.width>0?Math.min(mr.width,sr.left-mr.left)-30:mr.width-(ph?30:150);
