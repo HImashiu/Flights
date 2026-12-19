@@ -2583,6 +2583,16 @@ button.nbmin:hover{background:var(--line-soft)}
 .dpru .dpsun::before{display:none}
 .wrow{position:relative}.wsun{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed #F59E0B;opacity:.55;pointer-events:none;z-index:0}
 .tr.l4 .tn{padding-left:56px}.tr.l4 b{font-weight:var(--fw-medium)}.tr .fov{color:var(--danger,#b91c1c);font-weight:600}
+/* a walk: its landmarks are small points on its route, named beside them; in the lists they sit under the walk */
+.wkpt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:3px solid #16A34A;box-sizing:border-box;pointer-events:auto;cursor:pointer;z-index:4;box-shadow:0 1px 3px rgba(16,24,40,.3)}
+.wkpt:hover{scale:1.25}
+.ilbl.wkl{font-size:var(--fs-11);font-weight:var(--fw-semibold);padding:2px 6px;margin-left:0}.ilbl.wkl em{font-style:normal;color:var(--muted);font-weight:var(--fw-medium)}
+.ilbl.wkh b{color:#15803D}.ilbl.wkh b svg{vertical-align:-1px}
+.lkr.lkwk{padding-left:calc(var(--sp-3) + 18px);position:relative}.lkr.lkwk::before{content:"";position:absolute;left:calc(var(--sp-3) + 6px);top:0;bottom:0;width:3px;border-radius:2px;background:#86EFAC}
+.lkr.lkwk .lkph,.lkr.lkwk .ii{width:32px;height:32px}
+.tag{display:inline-block;font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-semibold);padding:0 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.tag.fx{background:#FEF3C7;color:#92400E}.tag.vw{background:#E0F2FE;color:#075985}.tag.wk{background:#DCFCE7;color:#15803D}
+.tlwk{margin-left:18px;border-left:3px solid #86EFAC;padding-left:8px}
 
 </style>
 </head>
@@ -3082,10 +3092,18 @@ const stayNm=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim(
 const stayStars=i=>{const m=String(i.title||'').match(/★\s?([\d.]+)/)||(i.tags||[]).join(' ').match(/([\d.]+\/10)/);return m?(m[0].startsWith('★')?'★'+m[1]:m[1]):''};
 // a stay's figures for one person: its hotel nights, a night each, and the whole stay each
 function stayFig(i){const c=cityById(i.city),n=c?Math.max(hotelNights(c),1):1,e=eachCost(i);return {n,each:e,night:e==null?null:e/n}}
+// a walk: one outing along a road or an area, with the landmarks on it as its points. The walk itself is an entry of kind walk that holds the
+// time and length; each landmark is an entry of its own carrying walk: <the walk's id>, so it keeps its place, time and photo. On the map the
+// walk is one numbered stop with its route along the streets and its landmarks as small points; in the lists its landmarks sit under it.
+// view: true marks a place seen only from outside; fixed: true a time that is set (a show, a ticket, the sunset)
+const isWalkHead=i=>!!i&&i.kind==='walk'&&T.items.some(x=>x.walk===i.id&&x.id!==i.id);
+const walkOf=i=>i&&i.walk?T.items.find(w=>w.id===i.walk&&w.kind==='walk')||null:null;
+const walkKids=w=>T.items.filter(i=>i.walk===w.id&&i.id!==w.id&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+const tagTxt=i=>[i.fixed?'Hora fija':'',i.view?'Solo por fuera':''].filter(Boolean).join(' · ');
 // a day's stops in time order, as the map joins them: from the hotel you wake up in to the one you sleep in, with any stop back at the hotel
 // on the way. Hotel entries are copies of the stay carrying hm: 'a' (start), 'in' (check in), 'back' (back at the hotel), 'b' (end)
 function dayRoute(d){const H=dayHomes(d);
-  let ds=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&(i.lat!=null||i.home)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  let ds=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&(i.lat!=null||i.home)&&!isWalkHead(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   ds=ds.map(i=>{if(i.home){const h=homeAt(d,i.t);return h?{...h,id:i.id,t:i.t,dur:i.dur,hm:'back',stay:h,src:i}:null}if(i.kind==='stay')return {...i,t:checkInAt(i),hm:'in',stay:i};return i}).filter(Boolean).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(H.a&&!(ds[0]&&ds[0].hm&&ds[0].stay.id===H.a.id&&!toMin(ds[0].t)))ds.unshift({...H.a,hm:'a',stay:H.a,t:null});
   const L=ds[ds.length-1];if(H.b&&ds.some(i=>!i.hm)&&!(L&&L.hm&&L.stay.id===H.b.id))ds.push({...H.b,hm:'b',stay:H.b,t:null});
@@ -3619,11 +3637,13 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     for(const m of dayMoves(UI.day)){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
       let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
       ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city})}
-    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv?0:++n)}
+    // a walk counts as one stop: its first landmark carries the number, the others are points on its route
+    const inW=k=>!!(k>0&&ds[k].walk&&ds[k-1].walk===ds[k].walk);
+    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv||inW(k)?0:++n)}
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
     // stops that would sit on top of each other share one pin: it lists their numbers, and a click zooms in until they part
-    const CL=[];ds.forEach((i,k)=>{if(i.hm||i.mv)return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
+    const CL=[];ds.forEach((i,k)=>{if(i.hm||i.mv||inW(k))return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
     const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
@@ -3633,7 +3653,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         // a train runs along the high-speed track (rail.json) out of the city, not straight across it; a track far longer than the trip (a line missing from the data) is not used
         const rr=mv&&a.mv.kind==='train'?railRoute(a,b):null;let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
         HOP.push(rr&&rl<1.6*km(a,b)+30?rr.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);continue}
-      const H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
+      const H=hopPlan(a,inW(k)?{...b,go:'walk'}:b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
       if(H.mode==='metro'){const N=H.R.N,xy=ll=>ll.map(p=>scr(p[0],p[1])),pcs=hopPieces(H,a,b).map(pc=>{if(pc.walk)return {walk:1,pts:xy(pc.ll)};const r=pc.r,L=N.lines[r.line];
           return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
         HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
@@ -3647,9 +3667,11 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const ride=(d,col)=>`<path d="${d}" stroke="#1E1E24" stroke-opacity=".16" stroke-width="13" ${RC} transform="translate(0 1.5)"/><path d="${d}" stroke="#fff" stroke-width="10" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="6" ${RC}/>`;
       const dots=(d,col)=>`<path class="rdots" d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${RC}/><path class="rdots" d="${d}" stroke="${col}" stroke-width="4.6" stroke-dasharray="0 9" ${RC}/>`;
       const band=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="4.4" ${RC}/>`;
-      const WALKC='#5B6B7F';
+      const WALKC='#5B6B7F',WALKR='#16A34A';
       for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far')continue;if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
         if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
+        // a leg inside a walk is the walk itself: a wide soft band along the streets, the way a trail is marked
+        if(inW(k)){const d=pathD(HOP[k-1]);rs+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${WALKR}" stroke-width="7" stroke-opacity=".85" ${RC}/>`;continue}
         rs+=HW[k-1]?dots(pathD(HOP[k-1]),WALKC):band(pathD(HOP[k-1]),dc.color)}
       // the stations where you get on and off: a white disc ringed in the line's colour, with the station's name beside it
       for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
@@ -3668,7 +3690,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       for(const pcs of HPC)if(pcs){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode))continue;const Q=HOP[k-1];
+      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
@@ -3687,12 +3709,16 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${y}px;max-width:${w}px" data-item="${i.mv.id}"><b>${esc(lab)}</b><small>${esc(String(i.title).slice(0,40))}</small></span>`}return}
       // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
       html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}" data-hov="${i.stay.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
-        :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${NUM[k]}</i></span>`;
+        :inW(k)?`<span class="wkpt" style="left:${x}px;top:${y}px" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}"></span>`
+        :`<span class="tear${i.walk?' wk':''}" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${NUM[k]}</i></span>`;
       if(hm){const nm=(i.kind==='stay'?stayShort(i.stay||i):String(i.title).split(' · ★')[0].split(' | ')[0]),w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}">${stayNameLink(i.stay,nm)}<small>${esc(hmWhen(ds,i.stay.id))}</small></span>`}return}
-      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
+      // a landmark inside a walk: its name only, small, beside its point
+      if(inW(k)){const w=Math.min(150,i.title.length*5.9+16),R=[x+9,y-10,x+9+w,y+10],L=[x-9-w,y-10,x-9,y+10],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?-12:12)}px;top:${y}px;max-width:${w}px" data-item="${i.id}">${esc(i.title)}${i.view?' <em>· por fuera</em>':''}</span>`}return}
+      const wk=walkOf(i),ttl=wk?wk.title:i.title,sub=[(i.fixed?'⏱ ':'')+(wk?wk.t||i.t||'':i.t||''),wk?i.title:'',tagTxt(i).toLowerCase()].filter(Boolean).join(' · '),w=Math.min(190,Math.max(ttl.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
-      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl${wk?' wkh':''} ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${wk?wk.id:i.id}"><b>${wk?ic('walk',11,2.6)+' ':''}${esc(ttl)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}})}
   metroQuiet(quiet);
   // every stay with a spot of its own shows as a hotel sign; in the day's city, and close in, with its name, option and price
   if(LAYERS.places&&MAP.z>=7){const dc=UI.day&&cityOnDay(UI.day);for(const i of T.items){if(i.kind!=='stay'||dayIds.has(i.id)||typeof stayHasPlace!=='function'||!stayHasPlace(i))continue;
@@ -4203,7 +4229,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='3c92ddf76cf1';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='0b02fd681036';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4457,7 +4483,7 @@ function lkHead(){const te=tripEach(),bud=T.budget,plan=T.items.filter(inPlan),u
 function lkPills(unpriced,tobook){return `<span class="lkpills">${unpriced?`<button class="lkp${UI.sf==='un'?' on':''}" data-act="sf" data-f="un">${unpriced} to price${ic('chev',11,2.6)}</button>`:''}${tobook?`<button class="lkp${UI.sf==='bk'?' on':''}" data-act="sf" data-f="bk">${tobook} to book${ic('chev',11,2.6)}</button>`:''}</span>`}
 function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s=renderScrub(Math.max(300,innerWidth-32));UI.scope=sw;
   return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">COP each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}
-function lkDayItems(d){const k=i=>(i.dayShift||0)*1440+(toMin(i.kind==='stay'?checkInAt(i):i.t)??1439);return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>k(a)-k(b))}
+function lkDayItems(d){const k=i=>(i.dayShift||0)*1440+(toMin(i.kind==='stay'?checkInAt(i):i.t)??1439)-(isWalkHead(i)?.5:0);return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>k(a)-k(b))}
 function lkAlts(d){const out=[];const gs=new Set(lkDayItems(d).filter(i=>i.grp).map(i=>i.grp));gs.forEach(g=>{const ch=T.items.find(i=>i.grp===g&&isChosen(i));T.items.filter(i=>i.grp===g&&!isChosen(i)&&dayOfItem(i)===d).forEach(i=>out.push([i,(eachCost(i)||0)-(eachCost(ch)||0)]))});return out}
 function lkPrice(i){const e=eachCost(i);return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
 function lkWday(d){const c=cityOnDay(d);return `<div class="lkwd" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'#D1D5DB'}"></i></div>`}
@@ -4474,7 +4500,9 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
     const ph=!mv&&i.kind!=='stay'&&(i.photos&&i.photos[0]||THUMB[wkT(i.title)]);
     // a flight or train reads as in the day itinerary: its two ends with their times, joined by the dotted line
     if(mv&&i.from&&i.to)return `<div class="lkr lktk" data-item="${i.id}" data-hov="${i.id}"><span class="lktf" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from)}</b><small>${esc(i.t||'')}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to)}</b><small>${dtArr(i)}</small></span></span><span class="lkrx"><small>${esc([i.fnos&&i.fnos.length?i.fnos.join(' · '):'',i.title].filter(Boolean).join(' · '))}${i.stops&&i.stops.length?' · via '+esc(i.stops.map(x=>apCity(x.ap)).join(', ')):''}</small></span>${lkPrice(i)}</div>`;
-    return `<div class="lkr" data-item="${i.id}" data-hov="${i.id}">${ph?`<span class="lkph" style="background-image:url('${esc(String(ph).replace(/\/\d+px-/,'/120px-'))}')"></span>`:`<span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span>`}<span class="lkrx"><b>${tt?`<i>${esc(tt)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${esc(nm)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${lkPrice(i)}</div>`};
+    // a walk heads its landmarks, which sit under it; a set time and a place seen only from outside carry a tag
+    const wk=walkOf(i),head=isWalkHead(i),tg=(i.fixed?'<em class="tag fx">Hora fija</em>':'')+(i.view?'<em class="tag vw">Solo por fuera</em>':'')+(head?'<em class="tag wk">Paseo · '+walkKids(i).length+' puntos</em>':'');
+    return `<div class="lkr${wk?' lkwk':''}" data-item="${i.id}" data-hov="${i.id}">${ph?`<span class="lkph" style="background-image:url('${esc(String(ph).replace(/\/\d+px-/,'/120px-'))}')"></span>`:`<span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span>`}<span class="lkrx"><b>${tt?`<i>${esc(tt)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${esc(nm)}</b>${sub||tg?`<small>${tg}${esc(sub)}</small>`:''}</span>${lkPrice(i)}</div>`};
   const mrow=x=>{const r=metroRow(x);return `<div class="lkr lkmx"><span class="ii" style="--k:${KIND.ride.fg}">${ic('metro',14)}</span><span class="lkrx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="lkpr">${r.each==null?'<span class="np">no fare</span>':fmtN(r.each)}</span></div>`};
   return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkdh" data-act="goday" data-d="${d}"><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b>${tot&&its.filter(i=>eachCost(i)).length+mx.length>1?`<span>${fmtN(tot)}</span>`:''}</div>
     ${(()=>{const b=foodDayBudget(d);return b?`<div class="lkfd">${foodBar(foodDayMeals(d),b,'Food today · each')}</div>`:''})()}
@@ -6393,7 +6421,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
 // ---------- a day's stops, the way travel apps lay them out: numbered pins, name, a line of detail, a photo; rides sit between ----------
 // the day as a timeline, after Tripsy and Wanderlog: time on the left, a coloured circle per kind on one line,
 // flights and trains as tickets, stays as a booking, everything else a plain row with its photo; walks and rides sit on the line between
-function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;let main=its.filter(i=>!i.grp||isChosen(i));
+function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440-(isWalkHead(i)?.5:0);let main=its.filter(i=>!i.grp||isChosen(i));
   const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;if(d0&&typeof hmEntries==='function'){const ex=hmEntries(d0,main);main=main.map(i=>ex.back.get(i.id)||i).concat(ex.add)}main.sort((a,b)=>sk(a)-sk(b));let h=(d0?dayTools(d0):'')+'<div class="tl">',prev=null,ride=null;
   const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
   for(const i of main){if(i.kind==='ride'){ride=i;continue}
@@ -6413,9 +6441,9 @@ function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;let m
       body=`<div class="tlstay tlhm${i.stay?'':' none'}"${i.stay?'':` data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`}><b class="tln">${esc(nm)}</b><div class="tlm"><span>${i.hm==='drop'||i.hm==='pick'||(i.hm==='a'&&i.co)?hmSub(i):!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Hotel · start of the day':'Hotel · end of the day'}</span></div></div>`}
     else if(i.kind==='stay'){const cc=cityById(i.city),d0=dayOfItem(i),nn=cc?hotelNights(cc):0;
       body=`<div class="tlstay"><b class="tln">${esc(i.title)}</b>${i.sub?`<p>${esc(i.sub)}</p>`:''}<div class="tlm"><span>Check in${i.t?' '+i.t:''} · ${nn} night${nn===1?'':'s'}${d0&&nn?' · out '+fmtDay(d0+nn,{weekday:'short',day:'numeric'}):''}</span></div>${ec?`<div class="tlpr">${fmtN(ec)} <small>each</small></div>`:''}</div>`}
-    else{const desc=[i.local,i.sub].filter(Boolean).join(' · ');
-      body=`<div class="tlpl"><div><b class="tln">${esc(i.title)}</b>${desc?`<p>${esc(desc)}</p>`:''}<div class="tlm">${e0!=null?`<span>until ${toHHMM(e0%1440)}</span>`:''}${ec?`<span class="pr">${fmtN(ec)} each</span>`:ec===0?'<span>free</span>':`<span class="np">no price yet</span>`}</div></div>${th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:''}</div>`}
-    h+=`<div class="tli${i.done?' done':''}${mv(i)?' mv':''}${i.syn?' hm':''}"${i.syn?(i.stay?` data-item="${i.stay.id}"`:''):` data-item="${i.id}"`}><div class="tlt"><b>${i.syn?(i.hm==='a'?'~':'~')+i.t:i.t||'—'}</b>${i.syn?`<small>${i.hm==='a'?(i.co?'check out':'leave'):i.hm==='drop'?'leave bags':i.hm==='pick'?'pick up bags':'back'}</small>`:i.dur&&!mv(i)&&i.kind!=='stay'?`<small>${durTxt(i.dur)}</small>`:''}</div><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><div class="tlb">${body}</div></div>`;prev=i}
+    else{const desc=[i.local,i.sub].filter(Boolean).join(' · '),tg=(i.fixed?'<em class="tag fx">Hora fija</em>':'')+(i.view?'<em class="tag vw">Solo por fuera</em>':'')+(isWalkHead(i)?'<em class="tag wk">Paseo · '+walkKids(i).length+' puntos</em>':'');
+      body=`<div class="tlpl"><div><b class="tln">${esc(i.title)}</b>${tg?`<div>${tg}</div>`:''}${desc?`<p>${esc(desc)}</p>`:''}<div class="tlm">${e0!=null?`<span>until ${toHHMM(e0%1440)}</span>`:''}${ec?`<span class="pr">${fmtN(ec)} each</span>`:ec===0?'<span>free</span>':`<span class="np">no price yet</span>`}</div></div>${th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:''}</div>`}
+    h+=`<div class="tli${i.done?' done':''}${mv(i)?' mv':''}${i.syn?' hm':''}${i.walk?' tlwk':''}"${i.syn?(i.stay?` data-item="${i.stay.id}"`:''):` data-item="${i.id}"`}><div class="tlt"><b>${i.syn?(i.hm==='a'?'~':'~')+i.t:i.t||'—'}</b>${i.syn?`<small>${i.hm==='a'?(i.co?'check out':'leave'):i.hm==='drop'?'leave bags':i.hm==='pick'?'pick up bags':'back'}</small>`:i.dur&&!mv(i)&&i.kind!=='stay'?`<small>${durTxt(i.dur)}</small>`:''}</div><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><div class="tlb">${body}</div></div>`;prev=i}
   if(ride&&prev)h+=hop('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
   loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   return h+'</div>'}

@@ -336,11 +336,13 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     for(const m of dayMoves(UI.day)){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
       let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
       ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city})}
-    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv?0:++n)}
+    // a walk counts as one stop: its first landmark carries the number, the others are points on its route
+    const inW=k=>!!(k>0&&ds[k].walk&&ds[k-1].walk===ds[k].walk);
+    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv||inW(k)?0:++n)}
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
     // stops that would sit on top of each other share one pin: it lists their numbers, and a click zooms in until they part
-    const CL=[];ds.forEach((i,k)=>{if(i.hm||i.mv)return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
+    const CL=[];ds.forEach((i,k)=>{if(i.hm||i.mv||inW(k))return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
     const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
@@ -350,7 +352,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         // a train runs along the high-speed track (rail.json) out of the city, not straight across it; a track far longer than the trip (a line missing from the data) is not used
         const rr=mv&&a.mv.kind==='train'?railRoute(a,b):null;let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
         HOP.push(rr&&rl<1.6*km(a,b)+30?rr.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);continue}
-      const H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
+      const H=hopPlan(a,inW(k)?{...b,go:'walk'}:b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
       if(H.mode==='metro'){const N=H.R.N,xy=ll=>ll.map(p=>scr(p[0],p[1])),pcs=hopPieces(H,a,b).map(pc=>{if(pc.walk)return {walk:1,pts:xy(pc.ll)};const r=pc.r,L=N.lines[r.line];
           return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
         HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
@@ -364,9 +366,11 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const ride=(d,col)=>`<path d="${d}" stroke="#1E1E24" stroke-opacity=".16" stroke-width="13" ${RC} transform="translate(0 1.5)"/><path d="${d}" stroke="#fff" stroke-width="10" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="6" ${RC}/>`;
       const dots=(d,col)=>`<path class="rdots" d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${RC}/><path class="rdots" d="${d}" stroke="${col}" stroke-width="4.6" stroke-dasharray="0 9" ${RC}/>`;
       const band=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="4.4" ${RC}/>`;
-      const WALKC='#5B6B7F';
+      const WALKC='#5B6B7F',WALKR='#16A34A';
       for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far')continue;if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
         if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
+        // a leg inside a walk is the walk itself: a wide soft band along the streets, the way a trail is marked
+        if(inW(k)){const d=pathD(HOP[k-1]);rs+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${WALKR}" stroke-width="7" stroke-opacity=".85" ${RC}/>`;continue}
         rs+=HW[k-1]?dots(pathD(HOP[k-1]),WALKC):band(pathD(HOP[k-1]),dc.color)}
       // the stations where you get on and off: a white disc ringed in the line's colour, with the station's name beside it
       for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
@@ -385,7 +389,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       for(const pcs of HPC)if(pcs){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode))continue;const Q=HOP[k-1];
+      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
@@ -404,12 +408,16 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${y}px;max-width:${w}px" data-item="${i.mv.id}"><b>${esc(lab)}</b><small>${esc(String(i.title).slice(0,40))}</small></span>`}return}
       // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
       html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}" data-hov="${i.stay.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
-        :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${NUM[k]}</i></span>`;
+        :inW(k)?`<span class="wkpt" style="left:${x}px;top:${y}px" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}"></span>`
+        :`<span class="tear${i.walk?' wk':''}" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${NUM[k]}</i></span>`;
       if(hm){const nm=(i.kind==='stay'?stayShort(i.stay||i):String(i.title).split(' · ★')[0].split(' | ')[0]),w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}">${stayNameLink(i.stay,nm)}<small>${esc(hmWhen(ds,i.stay.id))}</small></span>`}return}
-      const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
+      // a landmark inside a walk: its name only, small, beside its point
+      if(inW(k)){const w=Math.min(150,i.title.length*5.9+16),R=[x+9,y-10,x+9+w,y+10],L=[x-9-w,y-10,x-9,y+10],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?-12:12)}px;top:${y}px;max-width:${w}px" data-item="${i.id}">${esc(i.title)}${i.view?' <em>· por fuera</em>':''}</span>`}return}
+      const wk=walkOf(i),ttl=wk?wk.title:i.title,sub=[(i.fixed?'⏱ ':'')+(wk?wk.t||i.t||'':i.t||''),wk?i.title:'',tagTxt(i).toLowerCase()].filter(Boolean).join(' · '),w=Math.min(190,Math.max(ttl.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
-      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${i.id}"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span>`}})}
+      if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl${wk?' wkh':''} ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${wk?wk.id:i.id}"><b>${wk?ic('walk',11,2.6)+' ':''}${esc(ttl)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}})}
   metroQuiet(quiet);
   // every stay with a spot of its own shows as a hotel sign; in the day's city, and close in, with its name, option and price
   if(LAYERS.places&&MAP.z>=7){const dc=UI.day&&cityOnDay(UI.day);for(const i of T.items){if(i.kind!=='stay'||dayIds.has(i.id)||typeof stayHasPlace!=='function'||!stayHasPlace(i))continue;

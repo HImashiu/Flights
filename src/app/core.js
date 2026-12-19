@@ -236,10 +236,18 @@ const stayNm=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim(
 const stayStars=i=>{const m=String(i.title||'').match(/★\s?([\d.]+)/)||(i.tags||[]).join(' ').match(/([\d.]+\/10)/);return m?(m[0].startsWith('★')?'★'+m[1]:m[1]):''};
 // a stay's figures for one person: its hotel nights, a night each, and the whole stay each
 function stayFig(i){const c=cityById(i.city),n=c?Math.max(hotelNights(c),1):1,e=eachCost(i);return {n,each:e,night:e==null?null:e/n}}
+// a walk: one outing along a road or an area, with the landmarks on it as its points. The walk itself is an entry of kind walk that holds the
+// time and length; each landmark is an entry of its own carrying walk: <the walk's id>, so it keeps its place, time and photo. On the map the
+// walk is one numbered stop with its route along the streets and its landmarks as small points; in the lists its landmarks sit under it.
+// view: true marks a place seen only from outside; fixed: true a time that is set (a show, a ticket, the sunset)
+const isWalkHead=i=>!!i&&i.kind==='walk'&&T.items.some(x=>x.walk===i.id&&x.id!==i.id);
+const walkOf=i=>i&&i.walk?T.items.find(w=>w.id===i.walk&&w.kind==='walk')||null:null;
+const walkKids=w=>T.items.filter(i=>i.walk===w.id&&i.id!==w.id&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+const tagTxt=i=>[i.fixed?'Hora fija':'',i.view?'Solo por fuera':''].filter(Boolean).join(' · ');
 // a day's stops in time order, as the map joins them: from the hotel you wake up in to the one you sleep in, with any stop back at the hotel
 // on the way. Hotel entries are copies of the stay carrying hm: 'a' (start), 'in' (check in), 'back' (back at the hotel), 'b' (end)
 function dayRoute(d){const H=dayHomes(d);
-  let ds=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&(i.lat!=null||i.home)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  let ds=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&(i.lat!=null||i.home)&&!isWalkHead(i)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   ds=ds.map(i=>{if(i.home){const h=homeAt(d,i.t);return h?{...h,id:i.id,t:i.t,dur:i.dur,hm:'back',stay:h,src:i}:null}if(i.kind==='stay')return {...i,t:checkInAt(i),hm:'in',stay:i};return i}).filter(Boolean).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(H.a&&!(ds[0]&&ds[0].hm&&ds[0].stay.id===H.a.id&&!toMin(ds[0].t)))ds.unshift({...H.a,hm:'a',stay:H.a,t:null});
   const L=ds[ds.length-1];if(H.b&&ds.some(i=>!i.hm)&&!(L&&L.hm&&L.stay.id===H.b.id))ds.push({...H.b,hm:'b',stay:H.b,t:null});

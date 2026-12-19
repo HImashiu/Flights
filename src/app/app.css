@@ -2568,3 +2568,13 @@ button.nbmin:hover{background:var(--line-soft)}
 .dpru .dpsun::before{display:none}
 .wrow{position:relative}.wsun{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed #F59E0B;opacity:.55;pointer-events:none;z-index:0}
 .tr.l4 .tn{padding-left:56px}.tr.l4 b{font-weight:var(--fw-medium)}.tr .fov{color:var(--danger,#b91c1c);font-weight:600}
+/* a walk: its landmarks are small points on its route, named beside them; in the lists they sit under the walk */
+.wkpt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:3px solid #16A34A;box-sizing:border-box;pointer-events:auto;cursor:pointer;z-index:4;box-shadow:0 1px 3px rgba(16,24,40,.3)}
+.wkpt:hover{scale:1.25}
+.ilbl.wkl{font-size:var(--fs-11);font-weight:var(--fw-semibold);padding:2px 6px;margin-left:0}.ilbl.wkl em{font-style:normal;color:var(--muted);font-weight:var(--fw-medium)}
+.ilbl.wkh b{color:#15803D}.ilbl.wkh b svg{vertical-align:-1px}
+.lkr.lkwk{padding-left:calc(var(--sp-3) + 18px);position:relative}.lkr.lkwk::before{content:"";position:absolute;left:calc(var(--sp-3) + 6px);top:0;bottom:0;width:3px;border-radius:2px;background:#86EFAC}
+.lkr.lkwk .lkph,.lkr.lkwk .ii{width:32px;height:32px}
+.tag{display:inline-block;font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-semibold);padding:0 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.tag.fx{background:#FEF3C7;color:#92400E}.tag.vw{background:#E0F2FE;color:#075985}.tag.wk{background:#DCFCE7;color:#15803D}
+.tlwk{margin-left:18px;border-left:3px solid #86EFAC;padding-left:8px}
