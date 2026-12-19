@@ -4158,7 +4158,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='03e3d809a0b9';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='0ba824803b30';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -8159,8 +8159,10 @@ function bandFit(ps,zmax=8){const xs=ps.filter(c=>c&&c.lat!=null).map(c=>wxy(c.l
   const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,bt=(ph?130:90)-mr.top+40,bb=(it&&!it.classList.contains('hide')?it.getBoundingClientRect().top:innerHeight-90)-mr.top-48;
   if(bb-bt<80)return;
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
-  const W2=clamp(Math.min((bb-bt)/Math.max(y1-y0,1e-6),(mr.width-(ph?60:240))/Math.max(x1-x0,1e-6)),600,256*Math.pow(2,zmax));
-  MAP.z=Math.log2(W2/256);MAP.cx=(x0+x1)/2;MAP.cy=(y0+y1)/2+(mr.height/2-(bt+bb)/2)/W2;drawMap()}
+  // the open side panel or sheet covers the right of the map on a computer: fit and centre in the part left of it
+  const sd=$('#side'),sr=!ph&&sd&&!sd.classList.contains('hide')?sd.getBoundingClientRect():null,bl=ph?30:90,br=sr&&sr.width>0?Math.min(mr.width,sr.left-mr.left)-30:mr.width-(ph?30:150);
+  const W2=clamp(Math.min((bb-bt)/Math.max(y1-y0,1e-6),Math.max(br-bl,200)/Math.max(x1-x0,1e-6)),600,256*Math.pow(2,zmax));
+  MAP.z=Math.log2(W2/256);MAP.cx=(x0+x1)/2+(mr.width/2-(bl+br)/2)/W2;MAP.cy=(y0+y1)/2+(mr.height/2-(bt+bb)/2)/W2;drawMap()}
 
 // ---------- changes ----------
 function rpEdit(fn,text){const id=UI.rp;if(!id||!T.routes||!T.routes[id])return;
