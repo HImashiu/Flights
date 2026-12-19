@@ -8,7 +8,7 @@ function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,stat
   const ev=each==null?`<span class="np" ${item?`data-act="price" data-id="${item}"`:''}>add price</span>`:each;
   return `<div class="tr l${level} ${cls}" ${item?`data-item="${item}" data-hov="${item}"`:''} ${id?`id="${id}"`:''}><span class="tn">${car}${lead}<span class="tx"><b>${esc(name)}</b><small>${sub||''}</small></span></span>${mid}<span class="te" ${item?`data-act="price" data-id="${item}"`:''}>${ev}</span></div>`}
 function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
-  const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='night'?' a night':i.per==='total'?' total':''):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
+  const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='each'||!i.per?'':perShort(i)):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
   // a flat list across the trip (search, to price, to book, only mine) says which day each row is on
   const dd=level===1&&dayOfItem(i),day=dd?fmtDay(dd,{weekday:'short',day:'numeric',month:'short'}):'';
@@ -132,7 +132,7 @@ function focusCard(){const i=UI.hover&&T.items.find(x=>x.id===UI.hover);if(!i)re
   let alt='';if(i.grp){alt=altsOf(i.grp).map(a=>`<span class="st" style="background:${a===T.choice[i.grp]?'#111827':'#F3F4F6'};color:${a===T.choice[i.grp]?'#fff':'#4b5563'}">${a} · ${fmtN(altCost(i.grp,a))}</span>`).join(' ')}
   return `<div style="margin:0 18px 10px;padding:10px 12px;border-radius:14px;background:${K.bg}55;display:flex;flex-direction:column;gap:5px">
   <div style="display:flex;align-items:center;gap:8px">${kc(i)}${stPill(i)}<b style="margin-left:auto;font-size:16px">${e==null?'—':fmtN(e)}</b><span class="k">each</span></div>
-  <div class="k">${[i.price!=null&&i.cur!=='COP'?fmtN(i.price)+' '+i.cur+(i.per==='night'?' a night':''):'',tot!=null?fmtN(tot)+' for '+sharers(i).length:'',c?esc(c.name):'',d?'Day '+d+(i.t?' · '+i.t:''):'No date yet'].filter(Boolean).join(' · ')}</div>
+  <div class="k">${[i.price!=null&&i.cur!=='COP'?fmtN(i.price)+' '+i.cur+(i.per==='night'||i.per==='pnight'?perShort(i):''):'',tot!=null?fmtN(tot)+' for '+sharers(i).length:'',c?esc(c.name):'',d?'Day '+d+(i.t?' · '+i.t:''):'No date yet'].filter(Boolean).join(' · ')}</div>
   ${alt?`<div style="display:flex;gap:4px;flex-wrap:wrap">${alt}</div>`:''}
   ${d?`<div class="k">Day ${d} so far: <b style="color:#111827">${fmtN(dayTot)}</b> each${c&&c.budget?' · city budget '+fmtN(c.budget):''}</div>`:''}</div>`}
 function setHover(id){if(UI.hover===id)return;UI.hover=id;const f=$('#sfocus');if(f)f.innerHTML=focusCard();

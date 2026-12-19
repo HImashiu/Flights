@@ -186,13 +186,32 @@ function dayOfItem(i){if(i.city==null||i.dOff==null)return null;const s=cityStar
 function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities){if(st[c.id]<=n)cur=c}return cur}
 // a stay has a spot of its own when it has coordinates that are not just its city's point (the same test as stayHasPlace)
 function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)}
-// the stay a day sets out from: the chosen stay of the city that day, once it has a spot of its own; not on its check-in day
-// (the day starts at the airport or station) nor on a day with a train or flight (the day is spent moving)
-function dayHome(d){const c=cityOnDay(d);if(!c||c.travel)return null;const s=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&hasSpot(i));
-  if(!s||dayOfItem(s)===d)return null;if(T.items.some(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d))return null;return s}
-// a day's stops in time order, as the map joins them, starting from the stay it sets out from (dayStops in city.js is the city view's own list)
-function dayRoute(d){const ds=T.items.filter(i=>i.lat!=null&&dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
-  const h=dayHome(d);return h&&!ds.includes(h)?[h,...ds]:ds}
+// the chosen stay of a city (with a spot of its own on the map when spot is set)
+function cityStay(c,spot){if(!c||c.travel||c.open)return null;return T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&(!spot||hasSpot(i)))||null}
+const dayMoves=d=>T.items.filter(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+// the hotel a day starts from (where you slept the night before) and the one it ends at (where you sleep that night).
+// No start after a night on a train or plane; no end when the day ends by leaving on one overnight.
+function dayHomes(d,spot=true){const st=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&toMin(i.t)!=null);
+  const lastStop=st.reduce((m,i)=>Math.max(m,toMin(i.t)),-1);let a=null,b=null;
+  if(d>1){const y=cityOnDay(d-1),over=dayMoves(d-1).some(m=>{const r=typeof mvArr==='function'&&mvArr(m);return r&&r.dp>0});if(!over)a=cityStay(y,spot)}
+  const mv=dayMoves(d),lm=mv[mv.length-1];
+  if(lm&&toMin(lm.t)>=lastStop){const r=typeof mvArr==='function'&&mvArr(lm);b=r&&r.dp>0?null:cityStay(cityOnDay(d),spot)}else b=cityStay(cityOnDay(d),spot);
+  return {a,b}}
+// the hotel a stop marked "back to the hotel" goes to: before the day's train or flight, the one you slept in; after it, the new one
+function homeAt(d,t){const H=dayHomes(d),m=toMin(t);if(dayMoves(d).some(x=>toMin(x.t)>m))return H.a||H.b;return H.b||H.a}
+function dayHome(d){return dayHomes(d).a}
+// when you really reach a hotel on the day you arrive: a check-in time from before you land (the 14:00 a new stay starts with)
+// counts as about an hour and a half after landing, so the day's path goes airport → hotel, not hotel → airport
+function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;let e=-1;for(const m of dayMoves(d)){const r=typeof mvArr==='function'&&mvArr(m);if(r&&r.dp===0)e=Math.max(e,r.e)}
+  return e>=0&&t<e+30?toHHMM(Math.min(23*60+30,Math.ceil((e+90)/5)*5)):i.t}
+// a day's stops in time order, as the map joins them: from the hotel you wake up in to the one you sleep in, with any stop back at the hotel
+// on the way. Hotel entries are copies of the stay carrying hm: 'a' (start), 'in' (check in), 'back' (back at the hotel), 'b' (end)
+function dayRoute(d){const H=dayHomes(d);
+  let ds=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&(i.lat!=null||i.home)).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  ds=ds.map(i=>{if(i.home){const h=homeAt(d,i.t);return h?{...h,id:i.id,t:i.t,dur:i.dur,hm:'back',stay:h,src:i}:null}if(i.kind==='stay')return {...i,t:checkInAt(i),hm:'in',stay:i};return i}).filter(Boolean).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  if(H.a&&!(ds[0]&&ds[0].hm&&ds[0].stay.id===H.a.id&&!toMin(ds[0].t)))ds.unshift({...H.a,hm:'a',stay:H.a,t:null});
+  const L=ds[ds.length-1];if(H.b&&ds.some(i=>!i.hm)&&!(L&&L.hm&&L.stay.id===H.b.id))ds.push({...H.b,hm:'b',stay:H.b,t:null});
+  return ds}
 function dayLabel(n){const st=cityStarts();const arr=T.cities.filter(c=>st[c.id]===n&&n>1);const here=cityOnDay(n);
   if(arr.length&&n>1){const prev=T.cities[T.cities.indexOf(arr[0])-1];
     // still flying: an overnight flight that lands on a later day is the day's name
@@ -225,9 +244,13 @@ const nPeople=()=>T.people.length;
 function sharers(i){return i.who&&i.who.length?i.who:T.people.map(p=>p.id)}
 // cost for one person, in COP
 function eachCost(i){if(i.price==null||i.price==='')return null;let v=toCOP(+i.price,i.cur);
-  if(i.per==='night'){const c=cityById(i.city);v=v*(c?Math.max(c.nights,1):1)/sharers(i).length}
+  if(i.per==='night'){const c=cityById(i.city);v=v*(c?Math.max(hotelNights(c),1):1)/sharers(i).length}
+  else if(i.per==='pnight'){const c=cityById(i.city);v=v*(c?Math.max(hotelNights(c),1):1)}
   else if(i.per==='total')v=v/sharers(i).length;
   return v}
+// what a price is for, said in full: a stay's price can be a night or the whole stay, for the room or for each person
+const PERS={night:'a night, whole room',pnight:'a night, each person',total:'whole stay, all of us',each:'each person'};
+const perShort=i=>i.per==='night'?' a night':i.per==='pnight'?' a night each':i.per==='total'?' in all':' each';
 function totalCost(i){const e=eachCost(i);return e==null?null:e*sharers(i).length}
 // is this item in the plan? (options: only the chosen letter of its group)
 function isChosen(i){return !!i.grp&&(T.choice[i.grp]||'A')===i.alt}
@@ -284,8 +307,12 @@ const STAY_X={Tokyo:1.25,Kyoto:1.2,Hakone:1.3,Nikko:.9,Kamakura:1.1,Osaka:.9,Nar
   'Hong Kong':2,Macau:1.4,Shanghai:1.3,Beijing:1.2,Hangzhou:1.05,Suzhou:.95,Shenzhen:1,Guangzhou:.95,Chengdu:.8,Chongqing:.75,"Xi'an":.8,Guilin:.7,Yangshuo:.7,Zhangjiajie:.7,Kunming:.75,Lijiang:.8};
 const cityKey=c=>String(c.name||'').split(' · ')[0];
 function stayRateOf(c){const k=cityKey(c),own=T.stayRate[k];if(typeof own==='number')return own;return Math.round((T.stayRate[c.country]||150000)*(STAY_X[k]||1)/1000)*1000}
+// the nights a city's hotel is paid for: its nights, less any spent on an overnight train or plane that leaves from it
+// (Shanghai's last night is on the sleeper to Shenzhen, so its hotel is 4 nights of 5)
+function hotelNights(c){if(!c||c.travel)return 0;const s=cityStarts()[c.id];let n=c.nights;for(let d=s;d<s+c.nights;d++)if(dayMoves(d).some(m=>{const r=typeof mvArr==='function'&&mvArr(m);return r&&r.dp>0&&m.city===c.id}))n--;return Math.max(0,n)}
+const trainNights=c=>c&&!c.travel?c.nights-hotelNights(c):0;
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
-  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:c.nights*stayRateOf(c),est:true}}
+  if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:hotelNights(c)*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
 const isMove=i=>i.kind==='train'||i.kind==='flight';
 // A train or flight is filed under the city it leaves from (it is on that city's last day), but it is the way INTO
