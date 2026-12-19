@@ -2567,4 +2567,4 @@ button.nbmin:hover{background:var(--line-soft)}
 .dpru .dpsun{color:#B45309;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;top:-2px;background:var(--bg,#fff);padding:5px 4px 0}
 .dpru .dpsun::before{display:none}
 .wrow{position:relative}.wsun{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed #F59E0B;opacity:.55;pointer-events:none;z-index:0}
-.tr.l4 .tn{padding-left:56px}.tr.l4 b{font-weight:var(--fw-medium)}.tr .ov{color:var(--danger,#b91c1c);font-weight:600}
+.tr.l4 .tn{padding-left:56px}.tr.l4 b{font-weight:var(--fw-medium)}.tr .fov{color:var(--danger,#b91c1c);font-weight:600}

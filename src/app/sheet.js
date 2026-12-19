@@ -113,7 +113,7 @@ function kindRows(its,k){const on=its.filter(inPlan).sort((a,b)=>(dayOfItem(a)??
 // so only a city's excess counts on top), then its days, and under a day the meals that count (planned, or ticked suggestions)
 const dayMealItems=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).sort((a,b)=>(toMin(a.t||a.sugT)??9999)-(toMin(b.t||b.sugT)??9999));
 function foodRows(){let h='';const n=tripDays(),dd=c=>{const o=[];for(let d=1;d<=n;d++)if(cityOnDay(d)===c&&foodDayBudget(d))o.push(d);return o};
-  const lr=(v,b)=>v>b?'<b class="ov">'+fmtN(v-b)+' over</b>':fmtN(b-v)+' left';
+  const lr=(v,b)=>v>b?'<b class="fov">'+fmtN(v-b)+' over</b>':fmtN(b-v)+' left';
   for(const c of T.cities.filter(c=>realCity(c)&&c.nights)){const ds=dd(c),base=c.nights*foodRate(),meals=foodMeals(c),k='kf:'+c.id;
     h+=srow(2,{name:cName(c),sub:c.nights+' day'+(c.nights===1?'':'s')+' · allowance '+fmtN(base)+' · meals '+fmtN(meals)+' · '+lr(meals,base),dot:c.color,dicn:'food',fold:ds.length?k:null,each:fmtN(cityFood(c))});
     if(UI.fold[k])for(const d of ds){const m=foodDayMeals(d),b=foodDayBudget(d),its=dayMealItems(d),kd='kfd:'+d;
