@@ -2571,6 +2571,8 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .bsheet.nbmin.wkv{height:calc(var(--ih,clamp(300px,calc((100vh - 72px)*.72),620px)) - 40px)}
 .agh2 .nbmin.ph,.dhero .nbmin.ph{position:static;margin-left:auto;padding:2px 8px;font-size:11.5px}
 .dhero .nbmin.ph{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.88)}
+/* a station or airport where the day's train or flight leaves or lands */
+.mvst{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mc);color:#fff;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;z-index:3}
 
 </style>
 </head>
@@ -3559,20 +3561,28 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();let quiet=false;
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
-    const ds=dayRoute(UI.day),NUM=[];{let n=0;ds.forEach((i,k)=>NUM[k]=i.hm?0:++n)}
+    const ds=dayRoute(UI.day),NUM=[];
+    // a train or flight that day: its stations join the path, and the leg between them is drawn as on the trip map (the plane or train riding its line)
+    for(const m of dayMoves(UI.day)){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
+      let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
+      ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city})}
+    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv?0:++n)}
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
     // stops that would sit on top of each other share one pin: it lists their numbers, and a click zooms in until they part
-    const CL=[];ds.forEach((i,k)=>{if(i.hm)return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
+    const CL=[];ds.forEach((i,k)=>{if(i.hm||i.mv)return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
     const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
-    const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k],H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
+    const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k];
+      // the ride itself, or a jump between cities with no ride on it (drawn by the trip map): no street route
+      if(a.mv&&b.mv&&a.mv===b.mv||km(a,b)>80){const mv=a.mv&&a.mv===b.mv;HW.push(false);HM.push({mode:mv?'move':'far',mv:a.mv});HPC.push(null);HOP.push([P[k-1],P[k]]);HKM.push(km(a,b));continue}
+      const H=hopPlan(a,b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
       if(H.mode==='metro'){const N=H.R.N,xy=ll=>ll.map(p=>scr(p[0],p[1])),pcs=hopPieces(H,a,b).map(pc=>{if(pc.walk)return {walk:1,pts:xy(pc.ll)};const r=pc.r,L=N.lines[r.line];
           return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
         HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
       const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
-    for(const Q of HOP)for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}
+    for(const [qi,Q] of HOP.entries()){if(HM[qi].mode==='move'||HM[qi].mode==='far')continue;for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}}
     quiet=P.length>1;
     if(P.length>1){
       // drawn the way a transit map draws a route: a ride is a solid band in its line's colour on a white edge with a soft shadow;
@@ -3582,7 +3592,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const dots=(d,col)=>`<path class="rdots" d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${RC}/><path class="rdots" d="${d}" stroke="${col}" stroke-width="4.6" stroke-dasharray="0 9" ${RC}/>`;
       const band=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="4.4" ${RC}/>`;
       const WALKC='#5B6B7F';
-      for(let k=1;k<P.length;k++){if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
+      for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far')continue;if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]),LW,false,'D'+m.id);continue}
+        if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
         rs+=HW[k-1]?dots(pathD(HOP[k-1]),WALKC):band(pathD(HOP[k-1]),dc.color)}
       // the stations where you get on and off: a white disc ringed in the line's colour, with the station's name beside it
       for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
@@ -3601,7 +3612,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       for(const pcs of HPC)if(pcs){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||HM[k-1].mode==='metro')continue;const Q=HOP[k-1];
+      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode))continue;const Q=HOP[k-1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
@@ -3614,6 +3625,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${c.x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-act="phzoom" data-ids="${its.map(i=>i.id).join(',')}"><b>${esc(b)}</b>${sub?`<small>${sub}</small>`:''}</span>`}}
     const hmDone=new Set();ds.forEach((i,k)=>{const [x,y]=P[k];dayIds.add(i.id);if(i.stay)dayIds.add(i.stay.id);if(!on(x,y)||inCl.has(k))return;const hm=!!i.hm;
       if(hm){if(hmDone.has(i.stay.id))return;hmDone.add(i.stay.id)}
+      if(i.mv){const fl=i.mv.kind==='flight',col=fl?FLIGHTC:TRAINC,lab=(i.mvB?'Arrive · ':'Leave · ')+(i.code||'')+(i.mvB?'':' '+(i.t||''));
+        html+=`<span class="mvst" style="left:${x}px;top:${y}px;--mc:${col}" data-item="${i.mv.id}" title="${esc(i.title)}">${ic(fl?'plane':'train',13,2.4)}</span>`;
+        const w=lab.length*6.6+20,R=[x+16,y-12,x+16+w,y+12],L=[x-16-w,y-12,x-16,y+12],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${y}px;max-width:${w}px" data-item="${i.mv.id}"><b>${esc(lab)}</b><small>${esc(String(i.title).slice(0,40))}</small></span>`}return}
       // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
       html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}" data-hov="${i.stay.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
         :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${NUM[k]}</i></span>`;
@@ -3680,12 +3695,12 @@ function polyAt(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[
 // what the hotel pin says about the day: "Start of the day · back 13:30 · end of the day"
 function hmWhen(ds,id){const L=ds.filter(i=>i.hm&&i.stay.id===id).map(i=>i.hm==='a'?'Start of the day':i.hm==='in'?'Check in '+(i.t||''):i.hm==='back'?'Back '+(i.t||''):'End of the day');return L.join(' · ').replace(/ · End of the day$/,' · end')}
 function hopRoute(a,b,mode){const k=mode+':'+a.lon.toFixed(5)+','+a.lat.toFixed(5)+'>'+b.lon.toFixed(5)+','+b.lat.toFixed(5),r=ROUTES.get(k);
-  if(r)return r.pts?r:null;if(km(a,b)<(mode==='foot'?5:60)&&!RWANT.some(w=>w.k===k)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,60)}return null}
+  if(r)return r.pts?r:null;if(km(a,b)<(mode==='foot'?5:15)&&!RWANT.some(w=>w.k===k)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,60)}return null}
 // the streets come from the most detailed road tiles around the hop, read directly (whatever the map's zoom), and cached
 let RBUSY=false;
 async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0;
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
-      try{const z=w.mode==='foot'?14:km(w.a,w.b)>12?12:13,pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25);
+      try{const z=w.mode==='foot'?14:13,pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25);
         const fs=await roadTiles(Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad,z);
         const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat])}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
@@ -4129,7 +4144,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='9ed1998fdec1';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='be8b182ec91b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}

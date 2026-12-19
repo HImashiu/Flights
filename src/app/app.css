@@ -2556,3 +2556,5 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .bsheet.nbmin.wkv{height:calc(var(--ih,clamp(300px,calc((100vh - 72px)*.72),620px)) - 40px)}
 .agh2 .nbmin.ph,.dhero .nbmin.ph{position:static;margin-left:auto;padding:2px 8px;font-size:11.5px}
 .dhero .nbmin.ph{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.88)}
+/* a station or airport where the day's train or flight leaves or lands */
+.mvst{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mc);color:#fff;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;z-index:3}
