@@ -218,7 +218,7 @@ function lkHead(){const te=tripEach(),bud=T.budget,plan=T.items.filter(inPlan),u
   const segs=[['T','Day'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${UI.sv===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
   const tot=te.total?`<b>${te.total>=1e7?fmtK(te.total):fmtN(te.total)}</b><small>COP each</small>`:`<b>Trip sheet</b>`;
   return {te,bud,unpriced,tobook,html:`<div class="lkbar"><div class="lktot2" title="${live}">${tot}</div>${lkPills(unpriced,tobook)}<button class="lkplus" data-act="menu" aria-label="Add">${ic('plus',18,2.4)}</button></div>
-<div class="lkseg"><div class="segs">${segs}</div></div>`}}
+<div class="lkseg"><div class="segs">${segs}</div><button class="lkplus" data-act="xlsx" aria-label="Download the prices as Excel" title="Download the prices as Excel">${ic('download',16,2.2)}</button></div>`}}
 function lkPills(unpriced,tobook){return `<span class="lkpills">${unpriced?`<button class="lkp${UI.sf==='un'?' on':''}" data-act="sf" data-f="un">${unpriced} to price${ic('chev',11,2.6)}</button>`:''}${tobook?`<button class="lkp${UI.sf==='bk'?' on':''}" data-act="sf" data-f="bk">${tobook} to book${ic('chev',11,2.6)}</button>`:''}</span>`}
 function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s=renderScrub(Math.max(300,innerWidth-32));UI.scope=sw;
   return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">COP each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}

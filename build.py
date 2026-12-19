@@ -39,7 +39,7 @@ print('classic.html', len(s), 'bytes')
 
 # ---- the new planner ----
 app = lambda name: open(os.path.join(here, 'src', 'app', name), encoding='utf-8').read()
-ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'places', 'find', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
+ORDER = ['icons', 'ref', 'core', 'map', 'mapstyle', 'main', 'sheet', 'xlsx', 'itin', 'panels', 'views', 'select', 'explore', 'guide', 'disc', 'dayplan', 'places', 'find', 'metro', 'city', 'share', 'inbox', 'extras', 'plans', 'routes', 'anim']
 
 # if the page fails to open with the copy of the trip this phone kept, keep that copy aside and open once more from the
 # shared trip on the server, so a phone never stays on a blank page; a second failure says so on the page

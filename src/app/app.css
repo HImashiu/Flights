@@ -2317,7 +2317,7 @@ span.prow{cursor:default}
 .lkhd{padding:16px 18px 6px}.lkhd>div>b{font-size:var(--fs-20);font-weight:var(--fw-heavy);letter-spacing:-.4px}
 .lkhd .sub{display:flex;align-items:center;gap:5px}.lkdot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 .lkplus{margin-left:auto;width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--ink);cursor:pointer}
-.lkseg{padding:4px 16px 10px}.lkseg .segs{display:flex;background:var(--bg-muted);box-shadow:none}.lkseg .segs button{flex:1;height:34px;font-size:var(--fs-15)}
+.lkseg{padding:4px 16px 10px;display:flex;align-items:center;gap:var(--sp-2)}.lkseg .segs{flex:1;display:flex;background:var(--bg-muted);box-shadow:none}.lkseg .lkplus{flex:none;margin:0;width:34px;height:34px}.lkseg .segs button{flex:1;height:34px;font-size:var(--fs-15)}
 .lkstrip{padding-top:8px}
 .lkstrip .rsh b{font-size:var(--fs-15);font-weight:var(--fw-heavy);font-variant-numeric:tabular-nums}
 .lkpills{display:flex;gap:6px}
