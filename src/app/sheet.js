@@ -84,9 +84,9 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
 // options. Every row says its nights, a night for one person and the whole stay for one person, and who proposed it.
 function stayGroupSub(){const cs=T.cities.filter(c=>realCity(c)&&c.nights>0),ch=cs.filter(c=>stayEach(c).est===false).length;return ch+' of '+cs.length+' cities with a hotel chosen · prices each'}
 function stayRows(){let h='';const st=cityStarts();
-  for(const c of T.cities){if(!realCity(c)||!c.nights)continue;const hn=hotelNights(c),tn=c.nights-hn,s=st[c.id],S=stayEach(c),its=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
+  for(const c of T.cities){if(!realCity(c)||!c.nights)continue;const hn=hotelNights(c),ln=lastNightOut(c),tn=c.nights-hn-(ln?1:0),s=st[c.id],S=stayEach(c),its=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
     const ch=its.find(i=>i.grp?isChosen(i):i.status!=='idea'),opts=its.filter(i=>i!==ch);
-    const when=fmtDay(s,{day:'numeric',month:'short'})+' – '+fmtDay(s+hn,{day:'numeric',month:'short'})+' · '+hn+' night'+(hn===1?'':'s')+(tn?' (+'+tn+' on the train)':'');
+    const when=fmtDay(s,{day:'numeric',month:'short'})+' – '+fmtDay(s+hn,{day:'numeric',month:'short'})+' · '+hn+' night'+(hn===1?'':'s')+(tn?' (+'+tn+' on the train)':'')+(ln?' · last night not booked, you leave before dawn':'');
     h+=srow(2,{name:cName(c),sub:esc(when),dot:c.color,dicn:'bed',each:!S.est&&!S.v?'<span class="np">no price yet</span>':fmtN(S.v)+(S.est?' <small class="np">typical</small>':''),bar:`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">${its.length?'Compare '+its.length:'Add a stay'}</button></span>`});
     const row=(i,on)=>{const F=stayFig(i),stars=stayStars(i);
       const sub=[on?'<b class="stch">Chosen</b>':'Option',F.night!=null?fmtN(F.night)+' a night each':'no price yet',stars,'by '+esc(pname(i.by))].filter(Boolean).join(' · ');

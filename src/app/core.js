@@ -201,13 +201,18 @@ function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return f
 // the chosen stay of a city (with a spot of its own on the map when spot is set)
 function cityStay(c,spot){if(!c||c.travel||c.open)return null;return T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&(!spot||hasSpot(i)))||null}
 const dayMoves=d=>T.items.filter(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+// a train or flight that leaves before 04:00 on day d (the 01:55 flight home): you leave the hotel the evening before, so that night
+// is not booked (check out at midday, bags at reception, pick them up on the way out)
+const NIGHT_OUT=4*60;
+const nightOut=d=>dayMoves(d).some(m=>toMin(m.t)<NIGHT_OUT);
 // the hotel a day starts from (where you slept the night before) and the one it ends at (where you sleep that night).
 // No start after a night on a train or plane; no end when the day ends by leaving on one overnight.
 function dayHomes(d,spot=true){const st=T.items.filter(i=>dayOfItem(i)===d&&!['train','flight','ride'].includes(i.kind)&&(!i.grp||isChosen(i))&&toMin(i.t)!=null);
   const lastStop=st.reduce((m,i)=>Math.max(m,toMin(i.t)),-1);let a=null,b=null;
-  if(d>1){const y=cityOnDay(d-1),over=dayMoves(d-1).some(m=>{const r=typeof mvArr==='function'&&mvArr(m);return r&&r.dp>0});if(!over)a=cityStay(y,spot)}
+  if(d>1){const y=cityOnDay(d-1),over=nightOut(d)||dayMoves(d-1).some(m=>{const r=typeof mvArr==='function'&&mvArr(m);return r&&r.dp>0});if(!over)a=cityStay(y,spot)}
   const mv=dayMoves(d),lm=mv[mv.length-1];
   if(lm&&toMin(lm.t)>=lastStop){const r=typeof mvArr==='function'&&mvArr(lm);b=r&&r.dp>0?null:cityStay(cityOnDay(d),spot)}else b=cityStay(cityOnDay(d),spot);
+  if(nightOut(d+1))b=null;
   return {a,b}}
 // the hotel a stop marked "back to the hotel" goes to: before the day's first train or flight, the one you slept in; after it, the new one.
 // Before you leave it is never the next city's hotel (a morning stay with no address yet has no pin, it isn't swapped for Shanghai's)
@@ -215,12 +220,15 @@ function homeAt(d,t,spot=true){const H=dayHomes(d,spot),m=toMin(t),mv=dayMoves(d
 function dayHome(d){return dayHomes(d).a}
 // when you really reach a hotel on the day you arrive: a check-in time from before you land (the 14:00 a new stay starts with)
 // counts as about an hour and a half after landing, so the day's path goes airport → hotel, not hotel → airport
-function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;let arr=-1;
+// when you could be at the hotel on day d after the day's last arrival (minutes), or null when nothing gets in that day
+function reachTown(d){let arr=-1;
   // the last train or flight that gets in that day: one that left that day, or the night before and lands that day
   for(const m of T.items){if(!isMove(m)||(m.grp&&!isChosen(m)))continue;const md=dayOfItem(m),r=typeof mvArr==='function'&&mvArr(m);if(md==null||!r)continue;if(md+r.dp===d)arr=Math.max(arr,r.e-1440*r.dp)}
-  if(arr<0)return i.t;let e=arr+90;
+  if(arr<0)return null;let e=arr+90;
   // the way in from the airport or station that day (the train or taxi into town, the Maglev) ends before the hotel
   for(const x of T.items){if(dayOfItem(x)!==d||isMove(x)||x.kind==='stay'||(x.grp&&!isChosen(x)))continue;const s=toMin(x.t);if(s==null||s<arr-30)continue;if(x.giMode||x.kind==='ride'||/maglev|airport|aeropuerto/i.test(x.title||''))e=Math.max(e,s+(x.dur||45)+(x.giMode?15:40))}
+  return e}
+function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;const e=reachTown(d);if(e==null)return i.t;
   return t<e?toHHMM(Math.min(23*60+30,Math.ceil(e/5)*5)):i.t}
 // a stay's short name: the hotel's own name, or for a listing with none ("Rental unit in Tokyo · ★4.42 …") the site and the area
 function stayShort(i){const n=stayNm(i.title);if(n)return n;const h=String(i.link||'').match(/airbnb/i)?'Airbnb':String(i.link||'').match(/booking\./i)?'Booking':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
@@ -341,8 +349,11 @@ const cityKey=c=>String(c.name||'').split(' · ')[0];
 function stayRateOf(c){const k=cityKey(c),own=T.stayRate[k];if(typeof own==='number')return own;return Math.round((T.stayRate[c.country]||150000)*(STAY_X[k]||1)/1000)*1000}
 // the nights a city's hotel is paid for: its nights, less any spent on an overnight train or plane that leaves from it
 // (Shanghai's last night is on the sleeper to Shenzhen, so its hotel is 4 nights of 5)
-function hotelNights(c){if(!c||c.travel)return 0;const s=cityStarts()[c.id];let n=c.nights;for(let d=s;d<s+c.nights;d++)if(dayMoves(d).some(m=>{const r=typeof mvArr==='function'&&mvArr(m);return r&&r.dp>0&&m.city===c.id}))n--;return Math.max(0,n)}
-const trainNights=c=>c&&!c.travel?c.nights-hotelNights(c):0;
+// and less the last night when you leave for a train or flight before 04:00 the next morning (Beijing's 01:55 flight home)
+function hotelNights(c){if(!c||c.travel)return 0;const s=cityStarts()[c.id];let n=c.nights;for(let d=s;d<s+c.nights;d++)if(dayMoves(d).some(m=>{const r=typeof mvArr==='function'&&mvArr(m);return r&&r.dp>0&&m.city===c.id}))n--;
+  if(c.nights>0&&nightOut(s+c.nights))n--;return Math.max(0,n)}
+const lastNightOut=c=>!!c&&!c.travel&&c.nights>0&&nightOut(cityStarts()[c.id]+c.nights);
+const trainNights=c=>c&&!c.travel?c.nights-hotelNights(c)-(lastNightOut(c)?1:0):0;
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
   if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:hotelNights(c)*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables

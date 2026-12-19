@@ -304,12 +304,21 @@ function hmEntries(d,main){const R=dayRoute(d),back=new Map(),add=[];for(const r
   for(const i of main)if(i.kind==='stay'&&!i.syn){const t=checkInAt(i);if(t!==i.t)back.set(i.id,{...i,t})}
   // a stop back at a hotel that has no address yet: it still names that hotel on the day line, with no pin on the map
   for(const i of main)if(i.home&&!back.has(i.id)){const s=homeAt(d,i.t,false);if(s)back.set(i.id,{...i,lat:null,lon:null,stay:s,hm:'back'})}
-  const tm=main.map(i=>back.get(i.id)||i).filter(i=>toMin(i.t)!=null&&i.kind!=='ride').sort((a,b)=>toMin(a.t)-toMin(b.t));if(!tm.length)return {back,add};
-  const H=dayHomes(d,false),y=d>1?cityOnDay(d-1):null,over=d>1&&dayMoves(d-1).some(m=>{const r=mvArr(m);return r&&r.dp>0});
+  const tm=main.map(i=>back.get(i.id)||i).filter(i=>toMin(i.t)!=null&&i.kind!=='ride').sort((a,b)=>toMin(a.t)-toMin(b.t));
+  const H=dayHomes(d,false),y=d>1?cityOnDay(d-1):null,over=d>1&&(nightOut(d)||dayMoves(d-1).some(m=>{const r=mvArr(m);return r&&r.dp>0}));
   const ll=s=>s&&hasSpot(s)?{lat:s.lat,lon:s.lon}:{lat:null,lon:null},hp=(a,b)=>a.lat!=null&&b.lat!=null?dtHop(a,b):null;
   const syn=(s,hm,t,c)=>({id:'hm'+hm+d,syn:1,hm,kind:'stay',title:s?s.title:'No hotel chosen in '+String(c.name).split(' · ')[0]+' yet',stay:s,...ll(s),t:toHHMM(clamp(t,0,1430)),dur:HMD,city:(s||c).city||c.id,cid:c.id});
+  // bags: arriving well before check-in, leave them at reception; leaving after check-out (midday), check out in the morning, leave
+  // them at reception and pick them up on the way to the train or flight. Check-in is the stay's own time, else 15:00; check-out 12:00
+  const slept=!over&&y&&realCity(y)&&y.nights>0,c0=cityOnDay(d),hasBagStop=T.items.some(i=>dayOfItem(i)===d&&/maleta|luggage|bags?\b/i.test(i.title||''));let co=false;
+  if(realCity(c0)&&!hasBagStop){const st=T.items.find(i=>i.kind==='stay'&&i.city===c0.id&&(i.grp?isChosen(i):i.status!=='idea')&&dayOfItem(i)===d),CI=st&&toMin(st.t)!=null?toMin(st.t):15*60,e=reachTown(d);
+    if(e!=null&&e>=5*60&&e<=CI-60){const b=syn(H.b||cityStay(c0,false),'drop',Math.ceil(e/5)*5,c0);b.ci=toHHMM(CI);add.push(b)}}
+  if(slept&&!hasBagStop){const lv=(m,base)=>{const t=base+toMin(m.t)-(m.kind==='flight'?180:60);return Math.floor(t/5)*5};const m0=dayMoves(d)[0],nx=nightOut(d+1)&&dayMoves(d+1)[0];
+    if(m0&&toMin(m0.t)>=13*60){add.push(syn(H.a,'pick',lv(m0,0),y));co=true}
+    else if(nx&&!m0&&realCity(c0)){add.push(syn(H.a,'pick',Math.min(23*60+50,lv(nx,1440)),y));co=true}}
+  if(!tm.length){if(co&&!add.some(x=>x.hm==='a')){const a=syn(H.a,'a',11*60,y);a.co=1;add.push(a)}return {back,add}}
   const first=tm[0];
-  if(!over&&y&&!y.travel&&!y.open&&y.nights>0&&!(first.kind==='stay')){const a=syn(H.a,'a',0,y),g=hp(a,first);a.t=toHHMM(Math.max(0,Math.floor((toMin(first.t)-(g?g.min:H.a?15:0)-HMD)/5)*5));add.push(a)}
+  if(!over&&y&&!y.travel&&!y.open&&y.nights>0&&!(first.kind==='stay')){const a=syn(H.a,'a',0,y),g=hp(a,first);a.t=toHHMM(Math.max(0,Math.floor((toMin(first.t)-(g?g.min:H.a?15:0)-HMD)/5)*5));a.co=co?1:0;if(co){const pk=add.find(x=>x.hm==='pick');if(pk&&toMin(a.t)>=toMin(pk.t))a.t=toHHMM(Math.min(11*60,toMin(pk.t)-60))}add.push(a)}
   const end=i=>toMin(i.t)+(i.dur||60),last=tm.reduce((m,i)=>end(i)>=end(m)?i:m,tm[0]),c=cityOnDay(d);
   if(H.b&&!(last.hm==='back')&&!(last.kind==='stay'&&last.id===H.b.id)&&end(last)<24*60-20){const b=syn(H.b,'b',0,c),g=hp(last,b);b.t=toHHMM(Math.min(24*60-HMD,Math.ceil((end(last)+(g?g.min:0))/5)*5));add.push(b)}
   return {back,add}}
@@ -317,8 +326,11 @@ function hmEntries(d,main){const R=dayRoute(d),back=new Map(),add=[];for(const r
 const hmB=(d,t,w)=>w>=120&&homeAt(d,t,false)?`<span class="dphb" role="button" tabindex="0" data-act="hmback" data-d="${d}" data-t="${t}" title="Go back to the hotel at ${t}">${ic('bed',12,2.3)}Hotel</span>`:'';
 ACT.hmback=t=>{const d=+t.dataset.d,mv=dayMoves(d),pre=d>1&&mv.length&&toMin(t.dataset.t)<toMin(mv[0].t),c=pre?cityOnDay(d-1):cityOnDay(d),it=newItem({kind:'place',home:1,title:'Back to the hotel',city:c.id,t:t.dataset.t,dur:60,status:'chosen'});placeOnDay(it,d);it.city=c.id;it.dOff=d-cityStarts()[c.id];
   change(()=>T.items.push(it),{text:'went back to the hotel on Day '+d+' at '+t.dataset.t});toast('Back to the hotel at '+t.dataset.t+' · drag it to change the time',true)};
-function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,lab=i.hm==='a'?'Leave '+i.t:'Back about '+i.t;
-  const sub=!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Start of the day':'End of the day';
+// what a hotel entry on the day line says: its label and the line under it
+const hmLab=i=>i.hm==='a'?(i.co?'Check out ':'Leave ')+i.t:i.hm==='drop'?'Leave bags '+i.t:i.hm==='pick'?'Pick up bags '+i.t:'Back about '+i.t;
+const hmSub=i=>i.hm==='drop'?'Bags at reception · check in from '+i.ci:i.hm==='pick'?'Bags from reception, then on your way':i.hm==='a'&&i.co?'Bags at reception until you leave':!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Start of the day':'End of the day';
+function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,lab=hmLab(i);
+  const sub=hmSub(i);
   const act=i.stay?`data-item="${i.stay.id}"`:`data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`;
   return `<div class="dpc dphm${i.stay?'':' none'}" ${act} style="left:${x}px;width:${w}px"><div class="dph"><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><b>${lab}</b></div>
     <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}"><div><small class="dpkk" style="color:${K.fg}">Hotel</small><b class="tln">${esc(nm)}</b><p>${esc(sub)}</p></div></div></div>`}
