@@ -3646,7 +3646,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       // the stay the day sets out from is its hotel sign, not a numbered stop; the stops count from 1 after it
       html+=hm?`<span class="ipin hotel big" style="left:${x}px;top:${y}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}" data-hov="${i.stay.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(KIND.stay.icon,16,2.4)}</span>`
         :`<span class="tear" style="left:${x}px;top:${y}px;--pc:${dc.color}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}"><i>${NUM[k]}</i></span>`;
-      if(hm){const nm=String(i.title).split(' · ★')[0].split(' | ')[0],w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+      if(hm){const nm=(i.kind==='stay'?stayShort(i.stay||i):String(i.title).split(' · ★')[0].split(' | ')[0]),w=Math.min(190,Math.max(nm.length,9)*6.3+20),R=[x+20,y-17,x+20+w,y+17],L=[x-20-w,y-17,x-20,y+17],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}">${stayNameLink(i.stay,nm)}<small>${esc(hmWhen(ds,i.stay.id))}</small></span>`}return}
       const sub=i.t||'',w=Math.min(170,Math.max(i.title.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
@@ -3656,7 +3656,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   if(LAYERS.places&&MAP.z>=7){const dc=UI.day&&cityOnDay(UI.day);for(const i of T.items){if(i.kind!=='stay'||dayIds.has(i.id)||typeof stayHasPlace!=='function'||!stayHasPlace(i))continue;
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;dayIds.add(i.id);const K=KIND.stay,lab=MAP.z>=11||(dc&&i.city===dc.id&&MAP.z>=9);
     placed.push([x-16,y-16,x+16,y+16]);html+=`<span class="ipin hotel${lab?' big':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(K.icon,lab?16:13,2.4)}</span>`;
-    if(!lab)continue;const e=eachCost(i),nm=String(i.title).split(' · ★')[0].split(' | ')[0],sub=[i.grp?'Option '+i.alt+(isChosen(i)?' · chosen':''):'',e?fmtN(e)+' each':''].filter(Boolean).join(' · '),w=Math.min(190,Math.max(nm.length,sub.length)*6.3+20),lh=sub?34:24;
+    if(!lab)continue;const e=eachCost(i),nm=(i.kind==='stay'?stayShort(i.stay||i):String(i.title).split(' · ★')[0].split(' | ')[0]),sub=[i.grp?'Option '+i.alt+(isChosen(i)?' · chosen':''):'',e?fmtN(e)+' each':''].filter(Boolean).join(' · '),w=Math.min(190,Math.max(nm.length,sub.length)*6.3+20),lh=sub?34:24;
     const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2],side=R[2]<W||L[0]<0?'r':'l';placed.push(side==='r'?R:L);
     html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}">${stayNameLink(i,nm)}${sub?`<small>${esc(sub)}</small>`:''}</span>`}}
   // places with coordinates, zoomed in, where there is room
@@ -4158,7 +4158,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='c96934878e29';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='03e3d809a0b9';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -6107,7 +6107,7 @@ function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440;let m
     const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null;let body;
     if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight';
       body=`<div class="tklist" style="--tk:${fl?'#1D4ED8':'#E8590C'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:(()=>{if(e0==null)return '';let e=e0;if(fl){const za=fTz(i.from,dayOfItem(i)||1),zb=fTz(i.to,dayOfItem(i)||1);if(za!=null&&zb!=null)e=e0-za+zb}const dp=Math.floor(e/1440);return toHHMM(((e%1440)+1440)%1440)+(dp>0?`<sup>+${dp}</sup>`:'')})(),midTop:esc(i.stops&&i.stops.length?flightStopsTxt(i):fl?(i.sub||'').split(' · ')[0]:/^[A-Z]\w*\d|^(Nozomi|Hikari|Kodama)/.test(i.sub||'')?(i.sub||'').split(' · ').slice(0,2).join(' · '):'Pick a train'),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.stops&&i.stops.length?i.sub:fl?(i.sub||'').split(' · ').slice(1,2).join(''):(i.sub||'').split(' · ').slice(/^[A-Z]\w*\d|^(Nozomi|Hikari|Kodama)/.test(i.sub||'')?2:0,3).join(' · '))||(fl?'Flight':'Train')),price:ec?fmtN(ec):'—'})}${i.stops&&i.stops.length?`<div class="tkstops">${i.stops.map(x=>{const l=stopLay(x);return `<span>${ic('clock',11,2.4)} ${esc(apCity(x.ap))}${l!=null?' · '+durTxt(l)+' layover':''}</span>`}).join('')}</div>`:''}</div>`}
-    else if(i.syn){const nm=String(i.title).split(' · ★')[0].split(' | ')[0];
+    else if(i.syn){const nm=(i.kind==='stay'?stayShort(i.stay||i):String(i.title).split(' · ★')[0].split(' | ')[0]);
       body=`<div class="tlstay tlhm${i.stay?'':' none'}"${i.stay?'':` data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`}><b class="tln">${esc(nm)}</b><div class="tlm"><span>${!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Hotel · start of the day':'Hotel · end of the day'}</span></div></div>`}
     else if(i.kind==='stay'){const cc=cityById(i.city),d0=dayOfItem(i),nn=cc?hotelNights(cc):0;
       body=`<div class="tlstay"><b class="tln">${esc(i.title)}</b>${i.sub?`<p>${esc(i.sub)}</p>`:''}<div class="tlm"><span>Check in${i.t?' '+i.t:''} · ${nn} night${nn===1?'':'s'}${d0&&nn?' · out '+fmtDay(d0+nn,{weekday:'short',day:'numeric'}):''}</span></div>${ec?`<div class="tlpr">${fmtN(ec)} <small>each</small></div>`:''}</div>`}
