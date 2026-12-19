@@ -6,11 +6,12 @@ from shapely.geometry import LineString, MultiLineString
 from shapely.ops import linemerge
 
 AREAS = ['CN', 'HK', 'JP', 'ES']
-URL = 'https://overpass-api.de/api/interpreter'
+URLS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
 
 def fetch(cc):
     q = f'[out:json][timeout:900];area["ISO3166-1"="{cc}"][admin_level=2]->.a;(way(area.a)["railway"="rail"]["highspeed"="yes"];way(area.a)["railway"="rail"]["maxspeed"~"^(2[0-9][0-9]|3[0-9][0-9])$"];);out geom;'
-    for attempt in range(4):
+    for attempt in range(6):
+        URL = URLS[attempt % len(URLS)]
         try:
             req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': 'flights-planner-rail-build'})
             return json.load(urllib.request.urlopen(req, timeout=1000))['elements']

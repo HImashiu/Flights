@@ -14,18 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install shapely
-      - name: Guangzhou metro lines and stations
-        run: |
-          TRANSIT_ONLY=guangzhou TRANSIT_OUT=/tmp/gz.json python tools/transit.py
-          python - <<'PY'
-          import json
-          t=json.load(open('src/transit.json',encoding='utf-8')); g=json.load(open('/tmp/gz.json',encoding='utf-8'))
-          t['cities'].update(g['cities'])
-          json.dump(t,open('src/transit.json','w',encoding='utf-8'),separators=(',',':'),ensure_ascii=False)
-          print({k:len(v['lines']) for k,v in t['cities'].items()})
-          PY
       - name: Guangzhou metro line shapes
         run: METRO_CITIES=guangzhou python tools/metro_more.py 2>&1 | tee metro_more.out
+      # second run: the first one met busy Overpass servers (502)
       - name: Rail track
         run: python tools/rail.py 2>&1 | tee rail.out
       - run: python build.py
