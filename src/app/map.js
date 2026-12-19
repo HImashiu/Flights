@@ -465,13 +465,14 @@ function polyAt(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[
 // what the hotel pin says about the day: "Start of the day · back 13:30 · end of the day"
 function hmWhen(ds,id){const L=ds.filter(i=>i.hm&&i.stay.id===id).map(i=>i.hm==='a'?'Start of the day':i.hm==='in'?'Check in '+(i.t||''):i.hm==='back'?'Back '+(i.t||''):'End of the day');return L.join(' · ').replace(/ · End of the day$/,' · end')}
 function hopRoute(a,b,mode){const k=mode+':'+a.lon.toFixed(5)+','+a.lat.toFixed(5)+'>'+b.lon.toFixed(5)+','+b.lat.toFixed(5),r=ROUTES.get(k);
-  if(r)return r.pts?r:null;if(km(a,b)<(mode==='foot'?5:15)&&!RWANT.some(w=>w.k===k)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,60)}return null}
+  if(r)return r.pts?r:null;if(km(a,b)<(mode==='foot'?5:60)&&!RWANT.some(w=>w.k===k)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,60)}return null}
 // the streets come from the most detailed road tiles around the hop, read directly (whatever the map's zoom), and cached
 let RBUSY=false;
 async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0;
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
-      try{const z=w.mode==='foot'?14:13,pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25);
-        const fs=await roadTiles(Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad,z);
+      try{const pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25),box=[Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad];
+        // a long car ride (a station or an airport to town) needs more road tiles than the detailed zoom allows: it uses the next zoom out
+        let fs=await roadTiles(...box,w.mode==='foot'?14:13);if(!fs&&w.mode!=='foot')fs=await roadTiles(...box,12);
         const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat])}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
