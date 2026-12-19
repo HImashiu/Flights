@@ -103,7 +103,7 @@ function rpFrame(){const r=rpCur();if(!r||!r.cs.length||UI.view!=='map'||typeof 
   bandFit([...(from?[from]:[]),...r.cs])}
 // frame places in the band of map left between the top bar and the sheet; one place alone opens at street level (max zoom 14)
 function bandFit(ps,zmax=8){const xs=ps.filter(c=>c&&c.lat!=null).map(c=>wxy(c.lon,c.lat));if(!xs.length||!MAP.el)return;
-  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,hd=document.querySelector('header.top'),bt=(ph?130:Math.max(hd?hd.getBoundingClientRect().bottom+24:90,90))-mr.top+(ph?40:0),bb=(it&&!it.classList.contains('hide')?it.getBoundingClientRect().top:innerHeight-90)-mr.top-36;
+  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,hd=document.querySelector('header.top'),bt=(ph?130:Math.max(hd?hd.getBoundingClientRect().bottom+52:90,90))-mr.top+(ph?40:0),bb=(it&&!it.classList.contains('hide')?(it.offsetParent?it.offsetParent.getBoundingClientRect().top+it.offsetTop:it.getBoundingClientRect().top):innerHeight-90)-mr.top-36;
   if(bb-bt<60)return;
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
   // the open side panel or sheet covers the right of the map on a computer: fit and centre in the part left of it
