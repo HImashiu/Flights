@@ -2573,6 +2573,9 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .dhero .nbmin.ph{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.88)}
 /* a station or airport where the day's train or flight leaves or lands */
 .mvst{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mc);color:#fff;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;z-index:3}
+.tr.stay .stch{color:#15803D;font-weight:700}.tr.stay.on b{font-weight:700}
+.sstate{font-size:11px;font-weight:600;color:#6b7280;margin-bottom:2px;display:flex;align-items:center;gap:3px}.sstate.on{color:#15803D}
+.schosen{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:#F3F4F6;color:#374151;font-size:13px;margin-bottom:10px}.schosen.on{background:#F0FDF4;color:#166534}
 
 </style>
 </head>
@@ -3038,8 +3041,19 @@ function homeAt(d,t){const H=dayHomes(d),m=toMin(t);if(dayMoves(d).some(x=>toMin
 function dayHome(d){return dayHomes(d).a}
 // when you really reach a hotel on the day you arrive: a check-in time from before you land (the 14:00 a new stay starts with)
 // counts as about an hour and a half after landing, so the day's path goes airport → hotel, not hotel → airport
-function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;let e=-1;for(const m of dayMoves(d)){const r=typeof mvArr==='function'&&mvArr(m);if(r&&r.dp===0)e=Math.max(e,r.e)}
-  return e>=0&&t<e+30?toHHMM(Math.min(23*60+30,Math.ceil((e+90)/5)*5)):i.t}
+function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;let arr=-1;
+  // the last train or flight that gets in that day: one that left that day, or the night before and lands that day
+  for(const m of T.items){if(!isMove(m)||(m.grp&&!isChosen(m)))continue;const md=dayOfItem(m),r=typeof mvArr==='function'&&mvArr(m);if(md==null||!r)continue;if(md+r.dp===d)arr=Math.max(arr,r.e-1440*r.dp)}
+  if(arr<0)return i.t;let e=arr+90;
+  // the way in from the airport or station that day (the train or taxi into town, the Maglev) ends before the hotel
+  for(const x of T.items){if(dayOfItem(x)!==d||isMove(x)||x.kind==='stay'||(x.grp&&!isChosen(x)))continue;const s=toMin(x.t);if(s==null||s<arr-30)continue;if(x.giMode||x.kind==='ride'||/maglev|airport|aeropuerto/i.test(x.title||''))e=Math.max(e,s+(x.dur||45)+(x.giMode?15:40))}
+  return t<e?toHHMM(Math.min(23*60+30,Math.ceil(e/5)*5)):i.t}
+// a stay's short name: the hotel's own name, or for a listing with none ("Rental unit in Tokyo · ★4.42 …") the site and the area
+function stayShort(i){const n=stayNm(i.title);if(n)return n;const h=String(i.link||'').match(/airbnb/i)?'Airbnb':String(i.link||'').match(/booking\./i)?'Booking':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
+const stayNm=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim();return /^(rental unit|vivienda|entire|private room|apartment|condo|room|habitaci[oó]n|casa|loft|home)\b/i.test(s)?'':s.slice(0,80)};
+const stayStars=i=>{const m=String(i.title||'').match(/★\s?([\d.]+)/)||(i.tags||[]).join(' ').match(/([\d.]+\/10)/);return m?(m[0].startsWith('★')?'★'+m[1]:m[1]):''};
+// a stay's figures for one person: its hotel nights, a night each, and the whole stay each
+function stayFig(i){const c=cityById(i.city),n=c?Math.max(hotelNights(c),1):1,e=eachCost(i);return {n,each:e,night:e==null?null:e/n}}
 // a day's stops in time order, as the map joins them: from the hotel you wake up in to the one you sleep in, with any stop back at the hotel
 // on the way. Hotel entries are copies of the stay carrying hm: 'a' (start), 'in' (check in), 'back' (back at the hotel), 'b' (end)
 function dayRoute(d){const H=dayHomes(d);
@@ -4144,7 +4158,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='be8b182ec91b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='f1afa481ac6e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4183,12 +4197,12 @@ function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,stat
   const mid=bar||(status?status:'<span></span>');
   const ev=each==null?`<span class="np" ${item?`data-act="price" data-id="${item}"`:''}>add price</span>`:each;
   return `<div class="tr l${level} ${cls}" ${item?`data-item="${item}" data-hov="${item}"`:''} ${id?`id="${id}"`:''}><span class="tn">${car}${lead}<span class="tx"><b>${esc(name)}</b><small>${sub||''}</small></span></span>${mid}<span class="te" ${item?`data-act="price" data-id="${item}"`:''}>${ev}</span></div>`}
-function itemRow(i,level=3){const e=eachCost(i);const tm=i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
+function itemRow(i,level=3){const e=eachCost(i);const sty=i.kind==='stay';const tm=sty?(i.t?'Check in '+checkInAt(i)+' · ':''):i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
   const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='each'||!i.per?'':perShort(i)):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
   const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
   // a flat list across the trip (search, to price, to book, only mine) says which day each row is on
   const dd=level===1&&dayOfItem(i),day=dd?fmtDay(dd,{weekday:'short',day:'numeric',month:'short'}):'';
-  return srow(level,{name:tm+i.title,sub:esc([day,sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
+  return srow(level,{name:tm+(sty?stayShort(i):i.title),sub:esc([day,sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
   {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
@@ -4256,6 +4270,20 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
   h+='</div>';
   const loose=T.items.filter(i=>!i.city||!cityById(i.city));if(loose.length){h+=srow(1,{name:'No place · trip-wide',sub:loose.length+' items',dot:'#9ca3af',fold:'loose',each:null});if(UI.fold.loose)loose.forEach(i=>h+=itemRow(i,2))}
   return h}
+// Stays, city by city: the hotel chosen for each city first (or "no hotel chosen" and the typical price it counts), then the other
+// options. Every row says its nights, a night for one person and the whole stay for one person, and who proposed it.
+function stayGroupSub(){const cs=T.cities.filter(c=>realCity(c)&&c.nights>0),ch=cs.filter(c=>stayEach(c).est===false).length;return ch+' of '+cs.length+' cities with a hotel chosen · prices each'}
+function stayRows(){let h='';const st=cityStarts();
+  for(const c of T.cities){if(!realCity(c)||!c.nights)continue;const hn=hotelNights(c),tn=c.nights-hn,s=st[c.id],S=stayEach(c),its=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
+    const ch=its.find(i=>i.grp?isChosen(i):i.status!=='idea'),opts=its.filter(i=>i!==ch);
+    const when=fmtDay(s,{day:'numeric',month:'short'})+' – '+fmtDay(s+hn,{day:'numeric',month:'short'})+' · '+hn+' night'+(hn===1?'':'s')+(tn?' (+'+tn+' on the train)':'');
+    h+=srow(2,{name:cName(c),sub:esc(when),dot:c.color,dicn:'bed',each:fmtN(S.v)+(S.est?' <small class="np">typical</small>':''),bar:`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">${its.length?'Compare '+its.length:'Add a stay'}</button></span>`});
+    const row=(i,on)=>{const F=stayFig(i),stars=stayStars(i);
+      const sub=[on?'<b class="stch">Chosen</b>':'Option',F.night!=null?fmtN(F.night)+' a night each':'no price yet',stars,'by '+esc(pname(i.by))].filter(Boolean).join(' · ');
+      return srow(3,{name:stayShort(i),sub,icn:'bed',item:i.id,cls:on?'stay on':'idea stay',each:F.each==null?null:fmtN(F.each),bar:on||!i.grp?'<span></span>':`<span class="tbcol"><button class="chip tbchip" data-act="choose" data-g="${i.grp}" data-a="${i.alt}">Choose</button></span>`})};
+    if(ch)h+=row(ch,true);else h+=srow(3,{name:'No hotel chosen yet',sub:esc('counting a typical '+fmtN(stayRateOf(c))+' a night each'),icn:'bed',each:fmtN(S.v),cls:'idea'});
+    opts.forEach(i=>h+=row(i,false))}
+  return h}
 // things without a day: the decided ones count (anytime in their city), ideas don't
 function ndSub(nd){const k=nd.filter(anytime).length,n=nd.length-k;return [k?k+' decided, no day':'',n?n+' idea'+(n===1?'':'s'):''].filter(Boolean).join(' · ')}
 function ndEach(nd){const v=nd.filter(anytime).reduce((a,i)=>a+(eachCost(i)||0),0);return v?fmtN(v):'<span class="np">not counted</span>'}
@@ -4269,9 +4297,9 @@ function sheetKind(){let h=wholeTripRow();const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
   const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl),i=>isMove(i)&&i.kind!=='flight'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
   for(const [n,icn,fixed,f] of groups){const its=T.items.filter(f);const tot=fixed!=null?fixed:its.filter(i=>inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);const k='k:'+n;
-    h+=srow(1,{name:n,sub:its.length+' items · '+its.filter(inPlan).length+' in the plan'+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':'')+(n==='Stays'?' · typical price where none is chosen':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
+    h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():its.length+' items · '+its.filter(inPlan).length+' in the plan')+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
       bar:(()=>{const kb=(T.kindBudget||{})[n];return kb?`<span data-act="setkb" data-k="${n}" style="cursor:pointer">${tbar(tot/kb*100,fmtK(kb),tot>kb)}</span>`:`<span class="tbcol nobud" data-act="setkb" data-k="${n}" title="Set a budget for ${n}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`})()});
-    if(UI.fold[k])its.forEach(i=>h+=itemRow(i,2))}
+    if(UI.fold[k])h+=n==='Stays'?stayRows():its.map(i=>itemRow(i,2)).join('')}
   {const all=[];for(let d=1;d<=tripDays();d++)for(const x of dayMetro(d))all.push([d,x]);
    const est=T.cities.map(c=>[c,metroCityEst(c)]).filter(x=>x[1]),ed=est.reduce((a,[c])=>a+metroEstDays(c),0);
    h+=srow(1,{name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+' between the day\'s stops · single fares'+(ed?' · '+ed+' day'+(ed>1?'s':'')+' with nothing planned estimated':''),icn:'metro',fold:all.length||est.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:'<span></span>'});
@@ -5527,10 +5555,10 @@ PANELS.stay=()=>{const f=UI.form;if(f.scity&&f.scity!==f.city)f.city=f.scity;con
   // a hotel saved from Explore or Add a place joins the comparison once, through change() so it syncs
   if(props.some(i=>!i.grp||!i.alt))setTimeout(()=>{const L=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&(!i.grp||!i.alt));if(L.length)change(()=>L.forEach(i=>{i.grp=g;i.alt=nextAlt(g);i.status=i.status||'option';if(i.dOff==null){i.dOff=0;i.t=i.t||'14:00'}}),{text:'added the saved hotels to the stays in '+c.name})},0);
   const ch=T.choice[g];const s=cityStarts()[c.id];
-  const cards=props.map(i=>{const tot=totalCost(i)||0;const each=eachCost(i);const on=ch===i.alt;const vs=i.votes||[];
+  const chI=props.find(i=>(T.choice[g]||'A')===i.alt);const cards=props.slice().sort((a,b)=>(b===chI)-(a===chI)||String(a.alt).localeCompare(String(b.alt))).map(i=>{const tot=totalCost(i)||0;const each=eachCost(i);const on=i===chI;const vs=i.votes||[];const F=stayFig(i);
     return `<div class="scard ${on?'on':''}" data-act="choose" data-g="${i.grp}" data-a="${i.alt}">${i.photos&&i.photos[0]?(stayLinkOk(i.link)?`<a class="sph" href="${esc(i.link)}" target="_blank" rel="noopener" title="Open its page"><img src="${esc(i.photos[0])}" alt=""></a>`:`<img class="sph" src="${esc(i.photos[0])}" alt="">`):`<label class="sph" style="display:flex;align-items:center;justify-content:center;color:#9ca3af;cursor:pointer" title="Add a photo">${ic('cam',20)}<input type="file" accept="image/*" class="hide" data-photofor="${i.id}"></label>`}
-     <div class="sinfo"><div class="sname">${stayLinkOk(i.link)?`<a class="snm" href="${esc(i.link)}" target="_blank" rel="noopener" title="Open its page"><b>${esc(i.title)}</b></a>`:`<b>${esc(i.title)}</b>`}<span class="srd">${ic('check',11,3)}</span></div><small>${esc(i.sub||'')}${i.link?`${i.sub?' · ':''}<a class="slink" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(stayHost(i.link))} ↗</a>`:''}</small><div class="stags">${(i.tags||[]).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
-     <div class="sprice"><span><b>${i.price!=null?fmtN(i.price)+' '+i.cur+' · '+(PERS[i.per||'night']||''):'price?'}</b><small>${i.price!=null?fmtN(tot)+' for all '+sharers(i).length+', '+hotelNights(c)+' night'+(hotelNights(c)===1?'':'s'):''}${i.psrc?' · '+esc(i.psrc):''}</small></span><span class="each"><b>${each!=null?fmtN(each):'—'}</b><small>each</small></span></div>
+     <div class="sinfo"><div class="sstate ${on?'on':''}">${on?ic('check',11,3)+' Chosen for '+esc(cityKey(c)):'Option '+esc(i.alt||'')+' · tap to choose it'}</div><div class="sname">${stayLinkOk(i.link)?`<a class="snm" href="${esc(i.link)}" target="_blank" rel="noopener" title="Open its page"><b>${esc(stayShort(i))}</b></a>`:`<b>${esc(stayShort(i))}</b>`}<span class="srd">${ic('check',11,3)}</span></div><small>${stayShort(i)!==i.title?esc(i.title)+'<br>':''}${esc(i.sub||'')}${i.link?`${i.sub?' · ':''}<a class="slink" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(stayHost(i.link))} ↗</a>`:''}</small><div class="stags">${(i.tags||[]).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
+     <div class="sprice"><span><b>${F.night!=null?fmtN(F.night)+' a night each':'No price yet'}</b><small>${F.n} night${F.n===1?'':'s'} · ${fmtDay(s,{day:'numeric',month:'short'})} – ${fmtDay(s+F.n,{day:'numeric',month:'short'})}${i.price!=null?' · entered as '+fmtN(i.price)+' '+i.cur+' '+(PERS[i.per||'night']||'')+' · '+fmtN(tot)+' for all '+sharers(i).length:''}${i.psrc?' · '+esc(i.psrc):''}</small></span><span class="each"><b>${each!=null?fmtN(each):'—'}</b><small>whole stay each</small></span></div>
      <div class="svote">${av(i.by,18)}<small>${esc(pname(i.by))} proposed</small><span style="margin-left:auto;display:flex;align-items:center;gap:2px">${vs.map(v=>av(v,20)).join('')||'<small>no votes yet</small>'}</span><button class="vb ${vs.includes(ME)?'on':''}" data-act="vote" data-id="${i.id}" aria-label="Vote for ${esc(i.title)}">${ic('heart',12,2.2)}</button><button class="vb" style="background:#F3F4F6;color:#374151" data-item="${i.id}" aria-label="Edit">${ic('pen',12,2.2)}</button></div></div></div>`}).join('');
   const lead=props.slice().sort((a,b)=>(b.votes||[]).length-(a.votes||[]).length)[0];
   const tab=f.stab||(props.length?'cmp':'link');const rooms=c.rooms||'1 for '+nPeople()+', or '+Math.ceil(nPeople()/2);
@@ -5538,6 +5566,7 @@ PANELS.stay=()=>{const f=UI.form;if(f.scity&&f.scity!==f.city)f.city=f.scity;con
   const pick=tab==='link'&&f.snot&&!f.scity;
   const hn=hotelNights(c),tn=c.nights-hn;
   return phd('bed','#F5F3FF','#6D28D9',pick?'Stay':'Stay · '+esc(c.name),pick?'Which city is it for?':`${hn} hotel night${hn===1?'':'s'}${tn?` (+${tn} on the train)`:''} · ${fmtDay(s,{day:'numeric',month:'short'})} – ${fmtDay(s+hn,{day:'numeric',month:'short'})} · ${nPeople()} people`)+`<div class="pbody">
+  ${pick?'':`<div class="schosen ${chI?'on':''}">${ic('bed',14)}<span>${chI?'Chosen for '+esc(cityKey(c))+': <b>'+esc(stayShort(chI))+'</b>':'No hotel chosen for '+esc(cityKey(c))+' yet · the sheet counts a typical '+fmtN(stayRateOf(c))+' a night each'}</span></div>`}
   <div class="segs"><button class="${tab==='cmp'?'on':''}" data-act="stab" data-v="cmp">Compare ${props.length}</button><button data-act="stmap">On the map</button><button class="${tab==='link'?'on':''}" data-act="stab" data-v="link">Add a stay</button></div>
   ${pick?'':`<div class="frow">${fd('Check in',`<input readonly value="${fmtDay(s,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Check out',`<input readonly value="${fmtDay(s+hn,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Rooms',`<input data-sroom value="${esc(rooms)}">`)}</div>`}
   ${tab==='link'?propose:`${cards||`<div class="empty">${ic('bed',22)}<b>No stays proposed for ${esc(c.name)} yet</b>Until someone proposes one, the sheet counts the typical price: ${fmtN(stayRateOf(c)*hn)} each.<button class="pri sm" data-act="stab" data-v="link">${ic('plus',13,2.6)} Add a stay</button></div>`}

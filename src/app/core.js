@@ -202,8 +202,19 @@ function homeAt(d,t){const H=dayHomes(d),m=toMin(t);if(dayMoves(d).some(x=>toMin
 function dayHome(d){return dayHomes(d).a}
 // when you really reach a hotel on the day you arrive: a check-in time from before you land (the 14:00 a new stay starts with)
 // counts as about an hour and a half after landing, so the day's path goes airport → hotel, not hotel → airport
-function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;let e=-1;for(const m of dayMoves(d)){const r=typeof mvArr==='function'&&mvArr(m);if(r&&r.dp===0)e=Math.max(e,r.e)}
-  return e>=0&&t<e+30?toHHMM(Math.min(23*60+30,Math.ceil((e+90)/5)*5)):i.t}
+function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;let arr=-1;
+  // the last train or flight that gets in that day: one that left that day, or the night before and lands that day
+  for(const m of T.items){if(!isMove(m)||(m.grp&&!isChosen(m)))continue;const md=dayOfItem(m),r=typeof mvArr==='function'&&mvArr(m);if(md==null||!r)continue;if(md+r.dp===d)arr=Math.max(arr,r.e-1440*r.dp)}
+  if(arr<0)return i.t;let e=arr+90;
+  // the way in from the airport or station that day (the train or taxi into town, the Maglev) ends before the hotel
+  for(const x of T.items){if(dayOfItem(x)!==d||isMove(x)||x.kind==='stay'||(x.grp&&!isChosen(x)))continue;const s=toMin(x.t);if(s==null||s<arr-30)continue;if(x.giMode||x.kind==='ride'||/maglev|airport|aeropuerto/i.test(x.title||''))e=Math.max(e,s+(x.dur||45)+(x.giMode?15:40))}
+  return t<e?toHHMM(Math.min(23*60+30,Math.ceil(e/5)*5)):i.t}
+// a stay's short name: the hotel's own name, or for a listing with none ("Rental unit in Tokyo · ★4.42 …") the site and the area
+function stayShort(i){const n=stayNm(i.title);if(n)return n;const h=String(i.link||'').match(/airbnb/i)?'Airbnb':String(i.link||'').match(/booking\./i)?'Booking':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
+const stayNm=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim();return /^(rental unit|vivienda|entire|private room|apartment|condo|room|habitaci[oó]n|casa|loft|home)\b/i.test(s)?'':s.slice(0,80)};
+const stayStars=i=>{const m=String(i.title||'').match(/★\s?([\d.]+)/)||(i.tags||[]).join(' ').match(/([\d.]+\/10)/);return m?(m[0].startsWith('★')?'★'+m[1]:m[1]):''};
+// a stay's figures for one person: its hotel nights, a night each, and the whole stay each
+function stayFig(i){const c=cityById(i.city),n=c?Math.max(hotelNights(c),1):1,e=eachCost(i);return {n,each:e,night:e==null?null:e/n}}
 // a day's stops in time order, as the map joins them: from the hotel you wake up in to the one you sleep in, with any stop back at the hotel
 // on the way. Hotel entries are copies of the stay carrying hm: 'a' (start), 'in' (check in), 'back' (back at the hotel), 'b' (end)
 function dayRoute(d){const H=dayHomes(d);
