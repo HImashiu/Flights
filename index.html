@@ -2183,6 +2183,7 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .icput button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .ictx .ibsub{-webkit-line-clamp:3;color:var(--muted)}
 .ibfound{display:flex;flex-direction:column;gap:6px;padding:4px 12px 6px}.ibwait{font-size:var(--fs-12);color:var(--muted)}
+.iblk{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.iblk .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ibf{display:flex;align-items:center;gap:8px;min-height:40px}.ibat{flex:none;min-width:34px;font-size:var(--fs-12);font-weight:var(--fw-bold);color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .ibfn{flex:1;min-width:0;display:flex;flex-direction:column}.ibfn b{font-size:var(--fs-13)}.ibfn small{font-size:var(--fs-11);color:var(--muted)}
 /* a tip from someone who knows the cities: one card over everything */
@@ -4033,7 +4034,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='7da250a3d63e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='1e9f90987926';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -7542,6 +7543,9 @@ const inboxAll=()=>T.items.filter(i=>i.inbox);
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\.|^m\./,'')}catch(e){return ''}};
 const SITE={'youtube.com':'YouTube','youtu.be':'YouTube','tiktok.com':'TikTok','vm.tiktok.com':'TikTok','instagram.com':'Instagram','xiaohongshu.com':'Xiaohongshu','xhslink.com':'Xiaohongshu','bilibili.com':'Bilibili','douyin.com':'Douyin','reddit.com':'Reddit'};
 const siteOf=u=>{const h=hostOf(u);return SITE[h]||SITE[h.split('.').slice(-2).join('.')]||h};
+// the ideas already taken from a link: other items that carry the same link (its address without the part after ? or #)
+const linkKey=u=>String(u||'').split(/[?#]/)[0].replace(/\/+$/,'').toLowerCase();
+const ibLinked=i=>{if(!i.link)return [];const k=linkKey(i.link);return T.items.filter(x=>x!==i&&!x.inbox&&x.kind!=='idea'&&x.link&&linkKey(x.link)===k)};
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
 
 function addLink(link,o={}){link=link.trim().replace(/[).,]+$/,'');if(T.items.some(i=>i.link===link&&i.inbox)){toast('Already in the Inbox');openInbox();return}
@@ -7569,6 +7573,7 @@ function inboxSection(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));cons
   const card=i=>{const ph=i.photos&&i.photos[0],F=(i.found||[]).filter(f=>!f.skip),guest=String(i.by||'').startsWith('guest:');
     return `<div class="icard ibx" data-hov="${i.id}"><${i.link?'a':'div'} class="icph${ph?'':' none'}"${i.link?` href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="Open the link"`:''}>${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:`<span style="background:var(--bg-muted);color:var(--ink-3)">${ic(guest?'users':'link',guest?26:16,2)}${i.link&&!guest?`<b>Open on ${esc(i.site||siteOf(i.link))}</b>`:''}</span>`}${ytId(i.link)?`<em class="ibplay">${ic('play',14,2.4)}</em>`:''}</${i.link?'a':'div'}>
       <div class="ictx"><b>${esc(i.title)}</b><small>${guest?'Tip from '+esc(i.by.slice(6)):esc(i.site||siteOf(i.link||''))+(i.author?' · '+esc(i.author):'')+' · shared by '+(i.by===ME?'you':esc(pname(i.by)))}</small>${i.sub?`<small class="ibsub">${esc(i.sub)}</small>`:''}</div>
+      ${(()=>{const Lk=ibLinked(i);return Lk.length?`<div class="ibfound"><div class="sl">Already in Ideas</div><div class="iblk">${Lk.map(x=>{const c=cityById(x.city);return `<button class="chip xs" data-item="${x.id}" aria-label="Open ${esc(x.title)}">${esc(x.title)}${c?`<em>${esc(c.name.split(' · ')[0])}</em>`:''}</button>`}).join('')}</div></div>`:''})()}
       ${F.length?`<div class="ibfound"><div class="sl">Places in this ${ytId(i.link)||/tiktok|douyin|bilibili/.test(i.link||'')?'video':'post'}</div>${F.map((f,k)=>`<div class="ibf"><span class="ibat">${f.at?esc(f.at):''}</span><span class="ibfn"><b>${esc(f.n)}</b>${f.c?`<small>${esc(f.c)}</small>`:''}</span><button class="chip" data-act="ibfadd" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">${ic('plus',12,2.6)} Add</button><button class="chip" data-act="ibfskip" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">Skip</button></div>`).join('')}</div>`:
         (i.link&&!guest&&!i.read?`<div class="ibfound"><small class="ibwait">Places in it are read on the next run of the video reader</small></div>`:'')}
       <div class="icput">${(()=>{const g=ibCity(i,cs);return g?`<button data-act="ibkeep" data-id="${i.id}" data-c="${g.id}"><i style="background:${g.color}"></i>Keep for ${esc(g.name.split(' · ')[0])}</button><button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button>`:`<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep in Ideas</button>`})()}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
