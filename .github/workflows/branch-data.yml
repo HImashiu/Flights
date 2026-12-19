@@ -1,0 +1,39 @@
+name: Branch data (Guangzhou metro, rail track) — temporary, for app/long-car-routes only
+on:
+  push:
+    branches: [app/long-car-routes]
+    paths: [.github/workflows/branch-data.yml]
+permissions:
+  contents: write
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install shapely
+      - name: Guangzhou metro lines and stations
+        run: |
+          TRANSIT_ONLY=guangzhou TRANSIT_OUT=/tmp/gz.json python tools/transit.py
+          python - <<'PY'
+          import json
+          t=json.load(open('src/transit.json',encoding='utf-8')); g=json.load(open('/tmp/gz.json',encoding='utf-8'))
+          t['cities'].update(g['cities'])
+          json.dump(t,open('src/transit.json','w',encoding='utf-8'),separators=(',',':'),ensure_ascii=False)
+          print({k:len(v['lines']) for k,v in t['cities'].items()})
+          PY
+      - name: Guangzhou metro line shapes
+        run: METRO_CITIES=guangzhou python tools/metro_more.py 2>&1 | tee metro_more.out
+      - name: Rail track
+        run: python tools/rail.py 2>&1 | tee rail.out
+      - run: python build.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout data/guide.json 2>/dev/null || true
+          git add src/transit.json data/transit.json src/metro.json data/metro.json src/rail.json data/rail.json index.html version.json
+          (echo "Guangzhou metro and rail track from OpenStreetMap"; echo; cat rail.out; tail -n 20 metro_more.out) > /tmp/msg.txt
+          git commit -F /tmp/msg.txt && git push origin HEAD:app/long-car-routes

@@ -22,6 +22,7 @@ CITIES = {
     'kyoto':     {'bbox': (34.90, 135.65, 35.10, 135.85), 'nets': r'京都市営地下鉄|京都市交通局', 'extra': None},
     'shanghai':  {'bbox': (30.95, 121.20, 31.45, 121.75), 'nets': r'上海地铁|上海轨道交通|Shanghai Metro', 'extra': None},
     'shenzhen':  {'bbox': (22.47, 113.75, 22.85, 114.40), 'nets': r'深圳地铁|深圳轨道交通|Shenzhen Metro', 'extra': None},
+    'guangzhou': {'bbox': (22.75, 113.05, 23.45, 113.65), 'nets': r'广州地铁|广州市地下铁道|广州轨道交通|Guangzhou Metro', 'extra': None},
     'chongqing': {'bbox': (29.35, 106.30, 29.80, 106.80), 'nets': r'重庆轨道交通|Chongqing Rail Transit|CRT', 'extra': None},
     'chengdu':   {'bbox': (30.45, 103.85, 30.85, 104.30), 'nets': r'成都地铁|成都轨道交通|Chengdu Metro', 'extra': None},
     'xian':      {'bbox': (34.15, 108.75, 34.45, 109.15), 'nets': r'西安地铁|西安轨道交通|Xi.an Metro', 'extra': None},
@@ -60,7 +61,7 @@ def colour(t):
     if re.fullmatch(r'#[0-9a-fA-F]{3}', c): return '#' + ''.join(ch * 2 for ch in c[1:]).upper()
     return None
 
-PREFIX = re.compile(r'^(Tokyo Metro|Toei|Osaka Metro|Kyoto Municipal Subway|Kyoto City Subway|Shanghai Metro|Shenzhen Metro|'
+PREFIX = re.compile(r'^(Tokyo Metro|Toei|Osaka Metro|Kyoto Municipal Subway|Kyoto City Subway|Shanghai Metro|Shenzhen Metro|Guangzhou Metro|'
                     r'Chongqing Rail Transit|Chengdu Metro|Xi.an Metro|Beijing Subway|Subway|Metro|JR)\s+', re.I)
 def clean(n):
     n = re.split(r'\s*[\(（:：]', n)[0]
