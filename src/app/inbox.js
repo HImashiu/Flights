@@ -10,10 +10,10 @@ const siteOf=u=>{const h=hostOf(u);return SITE[h]||SITE[h.split('.').slice(-2).j
 // the ideas already taken from a link: other items that carry the same link (its address without the part after ? or #)
 const linkKey=u=>String(u||'').split(/[?#]/)[0].replace(/\/+$/,'').toLowerCase();
 const ibLinked=i=>{if(!i.link)return [];const k=linkKey(i.link);return T.items.filter(x=>x!==i&&!x.inbox&&x.kind!=='idea'&&x.link&&linkKey(x.link)===k)};
-// an idea taken from a link, drawn like a place card in Explore: photo, kind, price, time, name, one line and its city; tapped, it opens the idea
+// an idea taken from a shared link, drawn like a place card in Explore: photo, kind, price, time, name, one line, its city and the link it came from; tapped, it opens the idea
 function ibIdeaCard(x){const K=KIND[x.kind]||KIND.other,ph=(x.photos||[])[0],c=cityById(x.city),pr=typeof plPrice==='function'?plPrice(x,x.gp&&GD&&GD.P[x.gp]):'',du=typeof plDur==='function'?plDur(x.dur):'',why=String(x.sub||x.note||'').split('\n')[0];
-  return `<button class="gcard gpl ibg" data-item="${x.id}" aria-label="Open ${esc(x.title)}"><span class="gph">${ph?`<img src="${esc(gImg(ph,500))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:${K.fg}">${ic(K.icon,24,1.8)}</span>`}</span>
-    <span class="gcb"><span class="gmeta"><i style="color:${K.fg}">${esc(K.n||x.kind)}</i>${pr?`<span class="gpr">${esc(pr)}</span>`:''}${du?`<span>${du}</span>`:''}</span><b>${esc(x.title)}</b>${why?`<span class="gwhy">${esc(why)}</span>`:''}${c?`<span class="garea">${ic('pin',12,2.2)}${esc(c.name.split(' · ')[0])}</span>`:''}</span></button>`}
+  return `<div class="gcard gpl ibg" data-item="${x.id}" role="button" tabindex="0" aria-label="Open ${esc(x.title)}"><span class="gph">${ph?`<img src="${esc(gImg(ph,500))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)">`:`<span class="gnone" style="--k:${K.fg}">${ic(K.icon,24,1.8)}</span>`}</span>
+    <span class="gcb"><span class="gmeta"><i style="color:${K.fg}">${esc(K.n||x.kind)}</i>${pr?`<span class="gpr">${esc(pr)}</span>`:''}${du?`<span>${du}</span>`:''}</span><b>${esc(x.title)}</b>${why?`<span class="gwhy">${esc(why)}</span>`:''}${c?`<span class="garea">${ic('pin',12,2.2)}${esc(c.name.split(' · ')[0])}</span>`:''}${x.link?`<a class="chip xs iblink" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="Open the ${esc(siteOf(x.link))} post it came from">${ic('link',11,2.4)} From your ${esc(siteOf(x.link))} link</a>`:''}</span></div>`}
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
 
 function addLink(link,o={}){link=link.trim().replace(/[).,]+$/,'');if(T.items.some(i=>i.link===link&&i.inbox)){toast('Already in the Inbox');openInbox();return}
@@ -36,18 +36,20 @@ function ibCity(i,cs){if(i.city)return cityById(i.city);const txt=[i.title,i.sub
 // the Inbox lives at the top of Ideas: the paste box, then what was shared and not yet kept
 const inboxHead=()=>`<div class="ibhead"><div class="qin"><input id="ibin" placeholder="Paste a link from TikTok, Instagram, YouTube, Xiaohongshu…" aria-label="Paste a link"><button class="qmic" data-act="ibadd" aria-label="Save the link">${ic('plus',14,2.6)}</button></div>
     <button class="ghostb" data-act="askloc">${ic('users',14,2.2)} Ask a local</button></div>`;
-function inboxSection(){const L=inboxAll().sort((a,b)=>(b.at||0)-(a.at||0));const cs=T.cities.filter(c=>!c.travel&&!c.open);
-  if(!L.length)return '';
+// the ideas taken from shared links stand on their own, like Explore's cards; a link stays as a card only while nothing has been taken from it
+const ibSoc=u=>Object.values(SITE).includes(siteOf(u||''));
+const ibFromLinks=()=>T.items.filter(x=>!x.inbox&&x.kind!=='idea'&&x.link&&ibSoc(x.link)).sort((a,b)=>(b.at||0)-(a.at||0));
+function inboxSection(){const L=inboxAll().filter(i=>!ibLinked(i).length).sort((a,b)=>(b.at||0)-(a.at||0)),I=ibFromLinks(),n=L.length+I.length;const cs=T.cities.filter(c=>!c.travel&&!c.open);
+  if(!n)return '';
   const card=i=>{const ph=i.photos&&i.photos[0],F=(i.found||[]).filter(f=>!f.skip),guest=String(i.by||'').startsWith('guest:');
     return `<div class="icard ibx" data-hov="${i.id}"><${i.link?'a':'div'} class="icph${ph?'':' none'}"${i.link?` href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="Open the link"`:''}>${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:`<span style="background:var(--bg-muted);color:var(--ink-3)">${ic(guest?'users':'link',guest?26:16,2)}${i.link&&!guest?`<b>Open on ${esc(i.site||siteOf(i.link))}</b>`:''}</span>`}${ytId(i.link)?`<em class="ibplay">${ic('play',14,2.4)}</em>`:''}</${i.link?'a':'div'}>
       <div class="ictx"><b>${esc(i.title)}</b><small>${guest?'Tip from '+esc(i.by.slice(6)):esc(i.site||siteOf(i.link||''))+(i.author?' · '+esc(i.author):'')+' · shared by '+(i.by===ME?'you':esc(pname(i.by)))}</small>${i.sub?`<small class="ibsub">${esc(i.sub)}</small>`:''}</div>
-      ${(()=>{const Lk=ibLinked(i);return Lk.length?`<div class="ibfound"><div class="sl">Already in Ideas</div><div class="ibgs">${Lk.map(ibIdeaCard).join('')}</div></div>`:''})()}
       ${F.length?`<div class="ibfound"><div class="sl">Places in this ${ytId(i.link)||/tiktok|douyin|bilibili/.test(i.link||'')?'video':'post'}</div>${F.map((f,k)=>`<div class="ibf"><span class="ibat">${f.at?esc(f.at):''}</span><span class="ibfn"><b>${esc(f.n)}</b>${f.c?`<small>${esc(f.c)}</small>`:''}</span><button class="chip" data-act="ibfadd" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">${ic('plus',12,2.6)} Add</button><button class="chip" data-act="ibfskip" data-id="${i.id}" data-k="${(i.found||[]).indexOf(f)}">Skip</button></div>`).join('')}</div>`:
         (i.link&&!guest&&!i.read?`<div class="ibfound"><small class="ibwait">Places in it are read on the next run of the video reader</small></div>`:'')}
       <div class="icput">${(()=>{const g=ibCity(i,cs);return g?`<button data-act="ibkeep" data-id="${i.id}" data-c="${g.id}"><i style="background:${g.color}"></i>Keep for ${esc(g.name.split(' · ')[0])}</button><button data-act="ibkeep" data-id="${i.id}" data-c="">Keep</button>`:`<button data-act="ibkeep" data-id="${i.id}" data-c="">Keep in Ideas</button>`})()}<button class="icdel" data-act="idel" data-id="${i.id}" aria-label="Remove">${ic('trash',13,2.2)}</button></div></div>`};
   // more than two links fold into one line, so the places below stay in view
-  const fold=L.length>2&&!UI.ibo;
-  return `<section class="igrp"><h4${L.length>2?` data-act="ibo" role="button" aria-expanded="${!fold}"`:''}>Shared with the trip<em>${L.length}</em>${L.length>2?ic('chev',14,2.4):''}</h4>${fold?'':`<div class="icards ibcards">${L.map(card).join('')}</div>`}</section>`}
+  const fold=n>2&&!UI.ibo;
+  return `<section class="igrp"><h4${n>2?` data-act="ibo" role="button" aria-expanded="${!fold}"`:''}>Shared with the trip<em>${n}</em>${n>2?ic('chev',14,2.4):''}</h4>${fold?'':`<div class="icards ibcards">${I.map(ibIdeaCard).join('')}${L.map(card).join('')}</div>`}</section>`}
 
 // ---- tips from someone who knows the place: ?guest opens a small form instead of the planner ----
 function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('guest'))return false;document.body.classList.add('guestm');
