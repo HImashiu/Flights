@@ -4229,7 +4229,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='0b02fd681036';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='8b33d22d7eee';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4510,7 +4510,9 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
       const srow=i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i),on=sugCounts(i),fd=i.kind==='food';
         return `<div class="lkr lksg${on?' on':''}" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}${esc(i.title)}</b><small>Suggestion${i.grp?' · option '+esc(i.alt||'')+' of '+groupItems(i.grp).length:''}${fd?(on?' · counts in the food budget':' · not counted'):''}${i.sub?' · '+esc(i.sub):''}</small></span><span class="lkpr">${e?(on?'':'≈ ')+fmtN(e):''}</span><span class="lksgx">${fd?`<button class="lksgc${on?' on':''}" role="checkbox" aria-checked="${on}" data-act="sugon" data-id="${i.id}" aria-label="Count it in the food budget" title="${on?'Counts in the food budget · untick to leave it out':'Not counted · tick to count it in the food budget'}"><i>${on?ic('check',11,3):''}</i></button>`:''}<button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></span></div>`};
       // each suggestion sits among the day's plans at its time, before anything planned at the same minute or later
-      let out='',k=0;its.forEach(i=>{while(k<sg.length&&sk(sg[k])<key(i)){out+=srow(sg[k]);k++}out+=(mto.has(i.id)?mrow(mto.get(i.id)):'')+row(i)});
+      let out='',k=0;// the ride into a walk sits above the walk, not between the walk and its first landmark
+      const fk=new Map(its.filter(isWalkHead).map(w=>{const f=walkKids(w)[0];return [w.id,f&&f.id]})),skip=new Set(fk.values());
+      its.forEach(i=>{while(k<sg.length&&sk(sg[k])<key(i)){out+=srow(sg[k]);k++}const mk=fk.has(i.id)?fk.get(i.id):skip.has(i.id)?null:i.id;out+=(mk&&mto.has(mk)?mrow(mto.get(mk)):'')+row(i)});
       while(k<sg.length){out+=srow(sg[k]);k++}return out+mEnd.map(mrow).join('')})()}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.kind==='stay'?'Other stay · '+stayShort(i):i.sub||i.title)}</span><em style="color:${dl<0?'#15803D':'#6B7280'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}</div>`}
 function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
