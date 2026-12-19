@@ -54,7 +54,7 @@ function landOn(d){const out=[];for(const i of T.items){if(!isMove(i)||(i.grp&&!
 // an empty day's button starts after an overnight flight lands
 const wx0=d=>landOn(d).reduce((m,x)=>Math.max(m,tX(x.end)+(x.last&&tX(x.end)-LB()<240?196:8)),LB());
 function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const st=cityStarts();
-  const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options&&!(PH()&&UI.scope==='week'));
+  const main=its.filter(i=>(!i.grp||isChosen(i))&&i.t).map(i=>i.kind==='stay'?{...i,t:checkInAt(i)}:i),untimed=its.filter(i=>!i.t&&(!i.grp||isChosen(i))),opts=its.filter(i=>i.grp&&!isChosen(i)&&LAYERS.options&&!(PH()&&UI.scope==='week'));
   // a flight still landing from the night before holds the top lane only until it lands; what comes after shares it
   const air=landOn(d).filter(x=>catOn(x.i.kind));
   const LW=180,lout=x=>x.last&&tX(x.end)-LB()<LW+60;const {lanes,at}=lanesFor(main.slice(),air.map(x=>x.end+(lout(x)?Math.ceil((LW+8)/ixW()*(H1-H0)):0)));const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
@@ -69,7 +69,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   if(untimed.length){let x=PH()?tX(7*60)+4:LB();for(const i of untimed){const K=KIND[i.kind]||KIND.other;h+=`<div class="wb hatch" style="left:${x}px;top:${y}px;width:170px" data-item="${i.id}" data-hov="${i.id}" data-drag="item">${ic(K.icon,12,2.2)}<span>${esc(i.title)} · time not set</span></div>`;x+=178}y+=PITCH()}
   for(const g of og){const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const votes=[...new Set(gi.flatMap(i=>i.votes||[]))];
     const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-    h+=`<div class="wb opt" style="left:${PH()?tX(7*60)+4:LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
+    h+=`<div class="wb opt" style="left:${PH()?tX(7*60)+4:LB()}px;top:${y}px" data-act="choose" data-g="${grp}" data-a="${alt}" title="Make option ${alt} the plan"><span class="wol">${alt}</span><span>${esc(gi[0].kind==='stay'?'Other stay · '+stayShort(gi[0]):gi[0].sub||gi[0].title)}</span><span style="color:${delta<0?'#15803D':'#6b7280'};margin-left:4px">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</span>${votes.length?'<span style="display:flex;margin-left:4px">'+votes.map(v=>av(v,16)).join('')+'</span>':''}</div>`;
     for(const i of gi)if(i.t&&(i.kind==='train'||i.kind==='flight')&&tX(toMin(i.t))>LB()+420)h+=wbox(i,y);y+=PITCH()}
   // days with no city: one button names the whole gap, on its first day in view; the other days just say so
   if(!its.length&&c&&c.open){const g0=st[c.id],g1=g0+Math.max(c.nights,1)-1,first=Math.max(g0,winDays()[0]||g0);
@@ -192,7 +192,7 @@ function dayDesk(d){const c=cityOnDay(d);
   const tiles=dayTiles(d);
   const hero=`<div class="agh2 dhero ddhero${ph?'':' none'}"${ph?` style="background-image:url('${esc(ph)}')"`:''}><small class="dhl" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">Day ${d} · ${esc(dayLabel(d))}</small><h3>${esc(fmtDay(d))}</h3></div>`;
   const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-    return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+    return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].kind==='stay'?'Other stay · '+stayShort(gi[0]):gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
   const more=(ck.length?`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`:'')
     +(ow.length?`<div class="sl dsl">On your way · within a 15-minute walk</div><div class="gchips dway">${ow.map(([p,k])=>wayChip(p,d,k<.15?'next door':Math.max(2,Math.round(k*14))+' min')).join('')}</div>`:'')
     +(og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:'');
@@ -401,7 +401,7 @@ function agendaView(days){let h='<div class="agenda2">';
   for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const opts=its.filter(i=>i.grp&&!isChosen(i));
     const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const dt=new Date(D0().getTime()+(d-1)*864e5);
     const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-      return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+      return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].kind==='stay'?'Other stay · '+stayShort(gi[0]):gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'#15803D':'#6b7280'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
     h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}">${dayHead(d,c)}
       ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d)+clearB(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
   return h+'</div>'}
