@@ -109,6 +109,19 @@ function kindRows(its,k){const on=its.filter(inPlan).sort((a,b)=>(dayOfItem(a)??
   if(off.length){h+=srow(2,{name:'Not in the itinerary',sub:off.length+' idea'+(off.length===1?'':'s')+' without a day · not in the total',icn:'idea',fold:kx,each:'<span class="np">not counted</span>',cls:'idea'});
     if(UI.fold[kx])h+=off.map(i=>{const r=itemRow(i,3);return r.replace('class="tr l3 ','class="tr l3 idea ')}).join('')}
   return h}
+// Food opened: each city's allowance against its meals (what one day leaves over covers another day in the same city,
+// so only a city's excess counts on top), then its days, and under a day the meals that count (planned, or ticked suggestions)
+const dayMealItems=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).sort((a,b)=>(toMin(a.t||a.sugT)??9999)-(toMin(b.t||b.sugT)??9999));
+function foodRows(){let h='';const n=tripDays(),dd=c=>{const o=[];for(let d=1;d<=n;d++)if(cityOnDay(d)===c&&foodDayBudget(d))o.push(d);return o};
+  const lr=(v,b)=>v>b?'<b class="ov">'+fmtN(v-b)+' over</b>':fmtN(b-v)+' left';
+  for(const c of T.cities.filter(c=>realCity(c)&&c.nights)){const ds=dd(c),base=c.nights*foodRate(),meals=foodMeals(c),k='kf:'+c.id;
+    h+=srow(2,{name:cName(c),sub:c.nights+' day'+(c.nights===1?'':'s')+' · allowance '+fmtN(base)+' · meals '+fmtN(meals)+' · '+lr(meals,base),dot:c.color,dicn:'food',fold:ds.length?k:null,each:fmtN(cityFood(c))});
+    if(UI.fold[k])for(const d of ds){const m=foodDayMeals(d),b=foodDayBudget(d),its=dayMealItems(d),kd='kfd:'+d;
+      h+=srow(3,{name:fmtDay(d,{weekday:'short',day:'numeric',month:'short'}),sub:its.length?its.length+' meal'+(its.length===1?'':'s')+' · '+fmtN(m)+' of '+fmtN(b)+' · '+lr(m,b):'no meals planned · '+fmtN(b)+' allowance',fold:its.length?kd:null,each:m?fmtN(m):'<span class="np">allowance</span>'});
+      if(UI.fold[kd])h+=its.map(i=>{const sg=sugDayOf(i)!=null;return srow(4,{name:((i.t||i.sugT)?(i.t||i.sugT)+' ':'')+i.title,sub:sg?'suggestion · ticked':'planned meal',icn:'food',item:i.id,each:eachCost(i)==null?null:fmtN(eachCost(i))})}).join('')}}
+  const other=T.items.filter(i=>i.kind==='food'&&inPlan(i)&&!realCity(foodItemCity(i)));
+  if(other.length)h+=srow(2,{name:'Meals on travel days',sub:other.length+' · counted in full, no allowance those days',icn:'food',each:fmtN(other.reduce((a,i)=>a+(eachCost(i)||0),0))});
+  return h}
 function sheetKind(){let h=wholeTripRow();const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
   const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl),i=>isMove(i)&&i.kind!=='flight'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
@@ -123,7 +136,8 @@ function sheetKind(){let h=wholeTripRow();const te=tripEach();
      est.forEach(([c,v])=>h+=srow(2,{name:'Metro · '+c.name,sub:esc(metroEstSub(c)),icn:'metro',each:fmtN(v)}))}}
   const f=T.food,{cn,jp}=foodDays();
   {let ov=foodOverAll();var fsub=(f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day')+' · planned meals and ticked suggestions count only beyond it'+(ov?' · '+fmtN(ov)+' over':'')}
-  h+=srow(1,{name:'Food',sub:fsub,icn:'food',each:fmtN(te.food),bar:'<span></span>'});
+  h+=srow(1,{name:'Food',sub:fsub,icn:'food',fold:'k:Food',each:fmtN(te.food),bar:'<span></span>'});
+  if(UI.fold['k:Food'])h+=foodRows();
   h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
   ${f.mode==='day'?`<div class="fdl"><span>Each person, each day · ${cn+jp} days in every city</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div>`
   :`<div class="fdl"><span>Each person, each meal · ${cn+jp} days of 3 meals</span></div><div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
