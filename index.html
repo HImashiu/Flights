@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
 <title>China + Japan · trip planner</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -1243,7 +1244,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 /* between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there */
 .dpgap{position:absolute;top:40px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);font-weight:var(--fw-semibold);line-height:1.25;color:var(--muted);white-space:nowrap;text-align:center}
 .dpgap::before{content:"";position:absolute;inset:0 var(--sp-2);border-radius:var(--r-lg);transition:background-color var(--dur-1) var(--ease)}
-.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}.dpft{font-size:var(--fs-11);color:var(--muted);white-space:nowrap}
+.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}.dpft{font-size:var(--fs-11);color:var(--muted);white-space:nowrap}.dpalt{gap:3px}.dpalt svg{flex:none}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */
@@ -2073,10 +2074,10 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gcdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2.5px var(--ink);pointer-events:none}
 .wlbl.gclb{color:var(--ink);font-size:var(--fs-12);font-weight:var(--fw-bold);pointer-events:none}
 .xpbp .gnone{border-radius:0}
-.ghov{position:fixed;z-index:90;width:260px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.ghov{position:fixed;z-index:90;width:300px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .ghov.on{opacity:1;transform:none}
-.ghi{display:block;height:146px;background:var(--line-soft)}.ghi img{width:100%;height:100%;object-fit:cover;display:block}
-.ght{display:flex;flex-direction:column;gap:4px;padding:10px 13px 12px}.ght i{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--muted)}.ght b{font-size:var(--fs-15)}.ght span{font-size:var(--fs-13);line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ghi{display:block;height:190px;background:var(--line-soft)}.ghi img{width:100%;height:100%;object-fit:cover;display:block}
+.ght{display:flex;flex-direction:column;gap:4px;padding:10px 13px 12px}.ght i{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--muted)}.ght b{font-size:var(--fs-15)}.ght span{font-size:var(--fs-13);line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ght .ghr{display:flex;align-items:flex-start;gap:var(--sp-1);font-style:normal;font-size:var(--fs-12);line-height:1.35;color:var(--ink-2)}.ght .ghr svg{flex:none;margin-top:2px}
 @media (max-width:820px){
   .gchips{margin:0 -12px 4px;padding:2px 12px 6px}
   /* the filter stays in reach at the end of the tabs */
@@ -4034,7 +4035,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='de58d9cfbb46';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='104b347579d7';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4562,7 +4563,11 @@ document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('
 const dtX=m=>(m-DT.B0)/60*DT.PXH,dtM=x=>x/DT.PXH*60+DT.B0;
 function dtHop(a,b){const mv=i=>i.kind==='train'||i.kind==='flight';const p=mv(a)?tdEnd(a,1):a,q=mv(b)?tdEnd(b):b;if(!p||!q||!p.lat||!q.lat)return null;
   const k=km(p,q)*1.3;if(k<.15||k>90)return null;const H=hopPlan(p,{...q,go:b.go,city:b.city},cityById(b.city)||cityById(a.city));
-  return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H),ft:H.R&&H.mode==='metro'?`${H.R.walkIn.min} + ${H.R.walkOut.min} min walk`:''}}
+  return {walk:H.mode==='walk',icon:hopIcon(H.mode),name:hopName(H.mode,H.jp),min:H.min,txt:hopTxt(H),ft:H.R&&H.mode==='metro'?`${H.R.walkIn.min} + ${H.R.walkOut.min} min walk`:'',both:k>=1.2?hopBoth(H):null}}
+// the metro and the car side by side, door to door, each with its price for one of us: "Metro 25 min · ¥4", "DiDi 18 min · ¥12"
+function hopBoth(H){const r=Math.max(1,riders()),L={dist:H.km,min:H.carMin},[lo,hi]=H.jp?taxiYen(L):didiCNY(L),cars=Math.ceil(r/(H.jp?4:DCLS[didiCfg().cls][2]));
+  return {m:H.R?{min:Math.round(H.R.total),fare:H.R.fare?H.R.fare.p:null}:null,d:{min:H.carMin,each:Math.round((lo+hi)/2*cars/r)},car:hopName('didi',H.jp)}}
+const hopBothRows=b=>b?[b.m?['metro','Metro '+b.m.min+' min'+(b.m.fare!=null?' · ¥'+b.m.fare:'')]:null,['taxi',b.car+' '+b.d.min+' min · ¥'+fmtN(b.d.each)+' each']].filter(Boolean):[];
 // travel that does not fit: a stop that starts before the one before it ends plus the time to get there.
 // Flights, trains and stays keep their times; everything else can move later to make room.
 const dayFixed=i=>i.kind==='flight'||i.kind==='train'||i.kind==='stay'||!!i.dayShift;
@@ -4631,7 +4636,7 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
     // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
     if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span>${PL?'':`<span class="dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="Walk, metro or DiDi">${esc(hp.name)}${ic('down',11,2.6)}</span>`}</button>`;return}
     if(!go&&!fr)return;
-    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
+    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.both?hopBothRows(hp.both).map(([n,t])=>`<span class="dpft dpalt">${ic(n,11,2.3)}${esc(t.replace(' each',''))}</span>`).join(''):hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}${cap?' cap':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=Math.max(last?en(last):airEnd?0:9*60,airEnd?Math.ceil((airEnd+60)/5)*5:0);
@@ -6132,7 +6137,7 @@ async function exGal(p){if(p.g||p._gl)return;p._gl=1;
       .map(({ii})=>({u:ii.thumburl.replace('https://thumb.wikimedia.org/','https://upload.wikimedia.org/').split('?')[0],w:ii.thumbwidth,h:ii.thumbheight,by:String((((ii.extmetadata||{}).Artist||{}).value)||'').replace(/<[^>]+>/g,'').trim().replace(/^(this image|unknown|see below|own work).*$/i,'').slice(0,60)}))}
   catch(e){p.g=[]}if(UI.xo===p.t)exShow()}
 // a photo that failed (busy image server) is asked for once more a moment later
-function exRetry(im){if(im.dataset.r)return;im.dataset.r=1;setTimeout(()=>{im.src=im.src+(im.src.includes('?')?'&':'?')+'r=1'},1200+Math.random()*1500)}
+function exRetry(im){if(im.dataset.r){im.style.display='none';return}im.dataset.r=1;setTimeout(()=>{im.src=im.src+(im.src.includes('?')?'&':'?')+'r=1'},1200+Math.random()*1500)}
 function exAdd(p){const c=exNear(p)||exNear(p,400);
   const it=newItem({kind:'place',title:exName(p.t),sub:p.d||'',city:c?c.id:null,lat:p.lat,lon:p.lon,photos:[p.img],xp:p.t,url:p.url});
   change(()=>T.items.push(it),{text:'added '+it.title+' from Explore',ref:it.id});toast(c?'Added to No date yet in '+c.name.split(' · ')[0]:'Added to ideas',true)}
@@ -6463,18 +6468,23 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
   for(const p of list){if(p===sel)continue;const [x,y]=S(p);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;r.keep=1;placed.push(r);out.h+=gPinH(p,x,y);if(++n>=90)break}
   return out}
 
+// in the plan, the card also says what the stop costs and how to get there from the stop before: by metro and by car
+function hovRows(i,d){const out=[],e=eachCost(i);if(e!=null)out.push([/^(CNY|JPY)$/.test(i.cur)?'yen':'wallet',e===0?'Free':pvPrice(i,e)]);
+  if(d!=null&&typeof dayRun==='function'&&!['flight','train','ride','stay'].includes(i.kind)){const L=dayRun(d),k=L.indexOf(i),p=k>0?L[k-1]:null,hp=p&&dtHop(p,i);
+    if(hp)out.push(...(hp.both?hopBothRows(hp.both):[[hp.icon,hp.txt]]).map(([n,t])=>[n,'From '+p.title+': '+t]))}
+  return out}
 // ---- a photo card on the map when the pointer rests on a pin ----
 (()=>{let card=null,cur=null,dn=0;const hide=()=>{cur=null;if(card)card.classList.remove('on')};
   const show=(el,o)=>{if(!card){card=document.createElement('div');card.className='ghov';document.body.appendChild(card)}
-    card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt=""></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}</span>`;
-    const b=el.getBoundingClientRect(),w=260,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';card.style.top=clamp(b.top+b.height/2-90,140,innerHeight-260)+'px';card.classList.add('on')};
-  document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt],#ov [data-wp],#ov .ipin[data-item],#ov .xpin[data-item]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
+    card.innerHTML=`${o.img?`<span class="ghi"><img src="${esc(o.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:''}<span class="ght">${o.tag?`<i>${esc(o.tag)}</i>`:''}<b>${esc(o.n)}</b>${o.y?`<span>${esc(o.y)}</span>`:''}${(o.rows||[]).map(([n,t])=>`<em class="ghr">${ic(n,12,2.2)}${esc(t)}</em>`).join('')}</span>`;
+    const b=el.getBoundingClientRect(),w=300,left=b.left+b.width/2+w+24>innerWidth?b.left-w-14:b.right+14;card.style.left=Math.max(8,left)+'px';card.style.top=clamp(b.top+b.height/2-90,140,innerHeight-260)+'px';card.classList.add('on')};
+  document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const t=e.target.closest&&e.target.closest('#ov [data-gp],#ov [data-gs],#ov .xpin[data-xt],#ov [data-wp],#ov .ipin[data-item],#ov .xpin[data-item],#ibody .wb[data-item],#ibody .dpc[data-item],#ibody .lkr[data-item]');if(!t){if(cur)hide();return}if(t===cur)return;cur=t;
     // the pin just clicked is already open in its own card
     if(Date.now()-dn<700||(t.dataset.wp&&typeof NEAR!=='undefined'&&+t.dataset.wp===NEAR.sel)||(t.dataset.item&&t.dataset.item===UI.edit&&!$('#ecard').classList.contains('hide')))return;
     if(t.dataset.gp&&GD){const p=GD.P[t.dataset.gp];if(p)show(t,{img:gImg(p.img,500),n:p.n,y:p.y,tag:GK[p.k][0]+(p.h?' · '+gHours(p.h):'')})}
     else if(t.dataset.gs&&GD){const [r,i]=t.dataset.gs.split(':'),s=GD.R[r]&&GD.R[r].s[+i];if(s)show(t,{img:gImg(s.img,500),n:s.n,y:s.y,tag:s.h})}
     else if(t.dataset.wp&&typeof nearById==='function'){const p=nearById(t.dataset.wp);if(p)show(t,{img:p.th?p.th.replace(/\/\d+px-/,'/500px-'):'',n:p.t,y:p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):'',tag:'Nearby · click to add'})}
-    else if(t.dataset.item){const i=T.items.find(x=>x.id===t.dataset.item);if(i){const g=i.gp&&GD&&GD.P[i.gp],d=dayOfItem(i);show(t,{img:(i.photos&&i.photos[0]||'').replace(/\/\d+px-/,'/500px-')||(g&&g.img)||'',n:i.title,y:g?g.y:(i.sub||''),tag:(KIND[i.kind]||KIND.other).n+(d?' · '+fmtDay(d,{weekday:'short',day:'numeric'})+(i.t?' '+i.t:''):' · no date yet')})}}
+    else if(t.dataset.item){const i=T.items.find(x=>x.id===t.dataset.item);if(i){const g=i.gp&&GD&&GD.P[i.gp],d=dayOfItem(i);show(t,{img:(i.photos&&i.photos[0]||'').replace(/\/\d+px-/,'/500px-')||(g&&g.img)||'',n:i.title,y:g?g.y:(i.sub||''),tag:(KIND[i.kind]||KIND.other).n+(d?' · '+fmtDay(d,{weekday:'short',day:'numeric'})+(i.t?' '+i.t:''):' · no date yet'),rows:t.closest('#ibody')?hovRows(i,d):null})}}
     else if(t.dataset.xt&&EXD){const p=exFind(t.dataset.xt);if(p)show(t,{img:p.img,n:exName(p.t),y:p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):'',tag:XK[p.k]})}});
   addEventListener('wheel',hide,{passive:true});document.addEventListener('pointerdown',()=>{dn=Date.now();hide()})})();
 // ---- the list's cards draw themselves on the map while the pointer rests on them ----
@@ -7307,7 +7317,7 @@ function fetchRoutes(){for(const L of legs()){if(L.mode==='metro'||L.routed)cont
 function renderCity(){const el=$('#city');const c=cityById(UI.cityView);if(!c){el.classList.add('hide');return}el.classList.remove('hide');
   const W=el.clientWidth,H=el.clientHeight,n=2**CV.z,cx=CV.x*n*TS-W/2,cy=CV.y*n*TS-H/2;let tiles='';
   for(let tx=Math.floor(cx/TS);tx<=Math.floor((cx+W)/TS);tx++)for(let ty=Math.floor(cy/TS);ty<=Math.floor((cy+H)/TS);ty++){if(ty<0||ty>=n)continue;const wx=((tx%n)+n)%n;
-    tiles+=`<img class="tile" alt="" src="https://tile.openstreetmap.org/${CV.z}/${wx}/${ty}.png" style="left:${Math.round(tx*TS-cx)}px;top:${Math.round(ty*TS-cy)}px">`}
+    tiles+=`<img class="tile" alt="" referrerpolicy="strict-origin-when-cross-origin" src="https://tile.openstreetmap.org/${CV.z}/${wx}/${ty}.png" style="left:${Math.round(tx*TS-cx)}px;top:${Math.round(ty*TS-cy)}px">`}
   const st=dayStops(),L=legs();const col={walk:'#16A34A',didi:'#E8590C',metro:'#4F46E5'};
   const paths=L.map((g,k)=>{const pts=(g.geo||[[g.a.lon,g.a.lat],[g.b.lon,g.b.lat]]).map(p=>cvPx(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
     return `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${col[g.mode]}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" ${g.routed||g.mode==='metro'?'':'stroke-dasharray="1 8"'} data-act="leg2" data-k="${k}" style="cursor:pointer;pointer-events:stroke"/>`}).join('');

@@ -82,7 +82,7 @@ async function exGal(p){if(p.g||p._gl)return;p._gl=1;
       .map(({ii})=>({u:ii.thumburl.replace('https://thumb.wikimedia.org/','https://upload.wikimedia.org/').split('?')[0],w:ii.thumbwidth,h:ii.thumbheight,by:String((((ii.extmetadata||{}).Artist||{}).value)||'').replace(/<[^>]+>/g,'').trim().replace(/^(this image|unknown|see below|own work).*$/i,'').slice(0,60)}))}
   catch(e){p.g=[]}if(UI.xo===p.t)exShow()}
 // a photo that failed (busy image server) is asked for once more a moment later
-function exRetry(im){if(im.dataset.r)return;im.dataset.r=1;setTimeout(()=>{im.src=im.src+(im.src.includes('?')?'&':'?')+'r=1'},1200+Math.random()*1500)}
+function exRetry(im){if(im.dataset.r){im.style.display='none';return}im.dataset.r=1;setTimeout(()=>{im.src=im.src+(im.src.includes('?')?'&':'?')+'r=1'},1200+Math.random()*1500)}
 function exAdd(p){const c=exNear(p)||exNear(p,400);
   const it=newItem({kind:'place',title:exName(p.t),sub:p.d||'',city:c?c.id:null,lat:p.lat,lon:p.lon,photos:[p.img],xp:p.t,url:p.url});
   change(()=>T.items.push(it),{text:'added '+it.title+' from Explore',ref:it.id});toast(c?'Added to No date yet in '+c.name.split(' · ')[0]:'Added to ideas',true)}

@@ -41,7 +41,7 @@ function fetchRoutes(){for(const L of legs()){if(L.mode==='metro'||L.routed)cont
 function renderCity(){const el=$('#city');const c=cityById(UI.cityView);if(!c){el.classList.add('hide');return}el.classList.remove('hide');
   const W=el.clientWidth,H=el.clientHeight,n=2**CV.z,cx=CV.x*n*TS-W/2,cy=CV.y*n*TS-H/2;let tiles='';
   for(let tx=Math.floor(cx/TS);tx<=Math.floor((cx+W)/TS);tx++)for(let ty=Math.floor(cy/TS);ty<=Math.floor((cy+H)/TS);ty++){if(ty<0||ty>=n)continue;const wx=((tx%n)+n)%n;
-    tiles+=`<img class="tile" alt="" src="https://tile.openstreetmap.org/${CV.z}/${wx}/${ty}.png" style="left:${Math.round(tx*TS-cx)}px;top:${Math.round(ty*TS-cy)}px">`}
+    tiles+=`<img class="tile" alt="" referrerpolicy="strict-origin-when-cross-origin" src="https://tile.openstreetmap.org/${CV.z}/${wx}/${ty}.png" style="left:${Math.round(tx*TS-cx)}px;top:${Math.round(ty*TS-cy)}px">`}
   const st=dayStops(),L=legs();const col={walk:'#16A34A',didi:'#E8590C',metro:'#4F46E5'};
   const paths=L.map((g,k)=>{const pts=(g.geo||[[g.a.lon,g.a.lat],[g.b.lon,g.b.lat]]).map(p=>cvPx(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
     return `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${col[g.mode]}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" ${g.routed||g.mode==='metro'?'':'stroke-dasharray="1 8"'} data-act="leg2" data-k="${k}" style="cursor:pointer;pointer-events:stroke"/>`}).join('');

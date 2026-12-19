@@ -1229,7 +1229,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 /* between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there */
 .dpgap{position:absolute;top:40px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);font-weight:var(--fw-semibold);line-height:1.25;color:var(--muted);white-space:nowrap;text-align:center}
 .dpgap::before{content:"";position:absolute;inset:0 var(--sp-2);border-radius:var(--r-lg);transition:background-color var(--dur-1) var(--ease)}
-.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}.dpft{font-size:var(--fs-11);color:var(--muted);white-space:nowrap}
+.dpgap>span{position:relative;display:inline-flex;align-items:center;gap:var(--sp-1)}.dpgo{color:var(--ink-2)}.dpway{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--bg-muted);color:var(--ink-2);cursor:pointer}.dpway:hover{background:var(--line);color:var(--ink)}.dpft{font-size:var(--fs-11);color:var(--muted);white-space:nowrap}.dpalt{gap:3px}.dpalt svg{flex:none}
 .dpgap.st .dpgo{flex-direction:column;gap:2px}.dpgap.st .dpfr{white-space:normal;max-width:calc(100% - 2 * var(--sp-2))}.dpgap.st .dpfr svg{display:none}
 .dpgap.end{align-items:flex-start;padding-left:var(--sp-5)}
 /* not enough time to get to the next stop: said in the gap, and one button for the whole day */
@@ -2059,10 +2059,10 @@ body.xmode #pill,body.xmode #itin,body.xmode .edgechip,body.xmode #edges,body.xm
 .gcdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2.5px var(--ink);pointer-events:none}
 .wlbl.gclb{color:var(--ink);font-size:var(--fs-12);font-weight:var(--fw-bold);pointer-events:none}
 .xpbp .gnone{border-radius:0}
-.ghov{position:fixed;z-index:90;width:260px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.ghov{position:fixed;z-index:90;width:300px;border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-3);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .ghov.on{opacity:1;transform:none}
-.ghi{display:block;height:146px;background:var(--line-soft)}.ghi img{width:100%;height:100%;object-fit:cover;display:block}
-.ght{display:flex;flex-direction:column;gap:4px;padding:10px 13px 12px}.ght i{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--muted)}.ght b{font-size:var(--fs-15)}.ght span{font-size:var(--fs-13);line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ghi{display:block;height:190px;background:var(--line-soft)}.ghi img{width:100%;height:100%;object-fit:cover;display:block}
+.ght{display:flex;flex-direction:column;gap:4px;padding:10px 13px 12px}.ght i{font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-bold);color:var(--muted)}.ght b{font-size:var(--fs-15)}.ght span{font-size:var(--fs-13);line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ght .ghr{display:flex;align-items:flex-start;gap:var(--sp-1);font-style:normal;font-size:var(--fs-12);line-height:1.35;color:var(--ink-2)}.ght .ghr svg{flex:none;margin-top:2px}
 @media (max-width:820px){
   .gchips{margin:0 -12px 4px;padding:2px 12px 6px}
   /* the filter stays in reach at the end of the tabs */
