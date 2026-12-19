@@ -119,13 +119,17 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   // returns true when this phone has something the server lacks
   async pull(){if(!navigator.onLine)return false;SYNC.at=Date.now();try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
-      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(!SYNC.busy&&!T.seed&&newerHere(j[0].data))SYNC.push();if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);pvApply();if(!SYNC.busy&&!T.seed&&newerHere(j[0].data))SYNC.push();if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
-  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
+  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\]|raw\.githack\.com)$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
   // never sends without first taking the server's copy in: a failed read sends nothing (a copy that missed others' edits would
   // overwrite them). A save while a send is under way goes out right after it, not never.
   async flush(skipPull){if(!navigator.onLine||SYNC.readOnly())return;if(SYNC.busy){SYNC.again=1;return}SYNC.busy=true;SYNC.again=0;
     try{if(!skipPull){await SYNC.pull();if(!SYNC.ok)return}const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?on_conflict=id&select=updated_at`,{method:'POST',headers:{...SYNC.h(),Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:SYNC_CFG.trip,data:lean(T)})});
       if(!r.ok)throw new Error(r.status);const j=await r.json();if(j[0])SYNC.stamp=j[0].updated_at;SYNC.ok=true;RT.nudge()}catch(e){SYNC.ok=false}finally{SYNC.busy=false;if(SYNC.again){SYNC.again=0;SYNC.push()}}}};
+
+// test copy only: the walks, tags and new points as they would be saved, laid over the shared trip (this copy never saves)
+let PVP=null;fetch('data/walks-preview.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{PVP=j;pvApply();if(typeof render==='function')render()}).catch(()=>{});
+function pvApply(){if(!PVP||typeof T==='undefined'||!T.items)return;for(const [id,p] of Object.entries(PVP.patch||{})){const i=T.items.find(x=>x.id===id);if(i)Object.assign(i,p)}for(const n of PVP.add||[])if(!T.items.some(x=>x.id===n.id))T.items.push(JSON.parse(JSON.stringify(n)))}
