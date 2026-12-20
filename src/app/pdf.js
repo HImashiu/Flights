@@ -762,7 +762,7 @@ if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;t
 // preview only: ?tripdump=1 shows the trip as pixel pages (click for the next)
 if(/[?&]tripdump=1/.test(location.search))setTimeout(async()=>{const raw=new TextEncoder().encode(JSON.stringify(T));const gz=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
   const all=new Uint8Array(gz.length+4);new DataView(all.buffer).setUint32(0,gz.length);all.set(gz,4);
-  const C=200,R=100,CS=8,PER=Math.floor(C*R*6/8),pages=Math.ceil(all.length/PER);let pg=0;
+  const C=200,R=100,CS=8,PER=Math.floor(C*R*6/8),pages=Math.ceil(all.length/PER);let pg=+((location.search.match(/pg=(\d+)/)||[])[1]||0);
   const cv=document.createElement('canvas');cv.width=C*CS;cv.height=R*CS;cv.style.cssText='position:fixed;left:0;top:0;z-index:100000;width:'+C*CS+'px;height:'+R*CS+'px;image-rendering:pixelated';
   const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
   const lab=document.createElement('div');lab.style.cssText='position:fixed;left:0;top:820px;z-index:100001;font:16px monospace;background:#fff';document.body.appendChild(lab);
