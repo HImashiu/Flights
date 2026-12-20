@@ -11,7 +11,10 @@ function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||inner
   if(c.style.maxHeight!==room+'px')c.style.maxHeight=room+'px';const h=Math.min(c.scrollHeight,room),t=clamp(y!=null?y:parseFloat(c.style.top)||tb,tb,innerHeight-h-10)+'px';if(c.style.top!==t)c.style.top=t}
 if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
-function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
+function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;
+  // a walk is shown whole: the map fits its landmarks, and draws the trail between them
+  if(isWalkHead(i)){const ks=walkKids(i).filter(k=>k.lat!=null);if(ks.length&&typeof fitFree==='function'){fitFree(ks.map(k=>[k.lat,k.lon]),16);return}}
+  let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
   if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
   const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;

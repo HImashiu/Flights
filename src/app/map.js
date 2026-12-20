@@ -418,6 +418,17 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const wk=walkOf(i),ttl=wk?wk.title:i.title,sub=[(i.fixed?'⏱ ':'')+(wk?wk.t||i.t||'':i.t||''),wk?i.title:'',tagTxt(i).toLowerCase()].filter(Boolean).join(' · '),w=Math.min(190,Math.max(ttl.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl${wk?' wkh':''} ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${wk?wk.id:i.id}"><b>${wk?ic('walk',11,2.6)+' ':''}${esc(ttl)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}})}
+  // the open walk, when its day is not the one drawn: its landmarks joined along the streets as a green trail, each point named
+  {const so=T.items.find(x=>x.id===(UI.edit||UI.sel)),w=so&&(isWalkHead(so)?so:walkOf(so));
+    if(w&&LAYERS.places&&MAP.z>=11&&!(UI.day===dayOfItem(w)&&MAP.z>=10)){const ks=walkKids(w).filter(i=>i.lat!=null),Q=ks.map(i=>scr(i.lon,i.lat));
+      if(ks.length){const RC='stroke-linecap="round" stroke-linejoin="round" fill="none"';let ws='';
+        for(let k=1;k<ks.length;k++){const rt=hopRoute(ks[k-1],ks[k],'foot'),pts=rt?rt.pts.map(q=>scr(q[0],q[1])):[Q[k-1],Q[k]],d=pathD(pts);
+          ws+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path d="${d}" stroke="#16A34A" stroke-width="7" stroke-opacity=".85" ${RC}/>`}
+        svg+=`<g class="wsel">${ws}</g>`;quiet=true;
+        ks.forEach((i,k)=>{const [x,y]=Q[k];if(!on(x,y))return;dayIds.add(i.id);placed.push([x-8,y-8,x+8,y+8]);
+          html+=`<span class="wkpt" style="left:${x}px;top:${y}px" data-item="${i.id}" data-hov="${i.id}" title="${esc(i.title)}"></span>`;
+          const t=(k?'':w.title+' · ')+i.title,wd=Math.min(200,t.length*6.2+18),R=[x+10,y-10,x+10+wd,y+10],L=[x-10-wd,y-10,x-10,y+10],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
+          if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?-12:12)}px;top:${y}px;max-width:${wd}px" data-item="${i.id}">${k?'':ic('walk',11,2.6)+' '}${esc(t)}${i.view?' <em>· por fuera</em>':''}</span>`}})}}}
   metroQuiet(quiet);
   // every stay with a spot of its own shows as a hotel sign; in the day's city, and close in, with its name, option and price
   if(LAYERS.places&&MAP.z>=7){const dc=UI.day&&cityOnDay(UI.day);for(const i of T.items){if(i.kind!=='stay'||dayIds.has(i.id)||typeof stayHasPlace!=='function'||!stayHasPlace(i))continue;
