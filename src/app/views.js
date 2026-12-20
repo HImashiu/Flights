@@ -1,5 +1,5 @@
 // ---------- item editor (opens on any item, anywhere) ----------
-function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
+function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&!fi.trip&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
   if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
   ecFit(y);
@@ -11,7 +11,20 @@ function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||inner
   if(c.style.maxHeight!==room+'px')c.style.maxHeight=room+'px';const h=Math.min(c.scrollHeight,room),t=clamp(y!=null?y:parseFloat(c.style.top)||tb,tb,innerHeight-h-10)+'px';if(c.style.top!==t)c.style.top=t}
 if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
-function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
+// the room the map has beside the open card and above the itinerary: the widest gap left or right of the card
+function mapGap(){const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
+  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
+  let x0=L,x1=R;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;if(cl-L>R-cr)x1=cl-20;else x0=cr+20}
+  return {r,x0,x1,y0:40,y1:r.height-sh-30}}
+// an entry with no spot of its own (a train, a metro ride, a walk): the map shows the way it takes. A walk shows its landmarks, a train its two
+// stations, anything else the whole path of its day, so tapping a ride in the itinerary never leaves the map out at the city
+function showWay(i){let pts=[];if(i.kind==='walk'&&typeof walkKids==='function')pts=walkKids(i).filter(x=>x.lat!=null).map(x=>({lat:+x.lat,lon:+x.lon}));
+  if(!pts.length&&(i.kind==='train'||i.kind==='flight')&&typeof tdEnd==='function'){for(const e of [tdEnd(i),tdEnd(i,1)])if(e&&e.lat!=null)pts.push({lat:+e.lat,lon:+e.lon});if(pts.length<2)pts=[]}
+  const d=dayOfItem(i);if(!pts.length&&d!=null&&typeof dayPathPts==='function')pts=dayPathPts(d);if(!pts.length)return false;
+  const g=mapGap(),xs=pts.map(p=>wxy(p.lon,p.lat)),X0=Math.min(...xs.map(p=>p[0])),X1=Math.max(...xs.map(p=>p[0])),Y0=Math.min(...xs.map(p=>p[1])),Y1=Math.max(...xs.map(p=>p[1]));
+  const W2=clamp(Math.min(Math.max(g.x1-g.x0-40,160)/Math.max(X1-X0,1e-7),Math.max(g.y1-g.y0-40,120)/Math.max(Y1-Y0,1e-7)),600,256*Math.pow(2,pts.length>1?16:14));
+  camTo(Math.log2(W2/256),(X0+X1)/2-((g.x0+g.x1)/2-g.r.width/2)/W2,(Y0+Y1)/2-((g.y0+g.y1)/2-g.r.height/2)/W2);return true}
+function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;if(i.lat==null&&showWay(i))return;let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
   if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
   const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
@@ -155,7 +168,7 @@ function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFul
 function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.bg};color:${K.fg}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
 function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15||k>90)return '';
   return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
-   :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
+   :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${carMinK(k)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
 function tdEnd(i,end){const M=i.kind==='flight'?AP:STA;const c=M.get(end?i.to:i.from);return c||null}
 // the day as a calendar: an hour axis, each thing a tinted block as long as it lasts, on a soft grey path that swells around it
 function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(i=>!i.t);if(!tm.length&&!untimed.length)return '';
@@ -169,7 +182,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
     const sub=[i.t+(i.dur?'–'+toHHMM(en(i)%1440):''),i.local,i.sub].filter(Boolean).join(' · ');
     bl+=`<div class="dcb${hh<44?' s':''}${i.done?' done':''}${i===next?' now':''}" style="top:${y}px;height:${hh}px;left:calc(${ln/nl*100}% + 2px);width:calc(${100/nl}% - 4px);background:${bg};color:${fg}" data-item="${i.id}"><div class="dct">${ic(K.icon,13,2.2)}<b>${esc(i.title)}</b>${eachCost(i)?`<em>${fmtN(eachCost(i))}</em>`:''}</div>${hh>=44?`<small>${esc(sub)}</small>`:''}</div>`;
     const nx=tm[k+1];if(nx&&nx.kind!=='ride'&&i.kind!=='ride'){const gy=Y(en(i)),gy2=Y(st(nx));const a=i.kind==='train'||i.kind==='flight'?tdEnd(i,1):i,b=nx.kind==='train'||nx.kind==='flight'?tdEnd(nx):nx;
-      if(gy2-gy>=20&&a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15)hop+=`<div class="dcg" style="top:${(gy+gy2)/2}px">${ic(d<2?'walk':'taxi',11,2.3)} ${d<2?`Walk · ${d.toFixed(1)} km · ${Math.round(d/4.5*60)} min`:`DiDi · ${Math.round(d)} km · ${Math.round(d/25*60+5)} min`}</div>`}}});
+      if(gy2-gy>=20&&a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15)hop+=`<div class="dcg" style="top:${(gy+gy2)/2}px">${ic(d<2?'walk':'taxi',11,2.3)} ${d<2?`Walk · ${d.toFixed(1)} km · ${Math.round(d/4.5*60)} min`:`DiDi · ${Math.round(d)} km · ${carMinK(d)} min`}</div>`}}});
   // the path: half-width per row of pixels, then smoothed so it swells and narrows softly
   const n=Math.ceil(H/3)+1,w=new Float32Array(n).fill(1.6);for(const [a,b] of box){for(let k=Math.max(0,Math.floor((a-10)/3));k<=Math.min(n-1,Math.ceil((b+10)/3));k++)w[k]=52}
   for(let p=0;p<3;p++){const B=Float32Array.from(w);for(let k=0;k<n;k++){let s2=0,c=0;for(let j=Math.max(0,k-4);j<=Math.min(n-1,k+4);j++){s2+=B[j];c++}w[k]=s2/c}}
@@ -228,7 +241,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     hero=`<div class="tdtk" style="--tk:${next.kind==='flight'?'#1D4ED8':'#EA580C'}">${tkCard({on:true,attrs:`data-item="${next.id}"`,fromName:A?A.name:next.title.split(' → ')[0],fromCode:next.from||'',fromTime:next.t,toName:B?B.name:next.title.split(' → ')[1]||'',toCode:next.to||'',toTime:eTime,icon:next.kind==='flight'?'plane':'train',midTop:esc((next.sub||'').split(' · ').slice(0,2).join(' · ')),dur,status:bk?ic('check',12,3)+' Booked · '+T.people.length+' tickets':ic('clock',12,2.4)+' Not booked yet',price:eachCost(next)?fmtN(eachCost(next)):'—'})}</div>
     <div class="tdacts">${A&&A.lat?`<a class="btn s" href="${gm(A)}" target="_blank" rel="noopener">${ic('nav',14)} To the ${next.kind==='flight'?'airport':'station'}</a>`:''}${next.link?`<a class="btn p" href="${esc(next.link)}" target="_blank" rel="noopener">${ic('ticket',14)} Show ticket</a>`:`<button class="btn p" data-act="tdone2" data-id="${next.id}">${ic('check',14,2.6)} Done</button>`}</div>`}
   else if(next){const k=prevStop&&next.lat&&prevStop!==next?km(prevStop,next)*1.3:0;const th=next.photos&&next.photos[0]||THUMB[wkT(next.title)];if(!next.photos||!next.photos[0])loadThumbs([wkT(next.title)]);
-    const ride=k?(k<2?{kind:'walk',b:'Walk from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`}:{kind:'ride',b:'DiDi from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)} · split by ${T.people.length}`}):null;
+    const ride=k?(k<2?{kind:'walk',b:'Walk from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`}:{kind:'ride',b:'DiDi from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${carMinK(k)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)} · split by ${T.people.length}`}):null;
     hero=`<div class="tdhero" data-item="${next.id}"><div class="hph" ${th?`style="background-image:url('${esc(th)}')"`:''}><span class="hk">${tdKb(next.kind,30)}</span>${eachCost(next)?`<span class="hpr">${fmtN(eachCost(next))} <small>each</small></span>`:''}</div>
     <div class="hb"><div class="hrow"><b>${esc(next.title)}</b>${next.sub?`<small>${esc(next.sub)}</small>`:''}</div>
     ${next.local?`<button class="zh" data-act="driver" data-id="${next.id}"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></button>`:''}

@@ -85,7 +85,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
 function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(!its.length)return `<div class="empty">${ic('cal',22)}<b>Day ${d} is empty</b>Add something with the + button, or drop an idea from No date yet.</div>`;
   let h='<div class="mins">',prev=null;
-  for(const i of its){const s=toMin(i.t);if(prev&&s!=null){const pe=toMin(prev.t)+(prev.dur||60);const gap=s-pe;let mv='';if(prev.lat&&i.lat){const k=km(prev,i)*1.3;mv=k<2?` · walk ${k.toFixed(1)} km ≈ ${Math.round(k/4.5*60)} min`:` · DiDi ${k.toFixed(1)} km ≈ ${Math.round(k/25*60+5)} min`}
+  for(const i of its){const s=toMin(i.t);if(prev&&s!=null){const pe=toMin(prev.t)+(prev.dur||60);const gap=s-pe;let mv='';if(prev.lat&&i.lat){const k=km(prev,i)*1.3;mv=k<2?` · walk ${k.toFixed(1)} km ≈ ${Math.round(k/4.5*60)} min`:` · DiDi ${k.toFixed(1)} km ≈ ${carMinK(k)} min`}
       h+=`<div class="mgap">${gap>0?durTxt(gap)+' free':gap<0?'<span class="dang">overlaps by '+durTxt(-gap)+'</span>':'back to back'}${mv}</div>`}
     const K=KIND[i.kind]||KIND.other;h+=`<div class="mrow2" data-hov="${i.id}"><span class="tm"><input type="time" value="${i.t||''}" data-mt="${i.id}" aria-label="Start time of ${esc(i.title)}"></span><span style="display:flex;align-items:center;gap:8px">${kc(i)}<small class="k">${durTxt(i.dur||60)}${i.t?(isMove(i)?(a=>` · ${i.kind==='flight'?'lands':'arrives'} ${a.dp?fmtDay(dayOfItem(i)+a.dp,{weekday:'short'})+' ':''}${a.t}`)(mvArr(i)):' · until '+toHHMM(toMin(i.t)+(i.dur||60))):''}</small></span><span style="text-align:right;font-weight:600">${eachCost(i)==null?'<span class="np">add price</span>':fmtN(eachCost(i))}</span></div>`;prev=i}
   return h+'</div>'}
@@ -142,11 +142,26 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   if(pill){if(UI._fp===undefined){UI._fp=k;return}if(UI._fp===k)return;UI._fp=k}else{if(UI._fd===k)return;UI._fd=k}
   // the camera frames the path you follow: the day's stops from its hotel to its hotel (on a travel day, the part in the city you arrive in),
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
-  const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}return own.length?own:R};
+  const c=cityOnDay(UI.day),pts=dayPathPts;
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
+  // a little room round the path: the pins stand up from their spot and carry a label, so the top edge needs more than the bottom
+  if(all.length>1){const la=all.map(p=>+p.lat),lo=all.map(p=>+p.lon),y0=Math.min(...la),y1=Math.max(...la),x0=Math.min(...lo),x1=Math.max(...lo),dy=Math.max(y1-y0,.004),dx=Math.max(x1-x0,.004);
+    all=all.concat([{lat:y1+dy*.12,lon:x0-dx*.05},{lat:y0-dy*.04,lon:x1+dx*.05}])}
   // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
   const wait=UI._fo!==UI.open?480:60;UI._fo=UI.open;
   setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}
+// the points of the path a day follows, for framing it: its stops from hotel to hotel (on a travel day, the part in the city you arrive in, from
+// the station or airport you get in at), and both stations of any day trip's train, so a day out of town (Dujiangyan, Wulong, Fenghuang) is seen whole
+function dayPathPts(d){const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);let own=R.filter(i=>i.city===(cc&&cc.id));
+  if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}
+  if(!own.length)own=R;if(typeof tdEnd==='function')for(const m of dayTrips(d))for(const e of [tdEnd(m),tdEnd(m,1)])if(e&&e.lat!=null)own.push({lat:+e.lat,lon:+e.lon});
+  return own}
+// the zoom at which the map starts drawing a day's path: street level for a day in town, further out for a day whose path runs out of town,
+// so its whole route shows once the map frames it (a path is never drawn at country scale)
+function dayPathZ(d){const P=dayPathPts(d);let z=10;
+  if(P.length>1&&MAP.el){const xs=P.map(p=>wxy(+p.lon,+p.lat)),dx=Math.max(...xs.map(p=>p[0]))-Math.min(...xs.map(p=>p[0])),dy=Math.max(...xs.map(p=>p[1]))-Math.min(...xs.map(p=>p[1])),r=MAP.el.getBoundingClientRect();
+    const zf=Math.log2(Math.min(Math.max(r.width*.6,200)/(dx*256||1e-9),Math.max(r.height*.4,150)/(dy*256||1e-9)));z=clamp(zf-1.2,6.5,10)}
+  return z}
 // work out a view with fn (which sets the camera), then glide there instead of jumping
 function camFit(fn){const a=[MAP.z,MAP.cx,MAP.cy],dm=drawMap;drawMap=()=>{};try{fn()}finally{drawMap=dm}const b=[MAP.z,MAP.cx,MAP.cy];[MAP.z,MAP.cx,MAP.cy]=a;
   if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<1e-7&&Math.abs(a[2]-b[2])<1e-7)return;camTo(...b)}
@@ -271,7 +286,9 @@ const dayMov=i=>!dayFixed(i)&&i.kind!=='food'&&i.lat!=null&&toMin(i.t)<17*60;  /
 function dayPath(L){let s=0;for(let k=1;k<L.length;k++)s+=km(L[k-1],L[k]);return s}
 function dayPerm(a){if(a.length<=1)return [a];const out=[];a.forEach((x,k)=>{for(const r of dayPerm(a.filter((_,j)=>j!==k)))out.push([x,...r])});return out}
 function dayOrder(d){const L=dayRun(d).filter(i=>i.lat!=null||dayFixed(i));const segs=[];let cur=[],prev=null;
-  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:i});cur=[];prev=i.lat!=null?i:prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
+  // a train or flight joins the path at its stations: the sights before it end at where it leaves, the ones after start where it arrives
+  const at=(i,end)=>{if(i.lat!=null)return i;if(i.kind==='train'||i.kind==='flight'){const s=tdEnd(i,end);return s&&s.lat!=null?s:null}return null};
+  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:at(i,0)});cur=[];prev=at(i,1)||prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
   let was=0,now=0;const plan=[];
   for(const g of segs){const ends=x=>[g.a,...x,g.b].filter(Boolean),c0=dayPath(ends(g.L));let best=g.L,bc=c0;
     if(g.L.length>=2&&g.L.length<=7)for(const p of dayPerm(g.L)){const c=dayPath(ends(p));if(c<bc-.05){bc=c;best=p}}
@@ -337,12 +354,15 @@ function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).
 function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH,Kkeep=DT.K;DT.K=null;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
   let main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride');if(d!=null&&!PL){const ex=hmEntries(d,main);main=main.map(i=>ex.back.get(i.id)||i).concat(ex.add)}const tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
+  // a ride planned between two stops (a bus or shuttle on a day trip) stands in the gap instead of the suggested walk, metro or DiDi, as in the phone list
+  const rides=its.filter(i=>i.kind==='ride'&&(!i.grp||isChosen(i))&&toMin(i.t)!=null),hopFor=(a,b)=>{const r=rides.filter(x=>st(x)>=st(a)&&st(x)<=st(b)).pop();
+    if(!r)return dtHop(a,b);const c=eachCost(r),t=r.title+(c?' · '+fmtN(c):'');return {ride:true,walk:false,icon:'taxi',name:r.title,min:r.dur||0,txt:t,ft:'',both:null}};
   let B0=8*60+30,B1=23*60;for(const i of tm){B0=Math.min(B0,Math.floor((st(i)-30)/60)*60+30);B1=Math.max(B1,Math.min(24*60,en(i)+60))}B0=Math.max(0,B0);DT.B0=B0;
   // the knots: every start and end on the day, spaced by time, then widened where a card or a ride needs room
   {const ts=[...new Set([B0,B1,...tm.map(st),...tm.map(i=>Math.min(en(i),24*60))])].filter(t=>t>=B0&&t<=B1).sort((a,b)=>a-b),W=ts.slice(1).map((t,j)=>(t-ts[j])/60*P),ix=t=>ts.indexOf(t);
     for(const i of tm){const a=ix(st(i)),b=ix(Math.min(en(i),24*60,B1));if(a<0||b<=a)continue;let c=0;for(let j=a;j<b;j++)c+=W[j];const need=(i.syn?DT.HW:DT.CW)+G;if(c<need)for(let j=a;j<b;j++)W[j]*=need/c}
     tm.forEach((i,k)=>{const n=tm[k+1];if(!n||st(n)<=en(i))return;if(tm.some(x=>x!==i&&x!==n&&st(x)<st(n)&&en(x)>en(i)))return;const a=ix(en(i));if(a<0||ts[a+1]!==st(n))return;
-      const hp=dtHop(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&hp.both?DT.GW:hp?104:96)});
+      const hp=hopFor(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&(hp.both||hp.ride)?DT.GW:hp?104:96)});
     if(!PL&&tm.length){const z=ix(Math.min(en(tm[tm.length-1]),24*60));if(z>=0&&z<W.length)W[z]=Math.max(W[z],150)}
     let x=0;DT.K=ts.map((t,j)=>{const k=[t,x];x+=W[j]||0;return k})}
   // stops that overlap share the card band, one lane each
@@ -365,11 +385,11 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
       ${cap?`<div class="dpcap" style="top:${top}px;width:${cap}px"><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div>`:''}
       ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
-    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
+    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=hopFor(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
     // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
     if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span>${PL?'':`<span class="dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="Walk, metro or DiDi">${esc(hp.name)}${ic('down',11,2.6)}</span>`}</button>`;return}
     if(!go&&!fr)return;
-    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.both?hopBothRows(hp.both).map(([n,t])=>`<span class="dpft dpalt">${ic(n,11,2.3)}${esc(t.replace(' each',''))}</span>`).join(''):hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>${hmB(d,t0,b-a)}`:''),
+    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL||hp.ride?`<span class="dpgo"${hp.ride?` title="${esc(hp.txt)}"`:''}>${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>${hp.ride?`<span class="dpft dpride">${esc(hp.txt)}</span>`:''}`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.both?hopBothRows(hp.both).map(([n,t])=>`<span class="dpft dpalt">${ic(n,11,2.3)}${esc(t.replace(' each',''))}</span>`).join(''):hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>${hmB(d,t0,b-a)}`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}${cap?' cap':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=Math.max(last?en(last):airEnd?0:9*60,airEnd?Math.ceil((airEnd+60)/5)*5:0);

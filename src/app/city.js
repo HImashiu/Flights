@@ -10,7 +10,7 @@ function dayStops(){const c=cityById(UI.cityView);if(!c)return[];const d=UI.day;
   const its=T.items.filter(i=>dayOfItem(i)===d&&i.lat&&i.kind!=='ride'&&i.kind!=='flight'&&i.kind!=='train'&&(!i.grp||isChosen(i))&&i.kind!=='stay').sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const stay=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i)&&i.lat);const out=stay?[stay,...its]:its;
   // arriving that day by train or plane: start from the station or airport
-  const arr=T.items.find(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
+  const arr=T.items.find(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
   if(arr){const P=STA.get(arr.to)||AP.get(arr.to);const t=toMin(arr.t)!=null?toHHMM(toMin(arr.t)+(arr.dur||0)):null;
     out.unshift({id:arr.id,title:P.name,lat:P.lat,lon:P.lon,kind:arr.kind,t,arrival:true})}
   return out}

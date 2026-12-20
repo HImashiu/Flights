@@ -2524,6 +2524,7 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .dpgap{overflow:hidden}
 .dpgap>span{max-width:calc(100% - 12px)}
 .dpgap .dpft{overflow:hidden;text-overflow:ellipsis}
+.dpgap .dpride{white-space:normal;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-width:100%}
 
 .tear{width:calc(28px*var(--pz,1));height:calc(28px*var(--pz,1));margin:calc(-36px*var(--pz,1)) 0 0 calc(-14px*var(--pz,1));transform-origin:50% calc(36px*var(--pz,1))}
 .tear i{font-size:max(10px,calc(12px*var(--pz,1)))}
@@ -2756,6 +2757,10 @@ const STATIONS=[
 ['HGE','Hangzhou East','Hangzhou','China',30.294,120.208],
 ['GLN','Guilin North','Guilin','China',25.332,110.296],
 ['ZJW','Zhangjiajie West','Zhangjiajie','China',29.171,110.457],
+['CQE','Chongqing East','Chongqing','China',29.487,106.669],
+['WLS','Wulong South','Wulong','China',29.304,107.762],
+['XPU','Xipu','Chengdu','China',30.7612,103.9687],
+['DJY','Dujiangyan','Dujiangyan','China',30.9593,103.6366],
 ['HKW','Hong Kong West Kowloon','Hong Kong','China',22.304,114.165],
 ['TYO','Tokyo','Tokyo','Japan',35.681,139.767],
 ['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],
@@ -3056,7 +3061,9 @@ function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities
 function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)}
 // the chosen stay of a city (with a spot of its own on the map when spot is set)
 function cityStay(c,spot){if(!c||c.travel||c.open)return null;return T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&(!spot||hasSpot(i)))||null}
-const dayMoves=d=>T.items.filter(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+const dayMoves=d=>T.items.filter(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+// the day trips' trains of day d (drawn on the day's map like any train, but no move between cities)
+const dayTrips=d=>T.items.filter(i=>i.trip&&(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
 // a train or flight that leaves before 04:00 on day d (the 01:55 flight home): you leave the hotel the evening before, so that night
 // is not booked (check out at midday, bags at reception, pick them up on the way out)
 const NIGHT_OUT=4*60;
@@ -3221,7 +3228,9 @@ const trainNights=c=>c&&!c.travel?c.nights-hotelNights(c)-(lastNightOut(c)?1:0):
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
   if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:hotelNights(c)*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
-const isMove=i=>i.kind==='train'||i.kind==='flight';
+// a day trip by train (trip: a train out of the city and back the same day, e.g. Chongqing → Wulong): it is no leg between cities,
+// so it never counts as getting to a city, never moves the hotel and costs like any other stop of the day
+const isMove=i=>(i.kind==='train'||i.kind==='flight')&&!i.trip;
 // A train or flight is filed under the city it leaves from (it is on that city's last day), but it is the way INTO
 // the city it goes to: Tokyo → Osaka is how you reach Osaka. So each move counts for the first city at or after
 // the one it is filed under whose name matches where it goes (its station or airport, else the end of its title).
@@ -3520,6 +3529,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const close=MAP.z>=10.6,legF=clamp((10.6-MAP.z)/1.2,0,1),pinF=clamp((MAP.z-9.4)/1.2,0,1);
   // in a city, pins grow with the zoom: about two thirds size with the whole city in view, full size at street level
   const PZ=MAP.pz=clamp(.62+.12*(MAP.z-11),.62,1);MAP.el.style.setProperty('--pz',PZ.toFixed(3));
+  // the chosen day's path shows from the zoom that frames it (street level for a day in town, further out for a day trip out of town)
+  const dayOn=!!(LAYERS.places&&UI.day&&MAP.z>=(typeof dayPathZ==='function'?dayPathZ(UI.day):10));
   // drawings
   if(LAYERS.drawings)for(const d of T.drawings){
     if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
@@ -3594,7 +3605,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
       html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><b>Bogotá</b><i>${day}</i>${bogOn?'':`<span class="bdir" style="rotate:${(Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI).toFixed(0)}deg">${ic('chev',12,2.8)}</span>`}</span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
-  if(legF<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${legF.toFixed(2)}">`+svg.slice(s0)+'</g>';
+  // with a day's path on the map, the lines between cities step back behind it
+  const lf=dayOn&&!close?legF*.3:legF;if(lf<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${lf.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
@@ -3602,7 +3614,9 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   // a badge that belongs on the route may sit on the route's own line (marked .rt), never on a pin or a label
   const freeOn=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>!b.rt&&hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
-  const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
+  const dayC=dayOn?cityOnDay(UI.day):null;const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;
+    // with the day's path on the map, its own city's station steps aside: the day's stops and hotel stand for it
+    if(dayC&&c.id===dayC.id)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
   for(const g of groups)placed.push([g.x-9.5*MS,g.y-9.5*MS,g.x+9.5*MS,g.y+9.5*MS]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
@@ -3631,10 +3645,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   for(const rb of RBS)html+=rb.h;
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();let quiet=false;
-  if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
+  if(dayOn){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=dayRoute(UI.day),NUM=[];
     // a train or flight that day: its stations join the path, and the leg between them is drawn as on the trip map (the plane or train riding its line)
-    for(const m of dayMoves(UI.day)){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
+    for(const m of [...dayMoves(UI.day),...dayTrips(UI.day)]){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
       let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
       ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city})}
     // a walk counts as one stop: its first landmark carries the number, the others are points on its route
@@ -3649,7 +3663,15 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k];
       // the ride itself, or a jump between cities with no ride on it (drawn by the trip map): no street route
-      if(a.mv&&b.mv&&a.mv===b.mv||km(a,b)>80){const mv=a.mv&&a.mv===b.mv;HW.push(false);HM.push({mode:mv?'move':'far',mv:a.mv});HPC.push(null);HKM.push(km(a,b));
+      // a long hop between two stops with no train of its own on it (a ride that takes the train, as to Fenghuang): along the railway when one runs
+      // that way, with the ride to and from the line along the streets; failing that a dashed line, so the day's path never breaks
+      if(km(a,b)>80&&!(a.mv&&b.mv&&a.mv===b.mv)){const rr=railRoute(a,b);let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
+        HW.push(false);HPC.push(null);
+        if(rr&&rr.length>3&&rl<1.6*km(a,b)+30){const s0={lon:rr[1][0],lat:rr[1][1]},s1={lon:rr[rr.length-2][0],lat:rr[rr.length-2][1]};
+          const leg=(p,q)=>{const r=km(p,q)>.8?hopRoute({lon:+p.lon,lat:+p.lat},{lon:+q.lon,lat:+q.lat},'car'):null;return r?r.pts.map(x=>scr(x[0],x[1])):[scr(+p.lon,+p.lat),scr(+q.lon,+q.lat)]};
+          const parts=[leg(a,s0),rr.slice(1,-1).map(q=>scr(q[0],q[1])),leg(s1,b)];HM.push({mode:'rail',parts});HKM.push(rl);HOP.push(parts.flat());continue}
+        HM.push({mode:'far'});HKM.push(km(a,b));HOP.push([P[k-1],P[k]]);continue}
+      if(a.mv&&b.mv&&a.mv===b.mv){const mv=true;HW.push(false);HM.push({mode:mv?'move':'far',mv:a.mv});HPC.push(null);HKM.push(km(a,b));
         // a train runs along the high-speed track (rail.json) out of the city, not straight across it; a track far longer than the trip (a line missing from the data) is not used
         const rr=mv&&a.mv.kind==='train'?railRoute(a,b):null;let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
         HOP.push(rr&&rl<1.6*km(a,b)+30?rr.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);continue}
@@ -3658,7 +3680,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
           return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
         HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
       const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
-    for(const [qi,Q] of HOP.entries()){if(HM[qi].mode==='move'||HM[qi].mode==='far')continue;for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}}
+    for(const [qi,Q] of HOP.entries()){if(['move','far','rail'].includes(HM[qi].mode))continue;for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}}
     quiet=P.length>1;
     if(P.length>1){
       // drawn the way a transit map draws a route: a ride is a solid band in its line's colour on a white edge with a soft shadow;
@@ -3668,7 +3690,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const dots=(d,col)=>`<path class="rdots" d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${RC}/><path class="rdots" d="${d}" stroke="${col}" stroke-width="4.6" stroke-dasharray="0 9" ${RC}/>`;
       const band=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="4.4" ${RC}/>`;
       const WALKC='#5B6B7F',WALKR='#16A34A';
-      for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far')continue;if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
+      for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far'){rs+=`<path d="${pathD(HOP[k-1])}" stroke="#fff" stroke-width="7" ${RC} opacity=".8"/><path d="${pathD(HOP[k-1])}" stroke="${dc.color}" stroke-width="3.6" stroke-dasharray="7 8" ${RC}/>`;continue}
+        if(HM[k-1].mode==='rail'){const [p0,p1,p2]=HM[k-1].parts;rs+=band(pathD(p0),dc.color)+vehicleLine(pathD(p1),'train',TRAINC,plen(p1),LW,false,'R'+UI.day+'-'+k)+band(pathD(p2),dc.color);continue}if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
         if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
         // a leg inside a walk is the walk itself: a wide soft band along the streets, the way a trail is marked
         if(inW(k)){const d=pathD(HOP[k-1]);rs+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${WALKR}" stroke-width="7" stroke-opacity=".85" ${RC}/>`;continue}
@@ -3690,8 +3713,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       for(const pcs of HPC)if(pcs){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
-        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
+      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far','rail'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
+        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):carMinK(kk);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
       const rk=UI.day+':'+ds.map(i=>i.id+(i.go||'')).join(),now=performance.now();if(MAP.rk!==rk){MAP.rk=rk;MAP.rt0=now}
@@ -3795,7 +3818,7 @@ async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0
 async function routeLeg(a,b,mode){const pad=Math.max(.004,Math.abs(a.lon-b.lon)*.25,Math.abs(a.lat-b.lat)*.25),box=[Math.min(a.lon,b.lon)-pad,Math.min(a.lat,b.lat)-pad,Math.max(a.lon,b.lon)+pad,Math.max(a.lat,b.lat)+pad];
   // a car's end may sit off the road graph (a terminal, a canyon walk): it may be farther from the nearest road than a walk's
   const d=km(a,b),lim=mode==='car'?d>10?1500:1000:600;
-  for(const z of mode==='foot'?[14,13]:d<4?[14,13,12]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat],lim);if(r)return r}return null}
+  for(const z of mode==='foot'?[14,13]:d<4?[14,13,12]:[13,12,11,10]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat],z<=11?2500:lim);if(r)return r}return null}
 let TURL=null;const TILEC=new Map();
 async function roadTiles(x0,y0,x1,y1,z){if(!TURL)TURL=fetch(OFM+'/planet').then(r=>r.json()).then(j=>j.tiles[0]);const url=await TURL;
   const n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=l=>Math.floor(merc(l)*n),X0=tx(x0),X1=tx(x1),Y0=ty(y1),Y1=ty(y0);if((X1-X0+1)*(Y1-Y0+1)>36)return null;
@@ -3848,9 +3871,9 @@ function roadGraph(mode,fs){
   const comp=new Int32Array(nodes.length).fill(-1),size=[];for(let s0=0;s0<nodes.length;s0++){if(comp[s0]>=0)continue;const c=size.length;let q=[s0],n=0;comp[s0]=c;
     while(q.length){const i=q.pop();n++;const e=adj[i];for(let k=0;k<e.length;k+=2)if(comp[e[k]]<0){comp[e[k]]=c;q.push(e[k])}}size.push(n)}
   return {nodes,adj,comp,size}}
-function routeOn(G,a,b,lim){lim=lim||600;const {nodes,adj}=G,n=nodes.length;if(!n)return null;
+function routeOn(G,a,b,snap=600){const {nodes,adj}=G,n=nodes.length;if(!n)return null;
   const big=Math.max(...G.size)*.3,near=(p,c)=>{let bi=-1,bd=1e9;for(let i=0;i<n;i++){if(G.size[G.comp[i]]<big||c!=null&&G.comp[i]!==c)continue;const d=gdist(p,nodes[i]);if(d<bd){bd=d;bi=i}}return [bi,bd]};
-  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>lim||dt>lim)return null;
+  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>snap||dt>snap)return null;
   const g=new Float64Array(n).fill(Infinity),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),H=[];g[s]=0;
   const push=(f,i)=>{H.push([f,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
   const pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a2=2*c+1,b2=a2+1;let m=c;if(a2<H.length&&H[a2][0]<H[m][0])m=a2;if(b2<H.length&&H[b2][0]<H[m][0])m=b2;if(m===c)break;[H[m],H[c]]=[H[c],H[m]];c=m}}return top};
@@ -4237,7 +4260,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='a609dfef9992';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='653117f3296d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4393,7 +4416,7 @@ function foodRows(){let h='';const n=tripDays(),dd=c=>{const o=[];for(let d=1;d<
   return h}
 function sheetKind(){let h=wholeTripRow();const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
-  const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl),i=>isMove(i)&&i.kind!=='flight'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
+  const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl)+T.items.filter(i=>i.trip&&i.kind==='train'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0),i=>i.kind==='train'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
   for(const [n,icn,fixed,f] of groups){const its=T.items.filter(f);const tot=fixed!=null?fixed:its.filter(i=>inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);const k='k:'+n;
     h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():(()=>{const on=its.filter(inPlan).length,off=its.length-on;return on+' in the itinerary'+(off?' · '+off+' idea'+(off===1?'':'s')+' not counted':'')})())+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
       bar:(()=>{const kb=(T.kindBudget||{})[n];return kb?`<span data-act="setkb" data-k="${n}" style="cursor:pointer">${tbar(tot/kb*100,fmtK(kb),tot>kb)}</span>`:`<span class="tbcol nobud" data-act="setkb" data-k="${n}" title="Set a budget for ${n}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`})()});
@@ -5818,7 +5841,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
 function minutesView(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   if(!its.length)return `<div class="empty">${ic('cal',22)}<b>Day ${d} is empty</b>Add something with the + button, or drop an idea from No date yet.</div>`;
   let h='<div class="mins">',prev=null;
-  for(const i of its){const s=toMin(i.t);if(prev&&s!=null){const pe=toMin(prev.t)+(prev.dur||60);const gap=s-pe;let mv='';if(prev.lat&&i.lat){const k=km(prev,i)*1.3;mv=k<2?` · walk ${k.toFixed(1)} km ≈ ${Math.round(k/4.5*60)} min`:` · DiDi ${k.toFixed(1)} km ≈ ${Math.round(k/25*60+5)} min`}
+  for(const i of its){const s=toMin(i.t);if(prev&&s!=null){const pe=toMin(prev.t)+(prev.dur||60);const gap=s-pe;let mv='';if(prev.lat&&i.lat){const k=km(prev,i)*1.3;mv=k<2?` · walk ${k.toFixed(1)} km ≈ ${Math.round(k/4.5*60)} min`:` · DiDi ${k.toFixed(1)} km ≈ ${carMinK(k)} min`}
       h+=`<div class="mgap">${gap>0?durTxt(gap)+' free':gap<0?'<span class="dang">overlaps by '+durTxt(-gap)+'</span>':'back to back'}${mv}</div>`}
     const K=KIND[i.kind]||KIND.other;h+=`<div class="mrow2" data-hov="${i.id}"><span class="tm"><input type="time" value="${i.t||''}" data-mt="${i.id}" aria-label="Start time of ${esc(i.title)}"></span><span style="display:flex;align-items:center;gap:8px">${kc(i)}<small class="k">${durTxt(i.dur||60)}${i.t?(isMove(i)?(a=>` · ${i.kind==='flight'?'lands':'arrives'} ${a.dp?fmtDay(dayOfItem(i)+a.dp,{weekday:'short'})+' ':''}${a.t}`)(mvArr(i)):' · until '+toHHMM(toMin(i.t)+(i.dur||60))):''}</small></span><span style="text-align:right;font-weight:600">${eachCost(i)==null?'<span class="np">add price</span>':fmtN(eachCost(i))}</span></div>`;prev=i}
   return h+'</div>'}
@@ -5875,11 +5898,26 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   if(pill){if(UI._fp===undefined){UI._fp=k;return}if(UI._fp===k)return;UI._fp=k}else{if(UI._fd===k)return;UI._fd=k}
   // the camera frames the path you follow: the day's stops from its hotel to its hotel (on a travel day, the part in the city you arrive in),
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
-  const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}return own.length?own:R};
+  const c=cityOnDay(UI.day),pts=dayPathPts;
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
+  // a little room round the path: the pins stand up from their spot and carry a label, so the top edge needs more than the bottom
+  if(all.length>1){const la=all.map(p=>+p.lat),lo=all.map(p=>+p.lon),y0=Math.min(...la),y1=Math.max(...la),x0=Math.min(...lo),x1=Math.max(...lo),dy=Math.max(y1-y0,.004),dx=Math.max(x1-x0,.004);
+    all=all.concat([{lat:y1+dy*.12,lon:x0-dx*.05},{lat:y0-dy*.04,lon:x1+dx*.05}])}
   // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
   const wait=UI._fo!==UI.open?480:60;UI._fo=UI.open;
   setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}
+// the points of the path a day follows, for framing it: its stops from hotel to hotel (on a travel day, the part in the city you arrive in, from
+// the station or airport you get in at), and both stations of any day trip's train, so a day out of town (Dujiangyan, Wulong, Fenghuang) is seen whole
+function dayPathPts(d){const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);let own=R.filter(i=>i.city===(cc&&cc.id));
+  if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}
+  if(!own.length)own=R;if(typeof tdEnd==='function')for(const m of dayTrips(d))for(const e of [tdEnd(m),tdEnd(m,1)])if(e&&e.lat!=null)own.push({lat:+e.lat,lon:+e.lon});
+  return own}
+// the zoom at which the map starts drawing a day's path: street level for a day in town, further out for a day whose path runs out of town,
+// so its whole route shows once the map frames it (a path is never drawn at country scale)
+function dayPathZ(d){const P=dayPathPts(d);let z=10;
+  if(P.length>1&&MAP.el){const xs=P.map(p=>wxy(+p.lon,+p.lat)),dx=Math.max(...xs.map(p=>p[0]))-Math.min(...xs.map(p=>p[0])),dy=Math.max(...xs.map(p=>p[1]))-Math.min(...xs.map(p=>p[1])),r=MAP.el.getBoundingClientRect();
+    const zf=Math.log2(Math.min(Math.max(r.width*.6,200)/(dx*256||1e-9),Math.max(r.height*.4,150)/(dy*256||1e-9)));z=clamp(zf-1.2,6.5,10)}
+  return z}
 // work out a view with fn (which sets the camera), then glide there instead of jumping
 function camFit(fn){const a=[MAP.z,MAP.cx,MAP.cy],dm=drawMap;drawMap=()=>{};try{fn()}finally{drawMap=dm}const b=[MAP.z,MAP.cx,MAP.cy];[MAP.z,MAP.cx,MAP.cy]=a;
   if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<1e-7&&Math.abs(a[2]-b[2])<1e-7)return;camTo(...b)}
@@ -6004,7 +6042,9 @@ const dayMov=i=>!dayFixed(i)&&i.kind!=='food'&&i.lat!=null&&toMin(i.t)<17*60;  /
 function dayPath(L){let s=0;for(let k=1;k<L.length;k++)s+=km(L[k-1],L[k]);return s}
 function dayPerm(a){if(a.length<=1)return [a];const out=[];a.forEach((x,k)=>{for(const r of dayPerm(a.filter((_,j)=>j!==k)))out.push([x,...r])});return out}
 function dayOrder(d){const L=dayRun(d).filter(i=>i.lat!=null||dayFixed(i));const segs=[];let cur=[],prev=null;
-  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:i});cur=[];prev=i.lat!=null?i:prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
+  // a train or flight joins the path at its stations: the sights before it end at where it leaves, the ones after start where it arrives
+  const at=(i,end)=>{if(i.lat!=null)return i;if(i.kind==='train'||i.kind==='flight'){const s=tdEnd(i,end);return s&&s.lat!=null?s:null}return null};
+  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:at(i,0)});cur=[];prev=at(i,1)||prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
   let was=0,now=0;const plan=[];
   for(const g of segs){const ends=x=>[g.a,...x,g.b].filter(Boolean),c0=dayPath(ends(g.L));let best=g.L,bc=c0;
     if(g.L.length>=2&&g.L.length<=7)for(const p of dayPerm(g.L)){const c=dayPath(ends(p));if(c<bc-.05){bc=c;best=p}}
@@ -6070,12 +6110,15 @@ function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).
 function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH,Kkeep=DT.K;DT.K=null;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
   let main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride');if(d!=null&&!PL){const ex=hmEntries(d,main);main=main.map(i=>ex.back.get(i.id)||i).concat(ex.add)}const tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
+  // a ride planned between two stops (a bus or shuttle on a day trip) stands in the gap instead of the suggested walk, metro or DiDi, as in the phone list
+  const rides=its.filter(i=>i.kind==='ride'&&(!i.grp||isChosen(i))&&toMin(i.t)!=null),hopFor=(a,b)=>{const r=rides.filter(x=>st(x)>=st(a)&&st(x)<=st(b)).pop();
+    if(!r)return dtHop(a,b);const c=eachCost(r),t=r.title+(c?' · '+fmtN(c):'');return {ride:true,walk:false,icon:'taxi',name:r.title,min:r.dur||0,txt:t,ft:'',both:null}};
   let B0=8*60+30,B1=23*60;for(const i of tm){B0=Math.min(B0,Math.floor((st(i)-30)/60)*60+30);B1=Math.max(B1,Math.min(24*60,en(i)+60))}B0=Math.max(0,B0);DT.B0=B0;
   // the knots: every start and end on the day, spaced by time, then widened where a card or a ride needs room
   {const ts=[...new Set([B0,B1,...tm.map(st),...tm.map(i=>Math.min(en(i),24*60))])].filter(t=>t>=B0&&t<=B1).sort((a,b)=>a-b),W=ts.slice(1).map((t,j)=>(t-ts[j])/60*P),ix=t=>ts.indexOf(t);
     for(const i of tm){const a=ix(st(i)),b=ix(Math.min(en(i),24*60,B1));if(a<0||b<=a)continue;let c=0;for(let j=a;j<b;j++)c+=W[j];const need=(i.syn?DT.HW:DT.CW)+G;if(c<need)for(let j=a;j<b;j++)W[j]*=need/c}
     tm.forEach((i,k)=>{const n=tm[k+1];if(!n||st(n)<=en(i))return;if(tm.some(x=>x!==i&&x!==n&&st(x)<st(n)&&en(x)>en(i)))return;const a=ix(en(i));if(a<0||ts[a+1]!==st(n))return;
-      const hp=dtHop(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&hp.both?DT.GW:hp?104:96)});
+      const hp=hopFor(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&(hp.both||hp.ride)?DT.GW:hp?104:96)});
     if(!PL&&tm.length){const z=ix(Math.min(en(tm[tm.length-1]),24*60));if(z>=0&&z<W.length)W[z]=Math.max(W[z],150)}
     let x=0;DT.K=ts.map((t,j)=>{const k=[t,x];x+=W[j]||0;return k})}
   // stops that overlap share the card band, one lane each
@@ -6098,11 +6141,11 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
       ${cap?`<div class="dpcap" style="top:${top}px;width:${cap}px"><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div>`:''}
       ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
-    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
+    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=hopFor(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
     // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
     if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span>${PL?'':`<span class="dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="Walk, metro or DiDi">${esc(hp.name)}${ic('down',11,2.6)}</span>`}</button>`;return}
     if(!go&&!fr)return;
-    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL?`<span class="dpgo">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.both?hopBothRows(hp.both).map(([n,t])=>`<span class="dpft dpalt">${ic(n,11,2.3)}${esc(t.replace(' each',''))}</span>`).join(''):hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>${hmB(d,t0,b-a)}`:''),
+    const t0=toHHMM(Math.ceil((en(i)+(hp?hp.min:0))/5)*5),inner=(go?(PL||hp.ride?`<span class="dpgo"${hp.ride?` title="${esc(hp.txt)}"`:''}>${ic(hp.icon,13,2.3)}<span>${hp.min} min</span></span>${hp.ride?`<span class="dpft dpride">${esc(hp.txt)}</span>`:''}`:`<span class="dpgo dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="${esc(hp.txt)} · walk, metro or DiDi">${ic(hp.icon,13,2.3)}<span>${hp.min} min</span>${ic('down',11,2.6)}</span>${hp.both?hopBothRows(hp.both).map(([n,t])=>`<span class="dpft dpalt">${ic(n,11,2.3)}${esc(t.replace(' each',''))}</span>`).join(''):hp.ft?`<span class="dpft">${hp.ft}</span>`:''}`):'')+(fr?`<span class="dpfr">${durTxt(free)} free${ic('plus',11,2.6)}</span>${hmB(d,t0,b-a)}`:''),
       at=`data-a="${i.id}" data-b="${n.id}" style="left:${a}px;width:${b-a}px"`,cls=`dpgap${b-a<104?' st':''}${cap?' cap':''}`;
     h+=fr?`<button class="${cls}" data-act="dpadd" data-d="${d}" data-t="${t0}" ${at} title="${esc((hp?hp.txt+' · ':'')+'Add something at '+t0)}">${inner}</button>`:`<span class="${cls}" ${at} title="${esc(hp.txt)}">${inner}</span>`});
   const last=tm[tm.length-1],le=Math.max(last?en(last):airEnd?0:9*60,airEnd?Math.ceil((airEnd+60)/5)*5:0);
@@ -7192,7 +7235,7 @@ function trainFit(co,force){if(!MAP.el||typeof fitFree!=='function'||(!force&&tr
 
 // ===== views.js =====
 // ---------- item editor (opens on any item, anywhere) ----------
-function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
+function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&!fi.trip&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
   if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
   ecFit(y);
@@ -7204,7 +7247,20 @@ function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||inner
   if(c.style.maxHeight!==room+'px')c.style.maxHeight=room+'px';const h=Math.min(c.scrollHeight,room),t=clamp(y!=null?y:parseFloat(c.style.top)||tb,tb,innerHeight-h-10)+'px';if(c.style.top!==t)c.style.top=t}
 if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
-function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
+// the room the map has beside the open card and above the itinerary: the widest gap left or right of the card
+function mapGap(){const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
+  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
+  let x0=L,x1=R;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;if(cl-L>R-cr)x1=cl-20;else x0=cr+20}
+  return {r,x0,x1,y0:40,y1:r.height-sh-30}}
+// an entry with no spot of its own (a train, a metro ride, a walk): the map shows the way it takes. A walk shows its landmarks, a train its two
+// stations, anything else the whole path of its day, so tapping a ride in the itinerary never leaves the map out at the city
+function showWay(i){let pts=[];if(i.kind==='walk'&&typeof walkKids==='function')pts=walkKids(i).filter(x=>x.lat!=null).map(x=>({lat:+x.lat,lon:+x.lon}));
+  if(!pts.length&&(i.kind==='train'||i.kind==='flight')&&typeof tdEnd==='function'){for(const e of [tdEnd(i),tdEnd(i,1)])if(e&&e.lat!=null)pts.push({lat:+e.lat,lon:+e.lon});if(pts.length<2)pts=[]}
+  const d=dayOfItem(i);if(!pts.length&&d!=null&&typeof dayPathPts==='function')pts=dayPathPts(d);if(!pts.length)return false;
+  const g=mapGap(),xs=pts.map(p=>wxy(p.lon,p.lat)),X0=Math.min(...xs.map(p=>p[0])),X1=Math.max(...xs.map(p=>p[0])),Y0=Math.min(...xs.map(p=>p[1])),Y1=Math.max(...xs.map(p=>p[1]));
+  const W2=clamp(Math.min(Math.max(g.x1-g.x0-40,160)/Math.max(X1-X0,1e-7),Math.max(g.y1-g.y0-40,120)/Math.max(Y1-Y0,1e-7)),600,256*Math.pow(2,pts.length>1?16:14));
+  camTo(Math.log2(W2/256),(X0+X1)/2-((g.x0+g.x1)/2-g.r.width/2)/W2,(Y0+Y1)/2-((g.y0+g.y1)/2-g.r.height/2)/W2);return true}
+function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;if(i.lat==null&&showWay(i))return;let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
   if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
   const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
@@ -7348,7 +7404,7 @@ function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFul
 function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.bg};color:${K.fg}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
 function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15||k>90)return '';
   return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
-   :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
+   :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${carMinK(k)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
 function tdEnd(i,end){const M=i.kind==='flight'?AP:STA;const c=M.get(end?i.to:i.from);return c||null}
 // the day as a calendar: an hour axis, each thing a tinted block as long as it lasts, on a soft grey path that swells around it
 function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(i=>!i.t);if(!tm.length&&!untimed.length)return '';
@@ -7362,7 +7418,7 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
     const sub=[i.t+(i.dur?'–'+toHHMM(en(i)%1440):''),i.local,i.sub].filter(Boolean).join(' · ');
     bl+=`<div class="dcb${hh<44?' s':''}${i.done?' done':''}${i===next?' now':''}" style="top:${y}px;height:${hh}px;left:calc(${ln/nl*100}% + 2px);width:calc(${100/nl}% - 4px);background:${bg};color:${fg}" data-item="${i.id}"><div class="dct">${ic(K.icon,13,2.2)}<b>${esc(i.title)}</b>${eachCost(i)?`<em>${fmtN(eachCost(i))}</em>`:''}</div>${hh>=44?`<small>${esc(sub)}</small>`:''}</div>`;
     const nx=tm[k+1];if(nx&&nx.kind!=='ride'&&i.kind!=='ride'){const gy=Y(en(i)),gy2=Y(st(nx));const a=i.kind==='train'||i.kind==='flight'?tdEnd(i,1):i,b=nx.kind==='train'||nx.kind==='flight'?tdEnd(nx):nx;
-      if(gy2-gy>=20&&a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15)hop+=`<div class="dcg" style="top:${(gy+gy2)/2}px">${ic(d<2?'walk':'taxi',11,2.3)} ${d<2?`Walk · ${d.toFixed(1)} km · ${Math.round(d/4.5*60)} min`:`DiDi · ${Math.round(d)} km · ${Math.round(d/25*60+5)} min`}</div>`}}});
+      if(gy2-gy>=20&&a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15)hop+=`<div class="dcg" style="top:${(gy+gy2)/2}px">${ic(d<2?'walk':'taxi',11,2.3)} ${d<2?`Walk · ${d.toFixed(1)} km · ${Math.round(d/4.5*60)} min`:`DiDi · ${Math.round(d)} km · ${carMinK(d)} min`}</div>`}}});
   // the path: half-width per row of pixels, then smoothed so it swells and narrows softly
   const n=Math.ceil(H/3)+1,w=new Float32Array(n).fill(1.6);for(const [a,b] of box){for(let k=Math.max(0,Math.floor((a-10)/3));k<=Math.min(n-1,Math.ceil((b+10)/3));k++)w[k]=52}
   for(let p=0;p<3;p++){const B=Float32Array.from(w);for(let k=0;k<n;k++){let s2=0,c=0;for(let j=Math.max(0,k-4);j<=Math.min(n-1,k+4);j++){s2+=B[j];c++}w[k]=s2/c}}
@@ -7421,7 +7477,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
     hero=`<div class="tdtk" style="--tk:${next.kind==='flight'?'#1D4ED8':'#EA580C'}">${tkCard({on:true,attrs:`data-item="${next.id}"`,fromName:A?A.name:next.title.split(' → ')[0],fromCode:next.from||'',fromTime:next.t,toName:B?B.name:next.title.split(' → ')[1]||'',toCode:next.to||'',toTime:eTime,icon:next.kind==='flight'?'plane':'train',midTop:esc((next.sub||'').split(' · ').slice(0,2).join(' · ')),dur,status:bk?ic('check',12,3)+' Booked · '+T.people.length+' tickets':ic('clock',12,2.4)+' Not booked yet',price:eachCost(next)?fmtN(eachCost(next)):'—'})}</div>
     <div class="tdacts">${A&&A.lat?`<a class="btn s" href="${gm(A)}" target="_blank" rel="noopener">${ic('nav',14)} To the ${next.kind==='flight'?'airport':'station'}</a>`:''}${next.link?`<a class="btn p" href="${esc(next.link)}" target="_blank" rel="noopener">${ic('ticket',14)} Show ticket</a>`:`<button class="btn p" data-act="tdone2" data-id="${next.id}">${ic('check',14,2.6)} Done</button>`}</div>`}
   else if(next){const k=prevStop&&next.lat&&prevStop!==next?km(prevStop,next)*1.3:0;const th=next.photos&&next.photos[0]||THUMB[wkT(next.title)];if(!next.photos||!next.photos[0])loadThumbs([wkT(next.title)]);
-    const ride=k?(k<2?{kind:'walk',b:'Walk from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`}:{kind:'ride',b:'DiDi from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/25*60+5)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)} · split by ${T.people.length}`}):null;
+    const ride=k?(k<2?{kind:'walk',b:'Walk from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min`}:{kind:'ride',b:'DiDi from '+(prevStop===stay?'the hotel':esc(prevStop.title)),s:`${k.toFixed(1)} km · ${carMinK(k)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)} · split by ${T.people.length}`}):null;
     hero=`<div class="tdhero" data-item="${next.id}"><div class="hph" ${th?`style="background-image:url('${esc(th)}')"`:''}><span class="hk">${tdKb(next.kind,30)}</span>${eachCost(next)?`<span class="hpr">${fmtN(eachCost(next))} <small>each</small></span>`:''}</div>
     <div class="hb"><div class="hrow"><b>${esc(next.title)}</b>${next.sub?`<small>${esc(next.sub)}</small>`:''}</div>
     ${next.local?`<button class="zh" data-act="driver" data-id="${next.id}"><span>${esc(next.local)}</span><small>Show this<br>to the driver</small></button>`:''}
@@ -8622,9 +8678,10 @@ function mxDir(N,r){const L=N.lines[r.line],a=r.stops[0],b=r.stops[1];
   return {st:r.stops[r.stops.length-1]}}
 
 // how the group gets from one stop to the next: what someone chose (the next stop's `go`: walk, metro or didi), else a suggestion:
-// on foot under about 2 km, the metro when one runs between them, else DiDi (a taxi in Japan). Used by the plan, the map and this tab.
+// a car runs about 25 km/h in town and 60 km/h past the first 15 km (expressways out of town). On foot under about 2 km, the metro when one runs between them, else DiDi (a taxi in Japan). Used by the plan, the map and this tab.
 const HOPC=new Map();
-function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*1.3,walkMin=Math.max(1,Math.round(k/4.5*60)),carMin=Math.round(k/25*60+5);
+const carMinK=k=>Math.round((k<=15?k/25:.6+(k-15)/60)*60+5);
+function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*1.3,walkMin=Math.max(1,Math.round(k/4.5*60)),carMin=carMinK(k);
   let R=null;if(c&&k>=1.2){if(!MX)mxLoad();else{const key=c.id+':'+a.lat.toFixed(5)+','+a.lon.toFixed(5)+'>'+b.lat.toFixed(5)+','+b.lon.toFixed(5);
     R=HOPC.get(key);if(R===undefined){R=mxRoute(a,b,c);if(!R||R.none)R=null;HOPC.set(key,R)}}}
   const auto=k<2?'walk':R?'metro':'didi',want=b.go||auto,mode=want==='metro'&&!R?(k<2?'walk':'didi'):want;
@@ -8768,7 +8825,7 @@ function dayStops(){const c=cityById(UI.cityView);if(!c)return[];const d=UI.day;
   const its=T.items.filter(i=>dayOfItem(i)===d&&i.lat&&i.kind!=='ride'&&i.kind!=='flight'&&i.kind!=='train'&&(!i.grp||isChosen(i))&&i.kind!=='stay').sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const stay=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i)&&i.lat);const out=stay?[stay,...its]:its;
   // arriving that day by train or plane: start from the station or airport
-  const arr=T.items.find(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
+  const arr=T.items.find(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
   if(arr){const P=STA.get(arr.to)||AP.get(arr.to);const t=toMin(arr.t)!=null?toHHMM(toMin(arr.t)+(arr.dur||0)):null;
     out.unshift({id:arr.id,title:P.name,lat:P.lat,lon:P.lon,kind:arr.kind,t,arrival:true})}
   return out}
