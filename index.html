@@ -4229,7 +4229,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='e69bebc1b953';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='ea4f05ea0434';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5110,7 +5110,16 @@ Object.assign(ACT,{pdf:()=>{itinPdfExport()}});
 if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;try{METRO=await (await fetch('data/metro.json')).json();if(!MX)mxLoad();for(let k=0;k<50&&!MX;k++)await new Promise(r=>setTimeout(r,200));await pdfRoutes(120000)}finally{METRO=keep}
   const simp=(P,e)=>{if(P.length<3)return P;let mi=0,md=0;const [a,b]=[P[0],P[P.length-1]];for(let i=1;i<P.length-1;i++){const p=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-9,d=Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L;if(d>md){md=d;mi=i}}return md>e?[...simp(P.slice(0,mi+1),e).slice(0,-1),...simp(P.slice(mi),e)]:[a,b]};
   const out={};ROUTES.forEach((v,k)=>{if(v&&v.pts)out[k]=simp(v.pts,.00003).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])});
-  const pre=document.createElement('pre');pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:8px monospace;white-space:pre-wrap;word-break:break-all;overflow:auto;margin:0';pre.textContent='ROUTES'+JSON.stringify(out)+'END';document.body.appendChild(pre);document.title='routes '+Object.keys(out).length},6000);
+  const pre=document.createElement('pre');pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:8px monospace;white-space:pre-wrap;word-break:break-all;overflow:auto;margin:0';pre.textContent='ROUTES'+JSON.stringify(out)+'END';document.body.appendChild(pre);document.title='routes '+Object.keys(out).length;
+  // pixel copy: the same paths as coloured squares, for a lossless screenshot
+  const seen=new Set(),lines=[];for(const k in out){const m=k.match(/^(\w+):(.+)>(.+)$/);const rk=m[1]+':'+m[3]+'>'+m[2];if(seen.has(rk)&&JSON.stringify(out[rk].slice().reverse())===JSON.stringify(out[k])){lines.push('R'+k);continue}seen.add(k);let px=0,py=0;lines.push(k+'|'+out[k].map(([x,y])=>{const X=Math.round(x*1e5),Y=Math.round(y*1e5),r=(X-px)+','+(Y-py);px=X;py=Y;return r}).join(';'))}
+  const raw=new TextEncoder().encode(lines.join('\n'));const gz=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  const all=new Uint8Array(gz.length+4);new DataView(all.buffer).setUint32(0,gz.length);all.set(gz,4);
+  const C=200,R=100,CS=8,PER=Math.floor(C*R*6/8),pages=Math.ceil(all.length/PER);let pg=0;
+  const cv=document.createElement('canvas');cv.width=C*CS;cv.height=R*CS;cv.style.cssText='position:fixed;left:0;top:0;z-index:100000;width:'+C*CS+'px;height:'+R*CS+'px;image-rendering:pixelated';
+  const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
+  const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}document.title='pixels '+(pg+1)+'/'+pages+' bytes '+all.length+' raw '+raw.length};
+  draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},6000);
 
 // ===== itin.js =====
 // ---------- itinerary ----------
