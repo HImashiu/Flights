@@ -2756,6 +2756,8 @@ const STATIONS=[
 ['HGE','Hangzhou East','Hangzhou','China',30.294,120.208],
 ['GLN','Guilin North','Guilin','China',25.332,110.296],
 ['ZJW','Zhangjiajie West','Zhangjiajie','China',29.171,110.457],
+['CQE','Chongqing East','Chongqing','China',29.487,106.669],
+['WLS','Wulong South','Wulong','China',29.304,107.762],
 ['HKW','Hong Kong West Kowloon','Hong Kong','China',22.304,114.165],
 ['TYO','Tokyo','Tokyo','Japan',35.681,139.767],
 ['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],
@@ -3056,7 +3058,9 @@ function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities
 function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)}
 // the chosen stay of a city (with a spot of its own on the map when spot is set)
 function cityStay(c,spot){if(!c||c.travel||c.open)return null;return T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&(!spot||hasSpot(i)))||null}
-const dayMoves=d=>T.items.filter(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+const dayMoves=d=>T.items.filter(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+// the day trips' trains of day d (drawn on the day's map like any train, but no move between cities)
+const dayTrips=d=>T.items.filter(i=>i.trip&&(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
 // a train or flight that leaves before 04:00 on day d (the 01:55 flight home): you leave the hotel the evening before, so that night
 // is not booked (check out at midday, bags at reception, pick them up on the way out)
 const NIGHT_OUT=4*60;
@@ -3221,7 +3225,9 @@ const trainNights=c=>c&&!c.travel?c.nights-hotelNights(c)-(lastNightOut(c)?1:0):
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
   if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:hotelNights(c)*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
-const isMove=i=>i.kind==='train'||i.kind==='flight';
+// a day trip by train (trip: a train out of the city and back the same day, e.g. Chongqing → Wulong): it is no leg between cities,
+// so it never counts as getting to a city, never moves the hotel and costs like any other stop of the day
+const isMove=i=>(i.kind==='train'||i.kind==='flight')&&!i.trip;
 // A train or flight is filed under the city it leaves from (it is on that city's last day), but it is the way INTO
 // the city it goes to: Tokyo → Osaka is how you reach Osaka. So each move counts for the first city at or after
 // the one it is filed under whose name matches where it goes (its station or airport, else the end of its title).
@@ -3634,7 +3640,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=dayRoute(UI.day),NUM=[];
     // a train or flight that day: its stations join the path, and the leg between them is drawn as on the trip map (the plane or train riding its line)
-    for(const m of dayMoves(UI.day)){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
+    for(const m of [...dayMoves(UI.day),...dayTrips(UI.day)]){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
       let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
       ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city})}
     // a walk counts as one stop: its first landmark carries the number, the others are points on its route
@@ -4229,7 +4235,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='8b33d22d7eee';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='ff2039facd2e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4385,7 +4391,7 @@ function foodRows(){let h='';const n=tripDays(),dd=c=>{const o=[];for(let d=1;d<
   return h}
 function sheetKind(){let h=wholeTripRow();const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
-  const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl),i=>isMove(i)&&i.kind!=='flight'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
+  const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl)+T.items.filter(i=>i.trip&&i.kind==='train'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0),i=>i.kind==='train'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
   for(const [n,icn,fixed,f] of groups){const its=T.items.filter(f);const tot=fixed!=null?fixed:its.filter(i=>inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);const k='k:'+n;
     h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():(()=>{const on=its.filter(inPlan).length,off=its.length-on;return on+' in the itinerary'+(off?' · '+off+' idea'+(off===1?'':'s')+' not counted':'')})())+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
       bar:(()=>{const kb=(T.kindBudget||{})[n];return kb?`<span data-act="setkb" data-k="${n}" style="cursor:pointer">${tbar(tot/kb*100,fmtK(kb),tot>kb)}</span>`:`<span class="tbcol nobud" data-act="setkb" data-k="${n}" title="Set a budget for ${n}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`})()});
@@ -5054,7 +5060,9 @@ const dayMov=i=>!dayFixed(i)&&i.kind!=='food'&&i.lat!=null&&toMin(i.t)<17*60;  /
 function dayPath(L){let s=0;for(let k=1;k<L.length;k++)s+=km(L[k-1],L[k]);return s}
 function dayPerm(a){if(a.length<=1)return [a];const out=[];a.forEach((x,k)=>{for(const r of dayPerm(a.filter((_,j)=>j!==k)))out.push([x,...r])});return out}
 function dayOrder(d){const L=dayRun(d).filter(i=>i.lat!=null||dayFixed(i));const segs=[];let cur=[],prev=null;
-  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:i});cur=[];prev=i.lat!=null?i:prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
+  // a train or flight joins the path at its stations: the sights before it end at where it leaves, the ones after start where it arrives
+  const at=(i,end)=>{if(i.lat!=null)return i;if(i.kind==='train'||i.kind==='flight'){const s=tdEnd(i,end);return s&&s.lat!=null?s:null}return null};
+  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:at(i,0)});cur=[];prev=at(i,1)||prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
   let was=0,now=0;const plan=[];
   for(const g of segs){const ends=x=>[g.a,...x,g.b].filter(Boolean),c0=dayPath(ends(g.L));let best=g.L,bc=c0;
     if(g.L.length>=2&&g.L.length<=7)for(const p of dayPerm(g.L)){const c=dayPath(ends(p));if(c<bc-.05){bc=c;best=p}}
@@ -6242,7 +6250,7 @@ function trainFit(co,force){if(!MAP.el||typeof fitFree!=='function'||(!force&&tr
 
 // ===== views.js =====
 // ---------- item editor (opens on any item, anywhere) ----------
-function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
+function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&!fi.trip&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
   if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
   ecFit(y);
@@ -7818,7 +7826,7 @@ function dayStops(){const c=cityById(UI.cityView);if(!c)return[];const d=UI.day;
   const its=T.items.filter(i=>dayOfItem(i)===d&&i.lat&&i.kind!=='ride'&&i.kind!=='flight'&&i.kind!=='train'&&(!i.grp||isChosen(i))&&i.kind!=='stay').sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const stay=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i)&&i.lat);const out=stay?[stay,...its]:its;
   // arriving that day by train or plane: start from the station or airport
-  const arr=T.items.find(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
+  const arr=T.items.find(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
   if(arr){const P=STA.get(arr.to)||AP.get(arr.to);const t=toMin(arr.t)!=null?toHHMM(toMin(arr.t)+(arr.dur||0)):null;
     out.unshift({id:arr.id,title:P.name,lat:P.lat,lon:P.lon,kind:arr.kind,t,arrival:true})}
   return out}

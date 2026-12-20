@@ -271,7 +271,9 @@ const dayMov=i=>!dayFixed(i)&&i.kind!=='food'&&i.lat!=null&&toMin(i.t)<17*60;  /
 function dayPath(L){let s=0;for(let k=1;k<L.length;k++)s+=km(L[k-1],L[k]);return s}
 function dayPerm(a){if(a.length<=1)return [a];const out=[];a.forEach((x,k)=>{for(const r of dayPerm(a.filter((_,j)=>j!==k)))out.push([x,...r])});return out}
 function dayOrder(d){const L=dayRun(d).filter(i=>i.lat!=null||dayFixed(i));const segs=[];let cur=[],prev=null;
-  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:i});cur=[];prev=i.lat!=null?i:prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
+  // a train or flight joins the path at its stations: the sights before it end at where it leaves, the ones after start where it arrives
+  const at=(i,end)=>{if(i.lat!=null)return i;if(i.kind==='train'||i.kind==='flight'){const s=tdEnd(i,end);return s&&s.lat!=null?s:null}return null};
+  for(const i of L){if(dayMov(i))cur.push(i);else{if(cur.length)segs.push({a:prev,L:cur,b:at(i,0)});cur=[];prev=at(i,1)||prev}}if(cur.length)segs.push({a:prev,L:cur,b:null});
   let was=0,now=0;const plan=[];
   for(const g of segs){const ends=x=>[g.a,...x,g.b].filter(Boolean),c0=dayPath(ends(g.L));let best=g.L,bc=c0;
     if(g.L.length>=2&&g.L.length<=7)for(const p of dayPerm(g.L)){const c=dayPath(ends(p));if(c<bc-.05){bc=c;best=p}}

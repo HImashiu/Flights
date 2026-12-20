@@ -200,7 +200,9 @@ function cityOnDay(n){const st=cityStarts();let cur=null;for(const c of T.cities
 function hasSpot(i){if(i.lat==null||i.lon==null||i.lat===''||i.lon==='')return false;const c=cityById(i.city);return !(c&&Math.abs(i.lat-c.lat)<1e-4&&Math.abs(i.lon-c.lon)<1e-4)}
 // the chosen stay of a city (with a spot of its own on the map when spot is set)
 function cityStay(c,spot){if(!c||c.travel||c.open)return null;return T.items.find(i=>i.kind==='stay'&&i.city===c.id&&(i.grp?isChosen(i):i.status!=='idea')&&(!spot||hasSpot(i)))||null}
-const dayMoves=d=>T.items.filter(i=>(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+const dayMoves=d=>T.items.filter(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
+// the day trips' trains of day d (drawn on the day's map like any train, but no move between cities)
+const dayTrips=d=>T.items.filter(i=>i.trip&&(i.kind==='train'||i.kind==='flight')&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t));
 // a train or flight that leaves before 04:00 on day d (the 01:55 flight home): you leave the hotel the evening before, so that night
 // is not booked (check out at midday, bags at reception, pick them up on the way out)
 const NIGHT_OUT=4*60;
@@ -365,7 +367,9 @@ const trainNights=c=>c&&!c.travel?c.nights-hotelNights(c)-(lastNightOut(c)?1:0):
 function stayEach(c){if(c.travel||!c.nights)return {v:0,est:false};const st=T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i));
   if(st.length)return {v:st.reduce((s,i)=>s+(eachCost(i)||0),0),est:false};return {v:hotelNights(c)*stayRateOf(c),est:true}}
 // Getting into a city: the planned train/flight items that arrive there, else a reference fare from the loaded tables
-const isMove=i=>i.kind==='train'||i.kind==='flight';
+// a day trip by train (trip: a train out of the city and back the same day, e.g. Chongqing → Wulong): it is no leg between cities,
+// so it never counts as getting to a city, never moves the hotel and costs like any other stop of the day
+const isMove=i=>(i.kind==='train'||i.kind==='flight')&&!i.trip;
 // A train or flight is filed under the city it leaves from (it is on that city's last day), but it is the way INTO
 // the city it goes to: Tokyo → Osaka is how you reach Osaka. So each move counts for the first city at or after
 // the one it is filed under whose name matches where it goes (its station or airport, else the end of its title).

@@ -10,6 +10,8 @@ const STATIONS=[
 ['HGE','Hangzhou East','Hangzhou','China',30.294,120.208],
 ['GLN','Guilin North','Guilin','China',25.332,110.296],
 ['ZJW','Zhangjiajie West','Zhangjiajie','China',29.171,110.457],
+['CQE','Chongqing East','Chongqing','China',29.487,106.669],
+['WLS','Wulong South','Wulong','China',29.304,107.762],
 ['HKW','Hong Kong West Kowloon','Hong Kong','China',22.304,114.165],
 ['TYO','Tokyo','Tokyo','Japan',35.681,139.767],
 ['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],

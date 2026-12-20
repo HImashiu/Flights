@@ -1,5 +1,5 @@
 // ---------- item editor (opens on any item, anywhere) ----------
-function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
+function openEditor(id,e){{const fi=T.items.find(v=>v.id===id);if(fi&&fi.kind==='train'&&!fi.trip&&fi.from&&fi.to&&typeof tEditOpen==='function'&&STA.get(fi.from)&&STA.get(fi.to)){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');tEditOpen(id);showOnMap(fi);return}if(fi&&fi.kind==='flight'&&fi.from&&fi.to&&typeof fEditOpen==='function'){UI.edit=null;UI.sel=id;$('#ecard').classList.add('hide');fEditOpen(id);showOnMap(fi);return}}
   if(UI.edit!==id)UI.emode=null;UI.edit=id;UI.sel=id;const c=$('#ecard');c.classList.remove('hide');
   let x=innerWidth/2-170,y=150;if(e&&e.clientX){x=e.clientX+14;y=e.clientY-120}x=clamp(x,10,innerWidth-360);c.style.left=x+'px';c.style.top='0px';renderEditor();
   ecFit(y);
