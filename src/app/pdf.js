@@ -323,3 +323,8 @@ async function itinPdfExport(){const touch=matchMedia('(pointer:coarse)').matche
   await Promise.race([Promise.all([...imgs,fonts]),new Promise(r=>setTimeout(r,10000))]);
   setTimeout(()=>{try{w.focus();w.print()}catch(e){toast('Could not open printing')}if(f)setTimeout(()=>f.remove(),60000)},300)}
 Object.assign(ACT,{pdf:()=>{itinPdfExport()}});
+// preview only: ?pdfroutes=1 finds every path and prints them, so the sample PDF can be drawn with them elsewhere
+if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;try{METRO=await (await fetch('data/metro.json')).json();if(!MX)mxLoad();for(let k=0;k<50&&!MX;k++)await new Promise(r=>setTimeout(r,200));await pdfRoutes(120000)}finally{METRO=keep}
+  const simp=(P,e)=>{if(P.length<3)return P;let mi=0,md=0;const [a,b]=[P[0],P[P.length-1]];for(let i=1;i<P.length-1;i++){const p=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-9,d=Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L;if(d>md){md=d;mi=i}}return md>e?[...simp(P.slice(0,mi+1),e).slice(0,-1),...simp(P.slice(mi),e)]:[a,b]};
+  const out={};ROUTES.forEach((v,k)=>{if(v&&v.pts)out[k]=simp(v.pts,.00003).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])});
+  const pre=document.createElement('pre');pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:8px monospace;white-space:pre-wrap;word-break:break-all;overflow:auto;margin:0';pre.textContent='ROUTES'+JSON.stringify(out)+'END';document.body.appendChild(pre);document.title='routes '+Object.keys(out).length},6000);
