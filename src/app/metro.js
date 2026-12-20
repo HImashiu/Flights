@@ -62,9 +62,9 @@ function mxDir(N,r){const L=N.lines[r.line],a=r.stops[0],b=r.stops[1];
   return {st:r.stops[r.stops.length-1]}}
 
 // how the group gets from one stop to the next: what someone chose (the next stop's `go`: walk, metro or didi), else a suggestion:
-// on foot under about 2 km, the metro when one runs between them, else DiDi (a taxi in Japan). Used by the plan, the map and this tab.
+// a car runs about 25 km/h in town and 60 km/h past the first 15 km (expressways out of town). On foot under about 2 km, the metro when one runs between them, else DiDi (a taxi in Japan). Used by the plan, the map and this tab.
 const HOPC=new Map();
-function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*1.3,walkMin=Math.max(1,Math.round(k/4.5*60)),carMin=Math.round(k/25*60+5);
+function hopPlan(a,b,c){c=c||cityById(b.city)||cityById(a.city);const k=km(a,b)*1.3,walkMin=Math.max(1,Math.round(k/4.5*60)),carMin=Math.round((k<=15?k/25:.6+(k-15)/60)*60+5);
   let R=null;if(c&&k>=1.2){if(!MX)mxLoad();else{const key=c.id+':'+a.lat.toFixed(5)+','+a.lon.toFixed(5)+'>'+b.lat.toFixed(5)+','+b.lon.toFixed(5);
     R=HOPC.get(key);if(R===undefined){R=mxRoute(a,b,c);if(!R||R.none)R=null;HOPC.set(key,R)}}}
   const auto=k<2?'walk':R?'metro':'didi',want=b.go||auto,mode=want==='metro'&&!R?(k<2?'walk':'didi'):want;

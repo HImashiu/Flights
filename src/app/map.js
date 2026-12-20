@@ -497,8 +497,10 @@ async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
       try{const pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25),box=[Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad];
         // a long car ride (a station or an airport to town) needs more road tiles than the detailed zoom allows: it uses the next zoom out
-        let fs=await roadTiles(...box,w.mode==='foot'?14:13);if(!fs&&w.mode!=='foot')fs=await roadTiles(...box,12);
-        const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat])}catch(e){}
+        // a ride out of town (to the Great Wall, 50 km) needs fewer, coarser tiles still: zoom 11, then 10, which keep only the bigger roads,
+        // so its ends may sit farther from one
+        let z=w.mode==='foot'?14:13,fs=await roadTiles(...box,z);if(w.mode!=='foot')for(const z2 of [12,11,10]){if(fs)break;z=z2;fs=await roadTiles(...box,z)}
+        const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat],z<=11?2500:600)}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
 let TURL=null;const TILEC=new Map();
@@ -553,9 +555,9 @@ function roadGraph(mode,fs){
   const comp=new Int32Array(nodes.length).fill(-1),size=[];for(let s0=0;s0<nodes.length;s0++){if(comp[s0]>=0)continue;const c=size.length;let q=[s0],n=0;comp[s0]=c;
     while(q.length){const i=q.pop();n++;const e=adj[i];for(let k=0;k<e.length;k+=2)if(comp[e[k]]<0){comp[e[k]]=c;q.push(e[k])}}size.push(n)}
   return {nodes,adj,comp,size}}
-function routeOn(G,a,b){const {nodes,adj}=G,n=nodes.length;if(!n)return null;
+function routeOn(G,a,b,snap=600){const {nodes,adj}=G,n=nodes.length;if(!n)return null;
   const big=Math.max(...G.size)*.3,near=(p,c)=>{let bi=-1,bd=1e9;for(let i=0;i<n;i++){if(G.size[G.comp[i]]<big||c!=null&&G.comp[i]!==c)continue;const d=gdist(p,nodes[i]);if(d<bd){bd=d;bi=i}}return [bi,bd]};
-  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>600||dt>600)return null;
+  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>snap||dt>snap)return null;
   const g=new Float64Array(n).fill(Infinity),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),H=[];g[s]=0;
   const push=(f,i)=>{H.push([f,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
   const pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a2=2*c+1,b2=a2+1;let m=c;if(a2<H.length&&H[a2][0]<H[m][0])m=a2;if(b2<H.length&&H[b2][0]<H[m][0])m=b2;if(m===c)break;[H[m],H[c]]=[H[c],H[m]];c=m}}return top};
