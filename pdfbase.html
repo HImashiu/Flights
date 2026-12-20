@@ -93,7 +93,7 @@ async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math
   // buildings: a soft shadow, the side, the top
   if(zm>=14){fillL('building',null,MS.shadow,pdfLin(zm,[[14,0],[15,.06]]));g.save();g.translate(1.6,2.4);fillL('building',null,MS.bside);g.restore();fillL('building',null,MS.btop)}
   // roads: which classes show at this zoom, then casing and fill at the board's widths
-  const RC=['motorway','trunk','primary','secondary','tertiary','minor','service'],show=zm<6?['motorway']:zm<8?['motorway','trunk']:zm<10?['motorway','trunk','primary']:zm<12.5?['motorway','trunk','primary','secondary','tertiary']:zm<14?RC.slice(0,6):RC;
+  const RC=['motorway','trunk','primary','secondary','tertiary','minor','service'],show=zm<5.5?[]:zm<9?['motorway']:zm<10?['motorway','trunk']:zm<11?['motorway','trunk','primary']:zm<12.5?['motorway','trunk','primary','secondary','tertiary']:zm<14?RC.slice(0,6):RC;
   const RW2=(p,k)=>{const f=pdfExp(zm,[[5,.06],[11,.28],[13,.5],[16,1],[19,2.4]],1.6),w=(p.ramp===1?RW.ramp:RW[p.class]||RW.service)[k];return Math.max(.5,w*f)};
   const ground=p=>show.includes(p.class)&&p.brunnel!=='tunnel'&&p.brunnel!=='bridge',bridge=p=>show.includes(p.class)&&p.brunnel==='bridge';
   const order=p=>RC.length-RC.indexOf(p.class);
