@@ -95,3 +95,12 @@ async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math
   if(zm>=14.5){const ped=p=>p.class==='path'&&['pedestrian','living_street','footway'].includes(p.subclass)&&p.brunnel!=='tunnel';lineL('transportation',ped,MS.cas,pdfExp(zm,[[14.5,2],[16,6],[19,14]],1.6));lineL('transportation',ped,MS.fill,pdfExp(zm,[[14.5,1],[16,3.6],[19,10]],1.6))}
   roads(ground,MS.cas,0);roads(ground,MS.fill,1);roads(bridge,MS.casUp,0);roads(bridge,MS.fill,1);
   return cv}
+// preview only: ?pdfbase=lon,lat,z,W,H or ?pdfbase=<json of views> shows the base maps one screen at a time (click for the next)
+if(/[?&]pdfbase=/.test(location.search))setTimeout(async()=>{const q=new URLSearchParams(location.search),a=q.get('pdfbase');let V;
+  if(/^(https?:|data\/|views)/.test(a))V=await (await fetch(a)).json();else{const [lon,lat,z,W,H]=a.split(',').map(Number);V=[{lon,lat,z,W,H}]}
+  const sc=+(q.get('sc')||1.25),per=+(q.get('per')||1);let i=+(q.get('i')||0);
+  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:100000;background:#ff00ff;cursor:pointer';document.body.appendChild(box);
+  const show=async()=>{document.title='base loading '+i;box.innerHTML='';let x=0;
+    for(const o of V.slice(i,i+per)){const v=pdfView(o),cv=await pdfBase(v,sc);cv.style.cssText=`position:absolute;left:${x}px;top:0;width:${v.W*sc}px;height:${v.H*sc}px`;box.appendChild(cv);x+=v.W*sc+8}
+    document.title='base ready '+i+' of '+V.length};
+  await show();box.onclick=async()=>{i+=per;await show()}},4000);
