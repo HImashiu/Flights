@@ -45,7 +45,7 @@ function pdfGeom(g){const out=[];let x=0,y=0,i=0,cur=null;
 
 async function pdfTileJSON(){if(PDFM.tj)return PDFM.tj;const r=await fetch(OFM+'/planet');PDFM.tj=await r.json();return PDFM.tj}
 async function pdfTile(z,x,y){const k=z+'/'+x+'/'+y;if(PDFM.tiles.has(k))return PDFM.tiles.get(k);
-  const pr=(async()=>{try{const tj=await pdfTileJSON(),u=tj.tiles[0].replace('{z}',z).replace('{x}',x).replace('{y}',y);const r=await fetch(u);if(!r.ok)return null;return pdfMVT(await r.arrayBuffer())}catch(e){return null}})();
+  const pr=(async()=>{try{const tj=await pdfTileJSON(),u=tj.tiles[0].replace('{z}',z).replace('{x}',x).replace('{y}',y);const r=await fetch(u);if(!r.ok)return null;return pdfMVT(await r.arrayBuffer())}catch(e){PDFM.err=String(e);return null}})();
   PDFM.tiles.set(k,pr);return pr}
 
 // MapLibre's interpolate, on its zoom (ours minus one)
@@ -99,8 +99,8 @@ async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math
 if(/[?&]pdfbase=/.test(location.search))setTimeout(async()=>{const q=new URLSearchParams(location.search),a=q.get('pdfbase');let V;
   if(/^(https?:|data\/|views)/.test(a))V=await (await fetch(a)).json();else{const [lon,lat,z,W,H]=a.split(',').map(Number);V=[{lon,lat,z,W,H}]}
   const sc=+(q.get('sc')||1.25),per=+(q.get('per')||1);let i=+(q.get('i')||0);
-  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:100000;background:#ff00ff;cursor:pointer';document.body.appendChild(box);
+  document.body.innerHTML='';const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:100000;background:#ff00ff;cursor:pointer';box.setAttribute('aria-label','base');document.body.appendChild(box);
   const show=async()=>{document.title='base loading '+i;box.innerHTML='';let x=0;
     for(const o of V.slice(i,i+per)){const v=pdfView(o),cv=await pdfBase(v,sc);cv.style.cssText=`position:absolute;left:${x}px;top:0;width:${v.W*sc}px;height:${v.H*sc}px`;box.appendChild(cv);x+=v.W*sc+8}
-    document.title='base ready '+i+' of '+V.length};
+    let ok=0,tot=0,ly=new Set(),err='';for(const [k,pr] of PDFM.tiles){tot++;const t=await pr;if(t){ok++;Object.keys(t).forEach(n=>ly.add(n))}}try{await pdfTileJSON()}catch(e){err=String(e)}document.title='base ready '+i+' of '+V.length+' tiles '+ok+'/'+tot+' '+[...ly].slice(0,6).join(',')+' '+err+' '+(PDFM.err||'')+' '+(PDFM.tj&&PDFM.tj.tiles?PDFM.tj.tiles[0].slice(0,60):'no tj')};
   await show();box.onclick=async()=>{i+=per;await show()}},4000);
