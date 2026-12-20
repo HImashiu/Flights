@@ -4260,7 +4260,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='caa32f64b7e9';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='569064d7c0ec';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5035,6 +5035,15 @@ const pdfF=n=>(+n).toFixed(1);
 const pdfAt=(x,y)=>`left:${(x*PX).toFixed(2)}mm;top:${(y*PX).toFixed(2)}mm`;
 const pdfD=(v,ll)=>ll.map((q,i)=>{const p=v.P(q[0],q[1]);return (i?'L':'M')+pdfF(p[0])+' '+pdfF(p[1])}).join('');
 const pdfDs=P=>P.map((p,i)=>(i?'L':'M')+pdfF(p[0])+' '+pdfF(p[1])).join('');
+// a route's screen path made clean: no hairpins or little back-and-forth bits, fewer points, corners rounded
+function pdfClean(Q,tol){if(!Q||Q.length<3)return Q;tol=tol||3.2;let P=[Q[0]];for(const q of Q)if(Math.hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1])>1.5)P.push(q);if(P.length<2)return [Q[0],Q[Q.length-1]];
+  const last=Q[Q.length-1];if(P[P.length-1]!==last)P[P.length-1]=last;
+  for(let pass=0;pass<4;pass++){let ch=false;for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],u=[b[0]-a[0],b[1]-a[1]],w=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u),lw=Math.hypot(...w);
+      if(!lu||!lw)continue;const cs=(u[0]*w[0]+u[1]*w[1])/(lu*lw);if(cs<-.5&&Math.min(lu,lw)<40){P.splice(i,1);i--;ch=true}}if(!ch)break}
+  const dp=(A)=>{if(A.length<3)return A;const a=A[0],b=A[A.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let mi=0,md=0;
+    for(let i=1;i<A.length-1;i++){const d=Math.abs((A[i][0]-a[0])*dy-(A[i][1]-a[1])*dx)/L;if(d>md){md=d;mi=i}}return md>tol?dp(A.slice(0,mi+1)).slice(0,-1).concat(dp(A.slice(mi))):[a,b]};
+  P=dp(P);for(let it=0;it<2;it++){if(P.length<3)break;const R=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(i>0)R.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25]);if(i<P.length-2)R.push([a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}R.push(P[P.length-1]);P=R}
+  return P}
 function pdfBaseImg(v){const u=PDFM.url.get(v.key);if(!u)PDFM.want.set(v.key,{lon:v.lon,lat:v.lat,z:v.z,W:v.W,H:v.H,wrap:!!v.wrap});
   return u?`<img class="mb" src="${pdfEsc(u)}" alt="">`:'<div class="mb mb0"></div>'}
 function pdfFrame(v,svg,html,cls,style){return `<div class="mf ${cls||''}" style="width:${(v.W*PX).toFixed(2)}mm;height:${(v.H*PX).toFixed(2)}mm;${style||''}">${pdfBaseImg(v)}<svg class="mo" viewBox="0 0 ${v.W} ${v.H}" preserveAspectRatio="none">${svg}</svg>${html||''}<span class="attr">© OpenStreetMap · OpenFreeMap</span></div>`}
@@ -5148,7 +5157,7 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
       x.h.pcs.forEach((pc,pi)=>{if(from?pi<cp:pi>cp)TRIM.set(xi+':'+pi,null);else if(pi===cp)TRIM.set(xi+':'+pi,from?pc.ll.slice(cj):pc.ll.slice(0,cj+1))})})}
   const CHEV=[];
   let hx=-1;for(const {k:hk2,h} of HS){hx++;const a0=numAt(hk2-1),b0=nextNum(hk2),dir=a0!=null&&b0!=null?`${a0==='H'?'Hotel':a0} → ${b0==='H'?'Hotel':b0}`:'';const tag=dir?`<em class="rbn">${dir}</em>`:'';
-    h.pcs.forEach((pc0,pi)=>{const tk=hx+':'+pi;if(TRIM.has(tk)&&(!TRIM.get(tk)||TRIM.get(tk).length<2))return;const pc=TRIM.has(tk)?Object.assign({},pc0,{ll:TRIM.get(tk)}):pc0;const off=LANE.get(hx+':'+pi)||0,Q0=pc.ll.map(q=>v.P(q[0],q[1])),Q=laneQ(Q0,off),d=o.story?pdfDs(Q):pdfD(v,pc.ll);
+    h.pcs.forEach((pc0,pi)=>{const tk=hx+':'+pi;if(TRIM.has(tk)&&(!TRIM.get(tk)||TRIM.get(tk).length<2))return;const pc=TRIM.has(tk)?Object.assign({},pc0,{ll:TRIM.get(tk)}):pc0;const off=LANE.get(hx+':'+pi)||0,Q0=o.story?pdfClean(pc.ll.map(q=>v.P(q[0],q[1])),pc.t==='ride'?2.2:3.4):pc.ll.map(q=>v.P(q[0],q[1])),Q=laneQ(Q0,off),d=o.story?pdfDs(Q):pdfD(v,pc.ll);
       if(o.story)CHEV.push({Q,t:pc.t,col:pc.t==='ride'?pc.col:pc.t==='walk'?'#3F4B5B':pc.t==='paseo'?'#16A34A':pc.t==='car'?col:'#fff'});
       rs+=pc.t==='ride'?(o.story?`<path d="${d}" stroke="#1E1E24" stroke-opacity=".14" stroke-width="13" ${PRC} transform="translate(0 1.4)"/><path d="${d}" stroke="#fff" stroke-width="12.4" ${PRC}/><path d="${d}" stroke="${pc.col}" stroke-width="9.4" ${PRC}/>`:pdfRide(d,pc.col)):pc.t==='walk'?(o.story?`<path d="${d}" stroke="#fff" stroke-width="8.4" ${PRC}/><path d="${d}" stroke="#56606E" stroke-width="6.6" ${PRC}/>`:pdfDots(d)):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>v.P(q[0],q[1])),col):pdfBand(d,col)):pdfBoard(Q,pc.fl?'flight':'train',7,true)});
     // the line along the route is soft-booked: a badge may sit on it, a card would rather not
@@ -5183,7 +5192,7 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
     for(const r of cand){if(hit(r,reg)||zooms.some(z=>hit(r,z.r))||B.R.some(q=>!q.soft&&hit(r,q)))continue;const cost=B.cost(r)*3+Math.hypot((r[0]+r[2])/2-cx,(r[1]+r[3])/2-cy);if(!best||cost<best.cost)best={r,cost}}
     if(!best)continue;const r=best.r;B.add(r);zooms.push({r,reg,zv,g,ks});for(const k of g)inZ[k]=zooms.length-1;
     // the zoom box: its own base, the group's ways and pins
-    let zs='',zt='';for(const x of gh)for(const pc of x.h.pcs){const d=pdfD(zv,pc.ll);zs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>zv.P(q[0],q[1])),col):pdfBand(d,col)):''}
+    let zs='',zt='';for(const x of gh)for(const pc of x.h.pcs){const d=o.story?pdfDs(pdfClean(pc.ll.map(q=>zv.P(q[0],q[1])),pc.t==='ride'?2.2:3)):pdfD(zv,pc.ll);zs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>zv.P(q[0],q[1])),col):pdfBand(d,col)):''}
     for(const x of gh)for(const pc of x.h.pcs)if(pc.t==='ride')for(const q of [pc.ll[0],pc.ll[pc.ll.length-1]]){const [qx,qy]=zv.P(q[0],q[1]);zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="5.5" fill="#fff" stroke="${pc.col}" stroke-width="2.6"/>`}
     for(const k of ks){const [qx,qy]=zv.P(+ds[k].lon,+ds[k].lat);if(inW(k)&&!NUM[k]){zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="4.5" fill="#fff" stroke="#15803D" stroke-width="2.4"/>`;continue}zt+=`<span class="tear sm" style="${pdfAt(qx,qy)};--pc:${col}"><i>${NUM[k]}</i></span>`}
     const zm=Math.round(2**(zv.z-v.z));
@@ -5221,7 +5230,12 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
     const sub=wk?[i.t,walkKidsN(wk)+' paradas a pie'].filter(Boolean).join(' · '):[i.t,i.dur?durTxt(i.dur):''].filter(Boolean).join(' · ');
     cards.push({k,r:best.r,cw,ch,an,ttl,u,sub,ec,wk})}
   cards.sort((p,q)=>p.k-q.k);
-  let lead='';// card and teardrop share a number, no line between them
+  let lead='';
+  // a thin line in the day's colour from each card to its own pin, starting at the card's edge and stopping at the pin's head
+  if(o.story)for(const cd of cards){const r=cd.r,cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,tx=cd.an[0],ty=cd.an[1]-22,dx=tx-cx,dy=ty-cy,L=Math.hypot(dx,dy);if(L<1)continue;
+    let t0=1;for(const [d,lo,hi] of [[dx,r[0]-cx,r[2]-cx],[dy,r[1]-cy,r[3]-cy]])if(d){const tt=(d>0?hi:lo)/d;if(tt>0)t0=Math.min(t0,tt)}
+    const sx=cx+dx*t0,sy=cy+dy*t0,rem=Math.hypot(tx-sx,ty-sy)-16;if(rem<6)continue;const ex=sx+(tx-sx)*(rem/(rem+16)),ey=sy+(ty-sy)*(rem/(rem+16));
+    lead+=`<path d="M${pdfF(sx)} ${pdfF(sy)}L${pdfF(ex)} ${pdfF(ey)}" stroke="${col}" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="${pdfF(ex)}" cy="${pdfF(ey)}" r="2.2" fill="${col}"/>`}
   // the stations where a ride starts and ends: a white disc ringed in its line's colour, its name beside it where there is room
   const stSeen=[];for(const h of hs)for(const pc of h.pcs)if(pc.t==='ride')for(const [s,q] of [[pc.a,pc.ll[0]],[pc.z,pc.ll[pc.ll.length-1]]]){const [x,y]=v.P(q[0],q[1]);const sk=String(s&&s.n||'');if(stSeen.some(o=>o.n===sk&&Math.hypot(o.x-x,o.y-y)<40)){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;continue}stSeen.push({n:sk,x,y});
     svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;B.add([x-8,y-8,x+8,y+8]);
@@ -5231,12 +5245,32 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
     if(op){B.add(op);top+=`<span class="rstn" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${pdfEsc(nm)}</span>`}}
   // the stops: the hotel's sign, the walk's landmarks as small points, every other stop its numbered teardrop
   const tears=[];
+  // where the day starts and ends: the hotel, on the map or at the edge where its trip comes in, carries the Inicio / Final flag
+  const inA0=q=>q[0]>=8&&q[0]<=W-8&&q[1]>=8&&q[1]<=H-8,isH=k=>k!=null&&ds[k]&&ds[k].hm&&ds[k].hm!=='drop'&&!(ds[k].hm==='back'&&((hops[k]&&hops[k].mode==='far')||(hops[k+1]&&hops[k+1].mode==='far')));
+  const s0=seg[0],s1=seg[seg.length-1],hStart=o.story&&o.first!==false?(()=>{let r=isH(s0-1)&&!(ds[s0]&&ds[s0].mv)?s0-1:null;for(const k of seg){if(NUM[k])break;if(isH(k)&&!(ds[k+1]&&ds[k+1].mv))r=k}return r})():null,
+    hEnd=o.story&&o.last!==false?(()=>{let r=isH(s1+1)&&!(ds[s1]&&ds[s1].mv)?s1+1:null;for(let j=seg.length-1;j>=0;j--){const k=seg[j];if(NUM[k])break;if(isH(k)&&!(ds[k-1]&&ds[k-1].mv))r=k}return r})():null;
+  const hpos=(k,from)=>{if(k==null||!S.has(k))return null;if(ds[k].near||inA0(P(k)))return P(k);const e=HEND.get(from?k+1:k);return e?e.q:null};
+  let sP=hpos(hStart,true),eP=hpos(hEnd,false);
+  // a hotel too far to draw its trip (another town): a label beside the first or last stop says the way to it
+  const farLab=(k,from)=>{if(k==null)return null;const hk=from?k+1:k,h=hops[hk],ot=from?k+1:k-1;if(!h||!S.has(ot)||HEND.has(hk))return null;
+    const [x,y]=P(ot),what=from?'Desde el hotel':'Al hotel',sub=h.min?durTxt(Math.round(h.min)):h.km?Math.round(h.km)+' km':'',w=what.length*6.4+(sub?sub.length*6.6+12:0)+34;
+    const ops=[[x+24,y-30],[x-24-w,y-30],[x-w/2,y+12],[x+24,y-6],[x-24-w,y-6],[x-w/2,y-72]].map(([a,b])=>[a,b,a+w,b+22]),op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true))||ops[0];B.add(op);
+    top+=`<span class="hedge" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm"><i class="hei" style="background:${KIND.stay.fg}">${ic('bed',9,2.6)}</i><span style="color:${KIND.stay.fg}">${what}</span>${sub}</span>`;return [(op[0]+op[2])/2,op[1]+6]};
+  if(!sP)sP=farLab(hStart,true);if(!eP)eP=farLab(hEnd,false);
+  // no hotel on the map yet: the first and last stops say so
+  const fN=seg.findIndex(k=>NUM[k]),lN=seg.length-1-[...seg].reverse().findIndex(k=>NUM[k]),pre=fN<0?[]:seg.slice(0,fN),post=fN<0?[]:seg.slice(lN+1);
+  const noS=o.story&&o.first!==false&&!pre.some(k=>isH(k)||ds[k].mv)&&!isH(s0-1),noE=o.story&&o.last!==false&&!post.some(k=>isH(k)||ds[k].mv)&&!isH(s1+1);
+  if(noS||noE){const st=M.c?pdfStayOf(M.c):null,hn=st?(st.lat==null?'Hotel sin ubicación':pdfShortStay(st).slice(0,26)):'Hotel por definir',nk=seg.filter(q=>NUM[q]&&!ds[q].mv&&!inW(q));
+    const tag=(k,pre)=>{const [x,y]=P(k),w=(pre+hn).length*5.9+34,ops=[];for(const rad of [26,46,70,100,140,190])for(let t=0;t<16;t++){const th=t/16*Math.PI*2,cx=x+Math.cos(th)*(w/2+rad),cy=y-12+Math.sin(th)*(11+rad*.7);ops.push([cx-w/2,cy-11,cx+w/2,cy+11])}
+      const op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true))||ops.find(r=>B.in(r,8))||ops[0];B.add(op);
+      top+=`<span class="hedge" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm"><i class="hei" style="background:${KIND.stay.fg}">${ic('bed',9,2.6)}</i><span style="color:${KIND.stay.fg}">${pdfEsc(pre+hn)}</span></span>`;return [(op[0]+op[2])/2,op[1]+6]};
+    if(nk.length&&noS&&!sP)sP=tag(nk[0],'');if(nk.length&&noE&&!eP){const a=P(nk[0]),b=P(nk[nk.length-1]);eP=sP&&noS&&Math.hypot(a[0]-b[0],a[1]-b[1])<90?sP:tag(nk[nk.length-1],'')}}
   for(const k of seg){const i=ds[k],[x,y]=P(k);
     if(i.mv){const fl=i.mv.kind==='flight';svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="13" fill="${fl?FLIGHTC:TRAINC}" stroke="#fff" stroke-width="3"/><g transform="translate(-7 -7)" color="#fff">${ic(fl?'plane':'train',14,2.4)}</g></g>`;continue}
     if(i.hm){svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="15" fill="${KIND.stay.fg}" stroke="#fff" stroke-width="3"/><g transform="translate(-8 -8)" color="#fff">${ic(KIND.stay.icon,16,2.4)}</g></g>`;continue}
     if(inW(k)){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="5" fill="#fff" stroke="#15803D" stroke-width="2.6"/>`;continue}
     if(inZ[k]!=null){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="4.6" fill="${col}" stroke="#fff" stroke-width="1.8"/>`;continue}
-    const nk=seg.filter(q=>NUM[q]&&!ds[q].mv&&!ds[q].hm&&!inW(q)),fl=o.story&&nk.length>1?(k===nk[0]?(o.first===false?' start re':' start'):k===nk[nk.length-1]?(o.last===false?' end re':' end'):''):'';tears.push(`<span class="tear${fl}" style="${pdfAt(x,y)};--pc:${col}"><i>${NUM[k]}</i></span>`)}
+    const nk=seg.filter(q=>NUM[q]&&!ds[q].mv&&!ds[q].hm&&!inW(q)),fl=o.story&&nk.length>=1?(k===nk[0]&&!sP?(o.first===false?' start re':' start'):k===nk[nk.length-1]&&!eP&&(nk.length>1||sP)?(o.last===false?' end re':' end'):''):'';tears.push(`<span class="tear${fl}" style="${pdfAt(x,y)};--pc:${col}"><i>${NUM[k]}</i></span>`)}
   // the trips to and from what lies off the map (the hotel, a station, an airport): a label where the way comes in, or leaves
   const inA=q=>q[0]>=area[0]&&q[0]<=area[2]&&q[1]>=area[1]&&q[1]<=area[3];let skipB=new Set();
   const HMK=[],nmS=x=>String(x||'').replace(/\s*(Station|International Airport|Airport)$/i,'');
@@ -5251,6 +5285,9 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
     const g=R0+5,ops=[[q[0]+g,q[1]-11],[q[0]-g-w,q[1]-11],[q[0]-w/2,q[1]+g],[q[0]-w/2,q[1]-g-22],[q[0]+g,q[1]-g-16],[q[0]-g-w,q[1]-g-16],[q[0]+g,q[1]+g-6],[q[0]-g-w,q[1]+g-6]].map(([x1,y1])=>[x1,y1,x1+w,y1+22]),op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true));
     if(!mk){HMK.push({q,ico:ds[ok].mv?'mv'+ok:'hm'});if(big){svg+=`<g transform="translate(${pdfF(q[0])} ${pdfF(q[1])})"><circle r="${R0}" fill="${cc}" stroke="#fff" stroke-width="3"/><g transform="translate(-8 -8)" color="#fff">${ic(ico,16,2.4)}</g></g>`;B.add([q[0]-R0-3,q[1]-R0-3,q[0]+R0+3,q[1]+R0+3])}else svg+=`<circle cx="${pdfF(q[0])}" cy="${pdfF(q[1])}" r="5" fill="${cc}" stroke="#fff" stroke-width="2"/>`}
     if(op){B.add(op);top+=`<span class="hedge" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${lab}</span>`}}
+  if(sP)sP=(HMK.find(z=>Math.hypot(z.q[0]-sP[0],z.q[1]-sP[1])<44)||{q:sP}).q;if(eP)eP=(HMK.find(z=>Math.hypot(z.q[0]-eP[0],z.q[1]-eP[1])<44)||{q:eP}).q;
+  {const fl=[];if(sP&&eP&&Math.hypot(sP[0]-eP[0],sP[1]-eP[1])<40)fl.push([sP,'Inicio y final']);else{if(sP)fl.push([sP,'Inicio']);if(eP)fl.push([eP,'Final'])}
+    for(const [q,t] of fl){top+=`<span class="hflag" style="${pdfAt(q[0],q[1]-19)}">${t}</span>`;B.add([q[0]-34,q[1]-44,q[0]+34,q[1]-17])}}
   for(let t=badges.length-1;t>=0;t--)if(skipB.has(badges[t].hk))badges.splice(t,1);
   // a badge sits just beside its line, never on another; if there is no room beside it, on its own line
   for(const b of badges){let put=null;
@@ -5796,12 +5833,16 @@ function pdfDayStoryPages(d,pn){const M=pdfDay(d),c=M.c,col=c?c.color:'#151515',
     let headH='',hb=null;if(MAPSTORY){const first=pi===0,wx=c&&!c.travel?wxOf(c.name):null,lz=first?mine.map(x=>pdfName(x.title)):[],dk=first?dekAll:'';
       // the trail of the day, in order: where it starts, each stop with its number and time, how they get to the next, and where it ends
       const mi=h=>!h?'':h.mode==='metro'?'metro':h.mode==='walk'||h.mode==='paseo'?'walk':h.mode==='didi'?'taxi':h.mode==='move'||h.mode==='far'?'train':'';
-      const steps=[];for(const m of ms){if(m.ty==='hotel'){steps.push({k:'h',nm:m.i.hm==='a'?'Hotel':m.i.hm==='in'?'Check-in':m.i.hm==='drop'?'Maletas':'Hotel',t:m.t,via:mi(m.via)});continue}
-        if(m.ty==='move'){steps.push({k:'mv',nm:(m.mv.kind==='flight'?'Vuelo a ':'Tren a ')+(pdfShort(cityById(m.mv.city))||m.mv.to),t:toMin(m.mv.t),via:''});continue}
+      const steps=[];for(const m of ms){if(m.ty==='hotel'){steps.push({k:'h',nm:m.i.hm==='back'&&((M.hops[m.k]&&M.hops[m.k].mode==='far')||(M.hops[m.k+1]&&M.hops[m.k+1].mode==='far'))?'Hotel por definir':m.i.hm==='a'?'Hotel':m.i.hm==='in'?'Check-in':m.i.hm==='drop'?'Maletas':'Hotel',t:m.t,via:mi(m.via)});continue}
+        if(m.ty==='move'){steps.push({k:'mv',nm:(m.mv.kind==='flight'?'Vuelo a ':'Tren a ')+(()=>{const cc=cityById(m.mv.city);let t=m.mv.to;try{const E=tdEnd(m.mv,1);if(E)t=E.city||E.name||t;else t=apCity(t)||t}catch(e){}t=String(t||'').split(' / ')[0].replace(/\s+(South|North|East|West|Railway Station|Station|Hongqiao|Pudong)\b.*$/i,'').trim();return cc&&t&&String(cc.name).toLowerCase().includes(t.toLowerCase())?pdfShort(cc):t||pdfShort(cc)})(),t:toMin(m.mv.t),via:''});continue}
         if(m.ty==='stop'&&m.n)steps.push({k:'s',n:m.n,nm:pdfName(m.wk?m.wk.title:m.i.title),t:m.t,via:mi(m.via)})}
+      // a day with no hotel on the map yet says so where it starts and ends
+      {const st=c&&!c.travel?pdfStayOf(c):null,hn=st&&st.lat!=null?pdfShortStay(st):st?pdfShortStay(st)+' (sin ubicación)':'Hotel por definir';
+        if(pi===0&&steps.length&&steps[0].k!=='h'&&!(steps[0].k==='mv'&&!M.ds.some(x=>x.hm)))steps.unshift({k:'h',nm:hn||'Hotel',t:null,via:''});
+        if(pi===parts.length-1&&steps.length&&steps[steps.length-1].k==='s')steps.push({k:'h',nm:hn||'Hotel',t:null,via:''})}
       const chainTxt=steps.map(x=>(x.n||'')+x.nm+(x.t!=null?toHHMM(x.t):'')).join('   ');
       const chain=steps.map((x,q)=>`${q?`<span class="hstep">${x.via?ic(x.via,8,2.4):''}<i>→</i></span>`:''}<span class="hclue${x.k==='s'?'':' '+x.k}">${x.k==='s'?`<b style="background:${col}">${x.n}</b>`:x.k==='mv'?`<b class="mvb">${ic('train',8,2.6)}</b>`:`<b class="hb">${ic('bed',8,2.6)}</b>`}<span>${pdfEsc(x.nm)}${x.t!=null?`<small>${toHHMM(x.t)}</small>`:''}</span></span>`).join('');
-      const dl=Math.ceil(String(dk||'').length/58),lh=lz.length?Math.ceil(lz.join(' · ').length/70):0,ch=steps.length?Math.ceil(chainTxt.length/64):0,
+      const dl=Math.ceil(String(dk||'').length/58),lh=lz.length?Math.ceil(lz.join(' · ').length/70):0,ch=steps.length?Math.ceil(chainTxt.length/78):0,
         hmm=8+4.6+5.4+12+(dk?dl*5.2+3:0)+7+(ch?3.4+ch*6:0)+(lh?3+lh*3.6:0)+4;
       hb=[12,12,12+118/PX,12+hmm/PX];
       headH=`<div class="dmh" style="${pdfAt(12,12)};width:118mm;height:${hmm.toFixed(2)}mm"><div class="kick" style="color:${col}">Día ${pdf2(d)} · ${pdfEsc(dayLabel(d))}${parts.length>1?` · mapa ${pi+1} de ${parts.length}`:''}</div><h2><span>${pdfEsc(pdfDate(d,{weekday:'long'}))}</span>${pdfEsc(pdfDate(d,{day:'numeric',month:'long'}))}</h2>${dk?`<p>${pdfEsc(dk)}</p>`:''}<div class="meta">${ss!=null?`<span>${ic('sun',9,2.4)}Atardecer ${toHHMM(ss)}</span>`:''}${wx&&first?`<span>${wx[0]}° normal</span>`:''}${tot&&first?`<span><b>${fmtN(tot)}</b> COP por persona hoy</span>`:''}</div>${steps.length?`<div class="hchain">${chain}</div>`:''}${lz.length?`<div class="dmlz"><b>Fuera del mapa</b> ${pdfEsc(lz.join(' · '))}</div>`:''}<span class="dmpn"></span></div>`}
@@ -6058,7 +6099,7 @@ figure{margin:0}
 .hclue b.hb{background:#6D28D9}.hclue b.mvb{background:#E8590C}.hclue span{font-weight:650;color:#1E1E24}.hclue small{font-weight:700;color:#8a857b;margin-left:1mm;font-size:6pt}
 .hstep{display:inline-flex;align-items:center;gap:.4mm;color:#9a948a;margin:0 .8mm}.hstep i{font-style:normal;font-size:7pt}
 .tear i{position:relative}.tear.start i::after,.tear.end i::after{position:absolute;left:50%;top:-7.4mm;transform:translateX(-50%);background:#1E1E24;color:#fff;font-size:5.4pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.7mm 1.6mm;border-radius:1.4mm;white-space:nowrap}
-.tear.start,.tear.end{z-index:8}.tear.start i::after{content:'Inicio'}.tear.end i::after{content:'Final'}.tear.start.re i::after{content:'Sigue aquí'}.tear.end.re i::after{content:'Sigue en el otro mapa'}
+.hflag{position:absolute;z-index:8;transform:translate(-50%,-100%);background:#1E1E24;color:#fff;font-size:5.4pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.7mm 1.6mm;border-radius:1.4mm;white-space:nowrap}.tear.start,.tear.end{z-index:8}.tear.start i::after{content:'Inicio'}.tear.end i::after{content:'Final'}.tear.start.re i::after{content:'Sigue aquí'}.tear.end.re i::after{content:'Sigue en el otro mapa'}
 .dmh{position:absolute;z-index:6;background:#fff;border-radius:3.2mm;padding:5mm 6mm 4mm;box-sizing:border-box;box-shadow:0 1mm 5mm rgba(16,24,40,.2)}
 .dmh .kick{font-size:6.2pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .dmh h2{margin:1.6mm 0 0;font-size:28pt;font-weight:800;letter-spacing:-.035em;line-height:.95}.dmh h2 span{display:block;font-size:10pt;font-weight:400;letter-spacing:0;color:#555;margin-bottom:1mm}
