@@ -2509,6 +2509,7 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .dpgap{overflow:hidden}
 .dpgap>span{max-width:calc(100% - 12px)}
 .dpgap .dpft{overflow:hidden;text-overflow:ellipsis}
+.dpgap .dpride{white-space:normal;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-width:100%}
 
 .tear{width:calc(28px*var(--pz,1));height:calc(28px*var(--pz,1));margin:calc(-36px*var(--pz,1)) 0 0 calc(-14px*var(--pz,1));transform-origin:50% calc(36px*var(--pz,1))}
 .tear i{font-size:max(10px,calc(12px*var(--pz,1)))}
