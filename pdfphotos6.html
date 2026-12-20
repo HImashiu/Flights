@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>photos</title><style>
+html,body{margin:0;background:#FF00FF;overflow:hidden}
+.c{position:absolute;display:flex;align-items:center;justify-content:center;background:#FF00FF}
+.c img{max-width:100%;max-height:100%;display:block}
+</style></head><body><script>
+const U=[["https://commons.wikimedia.org/wiki/Special:FilePath/2023_Zegarek_Citizen_CTZ-9104.jpg?width=960", "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Zegarek_Citizen_CTZ-9104.jpg"], ["https://commons.wikimedia.org/wiki/Special:FilePath/Baima_Garment_Market.jpg?width=960", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Baima_Garment_Market.jpg/960px-Baima_Garment_Market.jpg"], ["https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_bottles_displayed_at_a_shop_near_Charminar_in_Hyderabad%2C_India.jpg?width=960", "https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_bottles_displayed_at_a_shop_near_Charminar_in_Hyderabad%2C_India.jpg"], ["https://commons.wikimedia.org/wiki/Special:FilePath/Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_4th.jpg?width=960", "https://commons.wikimedia.org/wiki/Special:FilePath/Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_4th.jpg"], ["https://commons.wikimedia.org/wiki/Special:FilePath/Inside_a_train_of_Line_10%2C_Chengdu_Metro%2C_2017-09-15.jpg?width=960", "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_a_train_of_Line_10%2C_Chengdu_Metro%2C_2017-09-15.jpg"]];
+const q=new URLSearchParams(location.search),s=+(q.get('s')||0),per=+(q.get('per')||8),cols=+(q.get('cols')||4),W=+(q.get('w')||480),H=+(q.get('h')||496);
+const L=U.slice(s,s+per);let n=0;const done=()=>{n++;if(n===L.length)document.title='ready '+s};
+L.forEach((cands,k)=>{const d=document.createElement('div');d.className='c';d.style.cssText=`left:${(k%cols)*W}px;top:${Math.floor(k/cols)*H}px;width:${W-2}px;height:${H-2}px`;const im=new Image();im.referrerPolicy='no-referrer';let j=0;
+  im.onload=done;im.onerror=()=>{j++;if(j<cands.length)im.src=cands[j];else done()};im.src=cands[0];d.appendChild(im);document.body.appendChild(d)});
+</script></body></html>
