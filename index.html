@@ -4260,7 +4260,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='2a9c0d8c604d';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='b9e2419d49e1';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5136,24 +5136,25 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
   // a way travelled twice (there and back, or two legs on one metro line) is split in two lanes, each on the right of its direction
   const LANE=new Map();if(o.story){const SQ=HS.map(({h})=>h.pcs.map(pc=>pc.ll.map(q=>v.P(q[0],q[1]))));
     const near=(Q,R)=>{let hit=0,n=0;for(let j=0;j<Q.length;j+=Math.max(1,Math.floor(Q.length/30))){n++;const p=Q[j];for(let r=1;r<R.length;r++){const a=R[r-1],b=R[r],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2));if(Math.hypot(a[0]+dx*t-p[0],a[1]+dy*t-p[1])<7){hit++;break}}}return n?hit/n:0};
-    SQ.forEach((A,x)=>A.forEach((Q,pi)=>{for(let y=0;y<SQ.length;y++){if(y===x)continue;for(const R of SQ[y])if(Q.length>1&&R.length>1&&near(Q,R)>.3){LANE.set(x+':'+pi,7);return}}}))}
+    SQ.forEach((A,x)=>A.forEach((Q,pi)=>{for(let y=0;y<SQ.length;y++){if(y===x)continue;for(const R of SQ[y])if(Q.length>1&&R.length>1&&near(Q,R)>.3){LANE.set(x+':'+pi,3.7);return}}}))}
   const laneQ=(Q,off)=>{if(!off||Q.length<2)return Q;return Q.map((p,j)=>{const a=Q[Math.max(0,j-1)],b=Q[Math.min(Q.length-1,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [p[0]-dy/L*off,p[1]+dx/L*off]})};
   const CHEV=[];
   let hx=-1;for(const {k:hk2,h} of HS){hx++;const a0=numAt(hk2-1),b0=nextNum(hk2),dir=a0!=null&&b0!=null?`${a0==='H'?'Hotel':a0} → ${b0==='H'?'Hotel':b0}`:'';const tag=dir?`<em class="rbn">${dir}</em>`:'';
     h.pcs.forEach((pc,pi)=>{const off=LANE.get(hx+':'+pi)||0,Q0=pc.ll.map(q=>v.P(q[0],q[1])),Q=laneQ(Q0,off),d=o.story?pdfDs(Q):pdfD(v,pc.ll);
       if(o.story)CHEV.push({Q,t:pc.t,col:pc.t==='ride'?pc.col:pc.t==='walk'?'#3F4B5B':pc.t==='paseo'?'#16A34A':pc.t==='car'?col:'#fff'});
-      rs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?(o.story?`<path d="${d}" stroke="#fff" stroke-width="9" stroke-opacity=".92" ${PRC}/>`:pdfDots(d)):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>v.P(q[0],q[1])),col):pdfBand(d,col)):pdfBoard(Q,pc.fl?'flight':'train',7,true)});
+      rs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?(o.story?`<path d="${d}" stroke="#fff" stroke-width="8.4" ${PRC}/><path d="${d}" stroke="#56606E" stroke-width="5" ${PRC}/>`:pdfDots(d)):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>v.P(q[0],q[1])),col):pdfBand(d,col)):pdfBoard(Q,pc.fl?'flight':'train',7,true)});
     // the line along the route is soft-booked: a badge may sit on it, a card would rather not
     for(const pc of h.pcs){const Q=pc.ll.map(q=>v.P(q[0],q[1]));for(let j=1;j<Q.length;j++){const a=Q[j-1],b=Q[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/14);for(let s=0;s<n;s++){const x=a[0]+(b[0]-a[0])*s/n,y=a[1]+(b[1]-a[1])*s/n;B.add([x-6,y-6,x+6,y+6],1)}}}
     if(h.mode==='metro')h.pcs.forEach((pc,j)=>{const Q=pc.ll.map(q=>v.P(q[0],q[1]));if(pc.t==='ride')badges.push({Q,hk:hk2,h:tag+`<i class="rln" style="--lc:${pc.col};--lt:${pdfInk(pc.col)}">${pdfEsc(pc.ref)}</i>${durTxt(Math.round(pc.min))}`,w:durTxt(Math.round(pc.min)).length*6.6+pc.ref.length*7+40+(dir?dir.length*5.2+8:0)});
         else{const m=j===0?h.wIn:j===h.pcs.length-1?h.wOut:0;if(m>=3&&pdfLen(Q)>56)badges.push({Q,hk:hk2,h:`${ic('walk',11,2.4)}${m} min`,w:62})}});
     else if((h.mode==='walk'||h.mode==='didi')&&h.min){const Q=h.pcs[0].ll.map(q=>v.P(q[0],q[1]));if(pdfLen(Q)>70)badges.push({Q,hk:hk2,h:tag+`${ic(h.mode==='walk'?'walk':'taxi',11,2.4)}${durTxt(h.min)}`,w:durTxt(h.min).length*6.6+36+(dir?dir.length*5.2+8:0)})}}
   svg+=rs;
-  // the way the day goes: a row of chevrons inside every line, pointing on to the next stop
-  for(const c of CHEV){const L=pdfLen(c.Q);if(L<24)continue;const step=c.t==='walk'?11:22,ink=c.t==='walk'?'#fff':c.t==='car'?'#fff':'#fff',sz=c.t==='walk'?2.2:2.4;
+  // the way the day goes: a row of chevrons inside every line, a tone of the line's own colour, pointing on to the next stop
+  const tone=c=>{const h=String(c||'#888').replace('#',''),n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);let r=n>>16&255,g=n>>8&255,b=n&255;const lum=(.299*r+.587*g+.114*b)/255,f=lum>.55?-.3:.34;
+    const m=x=>Math.round(f<0?x*(1+f):x+(255-x)*f);return `rgb(${m(r)},${m(g)},${m(b)})`};
+  for(const c of CHEV){const L=pdfLen(c.Q);if(L<24)continue;const walk=c.t==='walk',lc=walk?'#56606E':c.col,step=walk?14:18,ink=tone(lc),sz=walk?2.1:2.3;
     for(let at=step*.6;at<L-6;at+=step){const [x,y,ang]=pdfAlong(c.Q,at/L);
-      svg+=c.t==='walk'?`<path transform="translate(${pdfF(x)} ${pdfF(y)}) rotate(${ang.toFixed(1)})" d="M-2.4 -3.6L1.6 0L-2.4 3.6" fill="none" stroke="#3F4B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
-        :`<path transform="translate(${pdfF(x)} ${pdfF(y)}) rotate(${ang.toFixed(1)})" d="M-1.8 -${sz}L1 0L-1.8 ${sz}" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`}}
+      svg+=`<path transform="translate(${pdfF(x)} ${pdfF(y)}) rotate(${ang.toFixed(1)})" d="M-1.9 -${sz}L1.2 0L-1.9 ${sz}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`}}
   // where stops crowd together on the map, a zoom box shows them closer, with their own pins and ways; on the map a dashed frame marks the spot
   const pin={};for(const k of keys)pin[k]=P(k);
   const par={};const fnd=k=>par[k]===k?k:(par[k]=fnd(par[k]));for(const k of keys)par[k]=k;
