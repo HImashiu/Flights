@@ -4229,7 +4229,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='2c698d2aa061';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='790307f30275';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4780,6 +4780,105 @@ function xlFileName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return (
 Object.assign(ACT,{xlsx:()=>{try{const {blob}=xlPriceBook(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=xlFileName();document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Prices saved as Excel')}catch(e){console.error(e);toast('Could not make the Excel file')}}});
 
+// ===== pdfmap.js =====
+// ---------- the app's own map for the PDF ----------
+// The same OpenFreeMap vector tiles and the same game colours and road widths as the live map (mapstyle.js: MS, RW),
+// drawn on a 2D canvas so the PDF gets a picture of it on any device (the live map is WebGL and cannot be printed).
+// A view is a centre, a zoom on our 256 px tile scale (as MAP.z) and a size in px; view.P(lon,lat) gives its [x,y].
+const PDFM={tj:null,tiles:new Map(),url:new Map(),want:new Map()};
+const pdfMerc=lat=>{const s=Math.sin(Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
+const pdfUnmerc=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
+function pdfView(o){const v={...o},ws=256*2**v.z;v.ws=ws;v.cx=(v.lon+180)/360*ws;v.cy=pdfMerc(v.lat)*ws;
+  v.P=(lon,lat)=>{let x=(lon+180)/360*ws-v.cx;if(v.wrap){while(x>ws/2)x-=ws;while(x<-ws/2)x+=ws}return [x+v.W/2,pdfMerc(lat)*ws-v.cy+v.H/2]};
+  v.key=[v.lon.toFixed(5),v.lat.toFixed(5),v.z.toFixed(3),v.W,v.H].join(',');return v}
+// the view that shows these [lon,lat] points inside box [x0,y0,x1,y1] of a W×H view, no closer than zmax
+function pdfFit(pts,W,H,box,zmax,zmin){const xs=pts.map(p=>(p[0]+180)/360),ys=pts.map(p=>pdfMerc(p[1]));
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),bw=box[2]-box[0],bh=box[3]-box[1];
+  let z=Math.log2(Math.min(bw/Math.max(x1-x0,1e-9),bh/Math.max(y1-y0,1e-9))/256);z=Math.max(zmin||1,Math.min(zmax||16,z));
+  const ws=256*2**z,mx=(x0+x1)/2*ws,my=(y0+y1)/2*ws,cx=mx-((box[0]+box[2])/2-W/2),cy=my-((box[1]+box[3])/2-H/2);
+  return pdfView({lon:cx/ws*360-180,lat:pdfUnmerc(cy/ws),z:+z.toFixed(3),W,H})}
+
+// ---- Mapbox Vector Tile reader (protobuf): layers of features with their properties and geometry in tile units ----
+function pdfMVT(buf){const b=new Uint8Array(buf),td=new TextDecoder();let p=0;
+  const vi=()=>{let r=0,s=1,c;do{c=b[p++];r+=(c&127)*s;s*=128}while(c>=128);return r};
+  const skip=t=>{if(t===0)vi();else if(t===1)p+=8;else if(t===2){const l=vi();p+=l}else if(t===5)p+=4};
+  const S=()=>{const l=vi(),s=td.decode(b.subarray(p,p+l));p+=l;return s};
+  const out={};
+  while(p<b.length){const k=vi();if((k>>3)!==3||(k&7)!==2){skip(k&7);continue}
+    const e=(n=>p+n)(vi()),L={keys:[],vals:[],feats:[],ext:4096};let name='';
+    while(p<e){const k2=vi(),f2=k2>>3,t2=k2&7;
+      if(f2===1)name=S();
+      else if(f2===2){const e2=(n=>p+n)(vi()),F={type:0,tags:[],geom:[]};
+        while(p<e2){const k3=vi(),f3=k3>>3,t3=k3&7;if(f3===2||f3===4){const e3=(n=>p+n)(vi()),A=f3===2?F.tags:F.geom;while(p<e3)A.push(vi())}else if(f3===3)F.type=vi();else skip(t3)}
+        L.feats.push(F)}
+      else if(f2===3)L.keys.push(S());
+      else if(f2===4){const e2=(n=>p+n)(vi());let v=null;
+        while(p<e2){const k3=vi(),f3=k3>>3,t3=k3&7;
+          if(f3===1)v=S();else if(f3===2){v=new DataView(b.buffer,b.byteOffset+p,4).getFloat32(0,true);p+=4}else if(f3===3){v=new DataView(b.buffer,b.byteOffset+p,8).getFloat64(0,true);p+=8}
+          else if(f3===4||f3===5)v=vi();else if(f3===6){const n=vi();v=n%2?-(n+1)/2:n/2}else if(f3===7)v=!!vi();else skip(t3)}
+        L.vals.push(v)}
+      else if(f2===5)L.ext=vi();else skip(t2)}
+    for(const F of L.feats){const pr={};for(let i=0;i+1<F.tags.length;i+=2)pr[L.keys[F.tags[i]]]=L.vals[F.tags[i+1]];F.p=pr}
+    out[name]=L}
+  return out}
+function pdfGeom(g){const out=[];let x=0,y=0,i=0,cur=null;
+  while(i<g.length){const c=g[i++],id=c&7,n=c>>3;
+    if(id===1||id===2){for(let j=0;j<n;j++){const dx=g[i++],dy=g[i++];x+=(dx>>>1)^-(dx&1);y+=(dy>>>1)^-(dy&1);if(id===1){cur=[[x,y]];out.push(cur)}else cur.push([x,y])}}}
+  return out}
+
+async function pdfTileJSON(){if(PDFM.tj)return PDFM.tj;const r=await fetch(OFM+'/planet');PDFM.tj=await r.json();return PDFM.tj}
+async function pdfTile(z,x,y){const k=z+'/'+x+'/'+y;if(PDFM.tiles.has(k))return PDFM.tiles.get(k);
+  const pr=(async()=>{try{const tj=await pdfTileJSON(),u=tj.tiles[0].replace('{z}',z).replace('{x}',x).replace('{y}',y);const r=await fetch(u);if(!r.ok)return null;return pdfMVT(await r.arrayBuffer())}catch(e){return null}})();
+  PDFM.tiles.set(k,pr);return pr}
+
+// MapLibre's interpolate, on its zoom (ours minus one)
+const pdfLin=(z,st)=>{if(z<=st[0][0])return st[0][1];for(let i=1;i<st.length;i++)if(z<=st[i][0]){const [a,va]=st[i-1],[b,vb]=st[i];return va+(vb-va)*(z-a)/(b-a)}return st[st.length-1][1]};
+const pdfExp=(z,st,base)=>{if(z<=st[0][0])return st[0][1];for(let i=1;i<st.length;i++)if(z<=st[i][0]){const [a,va]=st[i-1],[b,vb]=st[i],t=(base**(z-a)-1)/(base**(b-a)-1);return va+(vb-va)*t}return st[st.length-1][1]};
+const pdfMix=(c1,c2,t)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),a=h(c1),b=h(c2);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')};
+
+// the base map of a view as a canvas, scale times its size in px
+async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math.min(14,Math.floor(zm+.35))),n=2**tz;
+  const cv=document.createElement('canvas');cv.width=Math.round(v.W*scale);cv.height=Math.round(v.H*scale);const g=cv.getContext('2d');g.scale(scale,scale);
+  // the tiles under the view
+  const tw=v.ws/n,tx0=Math.floor((v.cx-v.W/2)/tw),tx1=Math.floor((v.cx+v.W/2)/tw),ty0=Math.max(0,Math.floor((v.cy-v.H/2)/tw)),ty1=Math.min(n-1,Math.floor((v.cy+v.H/2)/tw));
+  const want=[];for(let x=tx0;x<=tx1;x++)for(let y=ty0;y<=ty1;y++)want.push([x,y]);
+  const got=await Promise.all(want.map(([x,y])=>pdfTile(tz,((x%n)+n)%n,y).then(t=>({x,y,t}))));
+  // a tile's feature as screen paths
+  const TP=(T,f)=>{const s=tw/T.ext,ox=T.x*tw-v.cx+v.W/2,oy=T.y*tw-v.cy+v.H/2;return pdfGeom(f.geom).map(r=>r.map(q=>[ox+q[0]*s,oy+q[1]*s]))};
+  const path=(rings,close)=>{g.beginPath();for(const r of rings){r.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(close)g.closePath()}};
+  const each=(layer,test,fn)=>{for(const o of got){if(!o.t||!o.t[layer])continue;const T={...o.t[layer],x:o.x,y:o.y};for(const f of T.feats)if(!test||test(f.p,f))fn(TP(T,f),f.p,f)}};
+  const fillL=(layer,test,col,alpha)=>{g.save();g.globalAlpha=alpha==null?1:alpha;g.fillStyle=col;each(layer,test,(R,p,f)=>{if(f.type!==3)return;path(R,true);g.fill()});g.restore()};
+  const lineL=(layer,test,col,w,dash,cap)=>{g.save();g.strokeStyle=col;g.lineJoin='round';g.lineCap=cap||'round';if(dash)g.setLineDash(dash);each(layer,test,(R,p,f)=>{const lw=typeof w==='function'?w(p):w;if(lw<=0)return;g.lineWidth=lw;path(R,f.type===3);g.stroke()});g.restore()};
+  const has=(k,list)=>p=>list.includes(p[k]);
+  // land: other countries a shade darker far out, China, Taiwan and Japan the light land (as the trip board)
+  g.fillStyle=pdfMix(MS.other,MS.land,(zm-5.5)/1.5);g.fillRect(0,0,v.W,v.H);
+  if(zm<7.2&&typeof HOME_LAND!=='undefined'&&HOME_LAND){g.fillStyle=MS.land;g.beginPath();
+    for(const f of HOME_LAND.features||[]){const G=f.geometry,polys=G.type==='Polygon'?[G.coordinates]:G.coordinates;for(const poly of polys)for(const r of poly){const raw=q=>(q[0]+180)/360*v.ws-v.cx+v.W/2,sh=v.P(r[0][0],r[0][1])[0]-raw(r[0]);r.forEach((q,i)=>{const x=raw(q)+sh,y=v.P(q[0],q[1])[1];i?g.lineTo(x,y):g.moveTo(x,y)})}}
+    g.fill('evenodd')}
+  if(zm>=14)fillL('landuse',has('class',['residential','neighbourhood','commercial','retail']),MS.block,pdfLin(zm,[[14,0],[15,.85]]));
+  fillL('park',null,MS.green);
+  fillL('landcover',has('class',['grass','wood','forest']),MS.green);fillL('landcover',has('class',['farmland']),MS.green,.45);
+  fillL('landuse',has('class',['park','cemetery','pitch','stadium','grass','garden','golf_course','playground']),MS.green);
+  // water: the white beach line first, then the water over its inner half; rivers the same; the faint grid on the sea
+  lineL('water',null,MS.beach,pdfLin(zm,[[4,4],[10,8],[16,14]]));
+  if(zm>=8){lineL('waterway',null,MS.beach,pdfExp(zm,[[8,3],[14,10],[18,40]],1.5));lineL('waterway',null,MS.water,pdfExp(zm,[[8,1],[14,5],[18,30]],1.5))}
+  fillL('water',null,MS.water);
+  {const pc=document.createElement('canvas');pc.width=pc.height=14;const q=pc.getContext('2d');q.strokeStyle=MS.grid;q.globalAlpha=.55;q.lineWidth=1;q.beginPath();q.moveTo(.5,0);q.lineTo(.5,14);q.moveTo(0,.5);q.lineTo(14,.5);q.stroke();
+    g.save();g.fillStyle=g.createPattern(pc,'repeat');each('water',null,(R,p,f)=>{if(f.type!==3)return;path(R,true);g.fill()});g.restore()}
+  // rail
+  if(zm>=9){const rf=p=>['rail','transit'].includes(p.class)&&p.brunnel!=='tunnel';lineL('transportation',rf,zm<13?MS.rail:'#8A8F9A',pdfLin(zm,[[9,.8],[13,1],[14,1.2],[17,2.2]]))}
+  // buildings: a soft shadow, the side, the top
+  if(zm>=14){fillL('building',null,MS.shadow,pdfLin(zm,[[14,0],[15,.06]]));g.save();g.translate(1.6,2.4);fillL('building',null,MS.bside);g.restore();fillL('building',null,MS.btop)}
+  // roads: which classes show at this zoom, then casing and fill at the board's widths
+  const RC=['motorway','trunk','primary','secondary','tertiary','minor','service'],show=zm<5.5?[]:zm<9?['motorway']:zm<10?['motorway','trunk','primary']:zm<12.5?['motorway','trunk','primary','secondary','tertiary']:zm<14?RC.slice(0,6):RC;
+  const RW2=(p,k)=>{const f=pdfExp(zm,[[5,.06],[11,.28],[13,.5],[16,1],[19,2.4]],1.6),w=(p.ramp===1?RW.ramp:RW[p.class]||RW.service)[k];return Math.max(.5,w*f)};
+  const ground=p=>show.includes(p.class)&&p.brunnel!=='tunnel'&&p.brunnel!=='bridge',bridge=p=>show.includes(p.class)&&p.brunnel==='bridge';
+  const order=p=>RC.length-RC.indexOf(p.class);
+  const roads=(test,col,k)=>{const L=[];each('transportation',test,(R,p,f)=>L.push([order(p),R,p]));L.sort((a,b)=>b[0]-a[0]);g.save();g.strokeStyle=col;g.lineJoin='round';g.lineCap='round';for(const [,R,p] of L){g.lineWidth=RW2(p,k);path(R,false);g.stroke()}g.restore()};
+  if(zm>=14.5){const ped=p=>p.class==='path'&&['pedestrian','living_street','footway'].includes(p.subclass)&&p.brunnel!=='tunnel';lineL('transportation',ped,MS.cas,pdfExp(zm,[[14.5,2],[16,6],[19,14]],1.6));lineL('transportation',ped,MS.fill,pdfExp(zm,[[14.5,1],[16,3.6],[19,10]],1.6))}
+  if(zm>=7.5)roads(ground,MS.cas,0);roads(ground,zm<7.5?'#FFFFFF':MS.fill,1);roads(bridge,MS.casUp,0);roads(bridge,MS.fill,1);
+  return cv}
+
 // ===== pdf.js =====
 // ---------- the itinerary as a PDF: a printed brochure of the Week and Day views ----------
 // One A4 landscape document built from the same data and helpers as the itinerary, laid out like a city guide or an
@@ -4809,7 +4908,8 @@ function pdfGuideMatch(i){if(typeof GD==='undefined'||!GD||!GD.places)return nul
   return GD.places.find(p=>p.img&&(!ks.length||ks.includes(p.c))&&[p.n,p.wt,p.lo].some(n=>n&&pdfNorm(n)===t))||null}
 function pdfGuideNear(i,m){if(typeof GD==='undefined'||!GD||!GD.places||i.lat==null)return null;let best=null,bd=m||700;
   for(const p of GD.places){if(!p.img||!p.ll)continue;const d=km(i,{lat:p.ll[0],lon:p.ll[1]})*1000;if(d<bd){bd=d;best=p}}return best}
-function pdfCityPhoto(c){if(!c)return '';if(c.travel){const j=T.cities.indexOf(c);c=T.cities.slice(j+1).find(x=>!x.travel&&!x.open)||T.cities.slice(0,j).reverse().find(x=>!x.travel&&!x.open)}
+function pdfCityPhoto(c){const u=pdfCityPhoto0(c);if(u||!c)return u;const it=T.items.find(i=>i.city===c.id&&dayOfItem(i)!=null&&i.photos&&i.photos[0]&&i.kind!=='stay');return it?it.photos[0]:''}
+function pdfCityPhoto0(c){if(!c)return '';if(c.travel){const j=T.cities.indexOf(c);c=T.cities.slice(j+1).find(x=>!x.travel&&!x.open)||T.cities.slice(0,j).reverse().find(x=>!x.travel&&!x.open)}
   if(!c)return '';try{return cityPhoto(c)||''}catch(e){return ''}}
 function pdfPhotoOf(i){if(!i)return '';
   if(i.syn){const s=i.stay;return s&&s.photos&&s.photos[0]||''}
@@ -4860,31 +4960,6 @@ async function pdfRoutes(ms){if(typeof hopRoute!=='function'||typeof solveRoutes
       try{const H=hopPlan(h.a,h.b);if(H.mode==='metro')hopPieces(H,h.a,h.b);else hopRoute(h.a,h.b,H.mode==='walk'?'foot':'car')}catch(e){}}
     await new Promise(r=>setTimeout(r,120));if(!RWANT.length&&!RBUSY)break;
     while(Date.now()-t0<lim&&(RWANT.length||RBUSY)){if(!RBUSY)solveRoutes();await new Promise(r=>setTimeout(r,200))}}}
-
-// ---------- the day drawn as a plan: the city's metro lines in grey, the day's route in colour, the stops numbered ----------
-function pdfMetroLines(b){const M=typeof METRO!=='undefined'&&METRO&&METRO.cities?METRO.cities:null;if(!M)return [];const out=[];
-  for(const k in M)for(const L of (M[k].lines||[]))for(const p of (L.c||[])){const q=[];let x=0,y=0;for(let j=0;j<p.length;j+=2){x+=p[j];y+=p[j+1];q.push([x/1e5,y/1e5])}
-    if(q.some(v=>v[0]>b[0]&&v[0]<b[2]&&v[1]>b[1]&&v[1]<b[3]))out.push(q)}
-  return out}
-function pdfDayMap(d,L,W,H){const pts=L.filter(x=>x.i&&!pdfMove(x.i)&&x.i.lat!=null&&x.i.lon!=null).map(x=>({x,lat:+x.i.lat,lon:+x.i.lon}));
-  if(!pts.length)return '';
-  let w0=Math.min(...pts.map(p=>p.lon)),w1=Math.max(...pts.map(p=>p.lon)),s0=Math.min(...pts.map(p=>p.lat)),s1=Math.max(...pts.map(p=>p.lat));
-  const k=Math.cos((s0+s1)/2*Math.PI/180),mn=.012;let dx=(w1-w0)*k,dy=s1-s0;if(dx<mn){w0-=(mn-dx)/2/k;w1+=(mn-dx)/2/k;dx=mn}if(dy<mn){s0-=(mn-dy)/2;s1+=(mn-dy)/2;dy=mn}
-  const pad=28,sc=Math.min((W-2*pad)/dx,(H-2*pad)/dy),ox=(W-dx*sc)/2,oy=(H-dy*sc)/2;
-  const scr=(lon,lat)=>[ox+(lon-w0)*k*sc,oy+(s1-lat)*sc];
-  const bx=[w0-(ox/sc)/k,s0-(oy/sc),w1+(ox/sc)/k,s1+(oy/sc)];
-  const bg=pdfMetroLines(bx).map(q=>`<path d="M${q.map(p=>scr(p[0],p[1]).map(v=>v.toFixed(1)).join(' ')).join('L')}" class="mbg"/>`).join('');
-  const c=cityOnDay(d);let rt='';
-  for(const x of L){if(!x.hop||!x.hop.a||x.hop.move)continue;try{rt+=hopSvg(x.hop.a,x.hop.b,scr,'#151515')}catch(e){}}
-  // the stops: a numbered dot in the city's colour; a walk's points smaller and open; the hotel a black square
-  const seen=[];const pins=pts.map(p=>{const [X,Y]=scr(p.lon,p.lat),i=p.x.i;
-    if(i.syn){if(seen.some(s=>Math.hypot(s[0]-X,s[1]-Y)<4))return '';seen.push([X,Y]);return `<rect x="${(X-6).toFixed(1)}" y="${(Y-6).toFixed(1)}" width="12" height="12" rx="1.5" class="mh"/><text x="${X.toFixed(1)}" y="${(Y+2.8).toFixed(1)}" class="mht">H</text>`}
-    const kid=i.walk&&!isWalkHead(i),r=kid?5.6:7.4;
-    return `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r}" class="${kid?'mk':'mp'}"${kid?'':` style="fill:${c?c.color:'#151515'}"`}/><text x="${X.toFixed(1)}" y="${(Y+(kid?2.3:2.9)).toFixed(1)}" class="${kid?'mkt':'mpt'}">${p.x.n}</text>`}).join('');
-  // a scale bar in round metres
-  const mPerU=110574/sc,targ=W*.22*mPerU,m=[100,200,250,500,1000,2000,5000,10000].reduce((a,v)=>v<=targ?v:a,100),bw=m/mPerU;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" class="dmap">${bg}${rt}${pins}<path d="M${W-pad} ${H-16}h-${bw.toFixed(1)}" class="msb"/><text x="${(W-pad-bw/2).toFixed(1)}" y="${H-21}" class="mst">${m>=1000?m/1000+' km':m+' m'}</text><text x="${pad-10}" y="${H-14}" class="mno">N ↑</text></svg>`}
-
 // a city's photos: its own, then the guide's best places there, for days and strips that would otherwise repeat one picture
 function pdfCityPics(c){const out=[];const add=u=>{if(u&&!out.includes(u))out.push(u)};add(pdfCityPhoto(c));
   if(c&&c.travel){const j=T.cities.indexOf(c);c=T.cities.slice(j+1).find(x=>!x.travel&&!x.open)||c}
@@ -4894,41 +4969,6 @@ function pdfCityPics(c){const out=[];const add=u=>{if(u&&!out.includes(u))out.pu
 function pdfLegEnds(i){const A=tdEnd(i),B=tdEnd(i,1);const ll=x=>x&&x.lat!=null&&x.lon!=null?{lat:+x.lat,lon:+x.lon,n:x.city||x.name||''}:null;
   let a=ll(A),b=ll(B);if(!a&&typeof apLL==='function'){const q=apLL(i.from);if(q)a={lon:q[0],lat:q[1],n:i.from}}if(!b&&typeof apLL==='function'){const q=apLL(i.to);if(q)b={lon:q[0],lat:q[1],n:i.to}}
   return a&&b?{a,b}:null}
-function pdfLegMap(d,L,W,H){const mv=L.map(x=>x.i).filter(i=>i&&pdfMove(i)).map(i=>({i,e:pdfLegEnds(i)})).filter(m=>m.e);if(!mv.length)return '';
-  const P=mv.flatMap(m=>[m.e.a,m.e.b]),asia=P.every(p=>p.lon>95&&p.lon<150&&p.lat>15);
-  let x0=Math.min(...P.map(p=>p.lon)),x1=Math.max(...P.map(p=>p.lon)),y0=Math.min(...P.map(p=>p.lat)),y1=Math.max(...P.map(p=>p.lat));
-  if(!asia){const out=mv.find(m=>!(m.e.a.lon>95&&m.e.b.lon>95));const far=out.e.a.lon>95?out.e.b:out.e.a,near=out.e.a.lon>95?out.e.a:out.e.b;
-    // an ocean crossing: the two ends and an arc, no land
-    const A=far===out.e.a?[60,H*.62]:[W-60,H*.62],B=far===out.e.a?[W-60,H*.62]:[60,H*.62],mx=(A[0]+B[0])/2,cy=H*.18;
-    const K=out.i.kind==='flight'?'#2F64E0':'#E8590C',lab=(p,q,code,al)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${K}"/><text x="${q[0]}" y="${q[1]+30}" text-anchor="middle" class="lgc">${pdfEsc(code)}</text><text x="${q[0]}" y="${q[1]+46}" text-anchor="middle" class="lgn">${pdfEsc(p.n)}</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" class="dmap"><path d="M${A[0]} ${A[1]}Q${mx} ${cy} ${B[0]} ${B[1]}" class="lga" style="stroke:${K}"/>${lab(out.e.a,A,out.i.from||'')}${lab(out.e.b,B,out.i.to||'')}<text x="${W/2}" y="${H*.42}" text-anchor="middle" class="lgt">${pdfEsc(out.i.sub||out.i.title||'')}</text><text x="${W/2}" y="${H*.42+16}" text-anchor="middle" class="lgn">${out.i.dur?pdfEsc(durTxt(out.i.dur)):''}</text></svg>`}
-  const mn=2.2;let k=Math.cos((y0+y1)/2*Math.PI/180),dx=(x1-x0)*k,dy=y1-y0;if(dx<mn){x0-=(mn-dx)/2/k;x1+=(mn-dx)/2/k;dx=mn}if(dy<mn){y0-=(mn-dy)/2;y1+=(mn-dy)/2;dy=mn}
-  const pad=60,sc=Math.min((W-2*pad)/dx,(H-2*pad)/dy),ox=(W-dx*sc)/2,oy=(H-dy*sc)/2,scr=(lon,lat)=>[ox+(lon-x0)*k*sc,oy+(y1-lat)*sc];
-  let land='';try{for(const f of (HOME_LAND.features||[]))for(const poly of f.geometry.coordinates)for(const r of poly){if(r.length<4)continue;land+='M'+r.map(p=>scr(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join('L')+'Z'}}catch(e){}
-  const ends=[];let lines='';
-  for(const m of mv){const A=scr(m.e.a.lon,m.e.a.lat),B=scr(m.e.b.lon,m.e.b.lat),K=m.i.kind==='flight'?'#2F64E0':'#E8590C';
-    if(m.i.kind==='flight'){const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2-Math.hypot(B[0]-A[0],B[1]-A[1])*.18;lines+=`<path d="M${A[0].toFixed(1)} ${A[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}" class="lga" style="stroke:${K}"/>`}
-    else lines+=`<path d="M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}" class="lgr" style="stroke:${K}"/>`;
-    let arr='';try{const a=mvArr(m.i);if(a)arr=a.t}catch(e){}
-    ends.push({q:A,n:m.e.a.n,t:m.i.t||'',K},{q:B,n:m.e.b.n,t:arr,K})}
-  const seen=[];const pins=ends.filter(e=>{if(seen.some(s=>Math.hypot(s[0]-e.q[0],s[1]-e.q[1])<8))return false;seen.push(e.q);return true}).map(e=>{const right=e.q[0]<W*.62;
-    return `<circle cx="${e.q[0].toFixed(1)}" cy="${e.q[1].toFixed(1)}" r="6.5" class="lgp" style="stroke:${e.K}"/><text x="${(e.q[0]+(right?12:-12)).toFixed(1)}" y="${(e.q[1]-1).toFixed(1)}" text-anchor="${right?'start':'end'}" class="lgn"><tspan class="lgc2">${pdfEsc(e.n)}</tspan></text>${e.t?`<text x="${(e.q[0]+(right?12:-12)).toFixed(1)}" y="${(e.q[1]+13).toFixed(1)}" text-anchor="${right?'start':'end'}" class="lgtm">${pdfEsc(e.t)}</text>`:''}`}).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" class="dmap"><path d="${land}" class="lgl"/>${lines}${pins}<text x="${pad-38}" y="${H-14}" class="mno">N ↑</text></svg>`}
-function pdfSpanKm(L){const p=L.filter(x=>x.i&&!pdfMove(x.i)&&x.i.lat!=null&&x.i.lon!=null).map(x=>x.i);let m=0;for(let a=0;a<p.length;a++)for(let b=a+1;b<p.length;b++)m=Math.max(m,km(p[a],p[b]));return m}
-
-// the route on China, Taiwan and Japan (HOME_LAND), the cities in order joined by one line, labels kept apart
-function pdfRouteMap(w,h){const cs=T.cities.filter(c=>!c.travel&&!c.open&&c.lat!=null&&c.lon!=null);if(!cs.length)return '';
-  const x0=Math.min(...cs.map(c=>c.lon))-4,x1=Math.max(...cs.map(c=>c.lon))+4,y0=Math.min(...cs.map(c=>c.lat))-3,y1=Math.max(...cs.map(c=>c.lat))+3;
-  const k=Math.cos((y0+y1)/2*Math.PI/180),s=Math.min(w/((x1-x0)*k),h/(y1-y0)),ox=(w-(x1-x0)*k*s)/2,oy=(h-(y1-y0)*s)/2;
-  const P=(lon,lat)=>[ox+(lon-x0)*k*s,oy+(y1-lat)*s];
-  let land='';try{for(const f of (HOME_LAND.features||[]))for(const poly of f.geometry.coordinates)for(const r of poly){if(r.length<4)continue;land+='M'+r.map(p=>P(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join('L')+'Z'}}catch(e){}
-  const pts=cs.map(c=>P(c.lon,c.lat)),line=pts.map((p,j)=>(j?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
-  const placed=[];const labs=cs.map((c,j)=>{const [x,y0]=pts[j];let y=y0;const right=!(j>0&&pts[j-1][0]<x&&Math.abs(pts[j-1][0]-x)<16&&Math.abs(pts[j-1][1]-y0)<10)&&x<w*.8;
-    for(let g=0;g<8&&placed.some(q=>q.r===right&&Math.abs(q.x-x)<45&&Math.abs(q.y-y)<6.5);g++)y+=6.5;placed.push({x,y,r:right});
-    const lk=Math.abs(y-y0)>.5?`<path d="M${x.toFixed(1)},${y0.toFixed(1)}L${(x+(right?4.5:-4.5)).toFixed(1)},${y.toFixed(1)}" class="lk"/>`:'';
-    return `${lk}<circle cx="${x.toFixed(1)}" cy="${y0.toFixed(1)}" r="3" fill="${c.color}"/><text x="${(x+(right?6:-6)).toFixed(1)}" y="${(y+1.6).toFixed(1)}" text-anchor="${right?'start':'end'}" class="ml"><tspan class="mn">${pdf2(j+1)}</tspan> ${pdfEsc(pdfShort(c))}</text>`}).join('');
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"><path d="${land}" class="land"/><path d="${line}" class="rl"/>${labs}</svg>`}
-
 // ---------- pieces ----------
 // a photo as a background, in layers: the big copy, the small one, and a fallback (the city's photo) for a link that no longer opens
 function pdfPhoto(url,cls,cap,fb){const ls=[...new Set([pdfImg(url),url,fb&&fb!==url?pdfImg(fb):'',fb&&fb!==url?fb:''].filter(Boolean))],bg=ls.map(u=>`url('${pdfEsc(u)}')`).join(',');return `<div class="ph ${cls||''}"${bg?` style="background-image:${bg}"`:''}>${cap?`<span class="cap">${pdfEsc(cap)}</span>`:''}</div>`}
@@ -4943,180 +4983,572 @@ function pdfCover(){const n=tripDays(),cs=T.cities.filter(c=>!c.travel&&!c.open)
     <div class="cvt"><h1>${pdfEsc(T.name||'Trip')}</h1><p>${pdfEsc(pdfDate(1,{day:'numeric',month:'long'}))} — ${pdfEsc(pdfDate(n,{day:'numeric',month:'long',year:'numeric'}))}</p></div>
     <div class="cvb"><span>${pdfEsc(cs.map(pdfShort).join('  ·  '))}</span><span>${pdfEsc(ppl)}</span></div></section>`}
 
-function pdfRoute(pn){const n=tripDays(),cs=T.cities.filter(c=>!c.travel&&!c.open),st=cityStarts(),nights=cs.reduce((a,c)=>a+c.nights,0);let te=null;try{te=tripEach()}catch(e){}
-  const rows=cs.map((c,j)=>{const s=st[c.id],sy=pdfStayOf(c);return `<div class="rr">${pdfPhoto(pdfCityPhoto(c),'rph')}<span class="rno" style="color:${c.color}">${pdf2(j+1)}</span><span class="rn"><b>${pdfEsc(c.name)}</b><small>${pdfEsc(c.country||'')}${sy?' · '+pdfEsc(pdfStayName(sy)):''}</small></span><span class="rd">${pdfEsc(fmtSpan(s,s+c.nights))}</span><span class="rk">${c.nights}<small>${c.nights===1?'night':'nights'}</small></span></div>`}).join('');
-  return `<section class="pg route"><div class="rmap"><div class="kick">The route</div>${pdfRouteMap(160,170)}</div>
-    <div class="rlist"><div class="facts"><div><b>${n}</b><small>days</small></div><div><b>${cs.length}</b><small>cities</small></div><div><b>${nights}</b><small>nights</small></div>${te&&te.total?`<div><b>${fmtK(te.total)}</b><small>COP each</small></div>`:''}</div>${rows}</div>${pdfFoot(pn,'The route')}</section>`}
+// ---------- the app's map on a page ----------
+// Every map in the document is a view (pdfmap.js) drawn in three layers: the base (the app's own tiles and colours, rendered to a
+// picture before the document is built), the lines and pins as on the live map (an SVG in the view's pixels), and the labels and
+// photo cards (HTML set in millimetres). A view pixel prints at PX mm, so the app's 13 px labels print at the size they read on screen.
+const PX=.27;
+const pdfF=n=>(+n).toFixed(1);
+const pdfAt=(x,y)=>`left:${(x*PX).toFixed(2)}mm;top:${(y*PX).toFixed(2)}mm`;
+const pdfD=(v,ll)=>ll.map((q,i)=>{const p=v.P(q[0],q[1]);return (i?'L':'M')+pdfF(p[0])+' '+pdfF(p[1])}).join('');
+const pdfDs=P=>P.map((p,i)=>(i?'L':'M')+pdfF(p[0])+' '+pdfF(p[1])).join('');
+function pdfBaseImg(v){const u=PDFM.url.get(v.key);if(!u)PDFM.want.set(v.key,{lon:v.lon,lat:v.lat,z:v.z,W:v.W,H:v.H,wrap:!!v.wrap});
+  return u?`<img class="mb" src="${pdfEsc(u)}" alt="">`:'<div class="mb mb0"></div>'}
+function pdfFrame(v,svg,html,cls,style){return `<div class="mf ${cls||''}" style="width:${(v.W*PX).toFixed(2)}mm;height:${(v.H*PX).toFixed(2)}mm;${style||''}">${pdfBaseImg(v)}<svg class="mo" viewBox="0 0 ${v.W} ${v.H}" preserveAspectRatio="none">${svg}</svg>${html||''}<span class="attr">© OpenStreetMap · OpenFreeMap</span></div>`}
+// rectangles kept apart: every label, card, pin and badge books its box, and a new one goes only where nothing is booked
+function pdfBook(W,H){const R=[];const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  return {R,add(r,soft){r.soft=!!soft;R.push(r);return r},in(r,m){m=m==null?4:m;return r[0]>=m&&r[1]>=m&&r[2]<=W-m&&r[3]<=H-m},
+    free(r,m,hard){return this.in(r,m)&&!R.some(b=>(!hard||!b.soft)&&hit(r,b))},cost(r){let c=0;for(const b of R)if(hit(r,b)){const ix=Math.min(r[2],b[2])-Math.max(r[0],b[0]),iy=Math.min(r[3],b[3])-Math.max(r[1],b[1]);c+=ix*iy*(b.soft?.25:1)}return c}}}
+// a point and the direction a polyline runs at a fraction of its length
+function pdfAlong(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);let t=L*f;
+  for(let k=1;k<Q.length;k++){const l=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);if(t<=l||k===Q.length-1){const u=l?t/l:0;return [Q[k-1][0]+(Q[k][0]-Q[k-1][0])*u,Q[k-1][1]+(Q[k][1]-Q[k-1][1])*u,Math.atan2(Q[k][1]-Q[k-1][1],Q[k][0]-Q[k-1][0])*180/Math.PI]}t-=l}
+  return [Q[0][0],Q[0][1],0]}
+const pdfLen=Q=>{let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);return L};
+// the live map's ways of drawing a route (map.js, the day layer): a ride on a white edge with a soft shadow, a walk as ringed dots,
+// a taxi as a band in the day's colour, a leg inside a walk as a soft green trail, a train or flight as its board line with its vehicle
+const PRC='stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const pdfRide=(d,col)=>`<path d="${d}" stroke="#1E1E24" stroke-opacity=".16" stroke-width="13" ${PRC} transform="translate(0 1.5)"/><path d="${d}" stroke="#fff" stroke-width="10" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="6" ${PRC}/>`;
+const pdfDots=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${PRC}/><path d="${d}" stroke="${col||'#5B6B7F'}" stroke-width="4.6" stroke-dasharray="0 9" ${PRC}/>`;
+const pdfBand=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="4.4" ${PRC}/>`;
+const pdfTrail=d=>`<path d="${d}" stroke="#fff" stroke-width="11" ${PRC}/><path d="${d}" stroke="#16A34A" stroke-width="7" stroke-opacity=".85" ${PRC}/>`;
+function pdfBoard(P,mode,w,veh){const col=mode==='flight'?FLIGHTC:TRAINC,d=pdfDs(P);let s=`<path d="${d}" stroke="#fff" stroke-width="${w+5}" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="${w}" ${PRC}/>`;
+  if(veh&&pdfLen(P)>90){const [x,y,a]=pdfAlong(P,.5),V=vehShape(mode==='flight'?'flight':'train',col,w);s+=`<g transform="translate(${pdfF(x)} ${pdfF(y)}) rotate(${a.toFixed(0)})">${V.g}</g>`}return s}
+const pdfInk=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#fff';const n=parseInt(m[1],16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255>.62?'#1E1E24':'#fff'};
+const pdfSym=c=>c==='JPY'||c==='CNY'?'¥':(c||'')+' ';
 
-// the Week view: the seven days' photos as a strip, then a row a day with the hours across, a lane per overlap
+// ---------- a day as the map draws it ----------
+// The stops in time order as the live map joins them (dayRoute: the hotel it starts from, the stops, the hotel it ends at), the
+// stations of a train or flight that day set in, each walk counted as one stop; and each hop as the pieces it is travelled in,
+// along the streets, the metro track or the rail line, with its minutes and its price for one of us
+function pdfDay(d){const ds=dayRoute(d).map(i=>({...i}));
+  for(const m of dayMoves(d)){const A=pdfMoveEnd(m),B=pdfMoveEnd(m,1);if(!A||!B)continue;const tm=toMin(m.t);
+    let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
+    let arr='';try{const a=mvArr(m);if(a)arr=a.t}catch(e){}
+    ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:A.lat,lon:A.lon,title:A.n,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:B.lat,lon:B.lon,title:B.n,code:m.to,t:arr,city:m.city})}
+  const inW=k=>!!(k>0&&ds[k].walk&&ds[k-1].walk===ds[k].walk);
+  let n=0;const NUM=ds.map((i,k)=>i.hm||i.mv||inW(k)?0:++n);
+  const wSeen=new Set(),WK=ds.map((i,k)=>{if(!i.walk||inW(k))return null;const w=walkOf(i);if(!w)return null;if(wSeen.has(w.id))return {w,cont:1};wSeen.add(w.id);return {w}});
+  const rides=T.items.filter(i=>i.kind==='ride'&&dayOfItem(i)===d&&(!i.grp||isChosen(i))).map(i=>({i,t:toMin(i.t)})),usedR=new Set();
+  const hops=[null];
+  for(let k=1;k<ds.length;k++){const a=ds[k-1],b=ds[k],h={k,pcs:[]};hops.push(h);
+    if(a.mv&&b.mv&&a.mv===b.mv||km(a,b)>80){const mv=a.mv&&a.mv===b.mv?a.mv:null;h.mode=mv?'move':'far';h.mv=mv;h.km=km(a,b);
+      const rr=mv&&mv.kind==='train'&&typeof railRoute==='function'?railRoute(a,b):null;let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
+      h.pcs.push({t:'move',fl:!!(mv&&mv.kind==='flight'),ll:rr&&rl<1.6*h.km+30?rr:[[a.lon,a.lat],[b.lon,b.lat]]});
+      if(mv){h.min=mv.dur||null;h.cost=eachCost(mv)}continue}
+    let H;try{H=hopPlan(a,inW(k)?{...b,go:'walk'}:b)}catch(e){H=null}
+    if(!H){h.mode='walk';h.pcs.push({t:'walk',ll:[[a.lon,a.lat],[b.lon,b.lat]]});continue}
+    h.H=H;h.mode=inW(k)?'paseo':H.mode;h.min=H.min;h.km=H.km;
+    if(H.mode==='metro'){const N=H.R.N;for(const pc of hopPieces(H,a,b)){if(pc.walk){h.pcs.push({t:'walk',ll:pc.ll});continue}const L=N.lines[pc.r.line];
+        h.pcs.push({t:'ride',ll:pc.ll,col:lineInk(L.col||'#475569'),ln:L.n,ref:String(L.ref||String(L.n||'').replace(/\D+/g,'')||'M').slice(0,3),min:pc.r.min,a:N.st[pc.r.stops[0]],z:N.st[pc.r.stops[pc.r.stops.length-1]]})}
+      let f=H.R.fare,est=false;if(!f){const s=MX&&MX.fares&&MX.fares[N.st[H.R.walkIn.st].net],S=s&&s.single;if(S&&S.min!=null){f={p:Math.round((S.min+(S.max||S.min))/2),cur:s.cur};est=true}}
+      if(f){h.fare=f;h.est=est;h.cost=toCOP(f.p,f.cur)}h.wIn=H.R.walkIn.min;h.wOut=H.R.walkOut.min}
+    else{const rt=hopRoute(a,b,H.mode==='walk'||inW(k)?'foot':'car');h.pcs.push({t:inW(k)?'paseo':H.mode==='walk'?'walk':'car',ll:rt?rt.pts:[[a.lon,a.lat],[b.lon,b.lat]]});
+      if(rt&&rt.m)h.km=rt.m/1000;
+      if(H.mode==='didi'&&!inW(k)){const tb=toMin(b.t),r=rides.find(x=>!usedR.has(x)&&x.t!=null&&(tb==null||x.t<=tb)&&x.t>=(toMin(a.t)??-1)-5);
+        if(r){usedR.add(r);h.ride=r.i;h.cost=eachCost(r.i)}else{try{const B=hopBoth(H);h.fare={p:B.d.each,cur:H.jp?'JPY':'CNY'};h.est=true;h.cost=toCOP(B.d.each,h.fare.cur)}catch(e){}}}}}
+  return {d,ds,NUM,WK,inW,hops,c:cityOnDay(d)}}
+function pdfMoveEnd(m,end){const e=pdfLegEnds(m);if(!e)return null;const p=end?e.b:e.a;return {lat:+p.lat,lon:+p.lon,n:p.n}}
+// the hop in words, for the day's list: how, how long, how far or which line, and the price for one of us
+function pdfHopTxt(h,c){if(!h||h.mode==='paseo'||h.mode==='far')return null;
+  const jp=c&&c.country==='Japan',money=h.fare?`${h.est?'about ':''}${pdfSym(h.fare.cur)}${fmtN(h.fare.p)} each`:h.cost?fmtN(h.cost)+' COP each':'';
+  if(h.mode==='move')return null;
+  if(h.mode==='walk'){const m=h.km!=null?h.km<1?Math.round(h.km*100)*10+' m':h.km.toFixed(1)+' km':'';return {ic:'walk',col:'#5B6B7F',t:'Walk',s:[durTxt(h.min),m].filter(Boolean).join(' · ')}}
+  if(h.mode==='metro'){const rides=h.pcs.filter(p=>p.t==='ride');return {ic:'metro',col:rides[0]?rides[0].col:'#475569',t:'Metro',lines:rides.map(r=>({ref:r.ref,col:r.col,n:String(r.ln||'').replace(/\s*\(.*$/,'')})),s:[durTxt(h.min),h.wIn!=null&&h.wIn+h.wOut>0?`walk ${h.wIn+h.wOut} min`:''].filter(Boolean).join(' · '),cop:h.cost,est:h.est}}
+  return {ic:'taxi',col:(c&&c.color)||'#E8590C',t:h.ride?String(h.ride.title).replace(/\s*·.*$/,''):hopName('didi',jp),s:[durTxt(h.min),h.km!=null?(h.km<10?h.km.toFixed(1):Math.round(h.km))+' km':''].filter(Boolean).join(' · '),cop:h.cost,est:h.est}}
+
+// ---------- the day on the app's map, with the photos of its stops joined by the way between them ----------
+// seg: the indices of the day's stops on this page. The view fits them with room around for the cards; the hops are drawn as on the
+// live map; each stop gets its teardrop and a photo card set beside it where nothing else is (a thin line back to its pin);
+// the stations, the walk's landmarks and the minutes of each hop go where there is room left
+function pdfStopPhoto(i,w){if(!i)return '';if(i.hm)return (i.stay&&i.stay.photos&&i.stay.photos[0])||pdfCityPhoto(cityById(i.city));
+  if(i.photos&&i.photos[0])return i.photos[0];const g=pdfGuideMatch(i);if(g)return g.img;if(w&&w.photos&&w.photos[0])return w.photos[0];return pdfPhotoOf(i)}
+function pdfDayMap(M,seg,W,H,o){o=o||{};const {ds,NUM,inW,hops}=M,c=M.c||{},col=c.color||'#E8590C';
+  const S=new Set(seg),pts=seg.map(k=>[+ds[k].lon,+ds[k].lat]);
+  // the hops inside this page, and their points, so a path that swings out still shows
+  const hs=seg.filter(k=>k>0&&S.has(k-1)).map(k=>hops[k]).filter(h=>h&&h.mode!=='far'&&!(h.mode==='move'&&h.km>60));
+  const more=[];for(const h of hs)for(const p of h.pcs)for(let j=0;j<p.ll.length;j+=Math.max(1,Math.floor(p.ll.length/12)))more.push(p.ll[j]);
+  // the cards sit in two rails along the edges (left and right, or top and bottom, whichever lets the map come closer);
+  // the route keeps the middle, so no card lands on a path and no leader crosses another
+  const CW=128,CH=124,G=12,blk=o.block||[],nC=seg.filter(k=>NUM[k]).length;
+  const rails=or=>{const R=[];if(or==='v'){for(const [x0,side] of [[G,'l'],[W-G-CW,'r']]){let a=G,b=H-G;for(const r of blk)if(r[0]<x0+CW&&r[2]>x0){if(r[1]>H/2)b=Math.min(b,r[1]-8);else a=Math.max(a,r[3]+8)}R.push({side,x0,a,b,cap:Math.floor((b-a+8)/(CH+8))})}}
+    else{for(const [y0,side] of [[G,'t'],[H-G-CH,'b']]){let a=G,b=W-G;for(const r of blk)if(r[1]<y0+CH&&r[3]>y0){if(r[0]>W/2)b=Math.min(b,r[0]-8);else a=Math.max(a,r[2]+8)}R.push({side,y0,a,b,cap:Math.floor((b-a+8)/(CW+8))})}}return R};
+  const P2=pts.concat(more),fitOr=or=>{const pd=o.pad||(or==='v'?[CW+G+26,40,CW+G+26,46]:[40,CH+G+30,40,CH+G+30]);return pdfFit(P2,W,H,[pd[0],pd[1],W-pd[2],H-pd[3]],16.4,9.5)};
+  const capOf=or=>rails(or).reduce((a,r)=>a+r.cap,0),vV=fitOr('v'),vH=fitOr('h');
+  let OR=(vH.z>vV.z+.05?'h':'v');if(capOf(OR)<nC&&capOf(OR==='v'?'h':'v')>=nC)OR=OR==='v'?'h':'v';
+  const v=OR==='v'?vV:vH;
+  const B=pdfBook(W,H);let svg='',html='',top='';
+  if(o.block)for(const r of o.block)B.add(r);
+  const P=k=>v.P(+ds[k].lon,+ds[k].lat);
+  // pins first in the book: nothing may cover a stop
+  for(const k of seg){const [x,y]=P(k);if(ds[k].hm)B.add([x-17,y-17,x+17,y+17]);else if(inW(k))B.add([x-6,y-6,x+6,y+6]);else B.add([x-15,y-36,x+15,y+2])}
+  // the cards: one for each numbered stop (a walk's card is the walk). Each rail takes the stops on its side, in their order
+  // along it, every card as level with its pin as the cards above and below it allow
+  const cs=[];
+  for(const k of seg){const i=ds[k];if(!NUM[k])continue;const [x,y]=P(k);const W0=M.WK[k],wk=W0&&!W0.cont?W0.w:null;
+    const ttl=pdfTitle(wk?wk.title:i.title,30),u=pdfStopPhoto(i,W0&&W0.w),ec=wk?null:eachCost(i);
+    const sub=wk?[i.t,walkKidsN(wk)+' stops'].filter(Boolean).join(' · '):[i.t,i.dur?durTxt(i.dur):''].filter(Boolean).join(' · ');
+    cs.push({k,x,y,ttl,u,sub,ec,i,wk})}
+  const RL=rails(OR),ax=OR==='v'?'x':'y',al=OR==='v'?'y':'x',SZ=OR==='v'?CH:CW,mid=OR==='v'?W/2:H/2;
+  const grp=[[],[]];for(const cd of [...cs].sort((p,q)=>p[ax]-q[ax]))grp[cd[ax]<mid?0:1].push(cd);
+  // a full rail hands its stops nearest the middle to the other
+  for(let g=0;g<2;g++){const o2=1-g;while(grp[g].length>RL[g].cap&&grp[o2].length<RL[o2].cap){grp[g].sort((p,q)=>p[ax]-q[ax]);const cd=g===0?grp[0].pop():grp[1].shift();grp[o2].push(cd)}}
+  const cards=[];
+  grp.forEach((L,g)=>{const rl=RL[g];L=L.slice(0,rl.cap).sort((p,q)=>p[al]-q[al]);if(!L.length)return;
+    // stack them in order: each wants its pin's level, none may overlap, all stay in the rail
+    const pos=L.map(cd=>Math.max(rl.a,Math.min(rl.b-SZ,cd[al]-(OR==='v'?CH*.62:SZ/2))));
+    for(let j=1;j<pos.length;j++)pos[j]=Math.max(pos[j],pos[j-1]+SZ+8);
+    if(pos[pos.length-1]+SZ>rl.b){pos[pos.length-1]=rl.b-SZ;for(let j=pos.length-2;j>=0;j--)pos[j]=Math.min(pos[j],pos[j+1]-SZ-8)}
+    L.forEach((cd,j)=>{const r=OR==='v'?[rl.x0,pos[j],rl.x0+CW,pos[j]+CH]:[pos[j],rl.y0,pos[j]+CW,rl.y0+CH];B.add(r);cd.r=r;cd.side=rl.side;cards.push(cd)})});
+  // the line from each card back to its pin: straight out of the card, then a 45° turn onto the pin, as on a transit map
+  let lead='';for(const cd of cards){const r=cd.r,px=cd.x,py=cd.y-2;let e,el;
+    if(cd.side==='l'||cd.side==='r'){const ex=cd.side==='l'?r[2]:r[0],ey=Math.max(r[1]+14,Math.min(r[3]-14,py)),dx=px-ex,dy=py-ey;e=[ex,ey];
+      el=Math.abs(dy)<=Math.abs(dx)?[px-Math.sign(dx)*Math.abs(dy),ey]:[ex+Math.sign(dx)*1e-3,ey];if(Math.abs(dy)>Math.abs(dx))el=[ex,py-Math.sign(dy)*Math.abs(dx)]}
+    else{const ey=cd.side==='t'?r[3]:r[1],ex=Math.max(r[0]+14,Math.min(r[2]-14,px)),dx=px-ex,dy=py-ey;e=[ex,ey];
+      el=Math.abs(dx)<=Math.abs(dy)?[ex,py-Math.sign(dy)*Math.abs(dx)]:[px-Math.sign(dx)*Math.abs(dy),ey]}
+    const Q=[e,el,[px,py]];for(let j=1;j<Q.length;j++){const a=Q[j-1],b=Q[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/12);for(let s2=0;s2<n;s2++){const x=a[0]+(b[0]-a[0])*s2/n,y=a[1]+(b[1]-a[1])*s2/n;B.add([x-4,y-4,x+4,y+4],1)}}
+    lead+=`<path d="${pdfDs(Q)}" stroke="#fff" stroke-width="3.6" stroke-opacity=".85" fill="none" stroke-linejoin="round"/><path d="${pdfDs(Q)}" stroke="#1E1E24" stroke-width="1.25" stroke-opacity=".62" fill="none" stroke-linejoin="round"/><circle cx="${pdfF(e[0])}" cy="${pdfF(e[1])}" r="2.6" fill="#1E1E24" fill-opacity=".7"/>`}
+  // the minutes of each hop on its own line, where there is room
+  // the routes
+  let rs='';const badges=[];
+  for(const h of hs){for(const pc of h.pcs){const d=pdfD(v,pc.ll);
+      rs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?pdfBand(d,col):pdfBoard(pc.ll.map(q=>v.P(q[0],q[1])),pc.fl?'flight':'train',7,true)}
+    // the line along the route is soft-booked: a badge may sit on it, a card would rather not
+    for(const pc of h.pcs){const Q=pc.ll.map(q=>v.P(q[0],q[1]));for(let j=1;j<Q.length;j++){const a=Q[j-1],b=Q[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/14);for(let s=0;s<n;s++){const x=a[0]+(b[0]-a[0])*s/n,y=a[1]+(b[1]-a[1])*s/n;B.add([x-6,y-6,x+6,y+6],1)}}}
+    if(h.mode==='metro')h.pcs.forEach((pc,j)=>{const Q=pc.ll.map(q=>v.P(q[0],q[1]));if(pc.t==='ride')badges.push({Q,h:`<i class="rln" style="--lc:${pc.col};--lt:${pdfInk(pc.col)}">${pdfEsc(pc.ref)}</i>${durTxt(Math.round(pc.min))}`,w:durTxt(Math.round(pc.min)).length*6.6+pc.ref.length*7+40});
+        else{const m=j===0?h.wIn:j===h.pcs.length-1?h.wOut:0;if(m>=3&&pdfLen(Q)>56)badges.push({Q,h:`${ic('walk',11,2.4)}${m} min`,w:62})}});
+    else if((h.mode==='walk'||h.mode==='didi')&&h.min){const Q=h.pcs[0].ll.map(q=>v.P(q[0],q[1]));if(pdfLen(Q)>70)badges.push({Q,h:`${ic(h.mode==='walk'?'walk':'taxi',11,2.4)}${durTxt(h.min)}`,w:durTxt(h.min).length*6.6+36})}}
+  svg+=rs;
+  // the stations where a ride starts and ends: a white disc ringed in its line's colour, its name beside it where there is room
+  const stSeen=[];for(const h of hs)for(const pc of h.pcs)if(pc.t==='ride')for(const [s,q] of [[pc.a,pc.ll[0]],[pc.z,pc.ll[pc.ll.length-1]]]){const [x,y]=v.P(q[0],q[1]);const sk=String(s&&s.n||'');if(stSeen.some(o=>o.n===sk&&Math.hypot(o.x-x,o.y-y)<40)){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;continue}stSeen.push({n:sk,x,y});
+    svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;B.add([x-8,y-8,x+8,y+8]);
+    const nm=String(s&&s.n||'').replace(/\s*(Station|駅|站)$/i,'');if(!nm)continue;const w=nm.length*6.1+16;
+    if(seg.some(k=>String(ds[k].title||'').toLowerCase().includes(nm.toLowerCase())))continue;
+    const ops=[[x+11,y-9,x+11+w,y+9,'r'],[x-11-w,y-9,x-11,y+9,'l'],[x-w/2,y+11,x+w/2,y+29,'b'],[x-w/2,y-29,x+w/2,y-11,'t'],[x+11,y+4,x+11+w,y+22],[x-11-w,y+4,x-11,y+22],[x+11,y-22,x+11+w,y-4],[x-11-w,y-22,x-11,y-4]],op=ops.find(r=>B.free(r,6,false))||ops.slice(0,4).find(r=>B.free(r,6,true));
+    if(op){B.add(op);top+=`<span class="rstn" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${pdfEsc(nm)}</span>`}}
+  // the stops: the hotel's sign, the walk's landmarks as small points, every other stop its numbered teardrop
+  const tears=[];
+  for(const k of seg){const i=ds[k],[x,y]=P(k);
+    if(i.mv){const fl=i.mv.kind==='flight';svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="13" fill="${fl?FLIGHTC:TRAINC}" stroke="#fff" stroke-width="3"/><g transform="translate(-7 -7)" color="#fff">${ic(fl?'plane':'train',14,2.4)}</g></g>`;continue}
+    if(i.hm){svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="15" fill="${KIND.stay.fg}" stroke="#fff" stroke-width="3"/><g transform="translate(-8 -8)" color="#fff">${ic(KIND.stay.icon,16,2.4)}</g></g>`;continue}
+    if(inW(k)){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="5" fill="#fff" stroke="#15803D" stroke-width="2.6"/>`;continue}
+    tears.push(`<span class="tear" style="${pdfAt(x,y)};--pc:${col}"><i>${NUM[k]}</i></span>`)}
+  // a badge sits just beside its line, never on another; if there is no room beside it, on its own line
+  for(const b of badges){let put=null;
+    for(const hard of [false,true]){for(const f of [.5,.4,.6,.3,.7,.22,.78])for(const off of hard?[0,18,-18]:[17,-17,26,-26,36,-36]){const [mx0,my0,an]=pdfAlong(b.Q,f),nx=-Math.sin(an*Math.PI/180),ny=Math.cos(an*Math.PI/180),mx=mx0+nx*off,my=my0+ny*off,r=[mx-b.w/2,my-11,mx+b.w/2,my+11];
+        if(B.free(r,6,hard)){put=[mx,my,r];break}}if(put)break;if(put)break}
+    if(put){B.add(put[2]);top+=`<span class="rbad" style="${pdfAt(put[0],put[1])}">${b.h}</span>`}}
+  // the walk's landmarks by name, small, beside their points
+  for(const k of seg){if(!inW(k))continue;const i=ds[k],[x,y]=P(k),nm=String(i.title||'').replace(/\s+[\(（][^)）]*[\)）]/g,'').slice(0,40),w=nm.length*6.1+14;
+    const ops=[[x+8,y-8,x+8+w,y+8],[x-8-w,y-8,x-8,y+8],[x-w/2,y+8,x+w/2,y+24],[x-w/2,y-24,x+w/2,y-8]],op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true));if(op){B.add(op);top+=`<span class="wkl" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${pdfEsc(nm)}</span>`}}
+  // the hotel's name beside its sign
+  {const hk=seg.find(k=>ds[k].hm);if(hk!=null){const i=ds[hk],[x,y]=P(hk),nm=pdfShortStay(i.stay||i),w=Math.min(230,nm.length*6.6+28);
+    const ops=[[x+19,y-12,x+19+w,y+12],[x-19-w,y-12,x-19,y+12],[x-w/2,y+19,x+w/2,y+43],[x-w/2,y-43,x+w/2,y-19]],op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true));if(op){B.add(op);top+=`<span class="hlbl" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${ic('bed',10,2.4)}${pdfEsc(nm)}</span>`}}}
+  const cardH=cards.map(cd=>`<div class="mcard${cd.ttl.length>(cd.wk?24:28)?' l3':''}" style="${pdfAt(cd.r[0],cd.r[1])};width:${(CW*PX).toFixed(2)}mm;height:${(CH*PX).toFixed(2)}mm">${pdfPhoto(cd.u,'mcph','',pdfCityPhoto(c))}<b><i class="mcn" style="background:${col}">${NUM[cd.k]}</i>${cd.wk?ic('walk',9,2.6)+' ':''}${pdfEsc(cd.ttl)}</b><small>${pdfEsc(cd.sub)}${cd.ec?`<em>${fmtN(cd.ec)}</em>`:''}</small></div>`).join('');
+  // a scale bar in round metres
+  const mpp=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z,m=[50,100,200,250,500,1000,2000,5000,10000,20000].reduce((a,q)=>q/mpp<=W*.16?q:a,50),bw=m/mpp;
+  const scale=`<g class="msc"><path d="M${pdfF(W-24-bw)} ${H-30}v5h${pdfF(bw)}v-5" stroke="#1E1E24" stroke-width="1.6" fill="none"/><text x="${pdfF(W-24-bw/2)}" y="${H-36}" text-anchor="middle">${m>=1000?m/1000+' km':m+' m'}</text></g>`;
+  return {v,html:pdfFrame(v,`<rect width="${W}" height="${H}" fill="#fff" fill-opacity=".3"/>`+svg+lead+scale,html+top+tears.join('')+cardH+(o.extra||''),o.cls),B}}
+const walkKidsN=w=>T.items.filter(x=>x.walk===w.id&&x.id!==w.id&&(dayOfItem(x)!=null)).length;
+
+// ---------- a train or flight drawn as on the trip board: its line and vehicle, the stations as the board's white rings ----------
+// moves: the day's trains and flights. A flight to or from the Americas gets the whole Pacific (the view wraps the date line)
+function pdfLegMap(moves,W,H,o){o=o||{};const legs=moves.map(m=>{const e=pdfLegEnds(m);if(!e)return null;const P=[{...e.a,code:m.from,t:m.t}];
+    for(const s of (m.stops||[])){const q=apLL(s.ap);if(q)P.push({lon:q[0],lat:q[1],n:s.ap,code:s.ap,t:s.dep,via:1})}
+    let arr='';try{const a=mvArr(m);if(a)arr=a.t+(a.dp?' +'+a.dp:'')}catch(e){}P.push({...e.b,code:m.to,t:arr});return {m,P}}).filter(Boolean);
+  if(!legs.length)return null;
+  const all=legs.flatMap(l=>l.P),world=all.some(p=>p.lon<60);
+  if(world){const sp=a=>Math.max(...a)-Math.min(...a),L=all.map(p=>+p.lon),L2=L.map(x=>x<0?x+360:x);if(sp(L2)<sp(L))for(const p of all)if(p.lon<0)p.lon+=360}
+  const pad=o.pad||(W<400?[40,40,40,40]:[120,150,120,150]);
+  const fitP=all.map(p=>[+p.lon,+p.lat]);if(!world)for(const L of legs)if(L.m.kind==='train')for(let j=1;j<L.P.length;j++){const rr=typeof railRoute==='function'?railRoute(L.P[j-1],L.P[j]):null;if(rr)for(let q=0;q<rr.length;q+=4)fitP.push(rr[q])}
+  const v=pdfFit(fitP,W,H,[pad[0],pad[1],W-pad[2],H-pad[3]],world?3.2:9,W<400?1.2:world?1.6:1.95);if(world)v.wrap=true;
+  const B=pdfBook(W,H);if(o.block)for(const r of o.block)B.add(r);let svg='',top='';const sm=W<400,lw=sm?5:8;
+  for(const L of legs){const fl=L.m.kind==='flight';for(let j=1;j<L.P.length;j++){const a=L.P[j-1],b=L.P[j],p=v.P(+a.lon,+a.lat),q=v.P(+b.lon,+b.lat);let Q;
+      if(fl){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],cx=mx-dy*.16,cy=my+dx*.16;Q=[];for(let s=0;s<=24;s++){const t=s/24;Q.push([(1-t)**2*p[0]+2*(1-t)*t*cx+t*t*q[0],(1-t)**2*p[1]+2*(1-t)*t*cy+t*t*q[1]])}}
+      else{const rr=typeof railRoute==='function'?railRoute(a,b):null;Q=rr?rr.map(z=>v.P(z[0],z[1])):[p,q]}
+      svg+=pdfBoard(Q,fl?'flight':'train',lw,true);for(let s=0;s<Q.length;s+=2)B.add([Q[s][0]-8,Q[s][1]-8,Q[s][0]+8,Q[s][1]+8],1)}}
+  const seen=[];for(const L of legs)for(const p of L.P){const [x,y]=v.P(+p.lon,+p.lat);if(seen.some(s=>Math.hypot(s[0]-x,s[1]-y)<10))continue;seen.push([x,y]);
+    svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="${sm?5.4:7.6}" fill="#fff" stroke="${INK}" stroke-width="${sm?2.8:3.6}"/>`;B.add([x-10,y-10,x+10,y+10])}
+  seen.length=0;
+  for(const L of legs)for(const p of L.P){const [x,y]=v.P(+p.lon,+p.lat);if(seen.some(s=>Math.hypot(s[0]-x,s[1]-y)<10))continue;seen.push([x,y]);
+    const nm=p.via?p.code:String(p.n||p.code||''),sub=p.via?'change':p.t||'',w=(nm.length*(sm?6.2:7)+sub.length*(sm?5.6:6.6)+(sm?22:30)),h=sm?20:26,A=sm?10:14;
+    const op=[[x+A,y-h/2,x+A+w,y+h/2],[x-A-w,y-h/2,x-A,y+h/2],[x-w/2,y-A-h,x+w/2,y-A],[x-w/2,y+A,x+w/2,y+A+h],[x+A,y-h-A,x+A+w,y-A],[x-A-w,y+A,x-A,y+A+h]].find(r=>B.free(r,4,true));
+    if(!op)continue;B.add(op);top+=`<span class="ctg${sm?' sm':''}" style="${pdfAt(op[0],op[1])};--pc:${p.via?'#8a8f9a':FLIGHTC}"><b>${pdfEsc(nm)}</b>${sub?`<i>${pdfEsc(sub)}</i>`:''}</span>`}
+  return {v,html:pdfFrame(v,svg,top+(o.extra||''),o.cls,o.style),B}}
+
+// ---------- page 2: the route on the app's map ----------
+// The trip board as the app draws it, at the scale of the whole trip: each leg a board line (orange train, blue plane) bending at 45°,
+// its vehicle riding it, the cities as the board's stations (a triangle in Japan), each with its photo and its dates on a card
+function pdfRoute(pn){const W=1100,H=778,cs=T.cities.filter(c=>!c.travel&&!c.open&&c.lat!=null);if(!cs.length)return '';
+  const n=tripDays(),st=cityStarts(),nights=cs.reduce((a,c)=>a+c.nights,0);let te=null;try{te=tripEach()}catch(e){}
+  const panel=[0,0,360,330];
+  const v=pdfFit(cs.map(c=>[+c.lon,+c.lat]),W,H,[430,175,W-170,H-150],7.2,3);
+  const B=pdfBook(W,H);B.add(panel);const P=c=>v.P(+c.lon,+c.lat);
+  // the legs: an octilinear line between consecutive cities, set side by side where two run together
+  const legs=[];for(let j=1;j<cs.length;j++){const a=cs[j-1],b=cs[j];let L=null;try{L=legInto(b)}catch(e){}const mode=L&&L.mode==='flight'?'flight':'train';
+    const p=P(a),q=P(b);legs.push({a,b,mode,Q:octi(p,q,Math.abs(q[1]-p[1])>Math.abs(q[0]-p[0]),30).map(z=>[z[0],z[1]])})}
+  try{sideBySide(legs.map(l=>l.Q))}catch(e){}
+  let svg='',top='';
+  // the flights out and home: a blue line from Tokyo off the right edge, from Beijing off the top, each with its plane and a pill at the edge
+  const fo=T.items.find(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i)),fh=T.items.find(i=>i.city==='home'&&i.kind==='flight'&&inPlan(i));
+  const edge=(c,dir,f)=>{if(!c)return;const [x,y]=P(c),e=dir==='r'?[W+20,y]:[x-(y+20)*.55,-20],Q=octi([x,y],e,false,30).map(z=>[z[0],z[1]]);svg+=pdfBoard(Q,'flight',8,true);
+    for(let s=0;s<Q.length;s++)B.add([Q[s][0]-9,Q[s][1]-9,Q[s][0]+9,Q[s][1]+9],1);
+    const lab=dir==='r'?'From Bogotá':'Home to Bogotá',sub=f?fmtDay(dayOfItem(f)||1,{day:'numeric',month:'short'})+' · '+(f.t||''):'',w=lab.length*7.4+sub.length*6.6+36,h=26;
+    const r=dir==='r'?[W-14-w,y-44-h,W-14,y-44]:[Math.max(380,e[0]+30),18,Math.max(380,e[0]+30)+w,18+h];B.add(r);
+    top+=`<span class="ctg" style="${pdfAt(r[0],r[1])};--pc:${FLIGHTC}">${ic('plane',11,2.4)}<b>${pdfEsc(lab)}</b><i>${pdfEsc(sub)}</i></span>`};
+  edge(cs.find(c=>c.country==='Japan')||cs[0],'r',fo);edge(cs[cs.length-1],'t',fh);
+  for(const l of legs){svg+=pdfBoard(l.Q,l.mode,8,true);for(let s=0;s<l.Q.length;s++)B.add([l.Q[s][0]-8,l.Q[s][1]-8,l.Q[s][0]+8,l.Q[s][1]+8],1)}
+  // the stations
+  for(const c of cs){const [x,y]=P(c),jp=c.country==='Japan';svg+=jp?`<path transform="translate(${pdfF(x)} ${pdfF(y)})" d="M0 -9.6L9.6 7.2H-9.6Z" fill="#fff" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>`:`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="7.6" fill="#fff" stroke="${INK}" stroke-width="3.6"/>`;B.add([x-11,y-11,x+11,y+11])}
+  // a card for each city: its photo, its number in its colour, its name and dates, the nearest free place to its station
+  const CW=128,CH=118;let lead='',cards='';
+  cs.forEach((c,j)=>{const [x,y]=P(c);let best=null;
+    for(const rd of [0,40,90,150,220])for(const [dx,dy] of [[0,-1],[1,0],[-1,0],[0,1],[1,-1],[-1,-1],[1,1],[-1,1]]){const cx=x+dx*(CW/2+22+rd),cy=y+dy*(CH/2+22+rd*.8),r=[cx-CW/2,cy-CH/2,cx+CW/2,cy+CH/2];
+      if(!B.in(r,10))continue;const cost=B.cost(r)*10+Math.hypot(cx-x,cy-y);if(!best||cost<best.cost)best={r,cost}}
+    if(!best)return;B.add(best.r);const r=best.r,qx=Math.max(r[0],Math.min(r[2],x)),qy=Math.max(r[1],Math.min(r[3],y));
+    lead+=`<path d="M${pdfF(x)} ${pdfF(y)}L${pdfF(qx)} ${pdfF(qy)}" stroke="${INK}" stroke-width="1.6" stroke-opacity=".6"/><circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="2.6" fill="${INK}" fill-opacity=".6"/>`;
+    const s=st[c.id];cards+=`<div class="rcard" style="${pdfAt(r[0],r[1])};width:${(CW*PX).toFixed(2)}mm;height:${(CH*PX).toFixed(2)}mm">${pdfPhoto(pdfCityPhoto(c),'rcph','',pdfCityPics(c)[1])}<i class="rcno" style="background:${c.color}">${pdf2(j+1)}</i><b>${pdfEsc(pdfShort(c))}</b><small><span style="background:${c.color}">${pdfEsc(fmtSpan(s,s+c.nights))}</span>${c.nights} night${c.nights===1?'':'s'}</small></div>`});
+  const legend=`<div class="rleg"><span><i style="background:${TRAINC}"></i>Train</span><span><i style="background:${FLIGHTC}"></i>Flight</span></div>`;
+  const card=`<div class="rpanel"><div class="kick">The route</div><h2>${pdfEsc(T.name||'Trip')}</h2><p>${pdfEsc(pdfDate(1,{day:'numeric',month:'long'}))} to ${pdfEsc(pdfDate(n,{day:'numeric',month:'long'}))}</p>
+    <div class="facts"><div><b>${n}</b><small>days</small></div><div><b>${cs.length}</b><small>cities</small></div><div><b>${nights}</b><small>nights</small></div>${te&&te.total?`<div><b>${fmtK(te.total)}</b><small>COP each</small></div>`:''}</div>${legend}</div>`;
+  return `<section class="pg route">${pdfFrame(v,svg+lead,top+cards+card,'full')}${pdfFoot(pn,'The route')}</section>`}
+
+// ---------- page 3: the cities, each a photo card ----------
+function pdfCities(pn){const cs=T.cities.filter(c=>!c.travel&&!c.open),st=cityStarts();
+  const cards=cs.map((c,j)=>{const s=st[c.id],stay=pdfStayOf(c),days=Array.from({length:c.nights},(_,k)=>s+k);
+    const its=days.flatMap(d=>pdfDayStops(d).map(x=>x.i)).filter(i=>i&&!i.syn&&!pdfMove(i)&&i.kind!=='stay'&&i.kind!=='food'&&!i.home&&!(i.walk&&!isWalkHead(i))&&i.city===c.id);
+    let hl=its.slice(0,3).map(i=>i.title);if(!hl.length&&typeof GD!=='undefined'&&GD&&GD.places){const ks=String(c.name).split(' · ').map(pdfNorm);hl=GD.places.filter(p=>ks.includes(p.c)&&p.uq>=4).slice(0,3).map(p=>p.n)}
+    let cost=0;try{cost=days.reduce((a,d)=>a+pdfDayTotal(d),0)}catch(e){}
+    return `<figure class="cc">${pdfPhoto(pdfCityPhoto(c),'ccph','',pdfCityPics(c)[1])}<div class="ccshade"></div><i class="ccno" style="background:${c.color}">${pdf2(j+1)}</i>
+      <div class="cct"><b>${pdfEsc(c.name.replace(' · ',' & '))}</b><span>${pdfEsc(fmtSpan(s,s+c.nights))}</span></div><div class="ccn"><b>${c.nights}</b><small>night${c.nights===1?'':'s'}</small></div>
+      <figcaption>${stay?`<span>${ic('bed',9,2.4)}${pdfEsc(pdfStayName(stay))}</span>`:''}<span class="cchl">${hl.length?pdfEsc(hl.join(' · ')):'Nothing planned yet'}</span></figcaption></figure>`}).join('');
+  return `<section class="pg cities"><header><div class="kick">${cs.length} cities</div><h2>Where we stay</h2><p>${pdfEsc(cs.map(pdfShort).join(' → '))}</p></header><div class="ccgrid">${cards}</div>${pdfFoot(pn,'The cities')}</section>`}
+
+// ---------- a page a week: the Week view, set as a printed timetable ----------
+// The seven days' photos as tabs along the top, then a row a day with the hours across: each stop a tile in its kind's colours with
+// its icon, name and time; a walk a green band across its hours; a train or flight a solid bar in the board's colour with its route;
+// the sunset a small sun on its hour
 function pdfWeek(days,wn,pn){const n0=days[0],n1=days[days.length-1];
-  let m0=7*60;for(const d of days)for(const i of T.items)if(dayOfItem(i)===d&&i.t&&(!i.grp||isChosen(i))&&!pdfMove(i)){const s=toMin(i.t);if(s!=null)m0=Math.min(m0,s)}
-  const H0=Math.max(5,Math.min(7,Math.floor(m0/60))),H1=24,LW=44,GW=297-28-LW;
-  const X=m=>LW+(Math.max(H0*60,Math.min(H1*60,m))-H0*60)/((H1-H0)*60)*GW;const rowH=15.2;
-  const used=new Set(),key=u=>String(u||'').replace(/[?#].*$/,'').replace(/\/\d+px-/,'/').replace(/^.*\/commons\/(thumb\/)?/,'');const strip=days.map(d=>{let h=pdfHero(d);const c=cityOnDay(d);if(used.has(key(h.url))){const u=pdfCityPics(c).find(u=>!used.has(key(u)));if(u)h={url:u,cap:''}}used.add(key(h.url));return `<figure>${pdfPhoto(h.url,'wsp')}<figcaption><b style="color:${c?c.color:'#151515'}">${pdf2(d)}</b> ${pdfEsc(pdfDate(d,{weekday:'short'}))} · ${pdfEsc(h.cap||'')}</figcaption></figure>`}).join('');
+  let m0=8*60;for(const d of days)for(const i of T.items)if(dayOfItem(i)===d&&i.t&&(!i.grp||isChosen(i))&&!pdfMove(i)&&i.kind!=='stay'){const s=toMin(i.t);if(s!=null&&s>=300)m0=Math.min(m0,s)}
+  const H0=Math.max(6,Math.min(8,Math.floor(m0/60))),H1=24,LW=40,GW=297-28-LW,X=m=>LW+(Math.max(H0*60,Math.min(H1*60,m))-H0*60)/((H1-H0)*60)*GW,rowH=Math.min(18,126/days.length);
+  const used=new Set(),key=u=>String(u||'').replace(/[?#].*$/,'').replace(/\/\d+px-/,'/').replace(/^.*\/commons\/(thumb\/)?/,'');
+  const strip=days.map(d=>{let h=pdfHero(d);const c=cityOnDay(d);if(used.has(key(h.url))){const u=pdfCityPics(c).find(u=>!used.has(key(u)));if(u)h={url:u,cap:pdfShort(c)}}used.add(key(h.url));
+    return `<figure>${pdfPhoto(h.url,'wsp','',pdfCityPhoto(c))}<figcaption><b style="color:${c?c.color:'#151515'}">${pdf2(d)}</b><span><em>${pdfEsc(pdfDate(d,{weekday:'short',day:'numeric'}))}</em>${pdfEsc(h.cap||'')}</span></figcaption></figure>`}).join('');
   let rows='';
-  days.forEach(d=>{const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.kind!=='ride');
+  // first every day's blocks and lanes, then the rows: a day with more lanes gets more height, so each block keeps room for its photo and name
+  const DB=days.map(d=>{const c=cityOnDay(d);
+    const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.kind!=='ride'&&!(i.walk&&!isWalkHead(i))&&!i.home);
     const bl=[];for(const x of (typeof landOn==='function'?landOn(d):[])){if(x.i.grp&&!isChosen(x.i))continue;if(x.end>H0*60)bl.push({i:x.i,s:H0*60,e:x.end,air:1})}
-    for(const i of its){const s=toMin(i.kind==='stay'?checkInAt(i):i.t);if(s==null)continue;const e=s+Math.max(i.kind==='stay'?45:(i.dur||60),15);if(e<=H0*60)continue;bl.push({i,s:Math.max(s,H0*60),e})}
-    bl.sort((a,b)=>a.s-b.s||b.e-a.e);const lanes=[];for(const b of bl){let L=lanes.findIndex(e=>e<=b.s+1);if(L<0){L=lanes.length;lanes.push(0)}lanes[L]=b.e;b.L=L}
-    const nL=Math.max(1,lanes.length),lh=Math.min(4.6,(rowH-2)/nL),ss=sunsetOn(d);
-    const bx=bl.map(b=>{const K=KIND[b.i.kind]||KIND.other,x=X(b.s),w=Math.max(X(b.e)-x,1.4),lab=w>10&&lh>3?pdfEsc(b.air?b.i.title+' · lands '+toHHMM(b.e%1440):b.i.title):'';
-      return `<div class="wb${b.i.kind==='train'?' tr':''}" style="left:${x.toFixed(2)}mm;top:${(1+b.L*lh).toFixed(2)}mm;width:${w.toFixed(2)}mm;height:${(lh-.5).toFixed(2)}mm;--bg:${K.bg};--fg:${K.fg}">${lab}</div>`}).join('');
-    rows+=`<div class="wr" style="height:${rowH}mm"><div class="wd"><b style="color:${c?c.color:'#151515'}">${pdf2(d)}</b><span><em>${pdfEsc(pdfDate(d,{weekday:'short',day:'numeric',month:'short'}))}</em><small>${pdfEsc(dayLabel(d))}</small></span></div>${ss!=null&&ss/60>H0?`<i class="ss" style="left:${X(ss).toFixed(2)}mm"></i>`:''}${bx||`<span class="wfree" style="left:${LW+2}mm">${c&&!c.travel?'Free day in '+pdfEsc(pdfShort(c)):''}</span>`}</div>`});
-  const hrs=Array.from({length:H1-H0+1},(_,k)=>H0+k).filter(hh=>hh%3===0);
-  const legend=['flight','train','stay','place','food','shop'].map(k=>`<span><i style="background:${k==='train'?'#E8590C':KIND[k].bg};box-shadow:inset 0 0 0 .25mm ${KIND[k].fg}"></i>${KIND[k].n}</span>`).join('')+`<span><i class="ssk"></i>Sunset</span>`;
-  return `<section class="pg week"><header class="wh"><div class="kick">Week ${pdf2(wn)}</div><h2>${pdfEsc(fmtSpan(n0,n1))}</h2><div class="wcities">${[...new Set(days.map(d=>cityOnDay(d)).filter(c=>c&&!c.travel))].map(c=>`<span><i style="background:${c.color}"></i>${pdfEsc(pdfShort(c))}</span>`).join('')}</div></header>
+    for(const i of its){const s=toMin(i.kind==='stay'?checkInAt(i):i.t);if(s==null)continue;let e=s+Math.max(i.kind==='stay'?40:(i.dur||(isWalkHead(i)?90:60)),20);
+      if(isWalkHead(i)){const ks=T.items.filter(x=>x.walk===i.id&&x.id!==i.id&&toMin(x.t)!=null);for(const x of ks)e=Math.max(e,toMin(x.t)+(x.dur||20))}
+      if(e<=H0*60)continue;bl.push({i,s:Math.max(s,H0*60),e:Math.min(e,H1*60)})}
+    // each block at least wide enough for its photo and a readable name: it starts at its hour and may run a little past its end;
+    // the lanes are set by the width each block is drawn at, so nothing covers anything
+    const XE=LW+GW;for(const b of bl){const mv=pdfMove(b.i),mn=mv?19:22;let x=X(b.s),w=Math.max(X(b.e)-x,mn);if(x+w>XE){x=Math.max(LW,XE-w);w=XE-x}b.x=x;b.w=w}
+    bl.sort((a,b)=>a.x-b.x||b.w-a.w);const lanes=[];for(const b of bl){let L=lanes.findIndex(e=>e<=b.x+.4);if(L<0){L=lanes.length;lanes.push(0)}lanes[L]=b.x+b.w;b.L=L}
+    return {bl,nL:Math.max(1,lanes.length)}});
+  const sumL=DB.reduce((a,x)=>a+x.nL,0),U=Math.min(13,(126-2.2*days.length)/sumL);
+  days.forEach((d,ri)=>{const c=cityOnDay(d),col=c?c.color:'#151515',{bl,nL}=DB[ri],rowH=Math.max(10,nL*U+2.2),lh=(rowH-2.2)/nL,ss=sunsetOn(d);
+    const bx=bl.map(b=>{const i=b.i,mv=pdfMove(i),wk=isWalkHead(i),K=wk?KIND.walk:KIND[i.kind]||KIND.other,x=b.x,w=b.w;
+      let t=pdfTitle(i.title,26),s=i.kind==='stay'?(checkInAt(i)||''):i.t||'';
+      if(mv){t=`${i.from} → ${i.to}`;let a='';try{const z=mvArr(i);if(z)a=z.t}catch(e){}s=b.air?'lands '+toHHMM(b.e%1440):(i.t||'')+(a?'–'+a:'')}
+      if(i.kind==='stay')t=pdfShortStay(i);
+      const h=lh-.6,ph=!mv&&h>=4.2,pw=Math.min(h-.8,9,w*.33),u=ph?(i.kind==='stay'?(i.photos&&i.photos[0])||pdfCityPhoto(cityById(i.city)):pdfStopPhoto(i,wk?i:null)):'',two=h>=5.2,cls=mv?(i.kind==='flight'?' fl':' tr'):wk?' wk':'';
+      const pic=ph?pdfPhoto(u,'wph','',pdfCityPhoto(cityById(i.city)||c)).replace('class="ph wph"',`class="ph wph" style="width:${pw.toFixed(2)}mm;height:${pw.toFixed(2)}mm;`+'"').replace('" style="background','; background'):`<span class="wi">${ic(mv?(i.kind==='flight'?'plane':'train'):K.icon,9,2.4)}</span>`;
+      return `<div class="wb${cls}${two?' two':''}${h>=6.3?' tl':''}${ph?' hp':''}" style="left:${x.toFixed(2)}mm;top:${(1.1+b.L*lh).toFixed(2)}mm;width:${w.toFixed(2)}mm;height:${h.toFixed(2)}mm;--bg:${K.bg};--fg:${K.fg}">${pic}<span class="wt"><b>${pdfEsc(t)}</b>${two?`<small>${ph?`<i>${ic(mv?(i.kind==='flight'?'plane':'train'):K.icon,7,2.6)}</i>`:''}${pdfEsc(s)}</small>`:''}</span></div>`}).join('');
+    const dl=dayLabel(d),free=!bl.some(b=>!pdfMove(b.i)&&b.i.kind!=='stay');
+    rows+=`<div class="wr${ri%2?' alt':''}" style="height:${rowH.toFixed(2)}mm"><div class="wd"><b style="color:${col}">${pdf2(d)}</b><span><em>${pdfEsc(pdfDate(d,{weekday:'short',day:'numeric',month:'short'}))}</em><small>${pdfEsc(dl)}</small></span></div>
+      ${ss!=null&&ss/60>H0?`<i class="ss" style="left:${X(ss).toFixed(2)}mm"><span>${ic('sun',8,2.4)}</span></i>`:''}${bx}${free&&c&&!c.travel?`<span class="wfree" style="left:${(X(bl.length?Math.max(...bl.map(b=>b.e)):H0*60)+3).toFixed(2)}mm">${bl.length?'':'Free day in '+pdfEsc(pdfShort(c))+' · nothing planned yet'}</span>`:''}</div>`});
+  const hrs=Array.from({length:H1-H0+1},(_,k)=>H0+k);
+  const legend=['place','food','shop','walk','stay','train','flight'].map(k=>`<span><i style="background:${k==='train'?TRAINC:k==='flight'?FLIGHTC:KIND[k].bg};color:${k==='train'||k==='flight'?'#fff':KIND[k].fg}">${ic(KIND[k].icon,8,2.4)}</i>${KIND[k].n}</span>`).join('')+`<span><i class="ssk">${ic('sun',8,2.4)}</i>Sunset</span>`;
+  const cities=[...new Set(days.map(d=>cityOnDay(d)).filter(c=>c&&!c.travel))];
+  return `<section class="pg week"><header class="wh"><div><div class="kick">Week ${pdf2(wn)}</div><h2>${pdfEsc(fmtSpan(n0,n1))}</h2></div><div class="wcities">${cities.map(c=>`<span><i style="background:${c.color}"></i>${pdfEsc(pdfShort(c))}</span>`).join('')}</div></header>
     <div class="wstrip" style="grid-template-columns:repeat(${days.length},1fr)">${strip}</div>
-    <div class="wgrid"><div class="wax">${hrs.map(hh=>`<span style="left:${X(hh*60).toFixed(2)}mm">${pdf2(hh)}</span>`).join('')}</div><div class="wlines">${hrs.map(hh=>`<i style="left:${X(hh*60).toFixed(2)}mm"></i>`).join('')}</div>${rows}</div><div class="wleg">${legend}</div>${pdfFoot(pn,'Week '+wn)}</section>`}
+    <div class="wgrid"><div class="wax">${hrs.map(hh=>`<span style="left:${X(hh*60).toFixed(2)}mm">${pdf2(hh%24)}</span>`).join('')}</div><div class="wlines">${hrs.map(hh=>`<i class="${hh%3?'':'m'}" style="left:${X(hh*60).toFixed(2)}mm"></i>`).join('')}</div>${rows}</div><div class="wleg">${legend}</div>${pdfFoot(pn,'Week '+wn)}</section>`}
 
-// a city's opening page, as a city guide opens an edition: its colour, its name large, its photo to the edge, its highlights
+// ---------- a city's opening page: its colour, its name large, its photo to the edge, its days ----------
 function pdfCityPage(c,pn){const st=cityStarts(),s=st[c.id],stay=pdfStayOf(c),idx=T.cities.filter(x=>!x.travel&&!x.open).indexOf(c)+1;
   const days=Array.from({length:c.nights},(_,k)=>s+k);
   const its=days.flatMap(d=>pdfDayStops(d).map(x=>x.i)).filter(i=>i&&!i.syn&&!pdfMove(i)&&i.kind!=='stay'&&i.city===c.id&&!(i.walk&&!isWalkHead(i)));
   const hl=[];for(const i of its){const u=pdfPhotoOf(i);if(u&&!hl.some(h=>h.u===u)&&u!==pdfCityPhoto(c))hl.push({i,u});if(hl.length>=4)break}
-  if(hl.length<4&&typeof GD!=='undefined'&&GD&&GD.places){const ks=String(c.name).split(' · ').map(pdfNorm);for(const p of GD.places){if(hl.length>=4)break;if(p.img&&ks.includes(p.c)&&p.uq>=4&&!hl.some(h=>h.u===p.img)&&p.img!==pdfCityPhoto(c))hl.push({i:{title:p.n},u:p.img})}}
-  let main=pdfCityPhoto(c);if(!main&&hl.length){main=hl.shift().u;const ex=its.map(i=>({i,u:pdfPhotoOf(i)})).find(h=>h.u&&h.u!==main&&!hl.some(x=>x.u===h.u));if(ex)hl.push(ex)}
-  const lines=days.map(d=>{const L=pdfDayStops(d).filter(x=>x.i&&!x.i.syn&&x.i.kind!=='stay'&&!x.i.walk&&(x.i.city===c.id||pdfMove(x.i))).map(x=>x.i.title);return `<li><b>${pdfEsc(pdfDate(d,{weekday:'short',day:'numeric',month:'short'}))}</b><span>${L.length?pdfEsc(L.slice(0,3).join(' · '))+(L.length>3?` <em>+${L.length-3}</em>`:''):'<em>Free day</em>'}</span></li>`}).join('');
-  return `<section class="pg city" style="--cc:${c.color}"><div class="cpanel"><div class="cno">${pdf2(idx)}</div><div class="kick inv">${pdfEsc(c.country||'')}</div><h2 class="cn">${pdfEsc(c.name)}</h2>
+  if(hl.length<4&&typeof GD!=='undefined'&&GD&&GD.places){const ks=String(c.name).split(' · ').map(pdfNorm);for(const p of GD.places){if(hl.length>=4)break;if(p.img&&ks.includes(p.c)&&p.uq>=4&&!hl.some(h=>h.u===p.img)&&p.img!==pdfCityPhoto(c))hl.push({i:{title:p.n},u:p.img,guide:1})}}
+  let main=pdfCityPhoto(c);if(!main&&hl.length){main=hl.shift().u}
+  const lines=days.map(d=>{const L=pdfDayStops(d).filter(x=>x.i&&!x.i.syn&&x.i.kind!=='stay'&&!(x.i.walk&&!isWalkHead(x.i))&&(x.i.city===c.id||pdfMove(x.i))).map(x=>pdfMove(x.i)?`${x.i.from} → ${x.i.to}`:x.i.title);const h=pdfHero(d);
+    return `<li>${pdfPhoto(h.url,'cdph','',pdfCityPhoto(c))}<b>${pdfEsc(pdfDate(d,{weekday:'short',day:'numeric',month:'short'}))}</b><span>${L.length?pdfEsc(L.slice(0,4).join(' · '))+(L.length>4?` <em>+${L.length-4} more</em>`:''):'<em>Free day · nothing planned yet</em>'}</span></li>`}).join('');
+  return `<section class="pg city" style="--cc:${c.color}"><div class="cpanel"><div class="cno">${pdf2(idx)}</div><div class="kick inv">${pdfEsc(c.country||'')}</div><h2 class="cn">${pdfEsc(c.name.replace(' · ',' & '))}</h2>
     <p class="cl">${pdfEsc(fmtSpan(s,s+c.nights))} · ${c.nights} night${c.nights===1?'':'s'}</p>${stay?`<div class="stay"><small>Stay</small><b>${pdfEsc(pdfStayName(stay))}</b></div>`:''}<ul class="cdays">${lines}</ul></div>
-    <div class="cright">${pdfPhoto(main,'cph',pdfShort(c),pdfCityPics(c)[1])}<div class="chl">${hl.map((h,j)=>`<figure>${pdfPhoto(h.u,'hph')}<figcaption><b>${pdf2(j+1)}</b> ${pdfEsc(h.i.title)}</figcaption></figure>`).join('')}</div></div>${pdfFoot(pn,pdfShort(c),1)}</section>`}
+    <div class="cright">${pdfPhoto(main,'cph',pdfShort(c),pdfCityPics(c)[1])}<div class="chl">${hl.map((h,j)=>`<figure>${pdfPhoto(h.u,'hph')}<figcaption><b>${h.guide?'':pdf2(j+1)}</b> ${pdfEsc(h.i.title)}${h.guide?' <em>from the guide</em>':''}</figcaption></figure>`).join('')}</div></div>${pdfFoot(pn,pdfShort(c),1)}</section>`}
 
-// the Day view: the stops with their photos and numbers, the way between them, the photo of the day and its plan
-function pdfStopRow(x){const i=x.i;let h='';
-  if(x.hop)h+=`<div class="hop"><span>${pdfEsc(x.hop.txt)}</span></div>`;
-  if(!i)return h;
-  const K=i.syn?KIND.stay:KIND[i.kind]||KIND.other,ec=i.syn?null:eachCost(i),t0=toMin(i.t),e0=t0!=null&&i.dur?t0+i.dur:null;
-  let title,sub='',time=i.t||'—',dur='';
-  if(i.syn){title=i.stay?pdfStayName(i.stay):String(i.title).split(' · ★')[0];if(/^https?:/i.test(title))title='Hotel';sub={a:i.co?'Check out':'Leave the hotel',drop:'Leave the bags',pick:'Pick up the bags'}[i.hm]||'Back to the hotel';time='~'+(i.t||'')}
-  else if(pdfMove(i)){const A=tdEnd(i),B=tdEnd(i,1);title=`${i.from||''} → ${i.to||''}`;let arr='';try{const a=mvArr(i);if(a)arr=' · arrives '+a.t+(a.dp?' (+'+a.dp+')':'')}catch(e){}
-    sub=[A&&B?(i.kind==='flight'?A.city+' to '+B.city:A.name+' to '+B.name):'',i.sub].filter(Boolean).join(' · ')+arr;dur=i.dur?durTxt(i.dur):''}
-  else if(i.kind==='stay'){let nn=0;try{nn=hotelNights(cityById(i.city))}catch(e){}title='Check in · '+pdfStayName(i);sub=nn?nn+' night'+(nn===1?'':'s'):'';time=checkInAt(i)||time}
-  else{title=i.title;sub=[i.local,i.sub].filter(Boolean).join(' · ');dur=i.dur?durTxt(i.dur):''}
-  const tg=i.syn?[]:pdfTags(i),kid=i.walk&&!isWalkHead(i),u=pdfPhotoOf(i),dl=dur||(e0!=null&&!pdfMove(i)&&i.kind!=='stay'?'until '+toHHMM(e0%1440):'');
-  return h+`<div class="st${kid?' kid':''}${i.syn?' syn':''}"><span class="tm">${pdfEsc(time)}</span>${pdfPhoto(u,'tph','',i.syn?'':pdfCityPhoto(cityById(i.city)||cityOnDay(dayOfItem(i)||1)))}<span class="bd">${x.n?`<i class="no">${x.n}</i>`:''}<b>${pdfEsc(title)}</b>${tg.length?`<em class="tg">${tg.map(pdfEsc).join(' · ')}</em>`:''}${sub||dl?`<small>${dl?`<span class="du">${pdfEsc(dl)}</span>`:''}${pdfEsc(sub)}</small>`:''}</span><span class="pr">${ec?fmtN(ec):ec===0?'Free':''}</span></div>`}
-function pdfUnits(x,two){let u=x.hop?.42:0;if(!x.i)return u;u+=x.i.syn?.85:1.05;if(two&&String(x.i.title||'').length>24)u+=.35;return u}
-function pdfDayPage(d,pn){const c=cityOnDay(d),L=pdfDayStops(d),stay=pdfStayOf(c),ss=sunsetOn(d),w=c&&!c.travel?wxOf(c.name):null,tot=pdfDayTotal(d),hero=pdfHero(d,L);
-  const col=c?c.color:'#151515',kick=`Day ${pdf2(d)} · ${pdfEsc(dayLabel(d))}`;
-  const hasMv=L.some(x=>x.i&&pdfMove(x.i)),span=pdfSpanKm(L);
-  const map=(hasMv&&(span>60||!L.some(x=>x.i&&!x.i.syn&&!pdfMove(x.i)&&x.i.kind!=='stay'&&x.i.lat!=null)))?pdfLegMap(d,L,380,436)||pdfDayMap(d,L,380,436):pdfDayMap(d,L,380,436);
-  const hk=String(hero.url||'').replace(/[?#].*$/,'').replace(/\/\d+px-/,'/');const alt=pdfCityPics(c).find(u=>String(u).replace(/[?#].*$/,'').replace(/\/\d+px-/,'/')!==hk)||pdfCityPhoto(c);
-  const u1=L.reduce((a,x)=>a+pdfUnits(x,false),0),u2=L.reduce((a,x)=>a+pdfUnits(x,true),0);
-  const cols=u1<=10.5?1:2,chunks=[];
-  if(cols===1||u2<=21)chunks.push(L);
-  else{let cur=[],u=0,cap=Math.min(21,u2/Math.max(2,1+Math.ceil((u2-21)/26))*1.05);
-    for(const x of L){const k=pdfUnits(x,true);if(u+k>cap&&cur.length){chunks.push(cur);cur=[];u=0;cap=26}cur.push(x);u+=k}if(cur.length)chunks.push(cur)}
-  const meta=[ss!=null?'Sunset '+toHHMM(ss):'',w?w[0]+'° typical July':'',stay?'Stay · '+pdfStayName(stay):'',tot?fmtN(tot)+' COP each':''].filter(Boolean);
-  const pages=[`<section class="pg day"><div class="dleft">${pdfPhoto(hero.url,'dph',hero.cap)}${map?`<div class="dmapw">${map}</div>`:pdfPhoto(alt,'dph2','',pdfCityPhoto(c))}</div><div class="dtx">
-    <div class="kick" style="color:${col}">${kick}</div><h2>${pdfEsc(pdfDate(d))}</h2>${meta.length?`<div class="meta">${meta.map(m=>`<span>${pdfEsc(m)}</span>`).join('')}</div>`:''}
-    <div class="stops${cols>1?' two':''}">${chunks[0].map(pdfStopRow).join('')}</div></div>${pdfFoot(pn,pdfShort(c)+' · Day '+d)}</section>`];
-  chunks.slice(1).forEach((ch,k)=>{const first={...ch[0],hop:null};const ph=ch.map(x=>x.i).filter(i=>i&&!i.syn&&!pdfMove(i)&&pdfPhotoOf(i)).slice(0,3);
-    pages.push(`<section class="pg dayc"><div class="dcx"><div class="kick" style="color:${col}">${kick} · continued</div><h2>${pdfEsc(pdfDate(d))}</h2><div class="stops two">${[first,...ch.slice(1)].map(pdfStopRow).join('')}</div></div>
-      <div class="dcr">${ph.map(i=>`<figure>${pdfPhoto(pdfPhotoOf(i),'gph')}<figcaption><b>${pdfEsc(i.t||'')}</b> ${pdfEsc(i.title)}</figcaption></figure>`).join('')}</div>${pdfFoot(pn+k+1,pdfShort(c)+' · Day '+d)}</section>`)});
+// ---------- a page a day: the day's list on the left, the day on the app's map on the right ----------
+// A day that changes city (a flight or a long train in the middle) gets a page for each side of the move, each with its own map;
+// the move itself is a row in the list and a small board map in the corner. A day with no places on the map shows its legs or its photos.
+function pdfDayParts(M){const {ds,NUM,hops}=M,segs=[];let cur=[];
+  ds.forEach((i,k)=>{const h=hops[k];if(k&&h&&(h.mode==='far'||h.mode==='move'&&h.km>40)){segs.push(cur);cur=[]}cur.push(k)});if(cur.length)segs.push(cur);
+  const cnt=s=>s.filter(k=>NUM[k]).length,mx=Math.max(0,...segs.map(cnt)),need=mx>=2?2:1;
+  // a side of the day with a single stop (a stop on the way) is not worth its own map: it joins the next page's list
+  const parts=[];let pend=[];for(const sg of segs){if(cnt(sg)>=need){parts.push({L:pend.concat(sg),Mp:sg});pend=[]}else pend=pend.concat(sg)}
+  if(pend.length&&parts.length)parts[parts.length-1].L=parts[parts.length-1].L.concat(pend);
+  return parts}
+// ---------- the day's list, set as a printed timetable ----------
+// One rail down the page joins the stops. Each stop: its hour, its photo with its number, its name and what it is, its price. The rail
+// between two stops is drawn the way that leg is travelled (dots on foot, the line's colour on the metro, the city's colour by DiDi) with
+// the leg in one line beside it. A gap of more than an hour and a quarter shows as free time. Meals are marked as coming out of the food budget.
+const pdfShortStay=i=>String(pdfStayName(i)).replace(/\s*[\(（].*$/,'').replace(/\s*[|·,].*$/,'').trim()||'Hotel';
+function pdfEndOf(i,M,k){const t=toMin(i.t);if(t==null)return null;let e=t+(i.dur||45);const W0=M&&M.WK&&M.WK[k];
+  if(W0&&!W0.cont)for(const x of T.items)if(x.walk===W0.w.id&&x.id!==W0.w.id&&dayOfItem(x)===M.d&&toMin(x.t)!=null)e=Math.max(e,toMin(x.t)+(x.dur||20));return e}
+// a title for print: a bracket in Chinese or Japanese script goes (the Latin name is enough), and a long one loses its bracket
+const pdfTitle=(t,n)=>{t=String(t||'').replace(/\s*[\(（][^)）]*[\u3040-\u30ff\u3400-\u9fff][^)）]*[\)）]/g,'').trim();if(t.length>n)t=t.replace(/\s+[\(（][^)）]*[\)）]/g,'').trim();return t};
+function pdfRow(M,k){const i=M.ds[k],c=M.c||{},col=c.color||'#E8590C';
+  if(i.hm){const w={a:'Leave the hotel',in:'Check in',back:'Back to the hotel',b:'Back to the hotel'}[i.hm]||'Hotel',u=(i.stay&&i.stay.photos&&i.stay.photos[0])||'';
+    return `<div class="lr hot"><span class="lt">${i.hm==='a'||i.hm==='b'?'':pdfEsc(i.t||'')}</span><span class="lm" style="--dc:${KIND.stay.fg}">${u?pdfPhoto(u,'lmph'):''}<i>${ic('bed',9,2.6)}</i></span><span class="lb"><b>${pdfEsc(w)}</b><small>${pdfEsc(pdfShortStay(i.stay||i))}</small></span><span class="lp"></span></div>`}
+  const W0=M.WK[k],wk=W0&&!W0.cont?W0.w:null,ttl=pdfTitle(wk?wk.title:i.title,44);let sub=[],price=null,food=i.kind==='food';
+  if(W0&&W0.cont)sub.push('Back on the walk');
+  if(wk){const ks=T.items.filter(x=>x.walk===wk.id&&x.id!==wk.id&&dayOfItem(x)!=null&&!M.ds.some((y,j)=>y.id===x.id&&M.NUM[j]&&!(M.WK[j]&&!M.WK[j].cont))).sort((a,b)=>(toMin(a.t)??0)-(toMin(b.t)??0));
+    sub.push(ks.length?ks.length+' stops on foot · '+ks.map(x=>x.title.replace(/\s*[\(（].*$/,'')).join(', '):'On foot');const inDay=new Set(lkDayItems(dayOfItem(i)).map(x=>x.id)),kk=ks.filter(x=>inDay.has(x.id));price=kk.filter(x=>x.kind!=='food').reduce((a,x)=>a+(eachCost(x)||0),0)||null;
+    const fp=kk.filter(x=>x.kind==='food').reduce((a,x)=>a+(eachCost(x)||0),0);if(!price&&fp){price=fp;food=true}}
+  else{const tg=pdfTags(i);if(i.dur)sub.push(durTxt(i.dur));if(tg.length)sub.push(tg.join(' · '));else if(i.local)sub.push(i.local);price=eachCost(i)}
+  const u=pdfStopPhoto(i,W0&&W0.w);
+  return `<div class="lr${wk?' wk':''}"><span class="lt">${pdfEsc(i.t||'')}</span><span class="lm" style="--dc:${wk?'#16A34A':col}">${pdfPhoto(u,'lmph','',pdfCityPhoto(cityById(i.city)||c))}<i>${M.NUM[k]}</i></span><span class="lb"><b>${pdfEsc(ttl)}</b>${sub.length?`<small>${wk?ic('walk',7,2.8):''}${pdfEsc(sub.join(' · '))}</small>`:''}</span><span class="lp${food?' food':''}">${price?(food?ic('food',7,2.6):'')+fmtN(price):price===0?'<em>Free</em>':''}</span></div>`}
+function pdfMoveRow(m,arrive){const fl=m.kind==='flight',A=tdEnd(m),B=tdEnd(m,1);let arr='';try{const a=mvArr(m);if(a)arr=a.t+(a.dp?' +'+a.dp:'')}catch(e){}
+  const nm=x=>String(x||'').replace(/\s*(Station|International Airport|Airport)$/i,'');
+  const where=A&&B?(fl?`${nm(A.city||m.from)} → ${nm(B.city||m.to)}`:`${nm(A.name||m.from)} → ${nm(B.name||m.to)}`):`${m.from} → ${m.to}`;
+  const sub=[`${m.t||''}${arr?'–'+arr:''}`,m.dur?durTxt(m.dur):'',String(m.sub||'').split(' · ').filter(x=>!/→/.test(x)).slice(0,2).join(' · ')].filter(Boolean).join(' · '),ec=eachCost(m);
+  return `<div class="lr mv"><span class="lt">${pdfEsc(arrive?arr:m.t||'')}</span><span class="lm ic" style="--dc:${fl?FLIGHTC:TRAINC}"><i>${ic(fl?'plane':'train',10,2.4)}</i></span><span class="lb"><b>${pdfEsc(where)}</b><small>${pdfEsc((fl?'Flight · ':'Train · ')+sub)}</small></span><span class="lp">${ec?fmtN(ec):''}</span></div>`}
+function pdfHopRow(h,c){const t=pdfHopTxt(h,c);if(!t)return '';
+  if(h.mode==='walk'&&(h.min||0)<=2)return `<div class="lh near"><span class="hx">Next door</span></div>`;
+  const ln=t.lines?t.lines.map(l=>`<i class="hl" style="background:${l.col};color:${pdfInk(l.col)}">${pdfEsc(l.ref)}</i>`).join(''):'';
+  const st=h.mode==='walk'?'dotted':'solid',bc=h.mode==='walk'?'#9AA5B4':t.col;
+  return `<div class="lh ${h.mode}" style="--hc:${bc};--hs:${st}"><span class="hi" style="--ic:${h.mode==='walk'?'#5B6B7F':t.col}">${ic(t.ic,8,2.6)}</span><span class="hx">${ln?'':`<b>${pdfEsc(t.t)}</b>`}${ln?`<span class="hls">${ln}</span>`:''}${pdfEsc(t.s)}</span><span class="hp">${t.cop?(t.est?'≈ ':'')+fmtN(Math.round(t.cop)):''}</span></div>`}
+function pdfDayList(M,seg,o){o=o||{};const {ds,inW,hops}=M,S=new Set(o.all||seg);let h='',last=null,lastK=null;
+  if(o.before)h+=o.before;
+  for(const k of seg){const i=ds[k];let hp=null;
+    if(k>seg[0]||(o.lead&&k>0)){hp=hops[k];if(hp&&hp.mode==='move'&&S.has(k-1)){h+=pdfMoveRow(hp.mv);last=null;continue}}
+    if(i.mv||inW(k))continue;
+    // free time: more than 75 minutes between the end of the last stop (and the way here) and this one
+    const t=toMin(i.t);if(last!=null&&t!=null&&!i.hm){const gap=t-last-((hp&&hp.min)||0);if(gap>75)h+=`<div class="lh free"><span class="hx">Free time · ${durTxt(gap)}</span></div>`}
+    if(hp&&!inW(k))h+=pdfHopRow(hp,M.c);
+    h+=pdfRow(M,k);const e=pdfEndOf(i,M,k);if(e!=null)last=e}
+  for(const x of (o.loose||[]))h+=`<div class="lr loose"><span class="lt">${pdfEsc(x.t||'')}</span><span class="lm" style="--dc:#9a9a9a">${pdfPhoto(pdfPhotoOf(x),'lmph')}<i>·</i></span><span class="lb"><b>${pdfEsc(x.title)}</b><small>Not placed on the map yet${x.dur?' · '+durTxt(x.dur):''}</small></span><span class="lp">${eachCost(x)?fmtN(eachCost(x)):''}</span></div>`;
+  if(o.after)h+=o.after;return h}
+function pdfDayPage(d,pn){const M=pdfDay(d),c=M.c,col=c?c.color:'#151515',ss=sunsetOn(d),w=c&&!c.travel?wxOf(c.name):null,tot=pdfDayTotal(d);
+  let metro=0;try{metro=dayMetro(d).reduce((a,x)=>a+(x.cop||0),0)}catch(e){}
+  const parts=pdfDayParts(M),moves=dayMoves(d);
+  const loose=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.lat==null&&!i.home&&!['train','flight','ride','stay'].includes(i.kind)&&!isWalkHead(i)).sort((a,b)=>(toMin(a.t)??0)-(toMin(b.t)??0));
+  const head=(k,of,sub)=>`<div class="kick" style="color:${col}">Day ${pdf2(d)} · ${pdfEsc(dayLabel(d))}${of>1?` · ${k} of ${of}`:''}</div><h2><span>${pdfEsc(pdfDate(d,{weekday:'long'}))}</span>${pdfEsc(pdfDate(d,{day:'numeric',month:'long'}))}</h2>
+    <div class="meta">${ss!=null?`<span>${ic('sun',9,2.4)}Sunset ${toHHMM(ss)}</span>`:''}${w?`<span>${w[0]}° typical</span>`:''}${sub?`<span>${pdfEsc(sub)}</span>`:''}</div>`;
+  const didi=M.hops.reduce((a,h)=>a+(h&&h.est&&h.mode==='didi'&&h.cost?h.cost:0),0);let rides=0;try{rides=T.items.filter(i=>i.kind==='ride'&&dayOfItem(i)===d&&(!i.grp||isChosen(i))).reduce((a,i)=>a+(eachCost(i)||0),0)}catch(e){}
+  const spend=`<div class="spend"><div class="sp1"><small>Today, each</small><b>${tot?fmtN(tot)+'<i>COP</i>':'Nothing to pay'}</b></div><div class="sp2">${tot?`<span><em>Tickets & places</em>${fmtN(Math.max(0,tot-metro-rides))}</span>`:''}${metro?`<span><em>Metro</em>${fmtN(metro)}</span>`:''}${rides?`<span><em>Rides</em>${fmtN(rides)}</span>`:''}${didi?`<span class="est"><em>DiDi, estimated, not in the total</em>≈ ${fmtN(Math.round(didi))}</span>`:''}<span class="fd">${ic('food',7,2.6)}<em>Meals come out of the daily food budget</em></span></div></div>`;
+  const pages=[];
+  if(!parts.length){
+    // a day with nothing on the map: its legs on the board, else its stops as photos
+    let right='';const lm=moves.length?pdfLegMap(moves,760,778,{pad:[110,110,330,240],block:[[466,520,760,778]]}):null;
+    if(lm){const dc=T.cities.find(x=>!x.travel&&!x.open&&cityStarts()[x.id]===d)||(moves.length?cityById(moves[moves.length-1].city):null);
+      const pc=dc&&!dc.travel?`<div class="arrive">${pdfPhoto(pdfCityPhoto(dc),'arph','',pdfCityPics(dc)[1])}<span><small>Arriving in</small><b>${pdfEsc(pdfShort(dc))}</b></span></div>`:'';right=lm.html.replace('<span class="attr">',pc+'<span class="attr">')}
+    else{const ph=loose.map(i=>({u:pdfPhotoOf(i),t:i.title,tm:i.t})).filter(x=>x.u).slice(0,3);right=ph.length?`<div class="dgal n${ph.length}">${ph.map(x=>`<figure>${pdfPhoto(x.u,'dgph')}<figcaption><b>${pdfEsc(x.tm||'')}</b> ${pdfEsc(x.t)}</figcaption></figure>`).join('')}</div>`:pdfPhoto(pdfCityPhoto(c),'dgone')}
+    let list='';for(const m of moves)list+=pdfMoveRow(m);list+=pdfDayList(M,M.ds.map((x,k)=>k).filter(k=>M.ds[k].hm),{loose});
+    pages.push(`<section class="pg day"><div class="dl">${head(1,1)}<div class="list">${list}</div>${spend}</div><div class="dr">${right}</div>${pdfFoot(pn,pdfShort(c)+' · Day '+d)}</section>`);return pages}
+  parts.forEach((pt,pi)=>{const seg=pt.L,first=seg[0],last=seg[seg.length-1];
+    // the move that brought us here, and the one that takes us on
+    const mvh=h=>h&&(h.mode==='move'||h.mode==='far')?h:null,into=first>0?mvh(M.hops[first]):null,out=last+1<M.ds.length?mvh(M.hops[last+1]):null;
+    const inner=seg.filter(k=>k>first&&mvh(M.hops[k])&&M.hops[k].mv&&!pt.Mp.includes(k)).map(k=>M.hops[k].mv);
+    const lg=[...new Set([into&&into.mv,...inner,out&&out.mv].filter(Boolean))];
+    const tl=seg.map(k=>toMin(M.ds[k].t)).filter(x=>x!=null),t0=Math.min(...tl,9999),t1=Math.max(...tl,-1);
+    const mine=loose.filter(x=>{const t=toMin(x.t);return parts.length===1||t==null?pi===parts.length-1:(t>=t0-60&&(pi===parts.length-1||t<=t1+60))});
+    let inset=null,block=[];if(lg.length){inset=pdfLegMap(lg,300,206,{cls:'inset'});if(inset)block.push([10,778-220,326,778-10])}
+    const list=pdfDayList(M,seg,{before:into&&into.mv?pdfMoveRow(into.mv,1):'',after:out&&out.mv?pdfMoveRow(out.mv):'',loose:mine});
+    const pc=cityById(M.ds[pt.Mp.find(k=>M.NUM[k])].city),nr=2*(list.match(/class="lr/g)||[]).length+(list.match(/class="lh/g)||[]).length;
+    if(nr>24){
+      // a full day gets two pages: its list in two columns beside its photo, then its map across the whole page
+      const vis=seg.filter(k=>!M.ds[k].mv&&!M.inW(k)),half=Math.ceil(vis.length/2);let cut=seg.indexOf(vis[half]);
+      if(cut<1)cut=Math.ceil(seg.length/2);
+      const sA=seg.slice(0,cut),sB=seg.slice(cut);
+      const lA=pdfDayList(M,sA,{all:seg,before:into&&into.mv?pdfMoveRow(into.mv,1):''}),lB=pdfDayList(M,sB,{all:seg,lead:1,after:out&&out.mv?pdfMoveRow(out.mv):'',loose:mine});
+      const span=L=>{const t=L.map(k=>M.ds[k]).filter(i=>!i.hm&&i.t).map(i=>i.t);return t.length?t[0]+(t.length>1?' – '+t[t.length-1]:''):''};
+      const hero=pdfHero(d),capA=span(sA),capB=span(sB);
+      const colL=(L,cap,n)=>{const r=2*(L.match(/class="lr/g)||[]).length+(L.match(/class="lh/g)||[]).length;return `<div class="list airy roomy"><div class="lcap"><span>${pdfEsc(cap)}</span><span>COP each</span></div>${L}</div>`};
+      pages.push(`<section class="pg day dayA"><div class="dl">${head(pi+1,parts.length,parts.length>1&&pc?'In '+pdfShort(pc):'')}
+        <figure class="dhero">${pdfPhoto(hero.url,'dhph','',pdfCityPhoto(c))}${hero.cap?`<figcaption>${pdfEsc(hero.cap)}</figcaption>`:''}</figure>${pi===parts.length-1?spend:''}</div>
+        <div class="dcol">${colL(lA,capA)}</div><div class="dcol">${colL(lB,capB)}</div>${pdfFoot(pn+pages.length,pdfShort(c)+' · Day '+d)}</section>`);
+      let inset2=null;const blk2=[[12,12,372,96]];if(lg.length){inset2=pdfLegMap(lg,300,206,{cls:'inset'});if(inset2)blk2.push([10,778-220,326,778-10])}
+      const tl=`<div class="dmt" style="${pdfAt(16,16)}"><b style="color:${col}">${pdf2(d)}</b><span><small>Day ${pdf2(d)} · ${pdfEsc(dayLabel(d))}${parts.length>1?` · ${pi+1} of ${parts.length}`:''}</small><em>${pdfEsc(pdfDate(d,{weekday:'long',day:'numeric',month:'long'}))}</em></span><span class="dmpn"></span></div>`;
+      const dm2=pdfDayMap(M,pt.Mp,1100,778,{block:blk2,extra:tl+(inset2?`<div class="insetw" style="${pdfAt(14,778-220)}">${inset2.html}</div>`:'')});
+      pages.push(`<section class="pg daymap">${dm2.html.replace('<span class="dmpn"></span>',`<span class="dmpn">${pdf2(pn+pages.length)}</span>`)}</section>`);return}
+    const dm=pdfDayMap(M,pt.Mp,760,778,{block,extra:inset?`<div class="insetw" style="${pdfAt(14,778-220)}">${inset.html}</div>`:''});
+    pages.push(`<section class="pg day"><div class="dl">${head(pi+1,parts.length,parts.length>1&&pc?'In '+pdfShort(pc):'')}<div class="list${nr<=20?' roomy':nr>40?' tight x2':nr>30?' tight':''}"><div class="lcap"><span>Time</span><span>COP each</span></div>${list}</div>${pi===parts.length-1?spend:''}</div><div class="dr">${dm.html}</div>${pdfFoot(pn+pages.length,pdfShort(c)+' · Day '+d)}</section>`)});
   return pages}
 
-// the whole document: cover, route, the weeks, then city by city its opening page and its days with stops
-function itinPdfHTML(o){o=o||{};const n=tripDays(),pages=[pdfCover(),pdfRoute(2)];let pn=2;
+// the whole document: cover, the route, the cities, the weeks, then city by city its opening page and its days
+function itinPdfHTML(o){o=o||{};const n=tripDays(),pages=[pdfCover(),pdfRoute(2),pdfCities(3)];let pn=3;
   if(o.weeks!==false)for(let s=1,w=1;s<=n;s+=7,w++)pages.push(pdfWeek(Array.from({length:Math.min(7,n-s+1)},(_,k)=>s+k),w,++pn));
   if(o.days!==false){const done=new Set();
     for(let d=1;d<=n;d++){const c=cityOnDay(d);
       if(c&&!c.travel&&!c.open&&!done.has(c.id)){done.add(c.id);pages.push(pdfCityPage(c,++pn))}
       if(o.only&&!o.only.includes(d))continue;
-      if(pdfDayStops(d).some(x=>x.i&&!x.i.syn)){const P=pdfDayPage(d,pn+1);pages.push(...P);pn+=P.length}}}
+      const M=pdfDay(d),has=M.ds.some((x,k)=>M.NUM[k])||dayMoves(d).length||T.items.some(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.lat==null&&!i.home&&!['train','flight','ride','stay'].includes(i.kind));
+      if(has){const P=pdfDayPage(d,pn+1);pages.push(...P);pn+=P.length}}}
   return `<!doctype html><html><head><meta charset="utf-8"><title>${pdfEsc((T.name||'Trip')+' · Itinerary')}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Inter+Tight:wght@300..800&display=swap">
-<style>${PDF_CSS}</style></head><body>${pages.join('')}</body></html>`}
+<style>${PDF_CSS}</style></head><body>${pages.join('')}<script>${PDF_FIT}<\/script></body></html>`}
+// a day's list that runs past its space steps down a size until it fits (roomy, normal, tight, tighter, then scaled)
+const PDF_FIT=`for(const L of document.querySelectorAll('.list')){const fits=()=>L.scrollHeight<=L.clientHeight+1;if(fits())continue;
+  const set=(c,z)=>{L.classList.remove('airy','roomy','tight','x2');if(c)L.classList.add(...c.split(' '));L.style.zoom=z==null?'':z};let ok=false;
+  for(const c of ['roomy','','tight']){set(c);if(fits()){ok=true;break}}
+  for(let z=.97;!ok&&z>=.82;z-=.03){set('tight',z.toFixed(2));if(fits())ok=true}
+  if(!ok){set('tight x2');if(!fits()){const k=L.clientHeight/L.scrollHeight;L.style.zoom=Math.max(.7,k).toFixed(3)}}}`;
 
 const PDF_CSS=`@page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}
-body{font-family:Inter,"Inter Display",system-ui,-apple-system,"Segoe UI",sans-serif;color:#151515;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:8.5pt;line-height:1.35;font-feature-settings:"tnum" 1}
-h1,h2,.cn{font-family:"Inter Display","Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;margin:0;line-height:.92}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1E1E24;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:8.5pt;line-height:1.35;font-feature-settings:"tnum" 1}
+h1,h2,.cn{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;margin:0;line-height:.95}
 figure{margin:0}
-.pg{position:relative;width:297mm;height:210mm;overflow:hidden;page-break-after:always;break-after:page}
-.kick{font-size:6.8pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.kick.inv{color:rgba(255,255,255,.8)}
-.foot{position:absolute;left:14mm;right:14mm;bottom:6.5mm;display:flex;justify-content:space-between;font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.pg{position:relative;width:297mm;height:210mm;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+.kick{font-size:6.8pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}.kick.inv{color:rgba(255,255,255,.8)}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;font-size:6pt;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;z-index:5}
 .ph{background:#E9E6E0 center/cover no-repeat;position:relative;border-radius:3mm;overflow:hidden}
 .ph .cap{position:absolute;left:4.5mm;bottom:4mm;right:4.5mm;font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 0 2.5mm rgba(0,0,0,.55)}
-/* cover: one photo to the edge, the title set large */
+/* cover */
 .cvph{position:absolute;inset:8mm;border-radius:4mm}
 .cvshade{position:absolute;inset:8mm;border-radius:4mm;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%)}
-.cvtop,.cvb{position:absolute;left:14mm;right:14mm;display:flex;justify-content:space-between;color:#fff;font-size:7pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.cvtop,.cvb{left:20mm;right:20mm}.cvtop{top:18mm}.cvb{bottom:18mm;font-weight:500}
+.cvtop,.cvb{position:absolute;left:20mm;right:20mm;display:flex;justify-content:space-between;color:#fff;font-size:7pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.cvtop{top:18mm}.cvb{bottom:18mm;font-weight:500}
 .cvt{position:absolute;left:20mm;bottom:31mm;color:#fff}
 .cover h1{font-size:96pt;font-weight:800;letter-spacing:-.045em}
 .cvt p{font-size:15pt;font-weight:400;margin:5mm 0 0;letter-spacing:-.01em}
-/* route */
-.route{display:grid;grid-template-columns:150mm 1fr}
-.rmap{background:#F3F1EC;padding:14mm 8mm 14mm 14mm;display:flex;flex-direction:column}.rmap svg{flex:1}
-.land{fill:#E2DED6;stroke:#F3F1EC;stroke-width:.5}.rl{fill:none;stroke:#151515;stroke-width:.6;stroke-linejoin:round}.lk{stroke:#9a9a9a;stroke-width:.3;fill:none}
-.ml{font-size:4.6pt;font-family:Inter,sans-serif;font-weight:600;fill:#151515}.mn{fill:#9a9a9a;font-weight:500}
-.rlist{padding:14mm 14mm 16mm 10mm;display:flex;flex-direction:column}
-.facts{display:flex;gap:8mm;padding-bottom:5mm;border-bottom:.35mm solid #151515;margin-bottom:2mm}
-.facts b{display:block;font-family:"Inter Display",Inter,sans-serif;font-size:22pt;font-weight:600;letter-spacing:-.03em;line-height:1}.facts small{font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:#777}
-.rr{display:grid;grid-template-columns:14mm 8mm 1fr auto 13mm;gap:0 3mm;align-items:center;padding:1.6mm 0;border-bottom:.2mm solid #E2DED6}
-.rph{width:14mm;height:11mm;border-radius:1.4mm}.rno{font-family:"Inter Display",Inter,sans-serif;font-weight:700;font-size:10pt}
-.rn b{display:block;font-size:9pt;font-weight:600}.rn small{display:block;font-size:6.5pt;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58mm}
-.rd{font-size:7.5pt;color:#444;white-space:nowrap}.rk{text-align:right;font-weight:600;font-size:10pt}.rk small{display:block;font-size:5.6pt;letter-spacing:.12em;text-transform:uppercase;color:#888;font-weight:500}
+/* the app's map: the base picture, the lines, the labels (sizes in the view's px times .27 mm) */
+.mf{position:relative;overflow:hidden;background:#F6F3EA}
+.mb{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.mb0{background:#F6F3EA}
+.mo{position:absolute;inset:0;width:100%;height:100%}
+.attr{position:absolute;right:1.6mm;bottom:1.2mm;font-size:4.6pt;color:#6b6b6b;background:rgba(255,255,255,.75);padding:.2mm 1mm;border-radius:1mm}
+.tear{position:absolute;width:7.6mm;height:7.6mm;margin:-9.6mm 0 0 -3.8mm;background:var(--pc);border:.68mm solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 .5mm 1.6mm rgba(16,24,40,.28);display:flex;align-items:center;justify-content:center}
+.tear i{transform:rotate(45deg);font-style:normal;font-weight:800;font-size:9pt;color:#fff;line-height:1}
+.rbad{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:1mm;height:5.9mm;padding:0 1.8mm 0 1.2mm;background:#fff;border-radius:3mm;box-shadow:0 .5mm 2.4mm rgba(16,24,40,.16);font-size:7.2pt;font-weight:700;white-space:nowrap;color:#1E1E24}
+.rbad svg{color:#5B6B7F}.rln{font-style:normal;background:var(--lc);color:var(--lt);border-radius:1.2mm;padding:.2mm 1.1mm;font-size:6.6pt;font-weight:800}
+.rstn,.wkl,.hlbl{position:absolute;height:4.9mm;display:flex;align-items:center;font-size:6.6pt;font-weight:600;color:#1E1E24;background:rgba(255,255,255,.92);border-radius:2.5mm;padding:0 1.5mm;white-space:nowrap;overflow:hidden;box-shadow:0 .3mm 1.4mm rgba(16,24,40,.12)}
+.wkl{height:4.3mm;font-size:6pt;font-weight:500;color:#15803D}
+.hlbl{height:6.5mm;font-size:7pt;font-weight:700;color:#6D28D9;gap:1mm}
+.mcard{position:absolute;background:#fff;border-radius:2.6mm;padding:1.2mm;box-shadow:0 .6mm 3mm rgba(16,24,40,.22);display:flex;flex-direction:column}
+.mcph{height:20.6mm;border-radius:1.8mm;flex:none}
+.mcno{position:absolute;left:-1.6mm;top:-1.6mm;width:6.2mm;height:6.2mm;border-radius:50%;border:.55mm solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:7.6pt;display:flex;align-items:center;justify-content:center;box-shadow:0 .3mm 1mm rgba(0,0,0,.2)}
+.mcard b{font-size:7.3pt;font-weight:700;line-height:1.15;margin-top:1.1mm;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.01em}
+.mcard b svg{color:#16A34A;vertical-align:-.2mm}.mcard.l3 .mcph{height:auto;flex:1;min-height:0}.mcard.l3 b{-webkit-line-clamp:3}.mcn{display:inline-flex;align-items:center;justify-content:center;width:3.9mm;height:3.9mm;border-radius:50%;color:#fff;font-style:normal;font-weight:800;font-size:6.2pt;margin-right:1mm;vertical-align:.15mm}
+.mcard small{display:flex;justify-content:space-between;gap:1mm;font-size:6.3pt;color:#6b6b6b;margin-top:auto;white-space:nowrap}.mcard small em{font-style:normal;font-weight:700;color:#1E1E24}
+.msc text{font:600 11px Inter,sans-serif;fill:#1E1E24}
+.ctg{position:absolute;display:flex;align-items:center;gap:1.6mm;height:7mm;padding:0 .8mm 0 2.4mm;background:#fff;border-radius:3.5mm;box-shadow:0 .55mm 2.7mm rgba(16,24,40,.14);white-space:nowrap}
+.ctg b{font-size:9pt;font-weight:800;letter-spacing:-.01em}.ctg i{font-style:normal;background:var(--pc);color:#fff;font-size:7.2pt;font-weight:800;border-radius:2.6mm;padding:.5mm 1.6mm}.ctg svg{color:var(--pc)}
+.ctg.sm{height:5.4mm;gap:1mm;padding:0 .6mm 0 1.6mm}.ctg.sm b{font-size:7pt}.ctg.sm i{font-size:5.8pt;padding:.3mm 1.2mm}
+.insetw{position:absolute;border-radius:2.6mm;overflow:hidden;border:.8mm solid #fff;box-shadow:0 .6mm 3mm rgba(16,24,40,.22)}.insetw .attr{display:none}
+/* route: the whole trip on the map, the title on a card */
+.route .mf.full{position:absolute;inset:0}
+.rpanel{position:absolute;left:10mm;top:10mm;width:86mm;background:#fff;border-radius:4mm;padding:7mm 7mm 6mm;box-shadow:0 .8mm 4mm rgba(16,24,40,.16)}
+.rpanel h2{font-size:28pt;margin-top:2mm}.rpanel p{margin:2.2mm 0 0;font-size:9pt;color:#555}
+.facts{display:flex;gap:6mm;margin-top:5mm;padding-top:4mm;border-top:.3mm solid #1E1E24}
+.facts b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19pt;font-weight:700;letter-spacing:-.03em;line-height:1}.facts small{font-size:5.6pt;letter-spacing:.16em;text-transform:uppercase;color:#777}
+.rleg{display:flex;gap:5mm;margin-top:4.5mm;font-size:7pt;color:#555}.rleg i{display:inline-block;width:6mm;height:1.8mm;border-radius:1mm;margin-right:1.6mm;vertical-align:.2mm}
+.rcard{position:absolute;background:#fff;border-radius:2.6mm;padding:1.2mm;box-shadow:0 .7mm 3.2mm rgba(16,24,40,.22);display:flex;flex-direction:column}
+.rcph{height:20mm;border-radius:1.8mm;flex:none}.rcno{position:absolute;left:-1.8mm;top:-1.8mm;width:7mm;height:7mm;border-radius:50%;border:.6mm solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:7pt;display:flex;align-items:center;justify-content:center}
+.rcard b{font-size:9pt;font-weight:800;margin-top:1.2mm;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcard small{display:flex;align-items:center;gap:1.4mm;font-size:6.2pt;color:#6b6b6b;margin-top:.6mm;white-space:nowrap}
+.rcard small span{color:#fff;font-weight:800;border-radius:2mm;padding:.3mm 1.3mm}
+/* the cities */
+.cities{padding:13mm 14mm 14mm}
+.cities header{display:flex;align-items:baseline;gap:6mm}.cities h2{font-size:26pt}.cities header p{margin:0 0 0 auto;font-size:7.5pt;color:#777}
+.ccgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4.5mm 5mm;margin-top:6mm;height:157mm}
+.cc{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
+.ccph{flex:1;border-radius:3mm}.ccshade{position:absolute;left:0;right:0;top:0;bottom:7.5mm;border-radius:3mm;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.58) 100%)}
+.ccno{position:absolute;left:3mm;top:3mm;font-style:normal;color:#fff;font-weight:800;font-size:7.5pt;border-radius:2.2mm;padding:.6mm 1.8mm}
+.cct{position:absolute;left:3.6mm;bottom:10.5mm;color:#fff}.cct b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:15pt;font-weight:800;letter-spacing:-.03em;line-height:1}.cct span{font-size:7.2pt;opacity:.92}
+.ccn{position:absolute;right:3.6mm;bottom:10.5mm;color:#fff;text-align:right}.ccn b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17pt;font-weight:300;line-height:1}.ccn small{font-size:5.4pt;letter-spacing:.14em;text-transform:uppercase}
+.cc figcaption{height:7.5mm;display:flex;flex-direction:column;justify-content:center;font-size:6.3pt;color:#555;line-height:1.3}
+.cc figcaption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc figcaption svg{color:#6D28D9;vertical-align:-.3mm;margin-right:.8mm}.cchl{color:#8a8a8a}
 /* week */
-.week{padding:12mm 14mm}
-.wh{display:flex;align-items:baseline;gap:6mm}.wh h2{font-size:26pt}.wh .kick{width:24mm}
-.wcities{margin-left:auto;display:flex;gap:5mm;font-size:7.5pt;color:#444}.wcities i,.wleg i{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-right:1.6mm;vertical-align:-.1mm}
-.wstrip{display:grid;gap:2.5mm;margin-top:5mm}
-.wsp{height:27mm;border-radius:2mm}.wstrip figcaption{font-size:6pt;color:#555;margin-top:1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wstrip figcaption b{font-weight:700}
-.wgrid{position:relative;margin-top:4mm;border-top:.35mm solid #151515}
-.wax{position:relative;height:4.5mm}.wax span{position:absolute;top:.9mm;transform:translateX(-50%);font-size:5.8pt;color:#888;letter-spacing:.06em}
-.wlines{position:absolute;inset:4.5mm 0 0 0;pointer-events:none}.wlines i{position:absolute;top:0;bottom:0;border-left:.15mm solid #E9E6E0}
-.wr{position:relative;border-top:.2mm solid #E2DED6}
-.wd{position:absolute;left:0;top:1.3mm;width:43mm;display:flex;gap:2.2mm;align-items:flex-start}
-.wd b{font-family:"Inter Display",Inter,sans-serif;font-size:13pt;font-weight:700;line-height:1;letter-spacing:-.02em}
-.wd em{display:block;font-style:normal;font-weight:600;font-size:7pt}.wd small{display:block;font-size:6pt;color:#777;line-height:1.2;margin-top:.3mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:31mm}
-.wb{position:absolute;border-radius:.7mm;background:var(--bg);color:var(--fg);font-size:5.4pt;font-weight:600;line-height:1;padding:0 .9mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
-.wb.tr{background:#E8590C;color:#fff}
-.ss{position:absolute;top:0;bottom:0;border-left:.3mm dotted #E8590C}
-.wfree{position:absolute;top:2.2mm;font-size:6.8pt;color:#aaa}
-.wleg{display:flex;gap:5mm;margin-top:3mm;font-size:6.3pt;color:#555}.wleg .ssk{width:0;height:2.6mm;border-radius:0;border-left:.3mm dotted #E8590C}
-/* city: the colour panel and the photo */
+.week{padding:11mm 14mm}
+.wh{display:flex;align-items:flex-end}.wh h2{font-size:24pt;margin-top:1.5mm}
+.wcities{margin-left:auto;display:flex;gap:5mm;font-size:7.5pt;font-weight:600;color:#444}.wcities i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;margin-right:1.6mm;vertical-align:-.1mm}
+.wstrip{display:grid;gap:2.4mm;margin-top:4.5mm}
+.wsp{height:24mm;border-radius:2.4mm}.wstrip figcaption{display:flex;gap:1.6mm;align-items:flex-start;margin-top:1.4mm;font-size:6pt;color:#666;line-height:1.25}
+.wstrip figcaption b{font-family:"Inter Tight",Inter,sans-serif;font-size:12pt;font-weight:800;line-height:1;letter-spacing:-.02em}.wstrip figcaption span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.wstrip figcaption em{display:block;font-style:normal;font-weight:700;color:#1E1E24}
+.wgrid{position:relative;margin-top:3.5mm}
+.wax{position:relative;height:4.6mm;border-bottom:.3mm solid #1E1E24}.wax span{position:absolute;top:.6mm;transform:translateX(-50%);font-size:5.8pt;font-weight:600;color:#8a8a8a}
+.wlines{position:absolute;inset:4.6mm 0 0 0;pointer-events:none}.wlines i{position:absolute;top:0;bottom:0;border-left:.12mm solid #EEEBE5}.wlines i.m{border-left-color:#E0DCD3}
+.wr{position:relative;border-bottom:.2mm solid #E6E2DA}.wr.alt{background:rgba(246,243,234,.55)}
+.wd{position:absolute;left:0;top:1.6mm;width:38mm;display:flex;gap:2mm;align-items:flex-start}
+.wd b{font-family:"Inter Tight",Inter,sans-serif;font-size:15pt;font-weight:800;line-height:1;letter-spacing:-.03em}
+.wd em{display:block;font-style:normal;font-weight:700;font-size:7pt}.wd small{display:block;font-size:6pt;color:#777;line-height:1.2;margin-top:.3mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26mm}
+.wb{position:absolute;border-radius:1.3mm;background:var(--bg);color:var(--fg);display:flex;align-items:center;gap:.9mm;padding:0 1mm;overflow:hidden;box-shadow:inset 0 0 0 .2mm rgba(0,0,0,.04)}
+.wb .wi{flex:none;display:flex}.wb.hp{padding:0 1mm 0 .4mm;gap:1.1mm}.wph{flex:none;border-radius:.9mm}.wb .wt small i{font-style:normal;display:inline-flex;vertical-align:-.3mm;margin-right:.5mm}.wb .wt{min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.wb.tl .wt b{font-size:5.6pt;line-height:1.08;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}.wb .wt b{font-size:5.9pt;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wb .wt small{font-size:5.2pt;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb.tr{background:${'#EB5A1E'};color:#fff}.wb.fl{background:${'#2F64E0'};color:#fff}.wb.wk{background:#DCFCE7;color:#15803D;box-shadow:inset 0 0 0 .25mm #86EFAC}
+.ss{position:absolute;top:0;bottom:0;border-left:.3mm dotted #E8590C}.ss span{position:absolute;left:-1.5mm;top:-.2mm;color:#E8590C;background:#fff;border-radius:50%;display:flex}
+.wfree{position:absolute;top:2.4mm;font-size:6.8pt;color:#a0a0a0;font-style:italic;white-space:nowrap}
+.wleg{display:flex;gap:4.5mm;margin-top:3mm;font-size:6.3pt;color:#555;align-items:center}.wleg i{display:inline-flex;align-items:center;justify-content:center;width:4.2mm;height:3.4mm;border-radius:.9mm;margin-right:1.4mm;vertical-align:-.8mm}.wleg .ssk{color:#E8590C;background:none}
+/* city opener */
 .city{display:grid;grid-template-columns:112mm 1fr}
 .cpanel{background:var(--cc);color:#fff;padding:14mm 12mm 16mm 14mm;display:flex;flex-direction:column}
-.cno{font-family:"Inter Display",Inter,sans-serif;font-weight:300;font-size:64pt;letter-spacing:-.05em;line-height:.85;opacity:.55;margin-bottom:4mm}
-.cn{font-size:44pt;font-weight:800;margin-top:2mm}
-.cl{font-size:11pt;margin:3mm 0 0;opacity:.9}
-.stay{margin-top:7mm;padding-top:3.5mm;border-top:.3mm solid rgba(255,255,255,.6)}.stay small{display:block;font-size:6pt;letter-spacing:.16em;text-transform:uppercase;opacity:.75}.stay b{font-size:9.5pt;font-weight:600}
+.cno{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:60pt;letter-spacing:-.05em;line-height:.85;opacity:.55;margin-bottom:4mm}
+.cn{font-size:40pt;font-weight:800;margin-top:2mm}.cl{font-size:11pt;margin:3mm 0 0;opacity:.9}
+.stay{margin-top:6mm;padding-top:3.5mm;border-top:.3mm solid rgba(255,255,255,.6)}.stay small{display:block;font-size:6pt;letter-spacing:.16em;text-transform:uppercase;opacity:.75}.stay b{font-size:9.5pt;font-weight:600}
 .cdays{list-style:none;margin:auto 0 0;padding:0}
-.cdays li{display:grid;grid-template-columns:20mm 1fr;gap:3mm;padding:1.5mm 0;border-top:.2mm solid rgba(255,255,255,.35);font-size:7pt}
-.cdays b{font-weight:600}.cdays em{font-style:normal;opacity:.7}
+.cdays li{display:grid;grid-template-columns:11mm 19mm 1fr;gap:2.6mm;align-items:center;padding:1.4mm 0;border-top:.2mm solid rgba(255,255,255,.35);font-size:6.8pt;line-height:1.3}
+.cdph{width:11mm;height:8.5mm;border-radius:1.2mm}.cdays b{font-weight:700}.cdays em{font-style:normal;opacity:.75}
 .cright{display:grid;grid-template-rows:1fr 44mm;gap:3mm;padding:10mm 10mm 0 10mm;background:#fff}
-.chl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;padding:0 0 12mm}.hph{border-radius:2mm}
-.chl figure{display:flex;flex-direction:column;min-height:0}.hph{flex:1}.chl figcaption{font-size:6.2pt;color:#555;margin-top:1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chl figcaption b{color:var(--cc);font-weight:700}
+.chl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;padding:0 0 12mm}
+.chl figure{display:flex;flex-direction:column;min-height:0}.hph{flex:1;border-radius:2mm}.chl figcaption{font-size:6.2pt;color:#555;margin-top:1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chl figcaption b{color:var(--cc);font-weight:700}.chl figcaption em{font-style:normal;color:#aaa}
 .foot.inv{color:rgba(255,255,255,.75);right:auto;width:84mm}
-/* day */
-.day{display:grid;grid-template-columns:104mm 1fr}
-.dleft{display:grid;grid-template-rows:94mm 1fr;gap:4mm;padding:10mm 0 10mm 10mm}
-.dmapw{background:#F3F1EC;overflow:hidden;border-radius:3mm}.dmap{width:100%;height:100%;display:block}.lgl{fill:#E6E2D9;stroke:#fff;stroke-width:.8}.lga{fill:none;stroke-width:3;stroke-dasharray:7 5;stroke-linecap:round}.lgr{fill:none;stroke-width:4.2;stroke-linecap:round}.lgp{fill:#fff;stroke-width:3}.lgn{font:500 11px Inter,sans-serif;fill:#151515}.lgc2{font-weight:700}.lgtm{font:400 10px Inter,sans-serif;fill:#6b6b6b}.lgc{font:800 26px 'Inter Display',Inter,sans-serif;fill:#151515}.lgt{font:600 13px Inter,sans-serif;fill:#151515}
-.mbg{fill:none;stroke:#DAD5CC;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
-.mp{stroke:#fff;stroke-width:1.6}.mpt{font:700 8px Inter,sans-serif;fill:#fff;text-anchor:middle}
-.mk{fill:#fff;stroke:#151515;stroke-width:1.2}.mkt{font:600 6.4px Inter,sans-serif;fill:#151515;text-anchor:middle}
-.mh{fill:#151515;stroke:#fff;stroke-width:1.4}.mht{font:700 7.5px Inter,sans-serif;fill:#fff;text-anchor:middle}
-.msb{stroke:#151515;stroke-width:1.2;fill:none}.mst,.mno{font:500 7px Inter,sans-serif;fill:#555;text-anchor:middle}.mno{text-anchor:start}
-.dtx{padding:12mm 14mm 15mm 11mm;display:flex;flex-direction:column;min-height:0}
-.day h2,.dayc h2{font-size:30pt;margin-top:2.5mm}
-.meta{display:flex;flex-wrap:wrap;gap:1mm 5mm;margin-top:3mm;font-size:7.3pt;color:#555}
-.stops{margin-top:5mm;border-top:.35mm solid #151515}
-.stops.two{column-count:2;column-gap:7mm;column-fill:auto;height:148mm}
-.st{display:grid;grid-template-columns:10mm 12mm 1fr auto;gap:0 2.4mm;align-items:center;padding:1.3mm 0;border-bottom:.2mm solid #E9E6E0;break-inside:avoid}
-.st .tm{font-weight:600;font-size:7.8pt}.tph{width:12mm;height:10mm;border-radius:1.4mm}
-.st .bd{min-width:0}.st .bd b{font-weight:600;font-size:8.3pt}.st .no{font-style:normal;display:inline-block;min-width:3.6mm;height:3.6mm;line-height:3.6mm;border-radius:2mm;background:#151515;color:#fff;font-size:5.6pt;font-weight:700;text-align:center;margin-right:1.6mm;vertical-align:.25mm;padding:0 .6mm}
-.st .bd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#777;font-size:6.6pt;margin-top:.3mm;line-height:1.28}
-.st .tg{font-style:normal;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:#E8590C;margin-left:1.6mm;font-weight:600}
-.st .du{color:#151515;font-weight:500}.st .du:after{content:' · ';color:#999}.st .pr{font-weight:600;font-size:7.4pt;text-align:right;min-width:13mm;white-space:nowrap}
-.st.kid{grid-template-columns:10mm 9mm 1fr auto;padding-left:5mm}.st.kid .tph{width:9mm;height:7.5mm}.st.kid .tm{color:#999;font-weight:400}.st.kid .bd b{font-weight:500}.st.kid .no{background:#fff;color:#151515;box-shadow:inset 0 0 0 .25mm #151515}
-.st.syn .bd b,.st.syn .tm{color:#777;font-weight:500}.st.syn .tph{height:7.5mm}
-.two .st .bd small{-webkit-line-clamp:1}
-.hop{padding:.5mm 0 .5mm 24.5mm;font-size:6.2pt;color:#8a8a8a;break-inside:avoid;position:relative}
-.hop:before{content:"";position:absolute;left:16mm;top:0;bottom:0;border-left:.25mm dotted #bbb}
-.day .foot{left:114mm}
-.dayc{display:grid;grid-template-columns:1fr 78mm}.dcx{padding:12mm 10mm 15mm 14mm}.dayc h2{font-size:22pt}.dayc .stops.two{height:160mm}
-.dcr{display:grid;grid-template-rows:repeat(3,1fr);gap:3mm;padding:10mm 10mm 12mm 0}.dcr figure{display:flex;flex-direction:column;min-height:0}.gph{flex:1}.dcr figcaption{font-size:6.2pt;color:#555;margin:1.2mm 4mm 0 0}.dcr figcaption b{color:#151515}
+/* day: the list on the left, the map on the right */
+.day{display:grid;grid-template-columns:91.8mm 205.2mm}
+.dayA{display:grid;grid-template-columns:91.8mm 1fr 1fr;column-gap:0}
+.dayA .dcol{padding:11mm 5mm 13mm 3mm;display:flex;flex-direction:column;min-height:0}.dayA .dcol+.dcol{padding-left:5mm;padding-right:12mm;border-left:.25mm solid #ECE8E0}
+.dayA .dcol .list{margin-top:0}.dayA .lcap{grid-template-columns:1fr auto;font-size:6pt}
+.list.airy.roomy{--lm:11.5mm;--tc:11mm}.list.airy.roomy .lr{padding:2.4mm 0}.list.airy.roomy .lb b{font-size:9.6pt}.list.airy.roomy .lb small{font-size:7pt}.list.airy.roomy .lh{padding:1.9mm 0 1.9mm 3.4mm;font-size:6.9pt}.list.airy.roomy .lt{font-size:9pt}.list.airy.roomy .lp{font-size:8pt}.list.airy.roomy .lh .hp{font-size:6.8pt}
+.dhero{flex:1;min-height:0;margin:5mm 0 0;display:flex;flex-direction:column}.dhero .dhph{flex:1;min-height:0;border-radius:2.6mm}.dhero figcaption{font-size:6.4pt;color:#8a8a8a;margin-top:1.2mm}
+.daymap .mf{position:absolute;inset:0}
+.dmt{position:absolute;display:flex;align-items:center;gap:3mm;background:#fff;border-radius:3mm;padding:2.4mm 4.5mm 2.4mm 3.5mm;box-shadow:0 .6mm 3mm rgba(16,24,40,.2);width:97mm;height:22.6mm;box-sizing:border-box}
+.dmt b{font-size:30pt;font-weight:800;letter-spacing:-.04em;line-height:1}.dmt span{display:flex;flex-direction:column;gap:.8mm}.dmt small{font-size:6.4pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}.dmt em{font-style:normal;font-size:12pt;font-weight:600;letter-spacing:-.01em}
+.dmt .dmpn{margin-left:auto;align-self:flex-end;font-size:6pt;color:#a0a0a0;letter-spacing:.1em}
+.dl{padding:11mm 6mm 13mm 12mm;display:flex;flex-direction:column;min-height:0}
+.day h2{font-size:24pt;margin-top:2mm}.day h2 span{display:block;font-weight:300;font-size:13pt;letter-spacing:-.01em;color:#8a8a8a;margin-bottom:.6mm}
+.meta{display:flex;flex-wrap:wrap;gap:1mm 3.5mm;margin-top:2.6mm;font-size:6.8pt;color:#666}.meta span{display:inline-flex;align-items:center;gap:.8mm}.meta svg{color:#E8590C}
+.list{margin-top:4mm;flex:1;min-height:0;position:relative;overflow:hidden;--lm:8mm;--tc:9.5mm}
+.lcap{display:grid;grid-template-columns:var(--tc) 1fr auto;gap:0 2.4mm;font-size:5.2pt;letter-spacing:.16em;text-transform:uppercase;color:#a6a6a6;font-weight:700;padding-bottom:1.2mm;margin-bottom:1mm;border-bottom:.25mm solid #1E1E24}.lcap span:nth-child(2){grid-column:3}
+.lr{display:grid;grid-template-columns:var(--tc) var(--lm) 1fr minmax(11mm,auto);gap:0 2.4mm;align-items:center;padding:1mm 0;position:relative}
+.lt{font-size:7.6pt;font-weight:700;white-space:nowrap;letter-spacing:-.01em;align-self:center}
+.lm{position:relative;width:var(--lm);height:var(--lm)}
+.lmph{position:absolute;inset:0;border-radius:1.7mm;box-shadow:0 .25mm .9mm rgba(16,24,40,.18)}
+.lm i{position:absolute;right:-1.2mm;bottom:-1.2mm;min-width:3.9mm;height:3.9mm;padding:0 .7mm;border-radius:2mm;background:var(--dc);color:#fff;font-style:normal;font-size:5.6pt;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .45mm #fff}
+.lm.ic i,.lr.hot .lm:not(:has(.lmph)) i{position:static;width:100%;height:100%;border-radius:50%;box-shadow:none}
+.lr.hot .lm:not(:has(.lmph)){border-radius:50%;background:var(--dc)}
+.lb{min-width:0}
+.lb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:8.1pt;font-weight:650;line-height:1.18;letter-spacing:-.012em}
+.lb small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:6.2pt;color:#808080;line-height:1.3;margin-top:.35mm}.lb small svg{color:#16A34A;vertical-align:-.25mm;margin-right:.6mm}
+.lp{font-size:7.4pt;font-weight:600;text-align:right;white-space:nowrap;letter-spacing:-.01em;font-feature-settings:"tnum" 1}
+.lp em{font-style:normal;font-size:6.2pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#15803D}
+.lp.food{color:#a0a0a0;font-weight:500}.lp.food svg{color:#BE185D;vertical-align:-.3mm;margin-right:.7mm}
+.lr.hot .lb b{color:#6D28D9;font-weight:600;font-size:7.6pt}.lr.hot .lt{color:#6D28D9}
+.lr.mv .lb b{font-weight:700}.lr.loose .lb b{font-weight:600}.lr.loose .lm i{background:#fff;color:#999;box-shadow:0 0 0 .3mm #bbb}
+.lh{display:grid;grid-template-columns:3.4mm 1fr auto;gap:0 1.4mm;align-items:center;margin-left:calc(var(--tc) + 2.4mm + var(--lm)/2 - .35mm);padding:.7mm 0 .7mm 3.4mm;border-left:.7mm var(--hs,solid) var(--hc,#ccc);font-size:6.1pt;color:#6b6b6b;line-height:1.3;min-height:4.2mm}
+.lh .hi{width:3.4mm;height:3.4mm;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .3mm var(--ic);color:var(--ic);display:flex;align-items:center;justify-content:center}
+.lh .hp{font-size:6.4pt;color:#8a8a8a;font-weight:600;white-space:nowrap;font-feature-settings:"tnum" 1;padding-left:1.5mm}.lh .hx b{font-weight:700;color:#1E1E24;margin-right:1mm}.lh .hls{display:inline-flex;gap:.6mm;margin-right:1mm;vertical-align:.1mm}
+.lh .hl{font-style:normal;font-weight:800;font-size:5.5pt;border-radius:.9mm;padding:0 .9mm;line-height:1.5}
+.lh.near,.lh.free{grid-template-columns:1fr;border-left:.7mm dotted #C9C3B8;min-height:3.4mm}.lh.near .hx{color:#a0a0a0;font-size:5.8pt}
+.lh.free{border-left:.7mm dashed #DDD7CC;padding:1.4mm 0 1.4mm 3.4mm}.lh.free .hx{font-style:italic;color:#9a9a9a;font-size:6.4pt}
+.list.roomy{--lm:9.6mm;--tc:10mm}.list.roomy .lr{padding:1.5mm 0}.list.roomy .lb b{font-size:8.8pt}.list.roomy .lb small{font-size:6.6pt}.list.roomy .lh{padding:1.2mm 0 1.2mm 3.4mm;font-size:6.5pt}.list.roomy .lt{font-size:8.2pt}
+.list.tight{--lm:6.6mm}.list.tight .lr{padding:.55mm 0}.list.tight .lb small{-webkit-line-clamp:1}.list.tight .lh{padding:.35mm 0 .35mm 3.4mm;min-height:3.6mm}
+.list.x2{--lm:5.4mm;--tc:8.6mm}.list.x2 .lb b{font-size:7.3pt;-webkit-line-clamp:1}.list.x2 .lb small{font-size:5.8pt}.list.x2 .lh{font-size:5.6pt;padding:.15mm 0 .15mm 3.4mm;min-height:3.2mm}.list.x2 .lt,.list.x2 .lp{font-size:6.8pt}.list.x2 .lr{padding:.35mm 0}
+.spend{margin-top:3mm;padding-top:2.6mm;border-top:.25mm solid #1E1E24}
+.sp1{display:flex;justify-content:space-between;align-items:baseline}.sp1 small{font-size:5.8pt;letter-spacing:.16em;text-transform:uppercase;color:#777;font-weight:700}
+.sp1 b{font-family:"Inter Tight",Inter,sans-serif;font-size:15pt;font-weight:700;letter-spacing:-.025em;font-feature-settings:"tnum" 1}.sp1 b i{font-style:normal;font-size:7pt;font-weight:600;color:#888;margin-left:1mm;letter-spacing:.04em}
+.sp2{display:flex;flex-wrap:wrap;gap:.6mm 4mm;margin-top:1.2mm;font-size:6.2pt;font-weight:600;color:#444}.sp2 em{font-style:normal;font-weight:500;color:#8a8a8a;margin-right:1mm}.sp2 .fd{flex-basis:100%;color:#8a8a8a}.sp2 .est{color:#8a8a8a}.sp2 .fd svg{color:#BE185D;vertical-align:-.3mm;margin-right:.8mm}
+.dr{position:relative;overflow:hidden}
+.day .foot{left:12mm;right:auto;width:74mm;bottom:5mm}
+.arrive{position:absolute;right:6mm;bottom:8mm;width:72mm;background:#fff;border-radius:3mm;padding:1.4mm;box-shadow:0 .7mm 3.2mm rgba(16,24,40,.22)}
+.arph{height:44mm;border-radius:2mm}.arrive span{display:block;padding:1.6mm 1mm .4mm}.arrive small{display:block;font-size:6pt;letter-spacing:.14em;text-transform:uppercase;color:#888}.arrive b{font-family:"Inter Tight",Inter,sans-serif;font-size:16pt;font-weight:800;letter-spacing:-.02em}
+.dgal{position:absolute;inset:10mm 10mm 14mm 4mm;display:grid;gap:4mm}.dgal.n2{grid-template-rows:1fr 1fr}.dgal.n3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.dgal.n3 figure:first-child{grid-column:1/3}
+.dgal figure{display:flex;flex-direction:column;min-height:0}.dgph{flex:1}.dgal figcaption{font-size:7pt;color:#555;margin-top:1.4mm}.dgal figcaption b{color:#1E1E24}
+.dgone{position:absolute;inset:10mm 10mm 14mm 4mm}
 `;
+
+// every map's base drawn to a picture before the document is built (the tiles come from the network; at most 25 seconds, after
+// which a map not drawn yet prints on the plain land colour)
+async function pdfBases(){const V=[...PDFM.want.values()],t0=Date.now();
+  for(const o of V){if(Date.now()-t0>25000)break;const v=pdfView(o);if(PDFM.url.has(v.key))continue;try{const cv=await pdfBase(v,2.2);PDFM.url.set(v.key,cv.toDataURL('image/jpeg',.86))}catch(e){}}}
 
 // ---------- the Export PDF button: fetch what the document needs, build it, wait for its photos and fonts, then print it ----------
 // On a computer it prints from a hidden frame; on a phone or tablet, where a frame would print the app instead, from a new tab
@@ -5130,7 +5562,7 @@ async function itinPdfExport(){const touch=matchMedia('(pointer:coarse)').matche
   await Promise.race([pdfThumbs(),new Promise(r=>setTimeout(r,6000))]);
   if(mx){keep=METRO;METRO=mx}try{await pdfRoutes()}finally{if(mx)METRO=keep}
   // the map's metro lines, for the day plans, without touching the live map's own copy
-  if(mx){keep=METRO;METRO=mx}let html;try{html=itinPdfHTML()}finally{if(mx)METRO=keep}
+  if(mx){keep=METRO;METRO=mx}let html;try{PDFM.want.clear();itinPdfHTML();await pdfBases();html=itinPdfHTML()}finally{if(mx)METRO=keep}
   if(!w){f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0';document.body.appendChild(f);w=f.contentWindow}
   w.document.open();w.document.write(html);w.document.close();
   // the photos are backgrounds, not images: load each one first (at most 10 seconds in all) so the print waits for them
@@ -5140,6 +5572,7 @@ async function itinPdfExport(){const touch=matchMedia('(pointer:coarse)').matche
   await Promise.race([Promise.all([...imgs,fonts]),new Promise(r=>setTimeout(r,10000))]);
   setTimeout(()=>{try{w.focus();w.print()}catch(e){toast('Could not open printing')}if(f)setTimeout(()=>f.remove(),60000)},300)}
 Object.assign(ACT,{pdf:()=>{itinPdfExport()}});
+
 
 // ===== itin.js =====
 // ---------- itinerary ----------
