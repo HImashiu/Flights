@@ -4230,7 +4230,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='9dd671203cf5';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='c5267053f9c8';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4258,6 +4258,9 @@ Object.assign(ACT,{phzoom:t=>{const its=t.dataset.ids.split(',').map(id=>T.items
   // zoom until the closest two are about 70 px apart, as far as the map goes
   let dmin=1;for(let a=0;a<w.length;a++)for(let b=a+1;b<w.length;b++)dmin=Math.min(dmin,Math.hypot(w[a][0]-w[b][0],w[a][1]-w[b][1])||1);
   camTo(clamp(Math.log2(70/(256*dmin)),MAP.z+1,16),cx,cy,520)}});
+// test copy only: ?day=N&at=lat,lon,zoom opens a day and puts the map at a point
+(()=>{const q=new URLSearchParams(location.search),d=+q.get('day'),at=(q.get('at')||'').split(',').map(Number);if(!d)return;
+  setTimeout(()=>{ACT.goday({dataset:{d:String(d)}});if(at.length===3)setTimeout(()=>{const [x,y]=wxy(at[1],at[0]);camTo(at[2],x,y,0)},2500)},3000)})();
 
 // ===== sheet.js =====
 // ---------- trip sheet ----------
