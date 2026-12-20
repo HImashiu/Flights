@@ -483,8 +483,8 @@ async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
       try{const pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25),box=[Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad];
         // a long car ride (a station or an airport to town) needs more road tiles than the detailed zoom allows: it uses the next zoom out
-        let fs=await roadTiles(...box,w.mode==='foot'?14:13);if(!fs&&w.mode!=='foot')fs=await roadTiles(...box,12);
-        const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat])}catch(e){}
+        // when the detailed tiles give no way through (too many tiles, or a gap in the graph), the next zoom out is tried
+        for(const z of w.mode==='foot'?[14,13]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat]);if(r)break}}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
 let TURL=null;const TILEC=new Map();

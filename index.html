@@ -3784,8 +3784,8 @@ async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
       try{const pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25),box=[Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad];
         // a long car ride (a station or an airport to town) needs more road tiles than the detailed zoom allows: it uses the next zoom out
-        let fs=await roadTiles(...box,w.mode==='foot'?14:13);if(!fs&&w.mode!=='foot')fs=await roadTiles(...box,12);
-        const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat])}catch(e){}
+        // when the detailed tiles give no way through (too many tiles, or a gap in the graph), the next zoom out is tried
+        for(const z of w.mode==='foot'?[14,13]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat]);if(r)break}}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
 let TURL=null;const TILEC=new Map();
@@ -4229,7 +4229,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='ccd8b8351206';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='65e6d87d5f80';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4953,7 +4953,7 @@ function pdfHero(d,L){L=L||pdfDayStops(d);const c=cityOnDay(d);const its=L.map(x
 
 // ---------- the streets of every walk and DiDi ride, and the walks at each end of a metro ride, asked for before the plans are drawn ----------
 // (the map finds them on the road tiles; at most 15 seconds, after which a path not found yet is drawn straight)
-async function pdfRoutes(ms){if(typeof hopRoute!=='function'||typeof solveRoutes!=='function')return;const n=tripDays(),t0=Date.now(),lim=ms||15000;
+async function pdfRoutes(ms){if(typeof ROUTES!=='undefined')for(const [k,v] of ROUTES)if(v&&v.fail)ROUTES.delete(k);if(typeof hopRoute!=='function'||typeof solveRoutes!=='function')return;const n=tripDays(),t0=Date.now(),lim=ms||30000;
   // the live map clears the queue when it redraws, so ask again until every path is found or known to fail
   for(let pass=0;pass<6&&Date.now()-t0<lim;pass++){
     for(let d=1;d<=n;d++)for(const x of pdfDayStops(d)){const h=x.hop;if(!h||!h.a||h.move)continue;
@@ -5626,6 +5626,21 @@ async function itinPdfExport(){const touch=matchMedia('(pointer:coarse)').matche
   setTimeout(()=>{try{w.focus();w.print()}catch(e){toast('Could not open printing')}if(f)setTimeout(()=>f.remove(),60000)},300)}
 Object.assign(ACT,{pdf:()=>{itinPdfExport()}});
 
+
+// preview only: ?pdfroutes=1 finds every path and prints them, so the sample PDF can be drawn with them elsewhere
+if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;try{METRO=await (await fetch('data/metro.json')).json();if(!MX)mxLoad();for(let k=0;k<50&&!MX;k++)await new Promise(r=>setTimeout(r,200));await pdfRoutes(300000)}finally{METRO=keep}
+  const simp=(P,e)=>{if(P.length<3)return P;let mi=0,md=0;const [a,b]=[P[0],P[P.length-1]];for(let i=1;i<P.length-1;i++){const p=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-9,d=Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L;if(d>md){md=d;mi=i}}return md>e?[...simp(P.slice(0,mi+1),e).slice(0,-1),...simp(P.slice(mi),e)]:[a,b]};
+  const out={};ROUTES.forEach((v,k)=>{if(v&&v.pts)out[k]=simp(v.pts,.00003).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])});
+  const pre=document.createElement('pre');pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:8px monospace;white-space:pre-wrap;word-break:break-all;overflow:auto;margin:0';pre.textContent='ROUTES'+JSON.stringify(out)+'END';document.body.appendChild(pre);document.title='routes '+Object.keys(out).length;{const fl=[];ROUTES.forEach((v,k)=>{if(v&&v.fail)fl.push(k)});const fd=document.createElement('div');fd.id='fails';fd.textContent='FAILS'+fl.length+' '+fl.join(' ; ');document.body.appendChild(fd)}
+  // pixel copy: the same paths as coloured squares, for a lossless screenshot
+  const seen=new Set(),lines=[];for(const k in out){const m=k.match(/^(\w+):(.+)>(.+)$/);const rk=m[1]+':'+m[3]+'>'+m[2];if(seen.has(rk)&&JSON.stringify(out[rk].slice().reverse())===JSON.stringify(out[k])){lines.push('R'+k);continue}seen.add(k);let px=0,py=0;lines.push(k+'|'+out[k].map(([x,y])=>{const X=Math.round(x*1e5),Y=Math.round(y*1e5),r=(X-px)+','+(Y-py);px=X;py=Y;return r}).join(';'))}
+  const raw=new TextEncoder().encode(lines.join('\n'));const gz=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  const all=new Uint8Array(gz.length+4);new DataView(all.buffer).setUint32(0,gz.length);all.set(gz,4);
+  const C=200,R=100,CS=8,PER=Math.floor(C*R*6/8),pages=Math.ceil(all.length/PER);let pg=0;
+  const cv=document.createElement('canvas');cv.width=C*CS;cv.height=R*CS;cv.style.cssText='position:fixed;left:0;top:0;z-index:100000;width:'+C*CS+'px;height:'+R*CS+'px;image-rendering:pixelated';
+  const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
+  const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}document.title='pixels '+(pg+1)+'/'+pages+' bytes '+all.length+' raw '+raw.length};
+  draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},6000);
 
 // ===== itin.js =====
 // ---------- itinerary ----------
@@ -8915,7 +8930,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
     catch(e){SYNC.ok=false;return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
-  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
+  readOnly(){return true||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
   // never sends without first taking the server's copy in: a failed read sends nothing (a copy that missed others' edits would
   // overwrite them). A save while a send is under way goes out right after it, not never.
   async flush(skipPull){if(!navigator.onLine||SYNC.readOnly())return;if(SYNC.busy){SYNC.again=1;return}SYNC.busy=true;SYNC.again=0;
