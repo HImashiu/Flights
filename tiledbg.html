@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>t</title></head><body><pre id="dbg">start</pre><script>
+(async()=>{const d=document.getElementById('dbg');try{
+const tj=await (await fetch('https://tiles.openfreemap.org/planet')).json();
+const u=tj.tiles[0].replace('{z}',13).replace('{x}',7276).replace('{y}',3225);
+const r=await fetch(u);const b=new Uint8Array(await r.arrayBuffer());
+let s='url '+u+'\nct '+r.headers.get('content-type')+' len '+b.length+'\nhex ';
+for(let i=0;i<48;i++)s+=b[i].toString(16).padStart(2,'0')+' ';
+let p=0;const vi=()=>{let r=0,m=1,c;do{c=b[p++];r+=(c&127)*m;m*=128}while(c>=128);return r};
+s+='\nlayers:';
+while(p<b.length){const k=vi();const f=k>>3,t=k&7;if(t!==2){s+=' bad'+k;break}const l=vi();const e=p+l;
+ if(f===3){const k2=vi();const nl=vi();const nm=new TextDecoder().decode(b.subarray(p,p+Math.min(nl,40)));s+=' ['+(k2>>3)+'/'+(k2&7)+' '+nl+' '+nm+' size '+l+']'}
+ p=e}
+d.textContent=s}catch(e){d.textContent='err '+e}})();
+</script></body></html>
