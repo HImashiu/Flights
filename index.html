@@ -3817,14 +3817,16 @@ function mvtRoads(buf,z,tx,ty){const b=new Uint8Array(buf),dv=new DataView(buf);
 const gdist=(a,b)=>{const kx=111320*Math.cos(a[1]*Math.PI/180);return Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*110574)};
 function roadGraph(mode,fs){
   const car=new Set(['motorway','trunk','primary','secondary','tertiary','minor','service']),no=new Set(['rail','transit','ferry','aerialway','pier']);
-  const nodes=[],adj=[],key=new Map(),cell=new Map(),C=.0001;
+  const nodes=[],adj=[],key=new Map(),cell=new Map(),C=.0001,local=[];
   const id=(lon,lat)=>{const k=Math.round(lon*2e5)+','+Math.round(lat*2e5);let i=key.get(k);if(i!=null)return i;i=nodes.length;nodes.push([lon,lat]);adj.push([]);key.set(k,i);
     const ck=Math.floor(lon/C)+','+Math.floor(lat/C);let a=cell.get(ck);if(!a)cell.set(ck,a=[]);a.push(i);return i};
   const link=(i,j)=>{if(i===j)return;const d=gdist(nodes[i],nodes[j]);adj[i].push(j,d);adj[j].push(i,d)};
   for(const f of fs){const p=f.properties||{},cl=p.class;if(no.has(cl))continue;
     if(mode==='car'?!car.has(cl):(cl==='motorway'||cl==='trunk'&&p.ramp===1||p.brunnel==='tunnel'&&car.has(cl)))continue;
     const g=f.geometry,ls=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
-    for(const l of ls){let prev=-1;for(const c of l){const i=id(c[0],c[1]);if(prev>=0)link(prev,i);prev=i}}}
+    // a street at ground level, where a ride can start or end; an expressway, a ramp, a bridge or a tunnel is only ridden through
+    const loc=!(cl==='motorway'||cl==='trunk'||p.ramp===1||p.brunnel==='bridge'||p.brunnel==='tunnel');
+    for(const l of ls){let prev=-1;for(const c of l){const i=id(c[0],c[1]);if(loc)local[i]=1;if(prev>=0)link(prev,i);prev=i}}}
   // ends that touch without sharing a point (tile edges, crossings drawn without a node) are joined when within 4 m
   for(let i=0;i<nodes.length;i++){const [lon,lat]=nodes[i],x=Math.floor(lon/C),y=Math.floor(lat/C);
     for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const a=cell.get((x+dx)+','+(y+dy));if(a)for(const j of a)if(j>i&&gdist(nodes[i],nodes[j])<9)link(i,j)}}
@@ -3840,9 +3842,11 @@ function roadGraph(mode,fs){
   // pieces: routes start and end on a large connected piece, never on a stray fragment
   const comp=new Int32Array(nodes.length).fill(-1),size=[];for(let s0=0;s0<nodes.length;s0++){if(comp[s0]>=0)continue;const c=size.length;let q=[s0],n=0;comp[s0]=c;
     while(q.length){const i=q.pop();n++;const e=adj[i];for(let k=0;k<e.length;k+=2)if(comp[e[k]]<0){comp[e[k]]=c;q.push(e[k])}}size.push(n)}
-  return {nodes,adj,comp,size}}
+  return {nodes,adj,comp,size,local}}
 function routeOn(G,a,b){const {nodes,adj}=G,n=nodes.length;if(!n)return null;
-  const big=Math.max(...G.size)*.3,near=(p,c)=>{let bi=-1,bd=1e9;for(let i=0;i<n;i++){if(G.size[G.comp[i]]<big||c!=null&&G.comp[i]!==c)continue;const d=gdist(p,nodes[i]);if(d<bd){bd=d;bi=i}}return [bi,bd]};
+  // a ride starts and ends on a street at ground level near the place, never in the middle of an expressway or a bridge above it
+  const big=Math.max(...G.size)*.3,near0=(p,c,lo)=>{let bi=-1,bd=1e9;for(let i=0;i<n;i++){if(G.size[G.comp[i]]<big||c!=null&&G.comp[i]!==c||lo&&!G.local[i])continue;const d=gdist(p,nodes[i]);if(d<bd){bd=d;bi=i}}return [bi,bd]},
+    near=(p,c)=>{const r=G.local?near0(p,c,1):[-1,1e9];return r[0]>=0&&r[1]<=600?r:near0(p,c,0)};
   const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>600||dt>600)return null;
   const g=new Float64Array(n).fill(Infinity),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),H=[];g[s]=0;
   const push=(f,i)=>{H.push([f,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
@@ -4230,7 +4234,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='2d4f7dd4d9a5';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='348868f2bc77';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
