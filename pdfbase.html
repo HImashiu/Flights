@@ -8,7 +8,7 @@ const RW={motorway:[32,23],trunk:[26,18],primary:[21,14.5],secondary:[17,11.5],t
 // The same OpenFreeMap vector tiles and the same game colours and road widths as the live map (mapstyle.js: MS, RW),
 // drawn on a 2D canvas so the PDF gets a picture of it on any device (the live map is WebGL and cannot be printed).
 // A view is a centre, a zoom on our 256 px tile scale (as MAP.z) and a size in px; view.P(lon,lat) gives its [x,y].
-const PDFM={tj:null,tiles:new Map()};
+const PDFM={tj:null,tiles:new Map(),url:new Map(),want:new Map()};
 const pdfMerc=lat=>{const s=Math.sin(Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
 const pdfUnmerc=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
 function pdfView(o){const v={...o},ws=256*2**v.z;v.ws=ws;v.cx=(v.lon+180)/360*ws;v.cy=pdfMerc(v.lat)*ws;
@@ -107,10 +107,10 @@ const q=new URLSearchParams(location.search),dbg=document.getElementById('dbg');
 (async()=>{let V;const a=q.get('v');if(a){if(/^(https?:|views)/.test(a))V=await (await fetch(a)).json();else{const [lon,lat,z,W,H]=a.split(',').map(Number);V=[{lon,lat,z,W,H}]}}
   const sc=+(q.get('sc')||1.25),per=+(q.get('per')||1);let i=+(q.get('i')||0);const box=document.getElementById('box');
   const show=async()=>{dbg.textContent='loading '+i;box.innerHTML='';let x=0;
-    for(const o of V.slice(i,i+per)){const v=pdfView(o),cv=await pdfBase(v,sc);cv.style.cssText=`position:absolute;left:${x}px;top:0;width:${v.W*sc}px;height:${v.H*sc}px`;box.appendChild(cv);x+=v.W*sc+8}
+    for(const o of (Array.isArray(V[i])?V[i]:V.slice(i,i+per))){const v=pdfView(o),cv=await pdfBase(v,sc);cv.style.cssText=`position:absolute;left:${x}px;top:0;width:${v.W*sc}px;height:${v.H*sc}px`;box.appendChild(cv);x+=v.W*sc+8}
     let ok=0,tot=0;const ly=new Set();for(const [k,pr] of PDFM.tiles){tot++;const t=await pr;if(t){ok++;Object.keys(t).forEach(n=>ly.add(n))}}
-    dbg.textContent='ready '+i+' of '+V.length+' tiles '+ok+'/'+tot+' '+[...ly].slice(0,8).join(',')+' '+(PDFM.err||'')};
+    dbg.textContent='ready '+i+' done '+' of '+V.length+' tiles '+ok+'/'+tot+' '+[...ly].slice(0,8).join(',')+' '+(PDFM.err||'')};
   try{await show()}catch(e){dbg.textContent='error '+e}
-  box.onclick=async()=>{i+=per;try{await show()}catch(e){dbg.textContent='error '+e}}})();
+  box.onclick=async()=>{i+=Array.isArray(V[i])?1:per;try{await show()}catch(e){dbg.textContent='error '+e}}})();
 
 </script></body></html>
