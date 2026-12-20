@@ -13,8 +13,9 @@ const pdfDate=(d,o)=>fmtDay(d,o||{weekday:'long',day:'numeric',month:'long'});
 const pdfShort=c=>c?String(c.name).split(' · ')[0]:'';
 const pdfMove=i=>!!i&&(i.kind==='train'||i.kind==='flight');
 const pdf2=n=>String(n).padStart(2,'0');
-// a photo wide enough for print: the guide's and Wikipedia's thumbnails come small, ask for a wider copy of the same file
-const pdfImg=(u,w)=>u?String(u).replace(/\/(\d+)px-([^/]+)$/,(m,n,f)=>'/'+Math.max(+n,w||1000)+'px-'+f):'';
+// a photo wide enough for print: Wikimedia's thumbnails come at 500 px, ask for its next standard size (960); a file smaller than
+// that has no such copy, so the original thumbnail sits under it as a second background and shows where the big one fails
+const pdfImg=u=>u&&/^https:\/\/upload\.wikimedia\.org\/.*\/thumb\/.*\/\d+px-[^/]+$/.test(u)?String(u).replace(/\/(\d+)px-([^/]+)$/,(m,n,f)=>+n<960?'/960px-'+f:m):u||'';
 const pdfNorm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9\u3040-\u9fff]+/g,' ').trim();
 
 // ---------- a photo for everything ----------
@@ -105,7 +106,7 @@ function pdfRouteMap(w,h){const cs=T.cities.filter(c=>!c.travel&&!c.open&&c.lat!
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"><path d="${land}" class="land"/><path d="${line}" class="rl"/>${labs}</svg>`}
 
 // ---------- pieces ----------
-function pdfPhoto(url,cls,cap){return `<div class="ph ${cls||''}"${url?` style="background-image:url('${pdfEsc(pdfImg(url))}')"`:''}>${cap?`<span class="cap">${pdfEsc(cap)}</span>`:''}</div>`}
+function pdfPhoto(url,cls,cap){const big=pdfImg(url),bg=!url?'':big!==url?`url('${pdfEsc(big)}'),url('${pdfEsc(url)}')`:`url('${pdfEsc(url)}')`;return `<div class="ph ${cls||''}"${bg?` style="background-image:${bg}"`:''}>${cap?`<span class="cap">${pdfEsc(cap)}</span>`:''}</div>`}
 function pdfFoot(n,label,inv){return `<div class="foot${inv?' inv':''}"><span>${pdfEsc(T.name||'Itinerary')}</span><span>${pdfEsc(label||'')}</span><span>${pdf2(n)}</span></div>`}
 function pdfTags(i){const t=typeof tagTxt==='function'?tagTxt(i):'';const w=isWalkHead(i)?'Paseo · '+walkKids(i).length+' puntos':'';return [w,t].filter(Boolean)}
 
