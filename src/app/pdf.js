@@ -767,4 +767,4 @@ if(/[?&]tripdump=1/.test(location.search))setTimeout(async()=>{const raw=new Tex
   const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
   const lab=document.createElement('div');lab.style.cssText='position:fixed;left:0;top:820px;z-index:100001;font:16px monospace;background:#fff';document.body.appendChild(lab);
   const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}lab.textContent='PAGE '+(pg+1)+' OF '+pages+' bytes '+all.length+' items '+T.items.length};
-  draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},7000);
+  draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()};setInterval(()=>{pg=(pg+1)%pages;draw()},12000)},7000);
