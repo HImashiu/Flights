@@ -11,7 +11,20 @@ function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||inner
   if(c.style.maxHeight!==room+'px')c.style.maxHeight=room+'px';const h=Math.min(c.scrollHeight,room),t=clamp(y!=null?y:parseFloat(c.style.top)||tb,tb,innerHeight-h-10)+'px';if(c.style.top!==t)c.style.top=t}
 if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
-function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
+// the room the map has beside the open card and above the itinerary: the widest gap left or right of the card
+function mapGap(){const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
+  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
+  let x0=L,x1=R;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;if(cl-L>R-cr)x1=cl-20;else x0=cr+20}
+  return {r,x0,x1,y0:40,y1:r.height-sh-30}}
+// an entry with no spot of its own (a train, a metro ride, a walk): the map shows the way it takes. A walk shows its landmarks, a train its two
+// stations, anything else the whole path of its day, so tapping a ride in the itinerary never leaves the map out at the city
+function showWay(i){let pts=[];if(i.kind==='walk'&&typeof walkKids==='function')pts=walkKids(i).filter(x=>x.lat!=null).map(x=>({lat:+x.lat,lon:+x.lon}));
+  if(!pts.length&&(i.kind==='train'||i.kind==='flight')&&typeof tdEnd==='function'){for(const e of [tdEnd(i),tdEnd(i,1)])if(e&&e.lat!=null)pts.push({lat:+e.lat,lon:+e.lon});if(pts.length<2)pts=[]}
+  const d=dayOfItem(i);if(!pts.length&&d!=null&&typeof dayPathPts==='function')pts=dayPathPts(d);if(!pts.length)return false;
+  const g=mapGap(),xs=pts.map(p=>wxy(p.lon,p.lat)),X0=Math.min(...xs.map(p=>p[0])),X1=Math.max(...xs.map(p=>p[0])),Y0=Math.min(...xs.map(p=>p[1])),Y1=Math.max(...xs.map(p=>p[1]));
+  const W2=clamp(Math.min(Math.max(g.x1-g.x0-40,160)/Math.max(X1-X0,1e-7),Math.max(g.y1-g.y0-40,120)/Math.max(Y1-Y0,1e-7)),600,256*Math.pow(2,pts.length>1?16:14));
+  camTo(Math.log2(W2/256),(X0+X1)/2-((g.x0+g.x1)/2-g.r.width/2)/W2,(Y0+Y1)/2-((g.y0+g.y1)/2-g.r.height/2)/W2);return true}
+function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;if(i.lat==null&&showWay(i))return;let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
   if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
   const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;

@@ -2759,6 +2759,8 @@ const STATIONS=[
 ['ZJW','Zhangjiajie West','Zhangjiajie','China',29.171,110.457],
 ['CQE','Chongqing East','Chongqing','China',29.487,106.669],
 ['WLS','Wulong South','Wulong','China',29.304,107.762],
+['XPU','Xipu','Chengdu','China',30.7612,103.9687],
+['DJY','Dujiangyan','Dujiangyan','China',30.9593,103.6366],
 ['HKW','Hong Kong West Kowloon','Hong Kong','China',22.304,114.165],
 ['TYO','Tokyo','Tokyo','Japan',35.681,139.767],
 ['NRS','Narita Airport (N’EX)','Narita','Japan',35.765,140.386],
@@ -3527,6 +3529,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const close=MAP.z>=10.6,legF=clamp((10.6-MAP.z)/1.2,0,1),pinF=clamp((MAP.z-9.4)/1.2,0,1);
   // in a city, pins grow with the zoom: about two thirds size with the whole city in view, full size at street level
   const PZ=MAP.pz=clamp(.62+.12*(MAP.z-11),.62,1);MAP.el.style.setProperty('--pz',PZ.toFixed(3));
+  // the chosen day's path shows from the zoom that frames it (street level for a day in town, further out for a day trip out of town)
+  const dayOn=!!(LAYERS.places&&UI.day&&MAP.z>=(typeof dayPathZ==='function'?dayPathZ(UI.day):10));
   // drawings
   if(LAYERS.drawings)for(const d of T.drawings){
     if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
@@ -3601,7 +3605,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       LINEB.push(br,[e[0]-LW*1.6,e[1]-LW*1.6,e[0]+LW*1.6,e[1]+LW*1.6]);
       html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><b>Bogotá</b><i>${day}</i>${bogOn?'':`<span class="bdir" style="rotate:${(Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI).toFixed(0)}deg">${ic('chev',12,2.8)}</span>`}</span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
-  if(legF<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${legF.toFixed(2)}">`+svg.slice(s0)+'</g>';
+  // with a day's path on the map, the lines between cities step back behind it
+  const lf=dayOn&&!close?legF*.3:legF;if(lf<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${lf.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
@@ -3638,7 +3643,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   for(const rb of RBS)html+=rb.h;
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();let quiet=false;
-  if(LAYERS.places&&MAP.z>=10&&UI.day){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
+  if(dayOn){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
     const ds=dayRoute(UI.day),NUM=[];
     // a train or flight that day: its stations join the path, and the leg between them is drawn as on the trip map (the plane or train riding its line)
     for(const m of [...dayMoves(UI.day),...dayTrips(UI.day)]){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
@@ -3656,7 +3661,15 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
     const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k];
       // the ride itself, or a jump between cities with no ride on it (drawn by the trip map): no street route
-      if(a.mv&&b.mv&&a.mv===b.mv||km(a,b)>80){const mv=a.mv&&a.mv===b.mv;HW.push(false);HM.push({mode:mv?'move':'far',mv:a.mv});HPC.push(null);HKM.push(km(a,b));
+      // a long hop between two stops with no train of its own on it (a ride that takes the train, as to Fenghuang): along the railway when one runs
+      // that way, with the ride to and from the line along the streets; failing that a dashed line, so the day's path never breaks
+      if(km(a,b)>80&&!(a.mv&&b.mv&&a.mv===b.mv)){const rr=railRoute(a,b);let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
+        HW.push(false);HPC.push(null);
+        if(rr&&rr.length>3&&rl<1.6*km(a,b)+30){const s0={lon:rr[1][0],lat:rr[1][1]},s1={lon:rr[rr.length-2][0],lat:rr[rr.length-2][1]};
+          const leg=(p,q)=>{const r=km(p,q)>.8?hopRoute({lon:+p.lon,lat:+p.lat},{lon:+q.lon,lat:+q.lat},'car'):null;return r?r.pts.map(x=>scr(x[0],x[1])):[scr(+p.lon,+p.lat),scr(+q.lon,+q.lat)]};
+          const parts=[leg(a,s0),rr.slice(1,-1).map(q=>scr(q[0],q[1])),leg(s1,b)];HM.push({mode:'rail',parts});HKM.push(rl);HOP.push(parts.flat());continue}
+        HM.push({mode:'far'});HKM.push(km(a,b));HOP.push([P[k-1],P[k]]);continue}
+      if(a.mv&&b.mv&&a.mv===b.mv){const mv=true;HW.push(false);HM.push({mode:mv?'move':'far',mv:a.mv});HPC.push(null);HKM.push(km(a,b));
         // a train runs along the high-speed track (rail.json) out of the city, not straight across it; a track far longer than the trip (a line missing from the data) is not used
         const rr=mv&&a.mv.kind==='train'?railRoute(a,b):null;let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
         HOP.push(rr&&rl<1.6*km(a,b)+30?rr.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);continue}
@@ -3665,7 +3678,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
           return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
         HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
       const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
-    for(const [qi,Q] of HOP.entries()){if(HM[qi].mode==='move'||HM[qi].mode==='far')continue;for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}}
+    for(const [qi,Q] of HOP.entries()){if(['move','far','rail'].includes(HM[qi].mode))continue;for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}}
     quiet=P.length>1;
     if(P.length>1){
       // drawn the way a transit map draws a route: a ride is a solid band in its line's colour on a white edge with a soft shadow;
@@ -3675,7 +3688,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const dots=(d,col)=>`<path class="rdots" d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${RC}/><path class="rdots" d="${d}" stroke="${col}" stroke-width="4.6" stroke-dasharray="0 9" ${RC}/>`;
       const band=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="4.4" ${RC}/>`;
       const WALKC='#5B6B7F',WALKR='#16A34A';
-      for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far')continue;if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
+      for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far'){rs+=`<path d="${pathD(HOP[k-1])}" stroke="#fff" stroke-width="7" ${RC} opacity=".8"/><path d="${pathD(HOP[k-1])}" stroke="${dc.color}" stroke-width="3.6" stroke-dasharray="7 8" ${RC}/>`;continue}
+        if(HM[k-1].mode==='rail'){const [p0,p1,p2]=HM[k-1].parts;rs+=band(pathD(p0),dc.color)+vehicleLine(pathD(p1),'train',TRAINC,plen(p1),LW,false,'R'+UI.day+'-'+k)+band(pathD(p2),dc.color);continue}if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
         if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
         // a leg inside a walk is the walk itself: a wide soft band along the streets, the way a trail is marked
         if(inW(k)){const d=pathD(HOP[k-1]);rs+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${WALKR}" stroke-width="7" stroke-opacity=".85" ${RC}/>`;continue}
@@ -3697,7 +3711,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       for(const pcs of HPC)if(pcs){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
+      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far','rail'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
@@ -4236,7 +4250,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='35259ebf0178';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='389a191832f3';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4932,11 +4946,23 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   if(pill){if(UI._fp===undefined){UI._fp=k;return}if(UI._fp===k)return;UI._fp=k}else{if(UI._fd===k)return;UI._fd=k}
   // the camera frames the path you follow: the day's stops from its hotel to its hotel (on a travel day, the part in the city you arrive in),
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
-  const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}return own.length?own:R};
+  const c=cityOnDay(UI.day),pts=dayPathPts;
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
   // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
   const wait=UI._fo!==UI.open?480:60;UI._fo=UI.open;
   setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}
+// the points of the path a day follows, for framing it: its stops from hotel to hotel (on a travel day, the part in the city you arrive in, from
+// the station or airport you get in at), and both stations of any day trip's train, so a day out of town (Dujiangyan, Wulong, Fenghuang) is seen whole
+function dayPathPts(d){const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);let own=R.filter(i=>i.city===(cc&&cc.id));
+  if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}
+  if(!own.length)own=R;if(typeof tdEnd==='function')for(const m of dayTrips(d))for(const e of [tdEnd(m),tdEnd(m,1)])if(e&&e.lat!=null)own.push({lat:+e.lat,lon:+e.lon});
+  return own}
+// the zoom at which the map starts drawing a day's path: street level for a day in town, further out for a day whose path runs out of town,
+// so its whole route shows once the map frames it (a path is never drawn at country scale)
+function dayPathZ(d){const P=dayPathPts(d);let z=10;
+  if(P.length>1&&MAP.el){const xs=P.map(p=>wxy(+p.lon,+p.lat)),dx=Math.max(...xs.map(p=>p[0]))-Math.min(...xs.map(p=>p[0])),dy=Math.max(...xs.map(p=>p[1]))-Math.min(...xs.map(p=>p[1])),r=MAP.el.getBoundingClientRect();
+    const zf=Math.log2(Math.min(Math.max(r.width*.6,200)/(dx*256||1e-9),Math.max(r.height*.4,150)/(dy*256||1e-9)));z=clamp(zf-1.2,6.5,10)}
+  return z}
 // work out a view with fn (which sets the camera), then glide there instead of jumping
 function camFit(fn){const a=[MAP.z,MAP.cx,MAP.cy],dm=drawMap;drawMap=()=>{};try{fn()}finally{drawMap=dm}const b=[MAP.z,MAP.cx,MAP.cy];[MAP.z,MAP.cx,MAP.cy]=a;
   if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<1e-7&&Math.abs(a[2]-b[2])<1e-7)return;camTo(...b)}
@@ -6266,7 +6292,20 @@ function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||inner
   if(c.style.maxHeight!==room+'px')c.style.maxHeight=room+'px';const h=Math.min(c.scrollHeight,room),t=clamp(y!=null?y:parseFloat(c.style.top)||tb,tb,innerHeight-h-10)+'px';if(c.style.top!==t)c.style.top=t}
 if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
-function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;let ll=i.lat!=null?[i.lon,i.lat]:null;
+// the room the map has beside the open card and above the itinerary: the widest gap left or right of the card
+function mapGap(){const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
+  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
+  let x0=L,x1=R;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;if(cl-L>R-cr)x1=cl-20;else x0=cr+20}
+  return {r,x0,x1,y0:40,y1:r.height-sh-30}}
+// an entry with no spot of its own (a train, a metro ride, a walk): the map shows the way it takes. A walk shows its landmarks, a train its two
+// stations, anything else the whole path of its day, so tapping a ride in the itinerary never leaves the map out at the city
+function showWay(i){let pts=[];if(i.kind==='walk'&&typeof walkKids==='function')pts=walkKids(i).filter(x=>x.lat!=null).map(x=>({lat:+x.lat,lon:+x.lon}));
+  if(!pts.length&&(i.kind==='train'||i.kind==='flight')&&typeof tdEnd==='function'){for(const e of [tdEnd(i),tdEnd(i,1)])if(e&&e.lat!=null)pts.push({lat:+e.lat,lon:+e.lon});if(pts.length<2)pts=[]}
+  const d=dayOfItem(i);if(!pts.length&&d!=null&&typeof dayPathPts==='function')pts=dayPathPts(d);if(!pts.length)return false;
+  const g=mapGap(),xs=pts.map(p=>wxy(p.lon,p.lat)),X0=Math.min(...xs.map(p=>p[0])),X1=Math.max(...xs.map(p=>p[0])),Y0=Math.min(...xs.map(p=>p[1])),Y1=Math.max(...xs.map(p=>p[1]));
+  const W2=clamp(Math.min(Math.max(g.x1-g.x0-40,160)/Math.max(X1-X0,1e-7),Math.max(g.y1-g.y0-40,120)/Math.max(Y1-Y0,1e-7)),600,256*Math.pow(2,pts.length>1?16:14));
+  camTo(Math.log2(W2/256),(X0+X1)/2-((g.x0+g.x1)/2-g.r.width/2)/W2,(Y0+Y1)/2-((g.y0+g.y1)/2-g.r.height/2)/W2);return true}
+function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;if(i.lat==null&&showWay(i))return;let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
   if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
   const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;

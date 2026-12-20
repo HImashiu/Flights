@@ -142,11 +142,23 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   if(pill){if(UI._fp===undefined){UI._fp=k;return}if(UI._fp===k)return;UI._fp=k}else{if(UI._fd===k)return;UI._fd=k}
   // the camera frames the path you follow: the day's stops from its hotel to its hotel (on a travel day, the part in the city you arrive in),
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
-  const c=cityOnDay(UI.day),pts=d=>{const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);const own=R.filter(i=>i.city===(cc&&cc.id));if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}return own.length?own:R};
+  const c=cityOnDay(UI.day),pts=dayPathPts;
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
   // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
   const wait=UI._fo!==UI.open?480:60;UI._fo=UI.open;
   setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}
+// the points of the path a day follows, for framing it: its stops from hotel to hotel (on a travel day, the part in the city you arrive in, from
+// the station or airport you get in at), and both stations of any day trip's train, so a day out of town (Dujiangyan, Wulong, Fenghuang) is seen whole
+function dayPathPts(d){const cc=cityOnDay(d),R=dayRoute(d).filter(i=>i.lat!=null);let own=R.filter(i=>i.city===(cc&&cc.id));
+  if(own.length&&own.length<R.length&&typeof tdEnd==='function'){const mv=dayMoves(d),lm=mv[mv.length-1],e=lm&&tdEnd(lm,1);if(e&&e.lat!=null)own.push({lat:e.lat,lon:e.lon})}
+  if(!own.length)own=R;if(typeof tdEnd==='function')for(const m of dayTrips(d))for(const e of [tdEnd(m),tdEnd(m,1)])if(e&&e.lat!=null)own.push({lat:+e.lat,lon:+e.lon});
+  return own}
+// the zoom at which the map starts drawing a day's path: street level for a day in town, further out for a day whose path runs out of town,
+// so its whole route shows once the map frames it (a path is never drawn at country scale)
+function dayPathZ(d){const P=dayPathPts(d);let z=10;
+  if(P.length>1&&MAP.el){const xs=P.map(p=>wxy(+p.lon,+p.lat)),dx=Math.max(...xs.map(p=>p[0]))-Math.min(...xs.map(p=>p[0])),dy=Math.max(...xs.map(p=>p[1]))-Math.min(...xs.map(p=>p[1])),r=MAP.el.getBoundingClientRect();
+    const zf=Math.log2(Math.min(Math.max(r.width*.6,200)/(dx*256||1e-9),Math.max(r.height*.4,150)/(dy*256||1e-9)));z=clamp(zf-1.2,6.5,10)}
+  return z}
 // work out a view with fn (which sets the camera), then glide there instead of jumping
 function camFit(fn){const a=[MAP.z,MAP.cx,MAP.cy],dm=drawMap;drawMap=()=>{};try{fn()}finally{drawMap=dm}const b=[MAP.z,MAP.cx,MAP.cy];[MAP.z,MAP.cx,MAP.cy]=a;
   if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<1e-7&&Math.abs(a[2]-b[2])<1e-7)return;camTo(...b)}
