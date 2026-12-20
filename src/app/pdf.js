@@ -74,6 +74,7 @@ function pdfHero(d,L){L=L||pdfDayStops(d);const c=cityOnDay(d);const its=L.map(x
 async function pdfRoutes(ms){if(typeof ROUTES!=='undefined')for(const [k,v] of ROUTES)if(v&&v.fail)ROUTES.delete(k);if(typeof hopRoute!=='function'||typeof solveRoutes!=='function')return;const n=tripDays(),t0=Date.now(),lim=ms||30000;
   // the live map clears the queue when it redraws, so ask again until every path is found or known to fail
   for(let pass=0;pass<6&&Date.now()-t0<lim;pass++){
+    for(let d=1;d<=n;d++)try{pdfDay(d)}catch(e){}
     for(let d=1;d<=n;d++)for(const x of pdfDayStops(d)){const h=x.hop;if(!h||!h.a||h.move)continue;
       try{const H=hopPlan(h.a,h.b);if(H.mode==='metro')hopPieces(H,h.a,h.b);else hopRoute(h.a,h.b,H.mode==='walk'?'foot':'car')}catch(e){}}
     await new Promise(r=>setTimeout(r,120));if(!RWANT.length&&!RBUSY)break;
