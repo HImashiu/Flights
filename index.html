@@ -4235,7 +4235,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='3a6aa0fcc1ba';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='7c8921f60010';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5659,6 +5659,14 @@ if(/[?&]tripdump=1/.test(location.search))setTimeout(async()=>{const raw=new Tex
   const lab=document.createElement('div');lab.style.cssText='position:fixed;left:0;top:820px;z-index:100001;font:16px monospace;background:#fff';document.body.appendChild(lab);
   const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}lab.textContent='PAGE '+(pg+1)+' OF '+pages+' bytes '+all.length+' items '+T.items.length};
   draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()};setInterval(()=>{pg=(pg+1)%pages;draw()},12000)},7000);
+// preview only: ?rdebug=1 says why the failing hops find no streets
+if(/[?&]rdebug=1/.test(location.search))setTimeout(async()=>{const L=[];const legs=[[{lon:135.5018,lat:34.66147},{lon:135.244,lat:34.427},'car'],[{lon:107.80128,lat:29.43386},{lon:107.77,lat:29.44},'car'],[{lon:106.579,lat:29.569},{lon:106.5765,lat:29.5685},'foot']];
+  for(const [a,b,mode] of legs){for(const md of [mode,'car'])for(const z of [14,13,12,11,10]){const pad=Math.max(.004,Math.abs(a.lon-b.lon)*.25,Math.abs(a.lat-b.lat)*.25),box=[Math.min(a.lon,b.lon)-pad,Math.min(a.lat,b.lat)-pad,Math.max(a.lon,b.lon)+pad,Math.max(a.lat,b.lat)+pad];
+    let s=md+' z'+z+' ';try{const fs=await roadTiles(...box,z);if(!fs){L.push(s+'tiles>36');continue}const cls={};fs.forEach(f=>{const c=(f.properties||{}).class;cls[c]=(cls[c]||0)+1});s+='feats '+fs.length+' '+JSON.stringify(cls)+' ';const G=roadGraph(md,fs);s+='nodes '+G.nodes.length+' comps '+G.size.length+' big '+Math.max(...G.size)+' ';
+      const near=(p,c)=>{let bi=-1,bd=1e9,bb=-1,bbd=1e9;for(let i=0;i<G.nodes.length;i++){const d=gdist([p.lon,p.lat],G.nodes[i]);if(d<bbd){bbd=d;bb=i}if(G.size[G.comp[i]]<Math.max(...G.size)*.3)continue;if(d<bd){bd=d;bi=i}}return [bi,bd,bbd,bb>=0?G.size[G.comp[bb]]:0]};
+      const na=near(a),nb=near(b);s+='snapA '+Math.round(na[1])+'m (any '+Math.round(na[2])+'m comp '+na[3]+') snapB '+Math.round(nb[1])+'m (any '+Math.round(nb[2])+'m comp '+nb[3]+') ';
+      const r=routeOn(G,[a.lon,a.lat],[b.lon,b.lat]);s+=r?'OK '+Math.round(r.m)+'m pts '+r.pts.length:'NO ROUTE (straight '+Math.round(gdist([a.lon,a.lat],[b.lon,b.lat]))+'m)'}catch(e){s+='ERR '+e.message}L.push(s)}}
+  const d=document.createElement('pre');d.id='rdebug';d.style.cssText='position:fixed;inset:0;z-index:999999;background:#fff;color:#000;font:13px monospace;white-space:pre-wrap;margin:0;padding:8px';d.textContent='RDEBUG\n'+L.join('\n');document.body.appendChild(d)},4000);
 
 // ===== itin.js =====
 // ---------- itinerary ----------
