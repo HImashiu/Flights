@@ -2594,6 +2594,15 @@ button.nbmin:hover{background:var(--line-soft)}
 .tag.fx{background:#FEF3C7;color:#92400E}.tag.vw{background:#E0F2FE;color:#075985}.tag.wk{background:#DCFCE7;color:#15803D}
 .tlwk{margin-left:18px;border-left:3px solid #86EFAC;padding-left:8px}
 
+/* the day line: a short stop's time sits inside its card (not as a pill over its name) when the card is words or shares the band */
+.dpc.tt .tlpl.tin::after{display:none}
+.dptm{font-weight:var(--fw-bold);color:var(--ink);font-variant-numeric:tabular-nums}
+.dpc.cmp .tln,.dpc.dphm.cmp .tln,.dpc.txt.cmp .tln{-webkit-line-clamp:2}
+.dpc.cmp .tlpl>div,.dpc.cmp.txt .tlpl>div{padding:var(--sp-2) var(--sp-3);gap:1px}
+.dpc.cmp.txt .tln{font-size:var(--fs-13)}
+.dpc.cmp .tlpl p{display:none}
+.dpc.cmp3 .tln,.dpc.dphm.cmp3 .tln{-webkit-line-clamp:1}.dpc.cmp3 .dpmeta{display:none}
+
 </style>
 </head>
 <body>
@@ -4245,7 +4254,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='1a12a3aed025';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='b6142a72090b';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5128,11 +5137,12 @@ ACT.hmback=t=>{const d=+t.dataset.d,mv=dayMoves(d),pre=d>1&&mv.length&&toMin(t.d
 // what a hotel entry on the day line says: its label and the line under it
 const hmLab=i=>i.hm==='a'?(i.co?'Check out ':'Leave ')+i.t:i.hm==='drop'?'Leave bags '+i.t:i.hm==='pick'?'Pick up bags '+i.t:'Back about '+i.t;
 const hmSub=i=>i.hm==='drop'?'Bags at reception · check in from '+i.ci:i.hm==='pick'?'Bags from reception, then on your way':i.hm==='a'&&i.co?'Bags at reception until you leave':!i.stay?'Tap to pick one':i.lat==null?'No address yet · add it to see it on the map':i.hm==='a'?'Start of the day':'End of the day';
-function hmCard(i,x,w,top,bh){const nm=i.stay?stayShort(i.stay):String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,lab=hmLab(i);
+// hw: room before the next header; a long label shortens to its time, then to the icon alone, so it never runs under the next one
+function hmCard(i,x,w,top,bh,hw=240){const nm=i.stay?stayShort(i.stay):String(i.title).split(' · ★')[0].split(' | ')[0],K=KIND.stay,full=hmLab(i),lab=hw>=40+full.length*8.5?full:hw>=84?i.t:'';
   const sub=hmSub(i);
   const act=i.stay?`data-item="${i.stay.id}"`:`data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`;
-  return `<div class="dpc dphm${i.stay?'':' none'}" ${act} style="left:${x}px;width:${w}px"><div class="dph"><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><b>${lab}</b></div>
-    <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}"><div><small class="dpkk" style="color:${K.fg}">Hotel</small><b class="tln">${esc(nm)}</b><p>${esc(sub)}</p></div></div></div>`}
+  return `<div class="dpc dphm${i.stay?'':' none'}${bh<100?' cmp':''}${bh<60?' cmp3':''}" ${act} style="left:${x}px;width:${w}px"><div class="dph" style="right:auto;width:${hw}px" title="${esc(full)}"><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span>${lab?`<b>${lab}</b>`:''}</div>
+    <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}"><div><small class="dpkk" style="color:${K.fg}">${lab===full?'':`<b class="dptm">${esc(full)}</b> · `}Hotel</small><b class="tln">${esc(nm)}</b><p>${esc(sub)}</p></div></div></div>`}
 function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL=!!o.plan,B0keep=DT.B0,PXkeep=DT.PXH,Kkeep=DT.K;DT.K=null;DT.PXH=PL?72:72*clamp(UI.dz||1,DZ[0],DZ[1]);
   let main=its.filter(i=>(!i.grp||isChosen(i))&&i.kind!=='ride');if(d!=null&&!PL){const ex=hmEntries(d,main);main=main.map(i=>ex.back.get(i.id)||i).concat(ex.add)}const tm=main.filter(i=>toMin(i.t)!=null).sort((a,b)=>toMin(a.t)-toMin(b.t)),nt=main.filter(i=>toMin(i.t)==null);
   const st=i=>toMin(i.t),en=i=>st(i)+(i.dur||60),P=DT.PXH,G=DT.GAP,r5=m=>Math.round(m/5)*5;
@@ -5140,8 +5150,8 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   // the knots: every start and end on the day, spaced by time, then widened where a card or a ride needs room
   {const ts=[...new Set([B0,B1,...tm.map(st),...tm.map(i=>Math.min(en(i),24*60))])].filter(t=>t>=B0&&t<=B1).sort((a,b)=>a-b),W=ts.slice(1).map((t,j)=>(t-ts[j])/60*P),ix=t=>ts.indexOf(t);
     for(const i of tm){const a=ix(st(i)),b=ix(Math.min(en(i),24*60,B1));if(a<0||b<=a)continue;let c=0;for(let j=a;j<b;j++)c+=W[j];const need=(i.syn?DT.HW:DT.CW)+G;if(c<need)for(let j=a;j<b;j++)W[j]*=need/c}
-    tm.forEach((i,k)=>{const n=tm[k+1];if(!n||st(n)<=en(i))return;if(tm.some(x=>x!==i&&x!==n&&st(x)<st(n)&&en(x)>en(i)))return;const a=ix(en(i));if(a<0||ts[a+1]!==st(n))return;
-      const hp=dtHop(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&hp.both?DT.GW:hp?104:96)});
+    {let cv=null;tm.forEach((i0,k)=>{if(!cv||en(i0)>en(cv))cv=i0;const i=cv,n=tm[k+1];if(!n||st(n)<=en(i))return;const a=ix(en(i));if(a<0||ts[a+1]!==st(n))return;
+      const hp=dtHop(i,n),free=st(n)-en(i)-(hp?hp.min:0);if(hp||(!PL&&free>=30))W[a]=Math.max(W[a],hp&&hp.both?DT.GW:hp?104:96)});}
     if(!PL&&tm.length){const z=ix(Math.min(en(tm[tm.length-1]),24*60));if(z>=0&&z<W.length)W[z]=Math.max(W[z],150)}
     let x=0;DT.K=ts.map((t,j)=>{const k=[t,x];x+=W[j]||0;return k})}
   // stops that overlap share the card band, one lane each
@@ -5150,21 +5160,23 @@ function dayTrack(d,its,o={}){const mv=i=>i.kind==='train'||i.kind==='flight',PL
   const tkFace=i=>{const K=KIND[i.kind]||KIND.other;return `<span class="tlph dptk" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from||'')}</b><small>${i.t}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to||'')}</b><small>${dtArr(i)}</small></span></span>`};
   const air=PL?[]:landOn(d).filter(o=>o.end>B0),airEnd=air.reduce((m,o)=>Math.max(m,Math.min(o.end,B1)),0);
   let h=tm.length?`<i class="dprl" style="left:${dtX(st(tm[0]))}px;width:${dtX(B1)-dtX(st(tm[0]))}px"></i>`:'';
-  let capEnd=false;tm.forEach((i,k)=>{const K=i.home?KIND.stay:KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],tt=!!nx0&&dtX(st(nx0))-x<84,w=Math.max(30,dtX(Math.min(en(i),24*60))-x-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
+  // cov: the stop that ends last so far, so the words for a gap start after every card that still runs, not over one in another lane
+  // hr: room for a stop's header before the next stop's header starts, so two headers never print over each other
+  let capEnd=false,cov=null;tm.forEach((i,k)=>{if(!cov||en(i)>en(cov))cov=i;let K=i.home?KIND.stay:KIND[i.kind]||KIND.other,x=dtX(st(i)),nx0=tm[k+1],hr=nx0?dtX(st(nx0))-x:1e4,tt=hr<84,w=Math.max(30,dtX(Math.min(en(i),24*60))-x-G),nl=lane.get(i.id+'n'),ln=lane.get(i.id),sel=UI.sel===i.id||mselOn(i.id);
     const th=i.home?'':i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:''),sub=[i.local,i.sub].filter(Boolean).join(' · ');
-    const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i);
+    const bh=(156-(nl-1)*G)/nl,top=40+ln*(bh+G),txt=!th&&!mv(i),hw=Math.max(30,Math.min(hr-6,Math.max(w,240))),hst=`right:auto;width:${hw}px`;
     // the top of a card: its photo; a train or flight shows its ticket (codes and times); anything else without a photo is a card of words
     const face=th?`<span class="tlph" style="background-image:url('${esc(th)}')"></span>`:mv(i)?tkFace(i):'';
-    const kick=txt?`<small class="dpkk" style="color:${K.fg}">${i.home?'Hotel':i.kind==='stay'?'Check in':K.n}</small>`:'';
+    const tin=tt&&(txt||nl>1),kick=txt?`<small class="dpkk" style="color:${K.fg}">${tin?`<b class="dptm">${i.t}</b> · `:''}${i.home?'Hotel':i.kind==='stay'?'Check in':K.n}</small>`:tin?`<small class="dpkk dptm">${i.t}</small>`:'';
     // a short stop shows only its photo: its name sits beside it, in the free time before the next stop
-    const room=(nx0&&st(nx0)>=en(i)?dtX(st(nx0)):!nx0?dtX(B1):x+w)-(x+w),cap=w<96&&!txt&&room>=72?Math.min(200,room-2*G):0;if(k===tm.length-1)capEnd=!!cap;
-    if(i.syn)h+=hmCard(i,x,w,top,bh);else h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${w<96&&th&&!cap?' nc':''}${nl>1?' cmp':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
-      <div class="dph"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" ${PL?'':'data-drag="dmove"'} tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
-      <div class="tlpl" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${dpMeta(i)}${sub?`<p>${esc(sub)}</p>`:''}</div></div>
+    let room=(nx0&&st(nx0)>=en(i)?dtX(st(nx0)):!nx0?dtX(B1):x+w)-(x+w),cap=w<96&&!txt&&room>=72?Math.min(200,room-2*G):0;if(k===tm.length-1)capEnd=!!cap;
+    if(i.syn)h+=hmCard(i,x,w,top,bh,hw);else h+=`<div class="dpc${sel?' sel':''}${w<96?' nar':''}${w<96&&th&&!cap?' nc':''}${nl>1?' cmp':''}${nl>2?' cmp3':''}${tt?' tt':''}${txt?' txt':''}" data-item="${i.id}" data-id="${i.id}" style="left:${x}px;width:${w}px">
+      <div class="dph" style="${hst}"><i class="dpar l">${ic('chevl',13,2.8)}</i><span class="tlc" ${PL?'':'data-drag="dmove"'} tabindex="0" role="slider" aria-label="Time of ${esc(i.title)}" aria-valuetext="${i.t}" title="Drag along the line to change the time" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><i class="dpar r">${ic('chevr',13,2.8)}</i><b>${sel?i.t+' – '+toHHMM(en(i)%1440):i.t}</b>${w>=150&&hr>=170&&!sel&&i.dur?`<small>${durTxt(i.dur)}</small>`:''}</div>
+      <div class="tlpl${tin?' tin':''}" style="top:${top}px;height:${bh}px" title="${esc(i.title)}" data-t="${esc(i.t)}">${face}<div>${kick}<b class="tln">${esc(i.title)}</b>${dpMeta(i)}${sub?`<p>${esc(sub)}</p>`:''}</div></div>
       ${cap?`<div class="dpcap" style="top:${top}px;width:${cap}px"><b class="tln">${esc(i.title)}</b>${sub?`<p>${esc(sub)}</p>`:''}</div>`:''}
       ${PL?'':`<i class="dpz l" data-drag="dz" data-e="l" title="Drag to start earlier or later" style="top:${top}px;height:${bh}px"></i><i class="dpz r" data-drag="dz" data-e="r" title="Drag to change how long it takes" style="top:${top}px;height:${bh}px"></i>`}</div>`;
     // between two stops: how you get there and the time left, as quiet words in the gap; pointed at, the gap fills and adds a stop there
-    const n=tm[k+1];if(!n||st(n)<en(i))return;const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
+    const n=tm[k+1];if(!n||st(n)<en(cov))return;if(cov!==i){const p=cov,pw=Math.max(30,dtX(Math.min(en(p),24*60))-dtX(st(p))-G);i=p;x=dtX(st(p));w=pw;cap=0}const a=x+w,b=dtX(st(n)),hp=dtHop(i,n),free=r5(st(n)-en(i)-(hp?hp.min:0)),go=hp&&b-a>=40,fr=!PL&&free>=30&&b-a>=72;
     // not enough time to get there: the gap says how much is missing, and a tap moves the next stop later
     if(!PL&&hp&&free<0&&!dayFixed(n)&&b-a>=40){h+=`<button class="dpgap short${b-a<104?' st':''}" data-act="dspace" data-d="${d}" style="left:${a}px;width:${b-a}px" title="${esc(hp.txt)} · tap to move ${esc(n.title)} later"><span class="dpgo">${ic(hp.icon,13,2.3)}<span>${-free} min short</span></span>${PL?'':`<span class="dpway" role="button" tabindex="0" data-act="hopmenu" data-a="${i.id}" data-id="${n.id}" title="Walk, metro or DiDi">${esc(hp.name)}${ic('down',11,2.6)}</span>`}</button>`;return}
     if(!go&&!fr)return;
