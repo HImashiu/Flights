@@ -68,6 +68,16 @@ function pdfHero(d,L){L=L||pdfDayStops(d);const c=cityOnDay(d);const its=L.map(x
   for(const i of its){const u=pdfPhotoOf(i);if(u&&u!==pdfCityPhoto(c))return {url:u,cap:i.title}}
   const mv=L.map(x=>x.i).find(pdfMove);return mv?{url:pdfPhotoOf(mv),cap:pdfShort(cityById(mv.city))}:{url:pdfCityPhoto(c),cap:pdfShort(c)}}
 
+// ---------- the streets of every walk and DiDi ride, and the walks at each end of a metro ride, asked for before the plans are drawn ----------
+// (the map finds them on the road tiles; at most 15 seconds, after which a path not found yet is drawn straight)
+async function pdfRoutes(ms){if(typeof hopRoute!=='function'||typeof solveRoutes!=='function')return;const n=tripDays(),t0=Date.now(),lim=ms||15000;
+  // the live map clears the queue when it redraws, so ask again until every path is found or known to fail
+  for(let pass=0;pass<6&&Date.now()-t0<lim;pass++){
+    for(let d=1;d<=n;d++)for(const x of pdfDayStops(d)){const h=x.hop;if(!h||!h.a||h.move)continue;
+      try{const H=hopPlan(h.a,h.b);if(H.mode==='metro')hopPieces(H,h.a,h.b);else hopRoute(h.a,h.b,H.mode==='walk'?'foot':'car')}catch(e){}}
+    await new Promise(r=>setTimeout(r,120));if(!RWANT.length&&!RBUSY)break;
+    while(Date.now()-t0<lim&&(RWANT.length||RBUSY)){if(!RBUSY)solveRoutes();await new Promise(r=>setTimeout(r,200))}}}
+
 // ---------- the day drawn as a plan: the city's metro lines in grey, the day's route in colour, the stops numbered ----------
 function pdfMetroLines(b){const M=typeof METRO!=='undefined'&&METRO&&METRO.cities?METRO.cities:null;if(!M)return [];const out=[];
   for(const k in M)for(const L of (M[k].lines||[]))for(const p of (L.c||[])){const q=[];let x=0,y=0;for(let j=0;j<p.length;j+=2){x+=p[j];y+=p[j+1];q.push([x/1e5,y/1e5])}
@@ -106,7 +116,8 @@ function pdfRouteMap(w,h){const cs=T.cities.filter(c=>!c.travel&&!c.open&&c.lat!
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"><path d="${land}" class="land"/><path d="${line}" class="rl"/>${labs}</svg>`}
 
 // ---------- pieces ----------
-function pdfPhoto(url,cls,cap){const big=pdfImg(url),bg=!url?'':big!==url?`url('${pdfEsc(big)}'),url('${pdfEsc(url)}')`:`url('${pdfEsc(url)}')`;return `<div class="ph ${cls||''}"${bg?` style="background-image:${bg}"`:''}>${cap?`<span class="cap">${pdfEsc(cap)}</span>`:''}</div>`}
+// a photo as a background, in layers: the big copy, the small one, and a fallback (the city's photo) for a link that no longer opens
+function pdfPhoto(url,cls,cap,fb){const ls=[...new Set([pdfImg(url),url,fb&&fb!==url?pdfImg(fb):'',fb&&fb!==url?fb:''].filter(Boolean))],bg=ls.map(u=>`url('${pdfEsc(u)}')`).join(',');return `<div class="ph ${cls||''}"${bg?` style="background-image:${bg}"`:''}>${cap?`<span class="cap">${pdfEsc(cap)}</span>`:''}</div>`}
 function pdfFoot(n,label,inv){return `<div class="foot${inv?' inv':''}"><span>${pdfEsc(T.name||'Itinerary')}</span><span>${pdfEsc(label||'')}</span><span>${pdf2(n)}</span></div>`}
 function pdfTags(i){const t=typeof tagTxt==='function'?tagTxt(i):'';const w=isWalkHead(i)?'Paseo · '+walkKids(i).length+' puntos':'';return [w,t].filter(Boolean)}
 
@@ -167,7 +178,7 @@ function pdfStopRow(x){const i=x.i;let h='';
   else if(i.kind==='stay'){let nn=0;try{nn=hotelNights(cityById(i.city))}catch(e){}title='Check in · '+pdfStayName(i);sub=nn?nn+' night'+(nn===1?'':'s'):'';time=checkInAt(i)||time}
   else{title=i.title;sub=[i.local,i.sub].filter(Boolean).join(' · ');dur=i.dur?durTxt(i.dur):''}
   const tg=i.syn?[]:pdfTags(i),kid=i.walk&&!isWalkHead(i),u=pdfPhotoOf(i),dl=dur||(e0!=null&&!pdfMove(i)&&i.kind!=='stay'?'until '+toHHMM(e0%1440):'');
-  return h+`<div class="st${kid?' kid':''}${i.syn?' syn':''}"><span class="tm">${pdfEsc(time)}</span>${pdfPhoto(u,'tph')}<span class="bd">${x.n?`<i class="no">${x.n}</i>`:''}<b>${pdfEsc(title)}</b>${tg.length?`<em class="tg">${tg.map(pdfEsc).join(' · ')}</em>`:''}${sub||dl?`<small>${dl?`<span class="du">${pdfEsc(dl)}</span>`:''}${pdfEsc(sub)}</small>`:''}</span><span class="pr">${ec?fmtN(ec):ec===0?'Free':''}</span></div>`}
+  return h+`<div class="st${kid?' kid':''}${i.syn?' syn':''}"><span class="tm">${pdfEsc(time)}</span>${pdfPhoto(u,'tph','',i.syn?'':pdfCityPhoto(cityById(i.city)||cityOnDay(dayOfItem(i)||1)))}<span class="bd">${x.n?`<i class="no">${x.n}</i>`:''}<b>${pdfEsc(title)}</b>${tg.length?`<em class="tg">${tg.map(pdfEsc).join(' · ')}</em>`:''}${sub||dl?`<small>${dl?`<span class="du">${pdfEsc(dl)}</span>`:''}${pdfEsc(sub)}</small>`:''}</span><span class="pr">${ec?fmtN(ec):ec===0?'Free':''}</span></div>`}
 function pdfUnits(x,two){let u=x.hop?.42:0;if(!x.i)return u;u+=x.i.syn?.85:1.05;if(two&&String(x.i.title||'').length>24)u+=.35;return u}
 function pdfDayPage(d,pn){const c=cityOnDay(d),L=pdfDayStops(d),stay=pdfStayOf(c),ss=sunsetOn(d),w=c&&!c.travel?wxOf(c.name):null,tot=pdfDayTotal(d),hero=pdfHero(d,L);
   const col=c?c.color:'#151515',kick=`Day ${pdf2(d)} · ${pdfEsc(dayLabel(d))}`;
@@ -206,14 +217,14 @@ figure{margin:0}
 .pg{position:relative;width:297mm;height:210mm;overflow:hidden;page-break-after:always;break-after:page}
 .kick{font-size:6.8pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.kick.inv{color:rgba(255,255,255,.8)}
 .foot{position:absolute;left:14mm;right:14mm;bottom:6.5mm;display:flex;justify-content:space-between;font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
-.ph{background:#E9E6E0 center/cover no-repeat;position:relative}
+.ph{background:#E9E6E0 center/cover no-repeat;position:relative;border-radius:3mm;overflow:hidden}
 .ph .cap{position:absolute;left:4.5mm;bottom:4mm;right:4.5mm;font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 0 2.5mm rgba(0,0,0,.55)}
 /* cover: one photo to the edge, the title set large */
-.cvph{position:absolute;inset:0}
-.cvshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%)}
+.cvph{position:absolute;inset:8mm;border-radius:4mm}
+.cvshade{position:absolute;inset:8mm;border-radius:4mm;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%)}
 .cvtop,.cvb{position:absolute;left:14mm;right:14mm;display:flex;justify-content:space-between;color:#fff;font-size:7pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.cvtop{top:12mm}.cvb{bottom:12mm;font-weight:500}
-.cvt{position:absolute;left:14mm;bottom:26mm;color:#fff}
+.cvtop,.cvb{left:20mm;right:20mm}.cvtop{top:18mm}.cvb{bottom:18mm;font-weight:500}
+.cvt{position:absolute;left:20mm;bottom:31mm;color:#fff}
 .cover h1{font-size:96pt;font-weight:800;letter-spacing:-.045em}
 .cvt p{font-size:15pt;font-weight:400;margin:5mm 0 0;letter-spacing:-.01em}
 /* route */
@@ -225,7 +236,7 @@ figure{margin:0}
 .facts{display:flex;gap:8mm;padding-bottom:5mm;border-bottom:.35mm solid #151515;margin-bottom:2mm}
 .facts b{display:block;font-family:"Inter Display",Inter,sans-serif;font-size:22pt;font-weight:600;letter-spacing:-.03em;line-height:1}.facts small{font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:#777}
 .rr{display:grid;grid-template-columns:14mm 8mm 1fr auto 13mm;gap:0 3mm;align-items:center;padding:1.6mm 0;border-bottom:.2mm solid #E2DED6}
-.rph{width:14mm;height:11mm}.rno{font-family:"Inter Display",Inter,sans-serif;font-weight:700;font-size:10pt}
+.rph{width:14mm;height:11mm;border-radius:1.4mm}.rno{font-family:"Inter Display",Inter,sans-serif;font-weight:700;font-size:10pt}
 .rn b{display:block;font-size:9pt;font-weight:600}.rn small{display:block;font-size:6.5pt;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58mm}
 .rd{font-size:7.5pt;color:#444;white-space:nowrap}.rk{text-align:right;font-weight:600;font-size:10pt}.rk small{display:block;font-size:5.6pt;letter-spacing:.12em;text-transform:uppercase;color:#888;font-weight:500}
 /* week */
@@ -233,7 +244,7 @@ figure{margin:0}
 .wh{display:flex;align-items:baseline;gap:6mm}.wh h2{font-size:26pt}.wh .kick{width:24mm}
 .wcities{margin-left:auto;display:flex;gap:5mm;font-size:7.5pt;color:#444}.wcities i,.wleg i{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-right:1.6mm;vertical-align:-.1mm}
 .wstrip{display:grid;gap:2.5mm;margin-top:5mm}
-.wsp{height:27mm}.wstrip figcaption{font-size:6pt;color:#555;margin-top:1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wstrip figcaption b{font-weight:700}
+.wsp{height:27mm;border-radius:2mm}.wstrip figcaption{font-size:6pt;color:#555;margin-top:1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wstrip figcaption b{font-weight:700}
 .wgrid{position:relative;margin-top:4mm;border-top:.35mm solid #151515}
 .wax{position:relative;height:4.5mm}.wax span{position:absolute;top:.9mm;transform:translateX(-50%);font-size:5.8pt;color:#888;letter-spacing:.06em}
 .wlines{position:absolute;inset:4.5mm 0 0 0;pointer-events:none}.wlines i{position:absolute;top:0;bottom:0;border-left:.15mm solid #E9E6E0}
@@ -256,14 +267,14 @@ figure{margin:0}
 .cdays{list-style:none;margin:auto 0 0;padding:0}
 .cdays li{display:grid;grid-template-columns:20mm 1fr;gap:3mm;padding:1.5mm 0;border-top:.2mm solid rgba(255,255,255,.35);font-size:7pt}
 .cdays b{font-weight:600}.cdays em{font-style:normal;opacity:.7}
-.cright{display:grid;grid-template-rows:1fr 46mm;gap:2.5mm;background:#fff}
-.chl{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;padding:0 14mm 12mm 0}
+.cright{display:grid;grid-template-rows:1fr 44mm;gap:3mm;padding:10mm 10mm 0 10mm;background:#fff}
+.chl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;padding:0 0 12mm}.hph{border-radius:2mm}
 .chl figure{display:flex;flex-direction:column;min-height:0}.hph{flex:1}.chl figcaption{font-size:6.2pt;color:#555;margin-top:1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chl figcaption b{color:var(--cc);font-weight:700}
 .foot.inv{color:rgba(255,255,255,.75);right:auto;width:84mm}
 /* day */
-.day{display:grid;grid-template-columns:100mm 1fr}
-.dleft{display:grid;grid-template-rows:95mm 1fr}
-.dmapw{background:#F3F1EC;overflow:hidden}.dmap{width:100%;height:100%;display:block}
+.day{display:grid;grid-template-columns:104mm 1fr}
+.dleft{display:grid;grid-template-rows:94mm 1fr;gap:4mm;padding:10mm 0 10mm 10mm}
+.dmapw{background:#F3F1EC;overflow:hidden;border-radius:3mm}.dmap{width:100%;height:100%;display:block}
 .mbg{fill:none;stroke:#DAD5CC;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
 .mp{stroke:#fff;stroke-width:1.6}.mpt{font:700 8px Inter,sans-serif;fill:#fff;text-anchor:middle}
 .mk{fill:#fff;stroke:#151515;stroke-width:1.2}.mkt{font:600 6.4px Inter,sans-serif;fill:#151515;text-anchor:middle}
@@ -275,7 +286,7 @@ figure{margin:0}
 .stops{margin-top:5mm;border-top:.35mm solid #151515}
 .stops.two{column-count:2;column-gap:7mm;column-fill:auto;height:148mm}
 .st{display:grid;grid-template-columns:10mm 12mm 1fr auto;gap:0 2.4mm;align-items:center;padding:1.3mm 0;border-bottom:.2mm solid #E9E6E0;break-inside:avoid}
-.st .tm{font-weight:600;font-size:7.8pt}.tph{width:12mm;height:10mm}
+.st .tm{font-weight:600;font-size:7.8pt}.tph{width:12mm;height:10mm;border-radius:1.4mm}
 .st .bd{min-width:0}.st .bd b{font-weight:600;font-size:8.3pt}.st .no{font-style:normal;display:inline-block;min-width:3.6mm;height:3.6mm;line-height:3.6mm;border-radius:2mm;background:#151515;color:#fff;font-size:5.6pt;font-weight:700;text-align:center;margin-right:1.6mm;vertical-align:.25mm;padding:0 .6mm}
 .st .bd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#777;font-size:6.6pt;margin-top:.3mm;line-height:1.28}
 .st .tg{font-style:normal;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:#E8590C;margin-left:1.6mm;font-weight:600}
@@ -287,7 +298,7 @@ figure{margin:0}
 .hop:before{content:"";position:absolute;left:16mm;top:0;bottom:0;border-left:.25mm dotted #bbb}
 .day .foot{left:114mm}
 .dayc{display:grid;grid-template-columns:1fr 78mm}.dcx{padding:12mm 10mm 15mm 14mm}.dayc h2{font-size:22pt}.dayc .stops.two{height:160mm}
-.dcr{display:grid;grid-template-rows:repeat(3,1fr);gap:2.5mm}.dcr figure{display:flex;flex-direction:column;min-height:0}.gph{flex:1}.dcr figcaption{font-size:6.2pt;color:#555;margin:1.2mm 4mm 0 0}.dcr figcaption b{color:#151515}
+.dcr{display:grid;grid-template-rows:repeat(3,1fr);gap:3mm;padding:10mm 10mm 12mm 0}.dcr figure{display:flex;flex-direction:column;min-height:0}.gph{flex:1}.dcr figcaption{font-size:6.2pt;color:#555;margin:1.2mm 4mm 0 0}.dcr figcaption b{color:#151515}
 `;
 
 // ---------- the Export PDF button: fetch what the document needs, build it, wait for its photos and fonts, then print it ----------
@@ -300,6 +311,7 @@ async function itinPdfExport(){const touch=matchMedia('(pointer:coarse)').matche
   let keep=null,mx=null;try{if(typeof METRO==='undefined'||!METRO||!METRO.cities)mx=await (await fetch('data/metro.json?v='+DATAV)).json()}catch(e){}
   try{if(typeof MX==='undefined'||!MX)mxLoad();for(let k=0;k<30&&!MX;k++)await new Promise(r=>setTimeout(r,150))}catch(e){}
   await Promise.race([pdfThumbs(),new Promise(r=>setTimeout(r,6000))]);
+  if(mx){keep=METRO;METRO=mx}try{await pdfRoutes()}finally{if(mx)METRO=keep}
   // the map's metro lines, for the day plans, without touching the live map's own copy
   if(mx){keep=METRO;METRO=mx}let html;try{html=itinPdfHTML()}finally{if(mx)METRO=keep}
   if(!w){f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0';document.body.appendChild(f);w=f.contentWindow}
