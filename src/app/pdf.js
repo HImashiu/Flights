@@ -126,7 +126,8 @@ const pdfLen=Q=>{let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1]
 // a taxi as a band in the day's colour, a leg inside a walk as a soft green trail, a train or flight as its board line with its vehicle
 const PRC='stroke-linecap="round" stroke-linejoin="round" fill="none"';
 const pdfRide=(d,col)=>`<path d="${d}" stroke="#1E1E24" stroke-opacity=".16" stroke-width="13" ${PRC} transform="translate(0 1.5)"/><path d="${d}" stroke="#fff" stroke-width="10" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="6" ${PRC}/>`;
-const pdfDots=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${PRC}/><path d="${d}" stroke="${col||'#5B6B7F'}" stroke-width="4.6" stroke-dasharray="0 9" ${PRC}/>`;
+const pdfDots=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="10" stroke-dasharray="0 10" ${PRC}/><path d="${d}" stroke="${col||'#3F4B5B'}" stroke-width="6.2" stroke-dasharray="0 10" ${PRC}/>`;
+const pdfArc=(Q,col)=>{const [a,b]=[Q[0],Q[Q.length-1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],k=.14,d=`M${pdfF(a[0])} ${pdfF(a[1])}Q${pdfF(mx-dy*k)} ${pdfF(my+dx*k)} ${pdfF(b[0])} ${pdfF(b[1])}`;return `<path d="${d}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="2.6" stroke-dasharray="7 5" fill="none" stroke-linecap="round"/>`};
 const pdfBand=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="4.4" ${PRC}/>`;
 const pdfTrail=d=>`<path d="${d}" stroke="#fff" stroke-width="11" ${PRC}/><path d="${d}" stroke="#16A34A" stroke-width="7" stroke-opacity=".85" ${PRC}/>`;
 function pdfBoard(P,mode,w,veh){const col=mode==='flight'?FLIGHTC:TRAINC,d=pdfDs(P);let s=`<path d="${d}" stroke="#fff" stroke-width="${w+5}" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="${w}" ${PRC}/>`;
@@ -181,61 +182,83 @@ function pdfHopTxt(h,c){if(!h||h.mode==='paseo'||h.mode==='far')return null;
 function pdfStopPhoto(i,w){if(!i)return '';if(i.hm)return (i.stay&&i.stay.photos&&i.stay.photos[0])||pdfCityPhoto(cityById(i.city));
   if(i.photos&&i.photos[0])return i.photos[0];const g=pdfGuideMatch(i);if(g)return g.img;if(w&&w.photos&&w.photos[0])return w.photos[0];return pdfPhotoOf(i)}
 function pdfDayMap(M,seg,W,H,o){o=o||{};const {ds,NUM,inW,hops}=M,c=M.c||{},col=c.color||'#E8590C';
-  const S=new Set(seg),pts=seg.map(k=>[+ds[k].lon,+ds[k].lat]);
-  // the hops inside this page, and their points, so a path that swings out still shows
-  const hs=seg.filter(k=>k>0&&S.has(k-1)).map(k=>hops[k]).filter(h=>h&&h.mode!=='far'&&!(h.mode==='move'&&h.km>60));
-  const more=[];for(const h of hs)for(const p of h.pcs)for(let j=0;j<p.ll.length;j+=Math.max(1,Math.floor(p.ll.length/12)))more.push(p.ll[j]);
-  // the cards sit in two rails along the edges (left and right, or top and bottom, whichever lets the map come closer);
-  // the route keeps the middle, so no card lands on a path and no leader crosses another
-  const CW=128,CH=124,G=12,blk=o.block||[],nC=seg.filter(k=>NUM[k]).length;
-  const rails=or=>{const R=[];if(or==='v'){for(const [x0,side] of [[G,'l'],[W-G-CW,'r']]){let a=G,b=H-G;for(const r of blk)if(r[0]<x0+CW&&r[2]>x0){if(r[1]>H/2)b=Math.min(b,r[1]-8);else a=Math.max(a,r[3]+8)}R.push({side,x0,a,b,cap:Math.floor((b-a+8)/(CH+8))})}}
-    else{for(const [y0,side] of [[G,'t'],[H-G-CH,'b']]){let a=G,b=W-G;for(const r of blk)if(r[1]<y0+CH&&r[3]>y0){if(r[0]>W/2)b=Math.min(b,r[0]-8);else a=Math.max(a,r[2]+8)}R.push({side,y0,a,b,cap:Math.floor((b-a+8)/(CW+8))})}}return R};
-  const P2=pts.concat(more),fitOr=or=>{const pd=o.pad||(or==='v'?[CW+G+26,40,CW+G+26,46]:[40,CH+G+30,40,CH+G+30]);return pdfFit(P2,W,H,[pd[0],pd[1],W-pd[2],H-pd[3]],16.4,9.5)};
-  const capOf=or=>rails(or).reduce((a,r)=>a+r.cap,0),vV=fitOr('v'),vH=fitOr('h');
-  let OR=(vH.z>vV.z+.05?'h':'v');if(capOf(OR)<nC&&capOf(OR==='v'?'h':'v')>=nC)OR=OR==='v'?'h':'v';
-  const v=OR==='v'?vV:vH;
+  const S=new Set(seg),G=12,gap=36,keys=seg.filter(k=>NUM[k]),n=keys.length;
+  // every hop on this page, with the stops it joins, so its label can say which way it goes (1 → 2)
+  const HS=seg.filter(k=>k>0&&S.has(k-1)).map(k=>({k,h:hops[k]})).filter(x=>x.h&&x.h.mode!=='far'&&!(x.h.mode==='move'&&x.h.km>60)),hs=HS.map(x=>x.h);
+  const numAt=k=>{for(let j=k;j>=0;j--){if(NUM[j]&&!(M.WK[j]&&M.WK[j].cont))return NUM[j];if(ds[j].hm)return 'H'}return null};
+  const nextNum=k=>{for(let j=k;j<ds.length;j++){if(NUM[j])return NUM[j];if(ds[j].hm)return 'H'}return null};
+  const outer=k=>!!(ds[k]&&(ds[k].hm||ds[k].mv)),hot=x=>outer(x.k)||outer(x.k-1);
+  // the view frames the stops and the ways between them; the hotel joins it only when it is close by, otherwise its trips run off the edge to a label
+  const stopPts=seg.filter(k=>!outer(k)).map(k=>[+ds[k].lon,+ds[k].lat]);
+  const ptsOf=L=>{const r=[];for(const x of L)for(const p of x.h.pcs)for(let j=0;j<p.ll.length;j+=Math.max(1,Math.floor(p.ll.length/12)))r.push(p.ll[j]);return r};
+  let P2=stopPts.concat(ptsOf(HS.filter(x=>!hot(x))));
+  if(stopPts.length){const xs=stopPts.map(p=>p[0]),ys=stopPts.map(p=>p[1]),bw=Math.max(.004,Math.max(...xs)-Math.min(...xs)),bh=Math.max(.004,Math.max(...ys)-Math.min(...ys));for(const hk of seg.filter(outer)){const hx=+ds[hk].lon,hy=+ds[hk].lat;
+    if(hx>Math.min(...xs)-bw*.45&&hx<Math.max(...xs)+bw*.45&&hy>Math.min(...ys)-bh*.45&&hy<Math.max(...ys)+bh*.45){ds[hk].near=1;P2=P2.concat([[hx,hy]],ptsOf(HS.filter(x=>x.k===hk||x.k-1===hk)))}}}
+  if(!P2.length)P2=seg.map(k=>[+ds[k].lon,+ds[k].lat]);
+  const area=[8,8,W-8,H-8],pd=o.pad||[150,128,150,138];
+  const v=pdfFit(P2,W,H,[pd[0],pd[1],W-pd[2],H-pd[3]],16.4,9.5);
   const B=pdfBook(W,H);let svg='',html='',top='';
   if(o.block)for(const r of o.block)B.add(r);
   const P=k=>v.P(+ds[k].lon,+ds[k].lat);
-  // pins first in the book: nothing may cover a stop
-  for(const k of seg){const [x,y]=P(k);if(ds[k].hm)B.add([x-17,y-17,x+17,y+17]);else if(inW(k))B.add([x-6,y-6,x+6,y+6]);else B.add([x-15,y-36,x+15,y+2])}
-  // the cards: one for each numbered stop (a walk's card is the walk). Each rail takes the stops on its side, in their order
-  // along it, every card as level with its pin as the cards above and below it allow
-  const cs=[];
-  for(const k of seg){const i=ds[k];if(!NUM[k])continue;const [x,y]=P(k);const W0=M.WK[k],wk=W0&&!W0.cont?W0.w:null;
-    const ttl=pdfTitle(wk?wk.title:i.title,30),u=pdfStopPhoto(i,W0&&W0.w),ec=wk?null:eachCost(i);
-    const sub=wk?[i.t,walkKidsN(wk)+' stops'].filter(Boolean).join(' · '):[i.t,i.dur?durTxt(i.dur):''].filter(Boolean).join(' · ');
-    cs.push({k,x,y,ttl,u,sub,ec,i,wk})}
-  const RL=rails(OR),ax=OR==='v'?'x':'y',al=OR==='v'?'y':'x',SZ=OR==='v'?CH:CW,mid=OR==='v'?W/2:H/2;
-  const grp=[[],[]];for(const cd of [...cs].sort((p,q)=>p[ax]-q[ax]))grp[cd[ax]<mid?0:1].push(cd);
-  // a full rail hands its stops nearest the middle to the other
-  for(let g=0;g<2;g++){const o2=1-g;while(grp[g].length>RL[g].cap&&grp[o2].length<RL[o2].cap){grp[g].sort((p,q)=>p[ax]-q[ax]);const cd=g===0?grp[0].pop():grp[1].shift();grp[o2].push(cd)}}
-  const cards=[];
-  grp.forEach((L,g)=>{const rl=RL[g];L=L.slice(0,rl.cap).sort((p,q)=>p[al]-q[al]);if(!L.length)return;
-    // stack them in order: each wants its pin's level, none may overlap, all stay in the rail
-    const pos=L.map(cd=>Math.max(rl.a,Math.min(rl.b-SZ,cd[al]-(OR==='v'?CH*.62:SZ/2))));
-    for(let j=1;j<pos.length;j++)pos[j]=Math.max(pos[j],pos[j-1]+SZ+8);
-    if(pos[pos.length-1]+SZ>rl.b){pos[pos.length-1]=rl.b-SZ;for(let j=pos.length-2;j>=0;j--)pos[j]=Math.min(pos[j],pos[j+1]-SZ-8)}
-    L.forEach((cd,j)=>{const r=OR==='v'?[rl.x0,pos[j],rl.x0+CW,pos[j]+CH]:[pos[j],rl.y0,pos[j]+CW,rl.y0+CH];B.add(r);cd.r=r;cd.side=rl.side;cards.push(cd)})});
-  // the line from each card back to its pin: straight out of the card, then a 45° turn onto the pin, as on a transit map
-  let lead='';for(const cd of cards){const r=cd.r,px=cd.x,py=cd.y-2;let e,el;
-    if(cd.side==='l'||cd.side==='r'){const ex=cd.side==='l'?r[2]:r[0],ey=Math.max(r[1]+14,Math.min(r[3]-14,py)),dx=px-ex,dy=py-ey;e=[ex,ey];
-      el=Math.abs(dy)<=Math.abs(dx)?[px-Math.sign(dx)*Math.abs(dy),ey]:[ex+Math.sign(dx)*1e-3,ey];if(Math.abs(dy)>Math.abs(dx))el=[ex,py-Math.sign(dy)*Math.abs(dx)]}
-    else{const ey=cd.side==='t'?r[3]:r[1],ex=Math.max(r[0]+14,Math.min(r[2]-14,px)),dx=px-ex,dy=py-ey;e=[ex,ey];
-      el=Math.abs(dx)<=Math.abs(dy)?[ex,py-Math.sign(dy)*Math.abs(dx)]:[px-Math.sign(dx)*Math.abs(dy),ey]}
-    const Q=[e,el,[px,py]];for(let j=1;j<Q.length;j++){const a=Q[j-1],b=Q[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/12);for(let s2=0;s2<n;s2++){const x=a[0]+(b[0]-a[0])*s2/n,y=a[1]+(b[1]-a[1])*s2/n;B.add([x-4,y-4,x+4,y+4],1)}}
-    lead+=`<path d="${pdfDs(Q)}" stroke="#fff" stroke-width="3.6" stroke-opacity=".85" fill="none" stroke-linejoin="round"/><path d="${pdfDs(Q)}" stroke="#1E1E24" stroke-width="1.25" stroke-opacity=".62" fill="none" stroke-linejoin="round"/><circle cx="${pdfF(e[0])}" cy="${pdfF(e[1])}" r="2.6" fill="#1E1E24" fill-opacity=".7"/>`}
-  // the minutes of each hop on its own line, where there is room
   // the routes
   let rs='';const badges=[];
-  for(const h of hs){for(const pc of h.pcs){const d=pdfD(v,pc.ll);
-      rs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?pdfBand(d,col):pdfBoard(pc.ll.map(q=>v.P(q[0],q[1])),pc.fl?'flight':'train',7,true)}
+  const edges=[];
+  for(const {k:hk2,h} of HS){const a0=numAt(hk2-1),b0=nextNum(hk2),dir=a0!=null&&b0!=null?`${a0==='H'?'Hotel':a0} → ${b0==='H'?'Hotel':b0}`:'';const tag=dir?`<em class="rbn">${dir}</em>`:'';
+    for(const pc of h.pcs){const d=pdfD(v,pc.ll);
+      rs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>v.P(q[0],q[1])),col):pdfBand(d,col)):pdfBoard(pc.ll.map(q=>v.P(q[0],q[1])),pc.fl?'flight':'train',7,true)}
     // the line along the route is soft-booked: a badge may sit on it, a card would rather not
     for(const pc of h.pcs){const Q=pc.ll.map(q=>v.P(q[0],q[1]));for(let j=1;j<Q.length;j++){const a=Q[j-1],b=Q[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/14);for(let s=0;s<n;s++){const x=a[0]+(b[0]-a[0])*s/n,y=a[1]+(b[1]-a[1])*s/n;B.add([x-6,y-6,x+6,y+6],1)}}}
-    if(h.mode==='metro')h.pcs.forEach((pc,j)=>{const Q=pc.ll.map(q=>v.P(q[0],q[1]));if(pc.t==='ride')badges.push({Q,h:`<i class="rln" style="--lc:${pc.col};--lt:${pdfInk(pc.col)}">${pdfEsc(pc.ref)}</i>${durTxt(Math.round(pc.min))}`,w:durTxt(Math.round(pc.min)).length*6.6+pc.ref.length*7+40});
-        else{const m=j===0?h.wIn:j===h.pcs.length-1?h.wOut:0;if(m>=3&&pdfLen(Q)>56)badges.push({Q,h:`${ic('walk',11,2.4)}${m} min`,w:62})}});
-    else if((h.mode==='walk'||h.mode==='didi')&&h.min){const Q=h.pcs[0].ll.map(q=>v.P(q[0],q[1]));if(pdfLen(Q)>70)badges.push({Q,h:`${ic(h.mode==='walk'?'walk':'taxi',11,2.4)}${durTxt(h.min)}`,w:durTxt(h.min).length*6.6+36})}}
+    if(h.mode==='metro')h.pcs.forEach((pc,j)=>{const Q=pc.ll.map(q=>v.P(q[0],q[1]));if(pc.t==='ride')badges.push({Q,hk:hk2,h:tag+`<i class="rln" style="--lc:${pc.col};--lt:${pdfInk(pc.col)}">${pdfEsc(pc.ref)}</i>${durTxt(Math.round(pc.min))}`,w:durTxt(Math.round(pc.min)).length*6.6+pc.ref.length*7+40+(dir?dir.length*5.2+8:0)});
+        else{const m=j===0?h.wIn:j===h.pcs.length-1?h.wOut:0;if(m>=3&&pdfLen(Q)>56)badges.push({Q,hk:hk2,h:`${ic('walk',11,2.4)}${m} min`,w:62})}});
+    else if((h.mode==='walk'||h.mode==='didi')&&h.min){const Q=h.pcs[0].ll.map(q=>v.P(q[0],q[1]));if(pdfLen(Q)>70)badges.push({Q,hk:hk2,h:tag+`${ic(h.mode==='walk'?'walk':'taxi',11,2.4)}${durTxt(h.min)}`,w:durTxt(h.min).length*6.6+36+(dir?dir.length*5.2+8:0)})}}
   svg+=rs;
+  // where stops crowd together on the map, a zoom box shows them closer, with their own pins and ways; on the map a dashed frame marks the spot
+  const pin={};for(const k of keys)pin[k]=P(k);
+  const par={};const fnd=k=>par[k]===k?k:(par[k]=fnd(par[k]));for(const k of keys)par[k]=k;
+  for(let x=0;x<keys.length;x++)for(let y=x+1;y<keys.length;y++){const A=pin[keys[x]],Bp=pin[keys[y]];if(Math.hypot(A[0]-Bp[0],A[1]-Bp[1])<54)par[fnd(keys[x])]=fnd(keys[y])}
+  const grp={};for(const k of keys)(grp[fnd(k)]=grp[fnd(k)]||[]).push(k);
+  const groups=Object.values(grp).filter(g=>g.length>=2).sort((p,q)=>q.length-p.length).slice(0,W>900?2:2);
+  const ZW=W>900?300:250,ZH=W>900?228:200,zooms=[],inZ={};let zoomH='';
+  for(const g of groups){const ks=new Set();for(const k of g){ks.add(k);for(let j=k+1;j<ds.length&&inW(j);j++)ks.add(j)}
+    const gp=[...ks].map(k=>[+ds[k].lon,+ds[k].lat]),gh=HS.filter(x=>ks.has(x.k)&&ks.has(x.k-1));for(const x of gh)for(const pc of x.h.pcs)for(const q of pc.ll)gp.push(q);
+    const zv=pdfFit(gp,ZW,ZH,[44,46,ZW-44,ZH-30],17.2,v.z+1);if(zv.z<v.z+.9)continue;
+    const Q=gp.map(q=>v.P(q[0],q[1])),rx0=Math.min(...Q.map(q=>q[0]))-12,ry0=Math.min(...Q.map(q=>q[1]))-26,rx1=Math.max(...Q.map(q=>q[0]))+12,ry1=Math.max(...Q.map(q=>q[1]))+10,reg=[rx0,ry0,rx1,ry1];
+    const cx=(rx0+rx1)/2,cy=(ry0+ry1)/2,cand=[[G,G],[W-G-ZW,G],[G,H-G-ZH],[W-G-ZW,H-G-ZH],[W/2-ZW/2,G],[W/2-ZW/2,H-G-ZH],[G,H/2-ZH/2],[W-G-ZW,H/2-ZH/2]].map(([x,y])=>[x,y,x+ZW,y+ZH]);
+    const hit=(r,q)=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1];let best=null;
+    for(const r of cand){if(hit(r,reg)||zooms.some(z=>hit(r,z.r))||B.R.some(q=>!q.soft&&hit(r,q)))continue;const cost=B.cost(r)*3+Math.hypot((r[0]+r[2])/2-cx,(r[1]+r[3])/2-cy);if(!best||cost<best.cost)best={r,cost}}
+    if(!best)continue;const r=best.r;B.add(r);zooms.push({r,reg,zv,g,ks});for(const k of g)inZ[k]=zooms.length-1;
+    // the zoom box: its own base, the group's ways and pins
+    let zs='',zt='';for(const x of gh)for(const pc of x.h.pcs){const d=pdfD(zv,pc.ll);zs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>zv.P(q[0],q[1])),col):pdfBand(d,col)):''}
+    for(const x of gh)for(const pc of x.h.pcs)if(pc.t==='ride')for(const q of [pc.ll[0],pc.ll[pc.ll.length-1]]){const [qx,qy]=zv.P(q[0],q[1]);zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="5.5" fill="#fff" stroke="${pc.col}" stroke-width="2.6"/>`}
+    for(const k of ks){const [qx,qy]=zv.P(+ds[k].lon,+ds[k].lat);if(inW(k)&&!NUM[k]){zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="4.5" fill="#fff" stroke="#15803D" stroke-width="2.4"/>`;continue}zt+=`<span class="tear sm" style="${pdfAt(qx,qy)};--pc:${col}"><i>${NUM[k]}</i></span>`}
+    const zm=Math.round(2**(zv.z-v.z));
+    zoomH+=`<div class="zoomw" style="${pdfAt(r[0],r[1])}">${pdfFrame(zv,`<rect width="${ZW}" height="${ZH}" fill="#fff" fill-opacity=".25"/>`+zs,zt+`<span class="zx">×${zm}</span>`,'zoomf')}</div>`;
+    svg+=`<rect x="${pdfF(rx0)}" y="${pdfF(ry0)}" width="${pdfF(rx1-rx0)}" height="${pdfF(ry1-ry0)}" rx="10" fill="#fff" fill-opacity=".35" stroke="#1E1E24" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    // the frame and its box joined at their nearest corners
+    const pt=(R,x,y)=>[Math.max(R[0],Math.min(R[2],x)),Math.max(R[1],Math.min(R[3],y))],zc=[(r[0]+r[2])/2,(r[1]+r[3])/2],e1=pt(reg,...zc),e2=pt(r,...e1);
+    svg+=`<path d="M${pdfF(e1[0])} ${pdfF(e1[1])}L${pdfF(e2[0])} ${pdfF(e2[1])}" stroke="#1E1E24" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>`;B.add(reg,1)}
+  // pins in the book: nothing may cover a stop
+  for(const k of seg){const [x,y]=P(k);if(ds[k].hm)B.add([x-17,y-17,x+17,y+17]);else if(inW(k)||inZ[k]!=null)B.add([x-6,y-6,x+6,y+6]);else B.add([x-15,y-36,x+15,y+2])}
+  // the photo cards: each beside its own stop (or beside its pin in the zoom box), the day's main stops larger, the rest smaller
+  const span=k=>{const i=ds[k],W0=M.WK[k];let d=i.dur||45;if(W0&&!W0.cont&&W0.w){const e=pdfEndOf(i,M,k),t=toMin(i.t);if(e!=null&&t!=null)d=Math.max(d,e-t)}return d};
+  const rank=[...keys].sort((p,q)=>span(q)-span(p)||p-q),sh=(W>900?1.12:1)*(n>=8?.84:n>=6?.9:1);
+  const sizeOf=k=>{const r=rank.indexOf(k),z=r===0&&n>1?[170,156]:r<Math.max(1,Math.round(n/3))+(n>1?1:0)?[134,126]:[110,104];return [z[0]*sh,z[1]*sh]};
+  const hard=r=>{let a=0;for(const q of B.R)if(!q.soft&&r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])a+=(Math.min(r[2],q[2])-Math.max(r[0],q[0]))*(Math.min(r[3],q[3])-Math.max(r[1],q[1]));return a};
+  const cards=[];
+  for(const k of rank){const i=ds[k],W0=M.WK[k],wk=W0&&!W0.cont?W0.w:null,[cw,ch]=sizeOf(k);
+    const z=inZ[k]!=null?zooms[inZ[k]]:null,an=z?(()=>{const q=z.zv.P(+i.lon,+i.lat);return [z.r[0]+q[0],z.r[1]+q[1]]})():pin[k],ay=an[1]-(z?10:16);
+    let best=null;
+    for(const rad of [10,30,58,92,132,180])for(let t=0;t<16;t++){const th=t/16*Math.PI*2,ux=Math.cos(th),uy=Math.sin(th);
+      const cx=an[0]+ux*(cw/2+rad),cy=ay+uy*(ch/2+rad*.8),r=[cx-cw/2,cy-ch/2,cx+cw/2,cy+ch/2];if(!B.in(r,8))continue;
+      const hv=hard(r),cost=hv*40+B.cost(r)*.6+rad*1.4+(z&&!(r[0]>=z.r[2]||r[2]<=z.r[0]||r[1]>=z.r[3]||r[3]<=z.r[1])?1e6:0);if(!best||cost<best.cost)best={r,cost,hv}}
+    if(!best)continue;B.add(best.r);
+    const ttl=pdfTitle(wk?wk.title:i.title,34),u=pdfStopPhoto(i,W0&&W0.w),ec=wk?null:eachCost(i);
+    const sub=wk?[i.t,walkKidsN(wk)+' stops on foot'].filter(Boolean).join(' · '):[i.t,i.dur?durTxt(i.dur):''].filter(Boolean).join(' · ');
+    cards.push({k,r:best.r,cw,ch,an,ttl,u,sub,ec,wk})}
+  cards.sort((p,q)=>p.k-q.k);
+  // a short line from each card to its pin
+  let lead='';for(const cd of cards){const r=cd.r,[ax,ay]=cd.an,qx=Math.max(r[0],Math.min(r[2],ax)),qy=Math.max(r[1],Math.min(r[3],ay));if(Math.hypot(qx-ax,qy-ay)<14)continue;
+    lead+=`<path d="M${pdfF(qx)} ${pdfF(qy)}L${pdfF(ax)} ${pdfF(ay)}" stroke="#fff" stroke-width="3.4" stroke-opacity=".9" fill="none"/><path d="M${pdfF(qx)} ${pdfF(qy)}L${pdfF(ax)} ${pdfF(ay)}" stroke="#1E1E24" stroke-width="1.2" stroke-opacity=".6" fill="none"/><circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="2.4" fill="#1E1E24" fill-opacity=".65"/>`}
   // the stations where a ride starts and ends: a white disc ringed in its line's colour, its name beside it where there is room
   const stSeen=[];for(const h of hs)for(const pc of h.pcs)if(pc.t==='ride')for(const [s,q] of [[pc.a,pc.ll[0]],[pc.z,pc.ll[pc.ll.length-1]]]){const [x,y]=v.P(q[0],q[1]);const sk=String(s&&s.n||'');if(stSeen.some(o=>o.n===sk&&Math.hypot(o.x-x,o.y-y)<40)){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;continue}stSeen.push({n:sk,x,y});
     svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;B.add([x-8,y-8,x+8,y+8]);
@@ -249,7 +272,22 @@ function pdfDayMap(M,seg,W,H,o){o=o||{};const {ds,NUM,inW,hops}=M,c=M.c||{},col=
     if(i.mv){const fl=i.mv.kind==='flight';svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="13" fill="${fl?FLIGHTC:TRAINC}" stroke="#fff" stroke-width="3"/><g transform="translate(-7 -7)" color="#fff">${ic(fl?'plane':'train',14,2.4)}</g></g>`;continue}
     if(i.hm){svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="15" fill="${KIND.stay.fg}" stroke="#fff" stroke-width="3"/><g transform="translate(-8 -8)" color="#fff">${ic(KIND.stay.icon,16,2.4)}</g></g>`;continue}
     if(inW(k)){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="5" fill="#fff" stroke="#15803D" stroke-width="2.6"/>`;continue}
+    if(inZ[k]!=null){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="4.6" fill="${col}" stroke="#fff" stroke-width="1.8"/>`;continue}
     tears.push(`<span class="tear" style="${pdfAt(x,y)};--pc:${col}"><i>${NUM[k]}</i></span>`)}
+  // the trips to and from what lies off the map (the hotel, a station, an airport): a label where the way comes in, or leaves
+  const inA=q=>q[0]>=area[0]&&q[0]<=area[2]&&q[1]>=area[1]&&q[1]<=area[3];let skipB=new Set();
+  const nmS=x=>String(x||'').replace(/\s*(Station|International Airport|Airport)$/i,'');
+  for(const x of HS.filter(hot)){const ok=outer(x.k)?x.k:x.k-1;if(ds[ok].near||inA(P(ok)))continue;const from=ok===x.k-1;
+    const Q=[].concat(...x.h.pcs.map(pc=>pc.ll.map(q=>v.P(q[0],q[1]))));if(Q.length<2)continue;skipB.add(x.k);
+    let j=from?Q.findIndex(inA):(()=>{for(let t=Q.length-1;t>=0;t--)if(inA(Q[t]))return t;return -1})();if(j<0)continue;const q=Q[j];
+    let ico='bed',what=from?'From the hotel':'To the hotel',cc=KIND.stay.fg;
+    if(ds[ok].mv){const m=ds[ok].mv,fl=m.kind==='flight',E=tdEnd(m,from?1:0);ico=fl?'plane':'train';cc=fl?FLIGHTC:TRAINC;what=(from?'From ':'To ')+nmS((E&&(fl?E.name||E.city:E.name))||(from?m.to:m.from))}
+    const t=pdfHopTxt(x.h,M.c),ln=t&&t.lines?t.lines.map(l=>`<i class="rln" style="--lc:${l.col};--lt:${pdfInk(l.col)}">${pdfEsc(l.ref)}</i>`).join(''):'';
+    const lab=`<i class="hei" style="background:${cc}">${ic(ico,9,2.6)}</i><span style="color:${cc}">${pdfEsc(what)}</span>${ln||(t?ic(t.ic,10,2.4):'')}${x.h.min?durTxt(Math.round(x.h.min)):''}`,w=Math.min(260,what.length*6.4+80+(ln?24:0));
+    const ops=[[q[0]+10,q[1]-11],[q[0]-10-w,q[1]-11],[q[0]-w/2,q[1]+10],[q[0]-w/2,q[1]-32]].map(([x1,y1])=>[x1,y1,x1+w,y1+22]),op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true));
+    svg+=`<circle cx="${pdfF(q[0])}" cy="${pdfF(q[1])}" r="5" fill="${cc}" stroke="#fff" stroke-width="2"/>`;
+    if(op){B.add(op);top+=`<span class="hedge" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${lab}</span>`}}
+  for(let t=badges.length-1;t>=0;t--)if(skipB.has(badges[t].hk))badges.splice(t,1);
   // a badge sits just beside its line, never on another; if there is no room beside it, on its own line
   for(const b of badges){let put=null;
     for(const hard of [false,true]){for(const f of [.5,.4,.6,.3,.7,.22,.78])for(const off of hard?[0,18,-18]:[17,-17,26,-26,36,-36]){const [mx0,my0,an]=pdfAlong(b.Q,f),nx=-Math.sin(an*Math.PI/180),ny=Math.cos(an*Math.PI/180),mx=mx0+nx*off,my=my0+ny*off,r=[mx-b.w/2,my-11,mx+b.w/2,my+11];
@@ -261,11 +299,11 @@ function pdfDayMap(M,seg,W,H,o){o=o||{};const {ds,NUM,inW,hops}=M,c=M.c||{},col=
   // the hotel's name beside its sign
   {const hk=seg.find(k=>ds[k].hm);if(hk!=null){const i=ds[hk],[x,y]=P(hk),nm=pdfShortStay(i.stay||i),w=Math.min(230,nm.length*6.6+28);
     const ops=[[x+19,y-12,x+19+w,y+12],[x-19-w,y-12,x-19,y+12],[x-w/2,y+19,x+w/2,y+43],[x-w/2,y-43,x+w/2,y-19]],op=ops.find(r=>B.free(r,6,false))||ops.find(r=>B.free(r,6,true));if(op){B.add(op);top+=`<span class="hlbl" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${ic('bed',10,2.4)}${pdfEsc(nm)}</span>`}}}
-  const cardH=cards.map(cd=>`<div class="mcard${cd.ttl.length>(cd.wk?24:28)?' l3':''}" style="${pdfAt(cd.r[0],cd.r[1])};width:${(CW*PX).toFixed(2)}mm;height:${(CH*PX).toFixed(2)}mm">${pdfPhoto(cd.u,'mcph','',pdfCityPhoto(c))}<b><i class="mcn" style="background:${col}">${NUM[cd.k]}</i>${cd.wk?ic('walk',9,2.6)+' ':''}${pdfEsc(cd.ttl)}</b><small>${pdfEsc(cd.sub)}${cd.ec?`<em>${fmtN(cd.ec)}</em>`:''}</small></div>`).join('');
+  const cardH=cards.map((cd,j)=>`<div class="scard${cd.ttl.length>(cd.cw<120?22:30)?' l3':''}" style="${pdfAt(cd.r[0],cd.r[1])};width:${(cd.cw*PX).toFixed(2)}mm;height:${(cd.ch*PX).toFixed(2)}mm;transform:rotate(${j%2?-1:1}deg)">${pdfPhoto(cd.u,'scph','',pdfCityPhoto(c)).replace('class="ph scph"',`class="ph scph" style="height:${((cd.ch-(cd.cw<120?34:40))*PX).toFixed(2)}mm;`+'"').replace('" style="background','; background')}<i class="scno" style="background:${col}">${NUM[cd.k]}</i><b>${cd.wk?ic('walk',9,2.6)+' ':''}${pdfEsc(cd.ttl)}</b><small><span>${pdfEsc(cd.sub)}</span>${cd.ec?`<em>${fmtN(cd.ec)}</em>`:''}</small></div>`).join('');
   // a scale bar in round metres
   const mpp=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z,m=[50,100,200,250,500,1000,2000,5000,10000,20000].reduce((a,q)=>q/mpp<=W*.16?q:a,50),bw=m/mpp;
   const scale=`<g class="msc"><path d="M${pdfF(W-24-bw)} ${H-30}v5h${pdfF(bw)}v-5" stroke="#1E1E24" stroke-width="1.6" fill="none"/><text x="${pdfF(W-24-bw/2)}" y="${H-36}" text-anchor="middle">${m>=1000?m/1000+' km':m+' m'}</text></g>`;
-  return {v,html:pdfFrame(v,`<rect width="${W}" height="${H}" fill="#fff" fill-opacity=".3"/>`+svg+lead+scale,html+top+tears.join('')+cardH+(o.extra||''),o.cls),B}}
+  return {v,html:pdfFrame(v,`<rect width="${W}" height="${H}" fill="#fff" fill-opacity=".3"/>`+svg+scale,html+top+tears.join('')+zoomH+`<svg class="mo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${lead}</svg>`+cardH+(o.extra||''),o.cls),B}}
 const walkKidsN=w=>T.items.filter(x=>x.walk===w.id&&x.id!==w.id&&(dayOfItem(x)!=null)).length;
 
 // ---------- a train or flight drawn as on the trip board: its line and vehicle, the stations as the board's white rings ----------
@@ -377,7 +415,7 @@ function pdfWeek(days,wn,pn){const n0=days[0],n1=days[days.length-1];
     rows+=`<div class="wr${ri%2?' alt':''}" style="height:${rowH.toFixed(2)}mm"><div class="wd"><b style="color:${col}">${pdf2(d)}</b><span><em>${pdfEsc(pdfDate(d,{weekday:'short',day:'numeric',month:'short'}))}</em><small>${pdfEsc(dl)}</small></span></div>
       ${ss!=null&&ss/60>H0?`<i class="ss" style="left:${X(ss).toFixed(2)}mm"><span>${ic('sun',8,2.4)}</span></i>`:''}${bx}${free&&c&&!c.travel?`<span class="wfree" style="left:${(X(bl.length?Math.max(...bl.map(b=>b.e)):H0*60)+3).toFixed(2)}mm">${bl.length?'':'Free day in '+pdfEsc(pdfShort(c))+' · nothing planned yet'}</span>`:''}</div>`});
   const hrs=Array.from({length:H1-H0+1},(_,k)=>H0+k);
-  const legend=['place','food','shop','walk','stay','train','flight'].map(k=>`<span><i style="background:${k==='train'?TRAINC:k==='flight'?FLIGHTC:KIND[k].bg};color:${k==='train'||k==='flight'?'#fff':KIND[k].fg}">${ic(KIND[k].icon,8,2.4)}</i>${KIND[k].n}</span>`).join('')+`<span><i class="ssk">${ic('sun',8,2.4)}</i>Sunset</span>`;
+  const legend=['place','food','shop','walk','stay','train','flight'].map(k=>`<span><i style="background:${k==='train'?TRAINC:k==='flight'?FLIGHTC:k==='walk'?'#C3EFD3':KIND[k].bg};color:${k==='train'||k==='flight'?'#fff':KIND[k].fg}">${ic(KIND[k].icon,8,2.4)}</i>${KIND[k].n}</span>`).join('')+`<span><i class="ssk">${ic('sun',8,2.4)}</i>Sunset</span>`;
   const cities=[...new Set(days.map(d=>cityOnDay(d)).filter(c=>c&&!c.travel))];
   return `<section class="pg week"><header class="wh"><div><div class="kick">Week ${pdf2(wn)}</div><h2>${pdfEsc(fmtSpan(n0,n1))}</h2></div><div class="wcities">${cities.map(c=>`<span><i style="background:${c.color}"></i>${pdfEsc(pdfShort(c))}</span>`).join('')}</div></header>
     <div class="wstrip" style="grid-template-columns:repeat(${days.length},1fr)">${strip}</div>
@@ -590,10 +628,10 @@ figure{margin:0}
 .wd{position:absolute;left:0;top:1.6mm;width:38mm;display:flex;gap:2mm;align-items:flex-start}
 .wd b{font-family:"Inter Tight",Inter,sans-serif;font-size:15pt;font-weight:800;line-height:1;letter-spacing:-.03em}
 .wd em{display:block;font-style:normal;font-weight:700;font-size:7pt}.wd small{display:block;font-size:6pt;color:#777;line-height:1.2;margin-top:.3mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26mm}
-.wb{position:absolute;border-radius:1.3mm;background:var(--bg);color:var(--fg);display:flex;align-items:center;gap:.9mm;padding:0 1mm;overflow:hidden;box-shadow:inset 0 0 0 .2mm rgba(0,0,0,.04)}
+.wb{position:absolute;border-radius:1.3mm;background:var(--bg);color:var(--fg);display:flex;align-items:center;gap:.9mm;padding:0 1mm;overflow:hidden}
 .wb .wi{flex:none;display:flex}.wb.hp{padding:0 1mm 0 .4mm;gap:1.1mm}.wph{flex:none;border-radius:.9mm}.wb .wt small i{font-style:normal;display:inline-flex;vertical-align:-.3mm;margin-right:.5mm}.wb .wt{min-width:0;display:flex;flex-direction:column;line-height:1.1}
 .wb.tl .wt b{font-size:5.6pt;line-height:1.08;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}.wb .wt b{font-size:5.9pt;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wb .wt small{font-size:5.2pt;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb.tr{background:${'#EB5A1E'};color:#fff}.wb.fl{background:${'#2F64E0'};color:#fff}.wb.wk{background:#DCFCE7;color:#15803D;box-shadow:inset 0 0 0 .25mm #86EFAC}
+.wb.tr{background:${'#EB5A1E'};color:#fff}.wb.fl{background:${'#2F64E0'};color:#fff}.wb.wk{background:#C3EFD3;color:#166534}
 .ss{position:absolute;top:0;bottom:0;border-left:.3mm dotted #E8590C}.ss span{position:absolute;left:-1.5mm;top:-.2mm;color:#E8590C;background:#fff;border-radius:50%;display:flex}
 .wfree{position:absolute;top:2.4mm;font-size:6.8pt;color:#a0a0a0;font-style:italic;white-space:nowrap}
 .wleg{display:flex;gap:4.5mm;margin-top:3mm;font-size:6.3pt;color:#555;align-items:center}.wleg i{display:inline-flex;align-items:center;justify-content:center;width:4.2mm;height:3.4mm;border-radius:.9mm;margin-right:1.4mm;vertical-align:-.8mm}.wleg .ssk{color:#E8590C;background:none}
@@ -612,6 +650,21 @@ figure{margin:0}
 .foot.inv{color:rgba(255,255,255,.75);right:auto;width:84mm}
 /* day: the list on the left, the map on the right */
 .day{display:grid;grid-template-columns:91.8mm 205.2mm}
+.zoomw{position:absolute;border-radius:3mm;overflow:hidden;box-shadow:0 .8mm 3.6mm rgba(16,24,40,.28);border:.9mm solid #fff}.zoomw .attr{display:none}
+.zx{position:absolute;right:1.6mm;top:1.4mm;font-size:6pt;font-weight:800;color:#1E1E24;background:rgba(255,255,255,.9);border-radius:1.4mm;padding:.2mm 1.2mm}
+.tear.sm{width:6.2mm;height:6.2mm;margin:-7.9mm 0 0 -3.1mm;border-width:.55mm}.tear.sm i{font-size:7.4pt}
+.hei{font-style:normal;width:4.4mm;height:4.4mm;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.scard.l3 b{-webkit-line-clamp:3}
+.scard{position:absolute;background:#fff;border-radius:2.6mm;padding:1.1mm;box-shadow:0 .6mm 2.6mm rgba(16,24,40,.18);display:flex;flex-direction:column;box-sizing:border-box}
+.scph{width:100%;border-radius:1.8mm;flex:none}
+.scno{position:absolute;left:2mm;top:2mm;width:6.4mm;height:6.4mm;border-radius:50%;border:.55mm solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:8pt;display:flex;align-items:center;justify-content:center;box-shadow:0 .3mm 1.2mm rgba(0,0,0,.25)}
+.scard b{font-size:7.4pt;font-weight:700;line-height:1.15;margin-top:1.1mm;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.01em}.scard b svg{color:#16A34A;vertical-align:-.2mm}
+.scard small{display:flex;justify-content:space-between;gap:1mm;font-size:6.2pt;color:#6b6b6b;margin-top:auto;white-space:nowrap}.scard small span{overflow:hidden;text-overflow:ellipsis}.scard small em{font-style:normal;font-weight:700;color:#1E1E24}
+.hopc{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.2mm;background:#fff;border-radius:2mm;padding:.9mm .6mm .7mm;min-width:7mm;box-shadow:0 .3mm 1.4mm rgba(16,24,40,.16)}
+.hopc .hr{font-style:normal;background:var(--cc);color:var(--ct);border-radius:1mm;font-size:6pt;font-weight:800;padding:0 1mm;line-height:1.5}.hopc .hi2{font-style:normal;color:var(--cc);display:flex}
+.hopc b{font-size:8pt;font-weight:800;line-height:1;color:#1E1E24}.hopc small{font-size:5pt;color:#8a8a8a;line-height:1}
+.rbn{font-style:normal;font-size:6.2pt;font-weight:700;color:#8a8a8a;margin-right:.4mm}
+.hedge{position:absolute;height:5.9mm;display:flex;align-items:center;gap:1mm;padding:0 1.8mm 0 1.4mm;background:#fff;border-radius:3mm;box-shadow:0 .5mm 2.4mm rgba(16,24,40,.16);font-size:6.8pt;font-weight:700;color:#1E1E24;white-space:nowrap;box-sizing:border-box}
 .dayA{display:grid;grid-template-columns:91.8mm 1fr 1fr;column-gap:0}
 .dayA .dcol{padding:11mm 5mm 13mm 3mm;display:flex;flex-direction:column;min-height:0}.dayA .dcol+.dcol{padding-left:5mm;padding-right:12mm;border-left:.25mm solid #ECE8E0}
 .dayA .dcol .list{margin-top:0}.dayA .lcap{grid-template-columns:1fr auto;font-size:6pt}
