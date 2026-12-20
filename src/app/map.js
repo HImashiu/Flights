@@ -492,7 +492,9 @@ async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0
 // one hop on the streets: the most detailed road tiles first; a long car ride (a station or an airport to town) needs more tiles than the
 // detailed zoom allows, and when the tiles give no way through (too many tiles, or a gap in the graph) the next zoom out is tried
 async function routeLeg(a,b,mode){const pad=Math.max(.004,Math.abs(a.lon-b.lon)*.25,Math.abs(a.lat-b.lat)*.25),box=[Math.min(a.lon,b.lon)-pad,Math.min(a.lat,b.lat)-pad,Math.max(a.lon,b.lon)+pad,Math.max(a.lat,b.lat)+pad];
-  for(const z of mode==='foot'?[14,13]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat]);if(r)return r}return null}
+  // a car's end may sit off the road graph (a terminal, a canyon walk): it may be farther from the nearest road than a walk's
+  const d=km(a,b),lim=mode==='car'?d>10?1500:1000:600;
+  for(const z of mode==='foot'?[14,13]:d<4?[14,13,12]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat],lim);if(r)return r}return null}
 let TURL=null;const TILEC=new Map();
 async function roadTiles(x0,y0,x1,y1,z){if(!TURL)TURL=fetch(OFM+'/planet').then(r=>r.json()).then(j=>j.tiles[0]);const url=await TURL;
   const n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=l=>Math.floor(merc(l)*n),X0=tx(x0),X1=tx(x1),Y0=ty(y1),Y1=ty(y0);if((X1-X0+1)*(Y1-Y0+1)>36)return null;
@@ -545,9 +547,9 @@ function roadGraph(mode,fs){
   const comp=new Int32Array(nodes.length).fill(-1),size=[];for(let s0=0;s0<nodes.length;s0++){if(comp[s0]>=0)continue;const c=size.length;let q=[s0],n=0;comp[s0]=c;
     while(q.length){const i=q.pop();n++;const e=adj[i];for(let k=0;k<e.length;k+=2)if(comp[e[k]]<0){comp[e[k]]=c;q.push(e[k])}}size.push(n)}
   return {nodes,adj,comp,size}}
-function routeOn(G,a,b){const {nodes,adj}=G,n=nodes.length;if(!n)return null;
+function routeOn(G,a,b,lim){lim=lim||600;const {nodes,adj}=G,n=nodes.length;if(!n)return null;
   const big=Math.max(...G.size)*.3,near=(p,c)=>{let bi=-1,bd=1e9;for(let i=0;i<n;i++){if(G.size[G.comp[i]]<big||c!=null&&G.comp[i]!==c)continue;const d=gdist(p,nodes[i]);if(d<bd){bd=d;bi=i}}return [bi,bd]};
-  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>600||dt>600)return null;
+  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>lim||dt>lim)return null;
   const g=new Float64Array(n).fill(Infinity),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),H=[];g[s]=0;
   const push=(f,i)=>{H.push([f,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
   const pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a2=2*c+1,b2=a2+1;let m=c;if(a2<H.length&&H[a2][0]<H[m][0])m=a2;if(b2<H.length&&H[b2][0]<H[m][0])m=b2;if(m===c)break;[H[m],H[c]]=[H[c],H[m]];c=m}}return top};
