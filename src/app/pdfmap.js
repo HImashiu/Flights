@@ -22,14 +22,14 @@ function pdfMVT(buf){const b=new Uint8Array(buf),td=new TextDecoder();let p=0;
   const S=()=>{const l=vi(),s=td.decode(b.subarray(p,p+l));p+=l;return s};
   const out={};
   while(p<b.length){const k=vi();if((k>>3)!==3||(k&7)!==2){skip(k&7);continue}
-    const e=p+vi(),L={keys:[],vals:[],feats:[],ext:4096};let name='';
+    const e=(n=>p+n)(vi()),L={keys:[],vals:[],feats:[],ext:4096};let name='';
     while(p<e){const k2=vi(),f2=k2>>3,t2=k2&7;
       if(f2===1)name=S();
-      else if(f2===2){const e2=p+vi(),F={type:0,tags:[],geom:[]};
-        while(p<e2){const k3=vi(),f3=k3>>3,t3=k3&7;if(f3===2||f3===4){const e3=p+vi(),A=f3===2?F.tags:F.geom;while(p<e3)A.push(vi())}else if(f3===3)F.type=vi();else skip(t3)}
+      else if(f2===2){const e2=(n=>p+n)(vi()),F={type:0,tags:[],geom:[]};
+        while(p<e2){const k3=vi(),f3=k3>>3,t3=k3&7;if(f3===2||f3===4){const e3=(n=>p+n)(vi()),A=f3===2?F.tags:F.geom;while(p<e3)A.push(vi())}else if(f3===3)F.type=vi();else skip(t3)}
         L.feats.push(F)}
       else if(f2===3)L.keys.push(S());
-      else if(f2===4){const e2=p+vi();let v=null;
+      else if(f2===4){const e2=(n=>p+n)(vi());let v=null;
         while(p<e2){const k3=vi(),f3=k3>>3,t3=k3&7;
           if(f3===1)v=S();else if(f3===2){v=new DataView(b.buffer,b.byteOffset+p,4).getFloat32(0,true);p+=4}else if(f3===3){v=new DataView(b.buffer,b.byteOffset+p,8).getFloat64(0,true);p+=8}
           else if(f3===4||f3===5)v=vi();else if(f3===6){const n=vi();v=n%2?-(n+1)/2:n/2}else if(f3===7)v=!!vi();else skip(t3)}
