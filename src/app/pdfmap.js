@@ -2,7 +2,7 @@
 // The same OpenFreeMap vector tiles and the same game colours and road widths as the live map (mapstyle.js: MS, RW),
 // drawn on a 2D canvas so the PDF gets a picture of it on any device (the live map is WebGL and cannot be printed).
 // A view is a centre, a zoom on our 256 px tile scale (as MAP.z) and a size in px; view.P(lon,lat) gives its [x,y].
-const PDFM={tj:null,tiles:new Map()};
+const PDFM={tj:null,tiles:new Map(),url:new Map(),want:new Map()};
 const pdfMerc=lat=>{const s=Math.sin(Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
 const pdfUnmerc=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
 function pdfView(o){const v={...o},ws=256*2**v.z;v.ws=ws;v.cx=(v.lon+180)/360*ws;v.cy=pdfMerc(v.lat)*ws;
@@ -70,7 +70,7 @@ async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math
   // land: other countries a shade darker far out, China, Taiwan and Japan the light land (as the trip board)
   g.fillStyle=pdfMix(MS.other,MS.land,(zm-5.5)/1.5);g.fillRect(0,0,v.W,v.H);
   if(zm<7.2&&typeof HOME_LAND!=='undefined'&&HOME_LAND){g.fillStyle=MS.land;g.beginPath();
-    for(const f of HOME_LAND.features||[]){const G=f.geometry,polys=G.type==='Polygon'?[G.coordinates]:G.coordinates;for(const poly of polys)for(const r of poly)r.forEach((q,i)=>{const [x,y]=v.P(q[0],q[1]);i?g.lineTo(x,y):g.moveTo(x,y)})}
+    for(const f of HOME_LAND.features||[]){const G=f.geometry,polys=G.type==='Polygon'?[G.coordinates]:G.coordinates;for(const poly of polys)for(const r of poly){const raw=q=>(q[0]+180)/360*v.ws-v.cx+v.W/2,sh=v.P(r[0][0],r[0][1])[0]-raw(r[0]);r.forEach((q,i)=>{const x=raw(q)+sh,y=v.P(q[0],q[1])[1];i?g.lineTo(x,y):g.moveTo(x,y)})}}
     g.fill('evenodd')}
   if(zm>=14)fillL('landuse',has('class',['residential','neighbourhood','commercial','retail']),MS.block,pdfLin(zm,[[14,0],[15,.85]]));
   fillL('park',null,MS.green);
@@ -87,11 +87,11 @@ async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math
   // buildings: a soft shadow, the side, the top
   if(zm>=14){fillL('building',null,MS.shadow,pdfLin(zm,[[14,0],[15,.06]]));g.save();g.translate(1.6,2.4);fillL('building',null,MS.bside);g.restore();fillL('building',null,MS.btop)}
   // roads: which classes show at this zoom, then casing and fill at the board's widths
-  const RC=['motorway','trunk','primary','secondary','tertiary','minor','service'],show=zm<6?['motorway']:zm<8?['motorway','trunk']:zm<10?['motorway','trunk','primary']:zm<12.5?['motorway','trunk','primary','secondary','tertiary']:zm<14?RC.slice(0,6):RC;
+  const RC=['motorway','trunk','primary','secondary','tertiary','minor','service'],show=zm<5.5?[]:zm<9?['motorway']:zm<10?['motorway','trunk','primary']:zm<12.5?['motorway','trunk','primary','secondary','tertiary']:zm<14?RC.slice(0,6):RC;
   const RW2=(p,k)=>{const f=pdfExp(zm,[[5,.06],[11,.28],[13,.5],[16,1],[19,2.4]],1.6),w=(p.ramp===1?RW.ramp:RW[p.class]||RW.service)[k];return Math.max(.5,w*f)};
   const ground=p=>show.includes(p.class)&&p.brunnel!=='tunnel'&&p.brunnel!=='bridge',bridge=p=>show.includes(p.class)&&p.brunnel==='bridge';
   const order=p=>RC.length-RC.indexOf(p.class);
   const roads=(test,col,k)=>{const L=[];each('transportation',test,(R,p,f)=>L.push([order(p),R,p]));L.sort((a,b)=>b[0]-a[0]);g.save();g.strokeStyle=col;g.lineJoin='round';g.lineCap='round';for(const [,R,p] of L){g.lineWidth=RW2(p,k);path(R,false);g.stroke()}g.restore()};
   if(zm>=14.5){const ped=p=>p.class==='path'&&['pedestrian','living_street','footway'].includes(p.subclass)&&p.brunnel!=='tunnel';lineL('transportation',ped,MS.cas,pdfExp(zm,[[14.5,2],[16,6],[19,14]],1.6));lineL('transportation',ped,MS.fill,pdfExp(zm,[[14.5,1],[16,3.6],[19,10]],1.6))}
-  roads(ground,MS.cas,0);roads(ground,MS.fill,1);roads(bridge,MS.casUp,0);roads(bridge,MS.fill,1);
+  if(zm>=7.5)roads(ground,MS.cas,0);roads(ground,zm<7.5?'#FFFFFF':MS.fill,1);roads(bridge,MS.casUp,0);roads(bridge,MS.fill,1);
   return cv}
