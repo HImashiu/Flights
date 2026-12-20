@@ -99,7 +99,7 @@ async function pdfBase(v,scale){scale=scale||2;const zm=v.z-1,tz=Math.max(0,Math
   const order=p=>RC.length-RC.indexOf(p.class);
   const roads=(test,col,k)=>{const L=[];each('transportation',test,(R,p,f)=>L.push([order(p),R,p]));L.sort((a,b)=>b[0]-a[0]);g.save();g.strokeStyle=col;g.lineJoin='round';g.lineCap='round';for(const [,R,p] of L){g.lineWidth=RW2(p,k);path(R,false);g.stroke()}g.restore()};
   if(zm>=14.5){const ped=p=>p.class==='path'&&['pedestrian','living_street','footway'].includes(p.subclass)&&p.brunnel!=='tunnel';lineL('transportation',ped,MS.cas,pdfExp(zm,[[14.5,2],[16,6],[19,14]],1.6));lineL('transportation',ped,MS.fill,pdfExp(zm,[[14.5,1],[16,3.6],[19,10]],1.6))}
-  roads(ground,MS.cas,0);roads(ground,MS.fill,1);roads(bridge,MS.casUp,0);roads(bridge,MS.fill,1);
+  if(zm>=7.5)roads(ground,MS.cas,0);roads(ground,zm<7.5?'#FFFFFF':MS.fill,1);roads(bridge,MS.casUp,0);roads(bridge,MS.fill,1);
   return cv}
 
 
