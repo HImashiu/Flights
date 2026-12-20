@@ -144,6 +144,9 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
   const c=cityOnDay(UI.day),pts=dayPathPts;
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
+  // a little room round the path: the pins stand up from their spot and carry a label, so the top edge needs more than the bottom
+  if(all.length>1){const la=all.map(p=>+p.lat),lo=all.map(p=>+p.lon),y0=Math.min(...la),y1=Math.max(...la),x0=Math.min(...lo),x1=Math.max(...lo),dy=Math.max(y1-y0,.004),dx=Math.max(x1-x0,.004);
+    all=all.concat([{lat:y1+dy*.12,lon:x0-dx*.05},{lat:y0-dy*.04,lon:x1+dx*.05}])}
   // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
   const wait=UI._fo!==UI.open?480:60;UI._fo=UI.open;
   setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}

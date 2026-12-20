@@ -3614,7 +3614,9 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   // a badge that belongs on the route may sit on the route's own line (marked .rt), never on a pin or a label
   const freeOn=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>!b.rt&&hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
-  const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
+  const dayC=dayOn?cityOnDay(UI.day):null;const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;
+    // with the day's path on the map, its own city's station steps aside: the day's stops and hotel stand for it
+    if(dayC&&c.id===dayC.id)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
   for(const g of groups)placed.push([g.x-9.5*MS,g.y-9.5*MS,g.x+9.5*MS,g.y+9.5*MS]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
@@ -4250,7 +4252,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='b5eeab1acf94';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='e83ecccedfcb';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4955,6 +4957,9 @@ function dayFrame(){if(UI.view!=='map'||UI.ex||(UI.rp&&typeof rpCur==='function'
   // or, for a city, every day's path there. Other hotel options and saved places don't widen it.
   const c=cityOnDay(UI.day),pts=dayPathPts;
   let all=[];if(!pill&&UI.scope==='city'&&c&&!c.travel){const s=cityStarts()[c.id];for(let d=s;d<s+Math.max(1,c.nights)&&d<=tripDays();d++)all.push(...pts(d))}else all=pts(UI.day);
+  // a little room round the path: the pins stand up from their spot and carry a label, so the top edge needs more than the bottom
+  if(all.length>1){const la=all.map(p=>+p.lat),lo=all.map(p=>+p.lon),y0=Math.min(...la),y1=Math.max(...la),x0=Math.min(...lo),x1=Math.max(...lo),dy=Math.max(y1-y0,.004),dx=Math.max(x1-x0,.004);
+    all=all.concat([{lat:y1+dy*.12,lon:x0-dx*.05},{lat:y0-dy*.04,lon:x1+dx*.05}])}
   // the week view frames the picked day's path too (the whole week's cities sent the map out to the country); wait for the itinerary panel to finish opening before measuring the map left free
   const wait=UI._fo!==UI.open?480:60;UI._fo=UI.open;
   setTimeout(()=>{if(all.length>1)camFit(()=>bandFit(all,15));else if(all.length===1)camFit(()=>bandFit(all,14));else if(c&&!c.travel&&!c.open)camFit(()=>bandFit([c],12))},wait)}
