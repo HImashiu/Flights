@@ -4260,7 +4260,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='b07d525e074e';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='316e1e52b728';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -6028,6 +6028,10 @@ if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;t
   const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
   const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}document.title='pixels '+(pg+1)+'/'+pages+' bytes '+all.length+' raw '+raw.length};
   draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},6000);
+// preview only: ?pdfthumbs=1 asks Wikipedia for the stops' lead images and prints them
+if(/[?&]pdfthumbs=1/.test(location.search))setTimeout(async()=>{for(let k=0;k<60&&(typeof GD==='undefined'||!GD);k++){if(typeof gdLoad==='function'&&k==0)gdLoad();await new Promise(r=>setTimeout(r,200))}
+  await pdfThumbs();const out={};for(const k in THUMB)if(THUMB[k])out[k]=THUMB[k];
+  const pre=document.createElement('pre');pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:8px monospace;white-space:pre-wrap;word-break:break-all;overflow:auto;margin:0';pre.textContent='THUMBS'+JSON.stringify(out)+'END';document.body.appendChild(pre);document.title='thumbs '+Object.keys(out).length},4000);
 
 // ===== itin.js =====
 // ---------- itinerary ----------

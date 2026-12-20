@@ -1115,3 +1115,7 @@ if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;t
   const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
   const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}document.title='pixels '+(pg+1)+'/'+pages+' bytes '+all.length+' raw '+raw.length};
   draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},6000);
+// preview only: ?pdfthumbs=1 asks Wikipedia for the stops' lead images and prints them
+if(/[?&]pdfthumbs=1/.test(location.search))setTimeout(async()=>{for(let k=0;k<60&&(typeof GD==='undefined'||!GD);k++){if(typeof gdLoad==='function'&&k==0)gdLoad();await new Promise(r=>setTimeout(r,200))}
+  await pdfThumbs();const out={};for(const k in THUMB)if(THUMB[k])out[k]=THUMB[k];
+  const pre=document.createElement('pre');pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:8px monospace;white-space:pre-wrap;word-break:break-all;overflow:auto;margin:0';pre.textContent='THUMBS'+JSON.stringify(out)+'END';document.body.appendChild(pre);document.title='thumbs '+Object.keys(out).length},4000);
