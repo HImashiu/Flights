@@ -759,3 +759,12 @@ if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;t
   const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
   const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}document.title='pixels '+(pg+1)+'/'+pages+' bytes '+all.length+' raw '+raw.length};
   draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},6000);
+// preview only: ?tripdump=1 shows the trip as pixel pages (click for the next)
+if(/[?&]tripdump=1/.test(location.search))setTimeout(async()=>{const raw=new TextEncoder().encode(JSON.stringify(T));const gz=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  const all=new Uint8Array(gz.length+4);new DataView(all.buffer).setUint32(0,gz.length);all.set(gz,4);
+  const C=200,R=100,CS=8,PER=Math.floor(C*R*6/8),pages=Math.ceil(all.length/PER);let pg=0;
+  const cv=document.createElement('canvas');cv.width=C*CS;cv.height=R*CS;cv.style.cssText='position:fixed;left:0;top:0;z-index:100000;width:'+C*CS+'px;height:'+R*CS+'px;image-rendering:pixelated';
+  const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
+  const lab=document.createElement('div');lab.style.cssText='position:fixed;left:0;top:820px;z-index:100001;font:16px monospace;background:#fff';document.body.appendChild(lab);
+  const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}lab.textContent='PAGE '+(pg+1)+' OF '+pages+' bytes '+all.length+' items '+T.items.length};
+  draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},7000);

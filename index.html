@@ -4229,7 +4229,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='65e6d87d5f80';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='eeb5bc1ef43a';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5641,6 +5641,15 @@ if(/[?&]pdfroutes=1/.test(location.search))setTimeout(async()=>{let keep=METRO;t
   const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
   const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}document.title='pixels '+(pg+1)+'/'+pages+' bytes '+all.length+' raw '+raw.length};
   draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},6000);
+// preview only: ?tripdump=1 shows the trip as pixel pages (click for the next)
+if(/[?&]tripdump=1/.test(location.search))setTimeout(async()=>{const raw=new TextEncoder().encode(JSON.stringify(T));const gz=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  const all=new Uint8Array(gz.length+4);new DataView(all.buffer).setUint32(0,gz.length);all.set(gz,4);
+  const C=200,R=100,CS=8,PER=Math.floor(C*R*6/8),pages=Math.ceil(all.length/PER);let pg=0;
+  const cv=document.createElement('canvas');cv.width=C*CS;cv.height=R*CS;cv.style.cssText='position:fixed;left:0;top:0;z-index:100000;width:'+C*CS+'px;height:'+R*CS+'px;image-rendering:pixelated';
+  const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:99999;background:#ff00ff';document.body.appendChild(bg);document.body.appendChild(cv);
+  const lab=document.createElement('div');lab.style.cssText='position:fixed;left:0;top:820px;z-index:100001;font:16px monospace;background:#fff';document.body.appendChild(lab);
+  const draw=()=>{const g=cv.getContext('2d');const b=all.slice(pg*PER,(pg+1)*PER);let bits=[];for(const v of b)for(let i=7;i>=0;i--)bits.push(v>>i&1);for(let c=0;c<C*R;c++){const q=bits.slice(c*6,c*6+6);while(q.length<6)q.push(0);const L=[0,85,170,255];g.fillStyle='rgb('+L[q[0]*2+q[1]]+','+L[q[2]*2+q[3]]+','+L[q[4]*2+q[5]]+')';g.fillRect((c%C)*CS,Math.floor(c/C)*CS,CS,CS)}lab.textContent='PAGE '+(pg+1)+' OF '+pages+' bytes '+all.length+' items '+T.items.length};
+  draw();cv.onclick=()=>{pg=(pg+1)%pages;draw()}},7000);
 
 // ===== itin.js =====
 // ---------- itinerary ----------
