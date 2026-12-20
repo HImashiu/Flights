@@ -163,7 +163,9 @@ function pdfDay(d){const ds=dayRoute(d).map(i=>({...i}));
       let f=H.R.fare,est=false;if(!f){const s=MX&&MX.fares&&MX.fares[N.st[H.R.walkIn.st].net],S=s&&s.single;if(S&&S.min!=null){f={p:Math.round((S.min+(S.max||S.min))/2),cur:s.cur};est=true}}
       if(f){h.fare=f;h.est=est;h.cost=toCOP(f.p,f.cur)}h.wIn=H.R.walkIn.min;h.wOut=H.R.walkOut.min}
     else{const rt=hopRoute(a,b,H.mode==='walk'||inW(k)?'foot':'car');h.pcs.push({t:inW(k)?'paseo':H.mode==='walk'?'walk':'car',ll:rt?rt.pts:[[a.lon,a.lat],[b.lon,b.lat]]});
-      if(rt&&rt.m)h.km=rt.m/1000;
+      if(rt&&rt.m){h.km=rt.m/1000;
+        // a long ride (to an airport or a station out of town) is mostly on highways: timed by the length of the road, not at town speed
+        if(H.mode==='didi'&&!inW(k)&&h.km>12)h.min=Math.round(5+(8/22+(h.km-8)/60)*60)}
       if(H.mode==='didi'&&!inW(k)){const tb=toMin(b.t),r=rides.find(x=>!usedR.has(x)&&x.t!=null&&(tb==null||x.t<=tb)&&x.t>=(toMin(a.t)??-1)-5);
         if(r){usedR.add(r);h.ride=r.i;h.cost=eachCost(r.i)}else{try{const B=hopBoth(H);h.fare={p:B.d.each,cur:H.jp?'JPY':'CNY'};h.est=true;h.cost=toCOP(B.d.each,h.fare.cur)}catch(e){}}}}}
   return {d,ds,NUM,WK,inW,hops,c:cityOnDay(d)}}

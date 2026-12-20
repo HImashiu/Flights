@@ -3782,12 +3782,18 @@ function hopRoute(a,b,mode){const k=mode+':'+a.lon.toFixed(5)+','+a.lat.toFixed(
 let RBUSY=false;
 async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0;
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
-      try{const pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25),box=[Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad];
-        // a long car ride (a station or an airport to town) needs more road tiles than the detailed zoom allows: it uses the next zoom out
-        // when the detailed tiles give no way through (too many tiles, or a gap in the graph), the next zoom out is tried
-        for(const z of w.mode==='foot'?[14,13]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat]);if(r)break}}catch(e){}
+      try{r=await routeLeg(w.a,w.b,w.mode);
+        // no way through in one go: the hop is cut at its middle and each half routed (a long ride to an airport needs fewer tiles per half);
+        // a walk that still finds no way (stairs, levels, covered passages missing from the tiles) tries the streets that cars use
+        if(!r&&km(w.a,w.b)>.04){const m={lon:(w.a.lon+w.b.lon)/2,lat:(w.a.lat+w.b.lat)/2},r1=await routeLeg(w.a,m,w.mode),r2=r1&&await routeLeg(m,w.b,w.mode);
+          if(r1&&r2)r={pts:[...r1.pts.slice(0,-1),...r2.pts.slice(1)],m:r1.m+r2.m}}
+        if(!r&&w.mode==='foot')r=await routeLeg(w.a,w.b,'car')}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
+// one hop on the streets: the most detailed road tiles first; a long car ride (a station or an airport to town) needs more tiles than the
+// detailed zoom allows, and when the tiles give no way through (too many tiles, or a gap in the graph) the next zoom out is tried
+async function routeLeg(a,b,mode){const pad=Math.max(.004,Math.abs(a.lon-b.lon)*.25,Math.abs(a.lat-b.lat)*.25),box=[Math.min(a.lon,b.lon)-pad,Math.min(a.lat,b.lat)-pad,Math.max(a.lon,b.lon)+pad,Math.max(a.lat,b.lat)+pad];
+  for(const z of mode==='foot'?[14,13]:[13,12,11]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat]);if(r)return r}return null}
 let TURL=null;const TILEC=new Map();
 async function roadTiles(x0,y0,x1,y1,z){if(!TURL)TURL=fetch(OFM+'/planet').then(r=>r.json()).then(j=>j.tiles[0]);const url=await TURL;
   const n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=l=>Math.floor(merc(l)*n),X0=tx(x0),X1=tx(x1),Y0=ty(y1),Y1=ty(y0);if((X1-X0+1)*(Y1-Y0+1)>36)return null;
@@ -4229,7 +4235,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='ef896f7041ab';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='3a6aa0fcc1ba';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -5045,7 +5051,9 @@ function pdfDay(d){const ds=dayRoute(d).map(i=>({...i}));
       let f=H.R.fare,est=false;if(!f){const s=MX&&MX.fares&&MX.fares[N.st[H.R.walkIn.st].net],S=s&&s.single;if(S&&S.min!=null){f={p:Math.round((S.min+(S.max||S.min))/2),cur:s.cur};est=true}}
       if(f){h.fare=f;h.est=est;h.cost=toCOP(f.p,f.cur)}h.wIn=H.R.walkIn.min;h.wOut=H.R.walkOut.min}
     else{const rt=hopRoute(a,b,H.mode==='walk'||inW(k)?'foot':'car');h.pcs.push({t:inW(k)?'paseo':H.mode==='walk'?'walk':'car',ll:rt?rt.pts:[[a.lon,a.lat],[b.lon,b.lat]]});
-      if(rt&&rt.m)h.km=rt.m/1000;
+      if(rt&&rt.m){h.km=rt.m/1000;
+        // a long ride (to an airport or a station out of town) is mostly on highways: timed by the length of the road, not at town speed
+        if(H.mode==='didi'&&!inW(k)&&h.km>12)h.min=Math.round(5+(8/22+(h.km-8)/60)*60)}
       if(H.mode==='didi'&&!inW(k)){const tb=toMin(b.t),r=rides.find(x=>!usedR.has(x)&&x.t!=null&&(tb==null||x.t<=tb)&&x.t>=(toMin(a.t)??-1)-5);
         if(r){usedR.add(r);h.ride=r.i;h.cost=eachCost(r.i)}else{try{const B=hopBoth(H);h.fare={p:B.d.each,cur:H.jp?'JPY':'CNY'};h.est=true;h.cost=toCOP(B.d.each,h.fare.cur)}catch(e){}}}}}
   return {d,ds,NUM,WK,inW,hops,c:cityOnDay(d)}}
