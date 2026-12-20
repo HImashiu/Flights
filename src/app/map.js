@@ -404,7 +404,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
       for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far','rail'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
-        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):Math.round(kk/25*60+5);
+        if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):carMinK(kk);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
       const rk=UI.day+':'+ds.map(i=>i.id+(i.go||'')).join(),now=performance.now();if(MAP.rk!==rk){MAP.rk=rk;MAP.rt0=now}
