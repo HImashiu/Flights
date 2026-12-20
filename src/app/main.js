@@ -229,3 +229,10 @@ Object.assign(ACT,{phzoom:t=>{const its=t.dataset.ids.split(',').map(id=>T.items
   // zoom until the closest two are about 70 px apart, as far as the map goes
   let dmin=1;for(let a=0;a<w.length;a++)for(let b=a+1;b<w.length;b++)dmin=Math.min(dmin,Math.hypot(w[a][0]-w[b][0],w[a][1]-w[b][1])||1);
   camTo(clamp(Math.log2(70/(256*dmin)),MAP.z+1,16),cx,cy,520)}});
+
+// test copy only: the day-trip patch over the shared trip (read-only), and ?day=N&at=lat,lon,zoom opens a day and puts the map at a point
+(()=>{const q=new URLSearchParams(location.search),d=+q.get('day'),at=(q.get('at')||'').split(',').map(Number);
+  const apply=()=>fetch('data/daytrip-preview.json?'+Date.now()).then(r=>r.json()).then(P=>{change(()=>{T.gone=T.gone||{};for(const id of P.del||[]){const k=T.items.findIndex(i=>i.id===id);if(k>=0)T.items.splice(k,1);T.gone[id]=P.now}
+    for(const it of P.items){const k=T.items.findIndex(i=>i.id===it.id);if(k>=0)T.items[k]=it;else T.items.push(it)}},{text:'test copy patch'})}).catch(()=>{});
+  setTimeout(apply,1500);setTimeout(apply,6000);
+  if(!d)return;setTimeout(()=>{ACT.goday({dataset:{d:String(d)}});if(at.length===3)setTimeout(()=>{const [x,y]=wxy(at[1],at[0]);camTo(at[2],x,y,0)},2500)},7000)})();
