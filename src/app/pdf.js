@@ -864,9 +864,38 @@ function pdfChapters(pn){const cs=T.cities.filter(c=>!c.travel&&!c.open),st=city
     const its=days.flatMap(d=>pdfMoments(pdfDay(d),pdfDay(d).ds.map((x,k)=>k))).filter(m=>m.ty==='stop'&&m.i.city===c.id&&m.i.kind!=='food').sort((a,b)=>pdfMomDur(b)-pdfMomDur(a)).slice(0,3).map(m=>pdfName(m.wk?m.wk.title:m.i.title));
     return `<div class="ych" style="left:${r[0].toFixed(2)}mm;top:${r[1].toFixed(2)}mm;width:${w.toFixed(2)}mm;height:${h.toFixed(2)}mm;--cc:${c.color}">${pdfPhoto(pdfCityPhoto(c),'ychph','',pdfCityPics(c)[1]).replace('class="ph ychph"',`class="ph ychph" style="height:${(h-15).toFixed(2)}mm;`+'"').replace('" style="background','; background')}
       <i class="ychno">${pdf2(j+1)}</i><div class="ychc"><b>${pdfEsc(c.name.replace(' · ',' & '))}</b><small>${pdfEsc(pdfSpan(s,s+c.nights))} · ${c.nights} noche${c.nights===1?'':'s'}${stay?' · '+pdfEsc(pdfShortStay(stay)):''}</small><span>${its.length?pdfEsc(its.join(' · ')):'Tiempo libre'}</span></div></div>`}).join('');
-  const head=`<header class="yhd" style="left:${HB[0]}mm;top:${HB[1]}mm;width:${HB[2]-HB[0]}mm"><div class="kick">${n} capítulos · ${tripDays()} días</div><h2>El viaje en ${n} capítulos</h2><p class="ydek">${pdfEsc(cs.map(pdfShort).join(', luego ').replace(/, luego ([^,]*)$/,' y por últimly $1'))}.</p></header>`;
+  const head=`<header class="yhd" style="left:${HB[0]}mm;top:${HB[1]}mm;width:${HB[2]-HB[0]}mm"><div class="kick">${n} capítulos · ${tripDays()} días</div><h2>El viaje en ${n} capítulos</h2><p class="ydek">${pdfEsc(cs.map(pdfShort).join(', luego ').replace(/, luego ([^,]*)$/,' y por último $1'))}.</p></header>`;
   return `<section class="pg ystory"><svg class="ysv" viewBox="0 0 297 210">${svg}${lead}${pinH}</svg>${head}${body}${pills}${pdfFoot(pn,'Los capítulos')}</section>`}
 
+// ---------- the chapters page, three test layouts in the style of the city openings ----------
+function pdfChapData(){const cs=T.cities.filter(c=>!c.travel&&!c.open),st=cityStarts();
+  return cs.map((c,j)=>{const s=st[c.id],days=Array.from({length:c.nights},(_,k)=>s+k),stay=pdfStayOf(c);
+    const its=days.flatMap(d=>pdfMoments(pdfDay(d),pdfDay(d).ds.map((x,k)=>k))).filter(m=>m.ty==='stop'&&m.i.city===c.id&&m.i.kind!=='food').sort((a,b)=>pdfMomDur(b)-pdfMomDur(a)).map(m=>pdfName(m.wk?m.wk.title:m.i.title).replace(/\s*[(（].*?[)）]/g,'').trim()).filter((x,k,a)=>x&&a.indexOf(x)===k);
+    let leg=null;if(j){const d=s,mv=dayMoves(d).concat(dayMoves(d-1)).find(m=>m.city===c.id)||dayMoves(d)[0]||dayMoves(d-1).slice(-1)[0];if(mv)leg={fl:mv.kind==='flight',t:mv.dur?durTxt(mv.dur):''}}
+    return {c,j,s,e:s+c.nights,stay,its,leg,name:String(c.name).replace(' · ',' y '),photo:pdfCityPhoto(c),alt:pdfCityPics(c)[1],col:c.color}})}
+// as many whole names as fit in a number of characters, never cut
+const pdfFitList=(its,max,sep)=>{sep=sep||' · ';const out=[];let n=0;for(const x of its){const add=(out.length?sep.length:0)+x.length;if(n+add>max)continue;out.push(x);n+=add;if(out.length>=3)break}return out.join(sep)};
+const pdfChapHead=(cs,cls)=>`<header class="chh${cls?' '+cls:''}"><div class="kick">${cs.length} capítulos · ${tripDays()} días</div><h2>El viaje en ${cs.length} capítulos</h2><p>${pdfEsc(cs.map(x=>x.name).join(', ').replace(/, ([^,]*)$/,' y $1'))}.</p></header>`;
+const pdfLegTxt=l=>l?`${ic(l.fl?'plane':'train',7,2.6)}<span>${l.fl?'Vuelo':'Tren'}${l.t?' · '+pdfEsc(l.t):''}</span>`:'';
+// A: nine colour strips side by side, photo above, the city's colour below, the trip read left to right
+function pdfChaptersA(pn){const cs=pdfChapData(),n=cs.length,x0=11,x1=286,g=1.6,w=(x1-x0-g*(n-1))/n,y0=56,y1=196,ph=70;
+  const strips=cs.map((x,j)=>{const L=x0+j*(w+g);return `<div class="chs" style="left:${L.toFixed(2)}mm;top:${y0}mm;width:${w.toFixed(2)}mm;height:${y1-y0}mm;--cc:${x.col}">
+    ${pdfPhoto(x.photo,'chsph','',x.alt).replace('class="ph chsph"',`class="ph chsph" style="height:${ph}mm;`+'"').replace('" style="background','; background')}
+    <div class="chsb"><i>${pdf2(j+1)}</i><b>${pdfEsc(x.name)}</b><small>${pdfEsc(pdfSpan(x.s,x.e))}</small><small>${x.c.nights} noche${x.c.nights===1?'':'s'}</small><ul>${pdfFitList(x.its,60,'|').split('|').filter(Boolean).map(t=>`<li>${pdfEsc(t)}</li>`).join('')}</ul></div></div>`}).join('');
+  const legs=cs.slice(1).map((x,k)=>{const L=x0+(k+1)*(w+g)-g/2;return x.leg?`<span class="chleg" style="left:${L.toFixed(2)}mm;top:${y0+ph}mm">${ic(x.leg.fl?'plane':'train',7,2.6)}</span>`:''}).join('');
+  return `<section class="pg chA">${pdfChapHead(cs)}${strips}${legs}${pdfFoot(pn,'Los capítulos')}</section>`}
+// B: a table of contents: a block in ink with the title, then one row per chapter with its photo, dates and what it holds
+function pdfChaptersB(pn){const cs=pdfChapData(),n=cs.length,y0=12,y1=196,rh=(y1-y0)/n;
+  const rows=cs.map((x,j)=>`<div class="chr" style="top:${(y0+j*rh).toFixed(2)}mm;height:${(rh-1.4).toFixed(2)}mm;--cc:${x.col}">
+    <i>${pdf2(j+1)}</i>${pdfPhoto(x.photo,'chrph','',x.alt)}<div class="chrt"><b>${pdfEsc(x.name)}</b><small>${pdfEsc(pdfSpan(x.s,x.e))} · ${x.c.nights} noche${x.c.nights===1?'':'s'}${x.stay?' · '+pdfEsc(pdfShortStay(x.stay)):''}</small><span>${pdfEsc(pdfFitList(x.its,70))}</span></div>
+    <em class="chrl">${x.leg?pdfLegTxt(x.leg):'Desde Bogotá'}</em><span class="chrd">Días ${pdf2(x.s)}${x.c.nights>1?'–'+pdf2(x.e-1):''}</span></div>`).join('');
+  return `<section class="pg chB"><div class="chbk">${pdfChapHead(cs,'inv')}<div class="chst"><span><b>${tripDays()}</b>días</span><span><b>${n}</b>ciudades</span><span><b>2</b>países</span></div></div><div class="chrs">${rows}</div>${pdfFoot(pn,'Los capítulos')}</section>`}
+// C: a grid of nine equal tiles, each a photo with its colour band, how you arrive and what it holds
+function pdfChaptersC(pn){const cs=pdfChapData(),cols=3,x0=104,x1=286,y0=12,y1=196,g=2.2,w=(x1-x0-g*(cols-1))/cols,rows=Math.ceil(cs.length/cols),h=(y1-y0-g*(rows-1))/rows;
+  const tiles=cs.map((x,j)=>{const cx=x0+(j%cols)*(w+g),cy=y0+Math.floor(j/cols)*(h+g);return `<div class="cht" style="left:${cx.toFixed(2)}mm;top:${cy.toFixed(2)}mm;width:${w.toFixed(2)}mm;height:${h.toFixed(2)}mm;--cc:${x.col}">
+    ${pdfPhoto(x.photo,'chtph','',x.alt)}<div class="chtb"><i>${pdf2(j+1)}</i><div><b>${pdfEsc(x.name)}</b><small>${pdfEsc(pdfSpan(x.s,x.e))} · ${x.c.nights} noche${x.c.nights===1?'':'s'}</small></div></div>
+    ${x.leg?`<em class="chtl">${pdfLegTxt(x.leg)}</em>`:''}<span class="chti">${pdfEsc(pdfFitList(x.its,46))}</span></div>`}).join('');
+  return `<section class="pg chC">${pdfChapHead(cs)}<div class="chcl">${cs.map((x,j)=>`<span style="--cc:${x.col}"><i>${pdf2(j+1)}</i>${pdfEsc(x.name)}<small>${pdfEsc(pdfSpan(x.s,x.e))}</small></span>`).join('')}</div>${tiles}${pdfFoot(pn,'Los capítulos')}</section>`}
 // ---------- a week: its days as photos along the way, each with what it is about ----------
 function pdfWeekStory(days,wn,pn){const n=days.length,flip=wn%2===0,HB=flip?[176,10,286,58]:[11,10,121,58];
   const pins=pdfPins(n,{x0:26,x1:271,yc:122,amp:12,ph:wn*1.3,s0:1});
@@ -995,7 +1024,7 @@ function pdfDayStoryPages(d,pn){const M=pdfDay(d),c=M.c,col=c?c.color:'#151515',
   return pages}
 
 // the whole document: cover, the route, the cities, the weeks, then city by city its opening page and its days
-function itinPdfHTML(o){o=o||{};const n=tripDays(),pages=[pdfCover(),pdfRoute(2),pdfChapters(3)];let pn=3;
+function itinPdfHTML(o){o=o||{};const n=tripDays(),pages=[pdfCover(),pdfRoute(2),...(window.PDF_CHVAR?[pdfChaptersA(3),pdfChaptersB(3),pdfChaptersC(3)]:[pdfChapters(3)])];let pn=3;
   if(o.weeks!==false)for(let s=1,w=1;s<=n;s+=7,w++){const P=pdfWeek(Array.from({length:Math.min(7,n-s+1)},(_,k)=>s+k),w,pn+1);pages.push(...P);pn+=P.length}
   if(o.days!==false){const done=new Set();
     for(let d=1;d<=n;d++){const c=cityOnDay(d);
@@ -1158,6 +1187,27 @@ figure{margin:0}
 .ypill b{font-weight:600;color:#33333a}.ypill em{font-style:normal;font-weight:700;color:#1E1E24;margin-left:.4mm}.yic{display:flex}
 .yln{font-style:normal;font-size:5.2pt;font-weight:800;padding:.2mm .9mm;border-radius:.9mm}
 /* chapters */
+.chh{position:absolute;left:11mm;top:11mm;width:190mm}.chh .kick{font-size:6pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#888}
+.chh h2{font-size:30pt;line-height:1;letter-spacing:-.035em;margin:1.6mm 0 0}.chh p{font-family:"Instrument Serif",Georgia,serif;font-size:11pt;line-height:1.25;color:#444;margin:2mm 0 0;max-width:180mm}
+.chs{position:absolute;border-radius:2.6mm;overflow:hidden;background:var(--cc);color:#fff}.chsph{width:100%;display:block}
+.chsb{padding:2.6mm 2.2mm;position:relative}.chsb i{display:block;font-style:normal;font-family:"Inter Tight",Inter,sans-serif;font-weight:200;font-size:26pt;line-height:.9;opacity:.45;letter-spacing:-.04em}
+.chsb b{display:block;font-size:9.4pt;font-weight:800;line-height:1.05;margin-top:2mm;letter-spacing:-.01em}.chsb small{display:block;font-size:6pt;opacity:.85;margin-top:.8mm}
+.chsb ul{list-style:none;margin:3mm 0 0;padding:0;border-top:.25mm solid rgba(255,255,255,.4)}.chsb li{font-family:"Instrument Serif",Georgia,serif;font-size:7.6pt;line-height:1.15;padding:1.3mm 0;border-bottom:.25mm solid rgba(255,255,255,.25)}
+.chleg{position:absolute;z-index:3;width:6.4mm;height:6.4mm;margin:-3.2mm 0 0 -3.2mm;border-radius:50%;background:#fff;color:#1E1E24;display:flex;align-items:center;justify-content:center;box-shadow:0 .4mm 1.6mm rgba(0,0,0,.25)}
+.chbk{position:absolute;left:0;top:0;bottom:0;width:96mm;background:#1E1E24;color:#fff}.chh.inv{width:76mm;left:10mm;top:14mm}.chh.inv .kick{color:rgba(255,255,255,.6)}.chh.inv h2{font-size:34pt}.chh.inv p{color:rgba(255,255,255,.8);font-size:11pt}
+.chst{position:absolute;left:10mm;bottom:20mm;display:flex;gap:7mm}.chst span{font-size:6.4pt;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}.chst b{display:block;font-size:24pt;font-weight:800;color:#fff;letter-spacing:-.03em}
+.chrs{position:absolute;left:104mm;right:11mm;top:0;bottom:0}.chr{position:absolute;left:0;right:0;display:flex;align-items:center;gap:3mm;border-bottom:.25mm solid #E6E2DA}
+.chr>i{flex:none;width:11mm;font-style:normal;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:17pt;color:var(--cc);letter-spacing:-.04em}
+.chrph{flex:none;width:27mm;height:calc(100% - 2.6mm);border-radius:1.8mm}.chrt{flex:1;min-width:0}.chrt b{display:block;font-size:10pt;font-weight:800;color:var(--cc);letter-spacing:-.01em}
+.chrt small{display:block;font-size:6pt;color:#777;margin-top:.4mm}.chrt span{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:8pt;color:#333;margin-top:.6mm}
+.chrl{flex:none;width:28mm;font-style:normal;font-size:6pt;color:#666;display:flex;align-items:center;gap:1mm}.chrd{flex:none;width:17mm;text-align:right;font-size:6pt;font-weight:700;color:#999;letter-spacing:.06em}
+.chcl{position:absolute;left:11mm;top:96mm;width:84mm;display:flex;flex-direction:column;gap:2.6mm}.chcl span{display:flex;align-items:baseline;gap:2mm;font-size:8pt;font-weight:700;color:#1E1E24}
+.chcl i{font-style:normal;color:var(--cc);font-weight:800;width:6mm}.chcl small{margin-left:auto;font-size:6pt;color:#999;font-weight:500}.chC .chh{width:84mm}.chC .chh h2{font-size:28pt}.chC .chh p{font-size:10pt}
+.cht{position:absolute;border-radius:2.6mm;overflow:hidden;background:var(--cc)}.chtph{position:absolute;inset:0 0 13mm 0}
+.chtb{position:absolute;left:0;right:0;bottom:0;height:13mm;background:var(--cc);color:#fff;display:flex;align-items:center;gap:2mm;padding:0 2.4mm}
+.chtb i{font-style:normal;font-family:"Inter Tight",Inter,sans-serif;font-weight:200;font-size:18pt;opacity:.55;letter-spacing:-.04em}.chtb b{display:block;font-size:9pt;font-weight:800;line-height:1.05}.chtb small{display:block;font-size:5.8pt;opacity:.85;margin-top:.5mm}
+.chtl{position:absolute;left:2mm;top:2mm;font-style:normal;background:rgba(255,255,255,.94);color:#1E1E24;border-radius:3mm;padding:.6mm 1.8mm .6mm 1.2mm;font-size:5.8pt;font-weight:700;display:flex;align-items:center;gap:1mm}
+.chti{position:absolute;left:0;right:0;bottom:13mm;padding:6mm 2.4mm 1.6mm;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));color:#fff;font-family:"Instrument Serif",Georgia,serif;font-size:7.6pt;line-height:1.15}
 .ych{position:absolute;z-index:2;background:#fff;border-radius:2.6mm;overflow:hidden;box-shadow:0 .6mm 3mm rgba(20,18,12,.18)}
 .ychph{width:100%}.ychno{position:absolute;left:2mm;top:1.6mm;font-style:normal;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:18pt;color:#fff;letter-spacing:-.04em;text-shadow:0 .4mm 2mm rgba(0,0,0,.35)}
 .ychc{padding:1.4mm 2.2mm;line-height:1.15}.ychc b{display:block;font-size:8.4pt;font-weight:800;color:var(--cc);letter-spacing:-.01em}.ychc small{display:block;font-size:5.6pt;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
