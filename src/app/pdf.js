@@ -129,8 +129,11 @@ function pdfClean(Q,tol){if(!Q||Q.length<3)return Q;tol=tol||3.2;let P=[Q[0]];fo
       if(!lu||!lw)continue;const cs=(u[0]*w[0]+u[1]*w[1])/(lu*lw);if(cs<-.35&&Math.min(lu,lw)<(tol>4?70:40)){P.splice(i,1);i--;ch=true}}if(!ch)break}
   const dp=(A)=>{if(A.length<3)return A;const a=A[0],b=A[A.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let mi=0,md=0;
     for(let i=1;i<A.length-1;i++){const d=Math.abs((A[i][0]-a[0])*dy-(A[i][1]-a[1])*dx)/L;if(d>md){md=d;mi=i}}return md>tol?dp(A.slice(0,mi+1)).slice(0,-1).concat(dp(A.slice(mi))):[a,b]};
-  P=dp(P);for(let it=0;it<2;it++){if(P.length<3)break;const R=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(i>0)R.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25]);if(i<P.length-2)R.push([a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}R.push(P[P.length-1]);P=R}
-  return P}
+  P=dp(P);return pdfRound(P,6)}
+// each corner rounded off over a few pixels only, so a line that turns at a crossing stays on the street and never cuts the block
+function pdfRound(P,r){if(!P||P.length<3)return P;const R=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);if(!l1||!l2){R.push(b);continue}
+    const t1=Math.min(r,l1*.45)/l1,t2=Math.min(r,l2*.45)/l2,p1=[b[0]-(b[0]-a[0])*t1,b[1]-(b[1]-a[1])*t1],p2=[b[0]+(c[0]-b[0])*t2,b[1]+(c[1]-b[1])*t2];
+    for(let j=0;j<=4;j++){const t=j/4,u=1-t;R.push([u*u*p1[0]+2*u*t*b[0]+t*t*p2[0],u*u*p1[1]+2*u*t*b[1]+t*t*p2[1]])}}R.push(P[P.length-1]);return R}
 function pdfBaseImg(v){const u=PDFM.url.get(v.key);if(!u)PDFM.want.set(v.key,{lon:v.lon,lat:v.lat,z:v.z,W:v.W,H:v.H,wrap:!!v.wrap});
   return u?`<img class="mb" src="${pdfEsc(u)}" alt="">`:'<div class="mb mb0"></div>'}
 function pdfFrame(v,svg,html,cls,style){return `<div class="mf ${cls||''}" style="width:${(v.W*PX).toFixed(2)}mm;height:${(v.H*PX).toFixed(2)}mm;${style||''}">${pdfBaseImg(v)}<svg class="mo" viewBox="0 0 ${v.W} ${v.H}" preserveAspectRatio="none">${svg}</svg>${html||''}<span class="attr">© OpenStreetMap · OpenFreeMap</span></div>`}
@@ -145,7 +148,7 @@ function pdfAlong(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-
 const pdfLen=Q=>{let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);return L};
 // the live map's ways of drawing a route (map.js, the day layer): a ride on a white edge with a soft shadow, a walk as ringed dots,
 // a taxi as a band in the day's colour, a leg inside a walk as a soft green trail, a train or flight as its board line with its vehicle
-const PRC='stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const PRC='stroke-linecap="round" stroke-linejoin="round" fill="none"',CARC='#4B5260';
 const pdfRide=(d,col)=>`<path d="${d}" stroke="#1E1E24" stroke-opacity=".16" stroke-width="13" ${PRC} transform="translate(0 1.5)"/><path d="${d}" stroke="#fff" stroke-width="10" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="6" ${PRC}/>`;
 const pdfDots=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="10" stroke-dasharray="0 10" ${PRC}/><path d="${d}" stroke="${col||'#3F4B5B'}" stroke-width="6.2" stroke-dasharray="0 10" ${PRC}/>`;
 const pdfArc=(Q,col)=>{const [a,b]=[Q[0],Q[Q.length-1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],k=.14,d=`M${pdfF(a[0])} ${pdfF(a[1])}Q${pdfF(mx-dy*k)} ${pdfF(my+dx*k)} ${pdfF(b[0])} ${pdfF(b[1])}`;return `<path d="${d}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="2.6" stroke-dasharray="7 5" fill="none" stroke-linecap="round"/>`};
@@ -236,18 +239,18 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
   // the story map draws every leg clean: a metro line follows its track, a car ride is one smooth curve, a short walk one straight stroke
   const cleanPc=(pc,PJ)=>{const Q=pc.ll.map(q=>PJ(q[0],q[1]));if(Q.length<2)return null;const L=pdfLen(Q),a=Q[0],b=Q[Q.length-1],ch=Math.hypot(b[0]-a[0],b[1]-a[1]);
     if(pc.t==='ride')return pdfClean(Q,2.2);
-    if(pc.t==='car'){if(ch<6)return null;const nx=-(b[1]-a[1])/ch,ny=(b[0]-a[0])/ch,bend=Math.min(56,ch*.12),c=[(a[0]+b[0])/2+nx*bend,(a[1]+b[1])/2+ny*bend],R=[];
-      for(let i=0;i<=28;i++){const t=i/28,u=1-t;R.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}return R}
-    if(pc.t==='walk'){if(L<18)return null;if(ch<70||ch/L>.6)return [a,b];return pdfClean(Q,12)}
-    if(pc.t==='paseo'){if(L<18)return null;return pdfClean(Q,8)}
+    if(pc.t==='car'){if(ch<6)return null;return pdfClean(Q,3)}
+    if(pc.t==='walk'||pc.t==='paseo'){if(L<18)return null;return pdfClean(Q,2.6)}
     return Q};
   const nearQ=(Q,R,th)=>{let hit=0,n=0;for(let j=0;j<Q.length;j+=Math.max(1,Math.floor(Q.length/30))){n++;const p=Q[j];for(let r=1;r<R.length;r++){const a=R[r-1],b=R[r],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2));if(Math.hypot(a[0]+dx*t-p[0],a[1]+dy*t-p[1])<th){hit++;break}}}return n?hit/n:0};
   const tone=(c,f)=>{const h=String(c||'#888').replace('#',''),n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);let r=n>>16&255,g=n>>8&255,b=n&255;const lum=(.299*r+.587*g+.114*b)/255,ff=lum>.55?-f:f*1.15;
     const m=x=>Math.round(ff<0?x*(1+ff):x+(255-x)*ff);return `rgb(${m(r)},${m(g)},${m(b)})`};
   // one leg drawn: its line (white edge, colour band) and a plain row of chevrons as wide as the band, spaced by their own length
   const rendPc=(Q,t,lc,sc)=>{if(!Q||Q.length<2)return '';const d=pdfDs(Q);let out='';
-    const Hh=(t==='ride'?9.4:t==='walk'?6.6:t==='paseo'?7:4.4)*sc,Wd=Hh+(t==='ride'?3:t==='car'?3.6:1.8)*sc,cc=t==='walk'?'#56606E':t==='paseo'?'#16A34A':lc;
+    const Hh=(t==='ride'?9.4:t==='walk'||t==='paseo'?6.6:7.4)*sc,Wd=Hh+(t==='ride'?3:t==='car'?3.4:2.4)*sc,cc=t==='walk'||t==='paseo'?col:t==='car'?CARC:lc;
     if(t==='board')return pdfBoard(Q,'train',7,true);
+    // on foot: a row of round dots in the day's colour, as the app draws a walk, so it never reads as a metro line
+    if(t==='walk'||t==='paseo'){const g=(11*sc).toFixed(1);return `<path d="${d}" stroke="#fff" stroke-width="${pdfF(9.6*sc)}" stroke-dasharray="0 ${g}" ${PRC}/><path class="rt" d="${d}" stroke="${col}" stroke-width="${pdfF(6.4*sc)}" stroke-dasharray="0 ${g}" ${PRC}/>`}
     if(t==='ride')out+=`<path d="${d}" stroke="#1E1E24" stroke-opacity=".14" stroke-width="${pdfF(Wd+.6*sc)}" ${PRC} transform="translate(0 ${pdfF(1.4*sc)})"/>`;
     out+=`<path d="${d}" stroke="#fff" stroke-width="${pdfF(Wd)}" ${PRC}/><path class="rt" d="${d}" stroke="${cc}" stroke-width="${pdfF(Hh)}" ${PRC}/>`;
     const L=pdfLen(Q),ln=Hh,th=ln*.46,pitch=ln*2,ink=tone(cc,.2);if(L<pitch*1.5)return out;
@@ -269,7 +272,7 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
   let hx=-1;for(const {k:hk2,h} of HS){hx++;
     // a short hop between two stops close together is one straight stroke on foot; two stops almost on top of each other need no line at all
     let shortH=null;if(o.story&&!['metro','move','far'].includes(h.mode)&&S.has(hk2-1)&&!h.pcs.some((q,pi)=>TRIM.has(hx+':'+pi))&&ds[hk2-1].lat!=null&&ds[hk2].lat!=null){const a=P(hk2-1),b=P(hk2),dd=Math.hypot(a[0]-b[0],a[1]-b[1]);
-      if(dd<22)continue;if((h.km||0)<.4||(h.mode==='walk'&&dd<90)){shortH=1;const t=h.pcs.length&&h.pcs.every(q=>q.t==='paseo')?'paseo':'walk',ll=[[+ds[hk2-1].lon,+ds[hk2-1].lat],[+ds[hk2].lon,+ds[hk2].lat]];SP.push({hk:hk2,t,ll,Q:[a,b],col:'#56606E',short:1})}}
+      if(dd<22)continue;if(h.pcs.every(q=>!q.ll||q.ll.length<=2)){shortH=1;const t=h.pcs.length&&h.pcs.every(q=>q.t==='paseo')?'paseo':'walk',ll=[[+ds[hk2-1].lon,+ds[hk2-1].lat],[+ds[hk2].lon,+ds[hk2].lat]];SP.push({hk:hk2,t,ll,Q:[a,b],col:'#56606E',short:1})}}
     const a0=numAt(hk2-1),b0=nextNum(hk2),dir=a0!=null&&b0!=null?`${a0==='H'?'Hotel':a0} → ${b0==='H'?'Hotel':b0}`:'';const tag=dir?`<em class="rbn">${dir}</em>`:'';
     h.pcs.forEach((pc0,pi)=>{const tk=hx+':'+pi;if(TRIM.has(tk)&&(!TRIM.get(tk)||TRIM.get(tk).length<2))return;const pc=TRIM.has(tk)?Object.assign({},pc0,{ll:TRIM.get(tk)}):pc0;if(o.story){if(shortH)return;const Q=cleanPc(pc,v.P);if(Q)SP.push({hk:hk2,t:['ride','walk','paseo','car'].includes(pc.t)?pc.t:'board',ll:pc.ll,Q,col:pc.t==='ride'?pc.col:col,pc});return}const off=LANE.get(hx+':'+pi)||0,Q0=o.story?pdfClean(pc.ll.map(q=>v.P(q[0],q[1])),pc.t==='ride'?2.2:pc.t==='car'?4:6):pc.ll.map(q=>v.P(q[0],q[1])),Q=laneQ(Q0,off),d=o.story?pdfDs(Q):pdfD(v,pc.ll);
       if(o.story)CHEV.push({Q,t:pc.t,col:pc.t==='ride'?pc.col:pc.t==='walk'?'#3F4B5B':pc.t==='paseo'?'#16A34A':pc.t==='car'?col:'#fff'});
@@ -316,9 +319,9 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
     // the zoom box: its own base, the group's ways and pins
     let zs='',zt='';if(o.story){for(const x of gh)for(const p of SP)if(p.hk===x.k&&p.ok)zs+=rendPc(cleanPc({t:p.t,ll:p.ll},zv.P),p.t,p.col,.8);
       const zst=[];for(const x of gh)for(const p of SP)if(p.hk===x.k&&p.ok&&p.t==='ride')for(const q of [p.ll[0],p.ll[p.ll.length-1]]){const [qx,qy]=zv.P(q[0],q[1]);if(zst.some(z=>Math.hypot(z[0]-qx,z[1]-qy)<12))continue;zst.push([qx,qy]);zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="4.6" fill="#fff" stroke="${p.col}" stroke-width="2.4"/>`}}
-    else for(const x of gh)for(const pc of x.h.pcs){const d=o.story?pdfDs(pdfClean(pc.ll.map(q=>zv.P(q[0],q[1])),pc.t==='ride'?2.2:3)):pdfD(zv,pc.ll);zs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>zv.P(q[0],q[1])),col):pdfBand(d,col)):''}
+    else for(const x of gh)for(const pc of x.h.pcs){if(o.story){zs+=rendPc(pdfClean(pc.ll.map(q=>zv.P(q[0],q[1])),pc.t==='ride'?2.2:2.6),['ride','walk','paseo','car'].includes(pc.t)?pc.t:'board',pc.t==='ride'?pc.col:col,.8);continue}const d=pdfD(zv,pc.ll);zs+=pc.t==='ride'?pdfRide(d,pc.col):pc.t==='walk'?pdfDots(d):pc.t==='paseo'?pdfTrail(d):pc.t==='car'?(pc.ll.length<=2?pdfArc(pc.ll.map(q=>zv.P(q[0],q[1])),col):pdfBand(d,col)):''}
     if(!o.story)for(const x of gh)for(const pc of x.h.pcs)if(pc.t==='ride')for(const q of [pc.ll[0],pc.ll[pc.ll.length-1]]){const [qx,qy]=zv.P(q[0],q[1]);zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="5.5" fill="#fff" stroke="${pc.col}" stroke-width="2.6"/>`}
-    for(const k of ks){const [qx,qy]=zv.P(+ds[k].lon,+ds[k].lat);if(inW(k)&&!NUM[k]){zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="4.5" fill="#fff" stroke="#15803D" stroke-width="2.4"/>`;continue}zt+=`<span class="tear sm" style="${pdfAt(qx,qy)};--pc:${col}"><i>${NUM[k]}</i></span>`}
+    for(const k of ks){const [qx,qy]=zv.P(+ds[k].lon,+ds[k].lat);if(inW(k)&&!NUM[k]){zs+=`<circle cx="${pdfF(qx)}" cy="${pdfF(qy)}" r="4.5" fill="#fff" stroke="${tone(col,.25)}" stroke-width="2.4"/>`;continue}zt+=`<span class="tear sm" style="${pdfAt(qx,qy)};--pc:${col}"><i>${NUM[k]}</i></span>`}
     const zm=Math.round(2**(zv.z-v.z));
     zoomH+=`<div class="zoomw${o.story?' zs':''}" style="${pdfAt(r[0],r[1])};--zc:${col}">${pdfFrame(zv,`<rect width="${ZW}" height="${ZH}" fill="#fff" fill-opacity=".25"/>`+zs,zt+`<span class="zx">×${zm}</span>`,'zoomf')}</div>`;
     if(o.story){// a rounded frame in the day's colour on the map, and a light wedge from it to the box, along the outside of both
@@ -402,10 +405,10 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
       const op=ops.find(r=>B.free(r,6,false))||(o.story?ringF(ops,6):ops.find(r=>B.free(r,6,true)))||ops.find(r=>B.in(r,8))||ops[0];B.add(op);
       top+=`<span class="hedge" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm"><i class="hei" style="background:${KIND.stay.fg}">${ic('bed',9,2.6)}</i><span style="color:${KIND.stay.fg}">${pdfEsc(pre+hn)}</span></span>`;return [(op[0]+op[2])/2,op[1]+6]};
     if(nk.length&&noS&&!sP)sP=tag(nk[0],'');if(nk.length&&noE&&!eP){const a=P(nk[0]),b=P(nk[nk.length-1]);eP=sP&&noS&&Math.hypot(a[0]-b[0],a[1]-b[1])<260?sP:tag(nk[nk.length-1],'')}}
-  for(const k of seg){const i=ds[k],[x,y]=P(k);
+  const WR=[];for(const k of seg){const i=ds[k],[x,y]=P(k);
     if(i.mv){const fl=i.mv.kind==='flight';svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="13" fill="${fl?FLIGHTC:TRAINC}" stroke="#fff" stroke-width="3"/><g transform="translate(-7 -7)" color="#fff">${ic(fl?'plane':'train',14,2.4)}</g></g>`;continue}
     if(i.hm){svg+=`<g transform="translate(${pdfF(x)} ${pdfF(y)})"><circle r="15" fill="${KIND.stay.fg}" stroke="#fff" stroke-width="3"/><g transform="translate(-8 -8)" color="#fff">${ic(KIND.stay.icon,16,2.4)}</g></g>`;continue}
-    if(inW(k)){if(o.story&&(zooms.some(z=>z.ks.has(k))||keys.some(q=>{const a=P(q);return Math.hypot(a[0]-x,a[1]-y)<20})))continue;svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="5" fill="#fff" stroke="#15803D" stroke-width="2.6"/>`;continue}
+    if(inW(k)){if(o.story&&(zooms.some(z=>z.ks.has(k))||keys.some(q=>{const a=P(q);return Math.hypot(a[0]-x,a[1]-y)<36})||WR.some(q=>Math.hypot(q[0]-x,q[1]-y)<16)))continue;WR.push([x,y]);svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="5" fill="#fff" stroke="${tone(col,.25)}" stroke-width="2.6"/>`;continue}
     if(inZ[k]!=null){svg+=`<circle cx="${pdfF(x)}" cy="${pdfF(y)}" r="4.6" fill="${col}" stroke="#fff" stroke-width="1.8"/>`;continue}
     const nk=seg.filter(q=>NUM[q]&&!ds[q].mv&&!ds[q].hm&&!inW(q)),fl=o.story&&nk.length>=1?(k===nk[0]&&!sP?(o.first===false?(seg.slice(0,seg.indexOf(k)).some(q=>ds[q].hm)?'':(RET.push([P(k),'Viene del otro mapa']),'')):' start'):k===nk[nk.length-1]&&!eP&&(nk.length>1||sP)?(o.last===false?(seg.slice(seg.indexOf(k)+1).some(q=>ds[q].hm)?'':(RET.push([P(k),'Sigue en el otro mapa']),'')):' end'):''):'';tears.push(`<span class="tear${fl}" style="${pdfAt(x,y)};--pc:${col}"><i>${NUM[k]}</i></span>`)}
   // the trips to and from what lies off the map (the hotel, a station, an airport): a label where the way comes in, or leaves
@@ -437,13 +440,18 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};const {ds,NUM,inW,hops}
         if(B.free(r,6,hard)){put=[mx,my,r];break}}if(put)break;if(put)break}
     if(put){B.add(put[2]);top+=`<span class="rbad" style="${pdfAt(put[0],put[1])}">${b.h}</span>`}}
   // the walk's landmarks by name, small, beside their points
-  for(const k of seg){if(!inW(k))continue;const i=ds[k],[x,y]=P(k);if(o.story&&(zooms.some(z=>z.ks.has(k))||keys.some(q=>{const a=P(q);return Math.hypot(a[0]-x,a[1]-y)<20})))continue;const nm=String(i.title||'').replace(/\s+[\(（][^)）]*[\)）]/g,'').slice(0,40),w=nm.length*6.1+14;
-    const ops=[[x+8,y-8,x+8+w,y+8],[x-8-w,y-8,x-8,y+8],[x-w/2,y+8,x+w/2,y+24],[x-w/2,y-24,x+w/2,y-8]],op=ops.find(r=>B.free(r,6,false))||(o.story?ringF(ops,6):ops.find(r=>B.free(r,6,true)));if(op){B.add(op);top+=`<span class="wkl" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${pdfEsc(nm)}</span>`}}
+  for(const k of seg){if(!inW(k))continue;const i=ds[k],[x,y]=P(k);if(o.story&&(zooms.some(z=>z.ks.has(k))||!WR.some(q=>q[0]===x&&q[1]===y)))continue;const nm=String(i.title||'').replace(/\s+[\(（][^)）]*[\)）]/g,'').slice(0,40),w=nm.length*6.1+14;
+    const ops=[[x+8,y-8,x+8+w,y+8],[x-8-w,y-8,x-8,y+8],[x-w/2,y+8,x+w/2,y+24],[x-w/2,y-24,x+w/2,y-8]],op=ops.find(r=>B.free(r,6,false))||(o.story?ringF(ops,6,24):ops.find(r=>B.free(r,6,true)));if(op){B.add(op);top+=`<span class="wkl" style="${pdfAt(op[0],op[1])};width:${(w*PX).toFixed(2)}mm">${pdfEsc(nm)}</span>`}}
   const cardH=cards.map((cd,j)=>{const cpl=Math.floor((cd.cw*PX-2.4)/1.42),tt=cd.ttl.length>cpl*3-(cd.wk?2:0)?cd.ttl.slice(0,cpl*3-(cd.wk?3:1)).replace(/[\s·,:(]+\S*$/,'')+'…':cd.ttl,two=tt.length>cpl,l3=tt.length>cpl*2-(cd.wk?2:0)-8,tx=(l3?15.4:two?12.4:9.4)/PX;return `<div class="scard${l3?' l3':''}" style="${pdfAt(cd.r[0],cd.r[1])};width:${(cd.cw*PX).toFixed(2)}mm;height:${(cd.ch*PX).toFixed(2)}mm;transform:rotate(${j%2?-1:1}deg)">${pdfPhoto(cd.u,'scph','',pdfCityFb(ds[cd.k],c)).replace('class="ph scph"',`class="ph scph" style="height:${((cd.ch-tx)*PX).toFixed(2)}mm;`+'"').replace('" style="background','; background')}<i class="scno" style="background:${col}">${NUM[cd.k]}</i><b>${cd.wk?ic('walk',9,2.6)+' ':''}${pdfEsc(tt)}</b><small><span>${(()=>{const t=ds[cd.k].t,sb=String(cd.sub||'');return t&&sb.startsWith(t)?`<i class="stt" style="color:${col}">${pdfEsc(t)}</i>${pdfEsc(sb.slice(t.length))}`:pdfEsc(sb)})()}</span>${cd.ec?`<em>${fmtN(cd.ec)}</em>`:''}</small></div>`}).join('');
+  // a small key to the lines on this map: on foot, car or DiDi, metro; only the ones drawn
+  let lgd='';if(o.story){const tys=new Set(SP.filter(p=>p.ok&&!HIDB.has(p.hk)).map(p=>p.t)),ride=SP.find(p=>p.ok&&p.t==='ride'&&!HIDB.has(p.hk)),its=[],rc=[...new Set(SP.filter(p=>p.ok&&p.t==='ride'&&!HIDB.has(p.hk)).map(p=>p.col))].slice(0,3);
+    if(tys.has('walk')||tys.has('paseo'))its.push(['dot','A pie']);if(tys.has('car'))its.push([CARC,'Carro o DiDi']);if(ride)its.push([rc.length>1?`linear-gradient(90deg,${rc.map((c,j)=>`${c} ${j*100/rc.length}% ${(j+1)*100/rc.length}%`).join(',')})`:rc[0],'Metro']);
+    if(its.length){const w=its.reduce((a,x)=>a+x[1].length*6.4+34,14),h=26,cs=[[22,H-22-h],[22,22+60],[W-22-w,H-56-h],[W-22-w,22]].map(([x,y])=>[x,y,x+w,y+h]),r=cs.find(q=>B.free(q,4,false))||cs.find(q=>B.free(q,4,true))||cs[0];B.add(r);
+      lgd=`<div class="mlg" style="${pdfAt(r[0],r[1])}">${its.map(([c,t])=>c==='dot'?`<span><i class="dt" style="--c:${col}"></i>${t}</span>`:`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`}}
   // a scale bar in round metres
   const mpp=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z,m=[50,100,200,250,500,1000,2000,5000,10000,20000].reduce((a,q)=>q/mpp<=W*.16?q:a,50),bw=m/mpp;
   const scale=`<g class="msc"><path d="M${pdfF(W-24-bw)} ${H-30}v5h${pdfF(bw)}v-5" stroke="#1E1E24" stroke-width="1.6" fill="none"/><text x="${pdfF(W-24-bw/2)}" y="${H-36}" text-anchor="middle">${m>=1000?m/1000+' km':m+' m'}</text></g>`;
-  return {v,html:pdfFrame(v,`<rect width="${W}" height="${H}" fill="#fff" fill-opacity=".3"/>`+svg+scale,html+top+tears.join('')+zoomH+`<svg class="mo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${lead}</svg>`+cardH+(o.extra||''),o.cls),B}}
+  return {v,html:pdfFrame(v,`<rect width="${W}" height="${H}" fill="#fff" fill-opacity=".3"/>`+svg+scale,html+top+lgd+tears.join('')+zoomH+`<svg class="mo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${lead}</svg>`+cardH+(o.extra||''),o.cls),B}}
 const walkKidsN=w=>T.items.filter(x=>x.walk===w.id&&x.id!==w.id&&(dayOfItem(x)!=null)).length;
 
 // ---------- a train or flight drawn as on the trip board: its line and vehicle, the stations as the board's white rings ----------
@@ -1226,6 +1234,7 @@ figure{margin:0}
 .hclue b.hb{background:#6D28D9}.hclue b.mvb{background:#E8590C}.hclue span{font-weight:650;color:#1E1E24}.hclue small{font-weight:700;color:#8a857b;margin-left:1mm;font-size:6pt}
 .hstep{display:inline-flex;align-items:center;gap:.4mm;color:#9a948a;margin:0 .8mm}.hstep i{font-style:normal;font-size:7pt}
 .tear i{position:relative}.tear.start i::after,.tear.end i::after{position:absolute;left:50%;top:-7.4mm;transform:translateX(-50%);background:#1E1E24;color:#fff;font-size:5.4pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.7mm 1.6mm;border-radius:1.4mm;white-space:nowrap}
+.mlg{position:absolute;z-index:3;display:flex;gap:2.4mm;align-items:center;background:rgba(255,255,255,.94);border-radius:3mm;padding:1.1mm 2.4mm;font-size:5.6pt;font-weight:600;color:#3A3A42;box-shadow:0 .3mm 1.2mm rgba(0,0,0,.12);white-space:nowrap}.mlg span{display:flex;align-items:center;gap:1mm}.mlg i{display:block;width:5mm;height:1.5mm;border-radius:.8mm}.mlg i.dt{height:1.3mm;background:radial-gradient(circle,var(--c) 55%,transparent 60%) 0 0/1.65mm 1.3mm repeat-x}
 .hflag{position:absolute;z-index:8;transform:translate(-50%,-100%);background:#1E1E24;color:#fff;font-size:5.4pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.7mm 1.6mm;border-radius:1.4mm;white-space:nowrap}.tear.start,.tear.end{z-index:8}.tear.start i::after{content:'Inicio'}.tear.end i::after{content:'Final'}.tear.start.re i::after{content:'Sigue aquí'}.tear.end.re i::after{content:'Sigue en el otro mapa'}
 .dmh{position:absolute;z-index:6;background:#fff;border-radius:3.2mm;padding:5mm 6mm 4mm;box-sizing:border-box;box-shadow:0 1mm 5mm rgba(16,24,40,.2)}
 .dmh .kick{font-size:6.2pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
