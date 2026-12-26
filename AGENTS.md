@@ -45,12 +45,15 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/views.js` | Item editor, Day view stop list, popups, photos |
 | `src/app/explore.js`, `guide.js` | Explore photo wall and the city guide (data: `data/explore.json`, `data/guide.json`) |
 | `src/app/metro.js` | How to get from one stop to the next: `hopPlan` (walk, metro or DiDi: the stop's `go`, else a suggestion), metro routing over each line's stations (`mxRoute`), the hop's choice chips and metro tickets in the day list, and a city's Metro tab in Explore (hours, fares, passes, lines). Data: `data/transit.json` |
+| `src/app/pdf.js` | Save PDF, the itinerary as a printed book (A4 landscape, in Spanish): photos (`pdfPics`, `PDFP`), the pages (`pdfCover`, `pdfRoute`, `pdfChapters`, `pdfWeek`, `pdfCityOpen`, `pdfDayPages`), its styles (`pdfCSS`), `pdfMake` (lays the book out, fetches what it asked for, lays it out again) and `itinPdfExport` (print window; a new tab on a phone) |
+| `src/app/pdfday.js` | A day of the book: its stops, trains and ways (`pdfDay`), the day's map with its labels and photo cards (`pdfDayMap`), a flight or train day's map (`pdfLegMap`), text measuring (`pdfTW`) |
+| `src/app/pdfmap.js` | The street map under each page, drawn from the vector tiles at print size |
 | `src/app/share.js` | Share link / file, Supabase live sync (`syncMerge`) |
 | `src/app/ref.js` | Train fare tables (China, Japan) and the timetable `TT` (from `tools/rail/timetable.json`): `TT['CDE-XAN']={src,n,first,last,trains:[...]}`, each row `[no, fromStation, dep, toStation, arr, +days, minutes, 'sleeper'\|'slow'\|'', note, priceCNY, seat, slowFlag]`. Japan routes carry `every:1`: a row is a service (Nozomi, Hikari, Kodama) that leaves at the time asked. The train panel (`trainInfo`, `trainRows`, `trainPick` in `panels.js`) names each train in words (High-speed, Bullet, Night express, Regular) and splits Fast trains / Slow trains |
 | `src/app/icons.js` | Line icons (`ic(name,size,stroke)`) |
 | `data/` | `ap.json` airports, `rail.json` rail tracks (OSM), `explore.json`, `guide.json`, `metro.json` (map's metro lines), `transit.json` (each line's stations in order, with fares and hours) |
 | `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py`, `metro.py` (map's metro lines), `transit.py` (each line's stations in order, for metro hops; hours in `metro_hours.json`, fares in `metro_fares.json`) |
-| `fonts/` | Inter (variable, self-hosted, with its licence) |
+| `fonts/` | Inter (variable, self-hosted, with its licence). `fonts/print/`: fixed weights for the PDF, made by `tools/print_fonts.py`; the browser puts a variable font in a PDF as drawings, not as text |
 | `404.html`, `og.png` | The page for a wrong address; the picture shown when the link is shared (no trip data in it) |
 | `docs/design/` | The design canvases (HTML boards). See its README |
 

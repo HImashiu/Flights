@@ -58,10 +58,22 @@ the interface, by a person or an AI tool.
 | Airline / option letter | `.alt` badge | flight and option rows |
 | Ask for a name, a number, a link | `ask({title,label,value,ok})` in `ui.js`, resolves to the text or `null` | rename a route, add a city |
 | Confirm something that removes | `sure({title,text,ok,danger:1})` in `ui.js`; the title is the question, the button repeats its verb | remove a person, start over |
+| Something that takes a while | `busy({title,text})` in `ui.js`: a bar, what is going on, Cancel; `step(share,text)`, `end()`, `ready(title,button)` | Save PDF |
 | Red main button | `.pri.dang` | only inside `sure()` |
 | No connection, or changes not sent yet | `netBar()` in `ui.js`, one ink line above the header | whole app |
 | Photo missing or still loading | nothing to do: `imgRetry` marks it `.wait` / `.bad` and the tile shows | every photo |
 | Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |
+
+## The printed itinerary
+
+`src/app/pdf.js` and `pdfday.js`. A4 landscape, in Spanish, with the app's colours and typeface.
+- Sizes in points: 7 labels, 8 lists, 9 notes, 10.5 reading text, 28 a page's title, 46 a city's, 92 the cover. Nothing under 7.
+- One colour a city, the same on the route, its opening, its weeks and its maps. Purple is only the hotel, orange a train, blue a flight.
+- A name is never cut in the day's list. A map label may end in "…" because the list has the whole name.
+- Nothing covers a pin, a label or another card: `pdfBook` keeps the places taken. What finds no place is left out of the map, never
+  laid on top; the list still has it.
+- A stop with no photo shows only its name. Never the city's photo, nor another place's, in its stead.
+- Every train, flight and hotel of the day is in its list, day trips included.
 
 ## Before you ship a UI change
 

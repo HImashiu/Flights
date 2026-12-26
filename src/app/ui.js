@@ -8,7 +8,7 @@ function dlg(html,o={}){return new Promise(res=>{const d=document.createElement(
     const back=document.activeElement;let out=null;const done=v=>{out=v;d.close()};
     d.addEventListener('close',()=>{d.remove();if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true});res(out)},{once:true});
     // a press on the dimmed page calls it off; a drag that only ends there (selecting text) does not
-    let dn=false;d.addEventListener('pointerdown',e=>{dn=e.target===d});d.addEventListener('click',e=>{if(e.target===d&&dn)done(null)});
+    let dn=false;d.addEventListener('pointerdown',e=>{dn=e.target===d});d.addEventListener('click',e=>{if(e.target===d&&dn&&!o.hold)done(null)});
     document.body.append(d);if(o.init)o.init(d,done);d.showModal()})}
 function ask(o){const long=o.long,money=o.money;
   return dlg(`${o.text?`<p>${esc(o.text)}</p>`:''}<label class="fd dlgi"><span>${esc(o.label||o.title)}</span>${long?`<textarea rows="3" maxlength="400" placeholder="${esc(o.hint||'')}"></textarea>`:`<input ${money?'inputmode="decimal" ':''}maxlength="${o.max||120}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${esc(o.hint||'')}">`}${money?`<em>${esc(o.unit||'COP')}</em>`:''}</label>
@@ -24,6 +24,14 @@ function ask(o){const long=o.long,money=o.money;
 // sure() is true only when the button that names the action was pressed
 function sure(o){return dlg(`${o.text?`<p>${esc(o.text)}</p>`:''}<div class="dlgb"><button type="button" class="sec" data-no autofocus>${esc(o.no||'Cancel')}</button><button type="button" class="pri${o.danger?' dang':''}" data-ok>${esc(o.ok)}</button></div>`,
   {title:o.title,init(d,done){d.querySelector('[data-no]').onclick=()=>done(null);d.querySelector('[data-ok]').onclick=()=>done(true)}}).then(v=>v===true)}
+// something that takes a while: what is going on, how far along it is, and a way out. step(share, what) moves it on; off turns true when
+// it was called off; ready(title, button) asks for one more tap at the end and is true when it came
+function busy(o){const B={off:false};let D,end,got=()=>{};dlg(`<p role="status"></p><div class="dlgpr" role="progressbar" aria-label="${esc(o.title)}" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="dlgb"><button type="button" class="sec" data-no>Cancel</button></div>`,
+    {title:o.title,hold:1,init(d,done){D=d;end=done;d.querySelector('[data-no]').onclick=()=>done(null)}}).then(v=>{if(v==null)B.off=true;got(v===true)});
+  const say=D.querySelector('p'),bar=D.querySelector('.dlgpr');say.textContent=o.text||'';let at=0;
+  B.step=(f,t)=>{at=Math.max(at,f);bar.firstChild.style.transform=`scaleX(${at.toFixed(3)})`;bar.setAttribute('aria-valuenow',Math.round(at*100));if(t&&say.textContent!==t)say.textContent=t};
+  B.end=()=>end(false);
+  B.ready=(title,ok)=>new Promise(r=>{if(B.off)return r(false);got=r;D.querySelector('h2').textContent=title;say.textContent='Print it or save it as a PDF from there.';bar.remove();const b=document.createElement('button');b.type='button';b.className='pri';b.textContent=ok;b.onclick=()=>end(true);D.querySelector('.dlgb').append(b);b.focus()});return B}
 // a link the browser would not put on the clipboard: shown, already selected
 function copyBox(title,url){return dlg(`<label class="fd dlgi"><span>Link</span><input readonly></label><div class="dlgb"><button class="pri" data-ok>Done</button></div>`,
   {title,cls:'ask',init(d,done){const f=d.querySelector('input');f.value=url;d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();done(true)});requestAnimationFrame(()=>{f.focus();f.select()})}})}

@@ -453,7 +453,7 @@ function cityEach(c){const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=
   return c.travel?T.items.filter(i=>i.city===c.id&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):(L.v||0)+S.v+sp}
 function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=>fmtDay(o,{weekday:'short',day:'numeric'});
   const bw=bodyW()-32;
-  let h=`<div class="rstrip"><div class="rsh"><b>${n} days · ${n-1} nights</b></div><div class="rscrub">${renderScrub(bw)}</div></div>`;
+  let h=`<div class="rstrip"><div class="rsh"><b>${n} days · ${n-1} nights</b>${innerWidth<=820?`<button class="ghostb" data-act="pdf">${ic('download',14,2.2)}Save PDF</button>`:''}</div><div class="rscrub">${renderScrub(bw)}</div></div>`;
   h+='<div class="rroute"><i class="rrail"></i>';
   T.cities.forEach((c,k)=>{const s=st[c.id];
     if(false){const L=legInto(c);if(L.v!=null||L.min){const pl=L.mode==='flight';h+=`<div class="rleg${L.est?' rguess':''}"><i>${ic(pl?'plane':'train',11,2.3)}</i>${pl?'Flight':'Train'}${L.min?' · '+durTxt(L.min):''}<b>${L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):''}</b></div>`}}

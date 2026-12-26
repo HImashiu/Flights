@@ -536,3 +536,18 @@ UI/UX/design language choices." Then: "Fix ui and ux make it look pretty".
 - A link's title that is a web address is no longer sent to the map search services as a hotel name.
 - Share picture (`og.png`), `404.html`, a fuller manifest, the font in the offline cache.
 - Tests: `t3.js` and `wk.js` followed screens that no longer exist; both follow the current ones.
+
+## The itinerary PDF (26 Dec)
+
+**Asked.** With a sample of the exported PDF: "Here's the pdf itinerary it produces, need lots of polishing".
+
+**Built.** `app/pdf-export` merged, then the book's pages written again (56 pages for the whole trip):
+- Type: real text in fixed weights of Inter. Before, every letter was a drawing, uneven on screen and slow to print.
+- Pages: cover, route map, chapters, one page a week, an opening for each city and one or two maps a day.
+- Day maps: numbered pins, metro lines in their own colours with line, minutes and stations, photo cards that point to their stop, a
+  close-up when stops are near each other, pins fanned out when two share a building. Nothing overlaps.
+- The day's list has every stop, hotel, train and flight. The trains of day trips (Wulong, Dujiangyan) were missing.
+- Photos come from the stop, then the guide. A stop with none goes without, instead of borrowing the city's.
+- Save PDF shows its progress and can be cancelled. On a phone the book opens in a tab of its own, and the button is now in the Trip
+  view as well as in Share.
+- Size: about 33 MB, from 95 MB.
