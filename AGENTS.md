@@ -34,7 +34,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/shell.html` | Page skeleton |
 | `src/app/app.css` | All styles (PC + phone; phone rules under `@media (max-width:760px)`) |
 | `src/app/core.js` | Data model, seed trip, `load`/`save`, `change()` (undoable edit + sync), costs (`eachCost`, `inPlan`, `isChosen`), days (`cityStarts`, `cityOnDay`, `dayOfItem`, `placeOnDay`), `mergeTickets()` |
-| `src/app/money.js` | The sums of Split, with no screen in them: parts of an expense (`xpParts`: equal, amounts, %, shares, plus or minus, items), balances (`xpNet`, `xpNetCur`), who pays whom (`xpMoves`, `xpPairs`), repeats, a typed line (`xpParse`), Splitwise's spreadsheet in and out (`xpImport`, `xpExport`), a receipt that was read (`xpReceipt`). `xpAll()` is everything that counts: `T.exp`, its repeats, the plan's items with `paidBy`, and old `T.payments` |
+| `src/app/money.js` | The sums of Split, with no screen in them: parts of an expense (`xpParts`: equal, amounts, %, shares, plus or minus, items), balances (`xpNet`, `xpNetCur`), who pays whom (`xpMoves`, `xpPairs`), repeats, a typed line (`xpParse`), Splitwise's spreadsheet in and out (`xpImport`, `xpExport`), a receipt that was read (`xpReceipt`), what a debt is made of (`xpLedger`), what is left to pay back for one expense (`xpOwed`), changing one, the later or all dates of something that repeats (`xpSeries`). `xpAll()` is everything that counts: `T.exp`, its repeats, the plan's items with `paidBy`, and old `T.payments` |
 | `src/app/ui.js` | Shared parts: dialogs (`ask`, `sure`, `copyBox`), "Who are you?" on a first visit (`askWho`, kept in `trip-planner-me`), the offline line (`netBar`), photo retries (`imgRetry`), a part that fails draws a note instead of taking the page down (`part`), keyboard access to `data-act` elements (`keyWatch`), focus in and out of the modal |
 | `src/app/main.js` | Startup, `render()`, tabs, phone layout, loads `data/*.json` |
 | `src/app/map.js`, `mapstyle.js`, `anim.js` | Trip map: land, rail lines, flight/train routes, tags with tails, moving vehicles |
@@ -83,9 +83,15 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
     xt:{tax,tip,off},rf,item,note,rc:[photo],rep:{e:'d|w|f|m',until},rof,src,cm:[{by,at,x}],log:[{by,at,x}],by,at,del}`. `r` is what one
     unit was worth in COP that day, so an old expense never moves with the rate. `on` is a real date: it is a record of something that
     happened, not part of the plan. `item` ties it to an item of the plan, whose `paidBy` follows it. `rf` = money that came back.
-    A deleted one keeps `del:{by,at}` so it can be brought back.
-  - A payment: `{id,k:'pay',from,to,v,cur,r,on,how,note,by,at}`. `pot` is a person too: the shared pot.
-  - `T.split` `{simp,apart,pot,def:{w},board}`: fewest payments, currencies apart, the pot, the usual split, the group note.
+    A deleted one keeps `del:{by,at}` so it can be brought back. `part` = only a part of the price of its item (a deposit): the item is
+    `booked` until its parts reach the price, then `paid` (`xpTie`). A date of something that repeats that was changed or deleted on its
+    own is an entry with the id `<id>@<date>` and `rof`.
+  - A payment: `{id,k:'pay',from,to,v,cur,r,on,how,note,of,by,at}`; `of` is the expense it pays back a part of. `pot` is a person too: the shared pot.
+  - `T.split` `{simp,apart,pot,def:{w},board,left:{id:name}}`: fewest payments, currencies apart, the pot, the usual split, the group
+    note, the names of people who left the trip while they are still in an expense.
+  - What the plan says is paid (`paidBy` on an item) counts by itself, at the price of the moment it was paid: `change()` compares before
+    and after (`xpPaidWas`, `xpPaidKeep`) and, when the price, the nights or the people change later, writes `paid:{on,v,cur,r,w}` on the
+    item. `paid.on` is a real date for the same reason as `exp.on`. A paid item taken out of the plan becomes an expense (`src:'plan'`).
   - Receipts travel with the live sync but not in a share link (`leaner`).
 - `T.todos`, `T.drawings`, `T.notes`, `T.food`, `T.stayRate`, `T.activity`.
 - Places (`src/app/places.js`, branch `places/one-record`): the guide is the one catalogue. `tools/places.py` (run by `build.py`)

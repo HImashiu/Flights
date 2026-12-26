@@ -5,7 +5,9 @@
 //   on is the real date it was paid ('2027-06-14'): an expense is a record of something that happened, not a plan, so it does not move with the trip
 //   mode: eq equal, ex exact amounts, pc percent, sh shares, adj equal and then more or less, it line by line of the receipt
 //   rf: a refund (money that came back). del: deleted, by whom and when; it can be brought back
-// A payment between two people: {id,k:'pay',from,to,v,cur,r,on,how,note}
+//   rep: it repeats ({e:'d|w|f|m',until}); the later dates are counted, not stored, and one changed on its own is kept as <id>@<date> with rof
+//   part: only a part of the price of its place in the plan (a deposit), so the rest is still to pay. was: the id it had before
+// A payment between two people: {id,k:'pay',from,to,v,cur,r,on,how,note,of}; of: the expense it is towards, when it pays one back bit by bit
 const XDEC={COP:0,JPY:0,KRW:0},xpDec=c=>XDEC[c]??2;
 const xpRound=(v,c)=>{const m=10**xpDec(c);return Math.round((v+Number.EPSILON*Math.sign(v))*m)/m};
 // the kinds of expense, with the words that give one away, in English and Spanish
@@ -51,7 +53,7 @@ function xpCheck(e,all){const c=e.cur||'COP',tol=.5/10**xpDec(c);if(!(e.v>0))ret
   if(e.mode==='pc'){const l=Math.round((100-xpSum(e.w))*100)/100;if(Math.abs(l)>.01)return {bad:'pc',left:l}}
   if(e.mode==='ex'){const l=xpRound(e.v-xpSum(e.w),c);if(Math.abs(l)>tol)return {bad:'ex',left:l}}
   if(e.mode==='sh'&&!(xpSum(e.w)>0))return {bad:'who'};
-  if(e.mode==='adj'&&xpSum(e.w)>e.v+tol)return {bad:'ex',left:xpRound(e.v-xpSum(e.w),c)};
+  if(e.mode==='adj'){if(xpSum(e.w)>e.v+tol)return {bad:'ex',left:xpRound(e.v-xpSum(e.w),c)};const lo=Object.entries(xpParts(e,all)).find(([,v])=>v<-tol);if(lo)return {bad:'low',who:lo[0]}}
   if(e.mode==='it'&&!(e.li||[]).some(l=>+l.v))return {bad:'li'};
   if(!Object.keys(xpParts(e,all)).length)return {bad:'who'};return {bad:''}}
 const xpR=e=>!e.cur||e.cur==='COP'?1:e.r||rate(e.cur);
@@ -63,9 +65,9 @@ function xpNet(L,all){const N={},g=k=>N[k]=N[k]||{id:k,paid:0,share:0,sent:0,got
     if(e.k==='pay'){g(e.from).sent+=e.v*r;g(e.to).got+=e.v*r;continue}
     const s=e.rf?-1:1,p=xpParts(e,all);for(const k in e.pay||{})g(k).paid+=s*e.pay[k]*r;for(const k in p)g(k).share+=s*p[k]*r}
   for(const k in N){const n=N[k];n.v=n.paid-n.share+n.sent-n.got}return N}
-// the same, one currency at a time and in that currency
-function xpNetCur(L,all){const by={};for(const e of L)if(!e.del)(by[e.cur||'COP']=by[e.cur||'COP']||[]).push({...e,r:1,cur:e.cur||'COP'});
-  const out={};for(const c in by)out[c]=xpNet(by[c].map(e=>({...e,r:1})),all);return out}
+// the same, one currency at a time and in that currency (each keeps its own cents)
+const xpOnly=(L,c)=>L.filter(e=>!e.del&&(e.cur||'COP')===c).map(e=>({...e,r:1}));
+function xpNetCur(L,all){const out={};for(const c of new Set(L.map(e=>e.cur||'COP'))){const x=xpOnly(L,c);if(x.length)out[c]=xpNet(x,all)}return out}
 // the fewest payments that leave everyone even: first two who cancel out exactly, then the largest debt to the largest credit
 function xpMoves(N,tol=1){const D=[],C=[],M=[];for(const n of Object.values(N)){if(n.v<-tol)D.push({id:n.id,v:-n.v});else if(n.v>tol)C.push({id:n.id,v:n.v})}
   for(const d of D)for(const c of C)if(d.v&&c.v&&Math.abs(d.v-c.v)<=tol){M.push({from:d.id,to:c.id,v:d.v});d.v=c.v=0}
@@ -77,6 +79,21 @@ function xpPairs(L,all,tol=1){const P={},add=(a,b,v)=>{if(a===b||!v)return;const
     const s=e.rf?-1:1,p=xpParts(e,all),tot=xpSum(e.pay);if(!tot)continue;for(const a in p)for(const b in e.pay)add(a,b,s*p[a]*r*e.pay[b]/tot)}
   return Object.entries(P).filter(([,v])=>Math.abs(v)>tol).map(([k,v])=>{const [a,b]=k.split('|');return v>0?{from:a,to:b,v}:{from:b,to:a,v:-v}}).sort((a,b)=>b.v-a.v)}
 
+// what makes up the debt from a to b: every expense one of them paid for the other and every payment between them, in pesos (above zero is
+// what a owes b). They add up to the pair's own debt; when payments are joined, the rest came through the others
+function xpLedger(L,all,a,b){const out=[];for(const e of L){if(e.del)continue;const r=xpR(e);let v=0;
+    if(e.k==='pay')v=e.from===a&&e.to===b?-e.v*r:e.from===b&&e.to===a?e.v*r:0;
+    else{const s=e.rf?-1:1,p=xpParts(e,all),tot=xpSum(e.pay);if(tot)v=s*r*((p[a]||0)*(+(e.pay||{})[b]||0)-(p[b]||0)*(+(e.pay||{})[a]||0))/tot}
+    if(Math.abs(v)>1e-6)out.push({e,v})}return out.sort((x,y)=>xpWhen(x.e,y.e))}
+// who still owes something for one expense, in its money: their part less what they put in, what they have paid back towards it, and what is
+// left. Nobody owes more for one expense than they owe in all, so a general payment that leaves someone even clears every one of them
+function xpOwed(e,L,all,N){if(e.k==='pay'||e.rf)return [];const p=xpParts(e,all),py=e.pay||{},r=xpR(e),c=e.cur||'COP',tol=.6/10**xpDec(c),net=k=>(p[k]||0)-(+py[k]||0),to=Object.keys(py).sort((a,b)=>net(a)-net(b))[0];
+  return Object.keys(p).filter(k=>net(k)>tol&&k!==to).map(id=>{const owe=xpRound(net(id),c),back=xpRound(L.filter(m=>m.k==='pay'&&!m.del&&m.of&&(m.of===e.id||m.of===e.was)&&m.from===id).reduce((s,m)=>s+m.v*xpR(m),0)/r,c),max=-((N[id]||{v:0}).v)/r;
+    const left=Math.max(0,xpRound(Math.min(owe-back,max),c));return {id,to,owe,back:Math.min(owe,back),left:left>tol?left:0}})}
+// the same thing written down twice, by two people or by the same one: one that says the same amount, within a day (three for a payment)
+function xpTwin(e,L){const far=(a,b)=>a&&b?Math.abs(Date.parse(a)-Date.parse(b))/864e5:0,tol=.5/10**xpDec(e.cur||'COP'),py=x=>Object.keys(x.pay||{}).filter(k=>+x.pay[k]).sort().join();
+  return L.find(x=>x.id!==e.id&&x.k===e.k&&!x.del&&(x.cur||'COP')===(e.cur||'COP')&&Math.abs(x.v-e.v)<=tol&&!x.rf===!e.rf&&!(e.rof&&x.rof===e.rof)&&(e.k==='pay'?x.from===e.from&&x.to===e.to&&far(x.on,e.on)<=3:py(x)===py(e)&&far(x.on,e.on)<=(x.virt==='item'?999:1)&&(x.by!==e.by||xpPlain(x.ti).trim()===xpPlain(e.ti).trim())))}
+
 // ---- everything there is to count ----
 const xpISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const xpToday=()=>xpISO(new Date());
@@ -84,13 +101,45 @@ const xpToday=()=>xpISO(new Date());
 function xpRepeats(e,today){const out=[],R=e.rep;if(!R||!e.on)return out;const [y,m,d]=e.on.split('-').map(Number),end=R.until&&R.until<today?R.until:today;
   for(let n=1;n<800;n++){let x;if(R.e==='m'){const last=new Date(Date.UTC(y,m-1+n+1,0)).getUTCDate();x=new Date(Date.UTC(y,m-1+n,Math.min(d,last)))}else x=new Date(Date.UTC(y,m-1,d+n*(R.e==='w'?7:R.e==='f'?14:1)));
     const s=x.toISOString().slice(0,10);if(s>end)break;out.push(s)}return out}
+// a place of the plan that is paid, as an expense. i.paid is what it was when it was paid ({on,v,cur,r,w}): a night more in the plan, a new
+// rate or someone who joins later does not change money that has already moved
+const xpWho=(i,t=T)=>{const real=sharers(i).filter(k=>!((t.people||[]).find(p=>p.id===k)||{}).pending);return real.length?real:sharers(i)};
+function xpOfItem(i,t=T){const p=i.paid||{},c=p.v!=null?p.cur:i.cur||'COP',tot=p.v!=null?null:totalCost(i),v=p.v!=null?p.v:tot?xpRound(tot/rate(c),c):0;if(!v)return null;
+  return {id:'it:'+i.id,k:'exp',ti:xpTitle(i),v,cur:c,r:p.r||null,on:p.on||null,cat:XCATK[i.kind]||'other',pay:{[i.paidBy]:v},mode:'eq',w:Object.fromEntries((p.w||xpWho(i,t)).map(k=>[k,1])),item:i.id,by:i.paidBy,at:i.at||0,virt:'item'}}
+const xpPriceKey=i=>JSON.stringify([i.price??null,i.cur||'COP',i.per||'',i.who||[]]),xpFolks=()=>T.people.map(p=>p.id).join();
+const xpFreeze=(i,o={})=>{const p=o.paid||{},x=xpOfItem({...i,paid:null});return {on:p.on||null,...(x?{v:x.v,cur:x.cur,r:p.r&&p.cur===x.cur?p.r:rate(x.cur),w:Object.keys(x.w)}:{})}};
+// round every change of the trip (change() in core.js): what was paid before it, then what to keep after it.
+// Newly paid: today and today's rate. A new price: the new amount. Taken out of the plan: the money was spent all the same, so it becomes an
+// expense of its own. fold: the item went into another one, which carries its price
+function xpPaidWas(){const m=new Map();for(const i of T.items||[])if(i.paidBy)m.set(i.id,{k:xpPriceKey(i),x:xpOfItem(i)});return {m,folk:xpFolks(),t:T}}
+function xpPaidKeep(was,log){if(was.t!==T)return [];const now=new Set(),kept=[];
+  for(const i of T.items||[]){now.add(i.id);if(!i.paidBy){if(i.paid)delete i.paid;continue}const w=was.m.get(i.id);
+    if(!w){if(!i.paid)i.paid=xpFreeze(i,{paid:{on:xpToday()}})}
+    else if(!i.paid){if(w.x)i.paid=w.k===xpPriceKey(i)?{on:null,v:w.x.v,cur:w.x.cur,r:rate(w.x.cur),w:Object.keys(w.x.w)}:xpFreeze(i)}
+    else if(w.k!==xpPriceKey(i)&&was.folk===xpFolks())i.paid=xpFreeze(i,i)}
+  if(log&&log.fold)return kept;
+  const own=new Set((T.exp||[]).filter(e=>e.item&&!e.del).map(e=>e.item));
+  for(const [id,w] of was.m)if(!now.has(id)&&w.x&&!own.has(id)){const {virt,item,...e}=w.x;kept.push({...e,id:'kp'+id,was:'it:'+id,on:e.on||xpToday(),r:e.r||rate(e.cur),by:ME,at:Date.now(),src:'plan'})}
+  if(kept.length){const nu=new Set(kept.map(e=>e.id));T.exp=[...(T.exp||[]).filter(e=>!nu.has(e.id)),...kept]}return kept}
 // what is written down, what repeats, what the plan says is already paid, and the payments marked before Split had its own tab
-function xpAll(t=T,today=xpToday()){const own=t.exp||[],ids=new Set(own.map(e=>e.id)),out=own.filter(e=>!e.del),item=new Set(out.filter(e=>e.item).map(e=>e.item));
+function xpAll(t=T,today=xpToday()){const own=t.exp||[],ids=new Set(own.map(e=>e.id)),out=own.filter(e=>!e.del&&!(e.rep&&ids.has(e.id+'@'+e.on))),item=new Set(out.filter(e=>e.item).map(e=>e.item));
   for(const e of own)if(e.rep&&!e.del)for(const on of xpRepeats(e,today)){const id=e.id+'@'+on;if(!ids.has(id))out.push({...e,id,on,rep:null,rof:e.id,cm:[],log:[],virt:'rep'})}
-  for(const i of t.items||[]){if(!i.paidBy||item.has(i.id))continue;const tot=totalCost(i);if(!tot)continue;const c=i.cur||'COP',v=xpRound(tot/rate(c),c);
-    out.push({id:'it:'+i.id,k:'exp',ti:xpTitle(i),v,cur:c,r:null,on:null,cat:XCATK[i.kind]||'other',pay:{[i.paidBy]:v},mode:'eq',w:Object.fromEntries(sharers(i).map(k=>[k,1])),item:i.id,by:i.paidBy,at:i.at||0,virt:'item'})}
+  for(const i of t.items||[])if(i.paidBy&&!item.has(i.id)){const x=xpOfItem(i,t);if(x)out.push(x)}
   for(const m of t.payments||[])out.push({id:'pm:'+m.at,k:'pay',from:m.from,to:m.to,v:m.v,cur:'COP',r:1,on:xpISO(new Date(m.at)),by:m.from,at:m.at,virt:'pay'});
   return out}
+// a change to something that repeats. on: the date it was opened at; scope: 'one' that date, 'later' that one and those after it, 'all'.
+// nu: what it says now, or null to delete it. What was changed on its own before stays, and follows its date
+const xpShift1=(iso,k)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
+function xpSeries(E,id,on,scope,nu,by,at,nid){const B=E.find(x=>x.id===id);if(!B)return E;const old=JSON.parse(JSON.stringify(B)),mine=x=>x.rof===id&&x.id.startsWith(id+'@'),was=x=>x.id.slice(id.length+1),gone={by,at},far='2099-12-31';
+  const days=b=>[b.on,...xpRepeats({...b,rep:{...b.rep,until:''}},far)],move=(L,from,to,key)=>{const a=days(from),b=to.rep?days(to):[];for(const x of L){const d=b[a.indexOf(was(x))];if(d){if(x.on===was(x))x.on=d;x.id=key+'@'+d;x.rof=key}}
+    for(const m of E)if(m.of&&m.of.startsWith(id+'@')){const d=b[a.indexOf(m.of.slice(id.length+1))];if(d)m.of=key+'@'+d}};
+  if(scope==='one'){const k=id+'@'+on,{rep,cm,log,...one}=nu||old,x={...one,id:k,rof:id,on:nu?nu.on:on,by:B.by,at:nu?B.at:at};if(!nu)x.del=gone;return [...E.filter(y=>y.id!==k),x]}
+  if(scope==='all'||on<=B.on){if(!nu){B.del=gone;E.forEach(x=>{if(mine(x)&&!x.del)x.del=gone});return E}
+    const k=Math.round((Date.parse(nu.on)-Date.parse(on))/864e5),{cm,log}=B;for(const q in B)delete B[q];Object.assign(B,nu,{id,on:k?xpShift1(old.on,k):old.on,by:old.by,at:old.at},cm?{cm}:{},log?{log}:{});
+    if(B.on!==old.on||(B.rep||{}).e!==old.rep.e)move(E.filter(mine),old,B,id);return E}
+  B.rep={...old.rep,until:xpShift1(on,-1)};const L=E.filter(x=>mine(x)&&was(x)>=on);
+  if(!nu){L.forEach(x=>{if(!x.del)x.del=gone});return E}
+  const N={...nu,id:nid,by,at};delete N.rof;delete N.cm;delete N.log;if(N.rep)N.rep={...N.rep,until:nu.rep.until||old.rep.until||''};move(L.filter(x=>was(x)>on),{...old,on},N,nid);return [...E.filter(x=>!(mine(x)&&was(x)===on)),N]}
 const xpWhen=(a,b)=>(b.on||'').localeCompare(a.on||'')||(b.at||0)-(a.at||0);
 // what one person's part comes to, in pesos, and a list of them added up by any key
 const xpMine=(e,who,all)=>e.k==='pay'?0:(xpParts(e,all)[who]||0)*xpR(e)*(e.rf?-1:1);
@@ -114,14 +163,22 @@ function xpParse(text,o){let s=' '+String(text||'').replace(/\s+/g,' ').trim()+'
   const who={me:o.me,i:o.me,yo:o.me,mi:o.me,mine:o.me};for(const p of o.people){const k=xpPlain(p.name).trim();if(k){who[k]=p.id;const f=k.split(' ')[0];if(!(f in who))who[f]=p.id}}
   const nm=Object.keys(who).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[^a-z0-9 ]/g,'\\$&')).join('|'),NM=`(?:${nm})(?![a-z0-9])`,LS=`${NM}(?:\\s*(?:,|and|y|e|&|\\+)\\s*${NM})*`,ALL='(?:all|everyone|everybody|all of us|todos|todas)(?![a-z])';
   const list=x=>[...x.matchAll(new RegExp(`(?<![a-z0-9])${NM}`,'g'))].map(m=>who[m[0]]),try1=(...rx)=>{for(const r of rx){const m=n.match(new RegExp(r));if(m){cut(m);return m}}return null};
-  let m=try1(`(?<![a-z])(?:paid by|pagado por|pagada por|la pago|lo pago|pago|pays|paga)\\s+(${LS})`,`(?<![a-z0-9])(${LS})\\s+(?:paid|pago|pague|pays|paga)(?![a-z])`);
-  if(m){out.pay=list(m[1])[0];out.found.pay=1}else if((m=try1('(?<![a-z])(?:pague|i paid|my treat|invito yo)(?![a-z])')))out.found.pay=1;
+  // "Juan paid me 50000", "I sent Dani 20 usd", "pagué 20000 a Dani": money from one person to another
+  const AMT=`[\\d.,]+(?:\\s?(?:millones|mil|k|m)(?![a-z]))?(?:\\s?(?:${XCURX})(?![a-z]))?`,SENT='(?:paid|pays|sent|gave|repaid|settled with|pago|paga|envio|mando|transfirio|devolvio|abono|dio)',MINE='(?:pague|envie|mande|transferi|devolvi|abone|di)',swap=(m,keep)=>{s=s.slice(0,m.index)+' '+keep+' '+s.slice(m.index+m[0].length);n=n.slice(0,m.index)+' '+xpPlain(keep)+' '+n.slice(m.index+m[0].length)};
+  const P2=(rx,f,t,k)=>{if(out.kind)return;const m=n.match(new RegExp(rx));if(!m)return;const from=f?who[m[f]]:o.me,to=t?who[m[t]]:o.me;if(!from||!to||from===to)return;swap(m,k?s.slice(m.index,m.index+m[0].length).match(new RegExp(AMT,'i'))[0]:'');out.kind='pay';out.from=from;out.to=to};
+  P2(`(?<![a-z0-9])(${NM})\\s+me\\s+${SENT}(?![a-z])`,1,0);P2(`(?<![a-z0-9])(${NM})\\s+(?:le\\s+)?${SENT}\\s+(?:back\\s+)?(?:a\\s+|to\\s+)?(${NM})(?:\\s+back(?![a-z]))?`,1,2);P2(`(?<![a-z0-9])(${NM})\\s+(?:le\\s+)?${SENT}\\s+${AMT}\\s+(?:a|to)\\s+(${NM})`,1,2,1);
+  P2(`(?<![a-z])(?:le\\s+)?(?:${MINE}|paid|sent|repaid)\\s+(?:a\\s+)?(${NM})(?:\\s+back(?![a-z]))?`,0,1);P2(`(?<![a-z])(?:le\\s+)?${MINE}\\s+${AMT}\\s+a\\s+(${NM})`,0,1,1);P2(`(?<![a-z])(?:paid|sent)\\s+${AMT}\\s+to\\s+(${NM})`,0,1,1);
+  // "I owe Dani 2000 yen for ramen", "Juan me debe 30 mil": the other one paid for it
+  const OW=(rx,d,c)=>{if(out.kind)return;const m=n.match(new RegExp(rx));if(!m)return;const a=d?who[m[d]]:o.me,b=c?who[m[c]]:o.me;if(!a||!b||a===b)return;cut(m);out.kind='owe';out.pay=b;out.w=[a];out.found.pay=out.found.w=1};
+  OW(`(?<![a-z0-9])(${NM})\\s+me\\s+debe(?![a-z])`,1,0);OW(`(?<![a-z0-9])(${NM})\\s+(?:le\\s+)?(?:owes?|debe|debo)\\s+(?:a\\s+)?(${NM})`,1,2);OW(`(?<![a-z])(?:le\\s+)?debo\\s+(?:a\\s+)?(${NM})`,0,1);
+  let m=out.kind?null:try1(`(?<![a-z])(?:paid by|pagado por|pagada por|la pago|lo pago|pago|pays|paga)\\s+(${LS})`,`(?<![a-z0-9])(${LS})\\s+(?:paid|pago|pague|pays|paga)(?![a-z])`);
+  if(m){out.pay=list(m[1])[0];out.found.pay=1}else if(!out.kind&&(m=try1('(?<![a-z])(?:pague|i paid|my treat|invito yo)(?![a-z])')))out.found.pay=1;
   const every=o.people.map(p=>p.id);
-  if((m=try1(`(?<![a-z])(?:(?:split|divided?|shared?|dividid[oa]|partid[oa])\\s+)?(?:between|among|entre)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:list(m[1]);
+  if(out.kind);else if((m=try1(`(?<![a-z])(?:(?:split|divided?|shared?|dividid[oa]|partid[oa])\\s+)?(?:between|among|entre)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:list(m[1]);
   else if((m=try1(`(?<![a-z])(?:split\\s+with|dividid[oa]\\s+con|shared\\s+with|with|con)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:[...new Set([out.pay,...list(m[1])])];
   else if((m=try1(`(?<![a-z])(?:only\\s+for|just\\s+for|solo\\s+para|only|just|solo|for|para)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:list(m[1]);
   else if((m=try1(`(?<![a-z])${ALL}`)))out.w=every;
-  if(out.w)out.found.w=1;try1('(?<![a-z])(?:split|equally|dividido|dividida|por igual|a medias)(?![a-z])');
+  if(out.w)out.found.w=1;if(!out.kind)try1('(?<![a-z])(?:split|equally|dividido|dividida|por igual|a medias)(?![a-z])');
   // the date
   const shift=(iso,k)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
   if((m=try1('(?<![a-z])(?:day before yesterday|anteayer|antier)(?![a-z])')))out.on=shift(o.today,-2);else if((m=try1('(?<![a-z])(?:yesterday|ayer)(?![a-z])')))out.on=shift(o.today,-1);else if((m=try1('(?<![a-z])(?:today|hoy)(?![a-z])')))out.on=o.today;
@@ -137,7 +194,7 @@ function xpParse(text,o){let s=' '+String(text||'').replace(/\s+/g,' ').trim()+'
   const A=C.filter(x=>x.c).pop()||C.sort((a,b)=>b.v-a.v)[0];
   if(A){out.v=A.v;cut(A.m);if(A.c){const k=(XCUR.find(([,r])=>r.test(A.c))||[])[0],here=o.curOn&&o.curOn(out.on||o.today);out.cur=k==='¥'?(here==='JPY'?'JPY':'CNY'):k==='$'?(A.v>=1000?'COP':'USD'):k;out.found.cur=1}}
   if(!out.cur)out.cur=(o.curOn&&o.curOn(out.on||o.today))||o.cur||'COP';if(out.v!=null)out.v=xpRound(out.v,out.cur);
-  let ti=s.replace(/\s+/g,' ').trim().replace(/^(?:[-–:,.]|for |de |del |por |en |at |the )+/i,'').replace(/(?:[-–:,.]| for| de| por| en| at| and| y| with| con| of)+$/i,'').trim();
+  let ti=s.replace(/\s+/g,' ').trim().replace(/^(?:[-–:,.]|paid |pagu[eé] |for |de |del |por |para |en |at |the )+/i,'').replace(/(?:[-–:,.]| for| de| por| para| en| el| at| on| and| y| with| con| of| to| a)+$/i,'').trim();
   out.cat=xpCat(ti);out.ti=ti?ti[0].toUpperCase()+ti.slice(1):'';return out}
 
 // ---- Splitwise's own file, in and out ----
@@ -149,11 +206,13 @@ const XSW=[[/food|dining|grocer|comida|restauran|supermerc/,'food'],[/liquor|alc
 // a place of the plan, by a name short enough for a list; one that is only a link is its kind and its city
 function xpTitle(i){const s=String(i.title||'').split(' · ★')[0].split(' | ')[0].trim(),c=T.cities.find(c=>c.id===i.city);return /^https?:/i.test(s)?(i.kind==='stay'?'Hotel':XCAT[XCATK[i.kind]||'other'][0])+(c?' in '+c.name:''):s}
 function xpImport(text){const R=xpCSVrows(text);const h=R.findIndex(r=>r.length>5&&/date|fecha/i.test(r[0])&&/cost|costo|coste|importe/i.test(r[3]));if(h<0)return null;const names=R[h].slice(5).map(x=>x.trim());
-  const rows=R.slice(h+1).map(r=>({on:(r[0]||'').trim(),ti:(r[1]||'').trim(),sw:(r[2]||'').trim(),v:parseFloat(String(r[3]).replace(/,/g,'')),cur:(r[4]||'COP').trim().toUpperCase(),n:names.map((_,k)=>parseFloat(String(r[5+k]||0).replace(/,/g,''))||0)})).filter(r=>/^\d{4}-\d\d-\d\d/.test(r.on)&&r.v>0);
+  const rows=R.slice(h+1).map(r=>({on:(r[0]||'').trim(),ti:(r[1]||'').trim(),sw:(r[2]||'').trim(),v:parseFloat(String(r[3]).replace(/,/g,'')),cur:(r[4]||'COP').trim().toUpperCase(),n:names.map((_,k)=>parseFloat(String(r[5+k]||0).replace(/,/g,''))||0)})).filter(r=>/^\d{4}-\d\d-\d\d/.test(r.on)&&r.v)
+    // below zero: money that came back
+    .map(r=>r.v<0?{...r,v:-r.v,n:r.n.map(x=>-x),rf:1}:r);
   return {names,rows}}
 // map: for each name of the file, the person of the trip it is (null leaves that person's part out of the file: the row is skipped)
-function xpImported(I,map,by,at){const out=[],seen={};let skip=0;for(const r of I.rows){const sig=[r.on.slice(0,10),r.ti,r.v,r.cur,...r.n].join('|');seen[sig]=(seen[sig]||0)+1;
-    if(r.n.some((x,k)=>x&&!map[k])){skip++;continue}const id='sw'+xpHash(sig+'#'+seen[sig]).toString(36),b={id,ti:r.ti,cur:r.cur,on:r.on.slice(0,10),by,at,src:'splitwise'},c=r.cur;
+function xpImported(I,map,by,at){const out=[],seen={};let skip=0;for(const r of I.rows){const sig=[r.on.slice(0,10),r.ti,r.rf?-r.v:r.v,r.cur,...r.n.map(x=>r.rf?-x||0:x)].join('|');seen[sig]=(seen[sig]||0)+1;
+    if(r.n.some((x,k)=>x&&!map[k])){skip++;continue}const id='sw'+xpHash(sig+'#'+seen[sig]).toString(36),b={id,ti:r.ti,cur:r.cur,on:r.on.slice(0,10),by,at,src:'splitwise',...(r.rf?{rf:1}:{})},c=r.cur;
     const pos=r.n.map((x,k)=>[map[k],x]).filter(x=>x[1]>0),neg=r.n.map((x,k)=>[map[k],-x]).filter(x=>x[1]>0);
     if(/^(payment|pago)$/i.test(r.sw)&&pos.length===1&&neg.length===1){out.push({...b,k:'pay',from:pos[0][0],to:neg[0][0],v:r.v,how:''});continue}
     if(!pos.length){skip++;continue}

@@ -630,3 +630,29 @@ spreadsheet Splitwise exports, and writes one with the same columns.
 
 **Fixed on the way.** On the desktop a side panel opened under Photos. The first letters of a walk's place names were under their dot on
 the map, and a walk's icon stood on a line of its own.
+
+## Split, checked and improved (26 Dec)
+
+**Asked.** "Audit the spit wise and make it better.", "Make the bumper get comas utomaticaly when typing" and "Se puede abonar? A gastos?".
+
+**Wrong, and fixed.**
+- With each currency on its own, 38.50 yuan in three was rounded to whole yuan.
+- What was marked paid in the plan moved with the exchange rate and with the nights of the city. It now keeps what was paid. A paid
+  hotel taken out of the plan took its money out of the balances; it now stays as an expense.
+- Paying a debt in full in another currency left a few pesos open.
+- Removing a person who still owed money stopped the page from drawing. They now stay in Split, with their name, until it is settled.
+- Someone who joins later was added to receipts that were split by item.
+- Changing the amount of something that repeats changed the past ones too. It asks now: only this one, this and the later ones, or all.
+- Refunds were lost in a Splitwise file that was taken out and brought in again. A currency with no known rate counted as one peso each.
+- Totals "By person" did not follow "On the trip". A rate typed as 26.123 was read as 26,123.
+- The message at the top covered the amount on the phone and the microphone on the desktop.
+
+**New.**
+- Every amount in the app gets its commas while it is typed.
+- Paying in parts: an expense shows who has paid back how much and takes a part; Settle up has all, half and a third, and says what is left.
+- A deposit on a place of the plan, and the rest later.
+- Settle up lists what the debt is made of.
+- The line understands payments and debts in English and Spanish ("Juan paid me 50000", "le debo a Dani 2000 yen"), offers the last amount
+  again, and ties an expense to its place in the plan when the name matches.
+- The same expense or payment written down by two people is asked about before it is added.
+- The editor is shorter: date, receipt, note, plan, repeats and money back are pills under it.

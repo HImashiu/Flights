@@ -209,7 +209,7 @@ Object.assign(ACT,{
     const s=SLOTS.find(x=>x[0]===t.dataset.s),was=tierOf(i);change(()=>{i.t=null;placeOnDay(i,d);i.t=freeSlot(d,i.dur,i.id,toMin(s[2]));if(!i.tier)i.tier=was},{text:'put '+i.title+' on day '+d,ref:i.id});
     UI.pld=null;toast(i.title+' · '+fmtDay(d,{weekday:'short',day:'numeric'})+' · '+i.t,true)},
   plmerge:t=>{const i=T.items.find(x=>x.id===t.dataset.id),ex=(PL.ex&&PL.ex.get(t.dataset.id))||[];if(!i||!ex.length)return;const ids=new Set(ex.map(x=>x.id));
-    change(()=>{for(const x of ex){if(!i.lat&&x.lat!=null){i.lat=x.lat;i.lon=x.lon}i.photos=[...new Set([...(i.photos||[]),...(x.photos||[])])];i.votes=[...new Set([...(i.votes||[]),...(x.votes||[])])]}T.items=T.items.filter(x=>!ids.has(x.id))},{text:'kept one copy of '+i.title,ref:i.id});toast('Kept one '+i.title,true)},
+    change(()=>{for(const x of ex){if(!i.lat&&x.lat!=null){i.lat=x.lat;i.lon=x.lon}i.photos=[...new Set([...(i.photos||[]),...(x.photos||[])])];i.votes=[...new Set([...(i.votes||[]),...(x.votes||[])])]}T.items=T.items.filter(x=>!ids.has(x.id))},{text:'kept one copy of '+i.title,ref:i.id,fold:1});toast('Kept one '+i.title,true)},
   plkeep:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{i.city=t.dataset.c},{text:'kept '+i.title+' for '+cityById(t.dataset.c).name,ref:i.id});UI.plx=null},
   tri:t=>plTriOpen(t.dataset.c),
   trit:t=>triNext(t.dataset.t),

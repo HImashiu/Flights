@@ -58,6 +58,11 @@ the interface, by a person or an AI tool.
 | Who owes whom | **the money map** (`xpMap`): each debt a line in its owner's colour, as thick as it is large, running towards who is paid; a tap settles it | Split |
 | A payment between two people | `.shtk` ticket: from, to, the amount | Split, Settle up |
 | How something is shared | `.owsb`: one bar, a piece per person in their colour, with a handle between two of them where it can be changed | an expense, its editor |
+| What a sum is made of | `.owmk` rows in `.owcm`: icon, name and detail, amount on the right; "By way of …" for what came through someone else | Settle up |
+| Paid back bit by bit | `.shpr` row with `.shpb2` bar in `.owbk`: who owes, how much of it has come back, one button | an expense |
+| What most forms do without | `.owmo` pills under the form; one opens its field, and stays black while it says something | the expense editor |
+| An amount of money | an input with `data-amt`: commas come in while typing, sums work (`45,000+1,200`); `data-amt="rate"` for a rate, which keeps its decimals | everywhere money is typed |
+| Choose one of a few ways to go on | `dlg()` with `.owwh` and `.owopt` rows | changing something that repeats |
 | A person's colour | `xpCol(id)`; the same in every bar and line. Money coming in is `--ok-ink` with +, money going out `--accent-ink` with − | Split |
 | Main action in a panel | `.pri` button (ink pill) | panel footers (`.pfoot`) |
 | Secondary action | `.ghostb` (white, `--line` border) | "Share", "1 to book" |

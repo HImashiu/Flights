@@ -18,6 +18,20 @@ function parseAmt(v){let s=String(v??'').trim().toLowerCase();if(!s)return null;
   if(seps.length){const last=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));const after=s.slice(last+1);const mixed=s.includes('.')&&s.includes(',');
     if(mixed||(seps.length===1&&(after.length!==3||mul>1))){ip=s.slice(0,last);dp=after}}
   const n=parseFloat(ip.replace(/[.,]/g,'')+(dp?'.'+dp:''));if(isNaN(n))return null;return cur?{v:n*mul,cur}:n*mul}
+// what one unit of a currency is worth: here a dot is always a decimal ("26.123" is twenty-six and a bit)
+const parseRate=s=>{let t=String(s??'').trim();t=/^\d+,\d{1,3}$/.test(t)&&!/^\d{1,3},\d{3}$/.test(t)?t.replace(',','.'):t.replace(/[,\s]/g,'');const v=parseFloat(t);return v>0?v:null};
+// the thousands are marked while an amount is typed: "45000" reads 45,000 at every step. s is what the field says, c where the cursor is.
+// o.prev what it said before, o.line a sentence with an amount in it, o.rate a rate (its dot is never a thousands mark). Gives [text, cursor]
+function commas(s,c,o={}){const prev=o.prev||'',del=s.length<prev.length,ok=t=>/^\d{1,3}(,\d{3})+$/.test(t),mark=d=>d.replace(/\B(?=(\d{3})+$)/g,',');
+  // a comma typed by hand is a decimal ("12,5"), and so is a pasted one
+  if(!o.line){if(s.length===prev.length+1&&s[c-1]===','&&/\d/.test(s[c-2]||''))s=s.slice(0,c-1)+(/^[\d,]*\./.test(s.slice(c))||/\.\d*$/.test(s.slice(0,c-1))?'':'.')+s.slice(c);
+    s=s.replace(/\d{1,3}(?:\.\d{3}){2,}(?!\d)/g,m=>m.replace(/\./g,''));if(!del)s=s.replace(/(^|[^\d,.])(\d+),(\d{1,2})(?![\d,.])/g,'$1$2.$3')}
+  const out=s.replace(o.line?/(?:(?<=\d[x×])|(?<![\p{L}\d.,]))\d[\d,]*(?![\d.])/gu:/\d[\d,]*(?:\.\d*)?/g,(m,at)=>{
+    if(o.line){const t=m.replace(/,+$/,''),end=m.slice(t.length);if(ok(t))return m;if(!t.includes(','))return (t.length>3?mark(t):t)+end;const g=t.split(',').pop().length,was=(prev.slice(at).match(/^[\d,]*\d/)||[''])[0];
+      return g>=3||(del&&ok(was))?mark(t.replace(/,/g,''))+end:m}
+    let [a,b]=m.split('.');a=a.replace(/,/g,'');if(b&&b.length===3&&!del&&!o.rate&&+a>0){a+=b;b=null}return mark(a)+(b!=null?'.'+b:'')});
+  let n=s.slice(0,c).replace(/[.,]/g,'').length,p=0;while(p<out.length&&n>0){if(!/[.,]/.test(out[p]))n--;p++}
+  if(/[.,]/.test(s[c-1]||'')&&s[c-1]===out[p])p++;return [out,p]}
 
 // ---------- reference places ----------
 const STA=new Map(STATIONS.map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
@@ -163,12 +177,14 @@ function save(why){
 }
 // Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
 function change(fn,log){if(T.seed)delete T.seed;
-  const before=JSON.stringify(T);
-  fn();const moved=fitItems();
+  const before=JSON.stringify(T),paid=typeof xpPaidWas==='function'?xpPaidWas():null;
+  fn();const moved=fitItems(),kept=paid?xpPaidKeep(paid,log):[];
   UNDO.push({b:before,a:JSON.stringify(T),text:log&&log.text||''});if(UNDO.length>60)UNDO.shift();
   if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
   if(T.activity.length>200)T.activity.length=200;
   save();render();
+  // a paid place left the plan: said after the caller's own message
+  if(kept.length)setTimeout(()=>toast((kept.length===1?kept[0].ti+' stays':kept.length+' paid places stay')+' in Split: the money was spent',true),0);
   if(moved.length)toast(moved.length===1?moved[0]+' moved to No date yet':moved.length+' things moved to No date yet',true);
 }
 // a city made shorter: what was on a day it no longer has keeps its city and loses only its day
@@ -452,4 +468,4 @@ function mergeTickets(){if(typeof AP==='undefined'||AP.size<500)return false;con
     for(;;){const nx=fl.find(x=>!used.has(x.id)&&x!==cur&&!L.includes(x)&&x.from===cur.to&&((x.tkOf&&x.tkOf===r.id)||(!x.tkOf&&!r.src&&!x.src&&!r.stops&&!x.stops&&x.by===r.by&&x.at&&cur.at&&x.at>cur.at&&x.at-cur.at<=60&&(x.grp||'')===(r.grp||'')&&(x.alt||'')===(r.alt||'')&&+x.price===+r.price)));if(!nx)break;L.push(nx);cur=nx}
     if(L.length>1){L.forEach(x=>used.add(x.id));groups.push(L)}}
   if(!groups.length)return false;
-  change(()=>{for(const L of groups){foldLegs(L);const gone=new Set(L.slice(1).map(x=>x.id));T.items=T.items.filter(x=>!gone.has(x.id))}},{text:'joined '+groups.length+' flight'+(groups.length>1?'s':'')+' with stops into one booking'});return true}
+  change(()=>{for(const L of groups){foldLegs(L);const gone=new Set(L.slice(1).map(x=>x.id));T.items=T.items.filter(x=>!gone.has(x.id))}},{text:'joined '+groups.length+' flight'+(groups.length>1?'s':'')+' with stops into one booking',fold:1});return true}

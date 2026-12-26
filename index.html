@@ -817,6 +817,8 @@ img.wait,img.bad{content:var(--blank);background:var(--bg-muted)}
 .rways button svg{color:var(--muted)}.rways button.on{box-shadow:0 0 0 2px var(--ink)}.rways button.on svg{color:var(--accent-ink)}
 /* toast */
 .toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:var(--fs-13);font-weight:var(--fw-medium);padding:8px 14px;border-radius:var(--r-md);z-index:90;box-shadow:var(--sh-3);display:flex;gap:10px;align-items:center}
+/* in Split the head and the line you type in are at the top: what just happened is said at the foot */
+#app:has(#split:not(.hide)) .toast{top:auto;bottom:var(--sp-6)}
 .toast button{border:0;background:none;color:#FDBA74;font-weight:var(--fw-bold);cursor:pointer}
 
 /* ---------- phone / Today ---------- */
@@ -2379,6 +2381,7 @@ span.prow{cursor:default}
 .ows circle{stroke:var(--ink);stroke-width:4;transition:stroke var(--dur-1) var(--ease)}.ows text{text-anchor:middle}.owsl{font-size:var(--fs-15);font-weight:var(--fw-bold)}.owsn{font-size:var(--fs-13);font-weight:var(--fw-medium);fill:var(--bg)}.ows:hover circle,.ows.on circle{stroke:var(--bg)}
 .owb{flex:1;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-5);border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--bg)}.owb .sl:not(:first-child){margin-top:var(--sp-3)}
 .owd{display:flex;align-items:center;gap:var(--sp-3);min-height:52px}.owdt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.owdt b{font-size:var(--fs-15);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.owdt small{font-size:var(--fs-12);color:var(--muted)}.owd .ib{width:40px;height:40px;border-radius:50%;background:var(--bg-muted)}
+.owdb{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);min-height:52px;padding:0;border:0;border-radius:var(--r-md);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.owdb:hover b{color:var(--accent-ink)}
 .owp2{display:flex}.owp2 .av+.av{margin-left:-8px;box-shadow:0 0 0 2px var(--bg)}.owpot{background:var(--ink-3);color:var(--bg)}
 .owall{align-self:stretch}.owper{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:var(--r-md)}.owper.on{background:var(--bg-subtle);box-shadow:0 0 0 var(--sp-2) var(--bg-subtle)}
 .ownext{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-13)}.ownext b{font-weight:var(--fw-semibold)}
@@ -2395,13 +2398,13 @@ span.prow{cursor:default}
 .owday{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-5) var(--sp-3) var(--sp-2);font-size:var(--fs-13)}.owf+.owday{margin-top:var(--sp-1)}.owday b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.owday span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}.owday span i{width:16px;height:4px;border-radius:2px;background:var(--c)}.owday em{margin-left:auto;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 .owcard{border-radius:var(--r-xl);background:var(--bg);box-shadow:var(--sh-1);overflow:hidden}
 .owr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);width:100%;min-height:64px;padding:var(--sp-2) var(--sp-4);border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.owr+.owr{border-top:1px solid var(--line-soft)}.owr:hover{background:var(--bg-subtle)}
-.owrt{display:flex;flex-direction:column;gap:2px;min-width:0}.owrt b{display:flex;align-items:center;gap:6px;font-size:var(--fs-15);font-weight:var(--fw-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.owrt b svg{flex:none;color:var(--muted)}.owrt b em{font:var(--fw-medium) var(--fs-11) Inter,system-ui,sans-serif;color:var(--muted)}.owrt small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owrt{display:flex;flex-direction:column;gap:2px;min-width:0}.owrt b{display:flex;align-items:center;gap:6px;font-size:var(--fs-15);font-weight:var(--fw-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.owrt b>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.owrt b svg{flex:none;color:var(--muted)}.owrt small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .owra{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-variant-numeric:tabular-nums}.owra b{font-size:var(--fs-15);font-weight:var(--fw-semibold);color:var(--muted)}.owra.in b{color:var(--ok-ink)}.owra.out b{color:var(--accent-ink)}.owr.pay .owra b{color:var(--ink)}
 .owsp{display:flex;gap:2px;width:72px;height:6px;border-radius:var(--r-pill);overflow:hidden}.owsp i{flex-basis:0}
 .owr.act{min-height:60px}.owr.act time{font-size:var(--fs-12);color:var(--muted)}.owr.act.new{background:var(--accent-soft)}.owr.act:not([data-act]){cursor:default}
 .owmore{margin:var(--sp-4) auto 0;display:flex}.owe{padding-top:var(--sp-10)}.owe3{display:flex;margin-bottom:var(--sp-2)}.owe3 .av{box-shadow:0 0 0 3px var(--bg-muted)}.owe3 .av+.av{margin-left:-10px}
 /* totals */
-.owtb{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-4)}.owtb .segs{background:var(--bg);box-shadow:var(--sh-1)}.owtb .segs>.on{background:var(--ink);color:var(--bg)}.owtb .segs>.ind{background:var(--ink)}
+.owtb{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-4)}.owtb .segs{flex:0 1 280px;background:var(--bg);box-shadow:var(--sh-1)}.owtb .chip{height:40px;padding:0 var(--sp-4);background:var(--bg);box-shadow:var(--sh-1)}.owtb .chip.on{background:var(--ink)}.owtb .segs>.on{background:var(--ink);color:var(--bg)}.owtb .segs>.ind{background:var(--ink)}
 .owfig{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-8);padding:0 var(--sp-2) var(--sp-5)}.owfig>div{display:flex;flex-direction:column;gap:var(--sp-1)}.owfig b{font-size:var(--fs-44);font-weight:var(--fw-medium);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.owfig small{font-size:var(--fs-13);color:var(--muted)}
 .owbox{margin-bottom:var(--sp-4);padding:var(--sp-5);border-radius:var(--r-xl);background:var(--bg);box-shadow:var(--sh-1)}.owbox h3{margin:0 0 var(--sp-3);font-size:var(--fs-15);font-weight:var(--fw-semibold)}.owbox .shmo{margin:0 -2px var(--sp-3)}
 .owkl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp-6)}.owkl button{display:flex;align-items:center;gap:var(--sp-2);min-height:40px;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-13);color:inherit;text-align:left;cursor:pointer}.owkl i{width:8px;height:8px;border-radius:50%}.owkl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.owkl b{font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.owkl button:hover span{color:var(--accent-ink)}
@@ -2414,12 +2417,17 @@ span.prow{cursor:default}
 .owsb u{position:relative;flex:none;width:0;z-index:2;cursor:ew-resize;touch-action:none}.owsb u::before{content:"";position:absolute;left:-21px;top:-2px;width:40px;height:44px}.owsb u::after{content:"";position:absolute;left:-7px;top:6px;width:12px;height:28px;border-radius:var(--r-pill);background:var(--bg);box-shadow:var(--sh-2);transition:scale var(--dur-1) var(--ease)}.owsb u:hover::after,.owsb.on u::after{scale:1.1}
 .owpp,.owli2{display:flex;flex-direction:column}.owpp>div,.owli2>div{display:flex;align-items:center;gap:var(--sp-3);min-height:48px}.owpp>div+div,.owli2>div+div{border-top:1px solid var(--line-soft)}.owpp span:not(.av){flex:1;min-width:0;display:flex;flex-direction:column}.owpp b,.owli2 b{font-size:var(--fs-15);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.owpp small{font-size:var(--fs-12);color:var(--muted)}
 .owli2>div{min-height:40px;font-size:var(--fs-13)}.owli2>div>span:first-child{flex:1}.owli2 b{font-size:var(--fs-13)}.owav{display:flex}.owav .av+.av{margin-left:-4px}
+.owbk{display:flex;flex-direction:column;gap:var(--sp-3)}.owbk .shpr small{font-size:var(--fs-12);color:var(--muted)}.owok{display:grid;color:var(--ok)}.owpv .compose{flex:none}
 .owtags{display:flex;flex-wrap:wrap;gap:6px}.owtags:empty{display:none}.owlog{padding:var(--sp-1) 0;font-size:var(--fs-12);color:var(--muted)}
 .owrc{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}.owrc>span{position:relative}.owrc img{width:72px;height:72px;object-fit:cover;border-radius:var(--r-md);background:var(--bg-muted)}.owrc button:has(img){padding:0;border:0;background:none;cursor:zoom-in}.owrc .ib{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:var(--sh-1)}.owrc label{cursor:pointer}
 .owbig{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:var(--r-md);background:var(--bg-muted)}
-.owhero{display:flex;align-items:center;gap:var(--sp-3)}.owhero .owi{width:48px;height:48px;cursor:pointer}.owhero input{flex:1;min-width:0;height:48px;padding:0;border:0;outline:none;background:none;font-size:var(--fs-20);font-weight:var(--fw-semibold)}.owhero input::placeholder,.owamt input::placeholder{color:var(--faint)}
-.owamt{display:flex;align-items:center;gap:var(--sp-2)}.owamt input{flex:1;min-width:0;height:56px;padding:0;border:0;outline:none;background:none;color:inherit;font-size:var(--fs-44);font-weight:var(--fw-medium);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.owcop:empty{display:none}
-.owwho{display:flex;flex-wrap:wrap;gap:6px}.owwho button{display:inline-flex;align-items:center;gap:var(--sp-2);height:40px;padding:0 var(--sp-4);border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-medium) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);cursor:pointer}.owwho button:has(.av){padding-left:6px}.owwho [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.side:has(.owhero) .phd .mi{display:none}.owhero{display:flex;align-items:center;gap:var(--sp-3)}.owhero .owi{width:48px;height:48px;cursor:pointer}.owhero input{flex:1;min-width:0;height:48px;padding:0;border:0;outline:none;background:none;font-size:var(--fs-20);font-weight:var(--fw-semibold)}.owhero input::placeholder,.owamt input::placeholder{color:var(--faint)}
+.owamt{display:flex;align-items:center;gap:var(--sp-2)}.owamt input{flex:1;min-width:0;height:56px;padding:0;border:0;outline:none;background:none;color:inherit;font-size:var(--fs-44);font-weight:var(--fw-medium);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.owcop{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-3);font-size:var(--fs-13)}.owcop:empty{display:none}.owcop .lnk{padding:0}
+.owwho{display:flex;flex-wrap:wrap;gap:6px}.owwho>:is(button,label){display:inline-flex;align-items:center;gap:var(--sp-2);height:40px;padding:0 var(--sp-4);border:0;border-radius:var(--r-pill);background:var(--bg-muted);font:var(--fw-medium) var(--fs-13) Inter,system-ui,sans-serif;color:var(--ink-2);cursor:pointer}.owwho button:has(.av){padding-left:6px}.owwho svg{flex:none}.owwho [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.owmo{margin:var(--sp-1) 0}.owdt1{position:relative}.owdt1 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.owdt1 input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.owwho label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.owfr{align-items:center}.owfr small{margin-left:auto;font-size:var(--fs-12);color:var(--muted);font-variant-numeric:tabular-nums}
+.owcm{display:flex;flex-direction:column}.owcm>.lnk{align-self:flex-start;min-height:40px}.owmk{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);min-height:52px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left}.owmk+.owmk{border-top:1px solid var(--line-soft)}.owmk .owi{width:32px;height:32px}.owmk>b{font-size:var(--fs-15);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}button.owmk{cursor:pointer}button.owmk:hover .owrt b{color:var(--accent-ink)}
+.owwh{display:flex;flex-direction:column}.owwh .owopt{width:100%}
 .owed .owmd{border-radius:var(--r-pill)}.owed .owmd>*{padding:0 var(--sp-1)}
 .owrows{display:flex;flex-direction:column}.owpr{display:flex;align-items:center;gap:var(--sp-3);min-height:48px}.owpr+.owpr{border-top:1px solid var(--line-soft)}.owpb{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);min-height:48px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left}button.owpb:not(:disabled){cursor:pointer}.owpb:disabled{color:inherit}.owpb b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.owpr.off .owpb{opacity:.4}
 .owpr input{width:104px;height:36px;padding:0 var(--sp-3);border:0;border-radius:var(--r-md);background:var(--bg-muted);font-size:var(--fs-15);text-align:right;font-variant-numeric:tabular-nums}.owpc{display:flex;align-items:center;gap:var(--sp-1);color:var(--muted)}.owpc input{width:64px;color:var(--ink)}.owpr em{min-width:72px;text-align:right;font-style:normal;font-size:var(--fs-15);font-variant-numeric:tabular-nums}.owpr input+em,.owpc+em,.owst+em{color:var(--muted);font-size:var(--fs-13)}
@@ -2438,8 +2446,11 @@ span.prow{cursor:default}
   .owq{padding:0;box-shadow:none}.owq .qin{background:var(--bg-muted);padding-left:var(--sp-4)}.owq .qmic:not(.go){background:none}.owhr{padding:var(--sp-2) 0 0}
   .owl1 .shs{position:sticky;top:0;margin:0 calc(-1*var(--sp-4)) var(--sp-2);padding:var(--sp-2) var(--sp-4);background:var(--bg)}.owl1 .shs>.segs{width:auto;padding:0;box-shadow:none}.owl1 .shs>.segs>button{padding:0 var(--sp-1)}
   .owcard{border-radius:0;box-shadow:none;margin:0 calc(-1*var(--sp-4))}.owday{margin-left:0;margin-right:0}.owf .srch,.owf .chip:not(.on),.owtb .segs{background:var(--bg-muted);box-shadow:none}.owf{flex-wrap:wrap}.owf .srch{flex:1 1 140px}
-  .owv1 .owb{padding:0;border-radius:0}.owbox{padding:0 0 var(--sp-5);box-shadow:none;border-radius:0}.owtb .segs{flex:1 1 auto}.owfig{gap:var(--sp-3) var(--sp-6);padding:0 0 var(--sp-5)}.owfig b{font-size:var(--fs-28)}.owkl{grid-template-columns:minmax(0,1fr)}
-  .owe3 .av{box-shadow:0 0 0 3px var(--bg)}.owm{display:block;max-width:440px;margin:0 auto}.owview .sec.sm,.side .owed .owli>.sec.sm,.pvfacts .sec.sm{height:40px;padding:0 var(--sp-4)}
+  .owv1 .owb{padding:0;border-radius:0}.owbox{padding:0 0 var(--sp-5);box-shadow:none;border-radius:0}.owtb .segs{flex:1 1 180px}.owfig{gap:var(--sp-3) var(--sp-6);padding:0 0 var(--sp-5)}.owfig b{font-size:var(--fs-28)}.owkl{grid-template-columns:minmax(0,1fr)}
+  .owwho>:is(button,label){padding:0 var(--sp-3);gap:6px}.owwho button:has(.av){padding-left:4px}.owtb .chip:not(.on){background:var(--bg-muted);box-shadow:none}
+  #app:has(#split:not(.hide)) .toast{bottom:calc(104px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px)}body.panel-on #app:has(#split:not(.hide)) .toast{top:var(--sp-3);bottom:auto}
+  .side:has(.owpv) .phd .sub{display:block}
+  .owe3 .av{box-shadow:0 0 0 3px var(--bg)}.owm{display:block;max-width:440px;margin:0 auto}:is(.owview,.owpv,.owed,.pvfacts) :is(.sec,.pri).sm{min-height:40px}
 }
 
 /* the rows of an open day */
@@ -2859,6 +2870,20 @@ function parseAmt(v){let s=String(v??'').trim().toLowerCase();if(!s)return null;
   if(seps.length){const last=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));const after=s.slice(last+1);const mixed=s.includes('.')&&s.includes(',');
     if(mixed||(seps.length===1&&(after.length!==3||mul>1))){ip=s.slice(0,last);dp=after}}
   const n=parseFloat(ip.replace(/[.,]/g,'')+(dp?'.'+dp:''));if(isNaN(n))return null;return cur?{v:n*mul,cur}:n*mul}
+// what one unit of a currency is worth: here a dot is always a decimal ("26.123" is twenty-six and a bit)
+const parseRate=s=>{let t=String(s??'').trim();t=/^\d+,\d{1,3}$/.test(t)&&!/^\d{1,3},\d{3}$/.test(t)?t.replace(',','.'):t.replace(/[,\s]/g,'');const v=parseFloat(t);return v>0?v:null};
+// the thousands are marked while an amount is typed: "45000" reads 45,000 at every step. s is what the field says, c where the cursor is.
+// o.prev what it said before, o.line a sentence with an amount in it, o.rate a rate (its dot is never a thousands mark). Gives [text, cursor]
+function commas(s,c,o={}){const prev=o.prev||'',del=s.length<prev.length,ok=t=>/^\d{1,3}(,\d{3})+$/.test(t),mark=d=>d.replace(/\B(?=(\d{3})+$)/g,',');
+  // a comma typed by hand is a decimal ("12,5"), and so is a pasted one
+  if(!o.line){if(s.length===prev.length+1&&s[c-1]===','&&/\d/.test(s[c-2]||''))s=s.slice(0,c-1)+(/^[\d,]*\./.test(s.slice(c))||/\.\d*$/.test(s.slice(0,c-1))?'':'.')+s.slice(c);
+    s=s.replace(/\d{1,3}(?:\.\d{3}){2,}(?!\d)/g,m=>m.replace(/\./g,''));if(!del)s=s.replace(/(^|[^\d,.])(\d+),(\d{1,2})(?![\d,.])/g,'$1$2.$3')}
+  const out=s.replace(o.line?/(?:(?<=\d[x×])|(?<![\p{L}\d.,]))\d[\d,]*(?![\d.])/gu:/\d[\d,]*(?:\.\d*)?/g,(m,at)=>{
+    if(o.line){const t=m.replace(/,+$/,''),end=m.slice(t.length);if(ok(t))return m;if(!t.includes(','))return (t.length>3?mark(t):t)+end;const g=t.split(',').pop().length,was=(prev.slice(at).match(/^[\d,]*\d/)||[''])[0];
+      return g>=3||(del&&ok(was))?mark(t.replace(/,/g,''))+end:m}
+    let [a,b]=m.split('.');a=a.replace(/,/g,'');if(b&&b.length===3&&!del&&!o.rate&&+a>0){a+=b;b=null}return mark(a)+(b!=null?'.'+b:'')});
+  let n=s.slice(0,c).replace(/[.,]/g,'').length,p=0;while(p<out.length&&n>0){if(!/[.,]/.test(out[p]))n--;p++}
+  if(/[.,]/.test(s[c-1]||'')&&s[c-1]===out[p])p++;return [out,p]}
 
 // ---------- reference places ----------
 const STA=new Map(STATIONS.map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
@@ -3004,12 +3029,14 @@ function save(why){
 }
 // Every change goes through change(): it keeps an undo step, logs it for the others, saves and redraws.
 function change(fn,log){if(T.seed)delete T.seed;
-  const before=JSON.stringify(T);
-  fn();const moved=fitItems();
+  const before=JSON.stringify(T),paid=typeof xpPaidWas==='function'?xpPaidWas():null;
+  fn();const moved=fitItems(),kept=paid?xpPaidKeep(paid,log):[];
   UNDO.push({b:before,a:JSON.stringify(T),text:log&&log.text||''});if(UNDO.length>60)UNDO.shift();
   if(log)T.activity.unshift({by:ME,at:Date.now(),text:log.text,ref:log.ref||null});
   if(T.activity.length>200)T.activity.length=200;
   save();render();
+  // a paid place left the plan: said after the caller's own message
+  if(kept.length)setTimeout(()=>toast((kept.length===1?kept[0].ti+' stays':kept.length+' paid places stay')+' in Split: the money was spent',true),0);
   if(moved.length)toast(moved.length===1?moved[0]+' moved to No date yet':moved.length+' things moved to No date yet',true);
 }
 // a city made shorter: what was on a day it no longer has keeps its city and loses only its day
@@ -3293,7 +3320,7 @@ function mergeTickets(){if(typeof AP==='undefined'||AP.size<500)return false;con
     for(;;){const nx=fl.find(x=>!used.has(x.id)&&x!==cur&&!L.includes(x)&&x.from===cur.to&&((x.tkOf&&x.tkOf===r.id)||(!x.tkOf&&!r.src&&!x.src&&!r.stops&&!x.stops&&x.by===r.by&&x.at&&cur.at&&x.at>cur.at&&x.at-cur.at<=60&&(x.grp||'')===(r.grp||'')&&(x.alt||'')===(r.alt||'')&&+x.price===+r.price)));if(!nx)break;L.push(nx);cur=nx}
     if(L.length>1){L.forEach(x=>used.add(x.id));groups.push(L)}}
   if(!groups.length)return false;
-  change(()=>{for(const L of groups){foldLegs(L);const gone=new Set(L.slice(1).map(x=>x.id));T.items=T.items.filter(x=>!gone.has(x.id))}},{text:'joined '+groups.length+' flight'+(groups.length>1?'s':'')+' with stops into one booking'});return true}
+  change(()=>{for(const L of groups){foldLegs(L);const gone=new Set(L.slice(1).map(x=>x.id));T.items=T.items.filter(x=>!gone.has(x.id))}},{text:'joined '+groups.length+' flight'+(groups.length>1?'s':'')+' with stops into one booking',fold:1});return true}
 
 // ===== money.js =====
 // ---------- shared money: who paid, who owes, how to settle ----------
@@ -3303,7 +3330,9 @@ function mergeTickets(){if(typeof AP==='undefined'||AP.size<500)return false;con
 //   on is the real date it was paid ('2027-06-14'): an expense is a record of something that happened, not a plan, so it does not move with the trip
 //   mode: eq equal, ex exact amounts, pc percent, sh shares, adj equal and then more or less, it line by line of the receipt
 //   rf: a refund (money that came back). del: deleted, by whom and when; it can be brought back
-// A payment between two people: {id,k:'pay',from,to,v,cur,r,on,how,note}
+//   rep: it repeats ({e:'d|w|f|m',until}); the later dates are counted, not stored, and one changed on its own is kept as <id>@<date> with rof
+//   part: only a part of the price of its place in the plan (a deposit), so the rest is still to pay. was: the id it had before
+// A payment between two people: {id,k:'pay',from,to,v,cur,r,on,how,note,of}; of: the expense it is towards, when it pays one back bit by bit
 const XDEC={COP:0,JPY:0,KRW:0},xpDec=c=>XDEC[c]??2;
 const xpRound=(v,c)=>{const m=10**xpDec(c);return Math.round((v+Number.EPSILON*Math.sign(v))*m)/m};
 // the kinds of expense, with the words that give one away, in English and Spanish
@@ -3349,7 +3378,7 @@ function xpCheck(e,all){const c=e.cur||'COP',tol=.5/10**xpDec(c);if(!(e.v>0))ret
   if(e.mode==='pc'){const l=Math.round((100-xpSum(e.w))*100)/100;if(Math.abs(l)>.01)return {bad:'pc',left:l}}
   if(e.mode==='ex'){const l=xpRound(e.v-xpSum(e.w),c);if(Math.abs(l)>tol)return {bad:'ex',left:l}}
   if(e.mode==='sh'&&!(xpSum(e.w)>0))return {bad:'who'};
-  if(e.mode==='adj'&&xpSum(e.w)>e.v+tol)return {bad:'ex',left:xpRound(e.v-xpSum(e.w),c)};
+  if(e.mode==='adj'){if(xpSum(e.w)>e.v+tol)return {bad:'ex',left:xpRound(e.v-xpSum(e.w),c)};const lo=Object.entries(xpParts(e,all)).find(([,v])=>v<-tol);if(lo)return {bad:'low',who:lo[0]}}
   if(e.mode==='it'&&!(e.li||[]).some(l=>+l.v))return {bad:'li'};
   if(!Object.keys(xpParts(e,all)).length)return {bad:'who'};return {bad:''}}
 const xpR=e=>!e.cur||e.cur==='COP'?1:e.r||rate(e.cur);
@@ -3361,9 +3390,9 @@ function xpNet(L,all){const N={},g=k=>N[k]=N[k]||{id:k,paid:0,share:0,sent:0,got
     if(e.k==='pay'){g(e.from).sent+=e.v*r;g(e.to).got+=e.v*r;continue}
     const s=e.rf?-1:1,p=xpParts(e,all);for(const k in e.pay||{})g(k).paid+=s*e.pay[k]*r;for(const k in p)g(k).share+=s*p[k]*r}
   for(const k in N){const n=N[k];n.v=n.paid-n.share+n.sent-n.got}return N}
-// the same, one currency at a time and in that currency
-function xpNetCur(L,all){const by={};for(const e of L)if(!e.del)(by[e.cur||'COP']=by[e.cur||'COP']||[]).push({...e,r:1,cur:e.cur||'COP'});
-  const out={};for(const c in by)out[c]=xpNet(by[c].map(e=>({...e,r:1})),all);return out}
+// the same, one currency at a time and in that currency (each keeps its own cents)
+const xpOnly=(L,c)=>L.filter(e=>!e.del&&(e.cur||'COP')===c).map(e=>({...e,r:1}));
+function xpNetCur(L,all){const out={};for(const c of new Set(L.map(e=>e.cur||'COP'))){const x=xpOnly(L,c);if(x.length)out[c]=xpNet(x,all)}return out}
 // the fewest payments that leave everyone even: first two who cancel out exactly, then the largest debt to the largest credit
 function xpMoves(N,tol=1){const D=[],C=[],M=[];for(const n of Object.values(N)){if(n.v<-tol)D.push({id:n.id,v:-n.v});else if(n.v>tol)C.push({id:n.id,v:n.v})}
   for(const d of D)for(const c of C)if(d.v&&c.v&&Math.abs(d.v-c.v)<=tol){M.push({from:d.id,to:c.id,v:d.v});d.v=c.v=0}
@@ -3375,6 +3404,21 @@ function xpPairs(L,all,tol=1){const P={},add=(a,b,v)=>{if(a===b||!v)return;const
     const s=e.rf?-1:1,p=xpParts(e,all),tot=xpSum(e.pay);if(!tot)continue;for(const a in p)for(const b in e.pay)add(a,b,s*p[a]*r*e.pay[b]/tot)}
   return Object.entries(P).filter(([,v])=>Math.abs(v)>tol).map(([k,v])=>{const [a,b]=k.split('|');return v>0?{from:a,to:b,v}:{from:b,to:a,v:-v}}).sort((a,b)=>b.v-a.v)}
 
+// what makes up the debt from a to b: every expense one of them paid for the other and every payment between them, in pesos (above zero is
+// what a owes b). They add up to the pair's own debt; when payments are joined, the rest came through the others
+function xpLedger(L,all,a,b){const out=[];for(const e of L){if(e.del)continue;const r=xpR(e);let v=0;
+    if(e.k==='pay')v=e.from===a&&e.to===b?-e.v*r:e.from===b&&e.to===a?e.v*r:0;
+    else{const s=e.rf?-1:1,p=xpParts(e,all),tot=xpSum(e.pay);if(tot)v=s*r*((p[a]||0)*(+(e.pay||{})[b]||0)-(p[b]||0)*(+(e.pay||{})[a]||0))/tot}
+    if(Math.abs(v)>1e-6)out.push({e,v})}return out.sort((x,y)=>xpWhen(x.e,y.e))}
+// who still owes something for one expense, in its money: their part less what they put in, what they have paid back towards it, and what is
+// left. Nobody owes more for one expense than they owe in all, so a general payment that leaves someone even clears every one of them
+function xpOwed(e,L,all,N){if(e.k==='pay'||e.rf)return [];const p=xpParts(e,all),py=e.pay||{},r=xpR(e),c=e.cur||'COP',tol=.6/10**xpDec(c),net=k=>(p[k]||0)-(+py[k]||0),to=Object.keys(py).sort((a,b)=>net(a)-net(b))[0];
+  return Object.keys(p).filter(k=>net(k)>tol&&k!==to).map(id=>{const owe=xpRound(net(id),c),back=xpRound(L.filter(m=>m.k==='pay'&&!m.del&&m.of&&(m.of===e.id||m.of===e.was)&&m.from===id).reduce((s,m)=>s+m.v*xpR(m),0)/r,c),max=-((N[id]||{v:0}).v)/r;
+    const left=Math.max(0,xpRound(Math.min(owe-back,max),c));return {id,to,owe,back:Math.min(owe,back),left:left>tol?left:0}})}
+// the same thing written down twice, by two people or by the same one: one that says the same amount, within a day (three for a payment)
+function xpTwin(e,L){const far=(a,b)=>a&&b?Math.abs(Date.parse(a)-Date.parse(b))/864e5:0,tol=.5/10**xpDec(e.cur||'COP'),py=x=>Object.keys(x.pay||{}).filter(k=>+x.pay[k]).sort().join();
+  return L.find(x=>x.id!==e.id&&x.k===e.k&&!x.del&&(x.cur||'COP')===(e.cur||'COP')&&Math.abs(x.v-e.v)<=tol&&!x.rf===!e.rf&&!(e.rof&&x.rof===e.rof)&&(e.k==='pay'?x.from===e.from&&x.to===e.to&&far(x.on,e.on)<=3:py(x)===py(e)&&far(x.on,e.on)<=(x.virt==='item'?999:1)&&(x.by!==e.by||xpPlain(x.ti).trim()===xpPlain(e.ti).trim())))}
+
 // ---- everything there is to count ----
 const xpISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const xpToday=()=>xpISO(new Date());
@@ -3382,13 +3426,45 @@ const xpToday=()=>xpISO(new Date());
 function xpRepeats(e,today){const out=[],R=e.rep;if(!R||!e.on)return out;const [y,m,d]=e.on.split('-').map(Number),end=R.until&&R.until<today?R.until:today;
   for(let n=1;n<800;n++){let x;if(R.e==='m'){const last=new Date(Date.UTC(y,m-1+n+1,0)).getUTCDate();x=new Date(Date.UTC(y,m-1+n,Math.min(d,last)))}else x=new Date(Date.UTC(y,m-1,d+n*(R.e==='w'?7:R.e==='f'?14:1)));
     const s=x.toISOString().slice(0,10);if(s>end)break;out.push(s)}return out}
+// a place of the plan that is paid, as an expense. i.paid is what it was when it was paid ({on,v,cur,r,w}): a night more in the plan, a new
+// rate or someone who joins later does not change money that has already moved
+const xpWho=(i,t=T)=>{const real=sharers(i).filter(k=>!((t.people||[]).find(p=>p.id===k)||{}).pending);return real.length?real:sharers(i)};
+function xpOfItem(i,t=T){const p=i.paid||{},c=p.v!=null?p.cur:i.cur||'COP',tot=p.v!=null?null:totalCost(i),v=p.v!=null?p.v:tot?xpRound(tot/rate(c),c):0;if(!v)return null;
+  return {id:'it:'+i.id,k:'exp',ti:xpTitle(i),v,cur:c,r:p.r||null,on:p.on||null,cat:XCATK[i.kind]||'other',pay:{[i.paidBy]:v},mode:'eq',w:Object.fromEntries((p.w||xpWho(i,t)).map(k=>[k,1])),item:i.id,by:i.paidBy,at:i.at||0,virt:'item'}}
+const xpPriceKey=i=>JSON.stringify([i.price??null,i.cur||'COP',i.per||'',i.who||[]]),xpFolks=()=>T.people.map(p=>p.id).join();
+const xpFreeze=(i,o={})=>{const p=o.paid||{},x=xpOfItem({...i,paid:null});return {on:p.on||null,...(x?{v:x.v,cur:x.cur,r:p.r&&p.cur===x.cur?p.r:rate(x.cur),w:Object.keys(x.w)}:{})}};
+// round every change of the trip (change() in core.js): what was paid before it, then what to keep after it.
+// Newly paid: today and today's rate. A new price: the new amount. Taken out of the plan: the money was spent all the same, so it becomes an
+// expense of its own. fold: the item went into another one, which carries its price
+function xpPaidWas(){const m=new Map();for(const i of T.items||[])if(i.paidBy)m.set(i.id,{k:xpPriceKey(i),x:xpOfItem(i)});return {m,folk:xpFolks(),t:T}}
+function xpPaidKeep(was,log){if(was.t!==T)return [];const now=new Set(),kept=[];
+  for(const i of T.items||[]){now.add(i.id);if(!i.paidBy){if(i.paid)delete i.paid;continue}const w=was.m.get(i.id);
+    if(!w){if(!i.paid)i.paid=xpFreeze(i,{paid:{on:xpToday()}})}
+    else if(!i.paid){if(w.x)i.paid=w.k===xpPriceKey(i)?{on:null,v:w.x.v,cur:w.x.cur,r:rate(w.x.cur),w:Object.keys(w.x.w)}:xpFreeze(i)}
+    else if(w.k!==xpPriceKey(i)&&was.folk===xpFolks())i.paid=xpFreeze(i,i)}
+  if(log&&log.fold)return kept;
+  const own=new Set((T.exp||[]).filter(e=>e.item&&!e.del).map(e=>e.item));
+  for(const [id,w] of was.m)if(!now.has(id)&&w.x&&!own.has(id)){const {virt,item,...e}=w.x;kept.push({...e,id:'kp'+id,was:'it:'+id,on:e.on||xpToday(),r:e.r||rate(e.cur),by:ME,at:Date.now(),src:'plan'})}
+  if(kept.length){const nu=new Set(kept.map(e=>e.id));T.exp=[...(T.exp||[]).filter(e=>!nu.has(e.id)),...kept]}return kept}
 // what is written down, what repeats, what the plan says is already paid, and the payments marked before Split had its own tab
-function xpAll(t=T,today=xpToday()){const own=t.exp||[],ids=new Set(own.map(e=>e.id)),out=own.filter(e=>!e.del),item=new Set(out.filter(e=>e.item).map(e=>e.item));
+function xpAll(t=T,today=xpToday()){const own=t.exp||[],ids=new Set(own.map(e=>e.id)),out=own.filter(e=>!e.del&&!(e.rep&&ids.has(e.id+'@'+e.on))),item=new Set(out.filter(e=>e.item).map(e=>e.item));
   for(const e of own)if(e.rep&&!e.del)for(const on of xpRepeats(e,today)){const id=e.id+'@'+on;if(!ids.has(id))out.push({...e,id,on,rep:null,rof:e.id,cm:[],log:[],virt:'rep'})}
-  for(const i of t.items||[]){if(!i.paidBy||item.has(i.id))continue;const tot=totalCost(i);if(!tot)continue;const c=i.cur||'COP',v=xpRound(tot/rate(c),c);
-    out.push({id:'it:'+i.id,k:'exp',ti:xpTitle(i),v,cur:c,r:null,on:null,cat:XCATK[i.kind]||'other',pay:{[i.paidBy]:v},mode:'eq',w:Object.fromEntries(sharers(i).map(k=>[k,1])),item:i.id,by:i.paidBy,at:i.at||0,virt:'item'})}
+  for(const i of t.items||[])if(i.paidBy&&!item.has(i.id)){const x=xpOfItem(i,t);if(x)out.push(x)}
   for(const m of t.payments||[])out.push({id:'pm:'+m.at,k:'pay',from:m.from,to:m.to,v:m.v,cur:'COP',r:1,on:xpISO(new Date(m.at)),by:m.from,at:m.at,virt:'pay'});
   return out}
+// a change to something that repeats. on: the date it was opened at; scope: 'one' that date, 'later' that one and those after it, 'all'.
+// nu: what it says now, or null to delete it. What was changed on its own before stays, and follows its date
+const xpShift1=(iso,k)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
+function xpSeries(E,id,on,scope,nu,by,at,nid){const B=E.find(x=>x.id===id);if(!B)return E;const old=JSON.parse(JSON.stringify(B)),mine=x=>x.rof===id&&x.id.startsWith(id+'@'),was=x=>x.id.slice(id.length+1),gone={by,at},far='2099-12-31';
+  const days=b=>[b.on,...xpRepeats({...b,rep:{...b.rep,until:''}},far)],move=(L,from,to,key)=>{const a=days(from),b=to.rep?days(to):[];for(const x of L){const d=b[a.indexOf(was(x))];if(d){if(x.on===was(x))x.on=d;x.id=key+'@'+d;x.rof=key}}
+    for(const m of E)if(m.of&&m.of.startsWith(id+'@')){const d=b[a.indexOf(m.of.slice(id.length+1))];if(d)m.of=key+'@'+d}};
+  if(scope==='one'){const k=id+'@'+on,{rep,cm,log,...one}=nu||old,x={...one,id:k,rof:id,on:nu?nu.on:on,by:B.by,at:nu?B.at:at};if(!nu)x.del=gone;return [...E.filter(y=>y.id!==k),x]}
+  if(scope==='all'||on<=B.on){if(!nu){B.del=gone;E.forEach(x=>{if(mine(x)&&!x.del)x.del=gone});return E}
+    const k=Math.round((Date.parse(nu.on)-Date.parse(on))/864e5),{cm,log}=B;for(const q in B)delete B[q];Object.assign(B,nu,{id,on:k?xpShift1(old.on,k):old.on,by:old.by,at:old.at},cm?{cm}:{},log?{log}:{});
+    if(B.on!==old.on||(B.rep||{}).e!==old.rep.e)move(E.filter(mine),old,B,id);return E}
+  B.rep={...old.rep,until:xpShift1(on,-1)};const L=E.filter(x=>mine(x)&&was(x)>=on);
+  if(!nu){L.forEach(x=>{if(!x.del)x.del=gone});return E}
+  const N={...nu,id:nid,by,at};delete N.rof;delete N.cm;delete N.log;if(N.rep)N.rep={...N.rep,until:nu.rep.until||old.rep.until||''};move(L.filter(x=>was(x)>on),{...old,on},N,nid);return [...E.filter(x=>!(mine(x)&&was(x)===on)),N]}
 const xpWhen=(a,b)=>(b.on||'').localeCompare(a.on||'')||(b.at||0)-(a.at||0);
 // what one person's part comes to, in pesos, and a list of them added up by any key
 const xpMine=(e,who,all)=>e.k==='pay'?0:(xpParts(e,all)[who]||0)*xpR(e)*(e.rf?-1:1);
@@ -3412,14 +3488,22 @@ function xpParse(text,o){let s=' '+String(text||'').replace(/\s+/g,' ').trim()+'
   const who={me:o.me,i:o.me,yo:o.me,mi:o.me,mine:o.me};for(const p of o.people){const k=xpPlain(p.name).trim();if(k){who[k]=p.id;const f=k.split(' ')[0];if(!(f in who))who[f]=p.id}}
   const nm=Object.keys(who).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[^a-z0-9 ]/g,'\\$&')).join('|'),NM=`(?:${nm})(?![a-z0-9])`,LS=`${NM}(?:\\s*(?:,|and|y|e|&|\\+)\\s*${NM})*`,ALL='(?:all|everyone|everybody|all of us|todos|todas)(?![a-z])';
   const list=x=>[...x.matchAll(new RegExp(`(?<![a-z0-9])${NM}`,'g'))].map(m=>who[m[0]]),try1=(...rx)=>{for(const r of rx){const m=n.match(new RegExp(r));if(m){cut(m);return m}}return null};
-  let m=try1(`(?<![a-z])(?:paid by|pagado por|pagada por|la pago|lo pago|pago|pays|paga)\\s+(${LS})`,`(?<![a-z0-9])(${LS})\\s+(?:paid|pago|pague|pays|paga)(?![a-z])`);
-  if(m){out.pay=list(m[1])[0];out.found.pay=1}else if((m=try1('(?<![a-z])(?:pague|i paid|my treat|invito yo)(?![a-z])')))out.found.pay=1;
+  // "Juan paid me 50000", "I sent Dani 20 usd", "pagué 20000 a Dani": money from one person to another
+  const AMT=`[\\d.,]+(?:\\s?(?:millones|mil|k|m)(?![a-z]))?(?:\\s?(?:${XCURX})(?![a-z]))?`,SENT='(?:paid|pays|sent|gave|repaid|settled with|pago|paga|envio|mando|transfirio|devolvio|abono|dio)',MINE='(?:pague|envie|mande|transferi|devolvi|abone|di)',swap=(m,keep)=>{s=s.slice(0,m.index)+' '+keep+' '+s.slice(m.index+m[0].length);n=n.slice(0,m.index)+' '+xpPlain(keep)+' '+n.slice(m.index+m[0].length)};
+  const P2=(rx,f,t,k)=>{if(out.kind)return;const m=n.match(new RegExp(rx));if(!m)return;const from=f?who[m[f]]:o.me,to=t?who[m[t]]:o.me;if(!from||!to||from===to)return;swap(m,k?s.slice(m.index,m.index+m[0].length).match(new RegExp(AMT,'i'))[0]:'');out.kind='pay';out.from=from;out.to=to};
+  P2(`(?<![a-z0-9])(${NM})\\s+me\\s+${SENT}(?![a-z])`,1,0);P2(`(?<![a-z0-9])(${NM})\\s+(?:le\\s+)?${SENT}\\s+(?:back\\s+)?(?:a\\s+|to\\s+)?(${NM})(?:\\s+back(?![a-z]))?`,1,2);P2(`(?<![a-z0-9])(${NM})\\s+(?:le\\s+)?${SENT}\\s+${AMT}\\s+(?:a|to)\\s+(${NM})`,1,2,1);
+  P2(`(?<![a-z])(?:le\\s+)?(?:${MINE}|paid|sent|repaid)\\s+(?:a\\s+)?(${NM})(?:\\s+back(?![a-z]))?`,0,1);P2(`(?<![a-z])(?:le\\s+)?${MINE}\\s+${AMT}\\s+a\\s+(${NM})`,0,1,1);P2(`(?<![a-z])(?:paid|sent)\\s+${AMT}\\s+to\\s+(${NM})`,0,1,1);
+  // "I owe Dani 2000 yen for ramen", "Juan me debe 30 mil": the other one paid for it
+  const OW=(rx,d,c)=>{if(out.kind)return;const m=n.match(new RegExp(rx));if(!m)return;const a=d?who[m[d]]:o.me,b=c?who[m[c]]:o.me;if(!a||!b||a===b)return;cut(m);out.kind='owe';out.pay=b;out.w=[a];out.found.pay=out.found.w=1};
+  OW(`(?<![a-z0-9])(${NM})\\s+me\\s+debe(?![a-z])`,1,0);OW(`(?<![a-z0-9])(${NM})\\s+(?:le\\s+)?(?:owes?|debe|debo)\\s+(?:a\\s+)?(${NM})`,1,2);OW(`(?<![a-z])(?:le\\s+)?debo\\s+(?:a\\s+)?(${NM})`,0,1);
+  let m=out.kind?null:try1(`(?<![a-z])(?:paid by|pagado por|pagada por|la pago|lo pago|pago|pays|paga)\\s+(${LS})`,`(?<![a-z0-9])(${LS})\\s+(?:paid|pago|pague|pays|paga)(?![a-z])`);
+  if(m){out.pay=list(m[1])[0];out.found.pay=1}else if(!out.kind&&(m=try1('(?<![a-z])(?:pague|i paid|my treat|invito yo)(?![a-z])')))out.found.pay=1;
   const every=o.people.map(p=>p.id);
-  if((m=try1(`(?<![a-z])(?:(?:split|divided?|shared?|dividid[oa]|partid[oa])\\s+)?(?:between|among|entre)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:list(m[1]);
+  if(out.kind);else if((m=try1(`(?<![a-z])(?:(?:split|divided?|shared?|dividid[oa]|partid[oa])\\s+)?(?:between|among|entre)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:list(m[1]);
   else if((m=try1(`(?<![a-z])(?:split\\s+with|dividid[oa]\\s+con|shared\\s+with|with|con)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:[...new Set([out.pay,...list(m[1])])];
   else if((m=try1(`(?<![a-z])(?:only\\s+for|just\\s+for|solo\\s+para|only|just|solo|for|para)\\s+(${ALL}|${LS})`)))out.w=/^(all|every|tod)/.test(m[1])?every:list(m[1]);
   else if((m=try1(`(?<![a-z])${ALL}`)))out.w=every;
-  if(out.w)out.found.w=1;try1('(?<![a-z])(?:split|equally|dividido|dividida|por igual|a medias)(?![a-z])');
+  if(out.w)out.found.w=1;if(!out.kind)try1('(?<![a-z])(?:split|equally|dividido|dividida|por igual|a medias)(?![a-z])');
   // the date
   const shift=(iso,k)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
   if((m=try1('(?<![a-z])(?:day before yesterday|anteayer|antier)(?![a-z])')))out.on=shift(o.today,-2);else if((m=try1('(?<![a-z])(?:yesterday|ayer)(?![a-z])')))out.on=shift(o.today,-1);else if((m=try1('(?<![a-z])(?:today|hoy)(?![a-z])')))out.on=o.today;
@@ -3435,7 +3519,7 @@ function xpParse(text,o){let s=' '+String(text||'').replace(/\s+/g,' ').trim()+'
   const A=C.filter(x=>x.c).pop()||C.sort((a,b)=>b.v-a.v)[0];
   if(A){out.v=A.v;cut(A.m);if(A.c){const k=(XCUR.find(([,r])=>r.test(A.c))||[])[0],here=o.curOn&&o.curOn(out.on||o.today);out.cur=k==='¥'?(here==='JPY'?'JPY':'CNY'):k==='$'?(A.v>=1000?'COP':'USD'):k;out.found.cur=1}}
   if(!out.cur)out.cur=(o.curOn&&o.curOn(out.on||o.today))||o.cur||'COP';if(out.v!=null)out.v=xpRound(out.v,out.cur);
-  let ti=s.replace(/\s+/g,' ').trim().replace(/^(?:[-–:,.]|for |de |del |por |en |at |the )+/i,'').replace(/(?:[-–:,.]| for| de| por| en| at| and| y| with| con| of)+$/i,'').trim();
+  let ti=s.replace(/\s+/g,' ').trim().replace(/^(?:[-–:,.]|paid |pagu[eé] |for |de |del |por |para |en |at |the )+/i,'').replace(/(?:[-–:,.]| for| de| por| para| en| el| at| on| and| y| with| con| of| to| a)+$/i,'').trim();
   out.cat=xpCat(ti);out.ti=ti?ti[0].toUpperCase()+ti.slice(1):'';return out}
 
 // ---- Splitwise's own file, in and out ----
@@ -3447,11 +3531,13 @@ const XSW=[[/food|dining|grocer|comida|restauran|supermerc/,'food'],[/liquor|alc
 // a place of the plan, by a name short enough for a list; one that is only a link is its kind and its city
 function xpTitle(i){const s=String(i.title||'').split(' · ★')[0].split(' | ')[0].trim(),c=T.cities.find(c=>c.id===i.city);return /^https?:/i.test(s)?(i.kind==='stay'?'Hotel':XCAT[XCATK[i.kind]||'other'][0])+(c?' in '+c.name:''):s}
 function xpImport(text){const R=xpCSVrows(text);const h=R.findIndex(r=>r.length>5&&/date|fecha/i.test(r[0])&&/cost|costo|coste|importe/i.test(r[3]));if(h<0)return null;const names=R[h].slice(5).map(x=>x.trim());
-  const rows=R.slice(h+1).map(r=>({on:(r[0]||'').trim(),ti:(r[1]||'').trim(),sw:(r[2]||'').trim(),v:parseFloat(String(r[3]).replace(/,/g,'')),cur:(r[4]||'COP').trim().toUpperCase(),n:names.map((_,k)=>parseFloat(String(r[5+k]||0).replace(/,/g,''))||0)})).filter(r=>/^\d{4}-\d\d-\d\d/.test(r.on)&&r.v>0);
+  const rows=R.slice(h+1).map(r=>({on:(r[0]||'').trim(),ti:(r[1]||'').trim(),sw:(r[2]||'').trim(),v:parseFloat(String(r[3]).replace(/,/g,'')),cur:(r[4]||'COP').trim().toUpperCase(),n:names.map((_,k)=>parseFloat(String(r[5+k]||0).replace(/,/g,''))||0)})).filter(r=>/^\d{4}-\d\d-\d\d/.test(r.on)&&r.v)
+    // below zero: money that came back
+    .map(r=>r.v<0?{...r,v:-r.v,n:r.n.map(x=>-x),rf:1}:r);
   return {names,rows}}
 // map: for each name of the file, the person of the trip it is (null leaves that person's part out of the file: the row is skipped)
-function xpImported(I,map,by,at){const out=[],seen={};let skip=0;for(const r of I.rows){const sig=[r.on.slice(0,10),r.ti,r.v,r.cur,...r.n].join('|');seen[sig]=(seen[sig]||0)+1;
-    if(r.n.some((x,k)=>x&&!map[k])){skip++;continue}const id='sw'+xpHash(sig+'#'+seen[sig]).toString(36),b={id,ti:r.ti,cur:r.cur,on:r.on.slice(0,10),by,at,src:'splitwise'},c=r.cur;
+function xpImported(I,map,by,at){const out=[],seen={};let skip=0;for(const r of I.rows){const sig=[r.on.slice(0,10),r.ti,r.rf?-r.v:r.v,r.cur,...r.n.map(x=>r.rf?-x||0:x)].join('|');seen[sig]=(seen[sig]||0)+1;
+    if(r.n.some((x,k)=>x&&!map[k])){skip++;continue}const id='sw'+xpHash(sig+'#'+seen[sig]).toString(36),b={id,ti:r.ti,cur:r.cur,on:r.on.slice(0,10),by,at,src:'splitwise',...(r.rf?{rf:1}:{})},c=r.cur;
     const pos=r.n.map((x,k)=>[map[k],x]).filter(x=>x[1]>0),neg=r.n.map((x,k)=>[map[k],-x]).filter(x=>x[1]>0);
     if(/^(payment|pago)$/i.test(r.sw)&&pos.length===1&&neg.length===1){out.push({...b,k:'pay',from:pos[0][0],to:neg[0][0],v:r.v,how:''});continue}
     if(!pos.length){skip++;continue}
@@ -3492,11 +3578,11 @@ function dlg(html,o={}){return new Promise(res=>{const d=document.createElement(
     let dn=false;d.addEventListener('pointerdown',e=>{dn=e.target===d});d.addEventListener('click',e=>{if(e.target===d&&dn&&!o.hold)done(null)});
     document.body.append(d);if(o.init)o.init(d,done);d.showModal()})}
 function ask(o){const long=o.long,money=o.money;
-  return dlg(`${o.text?`<p>${esc(o.text)}</p>`:''}<label class="fd dlgi"><span>${esc(o.label||o.title)}</span>${long?`<textarea rows="3" maxlength="400" placeholder="${esc(o.hint||'')}"></textarea>`:`<input ${money?'inputmode="decimal" ':''}maxlength="${o.max||120}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${esc(o.hint||'')}">`}${money?`<em>${esc(o.unit||'COP')}</em>`:''}</label>
+  return dlg(`${o.text?`<p>${esc(o.text)}</p>`:''}<label class="fd dlgi"><span>${esc(o.label||o.title)}</span>${long?`<textarea rows="3" maxlength="400" placeholder="${esc(o.hint||'')}"></textarea>`:`<input ${money?`inputmode="decimal" data-amt${o.rate?'="rate"':''} `:''}maxlength="${o.max||120}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${esc(o.hint||'')}">`}${money?`<em>${esc(o.unit||'COP')}</em>`:''}</label>
     ${money?'<p class="dlgh" aria-live="polite"></p>':''}<div class="dlgb">${o.remove?`<button type="button" class="sec dang" data-rm>${esc(o.remove)}</button>`:''}<button type="button" class="sec" data-no>Cancel</button><button class="pri" data-ok>${esc(o.ok||'Save')}</button></div>`,
   {title:o.title,cls:'ask',init(d,done){const f=d.querySelector('input,textarea'),ok=d.querySelector('[data-ok]'),h=d.querySelector('.dlgh');f.value=o.value==null?'':o.value;
-    const val=()=>f.value.trim(),bad=()=>money?val()!==''&&typeof parseAmt(val())!=='number':false;
-    const see=()=>{ok.disabled=(!val()&&!o.empty)||bad();if(h){const n=money&&parseAmt(val());h.textContent=bad()?'Type an amount, like 850k or 2.45M':typeof n==='number'&&val()?fmtN(n)+' '+(o.unit||'COP'):'\u00a0'}};
+    const val=()=>f.value.trim(),amt=()=>o.rate?parseRate(val()):parseAmt(val()),bad=()=>money?val()!==''&&typeof amt()!=='number':false;
+    const see=()=>{ok.disabled=(!val()&&!o.empty)||bad();if(h){const n=money&&amt();h.textContent=bad()?'Type an amount, like 850k or 2.45M':typeof n==='number'&&val()&&!o.rate?fmtN(n)+' '+(o.unit||'COP'):'\u00a0'}};
     f.addEventListener('input',see);see();
     d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!ok.disabled)done(val())});
     if(long)f.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!ok.disabled)done(val())});
@@ -3516,6 +3602,16 @@ function busy(o){const B={off:false};let D,end,got=()=>{};dlg(`<p role="status">
 // a link the browser would not put on the clipboard: shown, already selected
 function copyBox(title,url){return dlg(`<label class="fd dlgi"><span>Link</span><input readonly></label><div class="dlgb"><button class="pri" data-ok>Done</button></div>`,
   {title,cls:'ask',init(d,done){const f=d.querySelector('input');f.value=url;d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();done(true)});requestAnimationFrame(()=>{f.focus();f.select()})}})}
+
+// ---- commas in every amount as it is typed (commas() in core.js) ----
+// data-amt marks a field that holds an amount; the line typed in Split is a sentence with one in it. Runs before the field's own listener
+const AMTV=new WeakMap();
+function amtType(t){const line=t.id==='xpq',prev=AMTV.get(t)||'',c=t.selectionStart??t.value.length,[v,p]=commas(t.value,c,{prev,line,rate:t.dataset.amt==='rate'});AMTV.set(t,v);if(v===t.value)return false;t.value=v;if(document.activeElement===t)t.setSelectionRange(p,p);return true}
+const amtField=t=>t instanceof HTMLInputElement&&!t.readOnly&&(t.dataset.amt!=null||t.id==='xpq');
+document.addEventListener('focusin',e=>{if(amtField(e.target))AMTV.set(e.target,e.target.value)},true);
+// a keyboard that is still composing a word is left alone until it is done with it
+document.addEventListener('input',e=>{if(!e.isComposing&&amtField(e.target))amtType(e.target)},true);
+document.addEventListener('compositionend',e=>{if(amtField(e.target)&&amtType(e.target))e.target.dispatchEvent(new Event('input',{bubbles:true}))},true);
 
 // ---- the app's own sheet (#modal): the page behind it is out of reach, and focus goes in and comes back ----
 const MODALF={back:null};
@@ -4514,9 +4610,10 @@ const UI={view:'map',cat:'All',sheet:false,panel:null,arg:null,open:innerWidth>8
 function toast(msg,undoable){const L=$('#live');if(L)L.textContent=msg;const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
   // it leaves the way it came: up and out, then hidden
   t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
-const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];
+const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:pname(id)};const [bg,fg]=i<0?['var(--line)','var(--ink-3)']:PCOL[i%PCOL.length];
   return `<span class="av" title="${esc(p.name)}" style="width:${s}px;height:${s}px;background:${bg};color:${fg};font-size:${Math.max(10,Math.round(s*.42))}px;${extra}">${esc((p.name||id).slice(0,1).toUpperCase())}</span>`};
-const pname=id=>(T.people.find(p=>p.id===id)||{name:id}).name;
+// (someone who left the trip with money still in Split keeps their name there)
+const pname=id=>(T.people.find(p=>p.id===id)||{name:((T.split||{}).left||{})[id]||id}).name;
 const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc" style="background:${K.bg};color:${K.fg};${extra}" data-item="${i.id}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}</span></span>`};
 const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
 const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)return Math.round(d/60)+' min';if(d<86400)return Math.round(d/3600)+' h';return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
@@ -4720,7 +4817,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820)UI.tab='plan';{const t=todayDay();if(t.live){UI.day=t.d;UI.scope='day'}}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='0835a0532680';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='cff78d174516';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4993,7 +5090,7 @@ Object.assign(ACT,{
   setkb:async t=>{const k=t.dataset.k,h=(T.kindBudget||{})[k];const v=await ask({title:'Budget for '+k.toLowerCase(),label:'Each person',money:1,value:h?fmtN(h):'',remove:h?'Remove':''});if(v==null)return;const n=v?parseAmt(v):0;change(()=>{T.kindBudget=T.kindBudget||{};if(typeof n==='number'&&n>0)T.kindBudget[k]=n;else delete T.kindBudget[k]},{text:'set a budget for '+k})},
   gosplit:()=>{if(PH()){UI.tab='split';mobileTab()}else{UI.view='split';UI.ex=0;UI.sheet=false;render()}},
   setbud:async t=>{let c=cityById(t.dataset.id);const v=await ask({title:'Budget for '+c.name,label:'Each person',money:1,value:fmtN(c.budget||c.nights*400000),remove:c.budget?'Remove':''});c=cityById(t.dataset.id);if(v==null||!c)return;const n=v?parseAmt(v):null;change(()=>c.budget=typeof n==='number'?n:null,{text:'set a budget for '+c.name})},
-  price:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const cell=t.closest('.lkpr')||t.closest('.tr').querySelector('.te');cell.innerHTML=`<input value="${i.price!=null?fmtN(i.price)+(i.cur!=='COP'?' '+i.cur:''):''}" placeholder="120 CNY">`;const inp=cell.querySelector('input');inp.focus();inp.select();
+  price:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const cell=t.closest('.lkpr')||t.closest('.tr').querySelector('.te');cell.innerHTML=`<input data-amt value="${i.price!=null?fmtN(i.price)+(i.cur!=='COP'?' '+i.cur:''):''}" placeholder="120 CNY">`;const inp=cell.querySelector('input');inp.focus();inp.select();
     const done=ok=>{if(ok){const p=parseAmt(inp.value);change(()=>{if(p==null){i.price=null}else if(typeof p==='object'){i.price=p.v;i.cur=p.cur}else i.price=p},{text:'priced '+i.title,ref:i.id})}else render()};
     inp.addEventListener('keydown',e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true));inp.addEventListener('click',e=>e.stopPropagation())},
 });
@@ -5266,13 +5363,13 @@ function xlPriceBook(){const rows=xlRows(),used=new Set(rows.map(r=>r.id).filter
   const ncS={name:'Not counted',cols:[1.5,18,18,44,30,12,10,26,14],rows:nc,freeze:{r:4,c:0},filter:left.length?`B4:I${3+left.length+1}`:null};
   const detS={name:'Detail',cols:[1.5,6,12,18,18,18,46,8,22,12,10,26,11,9,14,...P.map(()=>13),14,9],rows:det,freeze:{r:4,c:0},filter:rows.length?`B4:${L(cOn)}${R1+1}`:null};
   // Shared expenses: what is in Split, each one's part of it in pesos, and at the foot who gets money back
-  const all=P.map(p=>p.id),XE=xpAll().sort((a,b)=>xpWhen(b,a)),xs=[];if(XE.length){const h0=['Date','What','Kind','Paid by','Amount','Currency','COP for 1','Total (COP)',...P.map(p=>p.name+' · part'),...P.map(p=>p.name+' · paid'),'Note'],c1=8,a1=5;
+  const xs=[];{const st=xpState(),P=st.every.map(id=>({id,name:pname(id)})),np=P.length;const all=st.all,XE=xpAll().sort((a,b)=>xpWhen(b,a));if(XE.length){const h0=['Date','What','Kind','Paid by','Amount','Currency','COP for 1','Total (COP)',...P.map(p=>p.name+' · part'),...P.map(p=>p.name+' · paid'),'Note'],c1=8,a1=5;
     const iso=s=>{const [y,m,d]=s.split('-').map(Number);return (Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5},ex=[[null,{v:'Shared expenses · who paid, and each one’s part',s:{b:1,sz:16}}],[null,{v:'Each amount is in its own money, at the rate of the day it was written down. A payment between two people counts as paid by one and as a part of the other.',s:MU}],null,[null,...h0.map((h,k)=>({v:h,s:k>=4&&k!==5&&k<h0.length-1?HN:H}))]];
     XE.forEach(e=>{const n=ex.length+1,r=xpR(e),s=e.rf?-1:1,pay=e.k==='pay',pt=pay?{[e.to]:e.v}:xpParts(e,all),pd=pay?{[e.from]:e.v}:e.pay||{},on=o=>P.map(p=>o[p.id]?{f:`${s*o[p.id]}*H${n}`,v:s*o[p.id]*r,s:{...NUM,...ROW}}:{v:0,s:{fmt:COP,col:'#D1D5DB',...ROW}});
       ex.push([null,e.on?{v:iso(e.on),s:{fmt:'ddd d mmm yyyy',h:'left',...ROW}}:{v:'In the plan',s:{...MU,...ROW}},{v:pay?(e.from==='pot'?'The pot':pname(e.from))+' paid '+(e.to==='pot'?'the pot':pname(e.to)):e.ti,s:ROW},{v:pay?'Payment':XCAT[e.cat||'other'][0],s:ROW},{v:Object.keys(pd).map(k=>k==='pot'?'The pot':pname(k)).join(', '),s:ROW},{v:s*e.v,s:{fmt:AMT(e.v),...ROW}},{v:e.cur||'COP',s:ROW},{v:r,s:{fmt:'#,##0.00',col:MUTED,...ROW}},{f:`F${n}*H${n}`,v:s*e.v*r,s:{...NUM,...ROW}},...on(pt),...on(pd),{v:[e.how,e.note].filter(Boolean).join(' · '),s:{...MU,...ROW}}])});
     const a=a1,z=ex.length,sm=k=>`SUM(${L(k)}${a}:${L(k)}${z})`,N=xpNet(XE,all),t=z+1;ex.push([null,{v:'Total',s:TOTL},...Array(7).fill({v:'',s:TOTL}),...P.map((p,k)=>({f:sm(c1+1+k),v:N[p.id].share+N[p.id].got,s:TOT})),...P.map((p,k)=>({f:sm(c1+1+np+k),v:N[p.id].paid+N[p.id].sent,s:TOT})),{v:'',s:TOTL}]);
     ex.push([null,{v:'Gets back (or owes, below zero)',s:{b:1}},...Array(7).fill(null),...P.map((p,k)=>({f:`${L(c1+1+np+k)}${t}-${L(c1+1+k)}${t}`,v:N[p.id].v,s:{b:1,...NUM}}))]);
-    xs.push({name:'Shared expenses',cols:[1.5,16,40,18,16,12,10,11,14,...P.map(()=>14),...P.map(()=>14),34],rows:ex,freeze:{r:4,c:0}})}
+    xs.push({name:'Shared expenses',cols:[1.5,16,40,18,16,12,10,11,14,...P.map(()=>14),...P.map(()=>14),34],rows:ex,freeze:{r:4,c:0}})}}
   const blob=XL.book([sumS,byS,detS,ncS,...xs],{Rates:`Summary!$B$${ra+1}:$C$${ra+curs.length}`});
   return {blob,rows,left,tot,grp,te}}
 function xlFileName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return (T.name||'Trip').replace(/[^\w\-+ ]+/g,' ').replace(/\s+/g,' ').trim()+' prices '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.xlsx'}
@@ -7088,8 +7185,8 @@ function fPriceHTML(){const f=UI.form,P=fPts(),codes=P.map(p=>p.ap).filter(Boole
   const fx=[];for(let k=1;k<codes.length;k++){const v=parseAmt(fxD(codes[k-1],codes[k],'p'));if(typeof v==='number')fx.push(v)}const sug=fx.length===codes.length-1&&fx.length?fmtN(fx.reduce((s,x)=>s+x,0)):'';
   const k=T.milesK||53548.33;const curs=Object.keys(T.rates);
   return `<div class="fpay"><span>Pay with</span><div class="segs"><button class="${pay==='cash'?'on':''}" data-act="fpay" data-v="cash">Cash</button><button class="${pay==='miles'?'on':''}" data-act="fpay" data-v="miles">LifeMiles</button></div></div>
-  ${pay==='miles'?`<div class="frow">${fd('Miles',`<input data-f="miles" value="${esc(F('miles',''))}" placeholder="35,000" inputmode="numeric">`)}${fd('Plus taxes & fees',`<input data-f="mtax" value="${esc(F('mtax',''))}" placeholder="250k">`)}</div><div class="k">1,000 miles ≈ ${fmtN(k)} COP</div>`
-  :`<label class="fd"><span>Price each${codes.length>2?' · whole trip':''}</span><span class="famt"><select data-f="pcur">${curs.map(c=>`<option ${c===F('pcur','COP')?'selected':''}>${c}</option>`).join('')}</select><input data-f="price" value="${esc(F('price',sug))}" placeholder="2.45M or 850k" inputmode="decimal"></span></label>`}
+  ${pay==='miles'?`<div class="frow">${fd('Miles',`<input data-amt data-f="miles" value="${esc(F('miles',''))}" placeholder="35,000" inputmode="numeric">`)}${fd('Plus taxes & fees',`<input data-f="mtax" value="${esc(F('mtax',''))}" placeholder="250k">`)}</div><div class="k">1,000 miles ≈ ${fmtN(k)} COP</div>`
+  :`<label class="fd"><span>Price each${codes.length>2?' · whole trip':''}</span><span class="famt"><select data-f="pcur">${curs.map(c=>`<option ${c===F('pcur','COP')?'selected':''}>${c}</option>`).join('')}</select><input data-amt data-f="price" value="${esc(F('price',sug))}" placeholder="2.45M or 850k" inputmode="decimal"></span></label>`}
   <details class="fdays"${(f.days||[]).length?' open':''}><summary>${ic('plus',12,2.6)} Days it flies (optional)</summary><div class="segs fdw">${[['1','Mo'],['2','Tu'],['3','We'],['4','Th'],['5','Fr'],['6','Sa'],['0','Su']].map(([d,n])=>`<button class="${(f.days||[]).includes(+d)?'on':''}" data-act="fday2" data-d="${d}">${n}</button>`).join('')}</div></details>`}
 function fEditExtras(){const f=UI.form,its=(f.replace||[]).map(id=>T.items.find(x=>x.id===id)).filter(Boolean),i=its[0];if(!i)return '';
   const alts=i.grp?altsOf(i.grp):[];
@@ -7140,7 +7237,7 @@ PANELS.flight=()=>{const f=UI.form;const P0=fPts();f.from=P0[0].ap;f.to=P0[P0.le
     const gf='https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+a+' to '+b+' on '+dateOf(day).toISOString().slice(0,10)+' one way');
     return `<div class="res"><div style="display:flex;align-items:center;gap:8px">${airLogo(fx?(fx.numbers||'').slice(0,2):'')}<b>${a} → ${b}</b><span class="k">${dist?fmtN(dist)+' km':''}</span><a class="k" style="margin-left:auto;color:var(--link);font-weight:600" href="${gf}" target="_blank" rel="noopener">Google Flights ↗</a></div>
       ${fx?`<div class="k">${esc(fx.airline)} · ${esc(fx.numbers||'')} · ${fx.stops?fx.stops+' stop'+(fx.stops>1?'s':''):'nonstop'} · ${durTxt(fx.minutes)} · found ${esc(PRICES.fetched)} for ${esc(fx.date)}</div>`:''}
-      <div class="frow">${fd('Price each',`<input data-f="p_${a}_${b}" value="${esc(F('p_'+a+'_'+b,fx?fmtN(fx.price):''))}" placeholder="2.4M or 850k">`)}${fd('Departs',`<input type="time" data-f="t_${a}_${b}" value="${esc(F('t_'+a+'_'+b,''))}">`)}${fd('Takes',`<input data-f="m_${a}_${b}" value="${esc(F('m_'+a+'_'+b,fx?durTxt(fx.minutes):''))}" placeholder="9 h 40 m">`)}</div></div>`}).join('');
+      <div class="frow">${fd('Price each',`<input data-amt data-f="p_${a}_${b}" value="${esc(F('p_'+a+'_'+b,fx?fmtN(fx.price):''))}" placeholder="2.4M or 850k">`)}${fd('Departs',`<input type="time" data-f="t_${a}_${b}" value="${esc(F('t_'+a+'_'+b,''))}">`)}${fd('Takes',`<input data-f="m_${a}_${b}" value="${esc(F('m_'+a+'_'+b,fx?durTxt(fx.minutes):''))}" placeholder="9 h 40 m">`)}</div></div>`}).join('');
   const miles=F('miles','');const k=T.milesK||53548.33;const ftot=legs.reduce((s,[a,b])=>{const v=parseAmt(F('p_'+a+'_'+b,fxD(a,b,'p')));return s+(typeof v==='number'?v:0)},0);
   return phd('plane','#EFF6FF','#1D4ED8',f.replace?'Edit flight':'Add a flight','')+`<div class="pbody">
   <div class="fdate"><label class="fchip">${ic('cal',13)}${daySelect('day',+f.day||null,false)}</label><span class="fchip">${ic('users',13)} ${nPeople()} travellers</span></div>
@@ -7214,11 +7311,11 @@ Object.assign(ACT,{
     const it=newItem({kind:'flight',title:apCity(P[0].ap)+' → '+apCity(P[n].ap),from:P[0].ap,to:P[n].ap,price:tot||null,cur:'COP',t:P[0].dep||null,dur:o.total!=null?o.total:durs.reduce((x,y)=>x+y,0)+lays.reduce((x,y)=>x+y,0),status:'chosen',sub:fnos.filter(Boolean).join(' · ')||miles,grp:grp||undefined,alt:alt||undefined});
     if(n>1){it.stops=P.slice(1,-1).map((p,j)=>({ap:p.ap,arr:p.arr||(o.guess&&o.guess[j+1])||'',dep:p.dep||'',dArr:o.arr[j+1]||0,dDep:p.dep?o.dep[j+1]||0:o.arr[j+1]||0}));it.fnos=fnos}
     if(grp){it.status=f.replace?((T.items.find(x=>x.id===f.replace[0])||{}).status||'option'):'option'}
-    if(f.replace){const old=T.items.find(x=>x.id===f.replace[0])||{};['by','comments','votes','paidBy','link','local','photos','src','at'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});if(old.id)it.id=old.id;
+    if(f.replace){const old=T.items.find(x=>x.id===f.replace[0])||{};['by','comments','votes','paidBy','paid','link','local','photos','src','at'].forEach(q=>{if(old[q]!=null)it[q]=old[q]});if(old.id)it.id=old.id;
       if(f.st)it.status=f.st;else if(['booked','paid'].includes(it.status))it.status=grp?'option':'chosen';if(f.who&&f.who.length)it.who=f.who.slice();if(f.note!=null)it.note=f.note}
     if((f.days||[]).length)it.days=f.days.slice();placeOnDay(it,day);const its=[it];
     const lbl=P.map(p=>p.ap).join(' → ');
-    change(()=>{if(f.replace)T.items=T.items.filter(i=>!f.replace.includes(i.id));T.items.push(...its);if(grp&&!T.choice[grp]&&!f.replace)T.choice[grp]=alt},{text:(f.replace?'changed ':'added ')+(alt&&!f.replace?'option '+alt+': ':'')+lbl});
+    change(()=>{if(f.replace)T.items=T.items.filter(i=>!f.replace.includes(i.id));T.items.push(...its);if(grp&&!T.choice[grp]&&!f.replace)T.choice[grp]=alt},{text:(f.replace?'changed ':'added ')+(alt&&!f.replace?'option '+alt+': ':'')+lbl,fold:1});
     UI.panel=null;render();toast((f.replace?'Saved ':'Added ')+lbl+(alt&&!f.replace?' as option '+alt:''),true)},
 });
 
@@ -7328,7 +7425,7 @@ PANELS.stay=()=>{const f=UI.form;if(f.scity&&f.scity!==f.city)f.city=f.scity;con
   <div class="segs"><button class="${tab==='cmp'?'on':''}" data-act="stab" data-v="cmp">Compare ${props.length}</button><button data-act="stmap">On the map</button><button class="${tab==='link'?'on':''}" data-act="stab" data-v="link">Add a stay</button></div>
   ${pick?'':`<div class="frow">${fd('Check in',`<input readonly value="${fmtDay(s,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Check out',`<input readonly value="${fmtDay(s+hn,{weekday:'short',day:'numeric',month:'short'})}">`)}${fd('Rooms',`<input data-sroom value="${esc(rooms)}">`)}</div>`}
   ${tab==='link'?propose:`${cards||`<div class="empty">${ic('bed',22)}<b>No stays proposed for ${esc(c.name)} yet</b>Until someone proposes one, the sheet counts the typical price: ${fmtN(stayRateOf(c)*hn)} each.<button class="pri sm" data-act="stab" data-v="link">${ic('plus',13,2.6)} Add a stay</button></div>`}
-  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}${fd('Typical night in '+esc(cityKey(c))+', each',`<input data-f="rate" value="${fmtN(stayRateOf(c))}" data-act-change="rate">`)}</div>`}
+  <div class="frow">${fd('City',`<select data-f="city" data-rerender>${T.cities.filter(x=>!x.travel).map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}${fd('Typical night in '+esc(cityKey(c))+', each',`<input data-amt data-f="rate" value="${fmtN(stayRateOf(c))}" data-act-change="rate">`)}</div>`}
   <div class="hint">${ic('info',13)}<span>Each stay says what its price covers (a night or all nights, the room or each person); the sheet splits it by everyone. The chosen one counts in the sheet; vote with the heart.</span></div></div>
   <div class="pfoot"><div><div class="k">${lead?'Most votes · '+(lead.votes||[]).length+' of '+nPeople()+' · '+esc(stayShort(lead)):chI?'Chosen · '+esc(stayShort(chI)):props.length?'Nothing chosen yet':'No stays proposed'}</div><b>${(lead||chI)&&eachCost(lead||chI)!=null?fmtN(eachCost(lead||chI)):'—'}</b> <span class="k">whole stay each</span></div><span style="margin-left:auto"></span>${lead?(ch===lead.alt?`<button class="sec" disabled>${ic('check',13,2.6)} Chosen</button>`:`<button class="pri" data-act="choose" data-g="${lead.grp}" data-a="${lead.alt}" title="${esc(lead.title)}">Choose this stay</button>`):''}</div>`};
 ACT.stab=t=>{UI.form.stab=t.dataset.v;$('#side').innerHTML=renderPanel()};
@@ -7389,7 +7486,7 @@ function stayForm(c){const f=UI.form,ph=f.sphotos||[],cur0=c.country==='Japan'?'
   return `<div class="cardb sadd2"><div class="frow">${fd('Link from Trip.com, Booking, Airbnb…',`<input data-f="slink" data-slink inputmode="url" placeholder="Paste the hotel's link" value="${esc(F('slink',''))}">`)}</div>${prev}${f.snot?`<div class="hint keep">${ic('info',13)}<span>This hotel is in ${esc(f.snot)}, which is not one of the trip's cities. Pick the city it is for, or add ${esc(f.snot.split(', ')[0])} to the route first.</span></div>`:''}
   <div class="frow">${fd('Hotel name',`<input data-f="sname" placeholder="Hotel near the Bund" value="${esc(F('sname',''))}">`)}</div>
   <div class="frow">${city}</div>
-  <div class="frow">${fd('Price',`<input data-f="sprice" inputmode="decimal" placeholder="620" value="${esc(F('sprice',''))}">`)}${fd('Currency',curSelect('scur',F('scur',cur0)))}</div>
+  <div class="frow">${fd('Price',`<input data-amt data-f="sprice" inputmode="decimal" placeholder="620" value="${esc(F('sprice',''))}">`)}${fd('Currency',curSelect('scur',F('scur',cur0)))}</div>
   <div class="fd sper"><span class="k">This price is for</span><div class="sperg">${[['night','1 night','whole room'],['pnight','1 night','each person'],['total','all nights','whole room'],['each','all nights','each person']].map(([k,a,b])=>`<button class="${(f.sper||'night')===k?'on':''}" data-act="sper" data-v="${k}" aria-pressed="${(f.sper||'night')===k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div><small class="spx" id="spx">${stayPerTxt(c)}</small></div>
   <div class="frow">${fd('Beds and rooms · optional',`<input data-f="stags" placeholder="3 beds, breakfast" value="${esc(F('stags',''))}">`)}</div>
   <button class="pri" data-act="sadd"${f.sload||pick?' disabled':''}>${ic('plus',13,2.6)} ${pick?'Pick the city first':'Add to '+esc(c.name.split(' · ')[0])}</button></div>`}
@@ -7492,7 +7589,7 @@ function placeSaved(){const f=UI.form,c=cityById(f.city),q=(f.q||'').trim().toLo
     (M.length?`<div class="plist2">${M.slice(0,n).map(row).join('')}</div>${M.length>n?`<button class="phand" data-act="psall">${ic('down',13,2.4)} All ${M.length} saved</button>`:''}`:`<p class="k psnone">Nothing saved${q?' matches “'+esc(f.q)+'”':' of this kind'}</p>`)+
     ''}
 PANELS.place=()=>{const f=UI.form;const p=f.res&&f.res.find(x=>x.pageid===f.pick);const c=cityById(f.city);const dl=f.day?'Day '+f.day:'ideas';
-  const facts=`<div class="facts2"><label>${ic('clock',14)}<span><small>Open</small><input data-f="hours" placeholder="add hours" value="${esc(F('hours',''))}"></span></label><label>${ic('cal',14)}<span><small>Time needed</small><input data-f="dur" placeholder="2 h" value="${esc(F('dur','2 h'))}"></span></label><label>${ic('ticket',14)}<span><small>Ticket each</small><input data-f="price" placeholder="add price" value="${esc(F('price',''))}"></span></label><label>${ic('clock',14)}<span><small>At</small><input type="time" data-f="t" value="${esc(F('t',''))}"></span></label></div>`;
+  const facts=`<div class="facts2"><label>${ic('clock',14)}<span><small>Open</small><input data-f="hours" placeholder="add hours" value="${esc(F('hours',''))}"></span></label><label>${ic('cal',14)}<span><small>Time needed</small><input data-f="dur" placeholder="2 h" value="${esc(F('dur','2 h'))}"></span></label><label>${ic('ticket',14)}<span><small>Ticket each</small><input data-amt data-f="price" placeholder="add price" value="${esc(F('price',''))}"></span></label><label>${ic('clock',14)}<span><small>At</small><input type="time" data-f="t" value="${esc(F('t',''))}"></span></label></div>`;
   const det=p?`<button class="pback" data-act="ppick" data-id="">${ic('chevl',15,2.4)} All results</button><div class="cardb pdet">${p.thumbnail?`<img class="pdimg" src="${esc(p.thumbnail.source)}" alt="">`:placeTile(p,34)}
    <div><b style="font-size:var(--fs-15)">${esc(p.title)}</b>${placeDist(p,c)?`<div class="k">${placeDist(p,c)}</div>`:''}<p class="psum">${esc(p.extract||'')} <a href="${p.gp?'https://en.wikipedia.org/wiki/'+encodeURIComponent(((GD&&GD.P[p.gp])||{}).wt||p.title):'https://en.wikipedia.org/?curid='+p.pageid}" target="_blank" rel="noopener" style="color:var(--link);font-weight:600;text-decoration:none">Wikipedia ↗</a></p></div>${facts}</div>`
    :f.hand?`<button class="pback" data-act="phand">${ic('chevl',15,2.4)} All results</button><div class="cardb"><b style="font-size:var(--fs-13)">Add it by hand</b><div class="frow">${fd('Name',`<input data-f="name" placeholder="Night market" value="${esc(F('name',f.q||''))}">`)}</div>${facts}</div>`:'';
@@ -7708,7 +7805,7 @@ function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecar
   ${i.kind==='flight'?(()=>{const lg=legChain(i.grp?groupItems(i.grp).filter(x=>x.alt===i.alt):[i]);const cs=[lg[0].from,...lg.map(x=>x.to)].filter(Boolean);return `<div class="eroute"><span>${cs.map(esc).join(' → ')}</span><button class="sec sm" data-act="froute" data-id="${i.id}">${ic('route',12)} Edit route · Add stop</button></div>`})():''}
   <div class="frow">${fd('Kind',`<select data-e="kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${k===i.kind?'selected':''}>${v.n}</option>`).join('')}</select>`)}${fd('City',`<select data-e="city"><option value="">None</option>${T.cities.map(x=>`<option value="${x.id}" ${x.id===i.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`)}</div>
   <div class="frow">${fd('Day',`<select data-e="day"><option value="">No date yet</option>${Array.from({length:tripDays()},(_,k)=>`<option value="${k+1}" ${d===k+1?'selected':''}>Day ${k+1} · ${fmtDay(k+1,{day:'numeric',month:'short'})}</option>`).join('')}</select>`)}${fd('Starts',`<input type="time" data-e="t" value="${esc(i.t||'')}">`,'flex:.7')}${fd('Takes',`<input data-e="dur" value="${durTxt(i.dur||60)}">`,'flex:.7')}</div>
-  <div class="frow">${fd('Price',`<input data-e="price" value="${i.price!=null?fmtN(i.price):''}" placeholder="add price">`)}${fd('In',`<select data-e="cur">${Object.keys(T.rates).map(k=>`<option ${k===i.cur?'selected':''}>${k}</option>`).join('')}</select>`,'flex:.6')}${fd('This price is for',`<select data-e="per">${(i.kind==='stay'?[['night','1 night · whole room'],['pnight','1 night · each person'],['total','all nights · whole room'],['each','all nights · each person']]:[['each','each person'],['total','all of us · split'],['night','a night · split'],['pnight','a night · each person']]).map(([k,n])=>`<option value="${k}" ${k===(i.per||'each')?'selected':''}>${n}</option>`).join('')}</select>`,'flex:1.1')}</div>
+  <div class="frow">${fd('Price',`<input data-amt data-e="price" value="${i.price!=null?fmtN(i.price):''}" placeholder="add price">`)}${fd('In',`<select data-e="cur">${Object.keys(T.rates).map(k=>`<option ${k===i.cur?'selected':''}>${k}</option>`).join('')}</select>`,'flex:.6')}${fd('This price is for',`<select data-e="per">${(i.kind==='stay'?[['night','1 night · whole room'],['pnight','1 night · each person'],['total','all nights · whole room'],['each','all nights · each person']]:[['each','each person'],['total','all of us · split'],['night','a night · split'],['pnight','a night · each person']]).map(([k,n])=>`<option value="${k}" ${k===(i.per||'each')?'selected':''}>${n}</option>`).join('')}</select>`,'flex:1.1')}</div>
   <div style="display:flex;align-items:center;gap:8px"><span class="k">Who</span><span class="who">${T.people.map(p=>`<span data-act="ewho" data-w="${p.id}">${av(p.id,24,sharers(i).includes(p.id)?'':'opacity:.3')}</span>`).join('')}</span><span class="k" style="margin-left:auto">${e==null?'':fmtN(e)+' each'}</span></div>
   ${['booked','paid'].includes(i.status)?`<div class="frow">${fd('Paid by',`<select data-e="paidBy"><option value="">—</option>${T.people.map(p=>`<option value="${p.id}" ${i.paidBy===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`)}</div>`:''}
   <div class="frow">${fd('Link',`<input data-e="link" value="${esc(i.link||'')}" placeholder="https://">`)}${fd('Name in Chinese / Japanese',`<input data-e="local" value="${esc(i.local||'')}" placeholder="for taxi drivers">`)}</div>
@@ -7765,11 +7862,11 @@ function renderModal(){const k=UI.modal;let h='';
   else if(k==='install'){h=`<div style="display:flex;align-items:center;gap:var(--sp-3)"><span class="mi">${ic('download',16)}</span><b style="font-size:var(--fs-15)">Install on this ${INST.ios?'iPhone':'phone'}</b><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
     <ol class="isteps">${INST.ios?`<li>Tap Share <span class="iglyph">${ic('share',15,2.2)}</span> in Safari’s bar at the bottom, or beside the address in Chrome.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>`:`<li>Opened from another app? Tap <b>⋮</b> at the top and choose <b>Open in Chrome</b>.</li><li>In Chrome, tap <b>⋮</b> at the top right, then <b>Install app</b> or <b>Add to home screen</b>.</li>`}<li>Open Trip from its icon: full screen, and it works offline.</li></ol>`}
   else if(k==='settings'){h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi">${ic('gear',16)}</span><b style="font-size:var(--fs-15)">Trip settings</b><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
-    <div class="tdrow">${tripDates()}</div><div class="frow">${fd('Budget each (COP)',`<input data-s="budget" value="${fmtN(T.budget)}">`)}${fd('A day, each',`<input data-s="dayBudget" value="${fmtN(T.dayBudget||450000)}">`)}</div>
-    <div class="sl">Exchange rates · COP for 1 · ${FXL.at?'live '+new Date(FXL.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'saved'}</div><div class="frow">${Object.keys(T.rates).filter(c=>c!=='COP').map(c=>fd(`${c}${T.fxManual&&T.fxManual[c]&&FXL.rates[c]?`<button class="fxlive" data-act="fxlive" data-c="${c}" aria-label="Use the live ${c} rate">${ic('undo',11,2.4)} live</button>`:''}`,`<input data-rate="${c}" inputmode="decimal" value="${fmtRate(rate(c))}">`)).join('')}</div>
-    <div class="sl">Typical stay a night, each</div><div class="frow fwrap">${Object.keys(T.stayRate).map(c=>fd(c,`<input data-srate="${c}" value="${fmtN(T.stayRate[c])}">`)).join('')}</div>
+    <div class="tdrow">${tripDates()}</div><div class="frow">${fd('Budget each (COP)',`<input data-amt data-s="budget" value="${fmtN(T.budget)}">`)}${fd('A day, each',`<input data-s="dayBudget" value="${fmtN(T.dayBudget||450000)}">`)}</div>
+    <div class="sl">Exchange rates · COP for 1 · ${FXL.at?'live '+new Date(FXL.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'saved'}</div><div class="frow">${Object.keys(T.rates).filter(c=>c!=='COP').map(c=>fd(`${c}${T.fxManual&&T.fxManual[c]&&FXL.rates[c]?`<button class="fxlive" data-act="fxlive" data-c="${c}" aria-label="Use the live ${c} rate">${ic('undo',11,2.4)} live</button>`:''}`,`<input data-amt="rate" data-rate="${c}" inputmode="decimal" value="${fmtRate(rate(c))}">`)).join('')}</div>
+    <div class="sl">Typical stay a night, each</div><div class="frow fwrap">${Object.keys(T.stayRate).map(c=>fd(c,`<input data-amt data-srate="${c}" value="${fmtN(T.stayRate[c])}">`)).join('')}</div>
     <div class="sl">Calendar</div><div class="frow" style="align-items:center"><span class="k" style="flex:1">Every planned stop, with its time and place</span><button class="sec sm" data-act="icsplan">${ic('cal',13,2.2)} The plan</button></div>
-    <div class="sl">LifeMiles</div><div class="frow">${fd('COP for 1,000 miles',`<input data-s="milesK" value="${fmtN(T.milesK||53548.33)}">`)}</div>
+    <div class="sl">LifeMiles</div><div class="frow">${fd('COP for 1,000 miles',`<input data-amt data-s="milesK" value="${fmtN(T.milesK||53548.33)}">`)}</div>
     <div class="hint">${ic('info',13)}<span>Rates update by themselves every day; type one to use your own. Prices typed in yuan or yen stay in that currency and convert with these. The old planner is still at <a href="classic.html">classic.html</a>.</span></div>
     <button class="sec sm dang" data-act="reset" style="align-self:flex-start">Reload the shared trip</button>`}
   else if(k==='search'){
@@ -7786,12 +7883,13 @@ document.addEventListener('input',e=>{if(e.target.id==='gq'){UI.gq=e.target.valu
 document.addEventListener('change',e=>{const d=e.target.dataset||{};
   if(d.pn)change(()=>T.people.find(p=>p.id===d.pn).name=e.target.value||d.pn);
   if(d.s){const v=d.s==='start'?e.target.value:parseAmt(e.target.value);if(v!=null&&v!=='')change(()=>T[d.s]=v,{text:'changed the trip '+d.s});renderModal()}
-  if(d.rate){let t=String(e.target.value).trim();t=/^\d+,\d{1,2}$/.test(t)?t.replace(',','.'):t.replace(/[,\s]/g,'');const v=parseFloat(t);if(v>0)change(()=>{T.rates[d.rate]=v;(T.fxManual=T.fxManual||{})[d.rate]=1},{text:'set the '+d.rate+' rate'});renderModal()}
+  if(d.rate){const v=parseRate(e.target.value);if(v)change(()=>{T.rates[d.rate]=v;(T.fxManual=T.fxManual||{})[d.rate]=1},{text:'set the '+d.rate+' rate'});renderModal()}
   if(d.srate){const v=parseAmt(e.target.value);if(typeof v==='number')change(()=>T.stayRate[d.srate]=v)}
   if(e.target.id==='impf'&&e.target.files[0]){e.target.files[0].text().then(t=>{try{mergeTrip(JSON.parse(t));closeModal()}catch(x){toast('That file is not a trip file')}})}});
 Object.assign(ACT,{mclose:()=>closeModal(),fxlive:el=>{const c=el.dataset.c;change(()=>{if(T.fxManual)delete T.fxManual[c]},{text:'went back to the live '+c+' rate'});renderModal()},
   beme:t=>{setMe(t.dataset.id);renderModal()},
-  prm:async t=>{const p=T.people.find(x=>x.id===t.dataset.id);if(!await sure({title:'Remove '+p.name+'?',text:'What they added stays in the trip. Costs are split between the others.',ok:'Remove',danger:1}))return;change(()=>{T.people=T.people.filter(x=>x!==p);T.items.forEach(i=>{if(i.who)i.who=i.who.filter(w=>w!==p.id)})},{text:'removed '+p.name});if(ME===p.id){ME=T.people[0].id;localStorage.setItem(LSME,ME)}renderModal()},
+  prm:async t=>{const p=T.people.find(x=>x.id===t.dataset.id);const owe=xpState().M.filter(m=>m.from===p.id||m.to===p.id),inn=xpAll().some(e=>e.k==='pay'?e.from===p.id||e.to===p.id:xpInIt(e).includes(p.id));
+    if(!await sure({title:'Remove '+p.name+'?',text:(owe.length?owe.map(xpOwes).join('. ')+'. That stays in Split until it is settled. ':'')+'What they added stays in the trip. Costs are split between the others.',ok:'Remove',danger:1}))return;change(()=>{if(inn)T.split={...xpSet(),left:{...(xpSet().left||{}),[p.id]:p.name}};T.people=T.people.filter(x=>x!==p);T.items.forEach(i=>{if(i.who)i.who=i.who.filter(w=>w!==p.id)})},{text:'removed '+p.name});if(ME===p.id){ME=T.people[0].id;localStorage.setItem(LSME,ME)}renderModal()},
   p4:()=>{const pend=T.people.find(p=>p.pending);if(pend)change(()=>{T.people=T.people.filter(x=>x!==pend);T.items.forEach(i=>{if(i.who)i.who=i.who.filter(w=>w!==pend.id)})},{text:'took the 4th person out of the plan'});else change(()=>T.people.push({id:'D',name:'4th person',pending:true}),{text:'counted a 4th person'});renderModal()},
   padd2:async()=>{const name=await ask({title:'Add a person',label:'Name',max:30,ok:'Add'});if(!name)return;const id='P'+uid().slice(0,4);change(()=>T.people.push({id,name}),{text:'added '+name+' to the trip'});renderModal()},
   // this device drops its own copy and takes the shared one again; it never writes to the shared trip
@@ -7972,7 +8070,7 @@ function placeView(i){const K=KIND[i.kind]||KIND.other,d=dayOfItem(i),c=cityById
   return `<div class="pvh"><b>${sl?`<a class="snm" href="${esc(i.link)}" target="_blank" rel="noopener" title="Open its page">${esc(i.title)}</a>`:esc(i.title)}</b>${i.local?`<small>${esc(i.local)}</small>`:''}<button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${ph.length?`<div class="pvgal">${ph.map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':''} decoding="async" onerror="exRetry(this)">`).join('')}</div>`:`<div class="pvnone" style="background:${K.bg};color:${K.fg}">${ic(K.icon,30,1.6)}</div>`}
   ${why?`<p class="pvwhy">${esc(why)}</p>`:''}${tip?`<p class="pvtip">${ic('info',13,2.2)}${esc(tip)}</p>`:''}
-  <div class="pvfacts">${facts.map(([n,t])=>`<span>${ic(n,13,2.2)}${esc(t)}</span>`).join('')}${i.price&&inPlan(i)?`<button class="sec sm" data-act="ipaid" data-id="${i.id}">${ic(i.paidBy?'split':'wallet',13,2.2)} ${i.paidBy?esc(xpName(i.paidBy))+' paid':'I paid'}</button>`:''}</div>
+  <div class="pvfacts">${facts.map(([n,t])=>`<span>${ic(n,13,2.2)}${esc(t)}</span>`).join('')}${i.price&&inPlan(i)?xpPaidBtn(i):''}</div>
   ${used&&used.length?`<div class="gused"><span>Part of</span>${used.map(x=>`<button data-act="pvday" data-g="${x.id}"><i style="background:${GTC[x.t]}"></i>${esc(x.n)}</button>`).join('')}</div>`:''}
   <div class="pvwhen">${d?`<b>${esc(fmtDay(d,{weekday:'long',day:'numeric',month:'short'}))}${i.t?' · '+i.t:''}</b><button class="lnk quiet" data-act="pvundate" data-id="${i.id}">Take off the day</button>`:days.length?`<span>Put on</span>${days.map(n=>`<button data-act="iput" data-id="${i.id}" data-d="${n}">${esc(fmtDay(n,{weekday:'short',day:'numeric'}))}</button>`).join('')}`:'<span class="k">Choose a city to put it on a day</span>'}</div>
   <div class="pvbtns">${i.lat!=null?`<button class="sec sm" data-act="ego">${ic('pin',13,2.2)} On the map</button>`:''}${i.wiki||i.url||(PVC[i.id]&&PVC[i.id].t)?`<a class="sec sm" href="${esc(i.url||'https://en.wikipedia.org/wiki/'+encodeURIComponent(String(i.wiki||PVC[i.id].t).replace(/ /g,'_')))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${sl?`<a class="sec sm" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(stayHost(i.link))} ↗</a>`:''}<button class="sec sm" data-act="pvedit" style="margin-left:auto">${ic('pen',13,2.2)} Edit</button></div>`}
@@ -7997,10 +8095,11 @@ const XP={v:'exp',q:'',f:'',cat:'',who:'',g:0,per:'',day:'',D:null,S:null,I:null
 try{XP.cur=localStorage.getItem('trip-xcur')||'COP';XP.seen=+localStorage.getItem('trip-xseen')||0}catch(e){}
 const XPC=[KIND.train.v,KIND.flight.v,KIND.place.v,KIND.stay.v,KIND.food.v,CCOL[0]];
 const XPCUR=['COP','JPY','CNY','USD','EUR','HKD','MOP','KRW','TWD','GBP'],XPUNIT={JPY:'yen',CNY:'yuan'};
-const XPHOW=['Cash','Nequi','Bre-B','Bank transfer','Card'];
+const XPHOW=['Cash','Nequi','Bre-B','Transfer','Card'];
 const XPLAND={Japan:'JPY',China:'CNY','Hong Kong':'HKD',Macau:'MOP',Korea:'KRW','South Korea':'KRW',Taiwan:'TWD'};
-const xpAllP=()=>T.people.map(p=>p.id),xpSet=()=>T.split||{};
-const xpCol=id=>id==='pot'?'var(--faint)':XPC[Math.max(0,T.people.findIndex(p=>p.id===id))%XPC.length];
+// everyone an expense is shared with (a person only counted for the plan's prices does not pay yet)
+const xpAllP=()=>{const a=T.people.filter(p=>!p.pending).map(p=>p.id);return a.length?a:T.people.map(p=>p.id)},xpSet=()=>T.split||{};
+const xpCol=id=>{const i=T.people.findIndex(p=>p.id===id);return i<0?'var(--faint)':XPC[i%XPC.length]};
 const xpName=(id,low)=>id==='pot'?(low?'the pot':'The pot'):id===ME?(low?'you':'You'):pname(id);
 const xpAv=(id,s,x='')=>id==='pot'?`<span class="av owpot" title="The pot" style="width:${s}px;height:${s}px;${x}">${ic('wallet',Math.round(s*.5),2)}</span>`:av(id,s,x);
 const xpNames=(ids,low)=>{const n=ids.map((k,j)=>xpName(k,low||j>0));return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
@@ -8012,30 +8111,33 @@ const xpDayN=iso=>iso?Math.round((Date.parse(iso)-Date.parse(T.start))/864e5)+1:
 const xpInTrip=iso=>{const n=xpDayN(iso);return n>=1&&n<=tripDays()};
 const xpCurOn=iso=>{if(!xpInTrip(iso))return 'COP';const c=cityOnDay(xpDayN(iso));return c&&XPLAND[c.country]||'COP'};
 const xpDate=(iso,o={weekday:'short',day:'numeric',month:'short'})=>{const d=new Date(iso+'T00:00:00Z'),y=iso.slice(0,4)!==String(new Date().getFullYear())&&iso.slice(0,4)!==T.start.slice(0,4);return d.toLocaleDateString('en-GB',{...o,...(y?{year:'numeric'}:{}),timeZone:'UTC'}).replace(',','')};
-const xpFind=id=>xpAll().find(e=>e.id===id)||(T.exp||[]).find(e=>e.id===id);
+const xpFind=id=>xpAll().find(e=>e.id===id||e.was===id)||(T.exp||[]).find(e=>e.id===id);
 const xpPayers=e=>Object.keys(e.pay||{}).filter(k=>+e.pay[k]);
+const xpInIt=e=>[...new Set([...xpPayers(e),...Object.keys(xpParts(e,xpAllP()))])];
+// the people, and whoever left the trip with something still open
+const xpEvery=(all,N,M=[])=>[...new Set([...all,...Object.keys(N).filter(k=>Math.abs(N[k].v)>1),...M.flatMap(m=>[m.from,m.to])])].filter(k=>k!=='pot');
 
 // ---- where everyone stands ----
 // L everything that counts, N each one's balance in pesos, M the payments that settle it ({from,to,v,cur}, v in cur)
 function xpState(){const all=xpAllP(),L=xpAll(),N=xpNet(L,all),S=xpSet(),mv=S.simp===false?(x)=>xpPairs(x,all):x=>xpMoves(xpNet(x,all));let M;
-  if(S.apart){M=[];const C=new Set(L.map(e=>e.cur||'COP'));for(const c of C){const one=L.filter(e=>(e.cur||'COP')===c).map(e=>({...e,cur:'COP',r:1})),tol=.6/10**xpDec(c);
+  if(S.apart){M=[];const C=new Set(L.map(e=>e.cur||'COP'));for(const c of C){const one=xpOnly(L,c),tol=.6/10**xpDec(c);
       (S.simp===false?xpPairs(one,all,tol):xpMoves(xpNet(one,all),tol)).forEach(m=>M.push({...m,cur:c,cop:m.v*rate(c)}))}M.sort((a,b)=>b.cop-a.cop)}
   else M=mv(L).map(m=>({...m,cop:m.v,v:xpTo(m.v),cur:XP.cur})).filter(m=>m.v>=.5/10**xpDec(m.cur));
-  return XP.st={all,L,N,M}}
+  return XP.st={all,every:xpEvery(all,N,M),L,N,M}}
 // what is mine between people, one amount for each currency; what the pot still holds of mine stands apart
 function xpHead({M}){const h={};let pot=0;for(const m of M){const s=m.to===ME?1:m.from===ME?-1:0;if(!s)continue;if(m.from==='pot'||m.to==='pot')pot+=s*m.cop;else xpAdd(h,m.cur,s*m.v)}
   return {h:Object.entries(h).sort((a,b)=>Math.abs(b[1])*rate(b[0])-Math.abs(a[1])*rate(a[0])),pot}}
 
 // ---- the lines of who owes whom ----
 // like the metro: who pays on the left, who gets on the right, a line as thick as the debt, and dashes that run towards who gets it
-function xpMap({M,N,all}){const W=PH()?343:400,ids=[...all,...(N.pot&&(Math.abs(N.pot.v)>1||xpSet().pot)?['pot']:[])],out=new Set(M.map(m=>m.from)),inn=new Set(M.map(m=>m.to)),P={};
+function xpMap({M,N,every}){const W=PH()?343:400,ids=[...every,...(N.pot&&(Math.abs(N.pot.v)>1||xpSet().pot)?['pot']:[])],out=new Set(M.map(m=>m.from)),inn=new Set(M.map(m=>m.to)),P={};
   const st=(id,x,y,w)=>{P[id]={x,y,w}};
   if(!M.length){const y=46,g=(W-88)/Math.max(1,ids.length-1);ids.forEach((k,j)=>st(k,ids.length<2?W/2:44+j*g,y,''));
     return `<svg class="owm" viewBox="0 0 ${W} 104" role="img" aria-label="Nobody owes anything"><path d="M${P[ids[0]].x} ${y}H${P[ids[ids.length-1]].x}" stroke="var(--ok)" stroke-width="8" stroke-linecap="round"/>${ids.map(k=>xpStop(k,P[k])).join('')}</svg>`}
-  const A=ids.filter(k=>out.has(k)&&!inn.has(k)),B=ids.filter(k=>inn.has(k)&&!out.has(k)),C=ids.filter(k=>out.has(k)&&inn.has(k)),E=ids.filter(k=>!out.has(k)&&!inn.has(k)),rows=Math.max(A.length,B.length,1),G=88,top=34;
+  const A=ids.filter(k=>out.has(k)&&!inn.has(k)),B=ids.filter(k=>inn.has(k)&&!out.has(k)),C=ids.filter(k=>out.has(k)&&inn.has(k)),E=ids.filter(k=>!out.has(k)&&!inn.has(k)),rows=Math.max(A.length,B.length,1),G=PH()?72:88,top=PH()?26:34;
   const put=(L,x)=>L.forEach((k,j)=>st(k,x,top+(rows===1?0:L.length===1?(rows-1)*G/2:j*(rows-1)*G/(L.length-1)),''));put(A,44);put(B,W-44);
   let y=top+(rows-1)*G;if(C.length||E.length){y+=G;[...C,...E].forEach((k,j,L)=>st(k,W/2+(j-(L.length-1)/2)*96,y,''))}
-  const H=y+58,mx=Math.max(...M.map(m=>m.cop)),wd=m=>Math.max(5,Math.min(16,16*Math.sqrt(m.cop/mx)));
+  const H=y+(PH()?48:58),mx=Math.max(...M.map(m=>m.cop)),wd=m=>Math.max(5,Math.min(16,16*Math.sqrt(m.cop/mx)));
   // lines at the same station run side by side
   const lane=(L,key)=>{const o=new Map();for(const id of ids){const x=L.filter(m=>m[key]===id).sort((a,b)=>P[a[key==='from'?'to':'from']].y-P[b[key==='from'?'to':'from']].y),w=x.reduce((s,m)=>s+wd(m)+2,-2);let q=-w/2;for(const m of x){o.set(m,q+wd(m)/2);q+=wd(m)+2}}return o},la=lane(M,'from'),lb=lane(M,'to');
   const lines=M.map((m,j)=>{const a=P[m.from],b=P[m.to],lv=a.y===b.y,y1=a.y+(lv?(la.get(m)+lb.get(m))/2:la.get(m)),y2=lv?y1:b.y+lb.get(m),mid=C.includes(m.from)||C.includes(m.to),s=b.x>=a.x?1:-1,dy=Math.abs(y2-y1),L=Math.abs(b.x-a.x),dg=Math.min(dy,L-52),fr=M.filter(x=>x.from===m.from).length===1,to=M.filter(x=>x.to===m.to).length===1;
@@ -8047,7 +8149,7 @@ function xpMap({M,N,all}){const W=PH()?343:400,ids=[...all,...(N.pot&&(Math.abs(
     return {l:`<g class="owl" data-act="xpgo" data-m="${j}" tabindex="0" role="button" aria-label="${esc(xpOwes(m))}, settle it"><path d="${d}" class="owhit"/><path d="${d}" stroke="${xpCol(m.from)}" stroke-width="${wd(m).toFixed(1)}"/><path d="${d}" class="owrun" /></g>`,
       t:`<g class="owv" data-act="xpgo" data-m="${j}" transform="translate(${at.map(n=>n.toFixed(1)).join(' ')})"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13"/><text y="4.5">${tx}</text></g>`}});
   return `<svg class="owm" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who owes whom">${lines.map(x=>x.l).join('')}${ids.map(k=>xpStop(k,P[k])).join('')}${lines.map(x=>x.t).join('')}</svg>`}
-function xpStop(id,p){const i=T.people.findIndex(x=>x.id===id),pc=PCOL[Math.max(0,i)%PCOL.length];
+function xpStop(id,p){const i=T.people.findIndex(x=>x.id===id),pc=i<0?['var(--line)','var(--ink-3)']:PCOL[i%PCOL.length];
   return `<g class="ows${XP.who===id?' on':''}" data-act="xpwho" data-w="${id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" tabindex="0" role="button" aria-label="Only what ${esc(xpName(id,1))} took part in"><circle r="20" fill="${id==='pot'?'var(--ink-3)':pc[0]}"/>${id==='pot'?`<g transform="translate(-9 -9)" color="var(--bg)">${ic('wallet',18,2)}</g>`:`<text class="owsl" y="5.5" fill="${pc[1]}">${esc(pname(id).slice(0,1).toUpperCase())}</text>`}<text class="owsn" y="39">${esc(xpName(id))}</text></g>`}
 const xpOwes=m=>m.from==='pot'?`The pot has ${xpM(m.v,m.cur)} of ${m.to===ME?'yours':pname(m.to)+'’s'}`:`${xpName(m.from)} owe${m.from===ME?'':'s'} ${xpName(m.to,1)} ${xpM(m.v,m.cur)}`;
 
@@ -8057,15 +8159,15 @@ function xpCard(s){const H=xpHead(s),[c,v]=H.h[0]||[xpSet().apart?'COP':XP.cur,0
     <div class="shn"><b class="${big.length<=9?'xl':''}">${big}</b><button class="lkp" data-act="xpcur" aria-label="Show the balances in another currency">${XPUNIT[c]||c}${ic('down',11,2.6)}</button></div>
     ${H.h.length>1?`<div class="owx">${H.h.slice(1).map(([k,x])=>`<span>${x>0?'+':'−'}${xpM(x,k)}</span>`).join('')}</div>`:''}
     ${xpMap(s)}</header>`}
-function xpBody(s){const S=xpSet(),{N,M,L,all}=s;let h='';
+function xpBody(s){const S=xpSet(),{N,M,L,all,every}=s;let h='';
   const td=xpToday();if(xpInTrip(td)){const v=xpBy(L.filter(e=>e.on===td&&!['flight','train','stay'].includes(e.cat)),()=>'d',ME,all).d||0,b=T.dayBudget||450000;
     h+=`<div class="sl">Today</div><div class="shpr"><span class="owi" style="--k:var(--accent)">${ic('sun',18,2)}</span><div><b>${xpB(Math.abs(b-v))} ${v>b?'over':'left'}</b><span class="shpb2"><i style="width:${Math.min(100,v/b*100).toFixed(1)}%;background:var(--accent)"></i></span></div><span class="shpv"><b>${xpB(v)}</b><small>of ${xpB(b)}</small></span></div>`}
-  if(M.length)h+=`<div class="sl">To settle up</div>${M.map((m,j)=>`<div class="owd"><span class="owp2">${xpAv(m.from,32)}${xpAv(m.to,32)}</span><span class="owdt"><b>${xpM(m.v,m.cur)}</b><small>${m.from==='pot'?`the pot gives back to ${esc(xpName(m.to,1))}`:`${esc(xpName(m.from))} ${m.from===ME?'pay':'pays'} ${esc(xpName(m.to,1))}`}</small></span>${m.to===ME&&m.from!=='pot'?`<button class="ib" data-act="xpnudge" data-m="${j}" aria-label="Remind ${esc(pname(m.from))}" title="Remind ${esc(pname(m.from))}">${ic('send',16,2)}</button>`:''}<button class="sec sm" data-act="xpgo" data-m="${j}">${m.from===ME?'Pay':'Settle'}</button></div>`).join('')}${M.length>1?`<button class="sec owall" data-act="xpsettleall">${ic('check',15,2.4)}Settle everything</button>`:''}`;
+  if(M.length)h+=`<div class="sl">To settle up</div>${M.map((m,j)=>`<div class="owd"><button class="owdb" data-act="xpgo" data-m="${j}" aria-label="${esc(xpOwes(m))}. What it is made of"><span class="owp2">${xpAv(m.from,32)}${xpAv(m.to,32)}</span><span class="owdt"><b>${xpM(m.v,m.cur)}</b><small>${m.from==='pot'?`the pot gives back to ${esc(xpName(m.to,1))}`:`${esc(xpName(m.from))} ${m.from===ME?'owe':'owes'} ${esc(xpName(m.to,1))}`}</small></span></button>${m.to===ME&&m.from!=='pot'?`<button class="ib" data-act="xpnudge" data-m="${j}" aria-label="Remind ${esc(pname(m.from))}" title="Remind ${esc(pname(m.from))}">${ic('send',16,2)}</button>`:''}<button class="sec sm" data-act="xpgo" data-m="${j}">${m.from===ME?'Pay':'Settle'}</button></div>`).join('')}${M.length>1?`<button class="sec owall" data-act="xpsettleall">${ic('check',15,2.4)}Settle everything</button>`:''}`;
   else if(L.length)h+=`<div class="shev">${ic('check',18,2.6)}Everyone is even</div>`;
-  if(L.some(e=>e.k!=='pay')){const P=all.map(k=>N[k]),mx=Math.max(1,...P.map(n=>Math.max(n.paid,n.share)))*1.02;
+  if(L.some(e=>e.k!=='pay')){const P=every.map(k=>N[k]||{id:k,paid:0,share:0,v:0}),mx=Math.max(1,...P.map(n=>Math.max(n.paid,n.share)))*1.02;
     h+=`<div class="sl">Paid, against their part</div>${P.map(n=>`<button class="shpr owper${XP.who===n.id?' on':''}" data-act="xpwho" data-w="${n.id}" aria-pressed="${XP.who===n.id}">${av(n.id,36)}<div><b>${esc(xpName(n.id))}</b><span class="shpb2"><i style="width:${(Math.max(0,n.paid)/mx*100).toFixed(1)}%;background:${xpCol(n.id)}"></i><s style="left:${(Math.max(0,n.share)/mx*100).toFixed(1)}%"></s></span></div><span class="shpv"><b>${xpF(xpTo(n.paid),XP.cur)}</b><small>of ${xpF(xpTo(n.share),XP.cur)}</small></span></button>`).join('')}`;
     // whoever is furthest behind pays next, so nobody has to settle
-    const nx=[...P].sort((a,b)=>a.v-b.v)[0];if(nx&&nx.v<-1&&all.length>1)h+=`<div class="ownext">${av(nx.id,24)}<span><b>${esc(xpName(nx.id))}</b> pay${nx.id===ME?'':'s'} next</span></div>`}
+    const nx=P.filter(n=>all.includes(n.id)).sort((a,b)=>a.v-b.v)[0];if(nx&&nx.v<-1&&all.length>1)h+=`<div class="ownext">${av(nx.id,24)}<span><b>${esc(xpName(nx.id))}</b> pay${nx.id===ME?'':'s'} next</span></div>`}
   if(S.pot){const n=N.pot,left=n?-n.v:0;h+=`<div class="sl">The pot</div><div class="owd">${xpAv('pot',36)}<span class="owdt"><b>${left<0?'−':''}${xpB(left)}</b><small>${left<0?'spent more than was put in':'left in it'}</small></span><button class="sec sm" data-act="xpput">Put in</button></div>`}
   h+=`<div class="sl">Group note</div><button class="owboard" data-act="xpboard">${S.board?esc(S.board):'<span>Who booked what, what you agreed on</span>'}</button>`;
   return `<div class="owb">${h}</div>`}
@@ -8073,20 +8175,29 @@ function xpBody(s){const S=xpSet(),{N,M,L,all}=s;let h='';
 // ---- the line you type in ----
 const xpCtx=()=>({people:T.people,me:ME,today:xpToday(),start:T.start,curOn:xpCurOn});
 const xpDefW=()=>{const S=xpSet(),d=S.def;if(d&&d.w&&Object.keys(d.w).some(k=>d.w[k]>0&&xpAllP().includes(k)))return {mode:'sh',w:Object.fromEntries(xpAllP().filter(k=>d.w[k]>0).map(k=>[k,d.w[k]]))};return {mode:'eq',w:Object.fromEntries(xpAllP().map(k=>[k,1]))}};
-function xpFromLine(t){const p=xpParse(t,xpCtx()),d=p.w?{mode:'eq',w:Object.fromEntries(p.w.map(k=>[k,1]))}:xpDefW();
+// a place of the plan that this looks like: the same name, not paid yet, and near that date once the trip is on
+function xpPlace(ti,on){const s=xpPlain(ti).trim();if(s.length<5||XP.nolink===s)return null;const n=xpDayN(on),L=T.items.filter(i=>{if(i.paidBy||!inPlan(i)||!totalCost(i)||/^(food|ride|idea|other)$/.test(i.kind)||(T.exp||[]).some(e=>!e.del&&e.item===i.id&&!e.part))return false;const t=xpPlain(xpTitle(i)).trim(),d=dayOfItem(i);return (t.includes(s)||t.length>4&&s.includes(t))&&(!xpInTrip(on)||d==null||Math.abs(d-n)<=2)});return L.length===1?L[0]:null}
+function xpFromLine(t){const p=xpParse(t,xpCtx());if(p.kind==='pay'){const x=xpPlain(p.ti),how=XPHOW.find(h=>x.includes(xpPlain(h)))||'';
+    return {id:uid(),k:'pay',from:p.from,to:p.to,v:p.v,cur:p.cur,r:rate(p.cur),on:p.on||xpToday(),...(how?{how}:p.ti?{note:p.ti}:{}),by:ME,at:Date.now()}}
+  const i=!p.kind&&xpPlace(p.ti,p.on||xpToday()),d=p.w?{mode:'eq',w:Object.fromEntries(p.w.map(k=>[k,1]))}:i&&(i.who||[]).length?{mode:'eq',w:Object.fromEntries(xpWho(i).map(k=>[k,1]))}:xpDefW();
+  if(p.kind==='owe'&&!p.ti)p.ti='Money lent';if(i){p.ti=xpTitle(i);p.cat=XCATK[i.kind]||p.cat;d.item=i.id}
   return {id:uid(),k:'exp',ti:p.ti||(XCAT[p.cat]||XCAT.other)[0],v:p.v,cur:p.cur,r:rate(p.cur),on:p.on||xpToday(),cat:p.cat,pay:p.v!=null?{[p.pay]:p.v}:{},...d,by:ME,at:Date.now(),payer:p.pay}}
-function xpHeard(){const t=XP.q.trim();if(!t)return '';const e=xpFromLine(t),C=XCAT[e.cat],who=Object.keys(e.w),all=who.length===xpAllP().length;
-  return `<span class="owk"><i style="--k:${C[2]}">${ic(C[1],13,2.2)}</i>${esc(e.ti)}</span><span class="owk${e.v==null?' no':''}">${e.v==null?'how much?':xpM(e.v,e.cur)}</span><span class="owk">${esc(xpName(e.payer))} paid</span><span class="owk">${all?(e.mode==='sh'?'your usual split':'split by '+who.length):'for '+esc(xpNames(who,1))}</span><span class="owk">${esc(xpDate(e.on))}</span><button class="lnk" data-act="xpmore">More</button>`}
+function xpHeard(){const t=XP.q.trim();if(!t)return '';const e=xpFromLine(t),amt=`<span class="owk${e.v==null?' no':''}">${e.v==null?'how much?':xpM(e.v,e.cur)}</span>`;
+  if(e.k==='pay')return `<span class="owk"><i style="--k:var(--ok)">${ic('check',13,2.4)}</i>${esc(xpName(e.from))} paid ${esc(xpName(e.to,1))}</span>${amt}${e.how||e.note?`<span class="owk">${esc(e.how||e.note)}</span>`:''}<span class="owk">${e.on===xpToday()?'Today':esc(xpDate(e.on))}</span><button class="lnk" data-act="xpmore">More</button>`;
+  // said before, with no amount yet: the same again is one tap
+  const C=XCAT[e.cat],who=Object.keys(e.w),all=who.length===xpAllP().length,s=xpPlain(e.ti).trim(),was=e.v==null&&s.length>2?xpAll().filter(x=>x.k==='exp'&&!x.rf&&x.virt!=='item'&&xpPlain(x.ti).startsWith(s)).sort(xpWhen)[0]:null;
+  return `<span class="owk"><i style="--k:${C[2]}">${ic(C[1],13,2.2)}</i>${esc(e.ti)}</span>${was?`<button class="owk" data-act="xpagain" data-id="${esc(was.id)}"><i style="--k:var(--accent)">${ic('repeat',13,2.2)}</i>${xpM(was.v,was.cur)} again</button>`:amt}${e.item?`<button class="owk" data-act="xpnolink" aria-label="Paid in the plan. Take the link off"><i style="--k:var(--ok)">${ic('cal',13,2.2)}</i>In the plan${ic('x',11,2.6)}</button>`:''}<span class="owk">${esc(xpName(e.payer))} paid</span><span class="owk">${all?(e.mode==='sh'?'your usual split':'split by '+who.length):'for '+esc(xpNames(who,1))}</span><span class="owk">${e.on===xpToday()?'Today':esc(xpDate(e.on))}</span><button class="lnk" data-act="xpmore">More</button>`}
 function xpQuick(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   return `<div class="owq"><div class="qin"><input id="xpq" value="${esc(XP.q)}" placeholder="Ramen 4500 yen${PH()?'':' with '+esc((T.people.find(p=>p.id!==ME)||{name:'everyone'}).name)}" aria-label="Type an expense in one line" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">${SR?`<button class="qmic${XP.live?' live':''}" data-act="xpmic" aria-label="${XP.live?'Stop':'Say an expense'}">${ic('mic',16,2.2)}</button>`:''}<label class="qmic" title="Photo of a receipt">${ic('camera',16,2.2)}<input type="file" accept="image/*" class="hide" data-xprc="new" aria-label="Photo of a receipt"></label><button class="qmic go" data-act="xpadd" aria-label="Add it">${ic('plus',18,2.6)}</button></div><div class="owhr" id="xphr" aria-live="polite">${xpHeard()}</div></div>`}
 
 // ---- the list ----
 function xpRow(e,all){
-  if(e.k==='pay')return `<button class="owr pay" data-act="xpopen" data-id="${esc(e.id)}"><span class="owi" style="--k:var(--ok)">${ic('check',18,2.4)}</span><span class="owrt"><b>${esc(xpName(e.from))} paid ${esc(xpName(e.to,1))}</b><small>${esc([e.how,e.note].filter(Boolean).join(' · ')||'Payment')}</small></span><span class="owra"><b>${xpM(e.v,e.cur)}</b></span></button>`;
+  if(e.k==='pay')return `<button class="owr pay" data-act="xpopen" data-id="${esc(e.id)}"><span class="owi" style="--k:var(--ok)">${ic('check',18,2.4)}</span><span class="owrt"><b><span>${esc(xpName(e.from))} paid ${esc(xpName(e.to,1))}</span></b><small>${esc([e.of?'for '+xpFor(e):'',e.how,e.note].filter(Boolean).join(' · ')||'Payment')}</small></span><span class="owra"><b>${xpM(e.v,e.cur)}</b></span></button>`;
   const C=XCAT[e.cat]||XCAT.other,p=xpParts(e,all),s=e.rf?-1:1,py=xpPayers(e),who=Object.keys(p).filter(k=>p[k]),me=s*((+(e.pay||{})[ME]||0)-(p[ME]||0)),r=xpR(e),mine=Math.abs(me)*r>.5,tot=xpSum(p)||1;
-  const sub=[`${py.length>1?py.length+' people':xpName(py[0]||ME)} ${e.rf?'got back':'paid'} ${xpM(e.v,e.cur)}`,who.length<all.length?'for '+xpNames(who,1):'',(e.cm||[]).length?e.cm.length+' comment'+(e.cm.length>1?'s':''):''].filter(Boolean).join(' · ');
-  return `<button class="owr" data-act="xpopen" data-id="${esc(e.id)}"><span class="owi" style="--k:${C[2]}">${ic(C[1],18,2)}</span><span class="owrt"><b>${esc(e.ti)}${e.rep||e.rof?ic('repeat',12,2.4):''}${e.rc&&e.rc.length?ic('receipt',12,2.4):''}${e.virt==='item'?'<em>plan</em>':''}</b><small>${esc(sub)}</small></span>
+  const sub=[`${py.length>1?py.length+' people':xpName(py[0]||ME)} ${e.rf?'got back':'paid'} ${xpM(e.v,e.cur)}`,who.length<all.length?'for '+xpNames(who,1):'',e.part?'part of the price':'',(e.cm||[]).length?e.cm.length+' comment'+(e.cm.length>1?'s':''):''].filter(Boolean).join(' · ');
+  return `<button class="owr" data-act="xpopen" data-id="${esc(e.id)}"><span class="owi" style="--k:${C[2]}">${ic(C[1],18,2)}</span><span class="owrt"><b><span>${esc(e.ti)}</span>${e.rep||e.rof?ic('repeat',12,2.4):''}${e.rc&&e.rc.length?ic('receipt',12,2.4):''}${e.item?ic('cal',12,2.4):''}</b><small>${esc(sub)}</small></span>
     <span class="owra ${!mine?'':me>0?'in':'out'}"><b title="${!mine?'Nothing between you':me>0?'You get this back':'Your part, which you owe'}">${mine?(me>0?'+':'−')+xpF(xpTo(Math.abs(me)*r),XP.cur):p[ME]?'yours':'—'}</b><span class="owsp" aria-hidden="true">${who.map(k=>`<i style="flex-grow:${p[k]/tot};background:${xpCol(k)}"></i>`).join('')}</span></span></button>`}
+const xpFor=m=>{const x=xpAll().find(e=>e.id===m.of||e.was===m.of);return x?x.ti:'an expense'};
 function xpMatch(e){const q=xpPlain(XP.f).trim();if(XP.cat&&(XP.cat==='pay'?e.k!=='pay':e.k==='pay'||(e.cat||'other')!==XP.cat))return false;
   if(XP.who&&!(e.k==='pay'?[e.from,e.to]:[...xpPayers(e),...Object.keys(xpParts(e,xpAllP()))]).includes(XP.who))return false;if(XP.day&&!(e.on||'').startsWith(XP.day))return false;
   if(!q)return true;return xpPlain([e.ti,e.note,(XCAT[e.cat]||[''])[0],e.v,e.cur,...(e.k==='pay'?[pname(e.from),pname(e.to),e.how,'payment']:xpPayers(e).map(pname)),...(e.li||[]).map(l=>l.n),...(e.cm||[]).map(c=>c.x)].join(' ')).includes(q)}
@@ -8099,9 +8210,10 @@ function xpList({L,all}){const on=XP.f||XP.cat||XP.who||XP.day,R=[...L].filter(x
   return h+'</div>'+(R.length>cut.length?`<button class="sec owmore" data-act="xpmorerows">Show ${Math.min(60,R.length-cut.length)} more</button>`:'')}
 
 // ---- totals ----
-function xpTotals({L,all,N}){const G=XP.g,X=L.filter(e=>e.k!=='pay').filter(e=>!XP.per||(XP.per==='trip'?xpInTrip(e.on)||(!e.on&&e.virt!=='item'):!xpInTrip(e.on))),who=G?null:ME,K=xpBy(X,e=>e.cat||'other',who,all),tot=xpSum(K);
+const XPPER={'':'All the time',before:'Before the trip',trip:'On the trip'};
+function xpTotals({L,all}){const G=XP.g,X=L.filter(e=>e.k!=='pay').filter(e=>!XP.per||(XP.per==='trip'?xpInTrip(e.on)||(!e.on&&e.virt!=='item'):!xpInTrip(e.on))),who=G?null:ME,K=xpBy(X,e=>e.cat||'other',who,all),tot=xpSum(K);
   const paid=X.reduce((s,e)=>s+(e.rf?-1:1)*xpR(e)*(G?e.v:+(e.pay||{})[ME]||0),0),seg=(a,k,v)=>`<div class="segs">${a.map(([x,n])=>`<button class="${v===x?'on':''}" data-act="${k}" data-v="${x}">${n}</button>`).join('')}</div>`;
-  let h=`<div class="owtb">${seg([[0,'You'],[1,'All of you']],'xpg',G)}${seg([['','All'],['before','Before'],['trip','On the trip']],'xpper',XP.per)}</div>`;
+  let h=`<div class="owtb">${seg([[0,'You'],[1,'All of you']],'xpg',G)}<button class="chip${XP.per?' on':''}" data-act="xpper" aria-label="When: ${XPPER[XP.per]}. Change">${XPPER[XP.per]}${ic('down',12,2.4)}</button></div>`;
   if(!tot)return h+`<div class="empty"><b>Nothing spent ${XP.per==='trip'?'on the trip yet':XP.per?'before the trip':'yet'}</b></div>`;
   const pays=L.filter(e=>e.k==='pay'),sent=pays.filter(e=>G||e.from===ME).reduce((s,e)=>s+e.v*xpR(e),0);
   h+=`<div class="owfig"><div><b>${xpF(xpTo(tot),XP.cur)}</b><small>${G?'spent together':'your part'}</small></div><div><b>${xpF(xpTo(G?tot/all.length:paid),XP.cur)}</b><small>${G?'each, on average':'you paid'}</small></div>${sent>.5?`<div><b>${xpF(xpTo(sent),XP.cur)}</b><small>${G?'settled so far':'you sent to others'}</small></div>`:''}</div>`;
@@ -8110,7 +8222,7 @@ function xpTotals({L,all,N}){const G=XP.g,X=L.filter(e=>e.k!=='pay').filter(e=>!
   h+=`<div class="owbox"><h3>By kind</h3><div class="shmo" style="aspect-ratio:${W}/${Hh}">${B.map(o=>{const z=o.w>=92&&o.h>=92?'l':o.w>=76&&o.h>=70?'m':'s';return `<button class="${z}" style="left:${(o.x/W*100).toFixed(2)}%;top:${(o.y/Hh*100).toFixed(2)}%;width:${(o.w/W*100).toFixed(2)}%;height:${(o.h/Hh*100).toFixed(2)}%;--c:${o.col}" data-act="xpkind" data-k="${o.k}" title="${esc(o.n)} · ${xpB(o.v)}" aria-label="${esc(o.n)}, ${xpB(o.v)}"><span>${ic(o.icn,z==='s'?15:19,2)}${z==='l'?`<em>${Math.round(o.v/tot*100)}%</em>`:''}</span>${z==='s'?'':`<small>${esc(o.s)}</small><b>${xpTo(o.v)>=1e4?fmtK(xpTo(o.v)):xpF(xpTo(o.v),XP.cur)}</b>`}</button>`}).join('')}</div>
     <div class="owkl">${C.map(o=>`<button data-act="xpkind" data-k="${o.k}"><i style="background:${o.col}"></i><span>${esc(o.n)}</span><b>${xpB(o.v)}</b></button>`).join('')}</div></div>`;
   h+=xpBars(X,who,all);
-  if(G){const mx=Math.max(1,...all.map(k=>Math.max(N[k].paid,N[k].share)))*1.02;h+=`<div class="owbox"><h3>By person</h3>${all.map(k=>shPer(k,xpTo(N[k].paid),xpTo(N[k].share),xpTo(mx),'part '+xpF(xpTo(N[k].share),XP.cur),'',xpCol(k))).join('')}</div>`}
+  if(G){const N=xpNet(X,all),who=Object.keys(N).filter(k=>k!=='pot'&&(all.includes(k)||N[k].paid||N[k].share)),mx=Math.max(1,...who.map(k=>Math.max(N[k].paid,N[k].share)))*1.02;h+=`<div class="owbox"><h3>By person</h3>${who.map(k=>shPer(k,xpTo(N[k].paid),xpTo(N[k].share),xpTo(mx),'part '+xpF(xpTo(N[k].share),XP.cur),'',xpCol(k))).join('')}</div>`}
   else if(!XP.per){const te=tripEach(),P=tripParts(te),map={moves:['flight','train'],todo:['ride','place','shop','sim','health','other'],stays:['stay'],food:['food','drink'],metro:[]},R=SPL.map(([k,n,col,icn])=>({k,n,col,icn,p:P[k]||0,s:map[k].reduce((a,c)=>a+(K[c]||0),0)})).filter(r=>r.k!=='metro'&&(r.p||r.s)),mx=Math.max(1,...R.map(r=>Math.max(r.p,r.s)))*1.02;
     h+=`<div class="owbox"><h3>Against the plan</h3>${R.map(r=>`<div class="shpr"><span class="owi" style="--k:${r.col}">${ic(r.icn,18,2)}</span><div><b>${r.n}</b><span class="shpb2"><i style="width:${(r.s/mx*100).toFixed(1)}%;background:${r.col}"></i><s style="left:${(r.p/mx*100).toFixed(1)}%"></s></span></div><span class="shpv"><b>${xpF(xpTo(r.s),XP.cur)}</b><small class="${r.s>r.p?'over':''}">of ${xpF(xpTo(r.p),XP.cur)}</small></span></div>`).join('')}</div>`}
   return h}
@@ -8123,7 +8235,7 @@ function xpBars(X,who,all){const D=X.filter(e=>e.on);if(D.length<2)return '';con
 
 // ---- what has happened ----
 function xpFeed(){const F=[];for(const e of T.exp||[]){const n=e.k==='pay'?'':e.ti,a=xpM(e.v,e.cur);
-    F.push({at:e.at,by:e.by,id:e.id,h:e.src?'brought in':e.k==='pay'?'wrote down a payment':'added',n,s:e.k==='pay'?`${xpName(e.from)} paid ${xpName(e.to,1)} ${a}`:a,del:e.del});
+    F.push({at:e.at,by:e.by,id:e.id,h:e.src==='plan'?'kept':e.src?'brought in':e.k==='pay'?'wrote down a payment':'added',n,s:e.k==='pay'?`${xpName(e.from)} paid ${xpName(e.to,1)} ${a}`:a,del:e.del});
     for(const l of e.log||[])F.push({at:l.at,by:l.by,id:e.id,h:'changed',n:n||'a payment',s:l.x});for(const c of e.cm||[])F.push({at:c.at,by:c.by,id:e.id,h:'commented on',n:n||'a payment',s:c.x});
     if(e.del)F.push({at:e.del.at,by:e.del.by,id:e.id,h:'deleted',n:n||'a payment',s:a,back:1})}
   // a whole file brought in at once is one line
@@ -8131,7 +8243,7 @@ function xpFeed(){const F=[];for(const e of T.exp||[]){const n=e.k==='pay'?'':e.
   out.forEach(f=>{if(f.c){f.n='';f.s=f.c+(f.c===1?' expense':' expenses')+' from Splitwise';f.id=null}});return out.sort((a,b)=>b.at-a.at)}
 const xpUnseen=()=>{let n=0;for(const e of T.exp||[]){if(e.by!==ME&&e.at>XP.seen)n++;for(const x of [...(e.cm||[]),...(e.log||[]),...(e.del?[e.del]:[])])if(x.by!==ME&&x.at>XP.seen)n++}return n};
 function xpActivity(){const F=xpFeed().slice(0,120);if(!F.length)return '<div class="empty"><b>Nothing has happened yet</b></div>';
-  return `<div class="owcard">${F.map(f=>`<div class="owr act${f.by!==ME&&f.at>XP.mark?' new':''}"${f.id?` data-act="xpopen" data-id="${esc(f.id)}"`:''}>${av(f.by,36)}<span class="owrt"><b>${esc(xpName(f.by))} ${f.h}${f.n?' '+esc(f.n):''}</b><small>${esc(f.s)}</small></span>${f.back?`<button class="sec sm" data-act="xpback" data-id="${esc(f.id)}">Bring back</button>`:`<time>${when(f.at)}</time>`}</div>`).join('')}</div>`}
+  return `<div class="owcard">${F.map(f=>`<div class="owr act${f.by!==ME&&f.at>XP.mark?' new':''}"${f.id?` data-act="xpopen" data-id="${esc(f.id)}"`:''}>${av(f.by,36)}<span class="owrt"><b><span>${esc(xpName(f.by))} ${f.h}${f.n?' '+esc(f.n):''}</span></b><small>${esc(f.s)}</small></span>${f.back?`<button class="sec sm" data-act="xpback" data-id="${esc(f.id)}">Bring back</button>`:`<time>${when(f.at)}</time>`}</div>`).join('')}</div>`}
 
 // ---- the page ----
 function renderSplit(){const el=$('#split'),on=UI.view==='split';el.classList.toggle('hide',!on);if(!on){if(el.innerHTML)el.innerHTML='';return}
@@ -8147,17 +8259,24 @@ function xpSide(){const b=$('#side .pbody'),y=b?b.scrollTop:0,back=keepFocus($('
 // ---- one expense, to read ----
 function xpBarOf(e,p,drag){const ids=Object.keys(p).filter(k=>p[k]>0),tot=ids.reduce((s,k)=>s+p[k],0)||1;return `<div class="owsb${drag?' drag':''}"${drag?' id="xpsb"':' aria-hidden="true"'}>${ids.map((k,j)=>`<i data-w="${k}" style="flex-grow:${p[k]/tot};background:${xpCol(k)}">${p[k]/tot>.08?xpAv(k,24):''}</i>${drag&&j<ids.length-1?`<u role="slider" tabindex="0" data-j="${j}" aria-label="Move the split between ${esc(xpName(k,1))} and ${esc(xpName(ids[j+1],1))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p[k]/tot*100)}"></u>`:''}`).join('')}</div>`}
 PANELS.xpv=()=>{const e=xpFind(UI.arg),all=xpAllP();if(!e)return phd('split','','var(--ink)','This one is gone','')+'<div class="pbody"></div>';
-  if(e.k==='pay')return phd('check','','var(--ok)',`${esc(xpName(e.from))} paid ${esc(xpName(e.to,1))}`,e.on?esc(xpDate(e.on)):'')+`<div class="pbody owpv"><div class="owam">${xpF(e.v,e.cur)}<small>${XPUNIT[e.cur]||e.cur||'COP'}</small></div>${e.cur&&e.cur!=='COP'?`<div class="k">${fmtN(e.v*xpR(e))} COP</div>`:''}<div class="owtags">${[e.how,e.note].filter(Boolean).map(x=>`<span class="owk">${esc(x)}</span>`).join('')}</div>${xpTalk(e)}</div><div class="pfoot">${e.del?`<span style="margin-left:auto"></span><button class="pri" data-act="xpback" data-id="${esc(e.id)}">Bring back</button>`:`<button class="sec dang" data-act="xpdel" data-id="${esc(e.id)}">Delete</button><span style="margin-left:auto"></span>${e.virt?'':`<button class="pri" data-act="xpedit" data-id="${esc(e.id)}">Edit</button>`}`}</div>`;
+  if(e.k==='pay')return phd('check','','var(--ok)',`${esc(xpName(e.from))} paid ${esc(xpName(e.to,1))}`,e.on?esc(xpDate(e.on)):'')+`<div class="pbody owpv"><div class="owam">${xpF(e.v,e.cur)}<small>${XPUNIT[e.cur]||e.cur||'COP'}</small></div>${e.cur&&e.cur!=='COP'?`<div class="k">${fmtN(e.v*xpR(e))} COP</div>`:''}<div class="owtags">${e.of?`<button class="owk" data-act="xpopen" data-id="${esc(e.of)}">For ${esc(xpFor(e))}</button>`:''}${[e.how,e.note].filter(Boolean).map(x=>`<span class="owk">${esc(x)}</span>`).join('')}</div>${xpTalk(e)}</div><div class="pfoot">${e.del?`<span style="margin-left:auto"></span><button class="pri" data-act="xpback" data-id="${esc(e.id)}">Bring back</button>`:`<button class="sec dang" data-act="xpdel" data-id="${esc(e.id)}">Delete</button><span style="margin-left:auto"></span>${e.virt?'':`<button class="pri" data-act="xpedit" data-id="${esc(e.id)}">Edit</button>`}`}</div>`;
   const C=XCAT[e.cat]||XCAT.other,p=xpParts(e,all),r=xpR(e),who=[...new Set([...xpPayers(e),...Object.keys(p).filter(k=>p[k])])],c=e.on&&xpInTrip(e.on)?cityOnDay(xpDayN(e.on)):null;
   return phd(C[1],'',C[2],esc(e.ti),esc([e.on?xpDate(e.on):e.virt==='item'?'Paid in the plan':'',c&&!c.travel?cName(c):''].filter(Boolean).join(' · ')))+`<div class="pbody owpv"><div class="owam">${e.rf?'+':''}${xpF(e.v,e.cur)}<small>${XPUNIT[e.cur]||e.cur||'COP'}</small></div>${e.cur&&e.cur!=='COP'?`<div class="k">${fmtN(e.v*r)} COP, at ${fmtRate(r)} each</div>`:''}
-    ${xpBarOf(e,p)}<div class="owpp">${who.map(k=>`<div>${xpAv(k,32)}<span><b>${esc(xpName(k))}</b>${+(e.pay||{})[k]?`<small>${e.rf?'got back':'paid'} ${xpM(e.pay[k],e.cur)}</small>`:''}</span><b>${xpM(p[k]||0,e.cur)}</b></div>`).join('')}</div>
+    ${xpBarOf(e,p)}<div class="owpp">${who.map(k=>`<div>${xpAv(k,32)}<span><b>${esc(xpName(k))}</b>${+(e.pay||{})[k]?`<small>${e.rf?'got back':'paid'} ${xpM(e.pay[k],e.cur)}</small>`:''}</span><b>${xpM(p[k]||0,e.cur)}</b></div>`).join('')}</div>${e.del?'':xpBack(e)}
     ${(e.li||[]).length&&e.mode==='it'?`<div class="sl">On the receipt</div><div class="owli2">${e.li.map(l=>`<div><span>${esc(l.n||'Item')}</span><span class="owav">${(l.w&&l.w.length?l.w:all).map(k=>av(k,18)).join('')}</span><b>${xpF(l.v,e.cur)}</b></div>`).join('')}${[['tax','Tax and service'],['tip','Tip'],['off','Discount']].filter(([k])=>e.xt&&+e.xt[k]).map(([k,n])=>`<div><span>${n}</span><b>${k==='off'?'−':''}${xpF(e.xt[k],e.cur)}</b></div>`).join('')}</div>`:''}
-    <div class="owtags"><span class="owk"><i style="--k:${C[2]}">${ic(C[1],13,2.2)}</i>${C[0]}</span>${e.rep?`<span class="owk">${ic('repeat',13,2.2)}${XPREP[e.rep.e]}</span>`:''}${e.rof?`<button class="owk" data-act="xpopen" data-id="${esc(e.rof)}">${ic('repeat',13,2.2)}See the first one</button>`:''}${e.item?`<button class="owk" data-act="xpplan" data-id="${esc(e.item)}">${ic('cal',13,2.2)}In the plan</button>`:''}</div>
+    <div class="owtags"><span class="owk"><i style="--k:${C[2]}">${ic(C[1],13,2.2)}</i>${C[0]}</span>${e.rep?`<span class="owk">${ic('repeat',13,2.2)}${XPREP[e.rep.e]}</span>`:''}${e.rof?`<button class="owk" data-act="xpopen" data-id="${esc(e.rof)}">${ic('repeat',13,2.2)}See the first one</button>`:''}${e.item&&T.items.some(i=>i.id===e.item)?`<button class="owk" data-act="xpplan" data-id="${esc(e.item)}">${ic('cal',13,2.2)}In the plan</button>`:''}${e.part?`<span class="owk">${esc(xpPartTx(e.item))}</span>`:''}</div>
     ${e.note?`<p class="pvwhy">${esc(e.note)}</p>`:''}${(e.rc||[]).length?`<div class="owrc">${e.rc.map((s,j)=>`<button data-act="xpsee" data-id="${esc(e.id)}" data-k="${j}" aria-label="Open the receipt"><img src="${esc(s)}" alt="Receipt"></button>`).join('')}</div>`:''}
     ${e.virt?'':xpTalk(e)}</div>
     <div class="pfoot">${e.del?`<span style="margin-left:auto"></span><button class="pri" data-act="xpback" data-id="${esc(e.id)}">Bring back</button>`:`<button class="sec dang" data-act="xpdel" data-id="${esc(e.id)}">Delete</button><button class="sec" data-act="xpcopy" data-id="${esc(e.id)}">Repeat it</button><span style="margin-left:auto"></span><button class="pri" data-act="xpedit" data-id="${esc(e.id)}">Edit</button>`}</div>`};
+// what each one still owes for this one expense, how much of it has come back, and a way to pay it bit by bit
+function xpBack(e){const {all,L,N}=xpState(),R=xpOwed(e,L,all,N);if(!R.length)return '';
+  return `<div class="sl">Paid back</div><div class="owbk">${R.map(o=>{const got=xpRound(o.owe-o.left,e.cur||'COP');return `<div class="shpr">${xpAv(o.id,32)}<div><b>${o.left?`${esc(xpName(o.id))} ${o.id===ME?'owe':'owes'} ${xpM(o.left,e.cur)}`:`${esc(xpName(o.id))} ${o.id===ME?'are':'is'} even`}</b><span class="shpb2"><i style="width:${(got/o.owe*100).toFixed(1)}%;background:var(--ok)"></i></span><small>${o.left?`${xpF(got,e.cur)} of ${xpM(o.owe,e.cur)} paid back`:''}</small></div>${o.left?`<button class="sec sm" data-act="xppart" data-id="${esc(e.id)}" data-w="${o.id}">${o.id===ME?'Pay':'Settle'}</button>`:`<span class="owok">${ic('check',16,2.6)}</span>`}</div>`}).join('')}</div>`}
+// how much of a place's price has been paid so far, when it is paid in parts
+const xpSoFar=i=>(T.exp||[]).filter(e=>!e.del&&e.item===i.id&&e.k==='exp').reduce((s,e)=>s+(e.rf?-1:1)*e.v*xpR(e),0);
+const xpPartTx=id=>{const i=T.items.find(x=>x.id===id),tot=i&&totalCost(i);return tot?`${xpB(Math.max(0,tot-xpSoFar(i)))} still to pay`:'Part of the price'};
+const xpPaidBtn=i=>{const part=!i.paidBy&&xpSoFar(i);return `<button class="sec sm" data-act="ipaid" data-id="${i.id}">${ic(i.paidBy?'split':'wallet',13,2.2)} ${i.paidBy?esc(xpName(i.paidBy))+' paid':part?fmtK(xpSoFar(i))+' paid so far':'I paid'}</button>`};
 // comments, and every change with who made it
-function xpTalk(e){const H=[{by:e.by,at:e.at,x:e.src?'brought it in from Splitwise':'added it',l:1},...(e.log||[]).map(l=>({...l,l:1})),...(e.cm||[])].sort((a,b)=>a.at-b.at);
+function xpTalk(e){const H=[{by:e.by,at:e.at,x:e.src==='plan'?'took it out of the plan: the money was spent':e.src?'brought it in from Splitwise':'added it',l:1},...(e.log||[]).map(l=>({...l,l:1})),...(e.cm||[])].sort((a,b)=>a.at-b.at);
   return `<div class="cmts">${H.map(c=>c.l?`<div class="owlog">${esc(xpName(c.by))} ${esc(c.x)} · ${when(c.at)}</div>`:`<div class="cmt">${av(c.by,22)}<div>${esc(c.x)}<small>${esc(xpName(c.by))} · ${when(c.at)}</small></div></div>`).join('')}</div><label class="compose"><input id="xpcm" placeholder="Comment" aria-label="Comment for the others" autocomplete="off" enterkeyhint="send" data-id="${esc(e.id)}"></label>`}
 
 // ---- one expense, to write ----
@@ -8165,44 +8284,50 @@ const XPREP={d:'Every day',w:'Every week',f:'Every two weeks',m:'Every month'};
 const XPMODE=[['eq','Equal','Split it equally'],['ex','Amounts','Say each amount'],['pc','%','By percent'],['sh','Shares','By shares'],['adj','+/−','Equal, with a bit more or less for some'],['it','Items','Line by line, from the receipt']];
 // a draft keeps what was typed for every way to split, so trying another one loses nothing
 function xpDraft(e){const all=xpAllP(),D=JSON.parse(JSON.stringify(e)),W={eq:Object.fromEntries(all.map(k=>[k,1])),ex:{},pc:{},sh:Object.fromEntries(all.map(k=>[k,1])),adj:{},it:{}};if(D.mode&&D.w)W[D.mode]={...D.w};
-  D.mode=D.mode||'eq';D.W=W;D.li=D.li||[];D.xt=D.xt||{};D.rc=D.rc||[];D.many=xpPayers(D).length>1;D.payer=D.payer||xpPayers(D)[0]||ME;D.auto=!D.ti||D.cat==='other';D.r=D.r||rate(D.cur||'COP');D.cur=D.cur||'COP';D.vt=D.v!=null?xpF(D.v,D.cur):'';XP.D=D;return D}
+  D.mode=D.mode||'eq';D.W=W;D.li=D.li||[];D.xt=D.xt||{};D.rc=D.rc||[];D.many=xpPayers(D).length>1;D.payer=D.payer||xpPayers(D)[0]||ME;D.auto=!D.ti||D.cat==='other';D.open={};D.r=D.r||rate(D.cur||'COP');D.cur=D.cur||'COP';D.vt=D.v!=null?xpF(D.v,D.cur):'';XP.D=D;return D}
 function xpNewE(o={}){const on=o.on||xpToday(),cur=o.cur||xpCurOn(on);return {id:uid(),k:'exp',ti:'',v:null,cur,r:rate(cur),on,cat:'other',pay:{},...xpDefW(),by:ME,at:Date.now(),...o}}
 // the draft as an expense: only the way that was chosen, and who paid
 function xpBuilt(D){const e={id:D.id,k:'exp',ti:(D.ti||'').trim()||(XCAT[D.cat]||XCAT.other)[0],v:D.v,cur:D.cur,r:D.r,on:D.on,cat:D.cat,mode:D.mode,by:D.by,at:D.at};
-  if(D.mode==='it'){const li=D.li.filter(l=>+l.v);e.li=li;const x={};for(const k of ['tax','tip','off'])if(+D.xt[k])x[k]=+D.xt[k];if(Object.keys(x).length)e.xt=x;e.v=xpRound(li.reduce((s,l)=>s+ +l.v,0)+(x.tax||0)+(x.tip||0)-(x.off||0),D.cur)}
-  const all=xpAllP(),keep=D.W[D.mode]||{};e.w=Object.fromEntries(Object.entries(keep).filter(([k,v])=>all.includes(k)&&(D.mode==='adj'?v!=null:+v)));if(D.mode==='adj')for(const k of all)if(D.W.eq[k]&&e.w[k]==null)e.w[k]=0;
+  if(D.mode==='it'){// said by name, so someone who joins the trip later is not put into an old receipt
+    const li=D.li.filter(l=>+l.v).map(l=>({...l,w:l.w&&l.w.length?l.w:xpAllP()}));e.li=li;const x={};for(const k of ['tax','tip','off'])if(+D.xt[k])x[k]=+D.xt[k];if(Object.keys(x).length)e.xt=x;e.v=xpRound(li.reduce((s,l)=>s+ +l.v,0)+(x.tax||0)+(x.tip||0)-(x.off||0),D.cur)}
+  const all=xpAllP(),keep=D.W[D.mode]||{};e.w=Object.fromEntries(Object.entries(keep).filter(([k,v])=>(all.includes(k)||D.old&&D.old.includes(k))&&(D.mode==='adj'?v!=null:+v)));if(D.mode==='adj')for(const k of all)if(D.W.eq[k]&&e.w[k]==null)e.w[k]=0;
   e.pay=D.many?Object.fromEntries(Object.entries(D.pay||{}).filter(([,v])=>+v)):{[D.payer]:e.v};
-  for(const k of ['item','note','rep','rf','rof','src'])if(D[k])e[k]=D[k];if(D.rc.length)e.rc=D.rc;return e}
-function xpSay(D){const e=xpBuilt(D),c=xpCheck(e,xpAllP()),l=c.left;return {e,c,t:c.bad==='v'?'How much was it?':c.bad==='pay'?(l>0?xpM(l,e.cur)+' more was paid by someone':xpM(l,e.cur)+' too much paid'):c.bad==='pc'?(l>0?l+'% left to share':-l+'% too much'):c.bad==='ex'?(l>0?xpM(l,e.cur)+' left to share':xpM(l,e.cur)+' too much'):c.bad==='who'?'Choose who it is for':c.bad==='li'?'Add the lines of the receipt':''}}
+  for(const k of ['item','note','rep','rf','rof','src','was'])if(D[k])e[k]=D[k];if(D.item&&D.part)e.part=1;if(D.rc.length)e.rc=D.rc;return e}
+function xpSay(D){const e=xpBuilt(D),c=xpCheck(e,xpAllP()),l=c.left;return {e,c,t:c.bad==='v'?'How much was it?':c.bad==='pay'?(l>0?xpM(l,e.cur)+' more was paid by someone':xpM(l,e.cur)+' too much paid'):c.bad==='pc'?(l>0?l+'% left to share':-l+'% too much'):c.bad==='ex'?(l>0?xpM(l,e.cur)+' left to share':xpM(l,e.cur)+' too much'):c.bad==='low'?`${xpName(c.who)} would end up below zero`:c.bad==='who'?'Choose who it is for':c.bad==='li'?'Add the lines of the receipt':''}}
 const xpStep=(k,v)=>`<span class="owst"><button class="ib" data-act="xpsh" data-w="${k}" data-d="-1" aria-label="One share less for ${esc(xpName(k,1))}">${ic('minus',14,2.4)}</button><b>${v}</b><button class="ib" data-act="xpsh" data-w="${k}" data-d="1" aria-label="One share more for ${esc(xpName(k,1))}">${ic('plus',14,2.4)}</button></span>`;
-const xpInp=(x,w,v,o='')=>`<input data-x="${x}" data-w="${w}" value="${v==null||v===''?'':v}" inputmode="decimal" autocomplete="off" ${o}>`;
-PANELS.xp=()=>{const D=XP.D;if(!D)return '';const all=xpAllP(),C=XCAT[D.cat]||XCAT.other,S=xpSay(D),p=xpParts(S.e,all),old=(T.exp||[]).some(e=>e.id===D.id),W=D.W[D.mode]||{};
+const xpInp=(x,w,v,o='')=>`<input${x==='pc'?'':' data-amt'} data-x="${x}" data-w="${w}" value="${v==null||v===''?'':v}" inputmode="decimal" autocomplete="off" ${o}>`;
+PANELS.xp=()=>{const D=XP.D;if(!D)return '';const all=[...new Set([...xpAllP(),...(D.old||[])])],C=XCAT[D.cat]||XCAT.other,S=xpSay(D),p=xpParts(S.e,all),old=(T.exp||[]).some(e=>e.id===D.id),W=D.W[D.mode]||{};
   const row=k=>{const on=D.mode==='eq'?W[k]:D.mode==='adj'?D.W.eq[k]:1;return `<div class="owpr${on?'':' off'}"><button class="owpb" data-act="xpeq" data-w="${k}" ${D.mode==='eq'||D.mode==='adj'?`aria-pressed="${!!on}"`:'disabled'}>${xpAv(k,32)}<b>${esc(xpName(k))}</b></button>${D.mode==='ex'?xpInp('ex',k,W[k]!=null?xpF(W[k],D.cur):'',`placeholder="0" aria-label="Amount for ${esc(xpName(k,1))}"`):D.mode==='pc'?`<label class="owpc">${xpInp('pc',k,W[k],`placeholder="0" aria-label="Percent for ${esc(xpName(k,1))}"`)}%</label>`:D.mode==='sh'?xpStep(k,W[k]||0):D.mode==='adj'&&on?xpInp('adj',k,W[k]?(W[k]>0?'+':'−')+xpF(W[k],D.cur):'',`placeholder="+0" aria-label="More or less for ${esc(xpName(k,1))}"`):''}<em data-part="${k}">${on||p[k]?xpF(p[k]||0,D.cur):''}</em></div>`};
-  const items=()=>`<div class="owli">${D.li.map((l,j)=>`<div class="owln"><input data-x="ln" data-j="${j}" value="${esc(l.n||'')}" placeholder="Ramen" aria-label="What it was" autocomplete="off"><input data-x="lv" data-j="${j}" value="${l.v?xpF(l.v,D.cur):''}" placeholder="0" inputmode="decimal" aria-label="Its price" autocomplete="off"><button class="ib" data-act="xpldel" data-j="${j}" aria-label="Take this line out">${ic('x',14,2.2)}</button><span class="owlw">${all.map(k=>`<button data-act="xplw" data-j="${j}" data-w="${k}" aria-pressed="${!l.w||!l.w.length||l.w.includes(k)}" aria-label="${esc(xpName(k))}">${av(k,28)}</button>`).join('')}</span></div>`).join('')}<button class="sec sm" data-act="xpladd">${ic('plus',13,2.4)}Add a line</button><div class="frow">${[['tax','Tax and service'],['tip','Tip'],['off','Discount']].map(([k,n])=>fd(n,`<input data-x="xt" data-w="${k}" value="${D.xt[k]?xpF(D.xt[k],D.cur):''}" placeholder="0" inputmode="decimal" autocomplete="off">`)).join('')}</div></div>`;
-  const plan=T.items.filter(i=>i.id===D.item||(i.price!=null&&i.price!==''&&+i.price&&!i.paidBy&&inPlan(i)&&!(T.exp||[]).some(e=>!e.del&&e.item===i.id&&e.id!==D.id)));
-  return phd(C[1],'',C[2],old?'Edit expense':D.rf?'Money back':'New expense','')+`<div class="pbody owed">
+  const items=()=>`<div class="owli">${D.li.map((l,j)=>`<div class="owln"><input data-x="ln" data-j="${j}" value="${esc(l.n||'')}" placeholder="Ramen" aria-label="What it was" autocomplete="off"><input data-amt data-x="lv" data-j="${j}" value="${l.v?xpF(l.v,D.cur):''}" placeholder="0" inputmode="decimal" aria-label="Its price" autocomplete="off"><button class="ib" data-act="xpldel" data-j="${j}" aria-label="Take this line out">${ic('x',14,2.2)}</button><span class="owlw">${all.map(k=>`<button data-act="xplw" data-j="${j}" data-w="${k}" aria-pressed="${!l.w||!l.w.length||l.w.includes(k)}" aria-label="${esc(xpName(k))}">${av(k,28)}</button>`).join('')}</span></div>`).join('')}<button class="sec sm" data-act="xpladd">${ic('plus',13,2.4)}Add a line</button><div class="frow">${[['tax','Tax and service'],['tip','Tip'],['off','Discount']].map(([k,n])=>fd(n,`<input data-amt data-x="xt" data-w="${k}" value="${D.xt[k]?xpF(D.xt[k],D.cur):''}" placeholder="0" inputmode="decimal" autocomplete="off">`)).join('')}</div></div>`;
+  const plan=T.items.filter(i=>i.id===D.item||(i.price!=null&&i.price!==''&&+i.price&&!i.paidBy&&inPlan(i)&&!(T.exp||[]).some(e=>!e.del&&e.item===i.id&&!e.part&&e.id!==D.id))),
+    // what most expenses do without waits behind a pill; one that says something is open
+    sh=k=>D.open[k]||!!D[k],pill=(k,icn,n,off)=>`<button data-act="xpfold" data-k="${k}" aria-pressed="${sh(k)}"${off?' disabled':''}>${ic(icn,15,2.2)}${n}</button>`,pic=XP.files.length?`<button class="pri sm" data-act="xpread">${ic('receipt',15,2.2)}Read it</button>`:'';
+  return phd(C[1],'',C[2],old||D.series||D.was?'Edit expense':D.rf?'Money back':'New expense','')+`<div class="pbody owed">
     <div class="owhero"><button class="owi" style="--k:${C[2]}" data-act="xpecat" aria-label="Kind: ${esc(C[0])}. Change it" title="${esc(C[0])}">${ic(C[1],22,2)}</button><input id="xpti" data-x="ti" value="${esc(D.ti||'')}" placeholder="What was it?" aria-label="What was it?" autocomplete="off" autocapitalize="sentences" maxlength="80"></div>
-    <div class="owamt"><input id="xpamt" data-x="v" value="${esc(D.mode==='it'?xpF(S.e.v||0,D.cur):D.vt)}" placeholder="0" inputmode="decimal" aria-label="Amount" autocomplete="off"${D.mode==='it'?' readonly':''}><button class="lkp" data-act="xpecur" aria-label="Currency">${XPUNIT[D.cur]||D.cur}${ic('down',11,2.6)}</button></div>
-    <div class="owcop" id="xpcop">${xpCop(D,S.e)}</div>
+    <div class="owamt"><input id="xpamt" data-amt data-x="v" value="${esc(D.mode==='it'?xpF(S.e.v||0,D.cur):D.vt)}" placeholder="0" inputmode="decimal" aria-label="Amount" autocomplete="off"${D.mode==='it'?' readonly':''}><button class="lkp" data-act="xpecur" aria-label="Currency">${XPUNIT[D.cur]||D.cur}${ic('down',11,2.6)}</button></div>
+    <div class="owcop" id="xpcop">${xpCop(D,S.e)}${xpRest(D,S.e)}</div>
+    ${D.rc.length?`<div class="owrc">${D.rc.map((s,j)=>`<span><button data-act="xpsee" data-k="${j}" aria-label="Open the receipt"><img src="${esc(s)}" alt="Receipt"></button><button class="ib" data-act="xprcx" data-k="${j}" aria-label="Take the receipt out">${ic('x',12,2.6)}</button></span>`).join('')}${pic}</div>`:''}
     <div class="sl">${D.rf?'Who got it back':'Who paid'}</div><div class="owwho">${[...all,...(xpSet().pot||D.payer==='pot'?['pot']:[])].map(k=>`<button data-act="xppay" data-w="${k}" aria-pressed="${D.many?!!+(D.pay||{})[k]:D.payer===k}">${xpAv(k,28)}${esc(xpName(k))}</button>`).join('')}${all.length>1?`<button data-act="xpmany" aria-pressed="${D.many}">Several</button>`:''}</div>
     ${D.many?`<div class="owrows">${[...all,...(xpSet().pot?['pot']:[])].map(k=>`<div class="owpr"><span class="owpb">${xpAv(k,32)}<b>${esc(xpName(k))}</b></span>${xpInp('pay',k,+(D.pay||{})[k]?xpF(D.pay[k],D.cur):'',`placeholder="0" aria-label="${esc(xpName(k))} paid"`)}</div>`).join('')}</div>`:''}
     <div class="sl">Split</div><div class="segs owmd">${XPMODE.map(([k,n,t])=>`<button class="${D.mode===k?'on':''}" data-act="xpmode" data-v="${k}" title="${t}" aria-label="${t}">${n}</button>`).join('')}</div>
     <div id="xpsbw">${S.e.v>0&&Object.keys(p).length?xpBarOf(S.e,p,D.mode!=='it'&&D.mode!=='adj'):''}</div>${D.mode==='it'?items():`<div class="owrows">${all.map(row).join('')}</div>`}
-    <div class="frow">${fd('Date',`<input type="date" data-x="on" value="${esc(D.on||'')}">`)}${fd('Repeats',`<select data-x="rep"><option value="">No</option>${Object.entries(XPREP).map(([k,n])=>`<option value="${k}"${D.rep&&D.rep.e===k?' selected':''}>${n}</option>`).join('')}</select>`)}${D.rep?fd('Until',`<input type="date" data-x="until" value="${esc(D.rep.until||'')}">`):''}</div>
-    ${plan.length?fd('In the plan',`<select data-x="item"><option value="">Not in the plan</option>${plan.map(i=>`<option value="${i.id}"${i.id===D.item?' selected':''}>${esc((dayOfItem(i)?fmtDay(dayOfItem(i),{day:'numeric',month:'short'})+' · ':'')+i.title)}</option>`).join('')}</select>`):''}
-    ${fd('Note',`<textarea data-x="note" rows="2" maxlength="400">${esc(D.note||'')}</textarea>`)}
-    <div class="owrc">${D.rc.map((s,j)=>`<span><button data-act="xpsee" data-k="${j}" aria-label="Open the receipt"><img src="${esc(s)}" alt="Receipt"></button><button class="ib" data-act="xprcx" data-k="${j}" aria-label="Take the receipt out">${ic('x',12,2.6)}</button></span>`).join('')}<label class="sec sm">${ic('camera',14,2.2)}${D.rc.length?'Another photo':'Receipt'}<input type="file" accept="image/*" class="hide" data-xprc="add"></label>${XP.files.length?`<button class="sec sm" data-act="xpread">${ic('receipt',14,2.2)}Read the receipt</button>`:''}</div>
-    <button class="owrf" data-act="xprf" aria-pressed="${!!D.rf}">Money that came back<span class="swt${D.rf?' on':''}"><i></i></span></button></div>
+    <div class="owwho owmo"><label class="owdt1">${ic('cal',15,2.2)}${D.on===xpToday()?'Today':esc(xpDate(D.on))}<input type="date" data-x="on" value="${esc(D.on||'')}" aria-label="Date"></label><label>${ic('camera',15,2.2)}Receipt<input type="file" accept="image/*" class="hide" data-xprc="add"></label>${pill('note','note','Note')}${plan.length?pill('item','pin','In the plan'):''}${pill('rep','repeat','Repeats')}<button data-act="xprf" aria-pressed="${!!D.rf}">${ic('undo',15,2.2)}Money back</button></div>
+    ${sh('note')?fd('Note',`<textarea data-x="note" rows="2" maxlength="400">${esc(D.note||'')}</textarea>`):''}
+    ${plan.length&&sh('item')?fd('In the plan',`<select data-x="item"><option value="">Not in the plan</option>${plan.map(i=>`<option value="${i.id}"${i.id===D.item?' selected':''}>${esc((dayOfItem(i)?fmtDay(dayOfItem(i),{day:'numeric',month:'short'})+' · ':'')+xpTitle(i))}</option>`).join('')}</select>`):''}
+    ${D.item?`<button class="owrf" data-act="xppartof" aria-pressed="${!!D.part}">Only a part of its price<span class="swt${D.part?' on':''}"><i></i></span></button>`:''}
+    ${sh('rep')?`<div class="frow">${fd('Repeats',`<select data-x="rep"><option value="">No</option>${Object.entries(XPREP).map(([k,n])=>`<option value="${k}"${D.rep&&D.rep.e===k?' selected':''}>${n}</option>`).join('')}</select>`)}${D.rep?fd('Until',`<input type="date" data-x="until" value="${esc(D.rep.until||'')}">`):''}</div>`:''}</div>
     <div class="pfoot"><b id="xpsay" class="owsay${!S.t?' ok':S.c.bad==='v'?' q':''}">${xpSayHTML(S)}</b><span style="margin-left:auto"></span><button class="pri" data-act="xpsave" id="xpsave"${S.t?' disabled':''}>Save</button></div>`};
 const xpSayHTML=S=>S.t?esc(S.t):S.e.w&&xpParts(S.e,xpAllP())[ME]?`${ic('check',15,2.6)}Your part ${xpM(xpParts(S.e,xpAllP())[ME],S.e.cur)}`:`${ic('check',15,2.6)}All shared out`;
 const xpCop=(D,e)=>D.cur==='COP'?'':`<button class="lnk quiet" data-act="xprate">${e.v?fmtN(e.v*D.r)+' COP · ':''}1 ${XPUNIT[D.cur]||D.cur} = ${fmtRate(D.r)} COP</button>`;
+// a part of the price of a place: what is left to pay after this one
+const xpRest=(D,e)=>{const i=D.part&&D.item&&T.items.find(x=>x.id===D.item),o=i&&(T.exp||[]).find(x=>x.id===D.id&&!x.del&&x.item===D.item);if(!i||!e.v)return '';const l=(totalCost(i)||0)-xpSoFar(i)+(o?o.v*xpR(o):0)-e.v*D.r;return `<span class="k">${l>1?xpB(l)+' still to pay after this':'That is all of its price'}</span>`};
 // what changes as you type: the parts, the bar, what is left and the button; never the field you are in
 function xpLive(){const D=XP.D;if(!D||UI.panel!=='xp')return;const S=xpSay(D),p=xpParts(S.e,xpAllP());$$('#side [data-part]').forEach(n=>{const k=n.dataset.part;n.textContent=p[k]?xpF(p[k],D.cur):n.closest('.off')?'':'0'});
   const b=$('#xpsbw');if(b&&!XP.drag)b.innerHTML=S.e.v>0&&Object.keys(p).length?xpBarOf(S.e,p,D.mode!=='it'&&D.mode!=='adj'):'';const a=$('#xpamt');if(a&&D.mode==='it')a.value=xpF(S.e.v||0,D.cur);
-  const s=$('#xpsay');if(s){s.innerHTML=xpSayHTML(S);s.classList.toggle('ok',!S.t);s.classList.toggle('q',S.c.bad==='v')}const c=$('#xpcop');if(c)c.innerHTML=xpCop(D,S.e);const v=$('#xpsave');if(v)v.disabled=!!S.t}
+  const s=$('#xpsay');if(s){s.innerHTML=xpSayHTML(S);s.classList.toggle('ok',!S.t);s.classList.toggle('q',S.c.bad==='v')}const c=$('#xpcop');if(c)c.innerHTML=xpCop(D,S.e)+xpRest(D,S.e);const v=$('#xpsave');if(v)v.disabled=!!S.t}
 const xpNum=(s,cur)=>{const t=String(s||'').replace(/−/g,'-').trim();if(!t)return null;const n=xpCalc(t.replace(/^\+/,''));if(n!=null)return n;const p=parseAmt(t);return p==null?null:typeof p==='object'?p.v:p};
 document.addEventListener('input',e=>{const t=e.target,x=t.dataset&&t.dataset.x;if(t.id==='xpq'){XP.q=t.value;$('#xphr').innerHTML=xpHeard();return}if(t.id==='xpf'){XP.f=t.value;XP.n=60;xpRe();return}if(!x||!t.closest('#side'))return;
-  const Q=XP.S;if(UI.panel==='xps'&&Q){if(x==='sv'){Q.v=xpNum(t.value,Q.cur);const b=$('#xpsok');if(b)b.disabled=!(Q.v>0)}else if(x==='son')Q.on=t.value;else if(x==='snote')Q.note=t.value;return}
+  const Q=XP.S;if(UI.panel==='xps'&&Q){if(x==='sv'){Q.v=xpNum(t.value,Q.cur);xpsLive()}else if(x==='son')Q.on=t.value;else if(x==='snote')Q.note=t.value;return}
   const D=XP.D;if(!D)return;const w=t.dataset.w,j=+t.dataset.j;
   if(x==='ti'){D.ti=t.value;if(D.auto){const c=xpCat(D.ti);if(c!==D.cat){D.cat=c;const C=XCAT[c],b=$('#side .owhero .owi');if(b){b.style.setProperty('--k',C[2]);b.innerHTML=ic(C[1],22,2);b.title=C[0];b.setAttribute('aria-label','Kind: '+C[0]+'. Change it')}}}}
   else if(x==='v'){D.vt=t.value;const p=parseAmt(t.value);if(p&&typeof p==='object'&&p.cur!==D.cur){D.cur=p.cur;D.r=rate(p.cur);D.v=p.v;D.vt=xpF(p.v,p.cur);xpSide();return}D.v=xpNum(t.value,D.cur);if(D.v!=null)D.v=xpRound(D.v,D.cur)}
@@ -8212,9 +8337,10 @@ document.addEventListener('input',e=>{const t=e.target,x=t.dataset&&t.dataset.x;
   else if(x==='ln')D.li[j].n=t.value;else if(x==='lv')D.li[j].v=xpNum(t.value)||0;else if(x==='xt')D.xt[w]=xpNum(t.value)||0;
   else if(x==='note')D.note=t.value;else return;xpLive()});
 document.addEventListener('change',e=>{const t=e.target,x=t.dataset&&t.dataset.x,D=XP.D;if(t.dataset&&t.dataset.xprc){const f=t.files&&t.files[0];t.value='';if(f)xpReceiptIn(f,t.dataset.xprc);return}if(t.id==='xpcsv'){const f=t.files&&t.files[0];t.value='';if(f)xpBringIn(f);return}
+  if(t.dataset&&t.dataset.xpr&&XP.I){(XP.I.r=XP.I.r||{})[t.dataset.xpr]=parseRate(t.value);xpSide();return}
   if(t.dataset&&t.dataset.xpm!=null&&XP.I){XP.I.map[+t.dataset.xpm]=t.value||null;xpSide();return}
   if(!x||!t.closest('#side')||UI.panel!=='xp'||!D)return;
-  if(x==='on'){D.on=t.value||xpToday()}else if(x==='rep'){D.rep=t.value?{e:t.value,until:(D.rep||{}).until||''}:null;xpSide()}else if(x==='until')D.rep.until=t.value;else if(x==='item'){D.item=t.value||null;const i=T.items.find(y=>y.id===D.item);if(i)xpFill(D,i);xpSide()}});
+  if(x==='on'){D.on=t.value||xpToday();xpSide()}else if(x==='rep'){D.rep=t.value?{e:t.value,until:(D.rep||{}).until||''}:null;xpSide()}else if(x==='until')D.rep.until=t.value;else if(x==='item'){D.item=t.value||null;const i=T.items.find(y=>y.id===D.item);if(i)xpFill(D,i);else D.part=0;xpSide()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.id==='xpq'){e.preventDefault();ACT.xpadd()}else if(t.id==='xpcm'&&t.value.trim()){const v=t.value.trim(),x=(T.exp||[]).find(y=>y.id===t.dataset.id);if(x){t.value='';change(()=>{(x.cm=x.cm||[]).push({by:ME,at:Date.now(),x:v})},{text:'commented on '+(x.ti||'a payment')});const n=$('#xpcm');if(n)n.focus()}}
   else if(UI.panel==='xp'&&t.closest('#side')&&t.tagName==='INPUT'){e.preventDefault();const b=$('#xpsave');if(b&&!b.disabled)ACT.xpsave();else{const f=[...$('#side').querySelectorAll('.pbody input:not([type=file]):not([readonly])')],n=f[f.indexOf(t)+1];if(n)n.focus()}}});
 // the bar itself splits it: drag the line between two people (or use the arrow keys)
@@ -8230,26 +8356,47 @@ document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.close
 function xpDiff(a,b){const o=[],nm=x=>xpNames(xpPayers(x),1),wh=x=>xpNames(Object.keys(xpParts(x,xpAllP())),1);if(a.v!==b.v||a.cur!==b.cur)o.push(`the amount from ${xpM(a.v,a.cur)} to ${xpM(b.v,b.cur)}`);if(a.ti!==b.ti)o.push(`the name from “${a.ti}”`);if(JSON.stringify(xpPayers(a))!==JSON.stringify(xpPayers(b)))o.push(`who paid from ${nm(a)} to ${nm(b)}`);
   if(wh(a)!==wh(b))o.push(`who it is for to ${wh(b)}`);else if(a.mode!==b.mode||JSON.stringify(a.w)!==JSON.stringify(b.w)||JSON.stringify(a.li)!==JSON.stringify(b.li))o.push('how it is split');if(a.on!==b.on&&b.on)o.push('the date to '+xpDate(b.on));if(a.cat!==b.cat)o.push('the kind to '+XCAT[b.cat][0].toLowerCase());if((a.note||'')!==(b.note||''))o.push('the note');if((a.rc||[]).length!==(b.rc||[]).length)o.push('the receipt');return o.length?'changed '+(o.length<2?o[0]:o.slice(0,-1).join(', ')+' and '+o[o.length-1]):''}
 // the plan's own item says who paid it, so the plan and Split always agree
-function xpTie(e,off){const i=e.item&&T.items.find(x=>x.id===e.item);if(!i)return;if(off){i.paidBy=null;if(i.status==='paid')i.status='booked'}else{const p=xpPayers(e).sort((a,b)=>e.pay[b]-e.pay[a])[0];if(p&&p!=='pot')i.paidBy=p;i.status='paid'}}
-function xpFill(D,i){const tot=totalCost(i),c=i.cur||'COP';if(!D.ti)D.ti=xpTitle(i);D.cat=XCATK[i.kind]||xpCat(i.title);if(tot&&D.v==null){D.cur=c;D.r=rate(c);D.v=xpRound(tot/rate(c),c);D.vt=xpF(D.v,c)}D.W.eq=Object.fromEntries(sharers(i).map(k=>[k,1]))}
-function xpPut(e,log){change(()=>{T.exp=T.exp||[];const x=T.exp.findIndex(y=>y.id===e.id);if(x>=0){const o=T.exp[x];if(o.item&&o.item!==e.item)xpTie(o,1);const d=log&&log.diff||'';T.exp[x]={...e,by:o.by,at:o.at,...(o.cm?{cm:o.cm}:{}),log:[...(o.log||[]),...(d?[{by:ME,at:Date.now(),x:d}]:[])].slice(-40)}}else T.exp.push(e);xpTie(e)},{text:log.text})}
+// (paid by whoever put in the most; with only parts of its price paid it is booked, until they reach it)
+function xpTie(id){const i=id&&T.items.find(x=>x.id===id);if(!i)return;const L=(T.exp||[]).filter(e=>!e.del&&e.item===id&&e.k==='exp');if(!L.length){i.paidBy=null;if(i.status==='paid')i.status='booked';return}
+  const P={};for(const e of L)for(const k of xpPayers(e))xpAdd(P,k,e.pay[k]*xpR(e));const p=Object.keys(P).filter(k=>k!=='pot').sort((a,b)=>P[b]-P[a])[0],tot=totalCost(i);
+  if(L.some(e=>!e.part)||tot&&xpSoFar(i)>=tot*.995){if(p)i.paidBy=p;i.status='paid'}else{i.paidBy=null;i.status='booked'}}
+function xpFill(D,i){const so=xpSoFar(i),tot=Math.max(0,(totalCost(i)||0)-so),c=i.cur||'COP';if(so)D.part=1;if(!D.ti)D.ti=xpTitle(i);D.cat=XCATK[i.kind]||xpCat(i.title);if(tot&&D.v==null){D.cur=c;D.r=rate(c);D.v=xpRound(tot/rate(c),c);D.vt=xpF(D.v,c)}D.W.eq=Object.fromEntries(xpWho(i).map(k=>[k,1]))}
+function xpPut(e,log){change(()=>{T.exp=T.exp||[];const x=T.exp.findIndex(y=>y.id===e.id);if(x>=0){const o=T.exp[x];var was=o.item;const d=log&&log.diff||'';T.exp[x]={...e,by:o.by,at:o.at,...(o.cm?{cm:o.cm}:{}),log:[...(o.log||[]),...(d?[{by:ME,at:Date.now(),x:d}]:[])].slice(-40)}}else T.exp.push(e);if(was&&was!==e.item)xpTie(was);xpTie(e.item)},{text:log.text})}
+// the same thing written down by two people: it is asked, once
+async function xpTwice(e){const x=xpTwin(e,xpAll());if(!x)return false;return !(await sure({title:'Is it already here?',text:`${xpName(x.by)} wrote down ${x.k==='pay'?`that ${x.from===x.by?(x.by===ME?'you':'they'):xpName(x.from,1)} paid ${xpName(x.to,1)}`:'“'+x.ti+'”'}, ${xpM(x.v,x.cur)}${x.on?', '+(x.on===xpToday()?'today':'on '+xpDate(x.on)):''}.`,ok:'Add it anyway'}))}
+// which of the dates of something that repeats a change is for
+function xpWhich(R,on,o){const n=1+xpRepeats(R,xpToday()).length,L=o.stop?[['stop','Keep the ones so far','None after today'],['all','It never repeated',`Only ${xpDate(R.on)} stays`]]:[['one','Only '+xpDate(on),''],...(on>R.on?[['later','From '+xpDate(on)+' on','The ones before stay as they are']]:[]),['all',n>1?`All ${n} so far`:'All of them','And the ones to come']];
+  return dlg(`<div class="owwh">${L.map(([v,b,s])=>`<button type="button" class="owopt" data-v="${v}"><span><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</span>${ic('chev',14,2.4)}</button>`).join('')}</div><div class="dlgb"><button type="button" class="sec" data-no>Cancel</button></div>`,{title:o.title,init(d,done){d.querySelector('[data-no]').onclick=()=>done(null);d.querySelectorAll('[data-v]').forEach(b=>{b.onclick=()=>done(b.dataset.v)})}})}
 Object.assign(ACT,{
   xpv:t=>{XP.v=t.dataset.v;XP.n=60;xpRe()},
   xpnew:()=>{XP.files=[];xpDraft(XP.q.trim()?xpFromLine(XP.q):xpNewE());XP.D.auto=true;openPanel('xp');if(!PH())$('#xpti').focus()},
-  xpmore:()=>ACT.xpnew(),
-  xpadd:()=>{const t=XP.q.trim();if(!t){ACT.xpnew();return}const e=xpFromLine(t);if(e.v==null){ACT.xpnew();const a=$('#xpamt');if(a)a.focus();return}delete e.payer;XP.q='';XP.v='exp';xpPut(e,{text:'added '+e.ti+' · '+xpM(e.v,e.cur)});toast(e.ti+' · '+xpM(e.v,e.cur),true);const q=$('#xpq');if(q&&!PH())q.focus()},
+  xpmore:()=>{const e=XP.q.trim()?xpFromLine(XP.q):null;if(e&&e.k==='pay'){XP.S={...e,how:e.how||'',note:e.note||''};openPanel('xps')}else ACT.xpnew()},
+  xpnolink:()=>{XP.nolink=xpPlain(xpParse(XP.q,xpCtx()).ti).trim();$('#xphr').innerHTML=xpHeard()},
+  xpagain:t=>{const x=xpFind(t.dataset.id);if(!x)return;const e=JSON.parse(JSON.stringify(x));for(const k of ['virt','rep','rof','item','part','was','cm','log','del','rc','src','note'])delete e[k];Object.assign(e,{id:uid(),by:ME,at:Date.now(),on:xpFromLine(XP.q).on,r:rate(e.cur||'COP')});XP.q='';xpPut(e,{text:'added '+e.ti+' · '+xpM(e.v,e.cur)});toast(e.ti+' · '+xpM(e.v,e.cur),true)},
+  xpfold:t=>{const D=XP.D,k=t.dataset.k;if(D.open[k]||D[k]){D.open[k]=0;D[k]=k==='note'?'':null;if(k==='item')D.part=0}else D.open[k]=1;xpSide();const f=D.open[k]&&$(`#side [data-x="${k}"]`);if(f)f.focus()},
+  xppartof:()=>{XP.D.part=XP.D.part?0:1;xpSide()},
+  xpadd:async()=>{const t=XP.q.trim();if(!t){ACT.xpnew();return}const e=xpFromLine(t);if(e.v==null){ACT.xpmore();const a=$('#xpamt')||$('#xpsv');if(a)a.focus();return}if(await xpTwice(e))return;delete e.payer;XP.q='';XP.nolink='';XP.v='exp';const tx=e.k==='pay'?`${xpName(e.from)} paid ${xpName(e.to,1)} ${xpM(e.v,e.cur)}`:e.ti+' · '+xpM(e.v,e.cur);xpPut(e,{text:e.k==='pay'?xpPayTx(e):'added '+tx});toast(tx,true);const q=$('#xpq');if(q&&!PH())q.focus()},
   xpopen:t=>openPanel('xpv',t.dataset.id),
-  xpedit:t=>{const e=xpFind(t.dataset.id);if(!e)return;XP.files=[];if(e.k==='pay'){XP.S={...e,edit:1};openPanel('xps');return}const c=JSON.parse(JSON.stringify(e));if(e.virt==='item'){c.id=uid();c.at=Date.now();c.by=ME;c.on=xpToday();c.r=rate(c.cur)}delete c.virt;xpDraft(c);XP.D.auto=false;openPanel('xp')},
-  xpcopy:t=>{const e=xpFind(t.dataset.id);if(!e)return;XP.files=[];const c=JSON.parse(JSON.stringify(e));for(const k of ['virt','rep','rof','item','cm','log','del','rc','src'])delete c[k];Object.assign(c,{id:uid(),by:ME,at:Date.now(),on:xpToday(),r:rate(c.cur||'COP')});xpDraft(c);XP.D.auto=false;openPanel('xp')},
-  xpdel:t=>{const e=xpFind(t.dataset.id);if(!e)return;const n=e.k==='pay'?'the payment':e.ti;UI.panel=null;UI.arg=null;
-    change(()=>{if(e.virt==='pay'){T.payments=T.payments.filter(m=>'pm:'+m.at!==e.id);return}if(e.virt==='item'){xpTie(e,1);return}T.exp=T.exp||[];const x=T.exp.find(y=>y.id===e.id),del={by:ME,at:Date.now()};if(x)x.del=del;else{const c={...e,del};delete c.virt;T.exp.push(c)}xpTie(e,1)},{text:'deleted '+n});toast('Deleted '+n,true)},
-  xpback:t=>{const e=(T.exp||[]).find(x=>x.id===t.dataset.id);if(!e)return;change(()=>{delete e.del;(e.log=e.log||[]).push({by:ME,at:Date.now(),x:'brought it back'});if(e.k!=='pay')xpTie(e)},{text:'brought back '+(e.ti||'a payment')});toast('Brought back',true)},
-  xpsave:()=>{const D=XP.D,S=xpSay(D);if(!D||S.t)return;const e=S.e,o=(T.exp||[]).find(x=>x.id===e.id);if(e.rc&&!xpRoom(e))return;UI.panel=null;UI.arg=null;XP.D=null;XP.files=[];if(XP.q.trim())XP.q='';
+  xpedit:t=>{const e=xpFind(t.dataset.id);if(!e)return;XP.files=[];if(e.k==='pay'){XP.S={...e,edit:1};openPanel('xps');return}const c=JSON.parse(JSON.stringify(e));if(e.virt==='item'){c.id=uid();c.was=e.id;c.at=Date.now();c.by=ME;c.on=e.on||xpToday();c.r=e.r||rate(c.cur)}
+    // one of the dates of something that repeats: it opens with what it repeats
+    const R=e.virt==='rep'?(T.exp||[]).find(x=>x.id===e.rof):e.rep?e:null,all=xpAllP();if(R)c.rep={...R.rep};delete c.virt;xpDraft(c);XP.D.auto=false;if(R)XP.D.series={id:R.id,on:e.on};XP.D.old=xpInIt(e).filter(k=>k!=='pot'&&!all.includes(k));openPanel('xp')},
+  xpcopy:t=>{const e=xpFind(t.dataset.id);if(!e)return;XP.files=[];const c=JSON.parse(JSON.stringify(e));for(const k of ['virt','rep','rof','item','part','was','cm','log','del','rc','src'])delete c[k];Object.assign(c,{id:uid(),by:ME,at:Date.now(),on:xpToday(),r:rate(c.cur||'COP')});xpDraft(c);XP.D.auto=false;openPanel('xp')},
+  xpdel:async t=>{const e=xpFind(t.dataset.id);if(!e)return;const n=e.k==='pay'?'the payment':e.ti,R=e.virt==='rep'?(T.exp||[]).find(x=>x.id===e.rof):e.rep?e:null;
+    if(R&&(e.virt||xpRepeats(R,xpToday()).length)){const w=await xpWhich(R,e.on,{title:'Delete which ones?'});if(!w)return;UI.panel=null;UI.arg=null;change(()=>{T.exp=xpSeries(T.exp,R.id,e.on,w,null,ME,Date.now(),uid());xpTie(e.item)},{text:'deleted '+n});toast('Deleted '+n,true);return}
+    UI.panel=null;UI.arg=null;
+    change(()=>{if(e.virt==='pay'){T.payments=T.payments.filter(m=>'pm:'+m.at!==e.id);return}if(e.virt==='item'){xpTie(e.item);return}T.exp=T.exp||[];const x=T.exp.find(y=>y.id===e.id),del={by:ME,at:Date.now()};if(x)x.del=del;else{const c={...e,del};delete c.virt;T.exp.push(c)}xpTie(e.item)},{text:'deleted '+n});toast('Deleted '+n,true)},
+  xpback:t=>{const e=(T.exp||[]).find(x=>x.id===t.dataset.id);if(!e)return;change(()=>{const at=e.del.at;for(const x of T.exp)if(x===e||x.rof===e.id&&x.del&&x.del.at===at)delete x.del;(e.log=e.log||[]).push({by:ME,at:Date.now(),x:'brought it back'});xpTie(e.item)},{text:'brought back '+(e.ti||'a payment')});toast('Brought back',true)},
+  xpsave:async()=>{const D=XP.D,S=xpSay(D);if(!D||S.t)return;const e=S.e,o=(T.exp||[]).find(x=>x.id===e.id);if(e.rc&&!xpRoom(e))return;
+    const R=D.series&&(T.exp||[]).find(x=>x.id===D.series.id);
+    if(R&&R.rep){let w='all';const on=D.series.on,many=on!==R.on||xpRepeats(R,xpToday()).length;if(many)w=await xpWhich(R,on,e.rep?{title:'Change which ones?'}:{title:'Stop repeating it?',stop:1});if(!w)return;
+      if(w==='stop'){e.rep={...R.rep,until:xpToday()};w='all'}const was=xpFind(D.id)||R,nid=uid(),x=xpDiff(was,e),to=w==='one'?R.id+'@'+on:w==='later'&&on>R.on?nid:R.id;UI.panel=null;UI.arg=null;XP.D=null;XP.files=[];
+      change(()=>{T.exp=xpSeries(T.exp,R.id,on,w,{...e,id:R.id},ME,Date.now(),nid);const n=T.exp.find(y=>y.id===to);if(n&&x)n.log=[...(n.log||[]),{by:ME,at:Date.now(),x}].slice(-40);xpTie(e.item)},{text:'edited '+e.ti});toast('Saved '+e.ti,true);return}
+    if(!o&&await xpTwice(e))return;UI.panel=null;UI.arg=null;XP.D=null;XP.files=[];if(XP.q.trim())XP.q='';
     xpPut(e,o?{text:'edited '+e.ti,diff:xpDiff(o,e)}:{text:(e.rf?'got money back: ':'added ')+e.ti+' · '+xpM(e.v,e.cur)});toast((o?'Saved ':'Added ')+e.ti,true)},
   // the form
   xpecat:t=>selMenu(t,Object.entries(XCAT).map(([k,c])=>({v:k,i:ic(c[1],16,2),b:c[0],on:XP.D.cat===k})),v=>{XP.D.cat=v;XP.D.auto=false;xpSide()}),
   xpecur:t=>{const D=XP.D;selMenu(t,[...new Set([D.cur,xpCurOn(D.on),...XPCUR])].map(c=>({v:c,b:c,s:c==='COP'?'':'1 = '+fmtRate(rate(c))+' COP',on:c===D.cur})),v=>{if(v===D.cur)return;D.cur=v;D.r=rate(v);if(D.v!=null){D.v=xpRound(D.v,v);D.vt=xpF(D.v,v)}xpSide()})},
-  xprate:async()=>{const D=XP.D,v=await ask({title:'What 1 '+(XPUNIT[D.cur]||D.cur)+' was worth',label:'COP',value:fmtRate(D.r),money:1});if(!v)return;const n=parseAmt(v);if(n>0){D.r=n;xpSide()}},
+  xprate:async()=>{const D=XP.D,v=await ask({title:'What 1 '+(XPUNIT[D.cur]||D.cur)+' was worth',label:'COP',value:fmtRate(D.r),money:1,rate:1});if(!v)return;const n=parseRate(v);if(n>0){D.r=n;xpSide()}},
   xppay:t=>{const D=XP.D,w=t.dataset.w;if(D.many){const P=D.pay=D.pay||{};if(+P[w])P[w]=0;else P[w]=Math.max(0,xpRound((D.v||0)-xpSum(P),D.cur))}else D.payer=w;xpSide()},
   xpmany:()=>{const D=XP.D;D.many=!D.many;if(D.many&&!xpSum(D.pay))D.pay={[D.payer]:D.v||0};xpSide()},
   xpmode:t=>{const D=XP.D,m=t.dataset.v,p=xpParts(xpBuilt(D),xpAllP());if(m!==D.mode){// the way it was split so far is where the new one starts
@@ -8258,29 +8405,36 @@ Object.assign(ACT,{
   xpsh:t=>{const W=XP.D.W.sh,k=t.dataset.w;W[k]=Math.max(0,(W[k]||0)+ +t.dataset.d);xpSide()},
   xpladd:()=>{XP.D.li.push({n:'',v:0,w:[]});xpSide();const f=$$('#side [data-x=ln]').pop();if(f)f.focus()},xpldel:t=>{XP.D.li.splice(+t.dataset.j,1);xpSide()},
   xplw:t=>{const l=XP.D.li[+t.dataset.j],all=xpAllP(),k=t.dataset.w;let w=l.w&&l.w.length?l.w:all;w=w.includes(k)?w.filter(x=>x!==k):[...w,k];if(!w.length)w=[k];l.w=w.length===all.length?[]:w;xpSide()},
+  xppart:t=>{const e=xpFind(t.dataset.id);if(!e)return;const {all,L,N}=xpState(),o=xpOwed(e,L,all,N).find(x=>x.id===t.dataset.w);if(!o)return;XP.S={id:uid(),k:'pay',from:o.id,to:o.to,v:o.left,full:o.left,cur:e.cur||'COP',r:xpR(e),on:xpToday(),how:'',note:'',of:e.id};openPanel('xps')},
   xprf:()=>{XP.D.rf=XP.D.rf?0:1;xpSide()},
   xprcx:t=>{XP.D.rc.splice(+t.dataset.k,1);xpSide()},
   xpsee:t=>{const e=t.dataset.id?xpFind(t.dataset.id):XP.D,s=e&&e.rc&&e.rc[+t.dataset.k];if(s)dlg(`<img class="owbig" src="${esc(s)}" alt="Receipt"><div class="dlgb"><button class="pri" data-ok>Close</button></div>`,{title:e.ti||'Receipt',init(d,done){d.querySelector('form').addEventListener('submit',x=>{x.preventDefault();done(true)})}})},
   xpplan:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;UI.view='map';UI.panel=null;UI.arg=null;render();openEditor(i.id)},
-  // one tap on a place of the plan: you paid it, for everyone it is for
-  ipaid:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;if(i.paidBy){const e=xpAll().find(x=>x.item===i.id);UI.edit=null;$('#ecard').classList.add('hide');if(PH()){UI.tab='split';UI.open=false}UI.view='split';UI.ex=0;UI.sheet=false;XP.v='exp';if(e)openPanel('xpv',e.id);else render();return}
-    change(()=>{i.paidBy=ME;i.status='paid'},{text:'paid for '+i.title,ref:i.id});toast('You paid '+xpTitle(i)+' · '+xpM(xpRound(totalCost(i)/rate(i.cur||'COP'),i.cur||'COP'),i.cur||'COP'),true)},
+  // a place of the plan: you paid it, all of it or a part (a deposit now, the rest later)
+  ipaid:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const so=xpSoFar(i),tot=totalCost(i)||0,e=xpAll().find(x=>x.item===i.id),here=()=>{UI.edit=null;$('#ecard').classList.add('hide');if(PH()){UI.tab='split';UI.open=false}UI.view='split';UI.ex=0;UI.sheet=false;XP.v='exp'},see=()=>{here();if(e)openPanel('xpv',e.id);else render()};
+    if(i.paidBy){see();return}const c=i.cur||'COP',left=xpRound(Math.max(0,tot-so)/rate(c),c);
+    selMenu(t,[{v:'all',i:ic('check',16,2.2),b:so?'I paid the rest':'I paid all of it',s:xpM(left,c)},{v:'part',i:ic('wallet',16,2.2),b:'I paid a part',s:'a deposit'},...(so?[{v:'see',i:ic('split',16,2.2),b:'What was paid',s:fmtK(so)}]:[])],v=>{if(v==='see'){see();return}
+      if(v==='part'||so){XP.files=[];const D=xpDraft(xpNewE({item:i.id}));xpFill(D,i);D.auto=false;D.part=1;if(v==='part'){D.v=null;D.vt=''}else{const e=xpBuilt(D);xpPut(e,{text:'paid the rest of '+i.title});toast('You paid '+xpTitle(i)+' · '+xpM(e.v,e.cur),true);return}here();openPanel('xp');const a=$('#xpamt');if(a)a.focus();return}
+      change(()=>{i.paidBy=ME;i.status='paid'},{text:'paid for '+i.title,ref:i.id});toast('You paid '+xpTitle(i)+' · '+xpM(left,c),true)})},
   // the list
   xpcat:t=>selMenu(t,[{v:'',b:'All kinds',on:!XP.cat},...Object.entries(XCAT).filter(([k])=>XP.st.L.some(e=>e.k!=='pay'&&(e.cat||'other')===k)).map(([k,c])=>({v:k,i:ic(c[1],16,2),b:c[0],on:XP.cat===k})),{v:'pay',i:ic('check',16,2),b:'Payments',on:XP.cat==='pay'}],v=>{XP.cat=v;XP.n=60;xpRe()}),
   xpwho:t=>{const w=t.dataset.w;XP.who=XP.who===w?'':w;XP.v='exp';XP.n=60;xpRe()},xpkind:t=>{XP.cat=t.dataset.k;XP.v='exp';xpRe()},xpday:t=>{XP.day=t.dataset.d;XP.v='exp';xpRe()},
-  xpclear:()=>{XP.f=XP.cat=XP.who=XP.day='';xpRe()},xpmorerows:()=>{XP.n+=60;xpRe()},xpg:t=>{XP.g=+t.dataset.v;xpRe()},xpper:t=>{XP.per=t.dataset.v;xpRe()},
+  xpclear:()=>{XP.f=XP.cat=XP.who=XP.day='';xpRe()},xpmorerows:()=>{XP.n+=60;xpRe()},xpg:t=>{XP.g=+t.dataset.v;xpRe()},xpper:t=>selMenu(t,Object.entries(XPPER).map(([v,b])=>({v,b,on:XP.per===v})),v=>{XP.per=v;xpRe()}),
   xpcur:t=>selMenu(t,[...XPCUR.map(c=>({v:c,b:c,on:!xpSet().apart&&c===XP.cur})),{v:'apart',b:'Each on its own',s:'no conversion',on:!!xpSet().apart}],v=>{if(v==='apart'){change(()=>{T.split={...xpSet(),apart:1}},{text:'kept the currencies apart'});return}XP.cur=v;try{localStorage.setItem('trip-xcur',v)}catch(e){}if(xpSet().apart)change(()=>{T.split={...xpSet(),apart:0}},{text:'put the balances in one currency'});else xpRe()}),
   xpboard:async()=>{const v=await ask({title:'Group note',label:'Everyone can read and change it',value:xpSet().board||'',long:1,empty:1});if(v==null||v===(xpSet().board||''))return;change(()=>{T.split={...xpSet(),board:v}},{text:'changed the group note'})},
   // settling
-  xpgo:t=>{const m=XP.st&&XP.st.M[+t.dataset.m];if(!m)return;XP.S={id:uid(),k:'pay',from:m.from,to:m.to,v:xpRound(m.v,m.cur),cur:m.cur,on:xpToday(),how:'',note:'',full:xpRound(m.v,m.cur)};openPanel('xps')},
+  xpgo:t=>{const m=XP.st&&XP.st.M[+t.dataset.m];if(!m)return;XP.S={id:uid(),k:'pay',from:m.from,to:m.to,v:xpRound(m.v,m.cur),cur:m.cur,on:xpToday(),how:'',note:'',full:xpRound(m.v,m.cur),cop:m.cop};openPanel('xps')},
+  xpshare:t=>{const S=XP.S,k=+t.dataset.v;S.v=k===1?S.full:xpRound(S.full*k,S.cur);xpSide()},xpsmore:()=>{XP.S.more=1;xpSide()},
   xpput:()=>{XP.S={id:uid(),k:'pay',from:ME,to:'pot',v:null,cur:xpCurOn(xpToday()),on:xpToday(),how:'',note:''};openPanel('xps')},
   xpsfrom:t=>xpSwap(t,'from'),xpsto:t=>xpSwap(t,'to'),
   xpshow:t=>{const S=XP.S;S.how=S.how===t.dataset.v?'':t.dataset.v;xpSide()},
   xpscur:t=>{const S=XP.S;selMenu(t,[...new Set([S.cur,...XPCUR])].map(c=>({v:c,b:c,on:c===S.cur})),v=>{if(v===S.cur)return;const k=(S.r&&S.edit?S.r:rate(S.cur))/rate(v);if(S.v)S.v=xpRound(S.v*k,v);if(S.full)S.full=xpRound(S.full*k,v);S.cur=v;S.r=null;xpSide()})},
-  xpsave2:()=>{const S=XP.S;if(!S||!(S.v>0)||S.from===S.to)return;const o=(T.exp||[]).find(x=>x.id===S.id),e={id:S.id,k:'pay',from:S.from,to:S.to,v:S.v,cur:S.cur,r:o&&o.cur===S.cur?o.r:rate(S.cur),on:S.on||xpToday(),by:o?o.by:ME,at:o?o.at:Date.now()};if(S.how)e.how=S.how;if((S.note||'').trim())e.note=S.note.trim();
-    UI.panel=null;UI.arg=null;XP.S=null;const tx=`${xpName(e.from)} paid ${xpName(e.to,1)} ${xpM(e.v,e.cur)}`;xpPut(e,{text:`wrote down: ${pname(e.from)==='pot'?'the pot':pname(e.from)} paid ${e.to==='pot'?'the pot':pname(e.to)} ${xpM(e.v,e.cur)}`,diff:o?`changed the payment from ${xpM(o.v,o.cur)} to ${xpM(e.v,e.cur)}`:''});toast(tx,true);if(!xpState().M.length){const g=$('#split .shev')||$('#split .owm');if(g)confetti(g)}},
+  xpsave2:async()=>{const S=XP.S;if(!S||!(S.v>0)||S.from===S.to)return;const o=(T.exp||[]).find(x=>x.id===S.id),all=S.full&&S.cop&&Math.abs(S.v-S.full)<1e-9&&!xpSet().apart,e={id:S.id,k:'pay',from:S.from,to:S.to,v:S.v,cur:S.cur,
+      // all of it: worth exactly the debt, so no odd pesos are left over from the rate
+      r:all?S.cop/S.v:o&&o.cur===S.cur?o.r:S.of&&S.r?S.r:rate(S.cur),on:S.on||xpToday(),by:o?o.by:ME,at:o?o.at:Date.now()};if(S.how)e.how=S.how;if((S.note||'').trim())e.note=S.note.trim();if(S.of)e.of=S.of;if(!o&&await xpTwice(e))return;XP.q='';
+    UI.panel=null;UI.arg=null;XP.S=null;const tx=`${xpName(e.from)} paid ${xpName(e.to,1)} ${xpM(e.v,e.cur)}`;xpPut(e,{text:xpPayTx(e),diff:o?`changed the payment from ${xpM(o.v,o.cur)} to ${xpM(e.v,e.cur)}`:''});toast(tx,true);if(!xpState().M.length){const g=$('#split .shev')||$('#split .owm');if(g)confetti(g)}},
   xpsettleall:async()=>{const M=XP.st.M;if(!(await sure({title:'Settle everything?',text:M.map(m=>`${xpName(m.from)} pay${m.from===ME?'':'s'} ${xpName(m.to,1)} ${xpM(m.v,m.cur)}`).join(' · ')+'. Do this once the money has been sent.',ok:'It has been sent'})))return;const at=Date.now();
-    change(()=>{T.exp=T.exp||[];M.forEach((m,j)=>T.exp.push({id:uid(),k:'pay',from:m.from,to:m.to,v:xpRound(m.v,m.cur),cur:m.cur,r:rate(m.cur),on:xpToday(),by:ME,at:at+j}))},{text:'settled everything'});toast('Everyone is even',true)},
+    change(()=>{T.exp=T.exp||[];M.forEach((m,j)=>T.exp.push({id:uid(),k:'pay',from:m.from,to:m.to,v:xpRound(m.v,m.cur),cur:m.cur,r:xpSet().apart?rate(m.cur):m.cop/xpRound(m.v,m.cur),on:xpToday(),by:ME,at:at+j}))},{text:'settled everything'});toast('Everyone is even',true)},
   xpnudge:t=>{const m=XP.st.M[+t.dataset.m];if(!m)return;const link=location.origin+location.pathname,tx=`Hi ${pname(m.from)}, you owe ${pname(m.to)} ${xpM(m.v,m.cur)} for ${T.name}.`,both=tx+' '+link;
     selMenu(t,[...(navigator.share?[{v:'s',i:ic('share',16,2),b:'Share'}]:[]),{v:'w',i:ic('send',16,2),b:'WhatsApp'},{v:'t',i:ic('chat',16,2),b:'Write it in Talk'},{v:'c',i:ic('link',16,2),b:'Copy the message'}],async v=>{
       if(v==='s'){try{await navigator.share({text:tx,url:link})}catch(e){}return}if(v==='w'){window.open('https://wa.me/?text='+encodeURIComponent(both),'_blank','noopener');return}
@@ -8288,21 +8442,33 @@ Object.assign(ACT,{
   // settings
   xpopt:t=>{const k=t.dataset.k;change(()=>{const S={...xpSet()};if(k==='simp')S.simp=S.simp===false;else S[k]=S[k]?0:1;T.split=S},{text:'changed how Split works'})},
   xpdef:t=>{const k=t.dataset.w,w={...xpDefW().w};for(const p of xpAllP())w[p]=w[p]||0;w[k]=Math.max(0,w[k]+ +t.dataset.d);if(!Object.values(w).some(v=>v))return;change(()=>{const eq=xpAllP().every(p=>w[p]===w[xpAllP()[0]]);T.split={...xpSet(),def:eq?null:{w}}},{text:'changed the usual split'})},
-  xpcsvout:()=>xpDown(new Blob([xpExport(xpAll(),T.people,xpAllP())],{type:'text/csv'}),(T.name||'Trip').replace(/[^\w\-+ ]+/g,' ').trim()+' expenses '+xpToday()+'.csv'),
-  xpimpgo:()=>{const I=XP.I;if(!I)return;const {out}=xpImported(I.I,I.map,ME,Date.now()),have=new Set((T.exp||[]).map(e=>e.id)),nu=out.filter(e=>!have.has(e.id));if(!nu.length)return;nu.forEach(e=>{e.r=rate(e.cur)});UI.panel=null;UI.arg=null;XP.I=null;XP.v='exp';change(()=>{T.exp=[...(T.exp||[]),...nu]},{text:'brought in '+nu.length+' expenses from Splitwise'});toast('Brought in '+nu.length,true)},
+  xpcsvout:()=>xpDown(new Blob([xpExport(xpAll(),xpState().every.map(id=>({id,name:pname(id)})),xpAllP())],{type:'text/csv'}),(T.name||'Trip').replace(/[^\w\-+ ]+/g,' ').trim()+' expenses '+xpToday()+'.csv'),
+  xpimpgo:()=>{const I=XP.I;if(!I)return;const {out}=xpImported(I.I,I.map,ME,Date.now()),have=new Set((T.exp||[]).map(e=>e.id)),nu=out.filter(e=>!have.has(e.id));if(!nu.length)return;if(xpNoRate(nu).some(c=>!(I.r||{})[c]))return;nu.forEach(e=>{e.r=(I.r||{})[e.cur]||rate(e.cur)});UI.panel=null;UI.arg=null;XP.I=null;XP.v='exp';change(()=>{T.exp=[...(T.exp||[]),...nu]},{text:'brought in '+nu.length+' expenses from Splitwise'});toast('Brought in '+nu.length,true)},
   xpmic:()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;if(XP.live){XP.live.stop();return}const r=new SR();r.lang=/^en/.test(navigator.language||'')?'en-US':'es-CO';r.interimResults=true;
     r.onresult=e=>{XP.q=[...e.results].map(x=>x[0].transcript).join('');const q=$('#xpq');if(q)q.value=XP.q;const h=$('#xphr');if(h)h.innerHTML=xpHeard()};r.onend=()=>{XP.live=null;xpRe()};r.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')toast('Could not listen: '+e.error)};XP.live=r;r.start();xpRe()},
   xpread:()=>xpRead(),
 });
-function xpSwap(t,k){const S=XP.S,o=k==='from'?'to':'from';selMenu(t,[...xpAllP(),...(xpSet().pot||S.from==='pot'||S.to==='pot'?['pot']:[])].map(id=>({v:id,i:xpAv(id,22),b:xpName(id),on:S[k]===id})),v=>{if(S[o]===v)S[o]=S[k];S[k]=v;S.full=null;const m=XP.st.M.find(m=>m.from===S.from&&m.to===S.to);if(m&&!S.edit){S.cur=m.cur;S.v=S.full=xpRound(m.v,m.cur)}xpSide()})}
+const xpPayTx=e=>`wrote down: ${e.from==='pot'?'the pot':pname(e.from)} paid ${e.to==='pot'?'the pot':pname(e.to)} ${xpM(e.v,e.cur)}`;
+function xpSwap(t,k){const S=XP.S,o=k==='from'?'to':'from';selMenu(t,[...XP.st.every,...(xpSet().pot||S.from==='pot'||S.to==='pot'?['pot']:[])].map(id=>({v:id,i:xpAv(id,22),b:xpName(id),on:S[k]===id})),v=>{if(S[o]===v)S[o]=S[k];S[k]=v;S.full=S.cop=null;delete S.of;const m=XP.st.M.find(m=>m.from===S.from&&m.to===S.to);if(m&&!S.edit){S.cur=m.cur;S.v=S.full=xpRound(m.v,m.cur);S.cop=m.cop}xpSide()})}
 function xpDown(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved '+name)}
 // a payment: a ticket from one person to another
 PANELS.xps=()=>{const S=XP.S;if(!S)return '';const face=(k,a)=>`<button class="tke${k==='to'?' r':''}" data-act="${a}" aria-label="${k==='to'?'Who gets it':'Who pays'}: ${esc(xpName(S[k]))}. Change">${xpAv(S[k],44)}<small>${esc(xpName(S[k]))}</small></button>`;
   return phd('check','','var(--ok)',S.edit?'Edit payment':S.to==='pot'?'Put in the pot':'Settle up','')+`<div class="pbody owed"><div class="tklist shtk owtk"><div class="tkt on" style="--tk:var(--ink)"><div class="tkm">${face('from','xpsfrom')}<span class="tkmid"><span class="tkl"><i></i><span>${ic('wallet',16,2)}</span><i></i></span></span>${face('to','xpsto')}</div>
-    <div class="tkf"><span class="owamt"><input id="xpsv" data-x="sv" value="${S.v?xpF(S.v,S.cur):''}" placeholder="0" inputmode="decimal" aria-label="Amount" autocomplete="off"><button class="lkp" data-act="xpscur" aria-label="Currency">${XPUNIT[S.cur]||S.cur}${ic('down',11,2.6)}</button></span></div></div></div>
-    ${S.full?`<div class="k">All of it is ${xpM(S.full,S.cur)}</div>`:''}<div class="sl">How</div><div class="owwho">${XPHOW.map(h=>`<button data-act="xpshow" data-v="${h}" aria-pressed="${S.how===h}">${h}</button>`).join('')}</div>
-    <div class="frow">${fd('Date',`<input type="date" data-x="son" value="${esc(S.on||'')}">`)}${fd('Note',`<input data-x="snote" value="${esc(S.note||'')}" maxlength="120" autocomplete="off">`,'flex:1.6')}</div></div>
+    <div class="tkf"><span class="owamt"><input id="xpsv" data-amt data-x="sv" value="${S.v?xpF(S.v,S.cur):''}" placeholder="0" inputmode="decimal" aria-label="Amount" autocomplete="off"><button class="lkp" data-act="xpscur" aria-label="Currency">${XPUNIT[S.cur]||S.cur}${ic('down',11,2.6)}</button></span></div></div></div>
+    ${S.full?`<div class="owwho owfr">${[[1,'All of it'],[.5,'Half'],[1/3,'A third']].map(([k,n])=>`<button data-act="xpshare" data-v="${k}" aria-pressed="${Math.abs((S.v||0)-(k===1?S.full:xpRound(S.full*k,S.cur)))<1e-9}">${n}</button>`).join('')}<small id="xpsleft">${xpsLeft(S)}</small></div>`:''}
+    <div class="sl">How</div><div class="owwho">${XPHOW.map(h=>`<button data-act="xpshow" data-v="${h}" aria-pressed="${S.how===h}">${h}</button>`).join('')}</div>
+    <div class="frow">${fd('Date',`<input type="date" data-x="son" value="${esc(S.on||'')}">`)}${fd('Note',`<input data-x="snote" value="${esc(S.note||'')}" maxlength="120" autocomplete="off">`,'flex:1.6')}</div>${S.edit&&!S.of?'':xpMade(S)}</div>
     <div class="pfoot"><span style="margin-left:auto"></span><button class="pri" data-act="xpsave2" id="xpsok"${S.v>0?'':' disabled'}>${S.edit?'Save':'It has been paid'}</button></div>`};
+// a part of it: what is still to pay after this
+const xpsLeft=S=>{const l=xpRound((S.full||0)-(S.v||0),S.cur);return !S.v?'':l>0?xpM(l,S.cur)+' left after this':l<0?xpM(-l,S.cur)+' more than the debt':''};
+function xpsLive(){const S=XP.S,b=$('#xpsok'),l=$('#xpsleft');if(b)b.disabled=!(S.v>0);if(l)l.textContent=xpsLeft(S);$$('#side .owfr [data-v]').forEach(x=>{const k=+x.dataset.v;x.setAttribute('aria-pressed',Math.abs((S.v||0)-(k===1?S.full:xpRound(S.full*k,S.cur)))<1e-9)})}
+// where a debt comes from: every expense and payment between the two, and what came by way of someone else
+function xpMade(S){const st=xpState(),ap=xpSet().apart,row=(a,b,s,v,at='')=>`<${at?'button':'div'} class="owmk"${at}><span class="owi" style="--k:${b[1]}">${ic(b[0],16,2)}</span><span class="owrt"><b><span>${esc(a)}</span></b><small>${esc(s)}</small></span><b>${v}</b></${at?'button':'div'}>`,
+    exp=(e,v)=>{const C=XCAT[e.cat]||XCAT.other;return row(e.ti,[C[1],C[2]],[e.on?xpDate(e.on):'In the plan',`${xpName(xpPayers(e)[0])} paid ${xpM(e.v,e.cur)}`].join(' · '),v,` data-act="xpopen" data-id="${esc(e.id)}"`)};
+  if(S.of){const e=xpFind(S.of),o=e&&xpOwed(e,st.L,st.all,st.N).find(x=>x.id===S.from);return e?`<div class="sl">What it is for</div><div class="owcm">${exp(e,o?xpM(o.owe,e.cur):'')}</div>`:''}
+  if(S.from==='pot'||S.to==='pot')return '';const m=st.M.find(m=>m.from===S.from&&m.to===S.to&&(!ap||m.cur===S.cur)),X=xpLedger(ap?xpOnly(st.L,S.cur):st.L,st.all,S.from,S.to);if(!m||!X.length&&!m)return '';
+  const f=v=>ap?xpF(v,S.cur):xpF(xpTo(v),XP.cur),via=(ap?m.v:m.cop)-X.reduce((s,x)=>s+x.v,0),n=S.more?X.length:8,g=v=>(v<0?'−':'')+f(v),thr=st.every.filter(k=>k!==S.from&&k!==S.to).map(k=>xpName(k,1));
+  return `<div class="sl">What it is made of</div><div class="owcm">${X.slice(0,n).map(({e,v})=>e.k==='pay'?row(`${xpName(e.from)} paid ${xpName(e.to,1)}`,['check','var(--ok)'],[e.on?xpDate(e.on):'',e.how].filter(Boolean).join(' · '),g(v)):exp(e,g(v))).join('')}${X.length>n?`<button class="lnk" data-act="xpsmore">${X.length-n} more</button>`:''}${Math.abs(via)>1?row('By way of '+(thr.length>2?'the others':thr.join(' and ')||'the others'),['split','var(--accent)'],'Debts are joined, so there are fewer payments',g(via)):''}</div>`}
 PANELS.xpset=()=>{const S=xpSet(),W=xpDefW().w,sw=(k,on,t,s)=>`<button class="owopt" data-act="xpopt" data-k="${k}" aria-pressed="${!!on}"><span><b>${t}</b><small>${s}</small></span><span class="swt${on?' on':''}"><i></i></span></button>`,ex=(T.exp||[]).length;
   return phd('gear','','var(--ink)','Split settings','')+`<div class="pbody owed">${sw('simp',S.simp!==false,'Fewest payments','Debts between you are joined, so less money changes hands')}${sw('apart',S.apart,'Each currency on its own','Yen stay yen and yuan stay yuan')}${sw('pot',S.pot,'Shared pot','Everyone puts money in, and it pays for things')}
     <div class="sl">Usual split</div><div class="owrows">${xpAllP().map(k=>`<div class="owpr"><span class="owpb">${av(k,32)}<b>${esc(xpName(k))}</b></span><span class="owst"><button class="ib" data-act="xpdef" data-w="${k}" data-d="-1" aria-label="One share less">${ic('minus',14,2.4)}</button><b>${W[k]||0}</b><button class="ib" data-act="xpdef" data-w="${k}" data-d="1" aria-label="One share more">${ic('plus',14,2.4)}</button></span></div>`).join('')}</div>
@@ -8312,9 +8478,11 @@ PANELS.xpset=()=>{const S=xpSet(),W=xpDefW().w,sw=(k,on,t,s)=>`<button class="ow
 // ---- Splitwise's file: who is who, then in ----
 async function xpBringIn(f){const I=xpImport(await f.text());if(!I||!I.rows.length){toast('That is not a Splitwise spreadsheet');return}
   const used=new Set(),map=I.names.map(n=>{const a=xpPlain(n).trim(),b=a.split(' ')[0],p=T.people.find(p=>!used.has(p.id)&&(xpPlain(p.name).trim()===a))||T.people.find(p=>!used.has(p.id)&&xpPlain(p.name).trim().split(' ')[0]===b);if(p)used.add(p.id);return p?p.id:null});XP.I={I,map};openPanel('xpimp')}
-PANELS.xpimp=()=>{const X=XP.I;if(!X)return '';const {out,skip}=xpImported(X.I,X.map,ME,1),have=new Set((T.exp||[]).map(e=>e.id)),nu=out.filter(e=>!have.has(e.id)),dup=out.length-nu.length,twice=X.map.filter(Boolean).length!==new Set(X.map.filter(Boolean)).size;
-  return phd('upload','','var(--ink)','From Splitwise','')+`<div class="pbody owed"><div class="owfig"><div><b>${nu.length}</b><small>to bring in</small></div>${dup?`<div><b>${dup}</b><small>already here</small></div>`:''}${skip?`<div><b>${skip}</b><small>left out</small></div>`:''}</div><div class="sl">Who is who</div>${X.I.names.map((n,j)=>fd(esc(n),`<select data-xpm="${j}"><option value="">Not on this trip</option>${T.people.map(p=>`<option value="${p.id}"${X.map[j]===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`)).join('')}${twice?'<div class="owsay">Two of them are the same person</div>':''}
-    <div class="sl">In the file</div><div class="owpp">${nu.slice(0,6).map(e=>`<div><span><b>${esc(e.k==='pay'?xpName(e.from)+' paid '+xpName(e.to,1):e.ti)}</b><small>${esc(xpDate(e.on))}</small></span><b>${xpM(e.v,e.cur)}</b></div>`).join('')}</div></div><div class="pfoot"><span style="margin-left:auto"></span><button class="pri" data-act="xpimpgo"${nu.length&&!twice?'':' disabled'}>Bring in ${nu.length}</button></div>`};
+// a currency the app has no rate for: it is asked, never taken as one peso
+const xpNoRate=L=>[...new Set(L.map(e=>e.cur||'COP'))].filter(c=>c!=='COP'&&!(FXL.rates[c]||T.rates[c]||FXD[c]));
+PANELS.xpimp=()=>{const X=XP.I;if(!X)return '';const {out,skip}=xpImported(X.I,X.map,ME,1),have=new Set((T.exp||[]).map(e=>e.id)),nu=out.filter(e=>!have.has(e.id)),dup=out.length-nu.length,twice=X.map.filter(Boolean).length!==new Set(X.map.filter(Boolean)).size,no=xpNoRate(nu);
+  return phd('upload','','var(--ink)','From Splitwise','')+`<div class="pbody owed"><div class="owfig"><div><b>${nu.length}</b><small>to bring in</small></div>${dup?`<div><b>${dup}</b><small>already here</small></div>`:''}${skip?`<div><b>${skip}</b><small>left out</small></div>`:''}</div><div class="sl">Who is who</div>${X.I.names.map((n,j)=>fd(esc(n),`<select data-xpm="${j}"><option value="">Not on this trip</option>${T.people.map(p=>`<option value="${p.id}"${X.map[j]===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`)).join('')}${twice?'<div class="owsay">Two of them are the same person</div>':''}${no.length?`<div class="sl">What they are worth</div>${no.map(c=>fd('COP for 1 '+esc(c),`<input data-amt="rate" data-xpr="${esc(c)}" value="${(X.r||{})[c]||''}" inputmode="decimal" autocomplete="off">`)).join('')}`:''}
+    <div class="sl">In the file</div><div class="owpp">${nu.slice(0,6).map(e=>`<div><span><b>${esc(e.k==='pay'?xpName(e.from)+' paid '+xpName(e.to,1):e.ti)}</b><small>${esc(xpDate(e.on))}</small></span><b>${xpM(e.v,e.cur)}</b></div>`).join('')}</div></div><div class="pfoot"><span style="margin-left:auto"></span><button class="pri" data-act="xpimpgo"${nu.length&&!twice&&no.every(c=>(X.r||{})[c])?'':' disabled'}>Bring in ${nu.length}</button></div>`};
 
 // ---- receipts ----
 // small enough to travel with the trip: about 40 KB each, and no more than XPRC for all of them
@@ -8331,7 +8499,7 @@ async function xpRead(){const f=XP.files[XP.files.length-1],D=XP.D;if(!f||!D)ret
     w=await Tesseract.createWorker(lang,1,{logger:m=>{if(!B.off)B.step(m.status==='recognizing text'?.5+m.progress*.5:/load/.test(m.status)?.05+m.progress*.4:.05,m.status==='recognizing text'?'Reading it':'Getting the reader')}});if(B.off)return;
     const r=await w.recognize(f);if(B.off)return;const R=xpReceipt(r.data.text);B.end();if(XP.D!==D)return;if(R.tot==null){toast('No total could be read: type it in');return}
     if(R.cur&&R.cur!==D.cur){D.cur=R.cur;D.r=rate(R.cur)}D.v=xpRound(R.tot,D.cur);D.vt=xpF(D.v,D.cur);if(!D.ti&&R.shop){D.ti=R.shop;D.cat=xpCat(R.shop);if(D.cat==='other')D.cat='food'}if(R.on)D.on=R.on;
-    const sum=R.items.reduce((s,i)=>s+i.v,0);if(R.items.length>1&&sum<=R.tot*1.02){D.li=R.items.map(i=>({n:i.n,v:i.v,w:[]}));const x=xpRound(R.tot-sum,D.cur);D.xt=x>0?{tax:x}:x<0?{off:-x}:{}}XP.files=[];xpSide();toast('Check that '+xpM(D.v,D.cur)+' is right')}
+    const sum=R.items.reduce((s,i)=>s+i.v,0);if(R.items.length>1&&sum<=R.tot*1.02){D.li=R.items.map(i=>({n:i.n,v:i.v,w:[]}));const x=xpRound(R.tot-sum,D.cur);D.xt=x>0?{tax:x}:x<0?{off:-x}:{};D.mode='it'}XP.files=[];xpSide();toast(D.mode==='it'?D.li.length+' lines read: tap who had each one':'Check that '+xpM(D.v,D.cur)+' is right')}
   catch(e){B.end();toast(navigator.onLine?'It could not be read: type it in':'Reading a receipt needs a connection the first time')}finally{if(w)w.terminate()}}
 
 // ===== select.js =====
@@ -9304,7 +9472,7 @@ Object.assign(ACT,{
     const s=SLOTS.find(x=>x[0]===t.dataset.s),was=tierOf(i);change(()=>{i.t=null;placeOnDay(i,d);i.t=freeSlot(d,i.dur,i.id,toMin(s[2]));if(!i.tier)i.tier=was},{text:'put '+i.title+' on day '+d,ref:i.id});
     UI.pld=null;toast(i.title+' · '+fmtDay(d,{weekday:'short',day:'numeric'})+' · '+i.t,true)},
   plmerge:t=>{const i=T.items.find(x=>x.id===t.dataset.id),ex=(PL.ex&&PL.ex.get(t.dataset.id))||[];if(!i||!ex.length)return;const ids=new Set(ex.map(x=>x.id));
-    change(()=>{for(const x of ex){if(!i.lat&&x.lat!=null){i.lat=x.lat;i.lon=x.lon}i.photos=[...new Set([...(i.photos||[]),...(x.photos||[])])];i.votes=[...new Set([...(i.votes||[]),...(x.votes||[])])]}T.items=T.items.filter(x=>!ids.has(x.id))},{text:'kept one copy of '+i.title,ref:i.id});toast('Kept one '+i.title,true)},
+    change(()=>{for(const x of ex){if(!i.lat&&x.lat!=null){i.lat=x.lat;i.lon=x.lon}i.photos=[...new Set([...(i.photos||[]),...(x.photos||[])])];i.votes=[...new Set([...(i.votes||[]),...(x.votes||[])])]}T.items=T.items.filter(x=>!ids.has(x.id))},{text:'kept one copy of '+i.title,ref:i.id,fold:1});toast('Kept one '+i.title,true)},
   plkeep:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{i.city=t.dataset.c},{text:'kept '+i.title+' for '+cityById(t.dataset.c).name,ref:i.id});UI.plx=null},
   tri:t=>plTriOpen(t.dataset.c),
   trit:t=>triNext(t.dataset.t),

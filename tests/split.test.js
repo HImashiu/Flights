@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path');const root=process.
 const store={};const ctx={console,Date,Math,JSON,Map,Set,Object,Array,String,Number,isNaN,Intl,setTimeout:()=>0,clearTimeout(){},setInterval(){},
   localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},location:{hash:'',pathname:'/',hostname:'localhost',search:''},navigator:{onLine:true},document:{},
   STATIONS:[],FARES:[],ETA:{},ICONS:{},ACT:{},toast(){},render(){},addEventListener(){},DATAV:'t',fetch:()=>new Promise(()=>{})};vm.createContext(ctx);
-vm.runInContext(['core','money'].map(f=>fs.readFileSync(root+'/src/app/'+f+'.js','utf8')).join('\n')+'\n;this.api={setT(v){T=v},xpShare,xpParts,xpCheck,xpNet,xpNetCur,xpMoves,xpPairs,xpRepeats,xpAll,xpCalc,xpParse,xpCat,xpImport,xpImported,xpExport,xpReceipt,xpSum,xpDec};',ctx);
+vm.runInContext(['core','money'].map(f=>fs.readFileSync(root+'/src/app/'+f+'.js','utf8')).join('\n')+'\n;this.api={setT(v){T=v},xpShare,xpParts,xpCheck,xpNet,xpNetCur,xpMoves,xpPairs,xpRepeats,xpAll,xpCalc,xpParse,xpCat,xpImport,xpImported,xpExport,xpReceipt,xpSum,xpDec,xpOnly,xpLedger,xpTwin,xpOfItem,xpPaidWas,xpPaidKeep,xpSeries,xpOwed,xpMovesOf:(L,P)=>xpMoves(xpNet(L,P)),commas,parseRate,getT:()=>T};',ctx);
 const A=ctx.api;let fails=0;const ok=(c,m,x)=>{console.log((c?'PASS ':'FAIL ')+m+(c||x===undefined?'':' · '+JSON.stringify(x)));if(!c)fails++};
 const P=['a','l','m'],near=(x,y,t=.001)=>Math.abs(x-y)<=t,J=x=>JSON.stringify(x);
 const E=(o)=>({id:'e'+Math.random(),k:'exp',ti:'x',v:300,cur:'COP',pay:{a:o.v||300},mode:'eq',w:{a:1,l:1,m:1},...o});
@@ -66,4 +66,35 @@ const back=A.xpImport(A.xpExport(S.out,T.people,P));ok(back.rows.length===4&&J(b
 // receipts
 r=A.xpReceipt('ラーメン一番\n東京都渋谷区 1-2-3\n2027年6月15日 19:32\n醤油ラーメン 980\n餃子 450\n生ビール 600\n小計 2,030\n消費税 10% 203\n合計 ¥2,233\n現金 3,000\nお釣り 767');ok(r.tot===2233&&r.cur==='JPY'&&r.on==='2027-06-15'&&r.items.length===3&&r.tax===203,'a receipt in Japanese',r);
 r=A.xpReceipt('BLUE BOTTLE\nLatte 6.50\nCookie 3.25\nSubtotal 9.75\nTax 0.85\nTotal $10.60\nVisa 1234');ok(r.tot===10.6&&r.items.length===2&&r.tax===.85&&r.shop==='BLUE BOTTLE','and one in English',r);
+// amounts with their commas, as they are typed
+const type=(t,o={})=>[...t].reduce(([s,c],ch)=>A.commas(s.slice(0,c)+ch+s.slice(c),c+1,{...o,prev:s}),['',0])[0];
+ok(type('1242202')==='1,242,202'&&type('45000+1200')==='45,000+1,200'&&type('38.5')==='38.5','commas come in while typing',[type('1242202'),type('45000+1200'),type('38.5')]);
+ok(type('Ramen 45000 yen',{line:1})==='Ramen 45,000 yen'&&A.parseRate('26.123')===26.123,'also in a sentence; a rate keeps its point',[type('Ramen 45000 yen',{line:1}),A.parseRate('26.123')]);
+// payments and debts in one line
+r=R('Luis paid me 50000 pesos');ok(r.kind==='pay'&&r.from==='l'&&r.to==='a'&&r.v===50000&&r.cur==='COP','"Luis paid me 50000 pesos" is a payment',r);
+r=R('le pagué a mia 20 mil');ok(r.kind==='pay'&&r.from==='a'&&r.to==='m'&&r.v===20000,'"le pagué a mia 20 mil"',r);
+r=R('I owe Luis 2000 yen for ramen');ok(r.kind==='owe'&&r.pay==='l'&&J(r.w)===J(['a'])&&r.ti==='Ramen','"I owe Luis 2000 yen for ramen": they paid, for you',r);
+r=R('Luis me debe 30000');ok(r.kind==='owe'&&r.pay==='a'&&J(r.w)===J(['l'])&&r.v===30000,'"Luis me debe 30000"',r);
+r=R('Sushi 4500 yen with Luis on 16 June');ok(r.ti==='Sushi'&&r.on==='2027-06-16','the date takes its little word with it',r);
+// each currency on its own keeps its cents
+const y=A.xpOnly([E({v:38.5,cur:'CNY',r:560,on:'2027-06-21'})],'CNY');p=A.xpNet(y,P);ok(near(p.l.v,-12.83,.011)&&near(A.xpSum({a:p.a.v,l:p.l.v,m:p.m.v}),0,1e-6),'38.50 yuan in three, in yuan',[p.l.v,p.m.v]);
+// where a debt comes from
+const L1=[E({id:'x1',v:300,on:'2027-06-15'}),E({id:'x2',v:90,pay:{l:90},on:'2027-06-16'}),{id:'y1',k:'pay',from:'l',to:'a',v:40,cur:'COP',on:'2027-06-17'}],G=A.xpLedger(L1,P,'l','a');
+ok(G.length===3&&G.reduce((s,x)=>s+x.v,0)===100-30-40,'what a debt is made of adds up to it',G.map(x=>x.v));
+// paying one expense back bit by bit
+const e1=E({id:'z',v:300,on:'2027-06-15'}),pay1={id:'z1',k:'pay',from:'l',to:'a',v:40,cur:'COP',of:'z',on:'2027-06-16'};let O=A.xpOwed(e1,[e1,pay1],P,A.xpNet([e1,pay1],P));
+ok(J(O.map(x=>[x.id,x.to,x.owe,x.back,x.left]))===J([['l','a',100,40,60],['m','a',100,0,100]]),'40 of 100 paid back: 60 left',O);
+const all1=[e1,{id:'z2',k:'pay',from:'l',to:'a',v:100,cur:'COP',on:'2027-06-16'}];O=A.xpOwed(e1,all1,P,A.xpNet(all1,P));ok(O.find(x=>x.id==='l').left===0,'someone who owes nothing overall has nothing left to pay here');
+// the same thing twice
+ok(A.xpTwin({...E({v:4500,cur:'JPY',ti:'Ramen',on:'2027-06-15'}),id:'n'},[E({id:'o',v:4500,cur:'JPY',ti:'ramen',on:'2027-06-15'})])&&!A.xpTwin({...E({v:4500,cur:'JPY',ti:'Ramen',on:'2027-06-25'}),id:'n'},[E({id:'o',v:4500,cur:'JPY',ti:'ramen',on:'2027-06-15'})]),'the same expense written twice is noticed; ten days later it is another one');
+// something that repeats
+const W=()=>[E({id:'w',v:300,on:'2027-06-01',rep:{e:'w'}})],tot=(L,to='2027-06-23')=>{A.setT({...T,exp:L,items:[],payments:[]});return A.xpAll(A.getT(),to).filter(e=>!e.del).map(e=>e.v)};
+ok(J(tot(W()).sort())===J([300,300,300,300]),'weekly: four so far');const nw={...E({id:'w',v:600,pay:{a:600},on:'2027-06-15',rep:{e:'w'}})};
+ok(J(tot(A.xpSeries(W(),'w','2027-06-15','one',nw,'a',1,'n1')).sort())===J([300,300,300,600]),'only one of them changes');
+ok(J(tot(A.xpSeries(W(),'w','2027-06-15','later',nw,'a',1,'n1')).sort())===J([300,300,600,600]),'this one and the later ones');
+ok(J(tot(A.xpSeries(W(),'w','2027-06-15','all',nw,'a',1,'n1')).sort())===J([600,600,600,600]),'all of them');
+ok(J(tot(A.xpSeries(W(),'w','2027-06-15','later',null,'a',1,'n1')).sort())===J([300,300]),'deleting from one date on keeps the ones before');
+// what was paid stays paid
+A.setT({...T,exp:[],payments:[],items:[{id:'i1',title:'Hotel',kind:'stay',price:600,cur:'COP',per:'total',paidBy:'l',status:'paid'}]});let was=A.xpPaidWas();A.getT().items=[];A.xpPaidKeep(was,{});
+ok(A.getT().exp.length===1&&A.getT().exp[0].v===600&&A.getT().exp[0].pay.l===600&&A.getT().exp[0].was==='it:i1','a paid hotel taken out of the plan: the money stays',A.getT().exp);
 process.exit(fails?1:0);

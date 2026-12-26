@@ -4,9 +4,10 @@ const UI={view:'map',cat:'All',sheet:false,panel:null,arg:null,open:innerWidth>8
 function toast(msg,undoable){const L=$('#live');if(L)L.textContent=msg;const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
   // it leaves the way it came: up and out, then hidden
   t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
-const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];
+const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:pname(id)};const [bg,fg]=i<0?['var(--line)','var(--ink-3)']:PCOL[i%PCOL.length];
   return `<span class="av" title="${esc(p.name)}" style="width:${s}px;height:${s}px;background:${bg};color:${fg};font-size:${Math.max(10,Math.round(s*.42))}px;${extra}">${esc((p.name||id).slice(0,1).toUpperCase())}</span>`};
-const pname=id=>(T.people.find(p=>p.id===id)||{name:id}).name;
+// (someone who left the trip with money still in Split keeps their name there)
+const pname=id=>(T.people.find(p=>p.id===id)||{name:((T.split||{}).left||{})[id]||id}).name;
 const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc" style="background:${K.bg};color:${K.fg};${extra}" data-item="${i.id}">${ic(K.icon,12,2.2)}<span>${esc(i.title)}</span></span>`};
 const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
 const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)return Math.round(d/60)+' min';if(d<86400)return Math.round(d/3600)+' h';return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};

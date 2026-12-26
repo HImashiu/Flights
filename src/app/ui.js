@@ -11,11 +11,11 @@ function dlg(html,o={}){return new Promise(res=>{const d=document.createElement(
     let dn=false;d.addEventListener('pointerdown',e=>{dn=e.target===d});d.addEventListener('click',e=>{if(e.target===d&&dn&&!o.hold)done(null)});
     document.body.append(d);if(o.init)o.init(d,done);d.showModal()})}
 function ask(o){const long=o.long,money=o.money;
-  return dlg(`${o.text?`<p>${esc(o.text)}</p>`:''}<label class="fd dlgi"><span>${esc(o.label||o.title)}</span>${long?`<textarea rows="3" maxlength="400" placeholder="${esc(o.hint||'')}"></textarea>`:`<input ${money?'inputmode="decimal" ':''}maxlength="${o.max||120}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${esc(o.hint||'')}">`}${money?`<em>${esc(o.unit||'COP')}</em>`:''}</label>
+  return dlg(`${o.text?`<p>${esc(o.text)}</p>`:''}<label class="fd dlgi"><span>${esc(o.label||o.title)}</span>${long?`<textarea rows="3" maxlength="400" placeholder="${esc(o.hint||'')}"></textarea>`:`<input ${money?`inputmode="decimal" data-amt${o.rate?'="rate"':''} `:''}maxlength="${o.max||120}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${esc(o.hint||'')}">`}${money?`<em>${esc(o.unit||'COP')}</em>`:''}</label>
     ${money?'<p class="dlgh" aria-live="polite"></p>':''}<div class="dlgb">${o.remove?`<button type="button" class="sec dang" data-rm>${esc(o.remove)}</button>`:''}<button type="button" class="sec" data-no>Cancel</button><button class="pri" data-ok>${esc(o.ok||'Save')}</button></div>`,
   {title:o.title,cls:'ask',init(d,done){const f=d.querySelector('input,textarea'),ok=d.querySelector('[data-ok]'),h=d.querySelector('.dlgh');f.value=o.value==null?'':o.value;
-    const val=()=>f.value.trim(),bad=()=>money?val()!==''&&typeof parseAmt(val())!=='number':false;
-    const see=()=>{ok.disabled=(!val()&&!o.empty)||bad();if(h){const n=money&&parseAmt(val());h.textContent=bad()?'Type an amount, like 850k or 2.45M':typeof n==='number'&&val()?fmtN(n)+' '+(o.unit||'COP'):'\u00a0'}};
+    const val=()=>f.value.trim(),amt=()=>o.rate?parseRate(val()):parseAmt(val()),bad=()=>money?val()!==''&&typeof amt()!=='number':false;
+    const see=()=>{ok.disabled=(!val()&&!o.empty)||bad();if(h){const n=money&&amt();h.textContent=bad()?'Type an amount, like 850k or 2.45M':typeof n==='number'&&val()&&!o.rate?fmtN(n)+' '+(o.unit||'COP'):'\u00a0'}};
     f.addEventListener('input',see);see();
     d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!ok.disabled)done(val())});
     if(long)f.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!ok.disabled)done(val())});
@@ -35,6 +35,16 @@ function busy(o){const B={off:false};let D,end,got=()=>{};dlg(`<p role="status">
 // a link the browser would not put on the clipboard: shown, already selected
 function copyBox(title,url){return dlg(`<label class="fd dlgi"><span>Link</span><input readonly></label><div class="dlgb"><button class="pri" data-ok>Done</button></div>`,
   {title,cls:'ask',init(d,done){const f=d.querySelector('input');f.value=url;d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();done(true)});requestAnimationFrame(()=>{f.focus();f.select()})}})}
+
+// ---- commas in every amount as it is typed (commas() in core.js) ----
+// data-amt marks a field that holds an amount; the line typed in Split is a sentence with one in it. Runs before the field's own listener
+const AMTV=new WeakMap();
+function amtType(t){const line=t.id==='xpq',prev=AMTV.get(t)||'',c=t.selectionStart??t.value.length,[v,p]=commas(t.value,c,{prev,line,rate:t.dataset.amt==='rate'});AMTV.set(t,v);if(v===t.value)return false;t.value=v;if(document.activeElement===t)t.setSelectionRange(p,p);return true}
+const amtField=t=>t instanceof HTMLInputElement&&!t.readOnly&&(t.dataset.amt!=null||t.id==='xpq');
+document.addEventListener('focusin',e=>{if(amtField(e.target))AMTV.set(e.target,e.target.value)},true);
+// a keyboard that is still composing a word is left alone until it is done with it
+document.addEventListener('input',e=>{if(!e.isComposing&&amtField(e.target))amtType(e.target)},true);
+document.addEventListener('compositionend',e=>{if(amtField(e.target)&&amtType(e.target))e.target.dispatchEvent(new Event('input',{bubbles:true}))},true);
 
 // ---- the app's own sheet (#modal): the page behind it is out of reach, and focus goes in and comes back ----
 const MODALF={back:null};
