@@ -450,7 +450,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}">${stayNameLink(i.stay,nm)}<small>${esc(hmWhen(ds,i.stay.id))}</small></span>`}return}
       // a landmark inside a walk: its name only, small, beside its point
       if(inW(k)){const w=Math.min(150,i.title.length*5.9+16),R=[x+9,y-10,x+9+w,y+10],L=[x-9-w,y-10,x-9,y+10],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
-        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?-12:12)}px;top:${y}px;max-width:${w}px" data-item="${i.id}">${esc(i.title)}${i.view?' <em>· from outside</em>':''}</span>`}return}
+        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?9:-9)}px;top:${y}px;max-width:${w}px" data-item="${i.id}">${esc(i.title)}${i.view?' <em>· from outside</em>':''}</span>`}return}
       const wk=walkOf(i),ttl=wk?wk.title:i.title,sub=[(i.fixed?'⏱ ':'')+(wk?wk.t||i.t||'':i.t||''),wk?i.title:'',tagTxt(i).toLowerCase()].filter(Boolean).join(' · '),w=Math.min(190,Math.max(ttl.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl${wk?' wkh':''} ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${wk?wk.id:i.id}"><b>${wk?ic('walk',11,2.6)+' ':''}${esc(ttl)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}})}

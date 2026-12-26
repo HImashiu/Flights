@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm');const root=process.argv[2]||require("pat
 function phone(name){const store={};const ctx={console,Date,Math,JSON,Map,Set,Object,Array,String,Number,isNaN,Intl,setTimeout:()=>0,clearTimeout(){},setInterval(){},
   localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},location:{hash:'',pathname:'/'},navigator:{onLine:true},document:{},
   STATIONS:[],FARES:[],ETA:{},ICONS:{},ACT:{},toast(){},render(){},addEventListener(){}};vm.createContext(ctx);
-  const src=['core','share'].map(f=>fs.readFileSync(root+'/src/app/'+f+'.js','utf8')).join('\n')+'\n;this.api={get T(){return T},set T(v){T=v},load,change,syncMerge,lean,SYNC,newerHere};';
+  const src=['core','share'].map(f=>fs.readFileSync(root+'/src/app/'+f+'.js','utf8')).join('\n')+'\n;this.api={get T(){return T},set T(v){T=v},load,change,syncMerge,lean,leaner,SYNC,newerHere};';
   vm.runInContext(src,ctx);ctx.api.load();ctx.api.SYNC.on=true;return ctx.api}
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 const wait=ms=>{const e=Date.now()+ms;while(Date.now()<e);};
@@ -74,4 +74,18 @@ ok(!A.T.routes.P2&&!B.T.routes.P2&&A.T.routes.P1.cs[0].k===2,'a deleted plan sta
   ok(A.T.skip['p-one']>0&&A.T.skip['p-two']>0&&B.T.skip['p-one']>0,'two people skipping different places keep both skips');
   wait(3);B.change(()=>{B.T.skip['p-one']=-Date.now()});ok(B.newerHere(srv),'taking a skip back is an edit the server lacks');
   srv=JSON.parse(JSON.stringify(B.lean(B.T)));A.syncMerge(srv);ok(A.T.skip['p-one']<0&&A.T.skip['p-two']>0,'the later take-back wins over the older skip');}
+// shared expenses: comments from two phones at once, a delete, a bring back, and the way Split works
+{const sync=()=>{A.syncMerge(server);B.syncMerge(server);server=JSON.parse(JSON.stringify(A.lean(A.T)));B.syncMerge(server)},E=(p,id)=>(p.T.exp||[]).find(e=>e.id===id);server=JSON.parse(JSON.stringify(A.lean(A.T)));sync();
+  A.change(()=>{A.T.exp=[{id:'e1',k:'exp',ti:'Ramen',v:4500,cur:'JPY',r:26,pay:{A:4500},mode:'eq',w:{A:1,B:1},rc:['data:image/webp;base64,AAAA'],by:'A',at:1}]});push(A);push(B);
+  ok(E(B,'e1')&&E(B,'e1').v===4500&&E(B,'e1').rc.length===1,'an expense and its receipt reach the other phone');
+  wait(3);A.change(()=>{(E(A,'e1').cm=E(A,'e1').cm||[]).push({by:'A',at:10,x:'from A'})});wait(3);B.change(()=>{(E(B,'e1').cm=E(B,'e1').cm||[]).push({by:'B',at:11,x:'from B'});E(B,'e1').v=4800});push(A);push(B);push(A);
+  ok([A,B].every(p=>E(p,'e1').cm.map(c=>c.x).join()==='from A,from B'&&E(p,'e1').v===4800),'two people commenting at once: both comments stay, and the later amount');
+  A.change(()=>{A.T.exp.push({id:'a1',k:'exp',ti:'Taxi',v:900,by:'A',at:2})});wait(3);B.change(()=>{B.T.exp.push({id:'b1',k:'pay',from:'B',to:'A',v:1000,by:'B',at:3})});push(A);push(B);push(A);
+  ok([A,B].every(p=>p.T.exp.map(e=>e.id).sort().join()==='a1,b1,e1'),'an expense on one phone and a payment on the other: both are kept');
+  wait(3);A.change(()=>{E(A,'a1').del={by:'A',at:20}});push(A);push(B);ok(E(B,'a1').del,'a deleted expense is deleted for everyone, and can still be found');
+  wait(3);B.change(()=>{delete E(B,'a1').del});push(B);push(A);ok(!E(A,'a1').del&&!E(B,'a1').del,'one brought back is back for everyone');
+  A.change(()=>{A.T.split={apart:1}});push(A);push(B);ok(B.T.split&&B.T.split.apart===1,'how Split works is the same for everyone');
+  {const old=JSON.parse(JSON.stringify(A.lean(A.T)));delete old.exp;delete old.split;wait(3);A.change(()=>{E(A,'e1').v=5000});B.syncMerge(old);A.syncMerge(old);
+    ok(A.T.exp.length===3&&B.T.exp.length===3&&A.newerHere(old)&&B.newerHere(old)&&B.T.split.apart===1,'a phone on an old version that sends the trip without its expenses wipes nothing, and they are sent again');server=JSON.parse(JSON.stringify(A.lean(A.T)));push(B);push(A);ok(E(B,'e1').v===5000&&server.exp.length===3,'and they are back on the server');}
+  ok(!JSON.stringify(A.leaner(A.T)).includes('data:image')&&JSON.stringify(A.lean(A.T)).includes('data:image')&&E(A,'e1').rc.length===1,'a share link carries no receipts, and the trip keeps them');}
 process.exit(fails?1:0);

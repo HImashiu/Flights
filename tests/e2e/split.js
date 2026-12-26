@@ -1,0 +1,35 @@
+// Split, on the desktop and on the phone: a typed line, the five ways to split, the bar you drag, settling, comments, Splitwise's file in and out.
+// Everything happens in the page only: writing to the shared trip is blocked.
+const {chromium,devices}=require('./pw.js');const fs=require('fs');(async()=>{const b=await chromium.launch();const errs=[];
+const run=async(nm,o)=>{const c=await b.newContext({...o,acceptDownloads:true}),p=await c.newPage(),out=[];p.on('pageerror',e=>errs.push(nm+' '+e.message));p.setDefaultTimeout(8000);
+  await p.route(/supabase/,r=>r.request().method()==='GET'?r.continue():r.abort());await p.addInitScript(()=>{localStorage['trip-planner-me']='A'});
+  await p.goto('http://localhost:8765/');await p.waitForTimeout(2300);const ev=(s,a)=>p.evaluate(s,a),w=(t=300)=>p.waitForTimeout(t);
+  const chk=async(n,f)=>{try{const r=await f();out.push(nm+' '+n+' -> '+r);if(r===false)errs.push(nm+' '+n)}catch(e){out.push(nm+' '+n+' FAIL '+e.message.split('\n')[0]);errs.push(nm+' '+n)}};
+  await ev("T.exp=[];T.payments=[];T.split=null;T.items.forEach(i=>{delete i.paidBy});render()");const [me,two]=await ev("T.people.map(p=>p.name)");
+  await p.click(o.isMobile?'#mtabs [data-tab=split]':'#vseg [data-view=split]');await w(500);
+  await chk('its own tab, with nothing in it',()=>p.locator('#split .owe').isVisible());
+  await chk('a typed line is understood and kept',async()=>{await p.fill('#xpq','Ramen 4500 yen paid by '+two);await w(200);const n=await p.locator('#xphr .owk').count();await p.press('#xpq','Enter');await w();
+    return n>=3&&await ev("(()=>{const e=T.exp[0];return e.ti==='Ramen'&&e.v===4500&&e.cur==='JPY'&&!!e.pay[T.people[1].id]&&e.cat==='food'})()")});
+  await chk('an expense by hand',async()=>{await ev("ACT.xpnew()");await w();await p.fill('#xpti','Museum');await p.fill('#xpamt','90000');await w(150);const s=await p.locator('#xpsave').isEnabled();await p.click('#xpsave');await w();return s&&await ev("T.exp.length===2&&T.exp[1].cat==='place'")});
+  await ev("ACT.xpedit({dataset:{id:T.exp[1].id}})");await w();
+  for(const m of ['ex','pc','sh','adj','it','eq'])await chk('split by '+m,async()=>{await p.click(`#side [data-act=xpmode][data-v="${m}"]`);await w(150);return await ev("(()=>{const S=xpSay(XP.D),p=xpParts(S.e,xpAllP());return Math.abs(xpSum(p)-90000)<.01||S.t})()")});
+  await chk('dragging the bar',async()=>{const h=p.locator('#xpsb u').first();await h.scrollIntoViewIfNeeded();const r=await h.boundingBox(),x=r.x,y=r.y+20;await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+30,y,{steps:4});await p.mouse.move(x+60,y,{steps:4});await p.mouse.up();await w();
+    return await ev("(()=>{const W=XP.D.W.pc,k=xpAllP();return XP.D.mode==='pc'&&W[k[0]]>40&&Math.abs(xpSum(W)-100)<.01&&W[k.length-1]!==0&&k.map(x=>W[x]).join(' ')})()")});
+  await chk('the arrow keys move it too',async()=>{const a=await ev("XP.D.W.pc[T.people[0].id]");await p.locator('#xpsb u').first().focus();await p.keyboard.press('ArrowLeft');await w(100);return await ev("XP.D.W.pc[T.people[0].id]")===a-1});
+  await chk('saved, with what changed written down',async()=>{await p.click('#xpsave');await w();return await ev("T.exp[1].mode==='pc'&&/how it is split/.test(T.exp[1].log[0].x)&&T.exp[1].log[0].x")});
+  await chk('a comment',async()=>{await ev("openPanel('xpv',T.exp[0].id)");await w();await p.fill('#xpcm','It was very good');await p.press('#xpcm','Enter');await w();return await ev("T.exp[0].cm.length===1")&&await p.locator('#side .cmts').isVisible()});
+  await chk('taken away and brought back',async()=>{await p.locator('#side [data-act=xpdel]').click();await w();const d=await ev("!!T.exp[0].del&&!xpState().L.some(e=>e.id===T.exp[0].id)");await ev("XP.v='act';xpRe()");await w();await p.locator('#split [data-act=xpback]').first().click();await w();return d&&await ev("!T.exp[0].del")});
+  await chk('settling makes it even',async()=>{for(let i=0;i<4&&await ev("xpState().M.length");i++){await ev("ACT.xpgo({dataset:{m:0}})");await w();await p.click('#xpsok');await w()}return await ev("!xpState().M.length&&T.exp.filter(e=>e.k==='pay').length")});
+  await chk('undo takes the payment back',async()=>{await ev("undo()");await w();return await ev("xpState().M.length===1")});
+  await chk('each currency on its own',async()=>{await ev("ACT.xpopt({dataset:{k:'apart'}})");await w();const n=await ev("new Set(xpState().M.map(m=>m.cur)).size");await ev("ACT.xpopt({dataset:{k:'apart'}})");return n+' currencies'});
+  await chk('totals',async()=>{await ev("XP.v='tot';xpRe()");await w();return await p.locator('#split .shmo button').count()+' tiles'});
+  await chk('out as a Splitwise file, and in again',async()=>{const [d]=await Promise.all([p.waitForEvent('download'),ev("ACT.xpcsvout()")]),f=await d.path(),t=fs.readFileSync(f,'utf8');const n=await ev("xpAll().filter(e=>!e.del).length");await ev("T.exp=[];T.split=null;openPanel('xpset')");await w();
+    await p.setInputFiles('#xpcsv',{name:'group.csv',mimeType:'text/csv',buffer:Buffer.from(t)});await w();await p.click('#side [data-act=xpimpgo]');await w();return /^\ufeff?Date,Description,Category,Cost,Currency/.test(t)&&await ev("T.exp.length")===n&&n+' rows'});
+  await chk('the same file twice adds nothing',()=>ev("(()=>{const I=xpImport(xpExport(xpAll(),T.people,xpAllP())),m=I.names.map((_,j)=>T.people[j].id),a=xpImported(I,m,'A',1).out.map(e=>e.id),b=xpImported(I,m,'A',2).out.map(e=>e.id);return a.join()===b.join()})()"));
+  await chk('Excel with the shared expenses',async()=>{const [d]=await Promise.all([p.waitForEvent('download'),ev("ACT.xlsx()")]);const s=fs.readFileSync(await d.path());return s.includes('sheet5.xml')||s.includes('Shared expenses')});
+  await chk('one tap in the plan',async()=>ev("(()=>{const i=T.items.find(x=>x.price>0&&inPlan(x)&&!x.paidBy);ACT.ipaid({dataset:{id:i.id}});return i.paidBy===ME&&xpAll().some(e=>e.item===i.id)})()"));
+  await ev("UI.panel=null;XP.v='exp';render()");await w();
+  await chk('nothing wider than the page',()=>ev("(()=>{const s=document.querySelector('#split');return s.scrollWidth<=s.clientWidth+1})()"));
+  console.log(out.join('\n'));await c.close()};
+await Promise.all([run('pc',{viewport:{width:1280,height:800}}),run('ph',{...devices['Pixel 7'],viewport:{width:375,height:812}})]);
+console.log(errs.length?errs:'no errors');await b.close();process.exit(errs.length?1:0)})();

@@ -203,25 +203,16 @@ function sheetKind(){let h='';const te=tripEach(),MO=[];
   :`<div class="fdl"><span>Each person, each meal · ${cn+jp} days of 3 meals</span></div><div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
   return shMosaic(MO,te.total)+h}
 // settle up: who paid, who owes
-function balances(){const bal={};T.people.forEach(p=>bal[p.id]={paid:0,share:0});
-  for(const i of T.items){if(!i.paidBy||!['paid','booked'].includes(i.status)&&!i.paidBy)continue;const tot=totalCost(i);if(tot==null)continue;const sh=sharers(i);
-    if(bal[i.paidBy])bal[i.paidBy].paid+=tot;sh.forEach(w=>{if(bal[w])bal[w].share+=tot/sh.length})}
-  (T.payments||[]).forEach(m=>{if(bal[m.from])bal[m.from].paid+=m.v;if(bal[m.to])bal[m.to].paid-=m.v});
-  const net=T.people.map(p=>({id:p.id,v:bal[p.id].paid-bal[p.id].share,...bal[p.id]}));
-  const deb=net.filter(x=>x.v<-1).map(x=>({...x})),cre=net.filter(x=>x.v>1).map(x=>({...x}));const moves=[];
-  for(const d of deb){for(const c of cre){if(d.v>=-1)break;const m=Math.min(-d.v,c.v);if(m>1){moves.push({from:d.id,to:c.id,v:m});d.v+=m;c.v-=m}}}
-  return {net,moves}}
 // one person's bar, with a mark where their share or their budget ends
 const shPer=(id,v,mark,cap,right,cls,col)=>`<div class="shpr">${av(id,36)}<div><b>${esc(pname(id))}</b><span class="shpb2"><i style="width:${(v/cap*100).toFixed(1)}%;background:${col}"></i>${mark!=null?`<s style="left:${(mark/cap*100).toFixed(1)}%"></s>`:''}</span></div><span class="shpv"><b>${fmtN(v)}</b><small class="${cls}">${right}</small></span></div>`;
 const shBud=(id,v,b)=>shPer(id,v,b,Math.max(v,b)*1.02,fmtK(Math.abs(b-v))+(v>b?' over':' left'),v>b?'over':'under','var(--accent)');
-function sheetPerson(){const {net,moves}=balances();let h=`<div class="pv"><div class="segs"><button class="${UI.pmode!=='mine'?'on':''}" data-act="pmode" data-m="pot">Shared pot</button><button class="${UI.pmode==='mine'?'on':''}" data-act="pmode" data-m="mine">Mine</button></div>`;
+function sheetPerson(){let h=`<div class="pv"><div class="segs"><button class="${UI.pmode!=='mine'?'on':''}" data-act="pmode" data-m="pot">All of you</button><button class="${UI.pmode==='mine'?'on':''}" data-act="pmode" data-m="mine">Mine</button></div>`;
   if(UI.pmode==='mine'){const mine=T.items.filter(i=>inPlan(i)&&sharers(i).includes(ME));const own=mine.filter(i=>i.who&&i.who.length===1);const te=tripEach();
     h+=`<div class="sl">Planned · budget ${fmtN(T.budget)}</div>${shBud(ME,te.total,T.budget)}${myLimitRows()}
     <div class="sl">Only mine</div>${own.length?own.map(i=>itemRow(i,1)).join(''):'<div class="k">Nothing only for you yet. Open an item and untick the others under “Who”.</div>'}</div>`;return h}
-  // what is owed is a ticket from one of you to another; then what each has paid against their share, and against the budget
-  h+=moves.length?`<div class="tklist shtk">${moves.map(m=>`<div class="tkt on" style="--tk:var(--ink)"><div class="tkm"><span class="tke">${av(m.from,40)}<small>${esc(pname(m.from))}</small></span><span class="tkmid"><b>${fmtN(m.v)}</b><span class="tkl"><i></i><span>${ic('wallet',16,2)}</span><i></i></span></span><span class="tke r">${av(m.to,40)}<small>${esc(pname(m.to))}</small></span></div><div class="tkf"><span class="tks">${esc(pname(m.from))} pays ${esc(pname(m.to))}</span><button class="sec sm" data-act="mpaid" data-f="${m.from}" data-t="${m.to}" data-v="${Math.round(m.v)}">Mark as paid</button></div></div>`).join('')}</div>`:`<div class="shev">${ic('check',18,2.6)}Everyone is even</div>`;
-  const pm=Math.max(1,...net.map(x=>Math.max(x.paid,x.share)))*1.02;
-  if(net.some(x=>x.paid||x.share))h+=`<div class="sl">Paid so far · a share is ${fmtN(net[0].share)}</div>`+net.map(x=>shPer(x.id,Math.max(0,x.paid),x.share,pm,x.v>1?'gets back '+fmtK(x.v):x.v<-1?'owes '+fmtK(-x.v):'even',x.v>1?'under':x.v<-1?'over':'','var(--ink)')).join('');
+  // who owes whom has its own tab: here, only where you stand
+  const X=xpState(),H=xpHead(X).h[0],v=H?H[1]:0;
+  h+=`<button class="shlink" data-act="gosplit"><span class="owi" style="--k:var(--ink)">${ic('split',18,2)}</span><b>${v>0?'You get back '+xpM(v,H[0]):v<0?'You owe '+xpM(v,H[0]):'You are even'}</b>${ic('chev',16,2.2)}</button>`;
   h+=`<div class="sl">Planned · budget ${fmtN(T.budget)} each</div>`+T.people.map(p=>shBud(p.id,tripEach(p.id).total,T.budget)).join('');
   return h+'</div>'}
 // the spot at the top of the sheet that explains whatever you hover in the itinerary or on the map
@@ -247,7 +238,7 @@ Object.assign(ACT,{
   food:t=>change(()=>T.food.mode=t.dataset.m),
   setdb:async()=>{const v=await ask({title:'Budget for a day',label:'Each person',money:1,value:fmtN(T.dayBudget||450000)});if(v)change(()=>T.dayBudget=parseAmt(v),{text:'set the daily budget'})},
   setkb:async t=>{const k=t.dataset.k,h=(T.kindBudget||{})[k];const v=await ask({title:'Budget for '+k.toLowerCase(),label:'Each person',money:1,value:h?fmtN(h):'',remove:h?'Remove':''});if(v==null)return;const n=v?parseAmt(v):0;change(()=>{T.kindBudget=T.kindBudget||{};if(typeof n==='number'&&n>0)T.kindBudget[k]=n;else delete T.kindBudget[k]},{text:'set a budget for '+k})},
-  mpaid:t=>{const m={from:t.dataset.f,to:t.dataset.t,v:+t.dataset.v,at:Date.now()};change(()=>{T.payments=T.payments||[];T.payments.push(m)},{text:pname(m.from)+' paid '+pname(m.to)+' '+fmtN(m.v)})},
+  gosplit:()=>{if(PH()){UI.tab='split';mobileTab()}else{UI.view='split';UI.ex=0;UI.sheet=false;render()}},
   setbud:async t=>{let c=cityById(t.dataset.id);const v=await ask({title:'Budget for '+c.name,label:'Each person',money:1,value:fmtN(c.budget||c.nights*400000),remove:c.budget?'Remove':''});c=cityById(t.dataset.id);if(v==null||!c)return;const n=v?parseAmt(v):null;change(()=>c.budget=typeof n==='number'?n:null,{text:'set a budget for '+c.name})},
   price:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const cell=t.closest('.lkpr')||t.closest('.tr').querySelector('.te');cell.innerHTML=`<input value="${i.price!=null?fmtN(i.price)+(i.cur!=='COP'?' '+i.cur:''):''}" placeholder="120 CNY">`;const inp=cell.querySelector('input');inp.focus();inp.select();
     const done=ok=>{if(ok){const p=parseAmt(inp.value);change(()=>{if(p==null){i.price=null}else if(typeof p==='object'){i.price=p.v;i.cur=p.cur}else i.price=p},{text:'priced '+i.title,ref:i.id})}else render()};

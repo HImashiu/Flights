@@ -612,3 +612,21 @@ broke. A city's rides on the day you arrive mixed in the stops of the city befor
 **Fixed on the way.** Day 6 drew its train twice and a long dashed detour. Chongqing, Chengdu, Xi'an, Beijing and Guangzhou had an
 "undefined trains" button. A photo that never comes left the browser's broken picture on the map. `tests/e2e/wk.js` had failed since the
 new layout: it looked for the word "Map" in the phone's bar, which now shows only the current tab's word.
+
+## Split (26 Dec)
+
+**Asked.** "After thats done integrate a Spliwise integration. IT SHOULD HAVE EVERY FEATURE plus new ones." and "It should have its own tab".
+
+**Built.** A tab of its own, inside the trip: nobody needs a Splitwise account. It does not log in to Splitwise; it brings in the
+spreadsheet Splitwise exports, and writes one with the same columns.
+- As in Splitwise: equal, exact amounts, percentages, shares, plus or minus, and by item with tax and tip; several payers; refunds;
+  kinds, notes, receipt photos, comments; repeating expenses; fewest payments; settle up, in part or in full; reminders; a usual split;
+  totals and charts; search; a history where a deleted expense can be brought back; every currency, with the rate of the day.
+- New: who owes whom drawn as metro lines, as thick as the debt; an expense typed (or spoken) in one line, "Ramen 4500 yen paid by Juan
+  yesterday"; one bar that is dragged to split; a receipt read on the device into its lines, tax and total; a shared pot; each currency
+  on its own; what is marked paid in the plan counts by itself, and "I paid" is on every place with a price.
+- The Excel file has a sheet with every shared expense, with formulas. The trip sheet's Person view links here.
+- Checks: `tests/split.test.js` (the sums), `tests/sync.test.js` (two phones at once), `tests/e2e/split.js` (desktop and phone).
+
+**Fixed on the way.** On the desktop a side panel opened under Photos. The first letters of a walk's place names were under their dot on
+the map, and a walk's icon stood on a line of its own.

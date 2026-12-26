@@ -11,7 +11,7 @@ const kc=(i,extra='')=>{const K=KIND[i.kind]||KIND.other;return `<span class="kc
 const stPill=i=>{const s=stInfo(i);return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
 const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)return Math.round(d/60)+' min';if(d<86400)return Math.round(d/3600)+' h';return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 
-function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=1;return}if(typeof MAP!=='undefined')MAP.obsT=0;
+function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=1;return}if(UI.tab==='split'&&UI.view!=='split')UI.tab='map';if(typeof MAP!=='undefined')MAP.obsT=0;
   document.title=T.name+' · trip planner';
   part('header','',renderHeader);part('nav','',renderNav);part('tools','',renderTools);
   // redrawing the side pane keeps where it was scrolled to, as long as it shows the same thing (opening a row, a price)
@@ -22,7 +22,7 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
   document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
   $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('panel-on',!!UI.panel);document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
   if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`${ic('sheet',18,2)}<span class="rl">Trip sheet<b>${fmtN(tripEach().total)}</b></span>`;
-  part('itin','#itin',renderItin);part('line','#line',renderLine);part('photos','#pview',renderPhotos);part('today','#today',renderToday);part('explore','#xview',renderExplore);if(typeof hereMark==='function')hereMark();
+  part('itin','#itin',renderItin);part('line','#line',renderLine);part('photos','#pview',renderPhotos);part('split','#split',renderSplit);part('today','#today',renderToday);part('explore','#xview',renderExplore);if(typeof hereMark==='function')hereMark();
   $('#pview').classList.toggle('hide',UI.view!=='photos');
   if(UI.cityView)part('city','#city',renderCity);else{$('#city').classList.add('hide')}
   drawMapLazy();if(UI.edit)part('editor','#ecard',renderEditor);
@@ -37,6 +37,7 @@ function renderHeader(){const n=tripDays();
   $('#hTalk').innerHTML=ic('chat',16,2.2)+(unseen?'<i class="hdot"></i>':'');
   $('#avs').innerHTML=T.people.map(p=>av(p.id,32)).join('');
   const exv=!!UI.ex&&UI.view==='map';$$('#vseg button').forEach(b=>b.classList.toggle('on',b.dataset.view==='explore'?exv:b.dataset.view===UI.view&&!exv));
+  const xn=typeof xpUnseen==='function'&&xpUnseen()>0;$$('#vseg [data-view=split],#mtabs [data-tab=split]').forEach(b=>b.classList.toggle('new',xn&&!(UI.view==='split'&&XP.v==='act')));
   $('#bSheet').classList.toggle('on',!!UI.sheet&&!UI.panel);
 }
 const CATS=[['All','grid'],['Flights','plane'],['Trains','train'],['Rides','taxi'],['Stays','bed'],['Food','food'],['Sights','sight'],['Photos','cam'],['Ideas','idea']];
@@ -160,7 +161,7 @@ function escOne(){if(UI.modal)return closeModal();if(UI.menu||UI.layers||UI.draw
   // typing in a panel's form: the first Escape only leaves the field, so what was typed is not lost
   const f=document.activeElement;if(UI.panel&&f&&f.matches('#side input,#side textarea')){f.blur();return}
   if(UI.panel)return ACT.close()}
-function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();UI.form={};if(innerWidth<=820)UI.tab='map';render();if(PANEL_INIT[p])PANEL_INIT[p]();centerPill($('#side'))}
+function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();UI.form={};if(innerWidth<=820)UI.tab=UI.view==='split'?'split':'map';render();if(PANEL_INIT[p])PANEL_INIT[p]();centerPill($('#side'))}
 function fitTrip(){const pts=T.cities.filter(c=>!c.travel).map(c=>[c.lon,c.lat]);fitMap(pts)}
 
 // quick add: "Lunch 120 CNY D3", a link, or plain text -> an idea on the chosen day

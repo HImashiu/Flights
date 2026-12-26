@@ -139,7 +139,7 @@ let saveTimer=null;
 // Each synced thing carries its own edit time, so a merge keeps the newer copy of every item, city list or
 // setting instead of trusting whichever whole trip was saved last. stampTrip() finds what changed since the
 // last save by comparing each part to what it was then.
-const STAMP_LISTS=['items','todos','drawings','notes','rpits'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','didi','milesK','covers','decided','plans'];
+const STAMP_LISTS=['items','todos','drawings','notes','rpits','exp'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','split','didi','milesK','covers','decided','plans'];
 // Route plans are several people's work at once: each plan keeps its own edit times, one per piece (its name, the order of
 // its cities, each city by name), in r.fu, so two people on the same plan both keep what they did (see rpMerge in share.js).
 function rpSnap(r){const m={};for(const [k,v] of Object.entries(r))if(k!=='u'&&k!=='fu'&&k!=='cs')m[k]=JSON.stringify(v);
@@ -288,8 +288,8 @@ function cName(c){const f=routeFlight(c);if(!f)return c?c.name:'';const o=T.citi
 // exchange rates: live ones (fetched at most every 12 h, kept on this phone, never synced as a trip change),
 // unless someone typed their own for that currency; the trip's saved rates are the fallback
 let FXL={rates:{},at:0};try{FXL=JSON.parse(localStorage.getItem('trip-fx'))||FXL}catch(e){}
-// Hong Kong and Macau dollars are not trip currencies, only guide prices: the live rate when there is one, else a rough one
-const FXD={HKD:520,MOP:505};
+// not trip currencies, only guide prices and shared expenses: the live rate when there is one, else a rough one
+const FXD={HKD:520,MOP:505,KRW:2.8,TWD:125,GBP:5300};
 const rate=c=>c==='COP'?1:(T.fxManual&&T.fxManual[c]?T.rates[c]:FXL.rates[c]||T.rates[c]||FXD[c])||1;
 const fmtRate=v=>v==null||isNaN(v)?'':v>=100?Math.round(v).toLocaleString('en-US'):(+v).toFixed(2);
 function liveRates(){if(Date.now()-FXL.at<12*36e5||!navigator.onLine)return;

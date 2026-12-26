@@ -1,4 +1,4 @@
-// the trip sheet, on the desktop and on the phone: the bars, the four ways to see the money, a price typed in its row, a debt settled
+// the trip sheet, on the desktop and on the phone: the bars, the four ways to see the money, a price typed in its row, the way to Split
 const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];
 const run=async(nm,o)=>{const c=await b.newContext(o),p=await c.newPage(),out=[];p.on('pageerror',e=>errs.push(nm+' '+e.message));p.setDefaultTimeout(8000);
   await p.route(/supabase/,r=>r.request().method()==='GET'?r.continue():r.abort());await p.addInitScript(()=>{localStorage['trip-planner-me']='A'});
@@ -15,7 +15,7 @@ const run=async(nm,o)=>{const c=await b.newContext(o),p=await c.newPage(),out=[]
     const L=p.locator(`.lkpr[data-id="${id}"]`).first();await L.scrollIntoViewIfNeeded();await L.click();await p.locator('.lkpr input').fill('1200 JPY');await p.keyboard.press('Enter');await p.waitForTimeout(300);
     return await ev(`(({price,cur})=>price+' '+cur)(T.items.find(i=>i.id==='${id}'))`)});
   for(const [v,q] of [['P','.shcd'],['K','.shmo button'],['U','.shpr']])await chk('tab '+v,async()=>{await p.click(`.shs [data-v="${v}"]`);await p.waitForTimeout(350);return await p.locator(q).count()});
-  await chk('a debt marked as paid',async()=>{const n=await p.locator('[data-act=mpaid]').count();if(!n)return 'nobody owes';await p.locator('[data-act=mpaid]').first().click();await p.waitForTimeout(300);return n+' -> '+await p.locator('[data-act=mpaid]').count()});
+  await chk('where you stand opens the Split tab, and back',async()=>{await p.click('[data-act=gosplit]');await p.waitForTimeout(400);const s=await p.locator('#split .shn').isVisible();if(o.isMobile)await p.click('#mtabs [data-tab=sheet]');else await ev("UI.view='map';UI.sheet=true;render()");await p.waitForTimeout(400);return s&&await p.locator('#sbody').isVisible()});
   await chk('a tile opens its kind',async()=>{await p.click('.shs [data-v="K"]');await p.waitForTimeout(300);await p.locator('.shmo button').first().click();await p.waitForTimeout(600);return await p.locator('.shmo button[aria-expanded=true]').count()===1&&await p.locator('.shv .tr.l2').count()+' rows'});
   await chk('to price',async()=>{const f=p.locator('[data-act=sf]').first();if(!await f.count())return 'nothing to price';await ev("document.querySelector('#sbody').scrollTop=0");await f.click();await p.waitForTimeout(300);return await p.locator('.shv .tr').count()+' rows'});
   await chk('nothing wider than the sheet',()=>ev("(()=>{const b=document.querySelector('#sbody');return b.scrollWidth<=b.clientWidth+1})()"));

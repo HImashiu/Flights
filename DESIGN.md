@@ -47,7 +47,7 @@ the interface, by a person or an AI tool.
 
 | Need | Use | Where |
 |---|---|---|
-| Where you are in the app | the header's `.segs` and the phone's `.mtabs`: the current one is a black pill | Map / Explore / Photos, the phone's tabs |
+| Where you are in the app | the header's `.segs` and the phone's `.mtabs`: the current one is a black pill | Map / Explore / Photos / Split, the phone's tabs |
 | Choose one of 2–5 views | `.segs` segmented control; `.shs` on the sheet, black pill too | itinerary Day / Week / Trip, trip sheet Day / Place / Kind / Person |
 | Move through the trip | **the line** (`#line`, `lineTrack` in `line.js`): one stretch per city in its colour, a black marker to drag, trains and flights between stretches | bottom of the desktop, top of the phone's day |
 | The trip at a glance | **the skyline** (`tripSky`): a tower per city, as wide as its nights, as tall as a night costs; hold one and carry it to change the order | itinerary Trip (desktop); the phone's cards `.rcd` |
@@ -55,7 +55,10 @@ the interface, by a person or an AI tool.
 | Figures of a day or a flight | `.sts` / `.st`: grey tiles inside the white card, number over label | Day |
 | Money | the trip sheet (`sheet.js`): dark head with the total and the budget gauge, bars of the days (`.shc`, they stay in sight), white sheet over it | `#side.sheet` |
 | Parts of a whole | `mosaic()`: tiles sized by their share, in the kind's colour | trip sheet Kind |
-| Who owes whom | `.shtk` ticket: from, to, the amount, one action | trip sheet Person |
+| Who owes whom | **the money map** (`xpMap`): each debt a line in its owner's colour, as thick as it is large, running towards who is paid; a tap settles it | Split |
+| A payment between two people | `.shtk` ticket: from, to, the amount | Split, Settle up |
+| How something is shared | `.owsb`: one bar, a piece per person in their colour, with a handle between two of them where it can be changed | an expense, its editor |
+| A person's colour | `xpCol(id)`; the same in every bar and line. Money coming in is `--ok-ink` with +, money going out `--accent-ink` with − | Split |
 | Main action in a panel | `.pri` button (ink pill) | panel footers (`.pfoot`) |
 | Secondary action | `.ghostb` (white, `--line` border) | "Share", "1 to book" |
 | Icon-only action | `.ib` round icon button | editor and panel headers |

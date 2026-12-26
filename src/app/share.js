@@ -7,6 +7,11 @@ async function unpack(s){const b=b64u.dec(s.slice(1));if(s[0]==='j')return JSON.
   const ds=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(ds).text())}
 // photos stored inside the trip are too big for a link: links keep photo addresses (https) only
 function lean(t){const c=JSON.parse(JSON.stringify(t));const keep=a=>(a||[]).filter(p=>!/^data:/.test(p));c.items.forEach(i=>i.photos=keep(i.photos));c.activity=c.activity.slice(0,40);return c}
+// a link has no room for the receipts either (they are small and do go to the other phones)
+function leaner(t){const c=lean(t);(c.exp||[]).forEach(e=>{delete e.rc});return c}
+// an expense's comments and its history are added to by everyone: both copies' lines are kept, whichever copy won
+function expJoin(a,b){const m=new Map();for(const x of [...(a||[]),...(b||[])]){const k=x.at+'|'+x.by,o=m.get(k);if(!o||x.x)m.set(k,x)}return [...m.values()].sort((x,y)=>x.at-y.at)}
+function expMerge(m,x,win){const cm=expJoin(m.cm,x.cm),log=expJoin(m.log,x.log);if(win){for(const k in m)if(!(k in x)&&k!=='rc')delete m[k];Object.assign(m,x)}if(cm.length)m.cm=cm;if(log.length)m.log=log.slice(-40)}
 // merge another copy of the trip into this one: nothing is lost, the newer copy wins where both changed
 function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is not a trip from this planner');return}
   const newer=(o.updated||0)>(T.updated||0);const byId=new Map(T.items.map(i=>[i.id,i]));let add=0,upd=0;
@@ -16,6 +21,7 @@ function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is no
     const seen=new Set(T.activity.map(a=>a.at+a.by+a.text));T.activity=[...T.activity,...(o.activity||[]).filter(a=>!seen.has(a.at+a.by+a.text))].sort((a,b)=>b.at-a.at).slice(0,200);
     const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
     const did=new Set(T.drawings.map(d=>d.id));(o.drawings||[]).forEach(d=>{if(!did.has(d.id))T.drawings.push(d)});
+    T.exp=T.exp||[];const eid=new Map(T.exp.map(e=>[e.id,e]));for(const e of o.exp||[]){const m=eid.get(e.id);if(m)expMerge(m,e,winsU(e,m,newer));else T.exp.push(e)}if(o.split&&winsK(o,'split',newer))T.split=o.split;
     const nid=new Set(T.notes.map(d=>d.id));(o.notes||[]).forEach(d=>{if(!nid.has(d.id))T.notes.push(d)});
   },{text:'merged a shared copy of the trip'});
   toast(`Merged: ${add} new, ${upd} updated`+(newer?'':' · your copy was newer, so your edits were kept'),true)}
@@ -25,7 +31,7 @@ async function readShareHash(){const m=location.hash.match(/#trip=([^&]+)/);if(!
     else if(await sure({title:'Merge the shared copy?',text:'This link holds someone’s copy of the trip. Merging keeps both: where the two differ, the later edit wins.',ok:'Merge',no:'Keep mine'}))mergeTrip(o)}
   catch(e){toast('That trip link is broken or cut short')}}
 Object.assign(ACT,{
-  sharelink:async()=>{const s=await pack(lean(T));const url=location.origin+location.pathname+'#trip='+s;
+  sharelink:async()=>{const s=await pack(leaner(T));const url=location.origin+location.pathname+'#trip='+s;
     try{await navigator.clipboard.writeText(url);toast('Link copied · '+Math.round(url.length/1024)+' KB · photos you uploaded go only in the file')}catch(e){copyBox('Copy this link',url)}},
   export:()=>{const b=new Blob([JSON.stringify(T)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
     a.download=(T.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved the trip file')}});
@@ -34,7 +40,7 @@ Object.assign(ACT,{
 const SYNC_CFG={url:'https://cuiutfjnqqoczwhvteyk.supabase.co',key:'sb_publishable_sXtM74efTN8sngd4yobzew_BKWldTt1',trip:'china-japan-2027'};
 // Deletions are remembered in T.gone: id -> time (positive = deleted, negative = brought back), so they reach every phone.
 // rpits: the stops planned in a route plan's cities, kept apart from items until the plan is on the trip
-const SYNC_LISTS=['items','todos','drawings','notes','rpits'];
+const SYNC_LISTS=['items','todos','drawings','notes','rpits','exp'];
 function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x=>x&&x.id&&s.add(x.id)));Object.keys(t.routes||{}).forEach(id=>s.add(id));return s}
 // One route plan from two people: each piece (its name, the order of its cities, each city) from whoever changed it last.
 // A city one of them took out stays out unless the other changed it later. Pieces never stamped follow the copy saved last.
@@ -74,6 +80,7 @@ function syncMerge(o){if(!o||o.v!==2||!Array.isArray(o.items))return false;
       if(!m){const twin=!x.u&&syncSig(k,x)&&sigs.get(syncSig(k,x));if(twin){if(newer){const ph=twin.photos;Object.assign(twin,x);if(ph)twin.photos=[...new Set([...ph,...(x.photos||[])])]}else twin.id=x.id;sigs.delete(syncSig(k,x));continue}mine.push(x);continue}
       const win=winsU(x,m,newer);
       if(k==='items'){if(win){const ph=[...new Set([...(m.photos||[]),...(x.photos||[])])];Object.assign(m,x,{photos:ph})}}
+      else if(k==='exp')expMerge(m,x,win);
       else if(k==='todos'){const d=win?{...m.done,...x.done}:{...x.done,...m.done};if(win)Object.assign(m,x);m.done=d}
       else if(win)Object.assign(m,x)}
     T[k]=mine.filter(x=>!dead(x.id))}
@@ -107,7 +114,7 @@ const RT={ws:null,ref:0,hb:null,joined:false,back:1000,topic:'realtime:trip-'+SY
   send(topic,event,payload){const ws=RT.ws;if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++RT.ref)}))},
   nudge(){RT.send(RT.topic,'broadcast',{type:'broadcast',event:'changed',payload:{at:Date.now()}})}};
 // someone else's change arrives while you type (a route plan's name, a city search): the page redraws once you leave the field
-function syncRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest&&a.closest('#itin,#side,#ecard')){
+function syncRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest&&a.closest('#itin,#side,#ecard,#split')){
     if(!SYNC.later){SYNC.later=1;a.addEventListener('blur',()=>{SYNC.later=0;setTimeout(render,0)},{once:true})}return}render()}
 const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
   async start(){if(!SYNC_CFG.url||!SYNC_CFG.key)return;SYNC.on=true;SYNC.prev=syncIds(T);
