@@ -516,3 +516,23 @@ everything pending".
   shows in its city under "No position yet", and its Maps button searches by name and city. 25 with neither stay out.
 - Explore: each city's Best page opens with "Only here", the places from our own list that the research checked, the most
   one-of-a-kind first (closed ones last), and an Only here tab lists them all. Before, they sat deep in Places unseen.
+
+## Production pass (26 Dec)
+
+**Asked.** "Polish the app substantially. This was a demo. Turn it into a website that can go to production. It should excel at
+UI/UX/design language choices." Then: "Fix ui and ux make it look pretty".
+
+**Built.** Same layout and graphic language, cleaned up everywhere:
+- Look: Inter is served from the site (it was never loaded, so every device showed its own font), warmer greys, softer layered
+  shadows, one focus ring and one selection ring (`--focus`, `--sel`), a softer sea on the map. City names in the route bar are
+  measured and shorten to the city's code instead of being cut. Hotel and station signs on the map no longer cover each other.
+- Dialogs: every browser prompt and confirm is now the app's own dialog, a bottom sheet on the phone (`ui.js`).
+- First visit asks "Who are you?"; before, every new phone acted as Angy.
+- **Start over could wipe the shared trip**: it put the example trip in place and synced that, marking everyone's real items as
+  deleted. It is now "Reload the shared trip" and only takes the server's copy.
+- An offline line says when changes are waiting. A photo that fails is retried, then shows a quiet tile. A part that fails draws a
+  note in its place and the rest keeps working. The page shows its outline while it loads, and a Reload button if it cannot.
+- Keyboard: a skip link, Tab reaches every control, Escape closes one thing at a time, Ctrl/Cmd+K opens the search.
+- A link's title that is a web address is no longer sent to the map search services as a hotel name.
+- Share picture (`og.png`), `404.html`, a fuller manifest, the font in the offline cache.
+- Tests: `t3.js` and `wk.js` followed screens that no longer exist; both follow the current ones.

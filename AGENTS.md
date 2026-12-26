@@ -34,6 +34,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/shell.html` | Page skeleton |
 | `src/app/app.css` | All styles (PC + phone; phone rules under `@media (max-width:760px)`) |
 | `src/app/core.js` | Data model, seed trip, `load`/`save`, `change()` (undoable edit + sync), costs (`eachCost`, `inPlan`, `isChosen`), days (`cityStarts`, `cityOnDay`, `dayOfItem`, `placeOnDay`), `mergeTickets()` |
+| `src/app/ui.js` | Shared parts: dialogs (`ask`, `sure`, `copyBox`), "Who are you?" on a first visit (`askWho`, kept in `trip-planner-me`), the offline line (`netBar`), photo retries (`imgRetry`), a part that fails draws a note instead of taking the page down (`part`), keyboard access to `data-act` elements (`keyWatch`), focus in and out of the modal |
 | `src/app/main.js` | Startup, `render()`, tabs, phone layout, loads `data/*.json` |
 | `src/app/map.js`, `mapstyle.js`, `anim.js` | Trip map: land, rail lines, flight/train routes, tags with tails, moving vehicles |
 | `src/app/city.js` | Street map of a city (OpenStreetMap), walks, rides between stops |
@@ -49,6 +50,8 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/icons.js` | Line icons (`ic(name,size,stroke)`) |
 | `data/` | `ap.json` airports, `rail.json` rail tracks (OSM), `explore.json`, `guide.json`, `metro.json` (map's metro lines), `transit.json` (each line's stations in order, with fares and hours) |
 | `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py`, `metro.py` (map's metro lines), `transit.py` (each line's stations in order, for metro hops; hours in `metro_hours.json`, fares in `metro_fares.json`) |
+| `fonts/` | Inter (variable, self-hosted, with its licence) |
+| `404.html`, `og.png` | The page for a wrong address; the picture shown when the link is shared (no trip data in it) |
 | `docs/design/` | The design canvases (HTML boards). See its README |
 
 ## Data model (`T`, the trip)
@@ -103,4 +106,5 @@ Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeO
 2. Guide: 63 places still have no photo and 282 no checked price (most food, bars and shops; several China prices
    depend on the date). Add lines to `tools/guide/prices.txt` and `tools/guide/closed.txt`, then
    `python3 tools/guide_extras.py` and `python3 build.py`. The Mount Fuji trail fee is the 2026 figure.
-3. Audit and polish the whole site.
+3. Access: anyone who has the page's address can read and change the shared trip (public key, open row policy). Closing it needs
+   sign-in or a secret in the link, which is the owner's decision. `robots: noindex` only keeps it out of search engines.

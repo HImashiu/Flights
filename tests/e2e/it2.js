@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];const O='out/gd/';
+const {chromium}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];const O='out/gd/';
 const m=await b.newPage({viewport:{width:1280,height:720}});m.on('pageerror',e=>errs.push(e.message));await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
 await m.evaluate(()=>{UI.open=false;ACT.itin()});await m.waitForTimeout(800);await m.click('[data-act=scope][data-s=week]');await m.waitForTimeout(500);
 const id=await m.evaluate(()=>{const i=T.items.find(i=>i.title.includes('Great Wall'));UI.day=dayOfItem(i)||UI.day;render();return i.id});await m.waitForTimeout(500);

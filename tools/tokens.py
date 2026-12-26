@@ -8,10 +8,10 @@ CSS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'app
 
 ROOT = """/* ---------- design tokens: the only values new styles may use (DESIGN.md) ---------- */
 :root{
-  /* text */
-  --ink:#111827;--ink-2:#374151;--ink-3:#4b5563;--muted:#6b7280;--faint:#9ca3af;
+  /* text: warm greys, so type, paper and the map's land belong together */
+  --ink:#1b1a19;--ink-2:#3b3936;--ink-3:#54514d;--muted:#6c6863;--faint:#a19d97;
   /* surfaces and lines */
-  --bg:#fff;--bg-subtle:#f7f8fa;--bg-muted:#f3f4f6;--line-soft:#eceef1;--line:#e5e7eb;--line-strong:#d1d5db;
+  --bg:#fff;--bg-subtle:#faf9f7;--bg-muted:#f4f2ef;--line-soft:#eeece8;--line:#e4e1dc;--line-strong:#d0ccc5;
   /* accent (the trip orange) and states */
   --accent:#E8590C;--accent-ink:#C2410C;--accent-soft:#FFF7ED;--accent-tint:#FFEDD5;
   --link:#1D4ED8;--ok:#16A34A;--ok-ink:#15803D;--ok-soft:#DCFCE7;--warn-ink:#92400E;--warn-soft:#FEF3C7;--bad:#DC2626;--bad-ink:#B91C1C;--bad-soft:#FEE2E2;
@@ -23,7 +23,11 @@ ROOT = """/* ---------- design tokens: the only values new styles may use (DESIG
   /* corners */
   --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-pill:999px;
   /* elevation: resting card, floating control, popover / sheet */
-  --sh-1:0 1px 3px rgba(16,24,40,.1);--sh-2:0 2px 10px rgba(16,24,40,.14);--sh-3:0 8px 28px rgba(16,24,40,.18);
+  --sh-1:0 1px 2px rgba(27,26,25,.05),0 1px 3px rgba(27,26,25,.08);--sh-2:0 1px 3px rgba(27,26,25,.08),0 4px 14px rgba(27,26,25,.1);--sh-3:0 2px 6px rgba(27,26,25,.06),0 16px 40px rgba(27,26,25,.16);
+  /* keyboard focus, the field or thing you are on, and the dimmed page behind a sheet */
+  --focus:2px solid var(--accent-ink);--sel:2px solid var(--ink);--scrim:rgba(27,26,25,.42);
+  /* drawn once, used by every list field and every photo that has not come */
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%236c6863' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5.5L7 9l3.5-3.5'/%3E%3C/svg%3E");--blank:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");
   /* motion */
   --ease:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.3,1.4,.5,1);--dur-1:120ms;--dur-2:200ms;--dur-3:320ms;--dur-4:560ms;--dur-loop:1.4s;
 }
@@ -31,6 +35,9 @@ ROOT = """/* ---------- design tokens: the only values new styles may use (DESIG
 
 # colour -> token; near-identical greys fold into the nearest step
 COLORS = {
+    '#1b1a19': 'ink', '#3b3936': 'ink-2', '#54514d': 'ink-3', '#6c6863': 'muted', '#a19d97': 'faint',
+    '#faf9f7': 'bg-subtle', '#f4f2ef': 'bg-muted', '#eeece8': 'line-soft', '#e4e1dc': 'line', '#d0ccc5': 'line-strong',
+    # the cool greys used before Dec 2026 fold into the same steps
     '#111827': 'ink', '#1f2937': 'ink', '#111': 'ink',
     '#374151': 'ink-2', '#4b5563': 'ink-3', '#6b7280': 'muted', '#9ca3af': 'faint',
     '#fff': 'bg', '#ffffff': 'bg',
@@ -76,6 +83,9 @@ def run():
     s = open(CSS, encoding='utf-8').read()
     s = re.sub(r'/\* -+ design tokens.*?\n}\n', '', s, flags=re.S)
     n0 = len(s)
+    # a font's own description cannot use variables: set it aside while the values fold
+    faces = re.findall(r'@font-face\{[^}]*\}', s)
+    for i, f in enumerate(faces): s = s.replace(f, f'@@FACE{i}@@')
     # colours: only plain hex values in declarations, never inside url() or the token block
     def col(m):
         tok = COLORS.get(m.group(0).lower())
@@ -88,6 +98,7 @@ def run():
     s = re.sub(r'font-weight:(400|500|600|700|800)\b', lambda m: 'font-weight:var(--fw-' + {'400': 'regular', '500': 'medium', '600': 'semibold', '700': 'bold', '800': 'heavy'}[m.group(1)] + ')', s)
     s = re.sub(r'border-radius:([0-9.]+)px(?=[;}!])', radius, s)
     s = re.sub(r'box-shadow:([^;}!]+)', shadow, s)
+    for i, f in enumerate(faces): s = s.replace(f'@@FACE{i}@@', f)
     s = ROOT + s
     open(CSS, 'w', encoding='utf-8').write(s)
     print('app.css', n0, '->', len(s), 'bytes')

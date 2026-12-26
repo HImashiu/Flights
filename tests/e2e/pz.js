@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];const c=await b.newContext({...devices['Pixel 7']});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
+const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];const c=await b.newContext({...devices['Pixel 7']});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
 await m.route(/wikipedia|wikimedia/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
 await m.evaluate(()=>{T.cities.splice(2,0,{id:'open-x',name:'Open days',open:true,color:'#D1D5DB',nights:3,travel:true,country:'',lat:null,lon:null});UI.scope='week';UI.win=[1,7];UI.day=1;render()});await m.waitForTimeout(500);
 const info=()=>m.evaluate(()=>{const b=$('#ibody');const w=b.querySelector('.wb');const e=b.querySelector('.wempty');return {hz:UI.hz||1,sl:Math.round(b.scrollLeft),ax:b.querySelector('.axis').style.width,wb:w&&w.style.width,emptyX:e&&Math.round(e.getBoundingClientRect().left)}});

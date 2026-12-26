@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];
 for(const [nm,opt] of [['ph',{...devices['Pixel 7']}],['pc',{viewport:{width:1440,height:900}}]]){
 const c=await b.newContext(opt);const m=await c.newPage();m.on('pageerror',e=>errs.push(nm+': '+e.message));
 await m.route(/wikipedia|wikimedia/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);

@@ -124,6 +124,6 @@ function openDriver(id){const i=T.items.find(x=>x.id===id);if(!i)return;const c=
 Object.assign(ACT,{
   oyw:t=>{const p=GD&&GD.P[t.dataset.g],d=+t.dataset.d;if(!p)return;const c=cityOnDay(d);const it=gItem(p,{city:c?c.id:null});change(()=>{T.items.push(it);placeOnDay(it,d)},{text:'added '+p.n+' on the way, day '+d,ref:it.id});toast(p.n+' · '+fmtDay(d)+(it.t?' · '+it.t:''),true)},
   icssave:()=>icsSave(),icsplan:()=>icsSave(icsPlan),
-  setmymax:()=>{const v=prompt('Your own limit for the whole trip (COP). Only this phone knows it.',fmtN(myMax()||T.budget));if(v==null)return;const n=parseAmt(v);if(typeof n==='number'&&n>=0){localStorage.setItem('mymax-'+ME,n);render()}},
+  setmymax:async()=>{const v=await ask({title:'Your own limit',text:'For the whole trip. Only this device knows it.',label:'You',money:1,value:fmtN(myMax()||T.budget)});if(v==null)return;const n=parseAmt(v);if(typeof n==='number'&&n>=0){localStorage.setItem('mymax-'+ME,n);render()}},
   skipme:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const who=sharers(i).filter(w=>w!==ME);if(!who.length)return;change(()=>{i.who=who},{text:'sits out '+i.title,ref:i.id});toast(pname(ME)+' sits out '+i.title,true)},
   driver:t=>openDriver(t.dataset.id)});

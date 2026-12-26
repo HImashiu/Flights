@@ -64,8 +64,8 @@ function initMap(){
     if(!MAP.drag)return;const W=mW();const dx=e.clientX-MAP.drag.x,dy=e.clientY-MAP.drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
     MAP.cx=MAP.drag.cx-dx/W;MAP.cy=MAP.drag.cy-dy/W;clampCam();placeTerrain();MAP.ov.style.transform=`translate(${dx}px,${((MAP.drag.cy-MAP.cy)*W).toFixed(1)}px)`;drawEdges()});
   const end=e=>{if(MAP.pen){const pts=MAP.pen,kind=MAP.penKind||'pen';MAP.pen=null;const r4=p=>[+p[0].toFixed(4),+p[1].toFixed(4)];
-      if(kind==='area'){const a=pts[0],b=pts[pts.length-1];const r=km({lon:a[0],lat:a[1]},{lon:b[0],lat:b[1]});if(r<.05){drawMap();return}const label=prompt('Name this area',r<15?'Stay around here':'Explore here');if(label===null){drawMap();return}
-        change(()=>T.drawings.push({id:uid(),by:ME,kind:'area',c:r4(a),r:+r.toFixed(3),label,pts:[r4(a)]}),{text:'marked an area: '+label});return}
+      if(kind==='area'){const a=pts[0],b=pts[pts.length-1];const r=km({lon:a[0],lat:a[1]},{lon:b[0],lat:b[1]});if(r<.05){drawMap();return}ask({title:'Name this area',label:'Name',value:r<15?'Stay around here':'Explore here',ok:'Add'}).then(label=>{if(!label){drawMap();return}
+        change(()=>T.drawings.push({id:uid(),by:ME,kind:'area',c:r4(a),r:+r.toFixed(3),label,pts:[r4(a)]}),{text:'marked an area: '+label})});return}
       if(pts.length>2)change(()=>T.drawings.push({id:uid(),by:ME,kind,pts:(kind==='route'?pts.filter((p,k)=>k%3===0||k===pts.length-1):pts).map(r4)}),{text:kind==='route'?'drew a route':'drew on the map'});return}
     PT.delete(e.pointerId);
     if(PINCH){if(PT.size<2){PINCH=null;const rest=[...PT.values()][0];if(rest)MAP.drag={x:rest.x,y:rest.y,cx:MAP.cx,cy:MAP.cy};drawMap()}return}
@@ -346,6 +346,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv||inW(k)?0:++n)}
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
+    // the other hotels' signs are drawn after the rides: keep their spots, so no sign lands on a ride's badge
+    if(LAYERS.places&&MAP.z>=7)for(const i of T.items)if(i.kind==='stay'&&!dayIds.has(i.id)&&stayHasPlace(i)){const [x,y]=scr(i.lon,i.lat);if(on(x,y))placed.push([x-16,y-16,x+16,y+16])}
     // stops that would sit on top of each other share one pin: it lists their numbers, and a click zooms in until they part
     const CL=[];ds.forEach((i,k)=>{if(i.hm||i.mv||inW(k))return;const [x,y]=P[k],c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<26*PZ);if(c){c.k.push(k);c.x=(c.x*(c.k.length-1)+x)/c.k.length;c.y=(c.y*(c.k.length-1)+y)/c.k.length}else CL.push({x,y,k:[k]})});
     const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
@@ -387,14 +389,16 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         if(inW(k)){const d=pathD(HOP[k-1]);rs+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${WALKR}" stroke-width="7" stroke-opacity=".85" ${RC}/>`;continue}
         rs+=HW[k-1]?dots(pathD(HOP[k-1]),WALKC):band(pathD(HOP[k-1]),dc.color)}
       // the stations where you get on and off: a white disc ringed in the line's colour, with the station's name beside it
-      for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
+      const stSaid=[];for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
         rs+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;placed.push([x-8,y-8,x+8,y+8]);
+        // changing lines: both platforms carry the same name, said once
+        if(stSaid.some(q=>q[0]===s.n&&Math.hypot(q[1]-x,q[2]-y)<120))continue;
         const n=String(s.n||'').replace(/\s*(Station|駅|站)$/i,''),w=n.length*6.4+20;if(!n||!on(x,y))continue;
         // the stop itself already says "Akihabara": the station beside it needs no second label
         if(ds.some((i,k)=>i.title.toLowerCase().includes(n.toLowerCase())&&Math.hypot(P[k][0]-x,P[k][1]-y)<90))continue;
         // beside the ring where there is room (right, left, below, above): the ride's own line usually runs through one side
         const opts=[[x+11,y,[x+11,y-10,x+11+w,y+10],'r'],[x-11,y,[x-11-w,y-10,x-11,y+10],'l'],[x,y+20,[x-w/2,y+10,x+w/2,y+30],'b'],[x,y-20,[x-w/2,y-30,x+w/2,y-10],'t']],o=opts.find(o=>free(o[2])&&o[2][0]>0&&o[2][2]<W);
-        if(!o)continue;placed.push(o[2]);html+=`<span class="rstn ${o[3]}" style="left:${o[0]}px;top:${o[1]}px">${esc(n)}</span>`}
+        if(!o)continue;placed.push(o[2]);stSaid.push([s.n,x,y]);html+=`<span class="rstn ${o[3]}" style="left:${o[0]}px;top:${o[1]}px">${esc(n)}</span>`}
       // each ride carries its line's badge (its letter or number in the line's colour, as on the platform signs) and its minutes;
       // each walk long enough to matter carries its minutes. Set on the route where it has room, or just beside a short leg
       const ink=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#fff';const n=parseInt(m[1],16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255>.62?'#1E1E24':'#fff'};
@@ -428,7 +432,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${KIND.stay.fg}" data-item="${i.stay.id}">${stayNameLink(i.stay,nm)}<small>${esc(hmWhen(ds,i.stay.id))}</small></span>`}return}
       // a landmark inside a walk: its name only, small, beside its point
       if(inW(k)){const w=Math.min(150,i.title.length*5.9+16),R=[x+9,y-10,x+9+w,y+10],L=[x-9-w,y-10,x-9,y+10],side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
-        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?-12:12)}px;top:${y}px;max-width:${w}px" data-item="${i.id}">${esc(i.title)}${i.view?' <em>· por fuera</em>':''}</span>`}return}
+        if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl wkl ${side}" style="left:${x+(side==='r'?-12:12)}px;top:${y}px;max-width:${w}px" data-item="${i.id}">${esc(i.title)}${i.view?' <em>· from outside</em>':''}</span>`}return}
       const wk=walkOf(i),ttl=wk?wk.title:i.title,sub=[(i.fixed?'⏱ ':'')+(wk?wk.t||i.t||'':i.t||''),wk?i.title:'',tagTxt(i).toLowerCase()].filter(Boolean).join(' · '),w=Math.min(190,Math.max(ttl.length,sub.length)*6.3+20),lh=sub?34:24,cy=y-17*PZ;
       const R=[x+16,cy-lh/2,x+16+w,cy+lh/2],L=[x-16-w,cy-lh/2,x-16,cy+lh/2];const side=free(R)&&R[2]<W?'r':free(L)&&L[0]>0?'l':'';
       if(side){placed.push(side==='r'?R:L);html+=`<span class="ilbl${wk?' wkh':''} ${side}" style="left:${x+(side==='r'?-4:4)}px;top:${cy}px;max-width:${w}px" data-item="${wk?wk.id:i.id}"><b>${wk?ic('walk',11,2.6)+' ':''}${esc(ttl)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}})}
@@ -438,8 +442,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     const [x,y]=scr(i.lon,i.lat);if(!on(x,y))continue;dayIds.add(i.id);const K=KIND.stay,lab=MAP.z>=11||(dc&&i.city===dc.id&&MAP.z>=9);
     placed.push([x-16,y-16,x+16,y+16]);html+=`<span class="ipin hotel${lab?' big':''}" style="left:${x}px;top:${y}px;--kc:${K.fg}" data-item="${i.id}" data-hov="${i.id}" data-t="${esc(i.title)}" title="${esc(i.title)}">${ic(K.icon,lab?16:13,2.4)}</span>`;
     if(!lab)continue;const e=eachCost(i),nm=(i.kind==='stay'?stayShort(i.stay||i):String(i.title).split(' · ★')[0].split(' | ')[0]),sub=[i.grp?'Option '+i.alt+(isChosen(i)?' · chosen':''):'',e?fmtN(e)+' each':''].filter(Boolean).join(' · '),w=Math.min(190,Math.max(nm.length,sub.length)*6.3+20),lh=sub?34:24;
-    const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2],side=R[2]<W||L[0]<0?'r':'l';placed.push(side==='r'?R:L);
-    html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}">${stayNameLink(i,nm)}${sub?`<small>${esc(sub)}</small>`:''}</span>`}}
+    const R=[x+20,y-lh/2,x+20+w,y+lh/2],L=[x-20-w,y-lh/2,x-20,y+lh/2],spot=[0,-24,24,-48,48].flatMap(dy=>[['r',dy,R],['l',dy,L]]).find(([sd,dy,r])=>free([r[0],r[1]+dy,r[2],r[3]+dy])&&(sd==='r'?r[2]<W:r[0]>0));
+    // hotels side by side: the name takes the free side, or a line up or down; with no room at all the sign stands alone
+    if(!spot)continue;const [side,dy,r0]=spot;placed.push([r0[0],r0[1]+dy,r0[2],r0[3]+dy]);
+    html+=`<span class="ilbl pl ${side}" style="left:${x}px;top:${y+dy}px;max-width:${w}px;--kc:${K.fg}" data-item="${i.id}">${stayNameLink(i,nm)}${sub?`<small>${esc(sub)}</small>`:''}</span>`}}
   // places with coordinates, zoomed in, where there is room
   // places with a photo show the photo itself, at every zoom; in the Photos tab they all show
   if(LAYERS.photos&&!exOn()){const grp=[],mt=MAP.el.getBoundingClientRect().top;const mh=MAP.el.clientHeight;// the room a photo can grow into: between the tool column on the left and the sheet or panel on the right
@@ -449,7 +455,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     for(const i of T.items){if(dayIds.has(i.id)||i.lat==null||!(i.photos&&i.photos.length)||['train','flight','ride'].includes(i.kind))continue;if(!(UI.cat==='Photos'||catOn(i.kind)))continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
       const [x,y]=scr(i.lon,i.lat);if(!on(x,y,0))continue;dayIds.add(i.id);const g=grp.find(g=>Math.hypot(g.x-x,g.y-y)<44/MS);if(g)g.its.push(i);else grp.push({x,y,its:[i]})}
     if(quiet&&MAP.z<14.5)grp.length=0;
-    for(const g of grp){const {x,its}=g;let y=g.y,r=[x-28,y-66,x+28,y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-28,y-66,x+28,y]}if(!free(r))continue;placed.push(r);html+=quiet?photoPin(its,x,y).replace('class="phm','class="phm dim'):photoPin(its,x,y)}}
+    for(const g of grp){const {x,its}=g;let y=g.y,r=[x-32,y-70,x+(its.length>1?42:30),y];if(its.length>1)while(!free(r)&&g.y-y<64){y-=8;r=[x-32,y-70,x+42,y]}if(!free(r))continue;placed.push(r);html+=quiet?photoPin(its,x,y).replace('class="phm','class="phm dim'):photoPin(its,x,y)}}
   if(LAYERS.places&&MAP.z>5.6)for(const i of T.items){if(dayIds.has(i.id))continue;if(i.lat==null||!catOn(i.kind)||i.kind==='stay'&&!isChosen(i)&&!LAYERS.options)continue;if(i.grp&&!isChosen(i)&&!LAYERS.options)continue;
     // a place's tier shows on its pin: Must ringed, Maybe faint, Skip not drawn
     const tr=typeof isPlaceItem==='function'&&isPlaceItem(i)?tierOf(i):'';if(tr==='skip')continue;
@@ -569,7 +575,7 @@ function routeOn(G,a,b,snap=600){const {nodes,adj}=G,n=nodes.length;if(!n)return
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
   if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
   p.setAttribute('stroke',MAP.penKind==='route'?'#2563EB':'#7C3AED');p.setAttribute('d',pathD(pts))}
-function addMapThing(tool,lon,lat){if(tool==='text'){const text=prompt('Text on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,kind:'text',text,lon,lat}),{text:'wrote on the map: '+text});return}if(tool==='note'){const text=prompt('Note on the map');if(!text)return;change(()=>T.notes.push({id:uid(),by:ME,text,lon,lat}),{text:'left a note: '+text})}
+function addMapThing(tool,lon,lat){if(tool==='text'||tool==='note'){const n=tool==='note';ask({title:n?'Leave a note here':'Write on the map',label:n?'Note':'Text',long:n,ok:'Add'}).then(text=>{if(text)change(()=>T.notes.push({id:uid(),by:ME,...(n?{}:{kind:'text'}),text,lon,lat}),{text:(n?'left a note: ':'wrote on the map: ')+text})});return}
   else{const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km({lat,lon},a)-km({lat,lon},b))[0];const it={id:uid(),kind:'place',title:'New place',city:near?near.id:null,dOff:null,lat,lon,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
     change(()=>T.items.push(it),{text:'dropped a pin'});MAP.tool='sel';renderTools();openEditor(it.id)}}
 

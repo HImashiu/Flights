@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];const c=await b.newContext({...devices['Pixel 7']});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
+const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];const c=await b.newContext({...devices['Pixel 7']});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
 await m.route(/wikipedia|wikimedia/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
 await m.click('#mtabs [data-tab=plan]');await m.waitForTimeout(400);await m.evaluate(()=>{UI.day=3;UI.scope='week';UI.win=[3,5];render()});await m.waitForTimeout(500);
 const w=m.locator('#itin .wb[data-drag]').first();const id=await w.getAttribute('data-item');const bf=await m.evaluate(id=>{const i=T.items.find(x=>x.id===id);return dayOfItem(i)+' '+i.t},id);

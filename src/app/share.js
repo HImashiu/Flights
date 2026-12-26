@@ -22,11 +22,11 @@ function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is no
 async function readShareHash(){const m=location.hash.match(/#trip=([^&]+)/);if(!m)return;
   try{const o=await unpack(m[1]);history.replaceState(null,'',location.pathname+location.search);
     const fresh=!localStorage.getItem(LS);if(fresh){T=o;stampReset();save();render();setTimeout(mergeTickets,0);fitTrip();toast('Opened the shared trip')}
-    else if(confirm('Someone shared their copy of the trip. Merge it into yours? (Cancel keeps yours unchanged.)'))mergeTrip(o)}
+    else if(await sure({title:'Merge the shared copy?',text:'This link holds someone’s copy of the trip. Merging keeps both: where the two differ, the later edit wins.',ok:'Merge',no:'Keep mine'}))mergeTrip(o)}
   catch(e){toast('That trip link is broken or cut short')}}
 Object.assign(ACT,{
   sharelink:async()=>{const s=await pack(lean(T));const url=location.origin+location.pathname+'#trip='+s;
-    try{await navigator.clipboard.writeText(url);toast('Link copied · '+Math.round(url.length/1024)+' KB · photos you uploaded go only in the file')}catch(e){prompt('Copy this link',url)}},
+    try{await navigator.clipboard.writeText(url);toast('Link copied · '+Math.round(url.length/1024)+' KB · photos you uploaded go only in the file')}catch(e){copyBox('Copy this link',url)}},
   export:()=>{const b=new Blob([JSON.stringify(T)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
     a.download=(T.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved the trip file')}});
 // ---------- live sync between phones (Supabase, one row holds the whole trip) ----------
@@ -121,6 +121,11 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
       if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
       SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(!SYNC.busy&&!T.seed&&newerHere(j[0].data))SYNC.push();if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
     catch(e){SYNC.ok=false;return false}},
+  // the shared copy as it is on the server, in place of this device's own; nothing is sent. Photos uploaded here stay (they are only here)
+  async fresh(){try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});if(!r.ok)return false;const j=await r.json(),o=j[0]&&j[0].data;
+      if(!o||o.v!==2||!Array.isArray(o.items))return false;clearTimeout(SYNC.timer);const up=new Map(T.items.map(i=>[i.id,(i.photos||[]).filter(p=>/^data:/.test(p))]));
+      T=o;T.items.forEach(i=>{const p=up.get(i.id);if(p&&p.length)i.photos=[...new Set([...(i.photos||[]),...p])]});SYNC.stamp=j[0].updated_at;SYNC.prev=syncIds(T);SYNC.ok=true;UNDO.length=0;stampReset();
+      try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}return true}catch(e){return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
   readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},

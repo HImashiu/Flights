@@ -46,7 +46,7 @@ function planModal(){const p=T.plans&&T.plans[UI.plId];if(!p){UI.modal=null;retu
 
 function planRender(){if(UI.modal==='plan')renderModal()}
 Object.assign(ACT,{
-  plnew:()=>{const c=planCityFor();if(!c){toast('Add a city first',true);return}const v=prompt('Name the day plan','A day in '+c.name.split(' · ')[0]);if(!v||!v.trim())return;const id=uid();
+  plnew:async()=>{const c=planCityFor();if(!c){toast('Add a city first',true);return}const v=await ask({title:'New day plan',label:'Name',value:'A day in '+c.name.split(' · ')[0],ok:'Create'});if(!v)return;const id=uid();
     change(()=>{T.plans=Object.assign({},T.plans||{});T.plans[id]={n:v.trim(),c:c.id}},{text:'made the day plan '+v.trim()});UI.plId=id;openModal('plan')},
   plopen:t=>{UI.plId=t.dataset.id;openModal('plan')},
   pladd:t=>{const i=T.items.find(x=>x.id===t.dataset.id),id=UI.plId;if(!i||!id)return;const st=planStops(id),d=planDay(id);

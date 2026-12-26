@@ -1,7 +1,7 @@
 // ---------- UI state (per device, not shared) ----------
 const UI={view:'map',cat:'All',sheet:innerWidth>820,panel:null,arg:null,open:false,scope:'week',win:[1,innerWidth>820?7:5],day:3,mins:false,sv:'T',fold:{'c:sh':1,'d:3':1},
   hover:null,menu:false,layers:false,draw:false,qaDay:null,tab:'plan',edit:null,cityView:null,pv:'All'};
-function toast(msg,undoable){const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
+function toast(msg,undoable){const L=$('#live');if(L)L.textContent=msg;const t=$('#toast'),open=!t.classList.contains('hide')&&!t.classList.contains('out');t.innerHTML='<span>'+esc(msg)+'</span>'+(undoable?'<button data-act="undo">Undo</button>':'');t.classList.remove('hide','out');t.classList.toggle('swap',open);clearTimeout(t._h);
   // it leaves the way it came: up and out, then hidden
   t._h=setTimeout(()=>{if(RM.matches){t.classList.add('hide');return}t.classList.remove('swap');t.classList.add('out');t._h=setTimeout(()=>t.classList.add('hide'),220)},4200)}
 const av=(id,s=28,extra='')=>{const i=T.people.findIndex(p=>p.id===id);const p=T.people[i]||{name:id};const [bg,fg]=PCOL[(i<0?0:i)%PCOL.length];
@@ -13,19 +13,19 @@ const when=ts=>{const d=(Date.now()-ts)/1000;if(d<90)return 'now';if(d<3600)retu
 
 function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=1;return}if(typeof MAP!=='undefined')MAP.obsT=0;
   document.title=T.name+' · trip planner';
-  renderHeader();renderNav();renderTools();
+  part('header','',renderHeader);part('nav','',renderNav);part('tools','',renderTools);
   // redrawing the side pane keeps where it was scrolled to, as long as it shows the same thing (opening a row, a price)
   const sk=UI.panel?'p:'+UI.panel+':'+(UI.arg||''):UI.sheet?'s:'+UI.sv:'',sEl=sk===render.sk&&$('#side').querySelector('#sbody,.pbody'),sTop=sEl?sEl.scrollTop:0;
-  $('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'');
+  part('side','#side',()=>{$('#side').innerHTML=UI.panel?renderPanel():(UI.sheet?renderSheet():'')});
   if(sTop){const n=$('#side').querySelector('#sbody,.pbody');if(n)n.scrollTop=sTop}render.sk=sk;
   $('#side').className=UI.panel?'side':(UI.sheet?'side sheet':'hide');
   document.body.classList.toggle('mopen',innerWidth<=820&&!!UI.menu);document.body.classList.toggle('ttalk',innerWidth<=820&&UI.tab==='talk'&&UI.panel==='talk');document.body.classList.toggle('pfull',innerWidth<=820&&['flight','train','place','stay','voice'].includes(UI.panel));
   $('#rail').classList.toggle('hide',!!(UI.panel||UI.sheet));document.body.classList.toggle('panel-on',!!UI.panel);document.body.classList.toggle('side-on',!!(UI.panel||UI.sheet));
-  if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`<span>${ic('chevl',14,2.6)}</span><span class="rl">${ic('sheet',16)}<b>Trip sheet</b><small>${fmtN(tripEach().total)} each</small></span>`;
-  renderItin();renderPhotos();renderToday();renderExplore();if(typeof hereMark==='function')hereMark();
+  if(!UI.panel&&!UI.sheet)$('#rail').innerHTML=`${ic('sheet',18,2)}<span class="rl">Trip sheet<b>${fmtN(tripEach().total)}</b></span>`;
+  part('itin','#itin',renderItin);part('photos','#pview',renderPhotos);part('today','#today',renderToday);part('explore','#xview',renderExplore);if(typeof hereMark==='function')hereMark();
   $('#pview').classList.toggle('hide',UI.view!=='photos');
-  if(UI.cityView)renderCity();else{$('#city').classList.add('hide')}
-  drawMapLazy();if(UI.edit)renderEditor();
+  if(UI.cityView)part('city','#city',renderCity);else{$('#city').classList.add('hide')}
+  drawMapLazy();if(UI.edit)part('editor','#ecard',renderEditor);
   $$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
 }
 function renderHeader(){const n=tripDays();
@@ -46,7 +46,7 @@ function tripSpan(n){const w={weekday:'short',day:'numeric'},m={month:'short'},y
 // the category row lives in the map style menu, so the map keeps the height it used to take
 function renderNav(){const e=$('#cats');if(e)e.innerHTML=navHTML()}
 function navHTML(){const cnt=c=>c==='All'?T.items.length:c==='Photos'?T.items.reduce((s,i)=>s+(i.photos?i.photos.length:0),0):T.items.filter(i=>KIND[i.kind]&&KIND[i.kind].cat===c).length;
-  return CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}<em>${cnt(c)}</em></span>${c}</button>`).join('');
+  return CATS.map(([c,icn])=>`<button class="cat ${UI.cat===c&&!UI.ex?'on':''}" data-cat="${c}"><span class="ci">${ic(icn,22,1.6)}</span><span>${c}</span><em>${fmtN(cnt(c))}</em></button>`).join('');
 }
 const DRAW=['pen','route','area','text','note'];
 const TOOLS=[['sel','sel','Select and move the map'],['pin','pin','Drop a place'],['route','route','Draw a route'],['area','area','Mark an area: drag from the middle out'],['pen','pen','Draw on the map'],['text','text','Write on the map'],['note','note','Leave a note'],['cam','cam','Add photos']];
@@ -71,11 +71,11 @@ function renderTools(){const tb=([k,icn,t])=>`<button class="tb ${MAP.tool===k?'
 function openCard(kind,id,x,y){const c=$('#ccard');let h='';
   if(kind==='city'){const ct=cityById(id),s=cityStarts()[id],L=legInto(ct),S=stayEach(ct);const its=T.items.filter(i=>i.city===id);
     const sp=its.filter(i=>inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);const tot=(L.v||0)+S.v+sp;
-    h=`<div class="eh" style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:${ct.color}22;color:${ct.color}">${ic('pin',16)}</span><div style="flex:1"><b style="font-size:14px">${esc(ct.name)}</b><div class="k">Day ${s}${ct.nights?'–'+(s+ct.nights):''} · ${fmtDay(s,{day:'numeric',month:'short'})} · ${ct.nights} night${ct.nights===1?'':'s'}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+    h=`<div class="eh" style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:${ct.color}22;color:${ct.color}">${ic('pin',16)}</span><div style="flex:1"><b style="font-size:var(--fs-15)">${esc(ct.name)}</b><div class="k">Day ${s}${ct.nights?'–'+(s+ct.nights):''} · ${fmtDay(s,{day:'numeric',month:'short'})} · ${ct.nights} night${ct.nights===1?'':'s'}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
       <div class="fdl"><span>${ic(L.mode==='flight'?'plane':'train',12)} Getting there</span><b style="margin-left:auto">${L.v!=null?fmtN(L.v):'—'}</b></div><div class="k" style="margin-top:-6px">${esc(L.label||'')}${L.est?' · estimate':''}</div>
       <div class="fdl"><span>${ic('bed',12)} ${ct.nights} night${ct.nights===1?'':'s'}</span><b style="margin-left:auto">${fmtN(S.v)}</b></div>${S.est?'<div class="k" style="margin-top:-6px">typical price · no stay chosen yet</div>':''}
       <div class="fdl"><span>${ic('sight',12)} Things planned</span><b style="margin-left:auto">${fmtN(sp)}</b></div>
-      <div class="fdl" style="border-top:1px solid #f0f1f3;padding-top:6px"><b>Each, in this city</b><b style="margin-left:auto">${fmtN(tot)}</b></div>
+      <div class="fdl" style="border-top:1px solid var(--line-soft);padding-top:6px"><b>Each, in this city</b><b style="margin-left:auto">${fmtN(tot)}</b></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="citymap" data-id="${id}">Open the city</button><button class="sec sm" data-act="panel" data-p="stay" data-arg="${id}">Stays</button><button class="sec sm" data-act="panel" data-p="place" data-arg="${id}">Add a place</button><button class="sec sm" data-act="nights" data-id="${id}">Nights</button></div>`}
   else if(kind==='leg'){const b=cityById(id),a=T.cities[T.cities.indexOf(b)-1],L=legInto(b);const d=cityStarts()[b.id];
     const its=T.items.filter(i=>isMove(i)&&dayOfItem(i)===d&&(!i.grp||true));const grp=(its.find(i=>i.grp)||{}).grp;
@@ -84,12 +84,12 @@ function openCard(kind,id,x,y){const c=$('#ccard');let h='';
     const alts=grp?altsOf(grp):[];const pick=grp?(T.choice[grp]||'A'):null;
     const chips=alts.map(x=>{const gi=groupItems(grp).filter(i=>i.alt===x);const v=altCost(grp,x);const k=gi[0]&&gi[0].kind;return `<button class="lopt ${x===pick?'on':''}" data-act="choose" data-g="${grp}" data-a="${x}" title="${esc(gi.map(i=>i.sub||i.title).join(' + '))}">${x} · ${v?fmtN(v/1000)+'k':esc((KIND[k]||{n:''}).n.toLowerCase())}</button>`}).join('');
     const voters=grp?[...new Set(groupItems(grp).filter(i=>i.alt===pick).flatMap(i=>i.votes||[]))]:[];
-    h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:#FFF7ED;color:#C2410C">${ic(L.mode==='flight'?'plane':'train',16)}</span><div style="flex:1;min-width:0"><b style="font-size:14px">${esc(f&&f.from&&f.to?(STA.get(f.from)||AP.get(f.from)||{name:a.name}).name+' → '+(STA.get(f.to)||AP.get(f.to)||{name:b.name}).name:a.name+' → '+b.name)}</b><div class="k">Day ${d}${t0?' · '+t0+(t1?'–'+t1:''):''} · ${fmtN(dist)} km${L.est?' · estimate':''}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
-      ${chips?`<div class="lopts">${chips}</div>`:`<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:20px">${L.v!=null?fmtN(L.v):'—'}</b><span class="k">each${L.est?' · from the fare tables':''}</span></div>`}
+    h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(L.mode==='flight'?'plane':'train',16)}</span><div style="flex:1;min-width:0"><b style="font-size:var(--fs-15)">${esc(f&&f.from&&f.to?(STA.get(f.from)||AP.get(f.from)||{name:a.name}).name+' → '+(STA.get(f.to)||AP.get(f.to)||{name:b.name}).name:a.name+' → '+b.name)}</b><div class="k">Day ${d}${t0?' · '+t0+(t1?'–'+t1:''):''} · ${fmtN(dist)} km${L.est?' · estimate':''}</div></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+      ${chips?`<div class="lopts">${chips}</div>`:`<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:var(--fs-20)">${L.v!=null?fmtN(L.v):'—'}</b><span class="k">each${L.est?' · from the fare tables':''}</span></div>`}
       <div style="display:flex;align-items:center;gap:6px">${voters.map(v=>av(v,20)).join('')}<span class="k">${grp?voters.length+' of '+nPeople()+' picked '+pick:esc(L.label||'')}</span><button class="lnk" data-act="panel" data-p="${L.mode==='flight'?'flight':'train'}" data-arg="${a.id}>${b.id}" style="margin-left:auto">Open</button></div>`}
   else if(kind==='wp'){try{const p=nearById(id);const near=T.cities.filter(c=>!c.travel).sort((a,b)=>km(p,a)-km(p,b))[0];const st=cityStarts()[near.id];const d=UI.day>=st&&UI.day<=st+near.nights?UI.day:st;
-    const big=p.th?p.th.replace(/\/\d+px-/,'/500px-'):p.big||'';h=`${big?`<img class="wpbig" src="${esc(big)}" alt="" onerror="${p.th?`this.src='${esc(p.th)}'`:'this.remove()'}">`:''}<div style="display:flex;gap:10px;align-items:flex-start">${big?'':`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:15px">${esc(p.t)}</b><div class="k" style="font-size:12.5px;color:#374151">${esc(p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):near.name)}</div>${p.x?`<p class="wpx">${esc(p.x)}</p>`:''}<a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="wpadd" data-wp="${p.id}" data-d="${d}">Add to Day ${d}</button><button class="sec sm" data-act="wpadd" data-wp="${p.id}" data-d="">Save as idea</button></div>`}catch(err){const p=nearById(id)||{t:'This place',id};h=`<div style="display:flex;gap:10px;align-items:center"><b style="flex:1;font-size:15px">${esc(p.t)}</b><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a>`}}
+    const big=p.th?p.th.replace(/\/\d+px-/,'/500px-'):p.big||'';h=`${big?`<img class="wpbig" src="${esc(big)}" alt="" onerror="${p.th?`this.src='${esc(p.th)}'`:'this.remove()'}">`:''}<div style="display:flex;gap:10px;align-items:flex-start">${big?'':`<span class="mi" style="background:${KIND.place.bg};color:${KIND.place.fg}">${ic('sight',16)}</span>`}<div style="flex:1;min-width:0"><b style="font-size:var(--fs-15)">${esc(p.t)}</b><div class="k" style="font-size:var(--fs-13);color:var(--ink-2)">${esc(p.d?p.d.charAt(0).toUpperCase()+p.d.slice(1):near.name)}</div>${p.x?`<p class="wpx">${esc(p.x)}</p>`:''}<a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a></div><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm" data-act="wpadd" data-wp="${p.id}" data-d="${d}">Add to Day ${d}</button><button class="sec sm" data-act="wpadd" data-wp="${p.id}" data-d="">Save as idea</button></div>`}catch(err){const p=nearById(id)||{t:'This place',id};h=`<div style="display:flex;gap:10px;align-items:center"><b style="flex:1;font-size:var(--fs-15)">${esc(p.t)}</b><button class="ib" data-act="closecard" aria-label="Close">${ic('x',14)}</button></div><a class="lnk" href="https://en.wikipedia.org/?curid=${p.id}" target="_blank" rel="noopener">Wikipedia ↗</a>`}}
   c.innerHTML=h;c.classList.remove('hide');const r=$('#map').getBoundingClientRect();
   if(kind==='wp')wpMore(id,x,y);
   // a phone gets a card along the bottom, and the map slides the place up above it
@@ -127,14 +127,14 @@ function onClick(e){{const a=e.target.closest&&e.target.closest('a[href][target=
   if(d.leg&&!d.act){const r=$('#map').getBoundingClientRect();MAP.sel='leg:'+d.leg;drawMap();openCard('leg',d.leg,e.clientX-r.left,e.clientY-r.top);return}
   if(d.city&&!d.act){const r=$('#map').getBoundingClientRect();openCard('city',d.city,e.clientX-r.left,e.clientY-r.top);return}
   if(d.photos){UI.view='photos';UI.pv=d.photos;render();return}
-  if(d.draw){const dr=T.drawings.find(x=>x.id===d.draw);if(dr){const v=prompt('Rename the area (empty to delete)',dr.label||'');if(v===null)return;change(()=>{if(v)dr.label=v;else T.drawings=T.drawings.filter(x=>x!==dr)})}return}
-  if(d.note){const n=T.notes.find(x=>x.id===d.note);if(n){const v=prompt('Edit the note (empty to delete)',n.text);if(v===null)return;change(()=>{if(v)n.text=v;else T.notes=T.notes.filter(x=>x!==n)})}return}
+  if(d.draw){const dr=T.drawings.find(x=>x.id===d.draw);if(dr){ask({title:'Area on the map',label:'Name',value:dr.label||'',remove:'Delete'}).then(v=>{if(v==null)return;const x=T.drawings.find(x=>x.id===dr.id);if(!x)return;change(()=>{if(v)x.label=v;else T.drawings=T.drawings.filter(y=>y!==x)},{text:v?'renamed an area':'deleted an area'});if(!v)toast('Area deleted',true)})}return}
+  if(d.note){const n=T.notes.find(x=>x.id===d.note);if(n){ask({title:n.kind==='text'?'Text on the map':'Note on the map',label:n.kind==='text'?'Text':'Note',value:n.text,long:n.kind!=='text',remove:'Delete'}).then(v=>{if(v==null)return;const x=T.notes.find(x=>x.id===n.id);if(!x)return;change(()=>{if(v)x.text=v;else T.notes=T.notes.filter(y=>y!==x)},{text:v?'edited a note':'deleted a note'});if(!v)toast('Deleted',true)})}return}
   if(d.open&&!d.act){openPanel(d.open);return}
   if(d.item&&!d.act){if(Date.now()-(window.JUSTDRAG||0)<400)return;openEditor(d.item,e);return}
   const A=ACT[d.act];if(A){e.preventDefault();A(t,e)}
 }
 const ACT={
-  undo:()=>undo(),
+  undo:()=>undo(),redraw:()=>render(),skipplan:()=>{UI.open=true;if(innerWidth<=820){UI.tab='plan';mobileTab()}else render();$('#itin').focus()},
   menu:()=>{UI.menu=!UI.menu;UI.layers=false;UI.draw=false;renderTools();if(UI.menu&&innerWidth>820)setTimeout(()=>$('#qain').focus(),30);if(!UI.menu)document.body.classList.remove('qtyping')},
   drawmenu:()=>{UI.draw=!UI.draw;UI.layers=false;UI.menu=false;renderTools();const b=$('#bDraw'),p=$('#dpop');if(b&&p){const r=b.getBoundingClientRect(),o=(p.offsetParent||document.body).getBoundingClientRect();p.style.top=(r.top-o.top-8)+'px';p.style.left=(r.right-o.left+14)+'px'}},
   layers:()=>{UI.layers=!UI.layers;UI.menu=false;UI.draw=false;renderTools();const lb=$('#bLay'),lp=$('#lpop');if(lb&&lp){const r=lb.getBoundingClientRect(),o=(lp.offsetParent||document.body).getBoundingClientRect();lp.style.top=(r.top-o.top)+'px';lp.style.left=(r.right+10+lp.offsetWidth>innerWidth?r.left-o.left-10-lp.offsetWidth:r.right-o.left+10)+'px'}},
@@ -148,14 +148,19 @@ const ACT={
   closecard:()=>{closeCard();MAP.sel=null;drawMap()},
   citymap:t=>{closeCard();openCity(t.dataset.id)},
   nights:t=>{closeCard();UI.open=true;UI.scope='trip';render()},
-  rename:()=>{const v=prompt('Trip name',T.name);if(v)change(()=>T.name=v)},
+  rename:async()=>{const v=await ask({title:'Rename the trip',label:'Name',value:T.name,max:40});if(v&&v!==T.name)change(()=>T.name=v,{text:'renamed the trip to '+v})},
   people:()=>openModal('people'),settings:()=>openModal('settings'),share:()=>openModal('people'),
   todo:()=>openPanel('todo'),talk:()=>{T.seen[ME]=Date.now();if(innerWidth<=820){UI.tab='talk';mobileTab();return}openPanel('talk')},
   voice:()=>openPanel('voice'),
   where:()=>{UI.open=true;UI.scope='trip';render()},when:()=>{UI.open=true;UI.scope='trip';render()},who:()=>openModal('people'),
   search:()=>openModal('search'),
 };
-function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();UI.form={};if(innerWidth<=820)UI.tab='map';render();if(PANEL_INIT[p])PANEL_INIT[p]()}
+function escOne(){if(UI.modal)return closeModal();if(UI.menu||UI.layers||UI.draw){UI.menu=UI.layers=UI.draw=false;renderTools();return}
+  if(UI.edit)return ACT.eclose();if(!$('#ccard').classList.contains('hide'))return ACT.closecard();
+  // typing in a panel's form: the first Escape only leaves the field, so what was typed is not lost
+  const f=document.activeElement;if(UI.panel&&f&&f.matches('#side input,#side textarea')){f.blur();return}
+  if(UI.panel)return ACT.close()}
+function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();UI.form={};if(innerWidth<=820)UI.tab='map';render();if(PANEL_INIT[p])PANEL_INIT[p]();centerPill($('#side'))}
 function fitTrip(){const pts=T.cities.filter(c=>!c.travel).map(c=>[c.lon,c.lat]);fitMap(pts)}
 
 // quick add: "Lunch 120 CNY D3", a link, or plain text -> an idea on the chosen day
@@ -190,7 +195,9 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
    document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#side [data-f="q"]')){clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('#side [data-f="q"]')))$('#side').classList.remove('ptyping')},380)}})}
   $('#qain').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target;if(!q.value.trim()){shake(q.closest('.qin'));return}quickAdd(q.value);dissolve(q)}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}
-    if(e.key==='Escape'){UI.menu=false;UI.layers=false;UI.draw=false;$('.pill').classList.remove('open');UI.edit=null;closeCard();$('#ecard').classList.add('hide');if(UI.modal)closeModal();renderTools()}});
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!UI.modal&&!document.querySelector('dialog[open]'))openModal('search')}
+    // Escape closes one thing, the one on top
+    if(e.key==='Escape'&&!document.querySelector('dialog[open],.selpop'))escOne()});
   // a pasted picture is taken even while a text box has focus (a box cannot hold one), so a phone can paste with a long press in any field.
   // Text pasted outside a box is a quick add, as before
   document.addEventListener('paste',e=>{const cd=e.clipboardData||{};let f=[...(cd.files||[])].filter(x=>x.type&&x.type.startsWith('image/'));
@@ -206,6 +213,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
   if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
+  keyWatch();netWatch();whoWatch();bootDone();
 }
 ACT.wpadd=wpAdd;
 

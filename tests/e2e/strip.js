@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];
 const m=await b.newPage({...devices['Pixel 7']});m.on('pageerror',e=>errs.push(e.message));await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
 await m.evaluate(()=>{document.querySelector('[data-tab=plan]').click()});await m.waitForTimeout(600);
 await m.evaluate(()=>{UI.scope='week';UI.win=[6,10];UI.day=8;render()});await m.waitForTimeout(600);

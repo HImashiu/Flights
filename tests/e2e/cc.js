@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const {chromium}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];
 const c=await b.newContext({viewport:{width:1280,height:860}});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
 await m.route(/wikipedia|wikimedia/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);
 await m.evaluate(()=>{const out=T.cities.find(c=>c.id==='out'),home=T.cities.find(c=>c.id==='home');out.name='Bogotá → Paris';

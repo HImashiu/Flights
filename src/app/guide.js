@@ -93,7 +93,7 @@ function gBestPage(c,L){const days=(L.days||[]).slice(0,3);
 function gMos(ps){ps=ps.filter(p=>p&&p.img).slice(0,4);if(!ps.length)return `<span class="gmos n0"></span>`;
   return `<span class="gmos n${ps.length}">${ps.map((p,i)=>`<span><img src="${esc(gImg(p.img,i?250:500))}" alt="" loading="lazy" decoding="async" onerror="exRetry(this)"></span>`).join('')}</span>`}
 function gDayCard(d){const S=d.s.map(s=>GD.P[s[1]]);const last=S[S.length-1];
-  return `<button class="gcard gday" data-act="gopen" data-g="d:${d.id}">${gMos(S)}<span class="gcb"><i class="gtag" style="background:${GTC[d.t]||'#111827'}">${esc(GT[d.t]||d.t)}</i><b>${esc(d.n)}</b>
+  return `<button class="gcard gday" data-act="gopen" data-g="d:${d.id}">${gMos(S)}<span class="gcb"><i class="gtag" style="background:${GTC[d.t]||'var(--ink)'}">${esc(GT[d.t]||d.t)}</i><b>${esc(d.n)}</b>
     <span class="gtm">${d.s[0][0]} – ${gEnd(d.s[d.s.length-1][0],last.h)}<small>${d.s.length} stops</small></span><span class="gst">${S.map(p=>esc(p.n)).join(' · ')}</span></span></button>`}
 function gEnd(t,h){const [a,b]=t.split(':').map(Number),m=a*60+b+Math.round((h||1)*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 const gHost=u=>{const h=String(u).replace(/^https?:\/\/((www|m|[a-z]{2})\.)?/,'').split('/')[0];return ({'trip.com':'Trip.com','tripadvisor.com':'Tripadvisor','booking.com':'Booking.com','agoda.com':'Agoda','en.wikivoyage.org':'Wikivoyage','wikivoyage.org':'Wikivoyage','openstreetmap.org':'OpenStreetMap'})[h]||h};

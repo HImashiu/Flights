@@ -36,6 +36,9 @@ the interface, by a person or an AI tool.
 | Weight | `--fw-regular` … `--fw-heavy` | semibold for labels and titles, bold for numbers, heavy only for the one big total on a screen |
 | Space | `--sp-1` … `--sp-10` | 4 px grid: 8 inside controls, 12–16 inside cards, 20–24 between sections |
 | Corners | `--r-xs` `--r-sm` `--r-md` `--r-lg` `--r-xl` `--r-pill` | tags / chips and inputs / cards and buttons / panels and sheets / big sheets / pills and avatars |
+| Focus and selection | `--focus` `--sel` | keyboard focus ring (accent, on every control) / the chosen card and a field being typed in (ink). Always as `outline`, never a second border |
+| Overlay | `--scrim` | the shade behind a dialog or a full-page panel |
+| Drawn once | `--chev` `--blank` | the arrow of every list field / the quiet tile of a photo that has not come |
 | Elevation | `--sh-1` `--sh-2` `--sh-3` | resting card / floating control (map buttons, pill) / popover, sheet, editor |
 | Motion | `--ease` `--ease-spring` `--dur-1` `--dur-2` `--dur-3` `--dur-4` `--dur-loop` | press feedback / panels and tabs / sheets / a state that changed (check, like, burst) / one loop of a loading shimmer; `--ease-spring` only for things that land (a check, a heart, a number). Always respect `prefers-reduced-motion` |
 
@@ -53,10 +56,17 @@ the interface, by a person or an AI tool.
 | Section in a panel | `.sec` with a `.sl` label | panels, editor |
 | Nothing here yet | `.empty` with one sentence and one action | empty lists |
 | Airline / option letter | `.alt` badge | flight and option rows |
+| Ask for a name, a number, a link | `ask({title,label,value,ok})` in `ui.js`, resolves to the text or `null` | rename a route, add a city |
+| Confirm something that removes | `sure({title,text,ok,danger:1})` in `ui.js`; the title is the question, the button repeats its verb | remove a person, start over |
+| Red main button | `.pri.dang` | only inside `sure()` |
+| No connection, or changes not sent yet | `netBar()` in `ui.js`, one ink line above the header | whole app |
+| Photo missing or still loading | nothing to do: `imgRetry` marks it `.wait` / `.bad` and the tile shows | every photo |
 | Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |
 
 ## Before you ship a UI change
 
 - `python3 tools/tokens.py` changes nothing (no raw values slipped in).
 - Checked at 1280 × 800 and 375 × 812, in the real data, with no console errors.
+- Every control can be reached with Tab, shows its focus ring and has a name (`aria-label` when it is only an icon).
+- No browser `prompt()`, `confirm()` or `alert()`: use `ask()` and `sure()`.
 - No new `!important`, no new `z-index` value outside the existing layers, no new font size.

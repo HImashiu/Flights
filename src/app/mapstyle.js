@@ -1,5 +1,5 @@
 // The game-style base map: OpenStreetMap vector tiles (OpenFreeMap) drawn as Mini Motorways land.
-const MS={land:'#F6F3EA',water:'#8FD0E8',grid:'#84C7E0',beach:'#FFFFFF',green:'#E1EAD3',tree:'#9FC783',tree2:'#B4D59A',
+const MS={land:'#F6F3EA',water:'#A6D8E9',grid:'#9BD0E3',beach:'#FFFFFF',green:'#E1EAD3',tree:'#9FC783',tree2:'#B4D59A',
   cas:'#AFC3CA',casUp:'#A3B9C0',fill:'#FCFAF4',shadow:'#6E6378',ink:'#1E1E24',rail:'#5B5F6B',other:'#E3DDCC',block:'#EFE8D8',btop:'#EAE1CF',bside:'#D5C9B1',label:'#6B7280',wlabel:'#4FA3C4'};
 const OFM='https://tiles.openfreemap.org';
 // road widths at zoom 16 (casing, fill), as on the hand-drawn board

@@ -55,7 +55,7 @@ function dpCard(p,k,prev,r){const mv=prev&&prev!==p?gMove(gLL(prev),gLL(p)):null
     <span class="gcb"><span class="gmeta"><i style="color:${GKC[p.k]}">${esc(meta)}</i>${p.km?`<span>${p.km} km</span>`:''}${p.h?`<span>${gHours(p.h)}</span>`:''}${dCardMeta(p)}</span><b>${esc(p.n)}</b>${mv?`<span class="garea">${mv[0]}${esc(mv[1])}</span>`:p.a?`<span class="garea">${ic('pin',12,2.2)}${esc(p.a)}</span>`:''}</span></button>`}
 // a plan to start from: its photos, hours and stops, like an ideal day
 function dpPlanCard(o,on,i){const st=dpStopsOf(o.s);if(!st.length)return '';
-  return `<button class="gcard gday dpp${on?' on':''}" data-act="dpfrom" data-g="${o.id}">${gMos(st.map(x=>x.p))}<span class="gcb"><i class="gtag" style="background:${o.t?GTC[o.t]||'#111827':'#111827'}">${esc(o.t?GT[o.t]||o.t:'Plan '+(i+1))}</i><b>${esc(o.n)}</b>
+  return `<button class="gcard gday dpp${on?' on':''}" data-act="dpfrom" data-g="${o.id}">${gMos(st.map(x=>x.p))}<span class="gcb"><i class="gtag" style="background:${o.t?GTC[o.t]||'var(--ink)':'var(--ink)'}">${esc(o.t?GT[o.t]||o.t:'Plan '+(i+1))}</i><b>${esc(o.n)}</b>
     <span class="gtm">${dpHM(st[0].t)} – ${dpHM(dpEnd(st))}<small>${st.length} stops</small></span><span class="gst">${st.map(x=>esc(x.p.n)).join(' · ')}</span></span></button>`}
 const DPN=Object.fromEntries(DPS.map(([k,n])=>[k,n]));
 function dpPage(c){const s=dpGet(c),st=dpStops(c),t=gNearTrip(c);dpDay(c);let put='';

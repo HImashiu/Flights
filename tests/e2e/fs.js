@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];const c=await b.newContext({...devices['Pixel 7']});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
+const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];const c=await b.newContext({...devices['Pixel 7']});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
 await m.route(/wikipedia|wikimedia/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2000);
 // the user's trip: travel day, Beijing 2 nights, open days, and the two split legs
 await m.evaluate(()=>{T.cities=[{id:'out',lat:4.7,lon:-74.1,name:'Bogotá → Paris → Beijing',color:'#2563EB',fixed:true,nights:1,travel:true,country:''},{id:'ws87p6n',name:'Beijing',country:'China',lat:39.9,lon:116.4,nights:2,color:'#0E92B4'},{id:'open-x',name:'Open days',open:true,color:'#D1D5DB',nights:12,travel:true,country:'',lat:null,lon:null},{id:'home',lat:4.7,lon:-74.1,name:'Fly home',color:'#2563EB',fixed:true,nights:0,travel:true,country:''}];

@@ -1,5 +1,5 @@
 // far zoom: no tag on another tag or a photo, lines without long curves, a dot where the way home starts
-const {chromium,devices}=require('playwright');const TRIP=require('./trip.js');
+const {chromium,devices}=require('./pw.js');const TRIP=require('./trip.js');
 const PH=[['Zhangjiajie National Forest Park',29.3499,110.4352],['Temple of Heaven',39.8822,116.4066],['Great Wall of China',40.4314,116.5644],['Mount Fuji',35.3608,138.7275],['Shibuya Crossing',35.6595,139.7006],['Osaka Aquarium Kaiyukan',34.6545,135.4289],['Forbidden City',39.9158,116.3908],['Oriental Pearl Tower',31.2417,121.4947],['Wulong Karst',29.3,108],['Panda Base',30.73861,104.14194],['Tokyo Tower',35.65861,139.74556]];
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const ph of [false,true]){const c=await b.newContext(ph?{...devices['Pixel 7']}:{viewport:{width:1280,height:800}});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));

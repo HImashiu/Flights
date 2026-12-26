@@ -245,7 +245,7 @@ function stayFig(i){const c=cityById(i.city),n=c?Math.max(hotelNights(c),1):1,e=
 const isWalkHead=i=>!!i&&i.kind==='walk'&&T.items.some(x=>x.walk===i.id&&x.id!==i.id);
 const walkOf=i=>i&&i.walk?T.items.find(w=>w.id===i.walk&&w.kind==='walk')||null:null;
 const walkKids=w=>T.items.filter(i=>i.walk===w.id&&i.id!==w.id&&(!i.grp||isChosen(i))).sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
-const tagTxt=i=>[i.fixed?'Hora fija':'',i.view?'Solo por fuera':''].filter(Boolean).join(' · ');
+const tagTxt=i=>[i.fixed?'Fixed time':'',i.view?'From outside':''].filter(Boolean).join(' · ');
 // a day's stops in time order, as the map joins them: from the hotel you wake up in to the one you sleep in, with any stop back at the hotel
 // on the way. Hotel entries are copies of the stay carrying hm: 'a' (start), 'in' (check in), 'back' (back at the hotel), 'b' (end)
 function dayRoute(d){const H=dayHomes(d);

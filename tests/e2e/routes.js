@@ -1,5 +1,5 @@
 // Explore: the Routes page of a country lists every route between its cities; a route opens on the map
-const {chromium,devices}=require('playwright');const TRIP=require('./trip.js');
+const {chromium,devices}=require('./pw.js');const TRIP=require('./trip.js');
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const ph of [false,true]){const c=await b.newContext(ph?{...devices['Pixel 7']}:{viewport:{width:1280,height:800}});const m=await c.newPage();m.on('pageerror',e=>errs.push(e.message));
 await m.route(/wikipedia|wikimedia|supabase|jsdelivr|er-api/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(1500);

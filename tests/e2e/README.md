@@ -8,6 +8,9 @@ cd /path/to/Flights && python3 build.py && python3 -m http.server 8765 &
 cd tests/e2e && mkdir -p out && for t in fs fl2 fx t3 cc sh it1 it2 td pz wk strip trains mapfar routes; do echo "== $t"; node $t.js | tail -3; done
 ```
 
+`pw.js` is Playwright plus one thing: each new browser already answered "Who are you?", which would cover the page. Load it instead of
+`playwright` in a new script.
+
 Needs `npm i playwright` (or a global Playwright with Chromium). Screenshots go to `tests/e2e/out/`, which is ignored by git.
 
 | Script | Checks |
@@ -15,13 +18,13 @@ Needs `npm i playwright` (or a global Playwright with Chromium). Screenshots go 
 | `fs.js` | A flight with stops is one booking: split legs join, sheet pill, Day card, week block, editing, a new flight with stops |
 | `fl2.js` | Flight form: add with stops on PC and phone, edit |
 | `fx.js` | Delete a flight, strip dates, drag on the timeline |
-| `t3.js` | City on the map, city card |
+| `t3.js` | A walk through most of the app: edit a price, comment, drag, nights, add and remove a city, flight, train, vote, to-do, chat, undo, city card |
 | `cc.js` | City card: free days, remove a city |
 | `sh.js` | Trip sheet |
 | `it1.js`, `it2.js` | Itinerary panel open/close, resize, zoom |
 | `td.js` | Touch drag on the phone timeline |
 | `pz.js` | Pinch zoom; empty-day buttons stay put while scrolling |
-| `wk.js` | Week view lanes and cards |
+| `wk.js` | A place's popup and the Wikipedia pins near it, PC and phone (on the example trip) |
 | `strip.js` | Day strip |
 | `trains.js` | Train panel: fast and slow groups in words, real stations and prices, edit a placed train in place (uses `trip.js`) |
 | `mapfar.js` | Map from afar: no tag, photo stack or pill on another, PC and phone |

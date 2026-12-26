@@ -125,7 +125,7 @@ Object.assign(ACT,{
   rpat:t=>{UI.rpAt=+t.dataset.d;render()},
   rpk:t=>{const i=UI.rpSel,dk=+t.dataset.k;rpEdit(r=>{const c=r.cs[i];if(c)c.k=Math.max(1,c.k+dk)},'changed the nights in a route plan')},
   rpmv:t=>{const i=UI.rpSel,j=i+(+t.dataset.d);rpEdit(r=>{if(j<0||j>=r.cs.length)return;[r.cs[i],r.cs[j]]=[r.cs[j],r.cs[i]]},'reordered a route plan');UI.rpSel=j;render()},
-  rpx:()=>{const i=UI.rpSel,r=rpCur(),c=r&&r.cs[i];if(!c)return;const n=rpStops(r.id,c.n).length;if(n&&!confirm(`Take ${c.n} out, with the ${rpStopsTxt(n)} planned there?`))return;
+  rpx:async()=>{const i=UI.rpSel,r=rpCur(),c=r&&r.cs[i];if(!c)return;const n=rpStops(r.id,c.n).length;if(n&&!await sure({title:`Take ${c.n} out?`,text:`The ${rpStopsTxt(n)} planned there go with it.`,ok:'Take it out',danger:1}))return;
     rpEdit(x=>{x.cs.splice(i,1);if(n)T.rpits=T.rpits.filter(s=>!(s.rp===r.id&&s.cn===c.n))},'took '+c.n+' out of a route plan');UI.rpSel=Math.max(0,i-1);render();toast(c.n+' taken out',true)},
   rpadd:t=>{const c=rpCity(t.dataset.n),r=rpCur();if(!c||!r)return;const {blk,off}=rpWhere(r),left=blk?blk.n-off-rpN(r):2;c.k=clamp(left,1,2);
     UI.rpQ='';rpEdit(x=>x.cs.push(c),'added '+c.n+' to a route plan');UI.rpSel=r.cs.length;render();setTimeout(rpFrame,50)},
@@ -137,7 +137,7 @@ Object.assign(ACT,{
         days.forEach((L,dd)=>{const tm=dd==null?[]:planTimes(L);L.forEach((s,j)=>{const {id,rp,cn,po,u,...keep}=s;T.items.push(Object.assign({},keep,{id:uid(),city:city.id,dOff:dd,t:dd==null?null:toHHMM(tm[j]),status:dd==null?(keep.status||'idea'):(keep.status==='idea'?'plan':keep.status||'plan')}))})})});
       T.rpits=(T.rpits||[]).filter(s=>s.rp!==r.id);T.routes=Object.assign({},T.routes);delete T.routes[r.id]},{text:'put the route plan '+r.n+' on the trip from '+fmtDay(d0,{day:'numeric',month:'short'})});
     if(!ok)return;UI.rp=null;UI.rpCal=false;UI.day=d0;render();toast(r.n+' · '+fmtSpan(d0,d0+N),true)},
-  rpdel:()=>{const r=rpCur();if(!r)return;const n=(T.rpits||[]).filter(s=>s.rp===r.id).length;if(n&&!confirm(`Delete ${r.n} and the ${rpStopsTxt(n)} planned in it?`))return;
+  rpdel:async()=>{const r=rpCur();if(!r)return;const n=(T.rpits||[]).filter(s=>s.rp===r.id).length;if(n&&!await sure({title:`Delete ${r.n}?`,text:`The ${rpStopsTxt(n)} planned in it go too.`,ok:'Delete',danger:1}))return;
     change(()=>{T.rpits=(T.rpits||[]).filter(s=>s.rp!==r.id);T.routes=Object.assign({},T.routes);delete T.routes[r.id]},{text:'deleted the route plan '+r.n});UI.rp=null;render();toast('Route plan deleted',true)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rpn){const id=t.dataset.rpn,v=t.value.trim();if(v&&T.routes&&T.routes[id]&&v!==T.routes[id].n)rpEdit(r=>r.n=v,'renamed a route plan to '+v)}});
 document.addEventListener('input',e=>{if(e.target.id==='rpq'){UI.rpQ=e.target.value;const r=rpCur(),o=$('#rpres');if(r&&o)o.innerHTML=rpResults(r)}});
