@@ -3422,7 +3422,7 @@ function keyWatch(){keyable();new MutationObserver(rs=>{if(keyQ||rs.every(r=>r.t
 const WMW=[20,40,60,120,250,330,500,960,1280,1920,3840];
 const wmSize=u=>/wikimedia\.org\/.*\/thumb\//.test(u)?u.replace(/\/(\d+)px-/,(m,w)=>WMW.includes(+w)?m:`/${WMW.find(x=>x>=+w)||3840}px-`):u;
 function imgRetry(im){const n=+im.dataset.r||0,src=im.getAttribute('src')||'';
-  if((!/^https?:/.test(src)||n>=2)&&im.dataset.ic){const x=im.closest('.gph');im.outerHTML=x?`<span class="gnone" style="${im.getAttribute('style')||''}">${ic(im.dataset.ic,26,1.8)}</span>`:`<span class="fnone">${ic(im.dataset.ic,16,2)}</span>`;return}
+  if((!/^https?:/.test(src)||n>=2)&&im.dataset.ic){const x=im.closest('.gph'),m=im.closest('.mph');if(m){im.classList.remove('wait');im.classList.add('bad');if(!m.querySelector('.gnone'))im.insertAdjacentHTML('beforebegin',`<span class="gnone" style="${im.getAttribute('style')||''}">${ic(im.dataset.ic,26,1.8)}</span>`);return}im.outerHTML=x?`<span class="gnone" style="${im.getAttribute('style')||''}">${ic(im.dataset.ic,26,1.8)}</span>`:`<span class="fnone">${ic(im.dataset.ic,16,2)}</span>`;return}
   if(!/^https?:/.test(src)||n>=2){im.classList.remove('wait');im.classList.add('bad');if(im.parentElement)im.parentElement.classList.add('noimg');return}
   im.dataset.r=n+1;im.classList.add('wait');const fix=wmSize(src);if(fix!==src){im.src=fix;return}
   if(!navigator.onLine){addEventListener('online',()=>{im.src=src},{once:true});return}
@@ -4427,7 +4427,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820){UI.tab='plan';UI.sheet=false}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='0f16c3e394fb';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='2cfaa307a684';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -7483,7 +7483,7 @@ function renderPhotos(){const el=$('#pview');if(UI.view!=='photos'){el.innerHTML
   el.innerHTML=`<div class="pvh"><div><h2>How the trip will look</h2><div class="k">${allPh} photo${allPh===1?'':'s'} from the ${nPeople()===3?'three':nPeople()} of you · ${nIdeas} ideas to explore</div></div>
   <div class="pvchips">${chips.map(([k,n])=>`<button class="${f===k?'on':''}" data-act="pvf" data-k="${k}">${esc(n)}</button>`).join('')}</div><button class="pri sm" data-act="panel" data-p="photo">${ic('plus',13,2.4)} Add photos</button></div>
   <div class="pvcols${ph.length?'':' none'}"><div class="pvl">${ph.length?'<div class="sl">Your photos</div>':''}
-  ${ph.length?`<div class="mason">${ph.map(x=>{const c=cityById(x.i.city);return `<div class="mph" data-item="${x.i.id}"><img src="${esc(x.p)}" alt="${esc(x.i.title)}" loading="lazy"><div class="cap"><b>${esc(x.i.title)}</b><small>${c?`<span class="tdot" style="background:${c.color}"></span>${esc(c.name)}`:''}${dayOfItem(x.i)?' · Day '+dayOfItem(x.i):''}</small>${x.i.by?`<span class="pav">${av(x.i.by,20)}</span>`:''}</div></div>`}).join('')}</div>`
+  ${ph.length?`<div class="mason">${ph.map(x=>{const c=cityById(x.i.city);return `<div class="mph" data-item="${x.i.id}"><img src="${esc(x.p)}" alt="${esc(x.i.title)}" loading="lazy" data-ic="${(KIND[x.i.kind]||KIND.other).icon}" style="--k:${(KIND[x.i.kind]||KIND.other).fg}"><div class="cap"><b>${esc(x.i.title)}</b><small>${c?`<span class="tdot" style="background:${c.color}"></span>${esc(c.name)}`:''}${dayOfItem(x.i)?' · Day '+dayOfItem(x.i):''}</small>${x.i.by?`<span class="pav">${av(x.i.by,20)}</span>`:''}</div></div>`}).join('')}</div>`
    :`<div class="hint pvempty">${ic('cam',15)}<span><b>No photos ${f==='All'?'yet':'here yet'}.</b> Add your own or paste a screenshot; places found through Add a place bring a photo with them.</span></div>`}</div>
   <div class="pvr"><div class="sl">Ideas to explore</div>
   ${idc.filter(c=>(EXPLORE[c.name]||[]).length).map(c=>`<div class="idc"><div class="row"><b>${esc(c.name)}</b><span class="k">${(EXPLORE[c.name]||[]).length} ideas · from ${esc(fmtDay(cityStarts()[c.id],{day:'numeric',month:'short'}))}</span>
