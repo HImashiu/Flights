@@ -79,7 +79,7 @@ function dpPage(c){const s=dpGet(c),st=dpStops(c),t=gNearTrip(c);dpDay(c);let pu
 function dpWalk(p){if(!p.pts||!p.pts.length)return '';
   return `<ol class="gwk">${p.pts.map((x,i)=>`<li><b>${i+1}</b><span><em>${esc(x.n)}</em>${x.y?`<small>${esc(x.y)}</small>`:''}</span></li>`).join('')}</ol>`}
 // a walk on the map: its path through the streets, else straight between its stops
-function dpPath(p,scr,col){const ll=p.path&&p.path.length>1?p.path:(p.pts||[]).map(x=>x.ll);if(ll.length<2)return '';return gLine(ll.map(([a,b])=>scr(b,a)),col||GKC.walk,4)}
+function dpLL(p){return (p.path&&p.path.length>1?p.path:(p.pts||[]).map(x=>x.ll)).map(([a,b])=>[b,a])}
 
 Object.assign(ACT,{
   // swap a stop for an option, or put an option in a part of the day

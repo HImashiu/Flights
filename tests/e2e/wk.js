@@ -6,7 +6,7 @@ await m.route('https://en.wikipedia.org/w/api.php**',r=>{const u=new URL(r.reque
   else if(P.pageids)j={query:{pages:{[P.pageids]:{pageid:+P.pageids,extract:'Zz Gate A is the southern gate of the palace, built in 1420.',thumbnail:{source:img}}}}};
   else j={query:{pages:[]}};r.fulfill({contentType:'application/json',body:JSON.stringify(j)})});
 // the example trip, not the shared one: this script needs its Forbidden City
-await m.route(/supabase\.co/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);if(n==='ph'){await m.getByText('Map',{exact:true}).last().click();await m.waitForTimeout(2000)}
+await m.route(/supabase\.co/,r=>r.abort());await m.goto('http://localhost:8765/');await m.waitForTimeout(2500);if(n==='ph'){await m.locator('#mtabs [data-tab=map]').click();await m.waitForTimeout(2000)}
 await m.evaluate(()=>{const i=T.items.find(i=>i.title.includes('Forbidden'));delete i.wiki;i.photos=[];openEditor(i.id)});await m.waitForTimeout(1500);
 console.log(n,'place',await m.evaluate(()=>[($('#ecard .pvtip')||{}).textContent,document.querySelectorAll('#ecard .pvgal img').length,($('#ecard .pvwhy')||{}).textContent,!!$('#ecard .pvbtns a')]));await m.screenshot({path:'gd/wk1'+n+'.png'});
 await m.evaluate(()=>{$('#ecard').classList.add('hide');UI.edit=null;NEAR.cache['t']=[{id:123,t:'Zz Gate A',d:'gate',lat:39.9125,lon:116.3912,th:''}];const p=wxy(116.3912,39.9135);MAP.z=16.5;MAP.cx=p[0];MAP.cy=p[1];drawMap()});await m.waitForTimeout(800);

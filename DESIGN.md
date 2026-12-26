@@ -76,6 +76,7 @@ the interface, by a person or an AI tool.
 | A stop on the desktop day line | `.dpc`: photo, its number on the map (`.dpn`), name, until when, price; between two stops the ways to get there (`hopRows`) | day, day plans |
 | Rows of money | `.lkday`: the day's round number on the city's line, its total, and inside `.lkr` rows: picture or kind icon, name, time, price | trip sheet Day |
 | Save something from a photo | `.xq` in the photo's corner: + saves, a green check when it is in the trip | Explore, ideas in Photos |
+| A path on a map | `waySvg` (`ways.js`), never a line of your own: a ride is a solid band in its line's colour with white stops and its carriage; a taxi a plain dark line with its car; a guided walk green with white dots; any other walk grey dots; a fine dotted line is only a view of something. Faint dots mean the streets are not known yet. Each street is drawn once | trip map, Explore, day plans |
 | Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |
 
 ## The printed itinerary

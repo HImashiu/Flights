@@ -37,6 +37,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/ui.js` | Shared parts: dialogs (`ask`, `sure`, `copyBox`), "Who are you?" on a first visit (`askWho`, kept in `trip-planner-me`), the offline line (`netBar`), photo retries (`imgRetry`), a part that fails draws a note instead of taking the page down (`part`), keyboard access to `data-act` elements (`keyWatch`), focus in and out of the modal |
 | `src/app/main.js` | Startup, `render()`, tabs, phone layout, loads `data/*.json` |
 | `src/app/map.js`, `mapstyle.js`, `anim.js` | Trip map: land, rail lines, flight/train routes, tags with tails, moving vehicles |
+| `src/app/ways.js` | How every path on a map is drawn: a line cleaned and rounded (`wayClean`), what a hop is made of (`wayHop`: walk, trail, car, ride, sight), the ways of a day laid out together so each street is drawn once and two ways on one street get a lane each (`wayLay`, `wayDay` keeps the result per zoom step), their look (`waySvg`), and the bends of the trip's lines (`lineBends`). Used by the trip map, Explore, the city map and the PDF; `tests/ways.test.js` |
 | `src/app/city.js` | Street map of a city (OpenStreetMap), walks, rides between stops |
 | `src/app/itin.js` | Itinerary: Day / Week / City / Trip views, day strip, timeline (`tX`/`xT`, `ixW`, lanes, drag, pinch zoom), travel-day card |
 | `src/app/line.js` | The line along the bottom, the skyline of the Trip view (towers, the city card, carrying a tower to change the order), the opening of a day (`dayHero`), the trip's figures |

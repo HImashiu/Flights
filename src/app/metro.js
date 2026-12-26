@@ -103,15 +103,6 @@ function mxWalk(p,q){if(gdist(p,q)<80)return [p,q];const rt=typeof hopRoute==='f
 function hopPieces(H,a,b){const N=H.R.N,out=[];let at=[a.lon,a.lat];
   for(const r of H.R.rides){const g=mxShape(N,r),s0=N.st[r.stops[0]],w=mxWalk(at,[s0.lon,s0.lat]);out.push({walk:1,ll:[...w,g[0]]},{r,ll:g});at=g[g.length-1]}
   const z=N.st[H.R.rides[H.R.rides.length-1].stops.slice(-1)[0]],w=mxWalk([z.lon,z.lat],[b.lon,b.lat]);out.push({walk:1,ll:[at,...w]});return out}
-// one hop drawn on the map the way it is travelled: a metro ride along its line's track in the line's colour with a dotted walk at each end,
-// a walk along the streets (dotted), a DiDi along the roads; straight only until the streets have loaded. scr(lon,lat) gives screen points
-function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.length<2)return '';const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
-    return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="0.1 6.5"':''}/>`};
-  const A=scr(a.lon,a.lat),B=scr(b.lon,b.lat);
-  if(H.mode==='metro'){const N=H.R.N;let s='';
-    for(const pc of hopPieces(H,a,b)){const q=pc.ll.map(p=>scr(p[0],p[1]));s+=pc.walk?line(q,col,3.2,1):line(q,N.lines[pc.r.line].col||'#475569',4.6)}return s}
-  const rt=typeof hopRoute==='function'?hopRoute(a,b,H.mode==='walk'?'foot':'car'):null;
-  return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
 // ---------- the day's metro rides as costs in the Trip sheet ----------
 // The stops of a day in time order, as the map joins them (the same filter as the day route in map.js)
 function dayStopsOf(d){return dayRoute(d)}

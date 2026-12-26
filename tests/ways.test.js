@@ -1,0 +1,20 @@
+// How the ways of a map are drawn (ways.js), on made-up lines: `node tests/ways.test.js`
+const fs=require('fs'),vm=require('vm'),path=require('path');const root=process.argv[2]||path.join(__dirname,'..');
+const ctx={console,Math,JSON,Map,Set,Object,Array,String,Number,isNaN,MAP:{z:14,cx:.5,cy:.5},INK:'#111',LW:6,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),TRAINC:'#111',plen:Q=>Q.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-Q[i][0],p[1]-Q[i][1]),0)};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(root+'/src/app/ways.js','utf8')+'\n;this.api={wayRound,wayThin,wayClean,waySamp,wayLay,wayAt};',ctx);
+const A=ctx.api;let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+const len=ctx.plen,ends=(P,Q)=>Math.hypot(P[0][0]-Q[0][0],P[0][1]-Q[0][1])<1&&Math.hypot(P[P.length-1][0]-Q[Q.length-1][0],P[P.length-1][1]-Q[Q.length-1][1])<1;
+const zig=[];for(let i=0;i<=40;i++)zig.push([i*5,i%2]);
+ok(A.wayThin(zig,1.5).length===2,'a line that only trembles becomes one straight stretch');
+const L=[[0,0],[100,0],[100,100]],c=A.wayClean(L,1.4,12);
+ok(ends(L,c),'a cleaned line still starts and ends where it did');
+ok(c.length>3&&len(c)<len(L),'its corner is rounded');
+const hook=[[0,0],[100,0],[100,6],[100,0],[200,0]];ok(Math.abs(len(A.wayClean(hook,1.4,8))-200)<4,'a short there-and-back is taken out');
+const at=A.wayAt([[0,0],[100,0]],[40,12]);ok(at&&Math.abs(at[0]-40)<.5&&Math.abs(at[1])<.5,'the nearest point of a line');
+const st=n=>Array.from({length:21},(_,i)=>[i*20,n]);
+const one=A.wayLay([{t:'walk',q:st(0)},{t:'walk',q:st(0).reverse()}]),drawn=o=>o.runs.reduce((s,r)=>s+len(r),0);
+ok(drawn(one[0])>380,'the first walk along a street is drawn');ok(drawn(one[1])<60,'walking back along it is not drawn a second time');
+const two=A.wayLay([{t:'car',q:st(0)},{t:'walk',q:st(0)}]),mid=A.waySamp(two[1].pts,10).filter(p=>p[0]>120&&p[0]<280);
+ok(mid.length&&mid.every(p=>Math.abs(p[1])>3),'a walk on the street a taxi takes keeps a lane of its own');
+ok([...two[0].pts,...two[1].pts].every(p=>p.every(Number.isFinite)),'every point is a number');
+process.exit(fails?1:0);

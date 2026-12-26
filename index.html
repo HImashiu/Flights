@@ -3339,7 +3339,7 @@ function photoPin(its,x,y){const i=its[0],u=i.photos[0],n=its.reduce((s,i)=>s+i.
   // in a stack each photo is a card of its own: while the stack shuffles on hover, the photo in front grows into it with its name, as if it were alone
   const cards=its.filter(i=>i.photos&&i.photos.length).slice(0,3),cs=i=>{const v=i.photos[0],dd=dayOfItem(i);return [esc(photoBy(i,v)),dd?'Day '+dd:''].filter(Boolean).join(' · ')};
   const face=its.length>1?`<span class="phs">${cards.map((c,k)=>`<span class="phb phc" data-p="${k}" style="--k:${k}">${img(c.photos[0])}<span class="pht"><b>${esc(c.title)}</b>${cs(c)?`<small>${cs(c)}</small>`:''}</span></span>`).join('')}</span>`
-    :`<span class="phb"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(sm)}'"><span class="pht"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
+    :`<span class="phb"><img src="${esc(big)}" alt="" loading="lazy" decoding="async" onerror="this.removeAttribute('onerror');this.src='${esc(sm)}'"><span class="pht"><b>${esc(i.title)}</b>${sub?`<small>${sub}</small>`:''}</span></span>`;
   // the pop-up opens upward, or downward when the bars at the top of the map would cover it
   const dn=y-66-(its.length>1?130:90)<(photoPin.top||0)+8;
   // near a side of the map a single photo grows away from it, so its card stays on screen
@@ -3461,14 +3461,17 @@ function vehShape(mode,col,w){if(mode==='flight'){const s=w/(innerWidth<=820?6.4
   // a Mini Metro carriage: a short rounded block a little wider than the line, in its colour, with a white border
   const L=3.6*w,H=1.6*w;
   return {g:`<rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${(.4*w).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="${PB*2}" paint-order="stroke"/>`,back:L/2,front:L/2}}
+// a taxi: a small dark block with a windscreen, white-bordered like the carriage
+const carShape=(col,w)=>{const L=3.3*w,H=1.7*w;return {g:`<rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${(.6*w).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="${PB*2}" paint-order="stroke"/><rect x="${(L*.1).toFixed(1)}" y="${(-H*.29).toFixed(1)}" width="${(L*.17).toFixed(1)}" height="${(H*.58).toFixed(1)}" rx="1" fill="#fff"/>`,back:L/2,front:L/2}};
 // one leg: the line and its vehicle on the shared clock (reduced motion parks it halfway)
 const VPH=new Map();
-function vehicleLine(d,mode,col,len,w,sel,key){const vs=MAP.ms||1,V=vehShape(mode,col,w*vs),gap=V.back+V.front+2*(PB+PG)*vs+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
+function vehicleLine(d,mode,col,len,w,sel,key){
   const glow=sel?`<path d="${d}" stroke="#FFD43B" stroke-width="${w+16}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`:'';
-  const solid=glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return glow+`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+vehicleOn(d,mode,col,len,w,key)}
+function vehicleOn(d,mode,col,len,w,key){const vs=MAP.ms||1,V=mode==='car'?carShape(col,w*vs):vehShape(mode,col,w*vs),gap=V.back+V.front+2*(PB+PG)*vs+w,g=gap/len*100,c0=(V.back-V.front)/2/len*100;
   // short legs keep a plain line: a vehicle there would sit on the stations
-  if(len<(innerWidth<=820?130:110)||g>30)return solid;
-  if(RMQ.matches)return solid+`<g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
+  if(len<(innerWidth<=820?130:110)||g>30)return '';
+  if(RMQ.matches)return `<g class="veh" style="offset-path:path('${d}');offset-distance:50%">${V.g}</g>`;
   // the vehicle grows out of the station it leaves while it speeds up, cruises at a steady speed on screen, then slows and
   // shrinks into the next one.
   const dur=clamp(len/(innerWidth<=820?26:32),5,45),now=performance.now()/1000,ph0=key&&VPH.get(key),
@@ -3480,7 +3483,7 @@ function vehicleLine(d,mode,col,len,w,sel,key){const vs=MAP.ms||1,V=vehShape(mod
   const move=`<animateMotion ${t} rotate="auto" path="${d}" keyPoints="0;${a.toFixed(3)};${(1-a).toFixed(3)};1" ${kt} keySplines=".333 0 .667 .333;0 0 1 1;.333 .667 .667 1"/>`;
   const grow=`<animateTransform attributeName="transform" type="scale" values="0;1;1;0" ${kt} ${ks} ${t}/>`;
   // the carriage rides on top of a solid line, its white border keeping it apart: no cut-out in the line, so nothing flickers when the map redraws
-  return solid+`<g class="veh">${move}<g transform="scale(0)">${grow}${V.g}</g></g>`}
+  return `<g class="veh">${move}<g transform="scale(0)">${grow}${V.g}</g></g>`}
 // a leg not booked yet: a dashed double line
 function tunnelLine(d,col,w){return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-dasharray="${w} ${(w*.7).toFixed(1)}" stroke-linejoin="round"/><path d="${d}" stroke="#F6F3EA" stroke-width="${(w*.4).toFixed(1)}" fill="none" stroke-linejoin="round"/>`}
 function sideBySide(PS){const st=(LW+2)/2,segs=[];
@@ -3495,7 +3498,9 @@ function sideBySide(PS){const st=(LW+2)/2,segs=[];
     const L=plen(P);let acc=0;const at=P.map((q,k)=>(k&&(acc+=Math.hypot(q[0]-P[k-1][0],q[1]-P[k-1][1])),acc));
     P.forEach((q,k)=>{const f=Math.min(1,at[k]/24,(L-at[k])/24);q[0]+=dx*f;q[1]+=dy*f})})}
 // lines bend like a metro map: straight runs and 45° turns, the corner rounded only a little, so from afar they never read as curves
-function octi(p,q,diagFirst,r=26){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
+// (near: a line within a few degrees of straight has no corner at all, which would only be a tiny stub at one station)
+function octi(p,q,diagFirst,r=26,near){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),sx=Math.sign(dx),sy=Math.sign(dy);
+  if(near&&bendAt(p,q,diagFirst).length<3)return [p,q];
   const c=diagFirst?[p[0]+sx*d,p[1]+sy*d]:ax>ay?[p[0]+sx*(ax-d),p[1]]:[p[0],p[1]+sy*(ay-d)];
   const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]);r=Math.min(r*.5*(MAP.ms||1),l1*.25,l2*.25);if(r<1)return l1<.5||l2<.5?[p,q]:[p,c,q];
   const u1=[(c[0]-p[0])/l1,(c[1]-p[1])/l1],u2=[(q[0]-c[0])/l2,(q[1]-c[1])/l2],a=[c[0]-u1[0]*r,c[1]-u1[1]*r],b=[c[0]+u2[0]*r,c[1]+u2[1]*r];
@@ -3549,7 +3554,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // in a city, pins grow with the zoom: about two thirds size with the whole city in view, full size at street level
   const PZ=MAP.pz=clamp(.62+.12*(MAP.z-11),.62,1);MAP.el.style.setProperty('--pz',PZ.toFixed(3));
   // the chosen day's path shows from the zoom that frames it (street level for a day in town, further out for a day trip out of town)
-  const dayOn=!!(LAYERS.places&&UI.day&&MAP.z>=(typeof dayPathZ==='function'?dayPathZ(UI.day):10));
+  // (while Explore shows a day plan of its own, only that plan's path is on the map)
+  const dayOn=!!(LAYERS.places&&UI.day&&!(typeof exOn==='function'&&exOn()&&UI.xd&&UI.xd[0]==='d')&&MAP.z>=(typeof dayPathZ==='function'?dayPathZ(UI.day):10));
   // drawings
   if(LAYERS.drawings)for(const d of T.drawings){
     if(d.kind==='area'){const [cx,cy]=scr(d.c[0],d.c[1]);const [ex]=scr(d.c[0]+d.r/(111.32*Math.cos(d.c[1]*Math.PI/180)),d.c[1]);const rr=Math.max(6,Math.abs(ex-cx));
@@ -3559,12 +3565,23 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     svg+=`<path d="${pathD(p)}" stroke="#7C3AED" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
   // routes between cities
   const legs=routeLegs();const RBS=[],LINEB=[],LG=[],s0=svg.length;
-  for(const g of legs){if(close)break;const {a,b,L}=g;const pa=scr(a.lon,a.lat),pb=scr(b.lon,b.lat);let pts=null;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
+  // where each city's station stands: cities that would touch share one, midway between them, and the lines run to it
+  const dayC=dayOn?cityOnDay(UI.day):null,GRP=[],STN=new Map();for(const c of close?[]:T.cities){if(c.travel||c.lat==null||dayC&&c.id===dayC.id)continue;const [x,y]=scr(c.lon,c.lat),g=GRP.find(g=>Math.hypot(g.ax-x,g.ay-y)<40*MS);
+    if(g){g.cs.push(c);g.x+=(x-g.x)/g.cs.length;g.y+=(y-g.y)/g.cs.length}else GRP.push({ax:x,ay:y,x,y,cs:[c]})}
+  for(const g of GRP)for(const c of g.cs)STN.set(c.id,g);const stnAt=c=>{const g=STN.get(c.id);return g?[g.x,g.y]:scr(c.lon,c.lat)};
+  // a train or flight of the chosen day is drawn with the day's path, along its own track: not a second time here
+  const DM=new Set(dayOn?[...dayMoves(UI.day),...dayTrips(UI.day)].map(m=>m.id):[]);
+  for(const g of legs){if(close)break;const {a,b,L}=g;if(a.lat==null||b.lat==null||STN.has(a.id)&&STN.get(a.id)===STN.get(b.id)||L.items.some(i=>DM.has(i.id)))continue;const mode=L.mode||(L.items[0]&&L.items[0].kind)||'train';
     const showT=catOn('train'),showF=catOn('flight');
     if(mode==='train'){if(!showT)continue}else if(!showF)continue;
-    pts=octi(pa,pb,mode!=='train');LG.push({g,pa,pb,pts,mode,L,b})}
+    LG.push({mode,L,a,b,pa:stnAt(a),pb:stnAt(b)})}
+  if(LG.length){const B=lineBends(legs.filter(g=>g.a.lat!=null&&g.b.lat!=null).map(g=>({a:g.a,b:g.b,mode:g.L.mode||(g.L.items[0]&&g.L.items[0].kind)||'train'}))),I=new Map(legs.filter(g=>g.a.lat!=null&&g.b.lat!=null).map((g,k)=>[g.b.id,B[k]]));
+    for(const o of LG)o.pts=octi(o.pa,o.pb,I.get(o.b.id),26,1)}
   // lines never lie on top of each other: where two run along the same stretch, each steps half a line aside
   sideBySide(LG.map(o=>o.pts));
+  // every line on a white edge, the edges first, so lines read apart from the land and from each other where they cross
+  const edge=(d,w)=>`<path d="${d}" stroke="#fff" stroke-width="${(w+4*MS).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg+=LG.map(o=>edge(pathD(o.pts),LW)).join('');
   for(const {pa,pb,pts,mode,L,b} of LG){
     const d=pathD(pts),est=L.est&&!L.items.length,sel=MAP.sel==='leg:'+b.id;
     const col=mode==='train'?TRAINC:FLIGHTC;
@@ -3578,7 +3595,9 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const first=STAND||T.cities.find(c=>!c.travel),lastC=[...T.cities].reverse().find(c=>!c.travel);let ENDB=null;
   if(first&&catOn('flight')&&!close){const ph=innerWidth<=820;
     const ends=[[first,T.items.filter(i=>i.city==='out'&&inPlan(i)),'l'],[lastC,T.items.filter(i=>i.city==='home'&&inPlan(i)),'r']].filter(e=>e[2]==='l'||e[1].length);
-    for(const [c,L,side] of ends){if(!c)continue;const pc=scr(c.lon,c.lat);
+    for(const [c,L,side] of ends){if(!c||L.some(i=>DM.has(i.id)))continue;let pc=c.id?stnAt(c):scr(c.lon,c.lat);
+      // an airport too close to its city to stand apart: the line runs to the city's own station
+      if(c.ap&&c.next&&c.next.lat!=null){const pn=stnAt(c.next);if(Math.hypot(pn[0]-pc[0],pn[1]-pc[1])<=44*MS)pc=pn}
       // the real way: through the airports of the planned flights to where Bogotá is, each hop the short way round the globe
       const its=[...L].sort((p,q)=>(p.dOff||0)-(q.dOff||0)||String(p.t).localeCompare(String(q.t))),cap=c.ap||CITY_AP[c.name]||'';
       let aps=its.length?[its[0].from,...its.flatMap(i=>[...(i.stops||[]).map(x=>x.ap),i.to])]:[];if(side==='r')aps.reverse();if(!aps.length)aps=['BOG'];if(aps[0]!=='BOG')aps.unshift('BOG');
@@ -3603,7 +3622,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
         ENDB=[pc[0]-bw/2-6,pc[1]-o16-h26-4,pc[0]+bw/2+6,pc[1]+12];LINEB.push([pc[0]-bw/2,pc[1]-o16-h26,pc[0]+bw/2,pc[1]-o16],[pc[0]-10,pc[1]-10,pc[0]+10,pc[1]+10]);
         html+=`<span class="btag l" style="top:${pc[1]}px;left:${pc[0]}px;opacity:${legF.toFixed(2)}" data-t="${pc[0].toFixed(1)},${pc[1].toFixed(1)},${(9*MS).toFixed(1)}" data-open="flights"><b>${esc(c.name)}</b><i>${day}</i></span>`}
       const tot=L.reduce((s,i)=>s+(eachCost(i)||0),0),Pd=side==='l'?[...Q].reverse():Q,d=pathD(Pd);
-      svg+=vehicleLine(d,'flight',FLIGHTC,plen(Pd),LW,false,'B'+side);
+      svg+=edge(d,LW)+vehicleLine(d,'flight',FLIGHTC,plen(Pd),LW,false,'B'+side);
       // a way home that starts at another city's airport (Beijing) starts at a dot, like a station
       if(p0!==pc&&on(p0[0],p0[1])){svg+=`<circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="${(7.6*MS).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(3.6*MS).toFixed(1)}"/>`;LINEB.push([p0[0]-10,p0[1]-10,p0[0]+10,p0[1]+10])}
       for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/12);for(let j=0;j<=n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n;if(Math.hypot(x-pc[0],y-pc[1])<18||!on(x,y))continue;const hw=LW*1.6+2;LINEB.push([x-hw,y-hw,x+hw,y+hw])}}
@@ -3625,7 +3644,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       html+=`<span class="btag ${ts}" style="top:${e[1]}px;left:${e[0]}px;opacity:${legF.toFixed(2)}" data-t="${e[0].toFixed(1)},${e[1].toFixed(1)},${(bogOn?LW*1.3:LW*.6).toFixed(1)}" data-open="flights" title="${tot?fmtN(tot)+' each':''}"><b>Bogotá</b><i>${day}</i>${bogOn?'':`<span class="bdir" style="rotate:${(Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI).toFixed(0)}deg">${ic('chev',12,2.8)}</span>`}</span>`}}
   // zooming in, the lines between cities fade out while the street-level view fades in
   // with a day's path on the map, the lines between cities step back behind it
-  const lf=dayOn&&!close?legF*.3:legF;if(lf<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${lf.toFixed(2)}">`+svg.slice(s0)+'</g>';
+  let WOVER=LG.map(o=>o.pts);const lf=dayOn&&!close?legF*.3:legF;if(lf<1&&svg.length>s0)svg=svg.slice(0,s0)+`<g opacity="${lf.toFixed(2)}">`+svg.slice(s0)+'</g>';
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
@@ -3633,9 +3652,8 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   // a badge that belongs on the route may sit on the route's own line (marked .rt), never on a pin or a label
   const freeOn=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>!b.rt&&hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
-  const dayC=dayOn?cityOnDay(UI.day):null;const groups=[];for(const c of close?[]:T.cities){if(c.travel)continue;
     // with the day's path on the map, its own city's station steps aside: the day's stops and hotel stand for it
-    if(dayC&&c.id===dayC.id)continue;const [x,y]=scr(c.lon,c.lat);if(!on(x,y,10))continue;const g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<40*MS);if(g){g.cs.push(c)}else groups.push({x,y,cs:[c]})}
+  const groups=GRP.filter(g=>on(g.x,g.y,10));
   if(typeof loadThumbs==='function')loadThumbs(T.cities.filter(c=>!c.travel).map(c=>c.name.split(' · ')[0]));
   const tw=t=>t.length*6.9+4;let pins='',labels='',boxes='';
   for(const g of groups)placed.push([g.x-9.5*MS,g.y-9.5*MS,g.x+9.5*MS,g.y+9.5*MS]);for(const r of LINEB)placed.push(r);for(const rb of RBS)placed.push([rb.x-66,rb.y-16,rb.x+66,rb.y+16]);
@@ -3665,14 +3683,18 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // the chosen day, zoomed into a city: its stops as numbered teardrops in time order, joined by the day's route, a ride pill on each hop
   const dayIds=new Set();let quiet=false;
   if(dayOn){const dc=cityById(cityOnDay(UI.day))||{color:'#E8590C'};
-    const ds=dayRoute(UI.day),NUM=[];
+    const ds=dayRoute(UI.day).slice(),NUM=[],SEEN=new Map();
     // a train or flight that day: its stations join the path, and the leg between them is drawn as on the trip map (the plane or train riding its line)
     for(const m of [...dayMoves(UI.day),...dayTrips(UI.day)]){const A=tdEnd(m),B=tdEnd(m,1);if(!A||!B||A.lat==null||B.lat==null)continue;const tm=toMin(m.t);
       let k=ds.findIndex(i=>i.hm!=='a'&&(i.hm==='b'||toMin(i.t)!=null&&toMin(i.t)>=tm));if(k<0)k=ds.length;
-      ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city})}
+      ds.splice(k,0,{id:'mvA'+m.id,mv:m,lat:+A.lat,lon:+A.lon,title:A.name||m.from,code:m.from,t:m.t,city:m.city},{id:'mvB'+m.id,mv:m,mvB:1,lat:+B.lat,lon:+B.lon,title:B.name||m.to,code:m.to,t:null,city:m.city});
+      // seen from the window: a stop "from outside" while the train is running is no detour of the day's path; a fine line looks out to it from the track
+      const t1=m.kind==='train'&&m.dur?tm+m.dur:-1;for(const i of ds)if(i.view&&!i.hm&&!i.mv&&!i.walk&&toMin(i.t)!=null&&toMin(i.t)>=tm&&toMin(i.t)<t1)SEEN.set(i.id,m)}
     // a walk counts as one stop: its first landmark carries the number, the others are points on its route
     const inW=k=>!!(k>0&&ds[k].walk&&ds[k-1].walk===ds[k].walk);
-    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv||inW(k)?0:++n)}
+    {let n=0;ds.forEach((i,k)=>NUM[k]=i.hm||i.mv||inW(k)?0:++n);
+      if(SEEN.size){const L=ds.map((i,k)=>[i,NUM[k]]),v=L.filter(q=>SEEN.has(q[0].id)),o=L.filter(q=>!SEEN.has(q[0].id)).concat(v);ds.splice(0,ds.length,...o.map(q=>q[0]));NUM.splice(0,NUM.length,...o.map(q=>q[1]))}}
+    const nh=ds.length-SEEN.size;
     const P=ds.map(i=>scr(i.lon,i.lat));RWANT=[];
     P.forEach(([x,y])=>placed.push([x-14*PZ,y-34*PZ,x+14*PZ,y]));
     // the other hotels' signs are drawn after the rides: keep their spots, so no sign lands on a ride's badge
@@ -3682,41 +3704,35 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
     const inCl=new Map();for(const c of CL)if(c.k.length>1)for(const k of c.k)inCl.set(k,c);
     // each hop follows the streets once a route is known (see streetRoute), a straight line until then
     // a metro hop (chosen, or suggested: see hopPlan) runs station to station in the line's colour, with a dotted walk at each end and at a change
-    const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<P.length;k++){const a=ds[k-1],b=ds[k];
+    const HOP=[],HKM=[],HW=[],HM=[],HPC=[];for(let k=1;k<nh;k++){const a=ds[k-1],b=ds[k];
       // the ride itself, or a jump between cities with no ride on it (drawn by the trip map): no street route
       // a long hop between two stops with no train of its own on it (a ride that takes the train, as to Fenghuang): along the railway when one runs
       // that way, with the ride to and from the line along the streets; failing that a dashed line, so the day's path never breaks
       if(km(a,b)>80&&!(a.mv&&b.mv&&a.mv===b.mv)){const rr=railRoute(a,b);let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
         HW.push(false);HPC.push(null);
         if(rr&&rr.length>3&&rl<1.6*km(a,b)+30){const s0={lon:rr[1][0],lat:rr[1][1]},s1={lon:rr[rr.length-2][0],lat:rr[rr.length-2][1]};
-          const leg=(p,q)=>{const r=km(p,q)>.8?hopRoute({lon:+p.lon,lat:+p.lat},{lon:+q.lon,lat:+q.lat},'car'):null;return r?r.pts.map(x=>scr(x[0],x[1])):[scr(+p.lon,+p.lat),scr(+q.lon,+q.lat)]};
-          const parts=[leg(a,s0),rr.slice(1,-1).map(q=>scr(q[0],q[1])),leg(s1,b)];HM.push({mode:'rail',parts});HKM.push(rl);HOP.push(parts.flat());continue}
+          HM.push({mode:'rail'});HKM.push(rl);HOP.push([]);HPC[k-1]=[wayCar(a,s0,'l'),{t:'rail',ll:rr.slice(1,-1)},wayCar(s1,b,'l')].flat();continue}
         HM.push({mode:'far'});HKM.push(km(a,b));HOP.push([P[k-1],P[k]]);continue}
       if(a.mv&&b.mv&&a.mv===b.mv){const mv=true;HW.push(false);HM.push({mode:mv?'move':'far',mv:a.mv});HPC.push(null);HKM.push(km(a,b));
         // a train runs along the high-speed track (rail.json) out of the city, not straight across it; a track far longer than the trip (a line missing from the data) is not used
         const rr=mv&&a.mv.kind==='train'?railRoute(a,b):null;let rl=0;if(rr)for(let q=1;q<rr.length;q++)rl+=km({lat:rr[q-1][1],lon:rr[q-1][0]},{lat:rr[q][1],lon:rr[q][0]});
-        HOP.push(rr&&rl<1.6*km(a,b)+30?rr.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);continue}
-      const H=hopPlan(a,inW(k)?{...b,go:'walk'}:b),walk=H.mode==='walk';HW.push(walk);HM.push(H);
-      if(H.mode==='metro'){const N=H.R.N,xy=ll=>ll.map(p=>scr(p[0],p[1])),pcs=hopPieces(H,a,b).map(pc=>{if(pc.walk)return {walk:1,pts:xy(pc.ll)};const r=pc.r,L=N.lines[r.line];
-          return {col:lineInk(L.col||'#475569'),pts:xy(pc.ll),ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]]}});
-        HPC.push(pcs);HOP.push(pcs.flatMap(x=>x.pts));HKM.push(H.km);continue}
-      const rt=hopRoute(a,b,walk?'foot':'car');HPC.push(null);HOP.push(rt?rt.pts.map(q=>scr(q[0],q[1])):[P[k-1],P[k]]);HKM.push(rt?rt.m/1000:km(a,b)*1.3)}
+        // a flight keeps the bends of the trip's lines
+        HOP.push(rr&&rl<1.6*km(a,b)+30?wayClean(rr.map(q=>scr(q[0],q[1])),1.4,26):a.mv.kind==='flight'?octi(P[k-1],P[k],true,26,1):[P[k-1],P[k]]);continue}
+      const w=wayHop(a,b,inW(k));HW.push(w.H.mode==='walk');HM.push(w.H);HPC.push(w.pcs);HKM.push(w.km);HOP.push([])}
+    // all the ways of the day are laid out together (ways.js): rides first, then taxis, guided walks and plain walks
+    wayDay(UI.day,HPC.flatMap(p=>p||[]));HPC.forEach((p,k)=>{if(p)HOP[k]=p.flatMap(pc=>pc.pts)});
     for(const [qi,Q] of HOP.entries()){if(['move','far','rail'].includes(HM[qi].mode))continue;for(let k=1;k<Q.length;k++){const a2=Q[k-1],b2=Q[k],n=Math.ceil(Math.hypot(b2[0]-a2[0],b2[1]-a2[1])/10);for(let j=1;j<n;j++){const x=a2[0]+(b2[0]-a2[0])*j/n,y=a2[1]+(b2[1]-a2[1])*j/n,q=[x-5,y-5,x+5,y+5];q.rt=1;placed.push(q)}}}
-    quiet=P.length>1;
-    if(P.length>1){
-      // drawn the way a transit map draws a route: a ride is a solid band in its line's colour on a white edge with a soft shadow;
-      // a walk is a row of round dots, each ringed in white so it reads on any street; a taxi is a plain band in the day's colour
-      let rs='';const RC='stroke-linecap="round" stroke-linejoin="round" fill="none"';
-      const ride=(d,col)=>`<path d="${d}" stroke="#1E1E24" stroke-opacity=".16" stroke-width="13" ${RC} transform="translate(0 1.5)"/><path d="${d}" stroke="#fff" stroke-width="10" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="6" ${RC}/>`;
-      const dots=(d,col)=>`<path class="rdots" d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="0 9" ${RC}/><path class="rdots" d="${d}" stroke="${col}" stroke-width="4.6" stroke-dasharray="0 9" ${RC}/>`;
-      const band=(d,col)=>`<path d="${d}" stroke="#fff" stroke-width="8" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="4.4" ${RC}/>`;
-      const WALKC='#5B6B7F',WALKR='#16A34A';
-      for(let k=1;k<P.length;k++){if(HM[k-1].mode==='far'){rs+=`<path d="${pathD(HOP[k-1])}" stroke="#fff" stroke-width="7" ${RC} opacity=".8"/><path d="${pathD(HOP[k-1])}" stroke="${dc.color}" stroke-width="3.6" stroke-dasharray="7 8" ${RC}/>`;continue}
-        if(HM[k-1].mode==='rail'){const [p0,p1,p2]=HM[k-1].parts;rs+=band(pathD(p0),dc.color)+vehicleLine(pathD(p1),'train',TRAINC,plen(p1),LW,false,'R'+UI.day+'-'+k)+band(pathD(p2),dc.color);continue}if(HM[k-1].mode==='move'){const m=HM[k-1].mv,Q=HOP[k-1],d=pathD(Q),fl=m.kind==='flight';rs+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(Q),LW,false,'D'+m.id);continue}
-        if(HPC[k-1]){for(const pc of HPC[k-1]){const d=pathD(pc.pts);rs+=pc.walk?dots(d,WALKC):ride(d,pc.col)}continue}
-        // a leg inside a walk is the walk itself: a wide soft band along the streets, the way a trail is marked
-        if(inW(k)){const d=pathD(HOP[k-1]);rs+=`<path d="${d}" stroke="#fff" stroke-width="11" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${WALKR}" stroke-width="7" stroke-opacity=".85" ${RC}/>`;continue}
-        rs+=HW[k-1]?dots(pathD(HOP[k-1]),WALKC):band(pathD(HOP[k-1]),dc.color)}
+    quiet=nh>1;
+    if(nh>1){
+      let rs='',rv='';const DL=[],RC='stroke-linecap="round" stroke-linejoin="round" fill="none"';
+      for(let k=1;k<nh;k++){const m=HM[k-1],d=pathD(HOP[k-1]);
+        if(m.mode==='far')rs+=`<path d="${d}" stroke="#fff" stroke-width="7" ${RC} opacity=".8"/><path d="${d}" stroke="${CARC}" stroke-width="3" stroke-dasharray="1 8" ${RC}/>`;
+        if(m.mode==='move'){const fl=m.mv.kind==='flight';rs+=edge(d,LW);rv+=vehicleLine(d,fl?'flight':'train',fl?FLIGHTC:TRAINC,plen(HOP[k-1]),LW,false,'D'+m.mv.id);DL.push(HOP[k-1])}}
+      const DW=waySvg(HPC.flatMap(p=>p||[]),UI.day);
+      // seen from the window: a fine line from the track to the pin
+      for(let k=nh;k<ds.length;k++){const m=SEEN.get(ds[k].id),h=HM.findIndex(q=>q.mode==='move'&&q.mv===m),q=h>=0&&wayAt(HOP[h],P[k],1e9);if(q)rs+=waySight([q,P[k]])}
+      // the carriages and planes ride over everything else on the path
+      rs+=DW.s+rv+DW.v;WOVER=DL.concat(DW.over);
       // the stations where you get on and off: a white disc ringed in the line's colour, with the station's name beside it
       const stSaid=[];for(const pcs of HPC)if(pcs)for(const pc of pcs)if(pc.ln)for(const [s,p] of [[pc.a,pc.pts[0]],[pc.z,pc.pts[pc.pts.length-1]]]){const [x,y]=p;
         rs+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#fff" stroke="${pc.col}" stroke-width="3"/>`;placed.push([x-8,y-8,x+8,y+8]);
@@ -3733,10 +3749,10 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
       const ink=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#fff';const n=parseInt(m[1],16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255>.62?'#1E1E24':'#fff'};
       const badge=(pts,h,w)=>{for(const [f,dy] of [[.5,0],[.35,0],[.65,0],[.5,-20],[.5,20],[.3,-20],[.7,20],[.3,20],[.7,-20]]){const [mx,my0]=polyAt(pts,f),my=my0+dy,r=[mx-w/2,my-12,mx+w/2,my+12];
         if(!on(mx,my)||!freeOn(r))continue;placed.push(r);html+=`<span class="rbad" style="left:${mx}px;top:${my}px">${h}</span>`;return}};
-      for(const pcs of HPC)if(pcs){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
+      for(const pcs of HPC)if(pcs&&HM[HPC.indexOf(pcs)].mode==='metro'){const H=HM[HPC.indexOf(pcs)];pcs.forEach((pc,j)=>{const len=pc.pts.length>1?pc.pts.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-pc.pts[i][0],q[1]-pc.pts[i][1]),0):0;
         if(pc.ln){const ref=String(pc.ref||pc.ln.replace(/\D+/g,'')||'').slice(0,3),t=durTxt(Math.round(pc.min));badge(pc.pts,`<i class="rln" style="--lc:${pc.col};--lt:${ink(pc.col)}">${esc(ref||'M')}</i>${t}`,t.length*6.6+(ref.length*7+18)+22)}
         else{const m=j===0?H.R.walkIn.min:j===pcs.length-1?H.R.walkOut.min:0;if(m>=3&&len>56)badge(pc.pts,`${ic('walk',11,2.4)}${m} min`,64)}})}
-      for(let k=1;k<P.length;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far','rail'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
+      for(let k=1;k<nh;k++){const kk=HKM[k-1];if(kk<.15||kk>90||['metro','move','far','rail'].includes(HM[k-1].mode)||inW(k))continue;const Q=HOP[k-1];
         if(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])<70)continue;const walk=HW[k-1],min=walk?Math.round(kk/4.5*60):carMinK(kk);
         badge(Q,`${ic(hopIcon(HM[k-1].mode),11,2.4)}${durTxt(min)}`,durTxt(min).length*6.6+36)}
       // a newly opened day draws itself in: the start time is kept, so a redraw while the map moves carries on instead of starting over
@@ -3803,9 +3819,9 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   if(exOn()&&UI.xg){const G=gMap(scr,on,free,placed);svg+=G.s;html+=G.h}else html+=exPins(scr,on,free,placed);
   // notes on the map
   if(LAYERS.drawings)for(const n of T.notes){const [x,y]=scr(n.lon,n.lat);if(!on(x,y))continue;if(n.kind==='text'){html+=`<span class="tlabel" style="left:${x}px;top:${y}px" data-note="${n.id}">${esc(n.text)}</span>`;continue}html+=`<span class="npin" style="left:${x}px;top:${y}px" data-note="${n.id}">${ic('note',11,2.2)} ${esc(n.text)}</span>`}
-  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28&&!r.keep).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]));
+  if(MAP.ml)hideUnder(MAP.ml,placed.filter(r=>r[2]-r[0]>28&&!r.keep).map(r=>[unscr(r[0]-30,r[3]+6),unscr(r[2]+30,r[1]-6)]),lf<.05&&!quiet?[]:wayOver(WOVER).map(Q=>Q.map(q=>unscr(q[0],q[1]))));
   // a fare hovered in the train panel: its route on the map
-  if(UI.thov&&UI.panel==='train'){const A=STA.get(UI.thov[0]),B=STA.get(UI.thov[1]);if(A&&B){const tr=trackOf(UI.thov[0],UI.thov[1])||railRoute(A,B),ll=tr||[[A.lon,A.lat],[B.lon,B.lat]];const p=ll.map(q=>scr(q[0],q[1]));const d=pathD(p);
+  if(UI.thov&&UI.panel==='train'){const A=STA.get(UI.thov[0]),B=STA.get(UI.thov[1]);if(A&&B){const tr=trackOf(UI.thov[0],UI.thov[1])||railRoute(A,B),ll=tr||[[A.lon,A.lat],[B.lon,B.lat]];const p=wayClean(ll.map(q=>scr(q[0],q[1])),1.4,20);const d=pathD(p);
     // the real track when it is known; otherwise a dashed straight line, labelled as such
     svg+=`<path d="${d}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#111827" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"${tr?'':' stroke-dasharray="2 10"'}/>`;
     if(!tr){const mq=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];html+=`<span class="thlbl thest" style="left:${mq[0].toFixed(1)}px;top:${mq[1].toFixed(1)}px">Straight line · track not on the map</span>`}
@@ -3820,6 +3836,12 @@ function bubbles(){const g=MAP.ov.querySelector('#tails');if(!g)return;const o=M
   g.innerHTML=out}
 // ---------- streets for the day's hops: a graph from the road features the base map has loaded, searched with A* ----------
 const ROUTES=new Map();let RWANT=[],RTIMER=0;
+// the ways already found are kept on this device, so a day opens with its paths in place (and without a connection too)
+const WAYK='trip-ways1';let WAYT=0;
+try{for(const [k,m,i,o,q] of JSON.parse(localStorage.getItem(WAYK)||'[]')){const pts=[];let x=0,y=0;for(let j=0;j<q.length;j+=2)pts.push([(x+=q[j])/1e5,(y+=q[j+1])/1e5]);ROUTES.set(k,{pts,m,in:i,out:o})}}catch(e){}
+function waysKeep(){if(WAYT)return;WAYT=setTimeout(()=>{WAYT=0;const L=[...ROUTES].filter(([,r])=>r.pts).slice(-400).map(([k,r])=>{let x=0,y=0;const q=[],c=Math.cos(r.pts[0][1]*Math.PI/180);
+    for(const [a,b] of wayThin(r.pts.map(p=>[p[0]*c,p[1]]),1.2e-5)){const u=Math.round(a/c*1e5),v=Math.round(b*1e5);q.push(u-x,v-y);x=u;y=v}return [k,Math.round(r.m),Math.round(r.in||0),Math.round(r.out||0),q]});
+    try{localStorage.setItem(WAYK,JSON.stringify(L))}catch(e){try{localStorage.removeItem(WAYK)}catch(e){}}},1500)}
 function polyAt(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);let t=L*f;
   for(let k=1;k<Q.length;k++){const s=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);if(t<=s&&s>0)return [Q[k-1][0]+(Q[k][0]-Q[k-1][0])*t/s,Q[k-1][1]+(Q[k][1]-Q[k-1][1])*t/s];t-=s}return Q[Q.length-1]}
 // what the hotel pin says about the day: "Start of the day · back 13:30 · end of the day"
@@ -3828,22 +3850,22 @@ function hopRoute(a,b,mode){const k=mode+':'+a.lon.toFixed(5)+','+a.lat.toFixed(
   if(r)return r.pts?r:null;if(km(a,b)<(mode==='foot'?5:60)&&!RWANT.some(w=>w.k===k)){RWANT.push({k,a,b,mode});clearTimeout(RTIMER);RTIMER=setTimeout(solveRoutes,60)}return null}
 // the streets come from the most detailed road tiles around the hop, read directly (whatever the map's zoom), and cached
 let RBUSY=false;
-async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0;
+async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0,t0=performance.now();
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
       try{r=await routeLeg(w.a,w.b,w.mode);
         // no way through in one go: the hop is cut at its middle and each half routed (a long ride to an airport needs fewer tiles per half);
         // a walk that still finds no way (stairs, levels, covered passages missing from the tiles) tries the streets that cars use
         if(!r&&km(w.a,w.b)>.04){const m={lon:(w.a.lon+w.b.lon)/2,lat:(w.a.lat+w.b.lat)/2},r1=await routeLeg(w.a,m,w.mode),r2=r1&&await routeLeg(m,w.b,w.mode);
-          if(r1&&r2)r={pts:[...r1.pts.slice(0,-1),...r2.pts.slice(1)],m:r1.m+r2.m}}
+          if(r1&&r2)r={pts:[...r1.pts.slice(0,-1),...r2.pts.slice(1)],m:r1.m+r2.m,in:r1.in,out:r2.out}}
         if(!r&&w.mode==='foot')r=await routeLeg(w.a,w.b,'car')}catch(e){}
-      if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
+      if(r){ROUTES.set(w.k,r);waysKeep();got++;if(performance.now()-t0>400){t0=performance.now();got=0;drawMap()}}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
 // one hop on the streets: the most detailed road tiles first; a long car ride (a station or an airport to town) needs more tiles than the
 // detailed zoom allows, and when the tiles give no way through (too many tiles, or a gap in the graph) the next zoom out is tried
 async function routeLeg(a,b,mode){const pad=Math.max(.004,Math.abs(a.lon-b.lon)*.25,Math.abs(a.lat-b.lat)*.25),box=[Math.min(a.lon,b.lon)-pad,Math.min(a.lat,b.lat)-pad,Math.max(a.lon,b.lon)+pad,Math.max(a.lat,b.lat)+pad];
   // a car's end may sit off the road graph (a terminal, a canyon walk): it may be farther from the nearest road than a walk's
   const d=km(a,b),lim=mode==='car'?d>10?1500:1000:600;
-  for(const z of mode==='foot'?[14,13]:d<4?[14,13,12]:[13,12,11,10]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat],z<=11?2500:lim);if(r)return r}return null}
+  for(const z of mode==='foot'?[14,13]:d<4?[14,13,12]:[13,12,11,10]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat],z<=11?2500:lim,mode);if(r)return r}return null}
 let TURL=null;const TILEC=new Map();
 async function roadTiles(x0,y0,x1,y1,z){if(!TURL)TURL=fetch(OFM+'/planet').then(r=>r.json()).then(j=>j.tiles[0]);const url=await TURL;
   const n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=l=>Math.floor(merc(l)*n),X0=tx(x0),X1=tx(x1),Y0=ty(y1),Y1=ty(y0);if((X1-X0+1)*(Y1-Y0+1)>36)return null;
@@ -3875,11 +3897,12 @@ function roadGraph(mode,fs){
   const nodes=[],adj=[],key=new Map(),cell=new Map(),C=.0001;
   const id=(lon,lat)=>{const k=Math.round(lon*2e5)+','+Math.round(lat*2e5);let i=key.get(k);if(i!=null)return i;i=nodes.length;nodes.push([lon,lat]);adj.push([]);key.set(k,i);
     const ck=Math.floor(lon/C)+','+Math.floor(lat/C);let a=cell.get(ck);if(!a)cell.set(ck,a=[]);a.push(i);return i};
-  const link=(i,j)=>{if(i===j)return;const d=gdist(nodes[i],nodes[j]);adj[i].push(j,d);adj[j].push(i,d)};
+  // a way's cost: its length, a little less on footpaths and quiet streets for a walk, a little more beside heavy traffic
+  const link=(i,j,w=1)=>{if(i===j)return;const d=gdist(nodes[i],nodes[j])*w;adj[i].push(j,d);adj[j].push(i,d)},FW={path:.92,pedestrian:.9,track:.95,primary:1.12,secondary:1.08,trunk:1.3,service:1.05};
   for(const f of fs){const p=f.properties||{},cl=p.class;if(no.has(cl))continue;
     if(mode==='car'?!car.has(cl):(cl==='motorway'||cl==='trunk'&&p.ramp===1||p.brunnel==='tunnel'&&car.has(cl)))continue;
     const g=f.geometry,ls=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
-    for(const l of ls){let prev=-1;for(const c of l){const i=id(c[0],c[1]);if(prev>=0)link(prev,i);prev=i}}}
+    const w=mode==='foot'?FW[cl]||1:cl==='service'?1.3:1;for(const l of ls){let prev=-1;for(const c of l){const i=id(c[0],c[1]);if(prev>=0)link(prev,i,w);prev=i}}}
   // ends that touch without sharing a point (tile edges, crossings drawn without a node) are joined when within 4 m
   for(let i=0;i<nodes.length;i++){const [lon,lat]=nodes[i],x=Math.floor(lon/C),y=Math.floor(lat/C);
     for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const a=cell.get((x+dx)+','+(y+dy));if(a)for(const j of a)if(j>i&&gdist(nodes[i],nodes[j])<9)link(i,j)}}
@@ -3896,17 +3919,32 @@ function roadGraph(mode,fs){
   const comp=new Int32Array(nodes.length).fill(-1),size=[];for(let s0=0;s0<nodes.length;s0++){if(comp[s0]>=0)continue;const c=size.length;let q=[s0],n=0;comp[s0]=c;
     while(q.length){const i=q.pop();n++;const e=adj[i];for(let k=0;k<e.length;k+=2)if(comp[e[k]]<0){comp[e[k]]=c;q.push(e[k])}}size.push(n)}
   return {nodes,adj,comp,size}}
-function routeOn(G,a,b,snap=600){const {nodes,adj}=G,n=nodes.length;if(!n)return null;
-  const big=Math.max(...G.size)*.3,near=(p,c)=>{let bi=-1,bd=1e9;for(let i=0;i<n;i++){if(G.size[G.comp[i]]<big||c!=null&&G.comp[i]!==c)continue;const d=gdist(p,nodes[i]);if(d<bd){bd=d;bi=i}}return [bi,bd]};
-  const [s,ds]=near(a);if(s<0)return null;const [t,dt]=near(b,G.comp[s]);if(t<0||ds>snap||dt>snap)return null;
-  const g=new Float64Array(n).fill(Infinity),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),H=[];g[s]=0;
+// the way between two points on the streets. Both ends join the nearest point of a street, not its nearest corner, and every turn costs a
+// few metres, so a route keeps to one street and turns once, instead of climbing a grid of streets like a staircase.
+// in, out: how far each end is from its street, in metres
+function routeOn(G,a,b,snap=600,mode='foot'){
+  const {nodes,adj}=G;if(!nodes.length)return null;const big=Math.max(...G.size)*.3;
+  const cut=(u,v)=>{const e=adj[u];for(let k=0;k<e.length;k+=2)if(e[k]===v){const w=e[k+1];e.splice(k,2);return w}return 0};
+  const join=(p,c)=>{const kx=111320*Math.cos(p[1]*Math.PI/180),ky=110574;let B=null,bd=1e9;
+    for(let u=0;u<nodes.length;u++){const cu=u<G.comp.length?G.comp[u]:-1;if(c==null?cu<0||G.size[cu]<big:cu>=0&&cu!==c)continue;const A=nodes[u],e=adj[u],px=(p[0]-A[0])*kx,py=(p[1]-A[1])*ky;
+      for(let k=0;k<e.length;k+=2){const v=e[k];if(v<u)continue;const V=nodes[v],ax=(V[0]-A[0])*kx,ay=(V[1]-A[1])*ky,L2=ax*ax+ay*ay,t=L2?Math.max(0,Math.min(1,(px*ax+py*ay)/L2)):0,d=Math.hypot(px-ax*t,py-ay*t);if(d<bd){bd=d;B=[u,v,t,cu]}}}
+    if(!B||bd>snap)return null;const [u,v,t,cu]=B;if(t<.02)return [u,bd,cu];if(t>.98)return [v,bd,cu];
+    const A=nodes[u],V=nodes[v],q=nodes.length,w=cut(u,v);cut(v,u);nodes.push([A[0]+(V[0]-A[0])*t,A[1]+(V[1]-A[1])*t]);adj.push([u,w*t,v,w*(1-t)]);adj[u].push(q,w*t);adj[v].push(q,w*(1-t));return [q,bd,cu]};
+  const S=join(a,null);if(!S)return null;const E=join(b,S[2]);if(!E)return null;const s=S[0],t=E[0];if(s===t)return {pts:[a,nodes[s],b],m:S[1]+E[1],in:S[1],out:E[1]};
+  // searched street by street (each state is a stretch and the way it is walked), so a turn can be counted
+  const n=nodes.length,off=new Int32Array(n+1);for(let i=0;i<n;i++)off[i+1]=off[i]+adj[i].length/2;const N=off[n],own=new Int32Array(N),to=new Int32Array(N);
+  for(let i=0;i<n;i++)for(let k=0;k<adj[i].length;k+=2){own[off[i]+k/2]=i;to[off[i]+k/2]=adj[i][k]}
+  const g=new Float64Array(N).fill(Infinity),head=new Float32Array(N),from=new Int32Array(N).fill(-1),done=new Uint8Array(N),H=[],kx=111320*Math.cos(a[1]*Math.PI/180),P=mode==='car'?45:16,hf=mode==='car'?1:.9;
   const push=(f,i)=>{H.push([f,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
   const pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a2=2*c+1,b2=a2+1;let m=c;if(a2<H.length&&H[a2][0]<H[m][0])m=a2;if(b2<H.length&&H[b2][0]<H[m][0])m=b2;if(m===c)break;[H[m],H[c]]=[H[c],H[m]];c=m}}return top};
-  push(gdist(nodes[s],nodes[t]),s);let steps=0;
-  while(H.length&&steps++<400000){const [,i]=pop();if(done[i])continue;done[i]=1;if(i===t)break;const e=adj[i];
-    for(let k=0;k<e.length;k+=2){const j=e[k],ng=g[i]+e[k+1];if(ng<g[j]){g[j]=ng;from[j]=i;push(ng+gdist(nodes[j],nodes[t]),j)}}}
-  if(!isFinite(g[t]))return null;const path=[];for(let i=t;i>=0;i=from[i])path.push(nodes[i]);path.reverse();
-  const m=g[t]+ds+dt;if(m>4*gdist(a,b)+400)return null;return {pts:[a,...path,b],m}}
+  // (a stretch of a few metres, where two streets meet, has no direction of its own: it keeps the one it was reached with)
+  const go=(i,h0,g0,pr)=>{const e=adj[i];for(let k=0;k<e.length;k+=2){const id=off[i]+k/2,j=e[k];if(done[id]||pr>=0&&j===own[pr])continue;const dx=(nodes[j][0]-nodes[i][0])*kx,dy=(nodes[j][1]-nodes[i][1])*110574;let h=h0,c=e[k+1];
+      if(Math.hypot(dx,dy)>7){h=Math.atan2(dy,dx);if(h0<9){let d=Math.abs(h-h0);if(d>Math.PI)d=2*Math.PI-d;if(d>.5)c+=P*Math.min(1,(d-.5)/.9)*(d>2.5?3:1)}}
+      const ng=g0+c;if(ng<g[id]){g[id]=ng;head[id]=h;from[id]=pr;push(ng+gdist(nodes[j],nodes[t])*hf,id)}}};
+  go(s,99,0,-1);let steps=0,last=-1;
+  while(H.length&&steps++<900000){const [,id]=pop();if(done[id])continue;done[id]=1;if(to[id]===t){last=id;break}go(to[id],head[id],g[id],id)}
+  if(last<0)return null;const path=[nodes[t]];for(let i=last;i>=0;i=from[i])path.push(nodes[own[i]]);path.reverse();
+  let m=S[1]+E[1];for(let k=1;k<path.length;k++)m+=gdist(path[k-1],path[k]);if(m>4*gdist(a,b)+400)return null;return {pts:[a,...path,b],m,in:S[1],out:E[1]}}
 function drawPenPreview(){const p=$('#penp');if(!p||!MAP.pen)return;const pts=MAP.pen.map(q=>scr(q[0],q[1]));
   if(MAP.penKind==='area'){const a=pts[0],b=pts[pts.length-1];const r=Math.hypot(b[0]-a[0],b[1]-a[1]);p.setAttribute('d',`M${a[0]-r},${a[1]}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);p.setAttribute('stroke','#3B82F6');return}
   p.setAttribute('stroke',MAP.penKind==='route'?'#2563EB':'#7C3AED');p.setAttribute('d',pathD(pts))}
@@ -3970,7 +4008,7 @@ function metroQuiet(q){const m=MAP.ml;if(!m||!m.getLayer('metro')||MAP.mq===q)re
   MAP.mq0=MAP.mq0||{};for(const [id,k,v] of Q){if(!m.getLayer(id))continue;if(!(id in MAP.mq0))MAP.mq0[id]=m.getPaintProperty(id,k)??1;m.setPaintProperty(id,k,q?v:MAP.mq0[id])}}
 function metroShow(){const m=MAP.ml;if(!m||!m.getLayer('metro'))return;MAP.mq=null;const v=LAYERS.metro===false?'none':'visible';METROL.forEach(id=>m.setLayoutProperty(id,'visibility',v))}
 // near a city with trains: what a ride and a pass cost there, one tap from the details
-const METRON={tokyo:'Tokyo',osaka:'Osaka',kyoto:'Kyoto',shanghai:'Shanghai',shenzhen:'Shenzhen',hongkong:'Hong Kong'};
+const METRON={tokyo:'Tokyo',osaka:'Osaka',kyoto:'Kyoto',shanghai:'Shanghai',shenzhen:'Shenzhen',hongkong:'Hong Kong',guangzhou:'Guangzhou',chongqing:'Chongqing',chengdu:'Chengdu',xian:'Xi’an',beijing:'Beijing'};
 function metroCity(){if(!METRO||!METRO.ctr||MAP.z<10.5||LAYERS.metro===false)return null;const r=MAP.el.getBoundingClientRect(),[lon,lat]=unscr(r.width/2,r.height/2);
   let best=null,bd=30;for(const [cid,[x,y]] of Object.entries(METRO.ctr)){const d=km({lat,lon},{lat:y,lon:x});if(d<bd&&METRO.fares&&METRO.fares[cid]){bd=d;best=cid}}return best}
 function metroFare(){let el=$('#mfare');const cid=metroCity();if(!cid){el&&el.remove();return}
@@ -3979,13 +4017,137 @@ function metroFare(){let el=$('#mfare');const cid=metroCity();if(!cid){el&&el.re
   const f=METRO.fares[cid],cur=f.cur,sym={JPY:'¥',CNY:'¥',HKD:'HK$'}[cur]||cur+' ',P=v=>v==null?'':typeof v==='number'?sym+fmtN(v):sym+String(v).replace(/\d+/g,n=>fmtN(+n)).replace(/-/g,'–'),cop=v=>typeof v==='number'?' · '+fmtN(toCOP(v,cur))+' COP':'',s=f.single||{};
   const one=s.min!=null?P(s.min)+(s.max!=null?'–'+P(s.max).replace(sym,''):'+'):'';
   const row=(n,v,u,sub)=>`<a class="mfr" href="${esc(u||'#')}" target="_blank" rel="noopener"><span><b>${esc(n)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${P(v)}<small>${cop(v)}</small></em></a>`;
-  el.innerHTML=`<div class="mfh">${ic('train',14,2.2)}<b>${METRON[cid]} trains</b><span>${one?'a ride '+one:''}</span>${ic(el.classList.contains('open')?'down':'chev',12,2.6)}</div>`+(el.classList.contains('open')?`<div class="mfb">
+  el.innerHTML=`<div class="mfh">${ic('train',14,2.2)}<b>${METRON[cid]||'City'} trains</b><span>${one?'a ride '+one:''}</span>${ic(el.classList.contains('open')?'down':'chev',12,2.6)}</div>`+(el.classList.contains('open')?`<div class="mfb">
     ${one?row('One ride',s.min,s.u,(s.max!=null?'up to '+P(s.max)+', ':'')+'by distance'):''}
     ${(f.eg||[]).map(x=>row(x.t,x.pr,x.u)).join('')}
     ${(f.pass||[]).filter(x=>x.pr!=null).map(x=>row(x.n,x.pr,x.u,(x.cov||'').split(';')[0])).join('')}
     ${(f.air||[]).filter(x=>x.pr!=null).map(x=>row(x.n,x.pr,x.u)).join('')}
     ${f.pay?`<p>${esc(f.pay)}</p>`:''}<p class="mfs">Each adult. From the operators' own pages, checked ${esc(fmtSeen(f.seen))}; tap a price for its page.</p></div>`:'');}
 const fmtSeen=s=>{const d=s&&new Date(s);return d&&!isNaN(d)?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'2026'};
+
+// ===== ways.js =====
+// ---------- ways: how a route becomes a line on the map ----------
+// A route arrives as points from the streets, the metro's track or the railway. Before it is drawn it is made clean (no hairpins, fewer
+// points, corners rounded), and the ways of one day are laid out together: a street walked twice is drawn once, and two different ways
+// along the same street run side by side. The printed book uses the same helpers (pdfday.js).
+function wayRound(P,r){if(!P||P.length<3)return P;const R=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);if(!l1||!l2){R.push(b);continue}
+    const t1=Math.min(r,l1*.45)/l1,t2=Math.min(r,l2*.45)/l2,p1=[b[0]-(b[0]-a[0])*t1,b[1]-(b[1]-a[1])*t1],p2=[b[0]+(c[0]-b[0])*t2,b[1]+(c[1]-b[1])*t2];
+    for(let j=0;j<=4;j++){const t=j/4,u=1-t;R.push([u*u*p1[0]+2*u*t*b[0]+t*t*p2[0],u*u*p1[1]+2*u*t*b[1]+t*t*p2[1]])}}R.push(P[P.length-1]);return R}
+// fewer points: whatever strays less than tol from the line between its neighbours goes
+function wayThin(P,tol){const n=P.length;if(n<3)return P;const keep=new Uint8Array(n);keep[0]=keep[n-1]=1;const st=[[0,n-1]];
+  while(st.length){const [s,e]=st.pop(),a=P[s],b=P[e],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);let mi=-1,md=tol;
+    for(let i=s+1;i<e;i++){const d=L<1e-6?Math.hypot(P[i][0]-a[0],P[i][1]-a[1]):Math.abs((P[i][0]-a[0])*dy-(P[i][1]-a[1])*dx)/L;if(d>md){md=d;mi=i}}
+    if(mi>0){keep[mi]=1;st.push([s,mi],[mi,e])}}
+  return P.filter((p,i)=>keep[i])}
+// a route's screen path made clean: no hairpins or little back-and-forth bits, fewer points, corners rounded over a few pixels only,
+// so a line that turns at a crossing stays on the street and never cuts the block
+function wayClean(Q,tol,r){if(!Q||Q.length<3)return Q;tol=tol||3.2;let P=[Q[0]];for(const q of Q)if(Math.hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1])>1.5)P.push(q);if(P.length<2)return [Q[0],Q[Q.length-1]];
+  const last=Q[Q.length-1];if(P[P.length-1]!==last)P[P.length-1]=last;
+  for(let pass=0;pass<4;pass++){let ch=false;for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],u=[b[0]-a[0],b[1]-a[1]],w=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u),lw=Math.hypot(...w);
+      if(!lu||!lw)continue;const cs=(u[0]*w[0]+u[1]*w[1])/(lu*lw);if(cs<-.35&&Math.min(lu,lw)<(tol>4?70:40)){P.splice(i,1);i--;ch=true}}if(!ch)break}
+  return wayRound(wayThin(P,tol),r||6)}
+// a line as points every step pixels along it
+function waySamp(Q,st){const R=[Q[0]];let carry=0;for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);let d=st-carry;while(d<=L){R.push([a[0]+(b[0]-a[0])*d/L,a[1]+(b[1]-a[1])*d/L]);d+=st}carry=L-(d-st)}if(R.length<2||R[R.length-1]!==Q[Q.length-1])R.push(Q[Q.length-1]);return R}
+// how wide each way is drawn: a ride, a taxi, a guided walk (a trail), a plain walk
+const WAYW={ride:6,car:4.6,trail:6.4,walk:4.6};
+// lay the ways of a day out together. W: [{t,col,q:[[x,y],…]}], the most important first; each gets .pts (its whole line) and .runs (the
+// parts to draw). On foot, a stretch already on the map is not drawn again; beside another kind of way it keeps its own lane.
+function wayLay(W){const S=4,C=16,G=new Map(),ck=(x,y)=>Math.floor(x/C)*1e6+Math.floor(y/C);
+  const put=e=>{const k=ck(e.x,e.y);let l=G.get(k);if(!l)G.set(k,l=[]);l.push(e)};
+  const near=(x,y,tx,ty,r,par,ok)=>{let b=null,bd=r;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const l=G.get(ck(x+dx*C,y+dy*C));if(l)for(const e of l){const d=Math.hypot(e.x-x,e.y-y);if(d<bd&&Math.abs(e.tx*tx+e.ty*ty)>par&&ok(e)){bd=d;b=e}}}return b};
+  const dirs=Z=>Z.map((p,i)=>{const a=Z[Math.max(0,i-2)],b=Z[Math.min(Z.length-1,i+2)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [dx/L,dy/L]});
+  W.forEach((w,wi)=>{const foot=w.t==='walk'||w.t==='trail',k=foot?'foot':w.t+(w.col||''),Q=wayClean(w.q,foot?2.4:1.6,w.t==='ride'?12:8);
+    w.pts=Q;w.runs=[];if(!Q||Q.length<2||plen(Q)<3)return;let Z=waySamp(Q,S),D=dirs(Z);const n=Z.length,keep=new Uint8Array(n).fill(1);
+    // the same street a second time
+    const own=[];for(let i=0;i<n;i++){const [x,y]=Z[i],[tx,ty]=D[i];if(near(x,y,tx,ty,foot?7.5:5,.72,e=>e.k===k&&!(e.w===wi&&e.i>i-12)))keep[i]=0;else{const e={x,y,tx,ty,k,w:wi,i,t:w.t};own.push(e);put(e)}}
+    const flat=(v,m)=>{for(let i=0;i<n;){let j=i;while(j<n&&keep[j]===keep[i])j++;if(keep[i]===v&&j-i<m&&!(v===1&&i===0&&j===n))keep.fill(1-v,i,j);i=j}};flat(0,4);flat(1,5);
+    for(const e of own){const l=G.get(ck(e.x,e.y));l.splice(l.indexOf(e),1)}
+    // beside another way on the same street: a lane of its own, on the side it comes from
+    const X=new Array(n).fill(null);for(let i=0;i<n;i++){if(!keep[i])continue;const [x,y]=Z[i],[tx,ty]=D[i];
+      const e=near(x,y,tx,ty,9,.85,e=>e.k!==k);if(!e)continue;const g=(WAYW[w.t]+WAYW[e.t])/2+2.6,nx=-e.ty,ny=e.tx,l=(x-e.x)*nx+(y-e.y)*ny;if(Math.abs(l)<g)X[i]={nx,ny,l,g}}
+    let M=null;for(let i=0;i<n;){if(!X[i]){i++;continue}let j=i,gap=0,last=i;while(j<n&&gap<5){if(X[j]){last=j;gap=0}else gap++;j++}
+      if(last-i>=4){let s=0;const a=X[i],b=X[last],lat=(q,X0,p)=>(q[0]-p[0])*X0.nx+(q[1]-p[1])*X0.ny+X0.l;
+        for(let h=1;h<=10;h++){if(i-h>=0)s+=lat(Z[i-h],a,Z[i]);if(last+h<n){const v=lat(Z[last+h],b,Z[last]);s+=a.nx*b.nx+a.ny*b.ny<0?-v:v}}
+        if(Math.abs(s)<6)s=0,X.slice(i,last+1).forEach(x=>{if(x)s+=x.l});const sd=s<0?-1:1;M=M||Z.map(()=>[0,0]);let pv=a,flip=1;
+        for(let h=i;h<=last;h++){const x=X[h]||pv;if(x!==pv&&x.nx*pv.nx+x.ny*pv.ny<0)flip=-flip;pv=x;const m=sd*flip*x.g-x.l;M[h]=[x.nx*m,x.ny*m]}}
+      i=last+1}
+    if(M){for(let pass=0;pass<2;pass++){const N=M.map(()=>[0,0]);for(let i=0;i<n;i++){let sx=0,sy=0,c=0;for(let h=-4;h<=4;h++){const q=M[clamp(i+h,0,n-1)];sx+=q[0];sy+=q[1];c++}N[i]=[sx/c,sy/c]}M=N}
+      Z=Z.map((p,i)=>{const f=Math.min(1,i/6,(n-1-i)/6);return [p[0]+M[i][0]*f,p[1]+M[i][1]*f]});D=dirs(Z);w.pts=wayRound(wayThin(Z,.7),8)}
+    for(let i=0;i<n;){if(!keep[i]){i++;continue}let j=i;while(j<n&&keep[j])j++;
+      // a part that starts or ends on a street already drawn reaches it, so the two read as one path
+      const R=Z.slice(Math.max(0,i-1),Math.min(n,j+1));if(R.length>1)w.runs.push(M||i>0||j<n?wayRound(wayThin(R,.7),8):Q);i=j}
+    for(let i=0;i<n;i++)if(keep[i])put({x:Z[i][0],y:Z[i][1],tx:D[i][0],ty:D[i][1],k,w:wi,i,t:w.t})});
+  return W}
+// the ways of the day on screen, each with .pts and .runs: laid out once for each quarter step of zoom, then only moved and scaled, so
+// panning and zooming stay smooth. Rides are laid first, then taxis, guided walks and plain walks
+const WAYC=new Map(),WAYO={ride:0,car:1,trail:2,walk:3};
+function wayDay(id,A){for(const w of A)if(!(w.t in WAYO)||w.guess||w.ll.length<2){w.pts=w.ll.map(q=>scr(q[0],q[1]));if(w.t==='rail')w.pts=wayClean(w.pts,1.4,26);w.runs=w.guess?[w.pts]:[]}
+  const W=A.filter(w=>!w.runs||!w.pts).sort((p,q)=>WAYO[p.t]-WAYO[q.t]);if(!W.length)return A;const zc=Math.round(MAP.z*4)/4,w0=256*2**zc,o=W[0].ll[0],[ox,oy]=wxy(o[0],o[1]);
+  const key=id+'|'+W.map(w=>w.t+(w.col||'')+w.ll.length+':'+w.ll[0].map(v=>v.toFixed(4))+w.ll[w.ll.length-1].map(v=>v.toFixed(4))).join(';');let C=WAYC.get(id);if(!C||C.k!==key){if(WAYC.size>6)WAYC.clear();WAYC.set(id,C={k:key,m:new Map()})}
+  let L=C.m.get(zc);if(!L){L=wayLay(W.map(w=>({t:w.t,col:w.col,q:w.ll.map(p=>{const [x,y]=wxy(p[0],p[1]);return [(x-ox)*w0,(y-oy)*w0]})})));if(C.m.size>12)C.m.clear();C.m.set(zc,L)}
+  const s=2**(MAP.z-zc),[sx,sy]=scr(o[0],o[1]),at=Q=>Q.map(p=>[p[0]*s+sx,p[1]*s+sy]);
+  W.forEach((w,i)=>{w.pts=at(L[i].pts);w.runs=L[i].runs.map(at)});return A}
+// drawn the way a transit map draws a route: a ride is a solid band in its line's colour on a white edge with a soft shadow, with small
+// white stops along it and its carriage running the way you go; a taxi is a plain dark line with its car; on foot is always dots: grey for
+// the way between two stops, white on a green trail for a guided walk; a fine dotted line is only a look at something.
+// Returns the paths, the vehicles (to go on top) and the lines the base map's names should keep clear of
+const WALKC='#5B6B7F',WALKR='#16A34A',CARC='#3A404C';
+function waySight(Q){const d=pathD(Q);return `<path d="${d}" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path class="rdots" d="${d}" stroke="${INK}" stroke-width="2" stroke-dasharray="0 6" stroke-linecap="round" fill="none"/>`}
+function waySvg(A,id){let s='',v='';const over=[],RC='stroke-linecap="round" stroke-linejoin="round" fill="none"',P=t=>A.map((w,k)=>[w,k]).filter(([w])=>w.t===t&&w.runs);
+  const lay=(R,col,w,cas,sh)=>R.map(pathD).map(d=>(sh?`<path d="${d}" stroke="${INK}" stroke-opacity=".16" stroke-width="${cas+3}" ${RC} transform="translate(0 1.5)"/>`:'')+`<path d="${d}" stroke="#fff" stroke-width="${cas}" ${RC}/><path class="rsolid" pathLength="1" d="${d}" stroke="${col}" stroke-width="${w}" ${RC}/>`).join('');
+  const dots=(R,w,cas,col,st)=>R.map(pathD).map(d=>(cas?`<path class="rdots" d="${d}" stroke="#fff" stroke-width="${cas}" stroke-dasharray="0 ${st}" ${RC}/>`:'')+`<path class="rdots" d="${d}" stroke="${col}" stroke-width="${w}" stroke-dasharray="0 ${st}" ${RC}/>`).join(''),
+    ghost=(w,h)=>w.guess?`<g opacity=".4">${h}</g>`:h,run=(w,k,mode,col,wd)=>{if(w.runs.length===1&&!w.guess)v+=vehicleOn(pathD(w.runs[0]),mode,col,plen(w.runs[0]),wd,id+mode+k)};
+  for(const [w] of P('sight'))s+=waySight(w.pts);
+  for(const [w] of P('walk'))s+=ghost(w,dots(w.runs,WAYW.walk,8.2,WALKC,9));
+  for(const [w] of P('trail'))s+=w.guess?ghost(w,dots(w.runs,WAYW.walk,8.2,WALKR,9)):lay(w.runs,WALKR,WAYW.trail,10.4)+dots(w.runs,2.4,0,'#fff',8);
+  for(const [w,k] of P('car')){s+=w.guess?ghost(w,dots(w.runs,3,7,CARC,8)):lay(w.runs,CARC,WAYW.car,8.6);run(w,k,'car',CARC,WAYW.car+1)}
+  for(const [w,k] of P('rail')){const d=pathD(w.pts);s+=`<path d="${d}" stroke="#fff" stroke-width="${LW+4}" ${RC}/>`;v+=vehicleLine(d,'train',TRAINC,plen(w.pts),LW,false,id+'rail'+k);over.push(w.pts)}
+  for(const [w,k] of P('ride')){s+=lay(w.runs,w.col,WAYW.ride,10,1);over.push(w.pts);run(w,k,'train',w.col,WAYW.ride);
+    // the stops it passes, where they stand far enough apart to be seen
+    if(w.mid&&plen(w.pts)/(w.mid.length+1)>16)for(const st of w.mid){const q=wayAt(w.pts,scr(st.lon,st.lat));if(q)s+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.7" fill="#fff"/>`}}
+  return {s,v,over}}
+// what a hop is made of, each piece with the way it is travelled: 'walk', 'trail' (a leg inside a guided walk), 'car', 'ride' (a metro line).
+// Until its streets are known a piece is a straight stretch, drawn faint (guess)
+function wayHop(a,b,trail){const H=hopPlan(a,trail?{...b,go:'walk'}:b),A=[+a.lon,+a.lat],B=[+b.lon,+b.lat];
+  if(H.mode==='metro'){const N=H.R.N;return {H,km:H.km,pcs:hopPieces(H,a,b).map(pc=>{if(pc.walk)return {t:'walk',ll:pc.ll};const r=pc.r,L=N.lines[r.line];
+    return {t:'ride',col:lineInk(L.col||'#475569'),ll:pc.ll,ln:L.n,ref:L.ref,min:r.min,a:N.st[r.stops[0]],z:N.st[r.stops[r.stops.length-1]],mid:r.stops.slice(1,-1).map(i=>N.st[i])}})}}
+  if(H.mode!=='walk'){const rt=hopRoute(a,b,'car');return {H,pcs:wayCar(a,b),km:rt?rt.m/1000:km(a,b)*1.3}}
+  const rt=hopRoute(a,b,'foot');return {H,pcs:rt?wayFoot(rt,trail):[{t:trail?'trail':'walk',ll:[A,B],guess:km(a,b)>.08}],km:rt?rt.m/1000:km(a,b)*1.3}}
+// on foot: along the streets. A place far from any street (out on the water, across a gorge) is looked at from the nearest one
+function wayFoot(rt,trail){const n=rt.pts.length,i=rt.in>150&&n>3?1:0,o=rt.out>150&&n>3?1:0;
+  return [i?{t:'sight',ll:rt.pts.slice(0,2)}:null,{t:trail?'trail':'walk',ll:rt.pts.slice(i,n-o)},o?{t:'sight',ll:rt.pts.slice(-2)}:null].filter(Boolean)}
+// a car ride: along the streets, and on foot where the way in or out of the car is longer than a few steps
+function wayCar(a,b,far){const A=[+a.lon,+a.lat],B=[+b.lon,+b.lat],r=km(a,b)>(far?.8:0)?hopRoute({lon:A[0],lat:A[1]},{lon:B[0],lat:B[1]},'car'):null;if(!r)return [{t:'car',ll:[A,B],guess:km(a,b)>(far?.8:.08)}];
+  const n=r.pts.length,i=r.in>60&&n>3?1:0,o=r.out>60&&n>3?1:0;return [i?{t:'walk',ll:r.pts.slice(0,2)}:null,{t:'car',ll:r.pts.slice(i,n-o)},o?{t:'walk',ll:r.pts.slice(-2)}:null].filter(Boolean)}
+// the point of a line nearest to a place, when it passes that close
+function wayAt(Q,p,mx=40){let b=null,bd=mx;for(let i=1;i<Q.length;i++){const A=Q[i-1],B=Q[i],dx=B[0]-A[0],dy=B[1]-A[1],l=dx*dx+dy*dy,t=l?clamp(((p[0]-A[0])*dx+(p[1]-A[1])*dy)/l,0,1):0,x=A[0]+dx*t,y=A[1]+dy*t,d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=[x,y]}}return b}
+
+// ---------- the lines between cities ----------
+// Each line has two ways to bend: along first and then across at 45°, or the other way round. All of them are chosen together, so lines
+// leave a station in different directions, cross as little as possible, never run through another city, and have no tiny stub at a station
+let BENDC={k:'',v:null};
+function lineBends(L){const key=L.map(o=>o.a.id+o.a.lon.toFixed(2)+','+o.a.lat.toFixed(2)+'>'+o.b.id+o.b.lon.toFixed(2)+','+o.b.lat.toFixed(2)+o.mode).join('|');if(BENDC.k===key)return BENDC.v;
+  const W=L.map(o=>[wxy(o.a.lon,o.a.lat),wxy(o.b.lon,o.b.lat)]),big=Math.max(1e-9,...W.map(([p,q])=>Math.hypot(q[0]-p[0],q[1]-p[1]))),sc=1000/big,pt=W.map(w=>w.map(p=>[p[0]*sc,p[1]*sc]));
+  const opt=pt.map(([p,q],i)=>[false,true].map(d=>bendAt(p,q,d))),segs=P=>P.slice(1).map((q,k)=>[P[k],q]);
+  const off=(p,[a,b])=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l,0,1):0;return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)};
+  const side=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),cross=([a,b],[c,d])=>side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0;
+  const one=opt.map((o,i)=>o.map((P,d)=>{let c=d===(L[i].mode!=='train'?1:0)?0:.1;const s=segs(P);if(s.length>1){const m=Math.min(...s.map(([a,b])=>Math.hypot(b[0]-a[0],b[1]-a[1])));if(m<70)c+=(70-m)/70}
+    pt.forEach((w,j)=>w.forEach(q=>{if(Math.hypot(q[0]-P[0][0],q[1]-P[0][1])>45&&Math.hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1])>45&&s.some(g=>off(q,g)<26))c+=2.5}));return c}));
+  const dirOf=(P,q)=>{const e=Math.hypot(P[0][0]-q[0],P[0][1]-q[1])<1,a=e?P[0]:P[P.length-1],b=e?P[1]:P[P.length-2];return Math.atan2(b[1]-a[1],b[0]-a[0])};
+  const two=(i,di,j,dj)=>{const A=opt[i][di],B=opt[j][dj];let c=0;for(const a of segs(A))for(const b of segs(B))if(cross(a,b))c+=5;
+    for(const p of pt[i])for(const q of pt[j])if(Math.hypot(p[0]-q[0],p[1]-q[1])<1){let t=Math.abs(dirOf(A,p)-dirOf(B,p));if(t>Math.PI)t=2*Math.PI-t;t=t*180/Math.PI;c+=t<20?6:t<60?2:t<100?.5:t<140?.2:0}return c};
+  const n=L.length,T2=new Map(),tw=(i,a,j,b)=>{const k=i*4000+j*4+a*2+b;let v=T2.get(k);if(v==null)T2.set(k,v=two(i,a,j,b));return v};
+  const cost=v=>{let c=0;for(let i=0;i<n;i++){c+=one[i][v[i]];for(let j=i+1;j<n;j++)c+=tw(i,v[i],j,v[j])}return c};
+  let best=L.map(o=>o.mode!=='train'?1:0),bc=cost(best);
+  if(n<=9)for(let m=0;m<1<<n;m++){const v=best.map((x,i)=>m>>i&1),c=cost(v);if(c<bc-1e-9){bc=c;best=v}}
+  else for(let pass=0;pass<6;pass++){let ch=false;for(let i=0;i<n;i++){const v=best.slice();v[i]=1-v[i];const c=cost(v);if(c<bc-1e-9){bc=c;best=v;ch=true}}if(!ch)break}
+  BENDC={k:key,v:best.map(x=>!!x)};return BENDC.v}
+// the corner of one line; within a few degrees of straight there is none
+function bendAt(p,q,diagFirst){const dx=q[0]-p[0],dy=q[1]-p[1],ax=Math.abs(dx),ay=Math.abs(dy),d=Math.min(ax,ay),m=Math.max(ax,ay)||1;if(d/m<.07||d/m>.88)return [p,q];
+  const sx=Math.sign(dx),sy=Math.sign(dy);return [p,diagFirst?[p[0]+sx*d,p[1]+sy*d]:ax>ay?[p[0]+sx*(ax-d),p[1]]:[p[0],p[1]+sy*(ay-d)],q]}
+// the names the base map prints under a line: each straight run as a box as wide as a name, so no line strikes a name through
+function wayOver(PS){const w=46,h=11,out=[];for(const P of PS){const Q=wayThin(P,6);for(let k=1;k<Q.length;k++){let [a,b]=[Q[k-1],Q[k]];if(a[0]>b[0])[a,b]=[b,a];
+    const up=b[1]<a[1];out.push((up?[[a[0]-w,a[1]-h],[b[0]-w,b[1]-h],[b[0]+w,b[1]-h],[b[0]+w,b[1]+h],[a[0]+w,a[1]+h],[a[0]-w,a[1]+h]]:[[a[0]-w,a[1]-h],[a[0]+w,a[1]-h],[b[0]+w,b[1]-h],[b[0]+w,b[1]+h],[b[0]-w,b[1]+h],[a[0]-w,a[1]+h]]))}}return out}
 
 // ===== mapstyle.js =====
 // The game-style base map: OpenStreetMap vector tiles (OpenFreeMap) drawn as Mini Motorways land.
@@ -3999,13 +4161,13 @@ let ROADF=true;const PLACEF=['match',['get','class'],['city','town','suburb','ne
 // the trip's stations sit where the map would print those cities' names: leave a clear ring round each, sized for the zoom
 // The trip's stations and tags sit where the map would print its own names: those names give way.
 // Stations get a clear ring sized for the zoom; tags and pills get their box, refreshed a moment after the map stops moving.
-let AVOID={pts:[],rects:[],k:'',t:0};
+let AVOID={pts:[],rects:[],lines:[],k:'',t:0};
 function avoidStations(map,pts){AVOID.pts=pts;applyAvoid(map)}
-function hideUnder(map,rects){AVOID.rects=rects;clearTimeout(AVOID.t);AVOID.t=setTimeout(()=>applyAvoid(map),160)}
-function applyAvoid(map){if(!map||!map.isStyleLoaded())return;const {pts,rects}=AVOID;
-  const k=pts.map(p=>p.join()).join(';')+'|'+rects.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';');if(k===AVOID.k)return;AVOID.k=k;
+function hideUnder(map,rects,lines){AVOID.rects=rects;AVOID.lines=lines||[];clearTimeout(AVOID.t);AVOID.t=setTimeout(()=>applyAvoid(map),160)}
+function applyAvoid(map){if(!map||!map.isStyleLoaded())return;const {pts,rects,lines}=AVOID;
+  const k=pts.map(p=>p.join()).join(';')+'|'+rects.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';')+'|'+lines.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';');if(k===AVOID.k)return;AVOID.k=k;
   const ring=r=>pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]});
-  const boxes=rects.map(([[x0,y0],[x1,y1]])=>[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]);
+  const boxes=rects.map(([[x0,y0],[x1,y1]])=>[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]).concat(lines.map(Q=>[[...Q,Q[0]]]));
   const out=polys=>polys.length?['!',['within',{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:polys}}]]:true;
   const f=(base,r)=>['all',base,out(r==null?boxes:ring(r).concat(boxes))];
   map.setFilter('place-label',pts.length?['step',['zoom'],f(PLACEF,2.6),5,f(PLACEF,1.3),6,f(PLACEF,.55),7.5,f(PLACEF,.25),9,f(PLACEF)]:f(PLACEF));
@@ -4293,7 +4455,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820)UI.tab='plan';{const t=todayDay();if(t.live){UI.day=t.d;UI.scope='day'}}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='f93020f31a39';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='a85dfdf17b43';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4980,20 +5142,6 @@ const PDFC=new Map();
 function pdfDeep(c){if(PDFC.has(c))return PDFC.get(c);const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return c||'#1b1a19';let v=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16));
   const lum=a=>{const f=a.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
   for(let k=0;k<40&&1.05/(lum(v)+.05)<4.6;k++)v=v.map(x=>x*.965);const r='#'+v.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');PDFC.set(c,r);return r}
-// a route's screen path made clean: no hairpins or little back-and-forth bits, fewer points, corners rounded
-function pdfClean(Q,tol){if(!Q||Q.length<3)return Q;tol=tol||3.2;let P=[Q[0]];for(const q of Q)if(Math.hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1])>1.5)P.push(q);if(P.length<2)return [Q[0],Q[Q.length-1]];
-  const last=Q[Q.length-1];if(P[P.length-1]!==last)P[P.length-1]=last;
-  for(let pass=0;pass<4;pass++){let ch=false;for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],u=[b[0]-a[0],b[1]-a[1]],w=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u),lw=Math.hypot(...w);
-      if(!lu||!lw)continue;const cs=(u[0]*w[0]+u[1]*w[1])/(lu*lw);if(cs<-.35&&Math.min(lu,lw)<(tol>4?70:40)){P.splice(i,1);i--;ch=true}}if(!ch)break}
-  const dp=(A)=>{if(A.length<3)return A;const a=A[0],b=A[A.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let mi=0,md=0;
-    for(let i=1;i<A.length-1;i++){const d=Math.abs((A[i][0]-a[0])*dy-(A[i][1]-a[1])*dx)/L;if(d>md){md=d;mi=i}}return md>tol?dp(A.slice(0,mi+1)).slice(0,-1).concat(dp(A.slice(mi))):[a,b]};
-  P=dp(P);return pdfRound(P,6)}
-// each corner rounded off over a few pixels only, so a line that turns at a crossing stays on the street and never cuts the block
-// a line as points every step pixels along it
-function pdfSamp(Q,st){const R=[Q[0]];let carry=0;for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);let d=st-carry;while(d<=L){R.push([a[0]+(b[0]-a[0])*d/L,a[1]+(b[1]-a[1])*d/L]);d+=st}carry=L-(d-st)}if(R.length<2||R[R.length-1]!==Q[Q.length-1])R.push(Q[Q.length-1]);return R}
-function pdfRound(P,r){if(!P||P.length<3)return P;const R=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);if(!l1||!l2){R.push(b);continue}
-    const t1=Math.min(r,l1*.45)/l1,t2=Math.min(r,l2*.45)/l2,p1=[b[0]-(b[0]-a[0])*t1,b[1]-(b[1]-a[1])*t1],p2=[b[0]+(c[0]-b[0])*t2,b[1]+(c[1]-b[1])*t2];
-    for(let j=0;j<=4;j++){const t=j/4,u=1-t;R.push([u*u*p1[0]+2*u*t*b[0]+t*t*p2[0],u*u*p1[1]+2*u*t*b[1]+t*t*p2[1]])}}R.push(P[P.length-1]);return R}
 function pdfBaseImg(v){const u=PDFM.url.get(v.key);if(!u)PDFM.want.set(v.key,{lon:v.lon,lat:v.lat,z:v.z,W:v.W,H:v.H,wrap:!!v.wrap});
   return u?`<img class="mb" src="${pdfEsc(u)}" alt="">`:'<div class="mb"></div>'}
 function pdfFrame(v,svg,html,cls){return `<div class="mf ${cls||''}" style="width:${pdfMm(v.W)}mm;height:${pdfMm(v.H)}mm">${pdfBaseImg(v)}<svg class="mo" viewBox="0 0 ${v.W} ${v.H}" preserveAspectRatio="none">${svg}</svg>${html||''}<span class="attr">© OpenStreetMap · OpenFreeMap</span></div>`}
@@ -5007,7 +5155,7 @@ function pdfAlong(Q,f){let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-
 const pdfLen=Q=>{let L=0;for(let k=1;k<Q.length;k++)L+=Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]);return L};
 // the live map's ways of drawing a route (map.js, the day layer): a ride on a white edge with a soft shadow, a walk as ringed dots,
 // a taxi as a band in the day's colour, a leg inside a walk as a soft green trail, a train or flight as its board line with its vehicle
-const PRC='stroke-linecap="round" stroke-linejoin="round" fill="none"',CARC='#4B5260';
+const PRC='stroke-linecap="round" stroke-linejoin="round" fill="none"';
 function pdfBoard(P,mode,w,veh){const col=mode==='flight'?FLIGHTC:TRAINC,d=pdfDs(P);let s=`<path d="${d}" stroke="#fff" stroke-width="${w+5}" ${PRC}/><path d="${d}" stroke="${col}" stroke-width="${w}" ${PRC}/>`;
   if(veh&&pdfLen(P)>90){const [x,y,a]=pdfAlong(P,.5),V=vehShape(mode==='flight'?'flight':'train',col,w);s+=`<g transform="translate(${pdfF(x)} ${pdfF(y)}) rotate(${a.toFixed(0)})">${V.g}</g>`}return s}
 const pdfInk=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#fff';const n=parseInt(m[1],16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255>.62?'#1E1E24':'#fff'};
@@ -5038,7 +5186,7 @@ function pdfDay(d){const ds=dayRoute(d).map(i=>({...i}));
         h.pcs.push({t:'ride',ll:pc.ll,col:lineInk(L.col||'#475569'),ln:L.n,ref:String(L.ref||String(L.n||'').replace(/\D+/g,'')||'M').slice(0,3),min:pc.r.min,a:N.st[pc.r.stops[0]],z:N.st[pc.r.stops[pc.r.stops.length-1]]})}
       let f=H.R.fare,est=false;if(!f){const s=MX&&MX.fares&&MX.fares[N.st[H.R.walkIn.st].net],S=s&&s.single;if(S&&S.min!=null){f={p:Math.round((S.min+(S.max||S.min))/2),cur:s.cur};est=true}}
       if(f){h.fare=f;h.est=est;h.cost=toCOP(f.p,f.cur)}h.wIn=H.R.walkIn.min;h.wOut=H.R.walkOut.min}
-    else{const rt=hopRoute(a,b,H.mode==='walk'||inW(k)?'foot':'car');h.pcs.push({t:inW(k)?'paseo':H.mode==='walk'?'walk':'car',ll:rt?rt.pts:[[a.lon,a.lat],[b.lon,b.lat]]});
+    else{const rt=hopRoute(a,b,H.mode==='walk'||inW(k)?'foot':'car');const foot=H.mode==='walk'||inW(k),fw=rt&&foot?wayFoot(rt).find(w=>w.t!=='sight').ll:rt&&rt.pts;h.pcs.push({t:inW(k)?'paseo':foot?'walk':'car',ll:fw||[[a.lon,a.lat],[b.lon,b.lat]]});
       if(rt&&rt.m){h.km=rt.m/1000;
         // a long ride (to an airport or a station out of town) is mostly on highways: timed by the length of the road, not at town speed
         if(H.mode==='didi'&&!inW(k)&&h.km>12)h.min=Math.round(5+(8/22+(h.km-8)/60)*60)}
@@ -5085,8 +5233,8 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};
 
   // ---- the ways ----
   const cleanPc=(pc,PJ)=>{const Q=pc.ll.map(q=>PJ(q[0],q[1]));if(Q.length<2)return null;const a=Q[0],b=Q[Q.length-1];
-    if(pc.t==='ride')return pdfClean(Q,2.2);if(pc.t==='car')return Math.hypot(b[0]-a[0],b[1]-a[1])<6?null:pdfClean(Q,3);
-    if(pc.t==='walk'||pc.t==='paseo')return pdfLen(Q)<18?null:pdfClean(Q,2.6);return Q};
+    if(pc.t==='ride')return wayClean(Q,2.2);if(pc.t==='car')return Math.hypot(b[0]-a[0],b[1]-a[1])<6?null:wayClean(Q,3);
+    if(pc.t==='walk'||pc.t==='paseo')return pdfLen(Q)<18?null:wayClean(Q,2.6);return Q};
   const nearQ=(Q,R,th)=>{let hit=0,m=0;for(let j=0;j<Q.length;j+=Math.max(1,Math.floor(Q.length/30))){m++;if(pdfOff(Q[j],R)<th)hit++}return m?hit/m:0};
   const tone=(c,f)=>{const h=String(c||'#888').replace('#',''),k=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16),r=k>>16&255,g=k>>8&255,b=k&255,lum=(.299*r+.587*g+.114*b)/255,ff=lum>.55?-f:f*1.15,m=x=>Math.round(ff<0?x*(1+ff):x+(255-x)*ff);return `rgb(${m(r)},${m(g)},${m(b)})`};
   // one way drawn: on foot a row of round dots in the day's colour; a ride or a car its line on a white edge, with a plain row of
@@ -5124,7 +5272,7 @@ function pdfDayMap(M,seg,W,H,o){PDF_USED.clear();o=o||{};
   {const stopP=keys.map(k=>P(k)),ACC=[],ACCW=[],e=q=>q[q.length-1];
     for(const p of SP){if(p.t==='board'){p.ok=1;continue}const foot=p.t==='walk'||p.t==='paseo';
       if(foot&&!p.short){const a=p.Q[0],b=e(p.Q);if(pdfLen(p.Q)<120&&stopP.some(q=>Math.hypot(q[0]-a[0],q[1]-a[1])<26&&Math.hypot(q[0]-b[0],q[1]-b[1])<26))continue}
-      if(foot){const Z=pdfSamp(p.Q,3),runs=[];let cur=[];Z.forEach((q,ix)=>{if(ACCW.some(R=>pdfOff(q,R)<11)||(ix>10&&pdfOff(q,Z.slice(0,ix-8))<11)){if(cur.length>4)runs.push(cur);cur=[]}else cur.push(q)});if(cur.length>4)runs.push(cur);
+      if(foot){const Z=waySamp(p.Q,3),runs=[];let cur=[];Z.forEach((q,ix)=>{if(ACCW.some(R=>pdfOff(q,R)<11)||(ix>10&&pdfOff(q,Z.slice(0,ix-8))<11)){if(cur.length>4)runs.push(cur);cur=[]}else cur.push(q)});if(cur.length>4)runs.push(cur);
         if(!runs.length)continue;p.ok=1;p.runs=runs;ACCW.push(...runs);ACC.push(p);continue}
       const hit=ACC.find(r=>nearQ(p.Q,r.Q,9)>.5);if(!hit){ACC.push(p);p.ok=1;continue}
       const rev=Math.hypot(p.Q[0][0]-e(hit.Q)[0],p.Q[0][1]-e(hit.Q)[1])<40&&Math.hypot(e(p.Q)[0]-hit.Q[0][0],e(p.Q)[1]-hit.Q[0][1])<40;
@@ -8012,7 +8160,7 @@ function gBig(p,x,y,placed){const R=[x-34,y-76,x+34,y+30];R.keep=1;placed.push(R
 function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;if(UI.xg==='@top')return gTopMap(scr,on,free,placed);let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
   if(dpOn()&&!UI.xd&&(!f||f.k==='p')){const d=GD.D['@plan'];if(d&&d.c===UI.xg&&d.s.length)f={k:'d',d}}
   const S=p=>scr(p.ll[1],p.ll[0]);
-  if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=ps.slice(1).map((p,k)=>hopSvg(gLL(ps[k]),gLL(p),scr,GTC[f.d.t]||'#111827')).join('')+ps.map(p=>p.k==='walk'?dpPath(p,scr):'').join('');
+  if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);const G=waySvg(wayDay('g'+(f.d.id||f.d.n||''),[...ps.slice(1).flatMap((p,k)=>wayHop(gLL(ps[k]),gLL(p)).pcs),...ps.filter(p=>p.k==='walk').map(p=>({t:'trail',ll:dpLL(p)})).filter(w=>w.ll.length>1)]),'g');out.s+=G.s+G.v;
     ps.forEach((p,i)=>{const [x,y]=xy[i];const R=[x-22,y-22,x+22,y+22];R.keep=1;placed.push(R);out.h+=gPinH(p,x,y,' num',i+1)});
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
   if(f&&f.k==='r'||UI.xt==='routes'||UI.xg==='@routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
@@ -8031,7 +8179,7 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
     const show=f&&f.k==='r'?[f.r]:L.routes;for(const r of show)r.s.forEach((s,i)=>{const [x,y]=scr(s.ll[1],s.ll[0]);if(!on(x,y,0))return;const R=[x-18,y-18,x+18,y+18];if(!free(R))return;R.keep=1;placed.push(R);
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
     return out}
-  const sel=f&&f.k==='p'?f.p:null;if(sel){if(sel.k==='walk')out.s+=dpPath(sel,scr);const [x,y]=S(sel);out.h+=gBig(sel,x,y,placed)}
+  const sel=f&&f.k==='p'?f.p:null;if(sel){if(sel.k==='walk'&&dpLL(sel).length>1)out.s+=waySvg(wayDay('p'+sel.id,[{t:'trail',ll:dpLL(sel)}]),'p').s;const [x,y]=S(sel);out.h+=gBig(sel,x,y,placed)}
   const list=f&&f.k==='b'?gStores(f.b,UI.xg):UI.xt==='routes'||UI.xt==='plan'?[]:UI.xt==='best'?gBest(GD.C[UI.xg],L).flatMap(s=>s[2]):UI.xt==='shop'?L.stores.concat(L.rstores):L[UI.xt]||[];let n=0;
   for(const p of list){if(p===sel)continue;const [x,y]=S(p);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;r.keep=1;placed.push(r);out.h+=gPinH(p,x,y);if(++n>=90)break}
   return out}
@@ -8322,7 +8470,7 @@ function dpPage(c){const s=dpGet(c),st=dpStops(c),t=gNearTrip(c);dpDay(c);let pu
 function dpWalk(p){if(!p.pts||!p.pts.length)return '';
   return `<ol class="gwk">${p.pts.map((x,i)=>`<li><b>${i+1}</b><span><em>${esc(x.n)}</em>${x.y?`<small>${esc(x.y)}</small>`:''}</span></li>`).join('')}</ol>`}
 // a walk on the map: its path through the streets, else straight between its stops
-function dpPath(p,scr,col){const ll=p.path&&p.path.length>1?p.path:(p.pts||[]).map(x=>x.ll);if(ll.length<2)return '';return gLine(ll.map(([a,b])=>scr(b,a)),col||GKC.walk,4)}
+function dpLL(p){return (p.path&&p.path.length>1?p.path:(p.pts||[]).map(x=>x.ll)).map(([a,b])=>[b,a])}
 
 Object.assign(ACT,{
   // swap a stop for an option, or put an option in a part of the day
@@ -8749,15 +8897,6 @@ function mxWalk(p,q){if(gdist(p,q)<80)return [p,q];const rt=typeof hopRoute==='f
 function hopPieces(H,a,b){const N=H.R.N,out=[];let at=[a.lon,a.lat];
   for(const r of H.R.rides){const g=mxShape(N,r),s0=N.st[r.stops[0]],w=mxWalk(at,[s0.lon,s0.lat]);out.push({walk:1,ll:[...w,g[0]]},{r,ll:g});at=g[g.length-1]}
   const z=N.st[H.R.rides[H.R.rides.length-1].stops.slice(-1)[0]],w=mxWalk([z.lon,z.lat],[b.lon,b.lat]);out.push({walk:1,ll:[at,...w]});return out}
-// one hop drawn on the map the way it is travelled: a metro ride along its line's track in the line's colour with a dotted walk at each end,
-// a walk along the streets (dotted), a DiDi along the roads; straight only until the streets have loaded. scr(lon,lat) gives screen points
-function hopSvg(a,b,scr,col){const H=hopPlan(a,b),line=(pts,c,w,dash)=>{if(pts.length<2)return '';const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
-    return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="0.1 6.5"':''}/>`};
-  const A=scr(a.lon,a.lat),B=scr(b.lon,b.lat);
-  if(H.mode==='metro'){const N=H.R.N;let s='';
-    for(const pc of hopPieces(H,a,b)){const q=pc.ll.map(p=>scr(p[0],p[1]));s+=pc.walk?line(q,col,3.2,1):line(q,N.lines[pc.r.line].col||'#475569',4.6)}return s}
-  const rt=typeof hopRoute==='function'?hopRoute(a,b,H.mode==='walk'?'foot':'car'):null;
-  return line(rt?rt.pts.map(q=>scr(q[0],q[1])):[A,B],col,H.mode==='walk'?3.2:3.4,H.mode==='walk')}
 // ---------- the day's metro rides as costs in the Trip sheet ----------
 // The stops of a day in time order, as the map joins them (the same filter as the day route in map.js)
 function dayStopsOf(d){return dayRoute(d)}
@@ -8887,9 +9026,9 @@ function renderCity(){const el=$('#city');const c=cityById(UI.cityView);if(!c){e
   const W=el.clientWidth,H=el.clientHeight,n=2**CV.z,cx=CV.x*n*TS-W/2,cy=CV.y*n*TS-H/2;let tiles='';
   for(let tx=Math.floor(cx/TS);tx<=Math.floor((cx+W)/TS);tx++)for(let ty=Math.floor(cy/TS);ty<=Math.floor((cy+H)/TS);ty++){if(ty<0||ty>=n)continue;const wx=((tx%n)+n)%n;
     tiles+=`<img class="tile" alt="" referrerpolicy="strict-origin-when-cross-origin" src="https://tile.openstreetmap.org/${CV.z}/${wx}/${ty}.png" style="left:${Math.round(tx*TS-cx)}px;top:${Math.round(ty*TS-cy)}px">`}
-  const st=dayStops(),L=legs();const col={walk:'#16A34A',didi:'#E8590C',metro:'#4F46E5'};
-  const paths=L.map((g,k)=>{const pts=(g.geo||[[g.a.lon,g.a.lat],[g.b.lon,g.b.lat]]).map(p=>cvPx(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
-    return `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${col[g.mode]}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" ${g.routed||g.mode==='metro'?'':'stroke-dasharray="1 8"'} data-act="leg2" data-k="${k}" style="cursor:pointer;pointer-events:stroke"/>`}).join('');
+  const st=dayStops(),L=legs();const col={walk:WALKR,didi:CARC,metro:'#4F46E5'};
+  const paths=L.map((g,k)=>{const pts=wayClean((g.geo||[[g.a.lon,g.a.lat],[g.b.lon,g.b.lat]]).map(p=>cvPx(p[0],p[1])),2,8).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),dash=g.routed||g.mode==='metro'?'':'stroke-dasharray="1 8"';
+    return `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${col[g.mode]}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" ${dash} data-act="leg2" data-k="${k}" style="cursor:pointer;pointer-events:stroke"/>`}).join('');
   const chips=L.map((g,k)=>{const pts=g.geo||[[g.a.lon,g.a.lat],[g.b.lon,g.b.lat]];const m=pts[Math.floor(pts.length/2)];const [x,y]=g.geo?cvPx(m[0],m[1]):cvPx((g.a.lon+g.b.lon)/2,(g.a.lat+g.b.lat)/2);
     const [ax,ay]=cvPx(g.a.lon,g.a.lat),[bx,by]=cvPx(g.b.lon,g.b.lat);if(Math.hypot(ax-bx,ay-by)<120)return '';
     const t=g.mode==='didi'?`${ic('taxi',11,2.2)} DiDi · ${g.dist.toFixed(0)} km · ${Math.round(g.min)} min`:g.mode==='metro'?`${ic('metro',11,2.2)} Metro · ${Math.round(g.min)} min`:`${ic('walk',11,2.2)} ${g.dist.toFixed(1)} km`;

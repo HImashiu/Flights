@@ -9,13 +9,13 @@ let ROADF=true;const PLACEF=['match',['get','class'],['city','town','suburb','ne
 // the trip's stations sit where the map would print those cities' names: leave a clear ring round each, sized for the zoom
 // The trip's stations and tags sit where the map would print its own names: those names give way.
 // Stations get a clear ring sized for the zoom; tags and pills get their box, refreshed a moment after the map stops moving.
-let AVOID={pts:[],rects:[],k:'',t:0};
+let AVOID={pts:[],rects:[],lines:[],k:'',t:0};
 function avoidStations(map,pts){AVOID.pts=pts;applyAvoid(map)}
-function hideUnder(map,rects){AVOID.rects=rects;clearTimeout(AVOID.t);AVOID.t=setTimeout(()=>applyAvoid(map),160)}
-function applyAvoid(map){if(!map||!map.isStyleLoaded())return;const {pts,rects}=AVOID;
-  const k=pts.map(p=>p.join()).join(';')+'|'+rects.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';');if(k===AVOID.k)return;AVOID.k=k;
+function hideUnder(map,rects,lines){AVOID.rects=rects;AVOID.lines=lines||[];clearTimeout(AVOID.t);AVOID.t=setTimeout(()=>applyAvoid(map),160)}
+function applyAvoid(map){if(!map||!map.isStyleLoaded())return;const {pts,rects,lines}=AVOID;
+  const k=pts.map(p=>p.join()).join(';')+'|'+rects.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';')+'|'+lines.map(r=>r.flat().map(v=>v.toFixed(3)).join()).join(';');if(k===AVOID.k)return;AVOID.k=k;
   const ring=r=>pts.map(([lon,lat])=>{const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;c.push([lon+r*Math.cos(a)/Math.cos(lat*Math.PI/180),lat+r*Math.sin(a)])}return [c]});
-  const boxes=rects.map(([[x0,y0],[x1,y1]])=>[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]);
+  const boxes=rects.map(([[x0,y0],[x1,y1]])=>[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]).concat(lines.map(Q=>[[...Q,Q[0]]]));
   const out=polys=>polys.length?['!',['within',{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:polys}}]]:true;
   const f=(base,r)=>['all',base,out(r==null?boxes:ring(r).concat(boxes))];
   map.setFilter('place-label',pts.length?['step',['zoom'],f(PLACEF,2.6),5,f(PLACEF,1.3),6,f(PLACEF,.55),7.5,f(PLACEF,.25),9,f(PLACEF)]:f(PLACEF));

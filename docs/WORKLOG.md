@@ -593,3 +593,22 @@ black pills, big light numbers, round icons, a white sheet over a dark head), "A
 broke. A city's rides on the day you arrive mixed in the stops of the city before it (a 1,768 km DiDi).
 
 **Check.** `sheet.js` is a new browser script (desktop and phone); `strip.js` drags the marker and a tower, and undoes it.
+
+## The paths on the maps (26 Dec)
+
+**Asked.** "Can you improve the paths on the maps".
+
+**Built.** One file (`ways.js`) now draws every path, on the trip map, in Explore, on the city map and in the PDF.
+- Trip lines choose their bends together: they do not cross each other where they can avoid it, do not run through a city they do not
+  stop at, and meet at their station. Place names under a line are hidden.
+- A day's path follows the streets from the door, not from the nearest corner, and prefers fewer turns. Corners are round, a street is
+  drawn once even when it is walked twice, and a taxi and a walk on one street run side by side.
+- What you travel by is clear without a legend: metro in its line's colour with its stops, taxi dark with its car, guided walk green with
+  white dots, walk in grey dots.
+- A place seen from the train (Mount Ōmuro) or across the water gets a fine line of sight instead of a path that nobody walks.
+- The ways found are kept on the device, so a day opens with its paths in place.
+- Explore: with a day plan open, only that plan's path is on the map.
+
+**Fixed on the way.** Day 6 drew its train twice and a long dashed detour. Chongqing, Chengdu, Xi'an, Beijing and Guangzhou had an
+"undefined trains" button. A photo that never comes left the browser's broken picture on the map. `tests/e2e/wk.js` had failed since the
+new layout: it looked for the word "Map" in the phone's bar, which now shows only the current tab's word.

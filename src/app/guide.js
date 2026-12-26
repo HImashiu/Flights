@@ -252,7 +252,7 @@ function gBig(p,x,y,placed){const R=[x-34,y-76,x+34,y+30];R.keep=1;placed.push(R
 function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return out;if(UI.xg==='@top')return gTopMap(scr,on,free,placed);let f=gFocus(UI.xh)||gFocus(UI.xd);const L=gLists(UI.xg);if(f&&f.k==='p'&&UI.xd&&UI.xd[0]!=='p')f=gFocus(UI.xd)||f;
   if(dpOn()&&!UI.xd&&(!f||f.k==='p')){const d=GD.D['@plan'];if(d&&d.c===UI.xg&&d.s.length)f={k:'d',d}}
   const S=p=>scr(p.ll[1],p.ll[0]);
-  if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);out.s+=ps.slice(1).map((p,k)=>hopSvg(gLL(ps[k]),gLL(p),scr,GTC[f.d.t]||'#111827')).join('')+ps.map(p=>p.k==='walk'?dpPath(p,scr):'').join('');
+  if(f&&f.k==='d'){const ps=f.d.s.map(s=>GD.P[s[1]]),xy=ps.map(S);const G=waySvg(wayDay('g'+(f.d.id||f.d.n||''),[...ps.slice(1).flatMap((p,k)=>wayHop(gLL(ps[k]),gLL(p)).pcs),...ps.filter(p=>p.k==='walk').map(p=>({t:'trail',ll:dpLL(p)})).filter(w=>w.ll.length>1)]),'g');out.s+=G.s+G.v;
     ps.forEach((p,i)=>{const [x,y]=xy[i];const R=[x-22,y-22,x+22,y+22];R.keep=1;placed.push(R);out.h+=gPinH(p,x,y,' num',i+1)});
     const hp=gFocus(UI.xh);if(hp&&hp.k==='p'){const [x,y]=S(hp.p);out.h+=gBig(hp.p,x,y,placed)}return out}
   if(f&&f.k==='r'||UI.xt==='routes'||UI.xg==='@routes'){const rs=f&&f.k==='r'?[f.r,...L.routes.filter(r=>r!==f.r)]:L.routes;
@@ -271,7 +271,7 @@ function gMap(scr,on,free,placed){const out={s:'',h:''};if(!GD||!UI.xg)return ou
     const show=f&&f.k==='r'?[f.r]:L.routes;for(const r of show)r.s.forEach((s,i)=>{const [x,y]=scr(s.ll[1],s.ll[0]);if(!on(x,y,0))return;const R=[x-18,y-18,x+18,y+18];if(!free(R))return;R.keep=1;placed.push(R);
       out.h+=`<span class="xpin gp${s.img?'':' dot'}" style="left:${x}px;top:${y}px;--k:#2F64E0" data-gs="${r.id}:${i}" data-act="gopen" data-g="r:${r.id}" aria-label="${esc(s.n)}">${s.img?`<img src="${esc(gImg(s.img,120))}" alt="">`:ic('pin',14,2.2)}</span>`});
     return out}
-  const sel=f&&f.k==='p'?f.p:null;if(sel){if(sel.k==='walk')out.s+=dpPath(sel,scr);const [x,y]=S(sel);out.h+=gBig(sel,x,y,placed)}
+  const sel=f&&f.k==='p'?f.p:null;if(sel){if(sel.k==='walk'&&dpLL(sel).length>1)out.s+=waySvg(wayDay('p'+sel.id,[{t:'trail',ll:dpLL(sel)}]),'p').s;const [x,y]=S(sel);out.h+=gBig(sel,x,y,placed)}
   const list=f&&f.k==='b'?gStores(f.b,UI.xg):UI.xt==='routes'||UI.xt==='plan'?[]:UI.xt==='best'?gBest(GD.C[UI.xg],L).flatMap(s=>s[2]):UI.xt==='shop'?L.stores.concat(L.rstores):L[UI.xt]||[];let n=0;
   for(const p of list){if(p===sel)continue;const [x,y]=S(p);if(!on(x,y,0))continue;const r=[x-16,y-16,x+16,y+16];if(!free(r))continue;r.keep=1;placed.push(r);out.h+=gPinH(p,x,y);if(++n>=90)break}
   return out}
