@@ -501,14 +501,20 @@ function hopRoute(a,b,mode){const k=mode+':'+a.lon.toFixed(5)+','+a.lat.toFixed(
 let RBUSY=false;
 async function solveRoutes(){if(RBUSY||!RWANT.length)return;RBUSY=true;let got=0;
   try{while(RWANT.length){const w=RWANT.shift();if(ROUTES.has(w.k))continue;ROUTES.set(w.k,{pending:1});let r=null;
-      try{const pad=Math.max(.004,Math.abs(w.a.lon-w.b.lon)*.25,Math.abs(w.a.lat-w.b.lat)*.25),box=[Math.min(w.a.lon,w.b.lon)-pad,Math.min(w.a.lat,w.b.lat)-pad,Math.max(w.a.lon,w.b.lon)+pad,Math.max(w.a.lat,w.b.lat)+pad];
-        // a long car ride (a station or an airport to town) needs more road tiles than the detailed zoom allows: it uses the next zoom out
-        // a ride out of town (to the Great Wall, 50 km) needs fewer, coarser tiles still: zoom 11, then 10, which keep only the bigger roads,
-        // so its ends may sit farther from one
-        let z=w.mode==='foot'?14:13,fs=await roadTiles(...box,z);if(w.mode!=='foot')for(const z2 of [12,11,10]){if(fs)break;z=z2;fs=await roadTiles(...box,z)}
-        const g=fs&&roadGraph(w.mode,fs);r=g&&routeOn(g,[w.a.lon,w.a.lat],[w.b.lon,w.b.lat],z<=11?2500:600)}catch(e){}
+      try{r=await routeLeg(w.a,w.b,w.mode);
+        // no way through in one go: the hop is cut at its middle and each half routed (a long ride to an airport needs fewer tiles per half);
+        // a walk that still finds no way (stairs, levels, covered passages missing from the tiles) tries the streets that cars use
+        if(!r&&km(w.a,w.b)>.04){const m={lon:(w.a.lon+w.b.lon)/2,lat:(w.a.lat+w.b.lat)/2},r1=await routeLeg(w.a,m,w.mode),r2=r1&&await routeLeg(m,w.b,w.mode);
+          if(r1&&r2)r={pts:[...r1.pts.slice(0,-1),...r2.pts.slice(1)],m:r1.m+r2.m}}
+        if(!r&&w.mode==='foot')r=await routeLeg(w.a,w.b,'car')}catch(e){}
       if(r){ROUTES.set(w.k,r);got++}else ROUTES.set(w.k,{fail:1})}}
   finally{RBUSY=false}if(got)drawMap()}
+// one hop on the streets: the most detailed road tiles first; a long car ride (a station or an airport to town) needs more tiles than the
+// detailed zoom allows, and when the tiles give no way through (too many tiles, or a gap in the graph) the next zoom out is tried
+async function routeLeg(a,b,mode){const pad=Math.max(.004,Math.abs(a.lon-b.lon)*.25,Math.abs(a.lat-b.lat)*.25),box=[Math.min(a.lon,b.lon)-pad,Math.min(a.lat,b.lat)-pad,Math.max(a.lon,b.lon)+pad,Math.max(a.lat,b.lat)+pad];
+  // a car's end may sit off the road graph (a terminal, a canyon walk): it may be farther from the nearest road than a walk's
+  const d=km(a,b),lim=mode==='car'?d>10?1500:1000:600;
+  for(const z of mode==='foot'?[14,13]:d<4?[14,13,12]:[13,12,11,10]){const fs=await roadTiles(...box,z);const g=fs&&fs.length&&roadGraph(mode,fs);const r=g&&routeOn(g,[a.lon,a.lat],[b.lon,b.lat],z<=11?2500:lim);if(r)return r}return null}
 let TURL=null;const TILEC=new Map();
 async function roadTiles(x0,y0,x1,y1,z){if(!TURL)TURL=fetch(OFM+'/planet').then(r=>r.json()).then(j=>j.tiles[0]);const url=await TURL;
   const n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=l=>Math.floor(merc(l)*n),X0=tx(x0),X1=tx(x1),Y0=ty(y1),Y1=ty(y0);if((X1-X0+1)*(Y1-Y0+1)>36)return null;
