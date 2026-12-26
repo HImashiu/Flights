@@ -135,7 +135,7 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
       try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}return true}catch(e){return false}},
   push(){if(!SYNC.on)return;trackGone();clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>SYNC.flush(),1200)},
   // a copy running on this computer (localhost) only reads the shared trip, unless opened with ?sync=1
-  readOnly(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
+  readOnly(){return true||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/[?&]sync=1\b/.test(location.search)},
   // never sends without first taking the server's copy in: a failed read sends nothing (a copy that missed others' edits would
   // overwrite them). A save while a send is under way goes out right after it, not never.
   async flush(skipPull){if(!navigator.onLine||SYNC.readOnly())return;if(SYNC.busy){SYNC.again=1;return}SYNC.busy=true;SYNC.again=0;
