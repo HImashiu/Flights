@@ -656,3 +656,22 @@ the map, and a walk's icon stood on a line of its own.
   again, and ties an expense to its place in the plan when the name matches.
 - The same expense or payment written down by two people is asked about before it is added.
 - The editor is shorter: date, receipt, note, plan, repeats and money back are pills under it.
+
+## The lists of the trip sheet (26 Dec)
+
+**Asked.** "Improve the look(the selected section) and functionality", over a picture of Kind with Tickets and sights open, and "Allow sorting also".
+
+**Before.** A kind opened inside the overview: 190 rows in one go, 141 of them free, each with the same icon, and a price typed blind in a
+small field.
+
+**Now.**
+- Each kind is a page of the sheet. Its name, total and limit stay at the top in place of the tabs, and the day bars show only that kind.
+- Orders: by day, by city, highest or lowest price first, name. The kinds, the days and the cities can be put in order of cost too.
+- Filters with their counts: to price, with a price, free, to book, booked, ideas.
+- What is free is folded behind its day. A row has the place's photo, its time and its price; by price it also has a bar.
+- "Add price" asks for amount, currency and for whom, and shows what it makes in COP. "Price them" goes through all that are left.
+- "It's free", "Mark as booked" and "Add to a day" are on the row itself.
+- To price and To book are pages like the kinds.
+- `sheet.js` was split: the lists are in `sheetlist.js`.
+
+Checks: `tests/e2e/sheet.js` (desktop and phone) adds up every kind, by day and by city, against its total and its bars.

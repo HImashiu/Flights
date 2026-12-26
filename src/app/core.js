@@ -255,7 +255,7 @@ function reachTown(d){let arr=-1;
 function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;const e=reachTown(d);if(e==null)return i.t;
   return t<e?toHHMM(Math.min(23*60+30,Math.ceil(e/5)*5)):i.t}
 // a stay's short name: the hotel's own name, or for a listing with none ("Rental unit in Tokyo · ★4.42 …") the site and the area
-function stayShort(i){const n=stayNm(i.title);if(n)return n;const h=String(i.link||'').match(/airbnb/i)?'Airbnb':String(i.link||'').match(/booking\./i)?'Booking':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
+function stayShort(i){const n=/^https?:/.test(i.title||'')?'':stayNm(i.title);if(n)return n;const l=(i.link||'')+' '+(i.title||''),h=/airbnb/i.test(l)?'Airbnb':/booking\./i.test(l)?'Booking':/trip\.com/i.test(l)?'Trip.com':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
 const stayNm=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim();return /^(rental unit|vivienda|entire|private room|apartment|condo|room|habitaci[oó]n|casa|loft|home)\b/i.test(s)?'':s.slice(0,80)};
 const stayStars=i=>{const m=String(i.title||'').match(/★\s?([\d.]+)/)||(i.tags||[]).join(' ').match(/([\d.]+\/10)/);return m?(m[0].startsWith('★')?'★'+m[1]:m[1]):''};
 // a stay's figures for one person: its hotel nights, a night each, and the whole stay each

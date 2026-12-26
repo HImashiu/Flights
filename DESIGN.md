@@ -54,7 +54,11 @@ the interface, by a person or an AI tool.
 | A day's opening | `dayHero(d)`: the city's photo, the day's number at 72, the city's own name down the side; what follows is a white sheet (`.dcard`) over its foot | Day, the day peek on the map |
 | Figures of a day or a flight | `.sts` / `.st`: grey tiles inside the white card, number over label | Day |
 | Money | the trip sheet (`sheet.js`): dark head with the total and the budget gauge, bars of the days (`.shc`, they stay in sight), white sheet over it | `#side.sheet` |
-| Parts of a whole | `mosaic()`: tiles sized by their share, in the kind's colour | trip sheet Kind |
+| Parts of a whole | `mosaic()`: tiles sized by their share, in the kind's colour; under it one row per kind (`.shkr`) with its bar, all on one scale | trip sheet Kind |
+| One part opened | a page inside the sheet (`shPgHead`): its head takes the place of the tabs (back, icon, name that opens a menu of the others, total), and the day bars show only that part | a kind, To price, To book |
+| Order of a list | `shSort(f)`: one outlined pill that says the order now and opens the menu; by price the rows get a bar on one scale | every list of the trip sheet |
+| Show only some | `.shfl` pills with how many each one has; one with none is left out | the page of a kind |
+| Type a price | `priceDlg`: amount, currency, each person or all, what it makes in COP, "It's free", the guide's price; several in a row with Skip and Save and next | trip sheet |
 | Who owes whom | **the money map** (`xpMap`): each debt a line in its owner's colour, as thick as it is large, running towards who is paid; a tap settles it | Split |
 | A payment between two people | `.shtk` ticket: from, to, the amount | Split, Settle up |
 | How something is shared | `.owsb`: one bar, a piece per person in their colour, with a handle between two of them where it can be changed | an expense, its editor |
@@ -82,7 +86,7 @@ the interface, by a person or an AI tool.
 | What a view is and moving through it | the itinerary header: title, one line under it, ‹ › beside it; the views' switch, Places, `⋯` and close on the right | Day, Week, Trip, Places |
 | Actions used now and then | the `⋯` button with `selMenu(at,rows,pick)` | zoom, hour line or list, city photos, Save as PDF |
 | A stop on the desktop day line | `.dpc`: photo, its number on the map (`.dpn`), name, until when, price; between two stops the ways to get there (`hopRows`) | day, day plans |
-| Rows of money | `.lkday`: the day's round number on the city's line, its total, and inside `.lkr` rows: picture or kind icon, name, time, price | trip sheet Day |
+| Rows of money | `.lkday`: the day's round number on the city's line, its total, and inside `.lkr` rows (`lkRow`): picture or kind icon, name, time, price; what is free is folded behind the day's head | trip sheet Day, Place and the page of a kind |
 | Save something from a photo | `.xq` in the photo's corner: + saves, a green check when it is in the trip | Explore, ideas in Photos |
 | A path on a map | `waySvg` (`ways.js`), never a line of your own: a ride is a solid band in its line's colour with white stops and its carriage; a taxi a plain dark line with its car; a guided walk green with white dots; any other walk grey dots; a fine dotted line is only a view of something. Faint dots mean the streets are not known yet. Each street is drawn once | trip map, Explore, day plans |
 | Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |

@@ -63,7 +63,7 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe 
 /* phones: no browser tap box; a pressed control dims for a moment instead, like a native app */
 @media (hover:none){button,a,[data-act],[data-item]{-webkit-touch-callout:none}button:active,a:active{opacity:.72;transition:opacity var(--dur-1) var(--ease)}}
 /* touch: small controls keep their look but answer a 44 px square around them */
-@media (pointer:coarse){.ib,.hbtn,.chip,.zoom button,.segs>button,.lnk,.gflt,.gcsel,.rstp button,.fra2,.lkp,.kbud,.setdb,.lksgc,.lksga{position:relative}.ib::before,.hbtn::before,.chip::before,.zoom button::before,.segs>button::before,.lnk::before,.gflt::before,.gcsel::before,.rstp button::before,.fra2::before,.wlater::before,.lkp::before,.kbud::before,.setdb::before,.lksgc::before,.lksga::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}}
+@media (pointer:coarse){.ib,.hbtn,.chip,.zoom button,.segs>button,.lnk,.gflt,.gcsel,.rstp button,.fra2,.lkp,.kbud,.setdb,.lksgc,.lksga,.shr button,.shhp button,.shkh .pri{position:relative}.ib::before,.hbtn::before,.chip::before,.zoom button::before,.segs>button::before,.lnk::before,.gflt::before,.gcsel::before,.rstp button::before,.fra2::before,.wlater::before,.lkp::before,.kbud::before,.setdb::before,.lksgc::before,.lksga::before,.shr button::before,.shhp button::before,.shkh .pri::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}}
 button{font:inherit;color:inherit}
 input,select,textarea{font:inherit;color:inherit}
 svg{display:block}
@@ -293,39 +293,25 @@ img.wait,img.bad{content:var(--blank);background:var(--bg-muted)}
 .grab{position:absolute;left:-14px;top:50%;width:14px;height:64px;margin-top:-32px;border:0;border-radius:10px 0 0 10px;background:var(--bg);box-shadow:-3px 0 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--faint);padding:0}
 .side.sheet{overflow:visible}.side.sheet>.inner{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-xl);height:100%}
 
-.tr{display:grid;grid-template-columns:1fr 104px 88px;gap:8px;align-items:center;padding:6px 18px;border-bottom:1px solid var(--bg-subtle);font-size:var(--fs-13);cursor:pointer}
-.tr>span:empty{display:none}.tr>.tn:has(+span:empty){grid-column:1/3}
-.tr:hover{background:var(--bg-subtle)}
-.tn{display:flex;align-items:center;gap:6px;min-width:0}
-.tcar{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted);border:0;background:none;padding:0;cursor:pointer}
 .tdot{width:9px;height:9px;border-radius:50%;flex:none}
 .ii{width:26px;height:26px;border-radius:var(--r-sm);background:var(--bg-muted);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
-.tx{display:flex;flex-direction:column;min-width:0;line-height:1.25}.tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:var(--fw-semibold)}.tx small{font-size:var(--fs-11);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr.l1{grid-template-columns:minmax(0,1fr) 64px 80px;min-height:56px;padding-left:var(--sp-3)}.tr.l1 .tbt{text-align:left}.tr.l1 .ii{width:32px;height:32px;margin-right:var(--sp-1)}.tr.l2 .tn{padding-left:18px}.tr.l3 .tn{padding-left:38px}.tr.l3 b{font-weight:var(--fw-medium)}
-.tr.trip{background:var(--bg)}.tr.idea{opacity:.65}
-.tbcol{display:flex;flex-direction:column;gap:3px;min-width:0}
-.tbar{display:block;height:5px;border-radius:3px;background:var(--line-soft);overflow:hidden}.tbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
-.tbt{font-size:var(--fs-11);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.te{text-align:right;font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.te input{width:84px;text-align:right;border:1px solid var(--ink);border-radius:var(--r-sm);padding:2px 5px;font-weight:var(--fw-semibold);font-size:var(--fs-13)}
 
 .addrow{display:flex;align-items:center;gap:6px;width:calc(100% - 36px);margin:10px 18px 14px;height:38px;border:0;border-radius:var(--r-md);background:var(--bg-subtle);color:var(--muted);padding:0 12px}
 .addrow input{flex:1;border:0;background:none;outline:none;font-size:var(--fs-13);color:var(--ink)}
 .rail{position:absolute;right:0;top:88px;height:56px;padding:0 var(--sp-4) 0 var(--sp-3);border:0;border-radius:var(--r-lg) 0 0 var(--r-lg);background:var(--bg);box-shadow:var(--sh-2);cursor:pointer;z-index:20;display:flex;align-items:center;gap:var(--sp-3);color:var(--ink-3);text-align:left}.rail:hover{color:var(--ink);box-shadow:var(--sh-3)}
 .rail .rl{display:grid;font-size:var(--fs-12);line-height:1.3}.rail .rl b{font-size:var(--fs-15);color:var(--ink);font-variant-numeric:tabular-nums}
 .foodbox{margin:var(--sp-3) var(--sp-4);padding:var(--sp-3);border-radius:var(--r-lg);background:var(--bg-subtle);display:flex;flex-direction:column;gap:6px}
-.fdl{display:flex;align-items:center;font-size:var(--fs-12);color:var(--ink-3);gap:6px}.fdl input{margin-left:auto;width:90px;text-align:right;border:0;border-radius:var(--r-sm);padding:3px 6px;font-weight:var(--fw-semibold);background:var(--bg)}
+.fdl{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding-left:var(--sp-1);font-size:var(--fs-13);color:var(--ink-3);gap:var(--sp-2)}.fdl input{width:104px;height:36px;box-sizing:border-box;text-align:right;border:0;border-radius:var(--r-sm);padding:0 var(--sp-2);font-size:var(--fs-13);font-weight:var(--fw-semibold);background:var(--bg)}
 .pv{padding:8px 18px 14px;display:flex;flex-direction:column;gap:8px}
 .prow .over{color:var(--bad-ink)}.prow .under{color:var(--ok-ink)}.prow{display:flex;align-items:center;gap:10px}.prow b{display:block;font-size:var(--fs-13)}.prow small{font-size:var(--fs-12);color:var(--muted)}.prow>span:last-child{margin-left:auto;white-space:nowrap;font-size:var(--fs-13);font-weight:var(--fw-semibold)}
 
 /* what a sum is made of: a bar in the parts' colours, and its key */
 .splbar{display:flex;gap:2px;height:8px;border-radius:var(--r-pill);background:var(--line-soft);overflow:hidden}.splbar i{display:block;height:100%;flex:none}
 .splkey{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);padding:var(--sp-1) var(--sp-4) var(--sp-3);font-size:var(--fs-12);color:var(--muted)}.splkey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.splkey i{width:8px;height:8px;border-radius:50%}.splkey b{font-weight:var(--fw-semibold);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.kbud{padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.kbud:hover .tbt{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+.kbud{padding:0;border:0;background:none;font:inherit;font-size:var(--fs-12);color:var(--muted);white-space:nowrap;cursor:pointer}.kbud:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}.kbud.over{color:var(--bad-ink)}
 
 
 
-.tbchip{align-self:flex-end;height:26px;font-size:var(--fs-12)}.tr:has(.tbchip){grid-template-columns:minmax(0,1fr) auto 80px}
 
 .lksg .ii,.lksg .lkpr{opacity:.7}.lksg .lkrx b{font-weight:var(--fw-medium);color:var(--ink-3)}.lksga{flex:none}
 .lksgx{display:flex;align-items:center;gap:6px}
@@ -1059,8 +1045,6 @@ a.chip{text-decoration:none;color:var(--ink)}
 .tdhero .tdacts .btn.s{background:var(--bg-subtle);box-shadow:none}
 .kb{border-radius:50%;color:var(--bg);display:grid;place-items:center;flex:none}
 .tdl{display:flex;flex-direction:column;gap:7px}
-.tdl .tr{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:var(--r-lg);padding:8px 12px 8px 10px;box-shadow:var(--sh-1);cursor:pointer}
-.tdl .tr.now{box-shadow:0 0 0 2px var(--ink),0 4px 12px rgba(16,24,40,.1)}.tdl .tr.done{opacity:.5}
 .tdl .tm{width:38px;font-weight:var(--fw-bold);font-size:var(--fs-13);font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .tdl .tt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.tdl .tt b{font-size:var(--fs-15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdl .tt small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tdl .tp{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -1111,10 +1095,10 @@ a.chip{text-decoration:none;color:var(--ink)}
 
 .tdstrip>.ind{background:var(--ink);border-radius:var(--r-md)}
 /* press: everything you can tap gives a little */
-button,.chip,.btn,.kc,.dcb,.tr,.cpin,.clbl2,.ilbl,.ipin,.tkt,.scard,.idi,.mph{transition:scale .16s cubic-bezier(.3,1.4,.5,1),background-color .18s,color .18s,box-shadow .2s,opacity .2s}
-button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.tdl .tr:active,.tkt:active,.scard:active,.idi:active{scale:.965}
+button,.chip,.btn,.kc,.dcb,.cpin,.clbl2,.ilbl,.ipin,.tkt,.scard,.idi,.mph{transition:scale .16s cubic-bezier(.3,1.4,.5,1),background-color .18s,color .18s,box-shadow .2s,opacity .2s}
+button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.tkt:active,.scard:active,.idi:active{scale:.965}
 .cpin:hover,.ipin:hover{scale:1.12}.cpin:active,.ipin:active{scale:.94}
-.dcb:hover,.tr:hover,.scard:hover{box-shadow:0 0 0 2px var(--bg),0 6px 16px rgba(16,24,40,.16)}
+.dcb:hover,.scard:hover{box-shadow:0 0 0 2px var(--bg),0 6px 16px rgba(16,24,40,.16)}
 /* things that open come from where they live */
 @keyframes sideIn{from{translate:28px 0;opacity:0}}
 @keyframes upIn{from{translate:0 36px;opacity:0}}
@@ -1166,7 +1150,7 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
   .dlinks a svg,.dlinks button svg{transition:translate var(--dur-2) var(--ease-spring)}.dlinks a:hover svg,.dlinks button:hover svg{translate:2px 0}
 }
 /* done: the block settles */
-.dcb.done,.tr.done{transition:opacity .4s}
+.dcb.done{transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Today header: one card, date tile + route + the days */
 .tdhead{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
@@ -1178,9 +1162,6 @@ button:active:not(:disabled),.chip:active,.btn:active,.kc:active,.dcb:active,.td
 .tdhead .tdpv{align-self:flex-start;margin:2px 0 0}
 .tdhead .tdstrip{background:var(--bg-subtle);border-radius:0;box-shadow:none;border-top:1px solid var(--bg-muted);padding:6px 8px}
 @media (max-width:820px){
-  .tr{grid-template-columns:minmax(0,1fr) 86px 80px;gap:6px;padding-left:14px;padding-right:14px}
-  .tr.l2 .tn{padding-left:10px}.tr.l3 .tn{padding-left:20px}
-  .tbcol .k,.tbcol small,.tbcol em{font-size:var(--fs-11);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86px}
 }
 /* phone itinerary: an agenda */
 .agenda{display:flex;flex-direction:column;gap:10px;padding:4px 14px 20px}
@@ -1615,11 +1596,6 @@ body.dpdrag,body.dpdrag *{cursor:grabbing!important}
   
   
 }
-/* sheet icons: pastel rounded squares in the row's own colour; budget number sits above a small bar */
-.tr .ii{width:26px;height:26px;border-radius:50%;background:var(--k,var(--ink-2));color:var(--bg)}
-.tr.trip{background:var(--bg-subtle)}.tr.trip .tx b{font-weight:var(--fw-bold)}
-.tbcol{gap:3px;align-items:stretch}.tbcol .tbt{font-size:var(--fs-11);color:var(--muted);font-variant-numeric:tabular-nums}
-.tbar{height:4px}.tr.idea{opacity:.55}
 
 /* flat vector map: target dots, vehicles carry their own outline and shadow */
 .cdot{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:var(--bg);box-shadow:0 0 0 5.5px color-mix(in srgb,var(--pc) 22%,transparent)}
@@ -2219,7 +2195,7 @@ span.prow{cursor:default}
 .lkt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .lkt b,b.lkt{font-size:var(--fs-15);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lkt small{font-size:var(--fs-12);font-weight:var(--fw-semibold);opacity:.75}
-.lkpr{flex:none;font-size:var(--fs-13);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;cursor:pointer}
+.lkpr{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:40px;padding:0;border:0;background:none;font:var(--fw-semibold) var(--fs-13)/1.35 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.lkpr small{font-size:var(--fs-12);font-weight:var(--fw-regular);color:var(--muted)}button.lkpr{cursor:pointer}button.lkpr:hover{color:var(--accent-ink)}
 .lkpr .np{display:inline-block;height:24px;line-height:24px;padding:0 9px;border-radius:var(--r-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:var(--fs-12)}
 .lkopt{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--sh-1);font-size:var(--fs-13);cursor:pointer}
 .lkopt .lkt{font-weight:var(--fw-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.lkopt em{font-style:normal;font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
@@ -2291,7 +2267,7 @@ span.prow{cursor:default}
 .shn small{margin-right:auto;font-size:var(--fs-12);line-height:1.25;color:var(--faint)}
 .shn .ib{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink-2);color:var(--bg)}.shn .ib:hover{background:var(--ink-3)}
 .shg{position:relative;padding-top:var(--sp-5)}
-.shgb{display:flex;gap:2px;height:36px;border-radius:var(--r-md);overflow:hidden}.shgb>*{flex-basis:0;min-width:3px;padding:0;border:0;display:flex;align-items:center;padding-left:var(--sp-2);color:var(--bg);overflow:hidden}.shgb>button{cursor:pointer;transition:filter var(--dur-1) var(--ease)}.shgb>button:not(:has(svg)){padding:0}.shgb>button:hover{filter:brightness(1.15)}.shgb>.r{justify-content:flex-end;padding-right:var(--sp-2)}.shgb>span{background:var(--ink-2)}
+.shgb{display:flex;gap:2px;height:40px;border-radius:var(--r-md);overflow:hidden}.shgb>*{flex-basis:0;min-width:3px;padding:0;border:0;display:flex;align-items:center;padding-left:var(--sp-2);color:var(--bg);overflow:hidden}.shgb>button{cursor:pointer;transition:filter var(--dur-1) var(--ease)}.shgb>button:not(:has(svg)){padding:0}.shgb>button:hover{filter:brightness(1.15)}.shgb>.r{justify-content:flex-end;padding-right:var(--sp-2)}.shgb>span{background:var(--ink-2)}
 .shgt{position:absolute;top:var(--sp-4);bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--bg);box-shadow:0 0 0 2px var(--ink);pointer-events:none}
 .shgt small{position:absolute;left:50%;bottom:100%;translate:-50%;font:var(--fw-semibold) var(--fs-11)/14px Inter,system-ui,sans-serif;white-space:nowrap}
 .shl{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding-top:var(--sp-3);font-size:var(--fs-13);white-space:nowrap}
@@ -2305,9 +2281,10 @@ span.prow{cursor:default}
 .shr b{margin-left:var(--sp-2);font-size:var(--fs-15);font-weight:var(--fw-semibold);color:var(--bg);font-variant-numeric:tabular-nums}.shr em{display:inline-flex;align-items:center;gap:3px;margin-left:var(--sp-2);font-style:normal;font-variant-numeric:tabular-nums}
 .shr button{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}.shr button:hover{color:var(--bg);text-decoration:underline;text-underline-offset:3px}
 .shp{position:relative;cursor:pointer;touch-action:pan-y;outline-offset:4px;border-radius:var(--r-sm)}
+.shr>span+span{color:var(--line-strong)}
 .shpb{position:relative;height:60px;margin-top:14px}.shpb s{position:absolute;left:0;right:0;height:1px;background:color-mix(in srgb,var(--bg) 42%,transparent);pointer-events:none}
 .shb{position:absolute;bottom:0;height:100%;width:calc(100%/var(--n));padding:0 1.5px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;font-style:normal}
-.shb u{flex:none;border-radius:1px}.shb u:first-of-type{border-radius:3px 3px 1px 1px}.shb em{flex:none;align-self:center;height:12px;color:var(--bg)}.shb em svg{display:block}
+.shb u{flex:none;border-radius:1px}.shb .z{height:2px;background:var(--ink-3)}.shb u:first-of-type{border-radius:3px 3px 1px 1px}.shb em{flex:none;align-self:center;height:12px;color:var(--bg)}.shb em svg{display:block}
 .shpl{position:relative;height:28px}.shpl i{position:absolute;top:12px;height:4px;padding:0 1.5px;box-sizing:border-box;background:var(--c) content-box;border-radius:2px}
 .shpl b{position:absolute;top:3px;left:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);box-shadow:0 0 0 3px var(--ink);font-size:var(--fs-11);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;transition:left var(--dur-2) var(--ease)}
 .shs{position:sticky;top:132px;z-index:2;background:var(--ink)}.shs>.segs{margin:0;padding:var(--sp-3) var(--sp-4) var(--sp-2);border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--bg);gap:var(--sp-1)}
@@ -2329,7 +2306,7 @@ span.prow{cursor:default}
 .lkdh{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;align-items:center;gap:var(--sp-3);width:100%;min-height:60px;padding:var(--sp-1) 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .shst{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 4px var(--c);font-style:normal;font-size:var(--fs-13);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;transition:background var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
 .lkday.cur .shst{background:var(--ink);color:var(--bg);box-shadow:0 0 0 3px var(--bg)}
-.shdt{display:flex;flex-direction:column;min-width:0}.shdt b{font-size:var(--fs-15);font-weight:var(--fw-semibold);line-height:1.3}.shdt small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shdt em{font-style:normal;color:var(--accent-ink)}.lkdh:hover .shdt b{color:var(--accent-ink)}
+.shdt{display:flex;flex-direction:column;min-width:0}.shdt b{font-size:var(--fs-15);font-weight:var(--fw-semibold);line-height:1.3}.shdt small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shdt em{font-style:normal;color:var(--accent-ink)}.shdt small svg{display:inline-block;margin-left:3px;vertical-align:-1px}.lkdh:hover .shdt b{color:var(--accent-ink)}
 .shth{display:flex}.shth i{width:32px;height:32px;border-radius:50%;background:var(--bg-muted) center/cover;box-shadow:0 0 0 2px var(--bg)}.shth i+i{margin-left:-10px}
 .shdv{display:flex;flex-direction:column;align-items:flex-end;min-width:64px;font-variant-numeric:tabular-nums}.shdv b{font-size:var(--fs-15);font-weight:var(--fw-semibold)}.shdv small{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-12);color:var(--muted)}
 .lkday.on .shth{visibility:hidden}
@@ -2340,15 +2317,35 @@ span.prow{cursor:default}
 .shct>.lkfree2{position:relative;margin:var(--sp-2) 0 var(--sp-2) 48px;width:calc(100% - 48px)}
 /* Place: the photo and under it what the city costs, on one scale for all of them */
 .shct:has(>.shcd){padding-left:36px}.shcd{border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--sh-1);overflow:hidden}.shcd .shbd{border-radius:0}.shcd.on{box-shadow:0 0 0 2px var(--ink)}
-.shcb{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-3);cursor:pointer;color:var(--muted)}.shcb>span{flex:none;max-width:calc(100% - 26px)}.shcb .splbar{height:12px}
-.spldays{margin:var(--sp-2) calc(-1*var(--sp-4)) var(--sp-2) calc(-1*var(--sp-4))}
+.shcb{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-3);min-height:40px;box-sizing:border-box;cursor:pointer;color:var(--muted)}.shcb>span{flex:none;max-width:calc(100% - 26px)}.shcb .splbar{height:12px}
 /* Kind: every kind as big as its cost */
 .shmo{position:relative;margin:var(--sp-1) var(--sp-4) var(--sp-3)}
 .shmo button{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:var(--sp-3);border:2px solid var(--bg);border-radius:var(--r-lg);background:var(--c);background-clip:padding-box;color:var(--bg);font:inherit;text-align:left;overflow:hidden;cursor:pointer;transition:opacity var(--dur-2) var(--ease),filter var(--dur-1) var(--ease)}.shmo button:hover{filter:brightness(1.12)}
-.shmo.some button:not(.on){opacity:.42}
 .shmo span{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:auto}.shmo em{font-style:normal;font-size:var(--fs-12);font-variant-numeric:tabular-nums}
 .shmo small{max-width:100%;font-size:var(--fs-12);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shmo b{font-size:var(--fs-28);font-weight:var(--fw-medium);line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .shmo .m{padding:var(--sp-2) var(--sp-3)}.shmo .m b{font-size:var(--fs-20)}.shmo .s{padding:0;align-items:center;justify-content:center;border-radius:var(--r-md)}.shmo .s span{width:auto;margin:0}
+/* under it every kind as a row: its bar on one scale for all of them, with a mark where its limit is */
+.shtb{display:flex;align-items:center;gap:6px;padding:var(--sp-1) var(--sp-4) var(--sp-2)}.shtb .chip{flex:none;height:36px;padding:0 var(--sp-3)}.shso{background:none;box-shadow:inset 0 0 0 1px var(--line-strong)}.shso:hover{background:var(--bg-muted)}
+.shfl{display:flex;gap:6px;min-width:0;margin-right:calc(-1*var(--sp-4));padding-right:var(--sp-4);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.shfl::-webkit-scrollbar{display:none}
+.shks{padding:0 var(--sp-4)}
+.shkr{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:var(--sp-3);row-gap:var(--sp-1);align-items:center;width:100%;min-height:72px;padding:var(--sp-3) 0;border:0;border-bottom:1px solid var(--line-soft);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.shkr:last-child{border-bottom:0}
+.shkr>.ii{grid-row:1/4}.shkr>.ii,.shkh .ii{width:40px;height:40px;border-radius:50%;background:var(--k);color:var(--bg)}
+.shkx{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);min-width:0}.shkx>*{white-space:nowrap}.shkx>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.shkx b{font-size:var(--fs-15);font-weight:var(--fw-semibold);line-height:1.3}.shkx b+b{font-variant-numeric:tabular-nums}.shkx small{font-size:var(--fs-12);color:var(--muted)}.shkr:hover .shkx b:first-child{color:var(--accent-ink)}
+.shkb{position:relative;height:6px;border-radius:var(--r-pill);background:var(--bg-muted)}.shkb i{display:block;height:100%;min-width:4px;border-radius:var(--r-pill);background:var(--k)}.shkb s{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+:is(.shkx,.shdt) .over{color:var(--bad-ink)}
+/* a page of the sheet (a kind, to price, to book): its head takes the place of the tabs and stays in sight */
+.shkh{display:flex;align-items:center;gap:var(--sp-2);min-height:64px;box-sizing:border-box;padding:var(--sp-2) var(--sp-4) var(--sp-1) var(--sp-2);border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--bg)}.shkh>.ib{width:40px;height:40px;border-radius:50%}
+.shkm{flex:1;display:flex;align-items:center;gap:var(--sp-3);min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.shkm:hover b{color:var(--accent-ink)}
+.shkt{flex:1;display:flex;flex-direction:column;min-width:0}.shkt b{display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-15);font-weight:var(--fw-semibold);line-height:1.3}.shkt b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shkt b svg{flex:none;color:var(--muted)}.shkt small{font-size:var(--fs-12);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shkv{flex:none;display:flex;flex-direction:column;align-items:flex-end}.shkv b{font-size:var(--fs-20);font-weight:var(--fw-semibold);line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.shkv small{font-size:var(--fs-12);color:var(--muted)}
+.shl2{padding:0 var(--sp-4)}.shbr{display:block;height:4px;margin-top:var(--sp-1);border-radius:var(--r-pill);background:var(--bg-muted)}.shbr i{display:block;height:100%;min-width:4px;border-radius:var(--r-pill)}
+.shac{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-1)}.shac:empty{display:none}
+.shfr>svg{color:var(--muted)}.shfr{grid-template-columns:auto minmax(0,1fr) auto}.shfr>span:empty{display:none}
+div.lkdh{cursor:default}div.lkdh:hover .shdt b{color:inherit}.lkdh>svg{margin-left:calc(-1*var(--sp-2));color:var(--muted)}.lkdh:has(>svg){grid-template-columns:36px minmax(0,1fr) auto auto 14px}.shst.pic{background:center/cover;box-shadow:0 0 0 3px var(--c)}
+.shdys{margin-left:-36px}.srt>.shct:has(>.shcd){margin-bottom:var(--sp-3)}.srt>.shct::before,.srt .shrl{display:none}.srt>.shct:has(>.shcd){padding-left:0}.srt .shdys{margin-left:0}
+/* the price of one thing */
+.price .prw{margin-top:calc(-1*var(--sp-2));font-size:var(--fs-13);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.prr{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:var(--sp-2)}.prr input{font-size:var(--fs-20);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.prr select{font-size:var(--fs-15);flex:1}
+.price .chip{height:36px}
 /* Person: who owes whom, and how far each has got */
 .shtk{margin-top:var(--sp-1)}.shtk .tke{align-items:center;text-align:center}.shtk .tkmid b{font-size:var(--fs-20);font-weight:var(--fw-semibold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .shtk .tkm{grid-template-columns:auto minmax(0,1fr) auto}.tklist.shtk .tkt{box-shadow:none}.shtk .tkf .sec{margin-left:auto}
@@ -2455,9 +2452,9 @@ span.prow{cursor:default}
 
 /* the rows of an open day */
 .lkr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);width:100%;min-height:56px;padding:var(--sp-2) 0;border:0;border-bottom:1px solid var(--line-soft);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.lkr:last-child{border-bottom:0}
-.lkr:hover .lkrx b{color:var(--accent-ink)}
+.lkr:hover .lkrx b{color:var(--accent-ink)}.lkr.lkmx{cursor:default}.lkr.lkmx:hover .lkrx b{color:inherit}.lkr.hl{background:var(--bg-muted)}
 .lkr .ii{width:36px;height:36px;border-radius:50%;justify-self:center;background:var(--k);color:var(--bg)}
-.lktk{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--sp-1)}.lktk>.lkrx{grid-row:2}.lktk>:last-child{grid-row:1/3;grid-column:2}
+.lktk{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--sp-1)}.lktk>.lkrx{grid-row:2;grid-column:1/-1}
 .lktf{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-3)}.lktf .tke b{font-size:var(--fs-15)}.lktf .tkl span{width:28px;height:28px}
 .lkr .lkph{width:40px;height:40px;border-radius:var(--r-md);background:var(--bg-muted) center/cover}
 .lkrx{display:flex;flex-direction:column;gap:2px;min-width:0}.lkrx b,.lkrx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2560,7 +2557,6 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 
 /* a station or airport where the day's train or flight leaves or lands */
 .mvst{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mc);color:var(--bg);border:2.5px solid var(--bg);box-shadow:var(--sh-1);cursor:pointer;z-index:3}
-.tr.stay .stch{color:var(--ok-ink);font-weight:var(--fw-bold)}.tr.stay.on b{font-weight:var(--fw-bold)}
 .sstate{font-size:var(--fs-11);font-weight:var(--fw-semibold);color:var(--muted);margin-bottom:2px;display:flex;align-items:center;gap:3px}.sstate.on{color:var(--ok-ink)}
 .schosen{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:var(--r-md);background:var(--bg-muted);color:var(--ink-2);font-size:var(--fs-13);margin-bottom:10px}.schosen.on{background:#F0FDF4;color:#166534}
 .undob:disabled{opacity:.35;cursor:default}
@@ -2569,7 +2565,6 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .dpru .dpsun{color:#B45309;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;top:-2px;background:var(--bg,var(--bg));padding:5px 4px 0}
 .dpru .dpsun::before{display:none}
 .wrow{position:relative}.wsun{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed #F59E0B;opacity:.55;pointer-events:none;z-index:0}
-.tr.l4 .tn{padding-left:56px}.tr.l4 b{font-weight:var(--fw-medium)}.tr .fov{color:var(--danger,var(--bad-ink));font-weight:var(--fw-semibold)}
 /* a walk: its landmarks are small points on its route, named beside them; in the lists they sit under the walk */
 .wkpt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);border:3px solid var(--ok);box-sizing:border-box;pointer-events:auto;cursor:pointer;z-index:4;box-shadow:var(--sh-1)}
 .wkpt:hover{scale:1.25}
@@ -2577,7 +2572,7 @@ a.snm{color:inherit;text-decoration:none}a.snm:hover b{text-decoration:underline
 .ilbl.wkh b{color:var(--ok-ink)}.ilbl.wkh b svg{display:inline-block;vertical-align:-1px}
 .lkr.lkwk{padding-left:var(--sp-4)}.lkr.lkwk::before{content:"";position:absolute;left:2px;top:0;bottom:0;width:2px;background:var(--ok-soft)}
 .tag{display:inline-block;font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-semibold);padding:0 6px;border-radius:var(--r-pill);margin-right:4px;vertical-align:1px}
-.tag.fx{background:var(--warn-soft);color:var(--warn-ink)}.tag.vw{background:#E0F2FE;color:#075985}.tag.wk{background:var(--ok-soft);color:var(--ok-ink)}
+.tag.sg{background:var(--bg-muted);color:var(--ink-3)}.tag.fx{background:var(--warn-soft);color:var(--warn-ink)}.tag.vw{background:#E0F2FE;color:#075985}.tag.wk{background:var(--ok-soft);color:var(--ok-ink)}
 
 </style>
 </head>
@@ -2732,7 +2727,7 @@ const PRICES={
  ]
 };
 // ===== icons.js =====
-const ICONS={"split": "<path d=\"M12 21v-6\"></path><path d=\"M12 15c0-3-6-3-6-7V5\"></path><path d=\"M12 15c0-3 6-3 6-7V5\"></path><circle cx=\"6\" cy=\"3.6\" r=\"1.6\"></circle><circle cx=\"18\" cy=\"3.6\" r=\"1.6\"></circle>", "cup": "<path d=\"M17 9h1a3 3 0 0 1 0 6h-1\"></path><path d=\"M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"></path><path d=\"M8 3v2M13 3v2\"></path>", "repeat": "<path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11V9a3 3 0 0 1 3-3h15\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v2a3 3 0 0 1-3 3H3\"></path>", "receipt": "<path d=\"M5 3v18l2.3-1.5L9.7 21l2.3-1.5 2.3 1.5 2.4-1.5L19 21V3l-2.3 1.5L14.3 3 12 4.5 9.7 3 7.3 4.5z\"></path><path d=\"M9 9h6M9 13h6\"></path>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.2\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.2\"></circle><circle cx=\"19\" cy=\"12\" r=\"1.2\"></circle>", "rows": "<path d=\"M4 5h16\"></path><path d=\"M7 17l5-5 5 5\"></path>", "rowsbig": "<path d=\"M4 5h16\"></path><path d=\"M7 12l5 5 5-5\"></path>", "chip": "<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"></rect><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3\"></path>", "ship": "<path d=\"M12 10.2V14\"></path><path d=\"M12 2v3\"></path><path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\"></path><path d=\"M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 2.8 7.8\"></path><path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path>", "pause": "<path d=\"M8 5v14M16 5v14\"></path>", "play": "<path d=\"M7 4.5v15l12-7.5z\"></path>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"></path><circle cx=\"12\" cy=\"13\" r=\"3\"></circle>", "inbox": "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"></path><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"></path>", "train": "<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"></path><path d=\"m9 15-1-1\"></path><path d=\"m15 15 1-1\"></path><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"></path><path d=\"m8 19-2 3\"></path><path d=\"m16 19 2 3\"></path>", "walk": "<circle cx=\"13\" cy=\"4\" r=\"2\"></circle><path d=\"M9 21l3-7 3 3v4M8 11l4-3 3 3 3 1\"></path>", "bed": "<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"></path><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"></path><path d=\"M12 4v6\"></path><path d=\"M2 18h20\"></path>", "food": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"></path><path d=\"M7 2v20\"></path><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"></path>", "taxi": "<path d=\"M10 2h4\"></path><path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\"></path><path d=\"M7 14h.01\"></path><path d=\"M17 14h.01\"></path><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\"></rect><path d=\"M5 18v2\"></path><path d=\"M19 18v2\"></path>", "sight": "<path d=\"M3 8.5c3.5 0 6-1.6 9-4.5 3 2.9 5.5 4.5 9 4.5\"></path><path d=\"M6 8.5V11M18 8.5V11\"></path><path d=\"M4 14.5c3 0 5.5-1.3 8-3.5 2.5 2.2 5 3.5 8 3.5\"></path><path d=\"M7 14.5V21M17 14.5V21M3 21h18M10 21v-3.5h4V21\"></path><path d=\"M12 2v2\"></path>", "cam": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"></path><circle cx=\"12\" cy=\"13\" r=\"3\"></circle>", "pin": "<path d=\"M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z\"></path><circle cx=\"12\" cy=\"9\" r=\"2.5\"></circle>", "idea": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>", "grid": "<rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect>", "sel": "<path d=\"M5 3l14 8-6 2-2 6z\"></path>", "route": "<circle cx=\"5\" cy=\"19\" r=\"2\"></circle><circle cx=\"19\" cy=\"5\" r=\"2\"></circle><path d=\"M7 19h6a4 4 0 000-8h-2a4 4 0 010-8h6\"></path>", "area": "<path d=\"M4 7l6-3 10 4-2 10-9 2-5-6z\"></path>", "pen": "<path d=\"M3 17c3-4 5 2 8-2s4-8 7-6 1 6 3 6\"></path>", "text": "<path d=\"M5 6V4h14v2M12 4v16M9 20h6\"></path>", "note": "<path d=\"M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z\"></path><path d=\"M15 3v6h6\"></path>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z\"></path>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6\"></circle><path d=\"M20 20l-4.5-4.5\"></path>", "up": "<path d=\"M6 15l6-6 6 6\"></path>", "down": "<path d=\"M6 9l6 6 6-6\"></path>", "plus": "<path d=\"M12 5v14M5 12h14\"></path>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"></path>", "swap": "<path d=\"M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"></path>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"></path><path d=\"M3 13l9 5 9-5\"></path>", "sheet": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M3 15h18M9 4v16\"></path>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M8 3v4M16 3v4\"></path>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8\"></circle><path d=\"M12 8v4l3 2\"></path>", "chev": "<path d=\"M9 6l6 6-6 6\"></path>", "chevl": "<path d=\"M15 6l-6 6 6 6\"></path>", "grip": "<circle cx=\"9\" cy=\"6\" r=\"1\"></circle><circle cx=\"15\" cy=\"6\" r=\"1\"></circle><circle cx=\"9\" cy=\"12\" r=\"1\"></circle><circle cx=\"15\" cy=\"12\" r=\"1\"></circle><circle cx=\"9\" cy=\"18\" r=\"1\"></circle><circle cx=\"15\" cy=\"18\" r=\"1\"></circle>", "bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"></path><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"></path>", "check": "<path d=\"M20 6 9 17l-5-5\"></path>", "ticket": "<path d=\"M3 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"></path><path d=\"M13 5v2M13 17v2M13 11v2\"></path>", "wallet": "<path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"></path>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"></rect><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"></path>", "chat": "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"></path>", "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"></path>", "send": "<path d=\"M22 2 11 13M22 2l-7 20-4-9-9-4z\"></path>", "wifioff": "<path d=\"M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01\"></path>", "nav": "<path d=\"M3 11l19-9-9 19-2-8z\"></path>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 16v-4M12 8h.01\"></path>", "yen": "<path d=\"M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10\"></path>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2\"></path>", "minus": "<path d=\"M5 12h14\"></path>", "trash": "<path d=\"M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14\"></path>", "share": "<path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5\"></path>", "upload": "<path d=\"M12 16V4M7 9l5-5 5 5M4 20h16\"></path>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"></path>", "home": "<path d=\"M3 11l9-8 9 8M5 10v10h14V10\"></path>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"></path>", "star": "<path d=\"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\"></path>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path>", "metro": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"></rect><path d=\"M5 11h14M9 21l1.5-4M15 21l-1.5-4\"></path>", "download": "<path d=\"M12 4v12M7 11l5 5 5-5M4 20h16\"></path>", "cloudoff": "<path d=\"m2 2 20 20\"></path><path d=\"M5.8 5.8A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.3-.2\"></path><path d=\"M21.5 16.5A4.5 4.5 0 0 0 17.5 10h-1.8A7 7 0 0 0 10 5.1\"></path>", "undo": "<path d=\"M9 14L4 9l5-5\"></path><path d=\"M4 9h11a5 5 0 0 1 0 10h-3\"></path>"};
+const ICONS={"split": "<path d=\"M12 21v-6\"></path><path d=\"M12 15c0-3-6-3-6-7V5\"></path><path d=\"M12 15c0-3 6-3 6-7V5\"></path><circle cx=\"6\" cy=\"3.6\" r=\"1.6\"></circle><circle cx=\"18\" cy=\"3.6\" r=\"1.6\"></circle>", "cup": "<path d=\"M17 9h1a3 3 0 0 1 0 6h-1\"></path><path d=\"M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"></path><path d=\"M8 3v2M13 3v2\"></path>", "repeat": "<path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11V9a3 3 0 0 1 3-3h15\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v2a3 3 0 0 1-3 3H3\"></path>", "receipt": "<path d=\"M5 3v18l2.3-1.5L9.7 21l2.3-1.5 2.3 1.5 2.4-1.5L19 21V3l-2.3 1.5L14.3 3 12 4.5 9.7 3 7.3 4.5z\"></path><path d=\"M9 9h6M9 13h6\"></path>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.2\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.2\"></circle><circle cx=\"19\" cy=\"12\" r=\"1.2\"></circle>", "rows": "<path d=\"M4 5h16\"></path><path d=\"M7 17l5-5 5 5\"></path>", "rowsbig": "<path d=\"M4 5h16\"></path><path d=\"M7 12l5 5 5-5\"></path>", "chip": "<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"></rect><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3\"></path>", "ship": "<path d=\"M12 10.2V14\"></path><path d=\"M12 2v3\"></path><path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\"></path><path d=\"M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 2.8 7.8\"></path><path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path>", "pause": "<path d=\"M8 5v14M16 5v14\"></path>", "play": "<path d=\"M7 4.5v15l12-7.5z\"></path>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"></path><circle cx=\"12\" cy=\"13\" r=\"3\"></circle>", "inbox": "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"></path><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"></path>", "train": "<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"></path><path d=\"m9 15-1-1\"></path><path d=\"m15 15 1-1\"></path><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"></path><path d=\"m8 19-2 3\"></path><path d=\"m16 19 2 3\"></path>", "walk": "<circle cx=\"13\" cy=\"4\" r=\"2\"></circle><path d=\"M9 21l3-7 3 3v4M8 11l4-3 3 3 3 1\"></path>", "bed": "<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"></path><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"></path><path d=\"M12 4v6\"></path><path d=\"M2 18h20\"></path>", "food": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"></path><path d=\"M7 2v20\"></path><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"></path>", "taxi": "<path d=\"M10 2h4\"></path><path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\"></path><path d=\"M7 14h.01\"></path><path d=\"M17 14h.01\"></path><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\"></rect><path d=\"M5 18v2\"></path><path d=\"M19 18v2\"></path>", "sight": "<path d=\"M3 8.5c3.5 0 6-1.6 9-4.5 3 2.9 5.5 4.5 9 4.5\"></path><path d=\"M6 8.5V11M18 8.5V11\"></path><path d=\"M4 14.5c3 0 5.5-1.3 8-3.5 2.5 2.2 5 3.5 8 3.5\"></path><path d=\"M7 14.5V21M17 14.5V21M3 21h18M10 21v-3.5h4V21\"></path><path d=\"M12 2v2\"></path>", "cam": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"></path><circle cx=\"12\" cy=\"13\" r=\"3\"></circle>", "pin": "<path d=\"M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z\"></path><circle cx=\"12\" cy=\"9\" r=\"2.5\"></circle>", "idea": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>", "grid": "<rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect>", "sel": "<path d=\"M5 3l14 8-6 2-2 6z\"></path>", "route": "<circle cx=\"5\" cy=\"19\" r=\"2\"></circle><circle cx=\"19\" cy=\"5\" r=\"2\"></circle><path d=\"M7 19h6a4 4 0 000-8h-2a4 4 0 010-8h6\"></path>", "area": "<path d=\"M4 7l6-3 10 4-2 10-9 2-5-6z\"></path>", "pen": "<path d=\"M3 17c3-4 5 2 8-2s4-8 7-6 1 6 3 6\"></path>", "text": "<path d=\"M5 6V4h14v2M12 4v16M9 20h6\"></path>", "note": "<path d=\"M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z\"></path><path d=\"M15 3v6h6\"></path>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z\"></path>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6\"></circle><path d=\"M20 20l-4.5-4.5\"></path>", "up": "<path d=\"M6 15l6-6 6 6\"></path>", "down": "<path d=\"M6 9l6 6 6-6\"></path>", "plus": "<path d=\"M12 5v14M5 12h14\"></path>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"></path>", "swap": "<path d=\"M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"></path>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"></path><path d=\"M3 13l9 5 9-5\"></path>", "sheet": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M3 15h18M9 4v16\"></path>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M8 3v4M16 3v4\"></path>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8\"></circle><path d=\"M12 8v4l3 2\"></path>", "chev": "<path d=\"M9 6l6 6-6 6\"></path>", "chevl": "<path d=\"M15 6l-6 6 6 6\"></path>", "grip": "<circle cx=\"9\" cy=\"6\" r=\"1\"></circle><circle cx=\"15\" cy=\"6\" r=\"1\"></circle><circle cx=\"9\" cy=\"12\" r=\"1\"></circle><circle cx=\"15\" cy=\"12\" r=\"1\"></circle><circle cx=\"9\" cy=\"18\" r=\"1\"></circle><circle cx=\"15\" cy=\"18\" r=\"1\"></circle>", "bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"></path><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"></path>", "check": "<path d=\"M20 6 9 17l-5-5\"></path>", "ticket": "<path d=\"M3 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"></path><path d=\"M13 5v2M13 17v2M13 11v2\"></path>", "wallet": "<path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"></path>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"></rect><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"></path>", "chat": "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"></path>", "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"></path>", "send": "<path d=\"M22 2 11 13M22 2l-7 20-4-9-9-4z\"></path>", "wifioff": "<path d=\"M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01\"></path>", "nav": "<path d=\"M3 11l19-9-9 19-2-8z\"></path>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 16v-4M12 8h.01\"></path>", "yen": "<path d=\"M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10\"></path>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2\"></path>", "minus": "<path d=\"M5 12h14\"></path>", "trash": "<path d=\"M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14\"></path>", "share": "<path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5\"></path>", "upload": "<path d=\"M12 16V4M7 9l5-5 5 5M4 20h16\"></path>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"></path>", "home": "<path d=\"M3 11l9-8 9 8M5 10v10h14V10\"></path>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"></path>", "star": "<path d=\"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\"></path>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path>", "metro": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"></rect><path d=\"M5 11h14M9 21l1.5-4M15 21l-1.5-4\"></path>", "download": "<path d=\"M12 4v12M7 11l5 5 5-5M4 20h16\"></path>", "cloudoff": "<path d=\"m2 2 20 20\"></path><path d=\"M5.8 5.8A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.3-.2\"></path><path d=\"M21.5 16.5A4.5 4.5 0 0 0 17.5 10h-1.8A7 7 0 0 0 10 5.1\"></path>", "sort": "<path d=\"M7 4v16M3.5 16.5L7 20l3.5-3.5M13 6h8M13 12h5.5M13 18h3\"></path>", "undo": "<path d=\"M9 14L4 9l5-5\"></path><path d=\"M4 9h11a5 5 0 0 1 0 10h-3\"></path>"};
 ICONS.chevr=ICONS.chev;
 
 // ===== ref.js =====
@@ -3107,7 +3102,7 @@ function reachTown(d){let arr=-1;
 function checkInAt(i){const d=dayOfItem(i),t=toMin(i.t);if(d==null||t==null)return i.t;const e=reachTown(d);if(e==null)return i.t;
   return t<e?toHHMM(Math.min(23*60+30,Math.ceil(e/5)*5)):i.t}
 // a stay's short name: the hotel's own name, or for a listing with none ("Rental unit in Tokyo · ★4.42 …") the site and the area
-function stayShort(i){const n=stayNm(i.title);if(n)return n;const h=String(i.link||'').match(/airbnb/i)?'Airbnb':String(i.link||'').match(/booking\./i)?'Booking':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
+function stayShort(i){const n=/^https?:/.test(i.title||'')?'':stayNm(i.title);if(n)return n;const l=(i.link||'')+' '+(i.title||''),h=/airbnb/i.test(l)?'Airbnb':/booking\./i.test(l)?'Booking':/trip\.com/i.test(l)?'Trip.com':'Rental';const c=cityById(i.city);return h+' · '+(i.area||(c?cityKey(c):''))}
 const stayNm=t=>{const s=String(t||'').split(' · ★')[0].split(' | ')[0].trim();return /^(rental unit|vivienda|entire|private room|apartment|condo|room|habitaci[oó]n|casa|loft|home)\b/i.test(s)?'':s.slice(0,80)};
 const stayStars=i=>{const m=String(i.title||'').match(/★\s?([\d.]+)/)||(i.tags||[]).join(' ').match(/([\d.]+\/10)/);return m?(m[0].startsWith('★')?'★'+m[1]:m[1]):''};
 // a stay's figures for one person: its hotel nights, a night each, and the whole stay each
@@ -4817,7 +4812,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
   if(innerWidth<=820)UI.tab='plan';{const t=todayDay();if(t.live){UI.day=t.d;UI.scope='day'}}
   render();fitTrip();mobileTab();setTimeout(mergeTickets,0);
   setTimeout(()=>{if(typeof stayLocateAll==='function')stayLocateAll()},4000);
-  {const BUILD='cff78d174516';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
+  {const BUILD='b522c604886a';let last=0;const chk=()=>{if(document.visibilityState!=='visible'||Date.now()-last<30000||location.protocol!=='https:'||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;last=Date.now();
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
@@ -4850,26 +4845,13 @@ Object.assign(ACT,{phzoom:t=>{const its=t.dataset.ids.split(',').map(id=>T.items
 // ===== sheet.js =====
 // ---------- trip sheet ----------
 const fmtK=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':Math.round(n/1e3)+'K';
-function tbar(pct,label,over,col){return `<span class="tbcol"><small class="tbt">${label}</small><span class="tbar"><i style="width:${clamp(pct,0,100)}%;${over?'background:var(--bad)':col?'background:'+col:''}"></i></span></span>`}
-function srow(level,opts){const {name,sub,each,bar,fold,dot,icn,cls='',item,status,id}=opts;
-  const car=fold!=null?`<button class="tcar" data-act="fold" data-k="${fold}" aria-label="Open or close ${esc(name)}">${ic(UI.fold[fold]?'down':'chev',12,2.6)}</button>`:'<span class="tcar"></span>';
-  const lead=dot?`<span class="ii" style="--k:${dot}">${ic(opts.dicn||'pin',13)}</span>`:icn?`<span class="ii" style="--k:${(Object.values(KIND).find(k=>k.icon===icn)||(icn==='metro'?KIND.ride:{v:'var(--ink-2)'})).v}">${ic(icn,13)}</span>`:'';
-  const mid=bar||(status?status:'<span></span>');
-  const ev=each==null?`<span class="np" ${item?`data-act="price" data-id="${item}"`:''}>add price</span>`:each;
-  return `<div class="tr l${level} ${cls}" ${item?`data-item="${item}" data-hov="${item}"`:''} ${id?`id="${id}"`:''}><span class="tn">${car}${lead}<span class="tx"><b>${esc(name)}</b><small>${sub||''}</small></span></span>${mid}<span class="te" ${item?`data-act="price" data-id="${item}"`:''}>${ev}</span></div>`}
-function itemRow(i,level=3,showDay){const e=eachCost(i);const sty=i.kind==='stay';const tm=sty?(i.t?'Check in '+checkInAt(i)+' · ':''):i.t?i.t+' ':'';const K=KIND[i.kind]||KIND.other;
-  const sub=[i.sub,i.cur!=='COP'&&i.price!=null?fmtN(i.price)+' '+i.cur+(i.per==='each'||!i.per?'':perShort(i)):'',i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', '):''].filter(Boolean).join(' · ')||K.n+' · by '+pname(i.by);
-  const st=stInfo(i)[0],stw=/^(chosen|idea)$/i.test(st)?'':st.toLowerCase();
-  // a flat list across the trip (search, to price, to book, only mine) says which day each row is on
-  const dd=(level===1||showDay)&&dayOfItem(i),day=dd?fmtDay(dd,{weekday:'short',day:'numeric',month:'short'}):'';
-  return srow(level,{name:tm+(sty?stayShort(i):i.title),sub:esc([day,sub,stw].filter(Boolean).join(' · ')),each:e==null?null:(e===0?'free':fmtN(e)),icn:K.icon,item:i.id,cls:i.grp&&!isChosen(i)?'idea':''})}
 // The sheet, top to bottom: what the trip costs each of you against the budget, a bar for every day, and under them the same money
 // by day, by place, by kind or by person. The bars stay at the top as you scroll: they are the way around the list.
 function renderSheet(){const v=UI.sv==='P'||UI.sv==='K'||UI.sv==='U'?UI.sv:'T';
-  const tabs=[['T','Day'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k&&!UI.sf?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
-  const C=SH.C=dayCosts();
-  return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner lk"><div class="lkbody" id="sbody">${shHead(C)}<div class="shs"><div class="segs">${tabs}</div></div>
-<div class="shv" data-v="${UI.sf?'f':v}">${UI.sf?sheetFiltered():v==='P'?sheetPlace():v==='K'?sheetKind():v==='U'?sheetPerson():sheetDays(C)}</div></div><div id="sfocus">${focusCard()}</div></div>`}
+  const tabs=[['T','Day'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
+  const C=SH.C=dayCosts(),pg=shPage();SH.K=shKd(C);
+  return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner lk"><div class="lkbody" id="sbody">${shHead(C)}<div class="shs">${pg?shPgHead(C):`<div class="segs">${tabs}</div>`}</div>
+<div class="shv" data-v="${pg||v}">${UI.sf?sheetLeft(UI.sf):pg?sheetKd(C):v==='P'?sheetPlace(C):v==='K'?sheetKind(C):v==='U'?sheetPerson():sheetDays(C)}</div></div><div id="sfocus">${focusCard()}</div></div>`}
 
 // ---------- what each day costs one person ----------
 // The bed is shared out over the nights it is paid for; food is that day's meals and what they leave of the city's allowance, shared
@@ -4894,31 +4876,35 @@ function dayCosts(){const n=tripDays(),st=cityStarts(),D=[null],te=tripEach();
 
 // ---------- the head ----------
 // the marker of the bars (SH.d) follows the list as it scrolls; C is what they are drawn from
-const SH={C:null,d:0};
-const shStop=()=>{const h=$('#sbody .shc');return h?h.offsetHeight:0};
+const SH={C:null,K:null,d:0,y:0};
+// what stays in sight at the top as the list scrolls: the bars, and the tabs or the head of the open page
+const shStop=()=>$$('#sbody>.shc,#sbody>.shs').reduce((a,e)=>a+e.offsetHeight,0);
 function shHead(C){const te=C.te,bud=T.budget,over=te.total-bud,W=Math.max(te.total,bud),P=tripParts(te),plan=T.items.filter(inPlan),un=plan.filter(i=>i.price==null||i.price==='').length,bk=plan.filter(i=>(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   let gx=0;const gs=SPL.filter(([k])=>P[k]).map(g=>{const o=[...g,gx];gx+=P[g[0]]/W;return o});
   const pill=(f,n,t)=>n?`<button class="lkp${UI.sf===f?' on':''}" data-act="sf" data-f="${f}" aria-pressed="${UI.sf===f}">${n} ${t}${ic(UI.sf===f?'x':'chev',11,2.6)}</button>`:'';
   return `<header class="shh"><div class="shn"><b>${fmtN(te.total)}</b><small>COP<br>each</small><button class="ib" data-act="xlsx" aria-label="Download the prices as Excel" title="Download the prices as Excel">${ic('download',17,2.1)}</button><button class="ib" data-act="menu" aria-label="Add">${ic('plus',18,2.4)}</button></div>
-    <div class="shg"><div class="shgb">${gs.map(([k,n,col,icn,x])=>`<button class="${over>0&&bud/W>x&&bud/W<x+.09?'r':''}" style="flex-grow:${P[k]};background:${col}" data-act="sv" data-v="K" title="${n} · ${fmtN(P[k])}" aria-label="${n}, ${fmtN(P[k])}">${P[k]/W>.07?ic(icn,15,2.1):''}</button>`).join('')}${over<0?`<span style="flex-grow:${-over}"></span>`:''}</div>${over>0?`<i class="shgt" style="left:${(bud/W*100).toFixed(2)}%"><small>${fmtK(bud)}</small></i>`:''}</div>
+    <div class="shg"><div class="shgb">${gs.map(([k,n,col,icn,x])=>`<button class="${over>0&&bud/W>x&&bud/W<x+.09?'r':''}" style="flex-grow:${P[k]};background:${col}" data-act="${k==='moves'?'sv':'shkind'}" data-v="K" data-k="${{todo:'Tickets and sights',stays:'Stays',food:'Food',metro:'Metro'}[k]||''}" title="${n} · ${fmtN(P[k])}" aria-label="${n}, ${fmtN(P[k])}">${P[k]/W>.07?ic(icn,15,2.1):''}</button>`).join('')}${over<0?`<span style="flex-grow:${-over}"></span>`:''}</div>${over>0?`<i class="shgt" style="left:${(bud/W*100).toFixed(2)}%"><small>${fmtK(bud)}</small></i>`:''}</div>
     <div class="shl"><span class="shov${over>0?' over':''}"><b>${fmtK(Math.abs(over))}</b> ${over>0?'over':'left of '+fmtK(bud)}</span><span class="lkpills">${pill('un',un,'to price')}${pill('bk',bk,'to book')}</span></div></header>${shBars(C)}`}
-function shBars(C){const b=T.dayBudget||450000,mx=Math.max(b*1.08,...C.D.slice(1).map(o=>o.v)),sp=lineSpans();
-  const bar=o=>`<i class="shb" data-d="${o.d}" data-c="${o.c?o.c.id:''}" style="left:${(o.d-1)/C.n*100}%">${o.go?`<em>${ic(o.mode==='train'?'train':'plane',10,2.4)}</em>`:''}${['todo','stays','food','metro'].filter(k=>o[k]>0).map(k=>`<u data-k="${k}" style="height:${(o[k]/mx*100).toFixed(2)}%;background:${SPLC[k]}"></u>`).join('')}</i>`;
-  return `<div class="shc" style="--n:${C.n}"><div class="shr"><span id="shr">${shRead(UI.day)}</span><button data-act="setdb" title="Change what a day may cost, without flights and trains">${fmtK(b)} a day</button></div>
-    <div class="shp" id="shp" role="slider" tabindex="0" aria-label="Day of the trip" aria-valuemin="1" aria-valuemax="${C.n}" aria-valuenow="${UI.day}" aria-valuetext="${esc(shSay(UI.day))}"><div class="shpb"><s style="bottom:${(b/mx*100).toFixed(2)}%"></s>${C.D.slice(1).map(bar).join('')}</div>
+function shBars(C){const K=SH.K,b=T.dayBudget||450000,mx=Math.max(b*1.08,...C.D.slice(1).map(o=>o.v)),sp=lineSpans();
+  // with a kind open the bars are its own: what it costs each day, on its own scale
+  const bar=K?o=>`<i class="shb" data-d="${o.d}" style="left:${(o.d-1)/C.n*100}%">${K.D[o.d]>0?`<u style="height:${Math.max(3,K.D[o.d]/K.mx*100).toFixed(2)}%;background:${K.col}"></u>`:'<u class="z"></u>'}</i>`:o=>`<i class="shb" data-d="${o.d}" data-c="${o.c?o.c.id:''}" style="left:${(o.d-1)/C.n*100}%">${o.go?`<em>${ic(o.mode==='train'?'train':'plane',10,2.4)}</em>`:''}${['todo','stays','food','metro'].filter(k=>o[k]>0).map(k=>`<u data-k="${k}" style="height:${(o[k]/mx*100).toFixed(2)}%;background:${SPLC[k]}"></u>`).join('')}</i>`;
+  return `<div class="shc" style="--n:${C.n}"><div class="shr"><span id="shr">${shRead(UI.day)}</span>${K?`<span>up to ${fmtK(K.mx)} a day</span>`:`<button data-act="setdb" title="Change what a day may cost, without flights and trains">${fmtK(b)} a day</button>`}</div>
+    <div class="shp" id="shp" role="slider" tabindex="0" aria-label="Day of the trip" aria-valuemin="1" aria-valuemax="${C.n}" aria-valuenow="${UI.day}" aria-valuetext="${esc(shSay(UI.day))}"><div class="shpb">${K?'':`<s style="bottom:${(b/mx*100).toFixed(2)}%"></s>`}${C.D.slice(1).map(bar).join('')}</div>
     <div class="shpl">${sp.map(({c,a,k})=>`<i style="left:${(a-1)/C.n*100}%;width:${k/C.n*100}%;--c:${c.color}"></i>`).join('')}<b id="shm" style="left:${(UI.day-.5)/C.n*100}%">${fmtDay(UI.day,{day:'numeric'})}</b></div></div></div>`}
-const shSay=d=>{const o=SH.C.D[d];return o?`${fmtDay(d)}, ${fmtN(o.v)} each${o.go?` and ${fmtN(o.go)} for the ${o.mode==='train'?'train':'flight'}`:''}`:''};
-const shRead=d=>{const o=SH.C.D[d];return o?`${esc(fmtDay(d))}${o.v||!o.go?`<b>${fmtN(o.v)}</b>`:''}${o.go?`<em>${ic(o.mode==='train'?'train':'plane',12,2.2)}${fmtN(o.go)}</em>`:''}`:''};
+const shSay=d=>{const o=SH.C.D[d];return SH.K&&o?`${fmtDay(d)}, ${fmtN(SH.K.D[d])||'nothing'} each on ${SH.K.n.toLowerCase()}`:o?`${fmtDay(d)}, ${fmtN(o.v)} each${o.go?` and ${fmtN(o.go)} for the ${o.mode==='train'?'train':'flight'}`:''}`:''};
+const shRead=d=>{const o=SH.C.D[d];return SH.K&&o?`${esc(fmtDay(d))}<b>${fmtN(SH.K.D[d])||'0'}</b>`:o?`${esc(fmtDay(d))}${o.v||!o.go?`<b>${fmtN(o.v)}</b>`:''}${o.go?`<em>${ic(o.mode==='train'?'train':'plane',12,2.2)}${fmtN(o.go)}</em>`:''}`:''};
 // put the marker on a day without drawing the sheet again
 function shMark(d){const m=$('#shm');if(!m||!SH.C||!SH.C.D[d]||SH.d===d)return;SH.d=d;m.style.left=(d-.5)/SH.C.n*100+'%';m.textContent=fmtDay(d,{day:'numeric'});$('#shr').innerHTML=shRead(d);const p=$('#shp');p.setAttribute('aria-valuenow',d);p.setAttribute('aria-valuetext',shSay(d))}
 // the day under the head as the list scrolls
-document.addEventListener('scroll',e=>{const b=e.target;if(b.id!=='sbody'||SH.drag||SH.raf)return;SH.raf=requestAnimationFrame(()=>{SH.raf=0;const y=b.getBoundingClientRect().top+shStop()+72;let on=null;for(const r of b.querySelectorAll('[data-sd]')){if(r.getBoundingClientRect().top>y)break;on=r}if(on&&b.scrollTop>8)shMark(+on.dataset.sd)})},true);
+document.addEventListener('scroll',e=>{const b=e.target;if(b.id!=='sbody'||SH.drag||SH.raf)return;SH.raf=requestAnimationFrame(()=>{SH.raf=0;const y=b.getBoundingClientRect().top+shStop()+16;let on=null;for(const r of b.querySelectorAll('[data-sd]')){if(r.getBoundingClientRect().top>y)break;on=r}if(on&&b.scrollTop>8)shMark(+on.dataset.sd)})},true);
 function shTo(d,smooth){const b=$('#sbody');if(!b)return;const L=[...b.querySelectorAll('[data-sd]')],r=L.find(x=>+x.dataset.sd<=d&&d<=+(x.dataset.sd2||x.dataset.sd))||L.filter(x=>+x.dataset.sd<=d).pop();if(!r)return;
-  b.scrollTo({top:b.scrollTop+r.getBoundingClientRect().top-b.getBoundingClientRect().top-shStop()-60,behavior:smooth?'smooth':'auto'})}
-// a finger along the bars: the list follows it; letting go opens that day
+  b.scrollTo({top:b.scrollTop+r.getBoundingClientRect().top-b.getBoundingClientRect().top-shStop()-4,behavior:smooth?'smooth':'auto'})}
+// a finger along the bars: the list follows it; letting go opens that day, or stays on it in the list of an open page
 {const at=x=>{const r=$('#shp').getBoundingClientRect();return clamp(Math.floor((x-r.left)/r.width*SH.C.n)+1,1,SH.C.n)};
-  const go=d=>{shMark(d);if(UI.sv!=='K'&&UI.sv!=='U'&&!UI.sf)shTo(d)};
-  const open=d=>{UI.sf=null;UI.sv='T';delete UI.fold['s:'+d];ACT.goday({dataset:{d},closest:()=>null});shTo(d)};
+  const byDay=()=>shPage()?shSo('k')==='day':UI.sv==='P'||UI.sv==='T'?shSo(UI.sv==='P'?'p':'t')==='day':false;
+  const go=d=>{shMark(d);if(byDay())shTo(d)};
+  const open=d=>{if(shPage()){if(!byDay()){UI.so={...UI.so,k:'day'};render()}SH.d=0;shMark(d);shTo(d,true);return}
+    UI.sv='T';if(shSo('t')!=='day')UI.so={...UI.so,t:'day'};delete UI.fold['s:'+d];ACT.goday({dataset:{d},closest:()=>null});shTo(d)};
   document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('#shp');if(!p||e.button)return;SH.drag={id:e.pointerId};try{p.setPointerCapture(e.pointerId)}catch(_){}go(at(e.clientX))});
   document.addEventListener('pointermove',e=>{if(SH.drag&&$('#shp'))go(at(e.clientX));else if(e.pointerType==='mouse'&&e.target.closest){const p=e.target.closest('#shp');if(p){SH.peek=1;const d=at(e.clientX);$('#shr').innerHTML=shRead(d)}else if(SH.peek){SH.peek=0;const r=$('#shr');if(r)r.innerHTML=shRead(SH.d||UI.day)}}});
   document.addEventListener('pointerup',()=>{if(!SH.drag)return;SH.drag=null;open(SH.d||UI.day)});document.addEventListener('pointercancel',()=>{SH.drag=null});
@@ -4933,7 +4919,9 @@ function shBand(c,tot,at){const ph=dayPhoto(c),N=cityNat(c);
 // the way into a city that is not a row of a day yet: an estimate, or no price
 function shHop(c){const L=legInto(c),its=L.items||[],pl=L.mode==='flight'||c.travel&&!L.mode,nm=c.travel?c.name:(L.label||'');if(L.v==null&&!its.length&&!c.travel)return '';
   return `<div class="shhp" style="--c:${pl?KIND.flight.v:KIND.train.v}"><i>${ic(pl?'plane':'train',14,2.2)}</i><button${its[0]?` data-item="${its[0].id}"`:''}><span>${esc(nm)}</span>${L.v!=null?`<b>${(L.est?'≈ ':'')+fmtN(L.v)}</b>`:'<b class="np">no price yet</b>'}</button></div>`}
-function sheetDays(C){const n=C.n;let b='<div class="shd">',d=1;
+function sheetDays(C){const n=C.n,tb=`<div class="shtb">${shSort('t')}</div>`,s=shSo('t');
+  if(s!=='day')return tb+`<div class="shd srt">${shOrder(C.D.filter(o=>o&&o.all),s,o=>o.all).map(o=>`<section class="shct" style="--c:${o.c?o.c.color:'var(--line-strong)'}">${lkDay(o.d,o,1)}</section>`).join('')}</div>`;
+  let b=tb+'<div class="shd">',d=1;
   while(d<=n){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;
     if(c&&c.id==='home'&&!T.items.some(i=>dayOfItem(i)>=d&&dayOfItem(i)<=e&&inPlan(i))){d=e+1;continue}
     b+=`<section class="shct" style="--c:${c?c.color:'var(--line-strong)'}">`;
@@ -4942,10 +4930,6 @@ function sheetDays(C){const n=C.n;let b='<div class="shd">',d=1;
     const busy=x=>lkDayItems(x).length||daySugs(x).length;let k=d;while(k<=e){if(busy(k)||c&&!c.open&&!c.travel&&k===e){b+=lkDay(k,C.D[k]);k++}else{let z=k;while(z<e&&!busy(z+1))z++;b+=lkOpen(k,z,c);k=z+1}}
     b+='</section>';d=e+1}
   return b+'</div>'+lkNoDate(C)}
-function sheetFiltered(){let its=T.items;
-  if(UI.sf==='un')its=its.filter(i=>inPlan(i)&&(i.price==null||i.price===''));if(UI.sf==='bk')its=its.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status));
-  const dk=i=>(dayOfItem(i)||999)*H1+(toMin(i.t)??H1);its=its.slice().sort((a,b)=>dk(a)-dk(b));
-  return (UI.sf==='un'?gFillRow(its):'')+(its.length?its.map(i=>itemRow(i,1)).join(''):`<div class="empty">${ic('search',22)}<b>Nothing left here</b></div>`)}
 const SPL=[['moves','Flights and trains',KIND.flight.v,'plane'],['todo','Things to do',KIND.place.v,'sight'],['stays','Stays',KIND.stay.v,'bed'],['food','Food',KIND.food.v,'food'],['metro','Metro',KIND.ride.v,'metro']];
 const SPLC=Object.fromEntries(SPL.map(([k,,c])=>[k,c]));
 function cityFood(c){if(c.travel||!c.nights)return 0;const base=c.nights*foodRate();
@@ -4954,74 +4938,33 @@ function cityParts(c){const S=stayEach(c),todo=T.items.filter(i=>i.city===c.id&&
   return {stays:S.v,stayEst:S.est,food:cityFood(c),todo,metro:typeof metroCityEach==='function'?metroCityEach(c):0}}
 function splBar(parts,whole){return `<span class="splbar">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<i style="width:${clamp(parts[k]/whole*100,0,100)}%;background:${col}" title="${n} · ${fmtN(parts[k])}"></i>`).join('')}</span>`}
 // Place: the route down the line, a stretch per city with its photo, its total and a bar of what it is made of, all on one scale;
-// between two of them the flight or train. A city opens into its days.
-function sheetPlace(){const st=cityStarts(),te=tripEach();if(!GD)gdLoad();
-  const parts=tripParts(te),sum=c=>{const P=cityParts(c);return P.stays+P.food+P.todo+P.metro},mx=Math.max(1,...T.cities.filter(c=>!c.travel&&!c.open).map(sum));
-  let h=`<div class="splkey">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<span><i style="background:${col}"></i>${n}<b>${fmtK(parts[k])}</b></span>`).join('')}</div><div class="shd">`;
-  for(const c of T.cities){const s=st[c.id],L=legInto(c),fk='c:'+c.id;
+// between two of them the flight or train. A city opens into what it is made of and its days, the same ones as under Day. In any other
+// order (by cost, by name) the cities stand on their own, without the way between them.
+function sheetPlace(C){const st=cityStarts(),te=C.te,so=shSo('p');if(!GD)gdLoad();
+  const parts=tripParts(te),sum=c=>{const P=cityParts(c);return P.stays+P.food+P.todo+P.metro},real=T.cities.filter(c=>!c.travel&&!c.open),mx=Math.max(1,...real.map(sum)),L=so==='day'?T.cities:shOrder(real.slice(),so,sum,cName);
+  let h=`<div class="shtb">${shSort('p')}</div><div class="splkey">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<span><i style="background:${col}"></i>${n}<b>${fmtK(parts[k])}</b></span>`).join('')}</div><div class="shd${so==='day'?'':' srt'}">`;
+  for(const c of L){const s=st[c.id],fk='c:'+c.id;
     if(c.travel&&!c.open){h+=shHop(c);continue}
     if(c.open){h+=`<section class="shct open" style="--c:var(--line-strong)">${lkOpen(s,s+Math.max(0,c.nights-1),c)}</section>`;continue}
-    h+=shHop(c);
-    const P=cityParts(c),tot=sum(c),its=T.items.filter(i=>i.city===c.id),on=!!UI.fold[fk];
+    if(so==='day')h+=shHop(c);
+    const P=cityParts(c),tot=sum(c),on=!!UI.fold[fk];
     h+=`<section class="shct" style="--c:${c.color};--k:${Math.max(1,c.nights)}" data-sd="${s}" data-sd2="${s+Math.max(0,c.nights-1)}"><i class="shrl"></i><div class="shcd${on?' on':''}">${shBand(c,tot,`data-act="fold" data-k="${fk}" aria-expanded="${on}"`)}
       ${tot?`<div class="shcb" data-act="fold" data-k="${fk}" aria-expanded="${!!on}" aria-label="What ${esc(c.name)} is made of"><span style="width:${(tot/mx*100).toFixed(1)}%">${splBar(P,tot)}</span>${ic(on?'down':'chev',14,2.4)}</div>`:''}</div>`;
-    if(UI.fold[fk]){const S=stayEach(c);h+='<div class="spldays">';
-      const GI=!c.travel&&typeof getIn==='function'?getIn():null;
-      if(GI&&GI.c===c){const dn=GI.done;h+=srow(2,{name:'From '+GI.ap,sub:dn?esc(dn.title.split(' · ')[0])+' · '+esc(fmtDay(GI.day,{weekday:'short',day:'numeric'}))+' '+dn.t+' · estimate':'not planned yet · you land '+GI.land,icn:dn&&dn.giMode==='didi'?'taxi':'train',each:dn?fmtN(eachCost(dn)):'',bar:'<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="getin">'+(dn?'Change':'Choose')+'</button></span>'});
-        const S=stayEach(c);h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(stayRateOf(c))+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
-        if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
-      else if(!c.travel){h+=srow(2,{name:'Getting there',sub:esc(L.label||'')+(L.est?' · estimate':''),icn:L.mode==='flight'?'plane':'train',each:L.v!=null?fmtN(L.v):null,bar:L.est?'<span class="st" style="background:var(--bg-muted);color:var(--muted)">Estimate</span>':'<span></span>'});
-        h+=srow(2,{name:c.nights+' night'+(c.nights===1?'':'s'),sub:S.est?'typical price · '+fmtN(stayRateOf(c))+' a night each':'chosen stay',icn:'bed',each:fmtN(S.v),bar:S.est?`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">Compare stays</button></span>`:'<span></span>'});
-        if(P.food)h+=srow(2,{name:'Food',sub:foodSub(c),icn:'food',each:fmtN(P.food),bar:'<span class="tbcol"><button class="chip tbchip" data-act="sv" data-v="K">Change</button></span>'})}
-      for(let d=0;d<=c.nights;d++){if(c.travel&&d>1)break;const di=its.filter(i=>i.dOff===d);if(!di.length&&d===c.nights&&!c.travel)continue;const dk='d:'+(s+d);
-        const mx=dayMetro(s+d),dt=dayItemsCost(di,s+d)+mx.reduce((a,x)=>a+(x.cop||0),0);const db=c.budget&&c.nights?c.budget/Math.max(c.nights,1):null;
-        h+=srow(2,{name:fmtDay(s+d),sub:di.length?di.length+' item'+(di.length>1?'s':'')+' · '+di.filter(i=>i.price!=null).length+' priced':'nothing yet',fold:di.length?dk:null,bar:db?tbar(dt/db*100,fmtK(db),dt>db):'<span></span>',each:dt?fmtN(dt):''});
-        if(UI.fold[dk]){di.sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999)).forEach(i=>h+=itemRow(i));mx.forEach(x=>{const r=metroRow(x);h+=srow(3,{name:r.name,sub:esc(r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})})}}
-      const nd=its.filter(i=>i.dOff==null);if(nd.length){const nk='n:'+c.id;h+=srow(2,{name:'No date yet',sub:ndSub(nd),fold:nk,each:ndEach(nd)});if(UI.fold[nk])nd.forEach(i=>h+=itemRow(i))}
+    if(on){const S=cityStay(c),GI=typeof getIn==='function'?getIn():null,gi=GI&&GI.c===c?GI:null,sm=(k,icn,n,v,sub,at)=>shTile(k,icn,n,v,sub,at);
+      h+=`<div class="shts">${gi?sm(gi.done&&gi.done.giMode==='didi'?'ride':'train',gi.done&&gi.done.giMode==='didi'?'taxi':'train','From '+esc(gi.ap),gi.done?fmtN(eachCost(gi.done)||0):'Choose',gi.done?'change it':'you land '+gi.land,'data-act="panel" data-p="getin"'):''}${sm('stay','bed',S?esc(stayShort(S)):c.nights+' night'+(c.nights===1?'':'s'),(P.stayEst?'≈ ':'')+fmtN(P.stays),S?c.nights+' night'+(c.nights===1?'':'s'):'typical, choose one',S&&!P.stayEst?`data-item="${S.id}"`:`data-act="panel" data-p="stay" data-arg="${c.id}"`)}${P.food?sm('food','food','Food',fmtN(P.food),'see the meals','data-act="shkind" data-k="Food"'):''}${P.metro?sm('ride','metro','Metro',fmtN(P.metro),'see the rides','data-act="shkind" data-k="Metro"'):''}</div><div class="shdys">`;
+      for(let d=s;d<=s+c.nights;d++)if(cityOnDay(d)===c)h+=lkDay(d,C.D[d]);
+      const nd=T.items.filter(i=>i.city===c.id&&i.dOff==null&&!i.grp&&!sugCounts(i));if(nd.length){const nk='n:'+c.id,o=!!UI.fold[nk];
+        h+=`<div class="lkday${o?' on':''}"><button class="lkdh" data-act="fold" data-k="${nk}" aria-expanded="${o}"><i class="shst">?</i><span class="shdt"><b>No date yet</b><small>${esc(ndSub(nd))}</small></span>${o?'<span></span>':shStack(nd.map(shIt))}<span class="shdv"><b>${ndEach(nd)}</b></span>${ic(o?'down':'chev',14,2.4)}</button>${o?`<div class="shrs">${nd.map(i=>lkRow(i,{cur:1,flat:1,act:anytime(i)?null:'idea'})).join('')}</div>`:''}</div>`}
       h+='</div>'}
     h+='</section>'}
   h+='</div>';
-  const loose=T.items.filter(i=>!i.city||!cityById(i.city));if(loose.length){h+=srow(1,{name:'No place · trip-wide',sub:loose.length+' items',dot:'#9ca3af',fold:'loose',each:null});if(UI.fold.loose)loose.forEach(i=>h+=itemRow(i,2))}
+  const loose=T.items.filter(i=>!i.city||!cityById(i.city));if(loose.length&&so==='day'){const o=!!UI.fold.loose;h+=`<div class="shl2"><button class="lkr shfr" data-act="fold" data-k="loose" aria-expanded="${o}">${shStack(loose.map(shIt))}<span class="lkrx"><b>No place yet</b><small>${loose.length} idea${loose.length===1?'':'s'}, not in the total</small></span>${ic(o?'down':'chev',14,2.4)}</button>${o?loose.map(i=>lkRow(i,{cur:1,flat:1,act:'idea'})).join(''):''}</div>`}
   return h}
-// Stays, city by city: the hotel chosen for each city first (or "no hotel chosen" and the typical price it counts), then the other
-// options. Every row says its nights, a night for one person and the whole stay for one person, and who proposed it.
+// how many cities have their hotel chosen
 function stayGroupSub(){const cs=T.cities.filter(c=>realCity(c)&&c.nights>0),ch=cs.filter(c=>stayEach(c).est===false).length;return ch+' of '+cs.length+' cities chosen'}
-function stayRows(){let h='';const st=cityStarts();
-  for(const c of T.cities){if(!realCity(c)||!c.nights)continue;const hn=hotelNights(c),ln=lastNightOut(c),tn=c.nights-hn-(ln?1:0),s=st[c.id],S=stayEach(c),its=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
-    const ch=its.find(i=>i.grp?isChosen(i):i.status!=='idea'),opts=its.filter(i=>i!==ch);
-    const when=fmtDay(s,{day:'numeric',month:'short'})+' – '+fmtDay(s+hn,{day:'numeric',month:'short'})+' · '+hn+' night'+(hn===1?'':'s')+(tn?' (+'+tn+' on the train)':'')+(ln?' · last night not booked, you leave before dawn':'');
-    h+=srow(2,{name:cName(c),sub:esc(when),dot:c.color,dicn:'bed',each:!S.est&&!S.v?'<span class="np">no price yet</span>':fmtN(S.v)+(S.est?' <small class="np">typical</small>':''),bar:`<span class="tbcol"><button class="chip tbchip" data-act="panel" data-p="stay" data-arg="${c.id}">${its.length?'Compare '+its.length:'Add a stay'}</button></span>`});
-    const row=(i,on)=>{const F=stayFig(i),stars=stayStars(i);
-      const sub=[on?'<b class="stch">Chosen</b>':'Option',F.night!=null?fmtN(F.night)+' a night each':'no price yet',stars,'by '+esc(pname(i.by))].filter(Boolean).join(' · ');
-      return srow(3,{name:stayShort(i),sub,icn:'bed',item:i.id,cls:on?'stay on':'idea stay',each:F.each==null?null:fmtN(F.each),bar:on||!i.grp?'<span></span>':`<span class="tbcol"><button class="chip tbchip" data-act="choose" data-g="${i.grp}" data-a="${i.alt}">Choose</button></span>`})};
-    if(ch)h+=row(ch,true);else h+=srow(3,{name:'No hotel chosen yet',sub:esc('counting a typical '+fmtN(stayRateOf(c))+' a night each'),icn:'bed',each:fmtN(S.v),cls:'idea'});
-    opts.forEach(i=>h+=row(i,false))}
-  return h}
 // things without a day: the decided ones count (anytime in their city), ideas don't
 function ndSub(nd){const k=nd.filter(anytime).length,n=nd.length-k;return [k?k+' decided, no day':'',n?n+' idea'+(n===1?'':'s'):''].filter(Boolean).join(' · ')}
-function ndEach(nd){const v=nd.filter(anytime).reduce((a,i)=>a+(eachCost(i)||0),0);return v?fmtN(v):'<span class="np">not counted</span>'}
-// a kind's rows: what is in the itinerary first, by day (these make the total), then the ideas without a day folded under one row that says they don't count
-function kindRows(its,k){const on=its.filter(inPlan).sort((a,b)=>(dayOfItem(a)??999)-(dayOfItem(b)??999)||(toMin(a.t)??9999)-(toMin(b.t)??9999)),off=its.filter(i=>!inPlan(i)),kx=k+':x';
-  let h=on.map(i=>itemRow(i,2,true)).join('');
-  if(off.length){h+=srow(2,{name:'Not in the itinerary',sub:off.length+' idea'+(off.length===1?'':'s')+' without a day · not in the total',icn:'idea',fold:kx,each:'<span class="np">not counted</span>',cls:'idea'});
-    if(UI.fold[kx])h+=off.map(i=>{const r=itemRow(i,3);return r.replace('class="tr l3 ','class="tr l3 idea ')}).join('')}
-  return h}
-// Food opened: each city's allowance against its meals (what one day leaves over covers another day in the same city,
-// so only a city's excess counts on top), then its days, and under a day the meals that count (planned, or ticked suggestions)
-const dayMealItems=d=>T.items.filter(i=>(i.kind==='food'&&inPlan(i)&&sugDayOf(i)==null&&dayOfItem(i)===d)||(sugCounts(i)&&sugDayOf(i)===d)).sort((a,b)=>(toMin(a.t||a.sugT)??9999)-(toMin(b.t||b.sugT)??9999));
-function foodRows(){let h='';const n=tripDays(),dd=c=>{const o=[];for(let d=1;d<=n;d++)if(cityOnDay(d)===c&&foodDayBudget(d))o.push(d);return o};
-  const lr=(v,b)=>v>b?'<b class="fov">'+fmtN(v-b)+' over</b>':fmtN(b-v)+' left';
-  for(const c of T.cities.filter(c=>realCity(c)&&c.nights)){const ds=dd(c),base=c.nights*foodRate(),meals=foodMeals(c),k='kf:'+c.id;
-    h+=srow(2,{name:cName(c),sub:c.nights+' day'+(c.nights===1?'':'s')+' · allowance '+fmtN(base)+' · meals '+fmtN(meals)+' · '+lr(meals,base),dot:c.color,dicn:'food',fold:ds.length?k:null,each:fmtN(cityFood(c))});
-    if(UI.fold[k])for(const d of ds){const m=foodDayMeals(d),b=foodDayBudget(d),its=dayMealItems(d),kd='kfd:'+d;
-      h+=srow(3,{name:fmtDay(d,{weekday:'short',day:'numeric',month:'short'}),sub:its.length?its.length+' meal'+(its.length===1?'':'s')+' · '+fmtN(m)+' of '+fmtN(b)+' · '+lr(m,b):'no meals planned · '+fmtN(b)+' allowance',fold:its.length?kd:null,each:m?fmtN(m):'<span class="np">allowance</span>'});
-      if(UI.fold[kd])h+=its.map(i=>{const sg=sugDayOf(i)!=null;return srow(4,{name:((i.t||i.sugT)?(i.t||i.sugT)+' ':'')+i.title,sub:sg?'suggestion · ticked':'planned meal',icn:'food',item:i.id,each:eachCost(i)==null?null:fmtN(eachCost(i))})}).join('')}}
-  const other=T.items.filter(i=>i.kind==='food'&&inPlan(i)&&!realCity(foodItemCity(i)));
-  if(other.length)h+=srow(2,{name:'Meals on travel days',sub:other.length+' · counted in full, no allowance those days',icn:'food',each:fmtN(other.reduce((a,i)=>a+(eachCost(i)||0),0))});
-  return h}
-const kindOf=n=>KIND[({Flights:'flight',Trains:'train',Stays:'stay',Food:'food',Metro:'ride','Getting around':'ride','Tickets and sights':'place','Shopping and own items':'shop','Ideas and other':'idea'})[n]]||KIND.other;
-const kbar=(n,tot,all)=>{const K=kindOf(n),kb=(T.kindBudget||{})[n],p=all?tot/all*100:0;
-  return kb?tbar(tot/kb*100,'of '+fmtK(kb),tot>kb,K.v):tbar(p,p<1&&tot?'under 1%':Math.round(p)+'%',false,K.v)};
+function ndEach(nd){const v=nd.filter(anytime).reduce((a,i)=>a+(eachCost(i)||0),0);return v?fmtN(v):''}
 // boxes as big as their numbers in a w × h field: laid in rows along its shorter side for as long as that makes them squarer
 function mosaic(L,w,h){const tot=L.reduce((a,o)=>a+o.v,0),out=[];if(!tot)return out;let x=0,y=0,W=w,H=h;const q=L.map(o=>({...o,a:o.v/tot*w*h})).sort((a,b)=>b.a-a.a),sum=r=>r.reduce((a,o)=>a+o.a,0);
   const worst=(r,s)=>{const S=sum(r);return Math.max(...r.map(o=>Math.max(s*s*o.a/(S*S),S*S/(s*s*o.a))))};
@@ -5029,29 +4972,9 @@ function mosaic(L,w,h){const tot=L.reduce((a,o)=>a+o.v,0),out=[];if(!tot)return 
     const t=sum(r)/s;let p=0;for(const o of r){const l=o.a/t;out.push(W>=H?{...o,x,y:y+p,w:t,h:l}:{...o,x:x+p,y,w:l,h:t});p+=l}
     if(W>=H){x+=t;W-=t}else{y+=t;H-=t}}
   return out}
-function shMosaic(L,all){const W=PH()?343:404,H=PH()?286:252,B=mosaic(L.filter(o=>o.v>=all*.02),W,H),on=L.find(o=>UI.fold['k:'+o.n]);
-  return `<div class="shmo${on?' some':''}" style="aspect-ratio:${W}/${H}">${B.map(o=>{const z=o.w>=92&&o.h>=96?'l':o.w>=72&&o.h>=74?'m':'s';
-    return `<button class="${z}${UI.fold['k:'+o.n]?' on':''}" style="left:${(o.x/W*100).toFixed(2)}%;top:${(o.y/H*100).toFixed(2)}%;width:${(o.w/W*100).toFixed(2)}%;height:${(o.h/H*100).toFixed(2)}%;--c:${o.col}" data-act="shkind" data-k="${esc(o.n)}" aria-expanded="${!!UI.fold['k:'+o.n]}" title="${esc(o.n)} · ${fmtN(o.v)}"><span>${ic(o.icn,z==='s'?15:19,2)}${z==='l'?`<em>${Math.round(o.v/all*100)}%</em>`:''}</span>${z==='s'?'':`<small>${esc(o.s||o.n)}</small><b>${fmtK(o.v)}</b>`}</button>`}).join('')}</div>`}
-function sheetKind(){let h='';const te=tripEach(),MO=[];
-  const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
-  const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl)+T.items.filter(i=>i.trip&&i.kind==='train'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0),i=>i.kind==='train'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
-  for(const [n,icn,fixed,f] of groups){const its=T.items.filter(f);const tot=fixed!=null?fixed:its.filter(i=>inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);const k='k:'+n;MO.push({n,icn,v:tot,col:kindOf(n).fg,s:n==='Tickets and sights'?'Tickets':''});
-    h+=srow(1,{id:'kr-'+n.replace(/\W/g,''),name:n,sub:(n==='Stays'?stayGroupSub():(()=>{const on=its.filter(inPlan).length,off=its.length-on;return on+' planned'+(off?' · '+off+' idea'+(off===1?'':'s'):'')})()),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
-      bar:`<button class="kbud" data-act="setkb" data-k="${n}" title="Set a budget for ${n.toLowerCase()}" aria-label="Set a budget for ${n.toLowerCase()}">${kbar(n,tot,te.total)}</button>`});
-    if(UI.fold[k])h+=n==='Stays'?stayRows():kindRows(its,k)}
-  {const all=[];for(let d=1;d<=tripDays();d++)for(const x of dayMetro(d))all.push([d,x]);
-   const est=T.cities.map(c=>[c,metroCityEst(c)]).filter(x=>x[1]),ed=est.reduce((a,[c])=>a+metroEstDays(c),0);
-   MO.push({n:'Metro',icn:'metro',v:te.metro,col:kindOf('Metro').fg});h+=srow(1,{id:'kr-Metro',name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+(ed?' · '+ed+' day'+(ed>1?'s':'')+' estimated':''),icn:'metro',fold:all.length||est.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:kbar('Metro',te.metro,te.total)});
-   if(UI.fold['k:Metro']){all.forEach(([d,x])=>{const r=metroRow(x);h+=srow(2,{name:r.name,sub:esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'})+' · '+r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})});
-     est.forEach(([c,v])=>h+=srow(2,{name:'Metro · '+c.name,sub:esc(metroEstSub(c)),icn:'metro',each:fmtN(v)}))}}
-  const f=T.food,{cn,jp}=foodDays();
-  {let ov=foodOverAll();var fsub=(cn+jp)+' days'+(ov?' · '+fmtN(ov)+' over':f.mode==='day'?' · daily allowance':' · 3 meals a day')}
-  MO.push({n:'Food',icn:'food',v:te.food,col:kindOf('Food').fg});h+=srow(1,{id:'kr-Food',name:'Food',sub:fsub,icn:'food',fold:'k:Food',each:fmtN(te.food),bar:kbar('Food',te.food,te.total)});
-  if(UI.fold['k:Food'])h+=foodRows();
-  h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
-  ${f.mode==='day'?`<div class="fdl"><span>Each person, each day · ${cn+jp} days in every city</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div>`
-  :`<div class="fdl"><span>Each person, each meal · ${cn+jp} days of 3 meals</span></div><div class="fdl"><span>Breakfast</span><input data-food="b" value="${fmtN(f.meals.b)}"></div><div class="fdl"><span>Lunch</span><input data-food="l" value="${fmtN(f.meals.l)}"></div><div class="fdl"><span>Dinner</span><input data-food="d" value="${fmtN(f.meals.d)}"></div>`}</div>`;
-  return shMosaic(MO,te.total)+h}
+function shMosaic(L,all){const W=PH()?343:404,H=PH()?286:252,B=mosaic(L.filter(o=>o.v>=all*.02),W,H);
+  return `<div class="shmo" style="aspect-ratio:${W}/${H}">${B.map(o=>{const z=o.w>=92&&o.h>=96?'l':o.w>=72&&o.h>=74?'m':'s';
+    return `<button class="${z}" style="left:${(o.x/W*100).toFixed(2)}%;top:${(o.y/H*100).toFixed(2)}%;width:${(o.w/W*100).toFixed(2)}%;height:${(o.h/H*100).toFixed(2)}%;--c:${o.col}" data-act="shkind" data-k="${esc(o.n)}" title="${esc(o.n)} · ${fmtN(o.v)}"><span>${ic(o.icn,z==='s'?15:19,2)}${z==='l'?`<em>${Math.round(o.v/all*100)}%</em>`:''}</span>${z==='s'?'':`<small>${esc(o.s||o.n)}</small><b>${fmtK(o.v)}</b>`}</button>`}).join('')}</div>`}
 // settle up: who paid, who owes
 // one person's bar, with a mark where their share or their budget ends
 const shPer=(id,v,mark,cap,right,cls,col)=>`<div class="shpr">${av(id,36)}<div><b>${esc(pname(id))}</b><span class="shpb2"><i style="width:${(v/cap*100).toFixed(1)}%;background:${col}"></i>${mark!=null?`<s style="left:${(mark/cap*100).toFixed(1)}%"></s>`:''}</span></div><span class="shpv"><b>${fmtN(v)}</b><small class="${cls}">${right}</small></span></div>`;
@@ -5059,7 +4982,7 @@ const shBud=(id,v,b)=>shPer(id,v,b,Math.max(v,b)*1.02,fmtK(Math.abs(b-v))+(v>b?'
 function sheetPerson(){let h=`<div class="pv"><div class="segs"><button class="${UI.pmode!=='mine'?'on':''}" data-act="pmode" data-m="pot">All of you</button><button class="${UI.pmode==='mine'?'on':''}" data-act="pmode" data-m="mine">Mine</button></div>`;
   if(UI.pmode==='mine'){const mine=T.items.filter(i=>inPlan(i)&&sharers(i).includes(ME));const own=mine.filter(i=>i.who&&i.who.length===1);const te=tripEach();
     h+=`<div class="sl">Planned · budget ${fmtN(T.budget)}</div>${shBud(ME,te.total,T.budget)}${myLimitRows()}
-    <div class="sl">Only mine</div>${own.length?own.map(i=>itemRow(i,1)).join(''):'<div class="k">Nothing only for you yet. Open an item and untick the others under “Who”.</div>'}</div>`;return h}
+    <div class="sl">Only mine</div>${own.length?`</div>${shList(shSorted(own.map(shIt)),{k:'mine',flat:true})}<div class="pv">`:'<div class="k">Nothing only for you yet. Open an item and untick the others under “Who”.</div>'}</div>`;return h}
   // who owes whom has its own tab: here, only where you stand
   const X=xpState(),H=xpHead(X).h[0],v=H?H[1]:0;
   h+=`<button class="shlink" data-act="gosplit"><span class="owi" style="--k:var(--ink)">${ic('split',18,2)}</span><b>${v>0?'You get back '+xpM(v,H[0]):v<0?'You owe '+xpM(v,H[0]):'You are even'}</b>${ic('chev',16,2.2)}</button>`;
@@ -5073,26 +4996,20 @@ function focusCard(){const i=UI.hover&&T.items.find(x=>x.id===UI.hover);if(!i)re
   <div class="k">${[i.price!=null&&i.cur!=='COP'?fmtN(i.price)+' '+i.cur+(i.per==='night'||i.per==='pnight'?perShort(i):''):'',tot!=null?fmtN(tot)+' for '+sharers(i).length:'',c?esc(c.name):'',d?'Day '+d+(i.t?' · '+i.t:''):'No date yet'].filter(Boolean).join(' · ')}</div>
   ${alt?`<div>${alt}</div>`:''}${c&&c.budget?`<div class="k">City budget ${fmtN(c.budget)}</div>`:''}</div>`}
 function setHover(id){if(UI.hover===id)return;UI.hover=id;const f=$('#sfocus');if(f)f.innerHTML=focusCard();
-  $$('.tr.hl').forEach(r=>r.classList.remove('hl'));if(id){const r=$(`.tr[data-hov="${id}"]`);if(r){r.classList.add('hl');r.scrollIntoView({block:'nearest'})}}}
+  $$('.lkr.hl').forEach(r=>r.classList.remove('hl'));if(id){const r=$(`#sbody .lkr[data-hov="${id}"]`);if(r){r.classList.add('hl');if(UI.sv!=='T')r.scrollIntoView({block:'nearest'})}}}
 Object.assign(ACT,{
   fold:t=>{const k=t.dataset.k;UI.fold[k]=!UI.fold[k];render()},
   // changing the view keeps the head as far up as it was
-  sv:t=>{const b=$('#sbody'),y=b?Math.min(b.scrollTop,b.querySelector('.shh').offsetHeight):0;UI.sv=t.dataset.v;UI.sf=null;render();const n=$('#sbody');if(n)n.scrollTop=y},
-  sf:t=>{UI.sf=UI.sf===t.dataset.f?null:t.dataset.f;render();const n=$('#sbody');if(n)n.scrollTop=0},
+  sv:t=>{const b=$('#sbody'),y=b?Math.min(b.scrollTop,b.querySelector('.shh').offsetHeight):0;UI.sv=t.dataset.v;UI.sf=UI.kd=null;render();const n=$('#sbody');if(n)n.scrollTop=y},
   // a day opens and closes where it stands: the map goes to it, and the row stays under the finger
   shday:t=>{const d=+t.dataset.d,y=t.getBoundingClientRect().top,o=shOpen(d);UI.fold['s:'+d]=o?0:1;if(o||cityOnDay(d)&&cityOnDay(d).open)render();else ACT.goday({dataset:{d},closest:()=>null});
     const b=$('#sbody'),r=b&&b.querySelector(`.lkdh[data-d="${d}"]`);if(r)b.scrollTop+=r.getBoundingClientRect().top-y;SH.d=0;shMark(d)},
-  shkind:t=>{const k='k:'+t.dataset.k,on=!UI.fold[k];for(const x in UI.fold)if(/^k:[^:]+$/.test(x))delete UI.fold[x];if(on)UI.fold[k]=1;render();
-    if(on)requestAnimationFrame(()=>{const b=$('#sbody'),r=document.getElementById('kr-'+t.dataset.k.replace(/\W/g,''));if(r)b.scrollTo({top:b.scrollTop+r.getBoundingClientRect().top-b.getBoundingClientRect().top-shStop()-56,behavior:'smooth'})})},
   pmode:t=>{UI.pmode=t.dataset.m;render()},
   food:t=>change(()=>T.food.mode=t.dataset.m),
   setdb:async()=>{const v=await ask({title:'Budget for a day',label:'Each person',money:1,value:fmtN(T.dayBudget||450000)});if(v)change(()=>T.dayBudget=parseAmt(v),{text:'set the daily budget'})},
   setkb:async t=>{const k=t.dataset.k,h=(T.kindBudget||{})[k];const v=await ask({title:'Budget for '+k.toLowerCase(),label:'Each person',money:1,value:h?fmtN(h):'',remove:h?'Remove':''});if(v==null)return;const n=v?parseAmt(v):0;change(()=>{T.kindBudget=T.kindBudget||{};if(typeof n==='number'&&n>0)T.kindBudget[k]=n;else delete T.kindBudget[k]},{text:'set a budget for '+k})},
   gosplit:()=>{if(PH()){UI.tab='split';mobileTab()}else{UI.view='split';UI.ex=0;UI.sheet=false;render()}},
   setbud:async t=>{let c=cityById(t.dataset.id);const v=await ask({title:'Budget for '+c.name,label:'Each person',money:1,value:fmtN(c.budget||c.nights*400000),remove:c.budget?'Remove':''});c=cityById(t.dataset.id);if(v==null||!c)return;const n=v?parseAmt(v):null;change(()=>c.budget=typeof n==='number'?n:null,{text:'set a budget for '+c.name})},
-  price:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const cell=t.closest('.lkpr')||t.closest('.tr').querySelector('.te');cell.innerHTML=`<input data-amt value="${i.price!=null?fmtN(i.price)+(i.cur!=='COP'?' '+i.cur:''):''}" placeholder="120 CNY">`;const inp=cell.querySelector('input');inp.focus();inp.select();
-    const done=ok=>{if(ok){const p=parseAmt(inp.value);change(()=>{if(p==null){i.price=null}else if(typeof p==='object'){i.price=p.v;i.cur=p.cur}else i.price=p},{text:'priced '+i.title,ref:i.id})}else render()};
-    inp.addEventListener('keydown',e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true));inp.addEventListener('click',e=>e.stopPropagation())},
 });
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.food;if(k){const v=parseAmt(e.target.value);if(typeof v!=='number')return;change(()=>{if(k in T.food.meals)T.food.meals[k]=v;else T.food[k]=v})}});
 document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hov]');if(h&&h.closest('#itin,#ov,#city,.today'))setHover(h.dataset.hov)});
@@ -5102,31 +5019,23 @@ document.addEventListener('mouseout',e=>{const h=e.target.closest('[data-hov]');
 const tripParts=te=>({moves:te.moves+te.est,stays:te.stays,food:te.food,todo:te.other,metro:te.metro});
 function lkDayItems(d){const k=i=>(i.dayShift||0)*1440+(toMin(i.kind==='stay'?checkInAt(i):i.t)??1439)-(isWalkHead(i)?.5:0);return T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)).sort((a,b)=>k(a)-k(b))}
 function lkAlts(d){const out=[];const gs=new Set(lkDayItems(d).filter(i=>i.grp).map(i=>i.grp));gs.forEach(g=>{const ch=T.items.find(i=>i.grp===g&&isChosen(i));T.items.filter(i=>i.grp===g&&!isChosen(i)&&dayOfItem(i)===d).forEach(i=>out.push([i,(eachCost(i)||0)-(eachCost(ch)||0)]))});return out}
-// a stay's row carries the whole stay; what one night of it costs is in the day's own tile
-function lkPrice(i){const e=eachCost(i),c=i.kind==='stay'&&cityById(i.city),n=c?hotelNights(c):0;if(n>1&&e)return `<span class="lkpr all" data-act="price" data-id="${i.id}">${fmtN(e)}<small>${n} nights</small></span>`;return `<span class="lkpr" data-act="price" data-id="${i.id}">${e==null?'<span class="np">add price</span>':e===0?'free':fmtN(e)}</span>`}
 function lkNoDate(C){const nd=T.items.filter(i=>i.dOff==null&&!isMove(i)&&!(i.grp&&!isChosen(i)));if(!nd.length)return '';
   return `<section class="lknd"><div class="lkndh"><span class="wn">?</span><b>No date yet</b>${C&&C.loose>1?`<span>${fmtN(C.loose)}</span>`:''}</div><div class="wcards">${nd.map(i=>wcardHTML(i)).join('')}</div></section>`}
+// a part of a day or of a city that is not a row of its own: the bed, the food, the metro
+const shTile=(k,icn,n,v,sub,at)=>`<button class="shtl" style="--k:${KIND[k].v}" ${at}><i>${ic(icn,14,2.1)}</i><span><small>${n}</small><b>${v}</b><small>${sub}</small></span></button>`;
 // a day: its number on the line, what it holds and what it costs one person; open, one row per thing and then the night's bed, the food and the metro
-function lkDay(d,o){const its=lkDayItems(d),on=shOpen(d),c=cityOnDay(d),sg0=daySugs(d).length,np=its.filter(i=>i.price==null||i.price==='').length,nt=its.filter(i=>!isMove(i)&&i.kind!=='stay').length;
+function lkDay(d,o,far){const its=lkDayItems(d),on=shOpen(d),c=cityOnDay(d),sg0=daySugs(d).length,np=its.filter(i=>i.price==null||i.price==='').length,nt=its.filter(i=>!isMove(i)&&i.kind!=='stay').length;
   const ths=its.filter(i=>!isMove(i)&&i.kind!=='stay').map(i=>i.photos&&i.photos[0]||THUMB[wkT(i.title)]).filter(Boolean).slice(0,3);
-  const head=`<button class="lkdh" data-act="shday" data-d="${d}" aria-expanded="${on}"><i class="shst">${fmtDay(d,{day:'numeric'})}</i><span class="shdt"><b>${esc(fmtDay(d,{weekday:'long'}))}</b><small>${nt?nt+' thing'+(nt===1?'':'s'):sg0?sg0+' idea'+(sg0===1?'':'s'):'Day '+d}${np?` · <em>${np} to price</em>`:''}</small></span><span class="shth">${ths.map(p=>`<i style="background-image:url('${esc(String(p).replace(/\/\d+px-/,'/120px-'))}')"></i>`).join('')}</span><span class="shdv"><b>${o.all?fmtN(o.all):''}</b>${o.go&&o.v?`<small>${ic(o.mode==='train'?'train':'plane',11,2.3)}${fmtK(o.go)}</small>`:''}</span></button>`;
+  const head=`<button class="lkdh" data-act="shday" data-d="${d}" aria-expanded="${on}"><i class="shst">${fmtDay(d,{day:'numeric'})}</i><span class="shdt"><b>${esc(fmtDay(d,{weekday:'long'}))}</b><small>${far?esc(fmtDay(d,{day:'numeric',month:'short'})+(c&&!c.open?' · '+(c.travel?cName(c):cityKey(c)):'')):nt?nt+' thing'+(nt===1?'':'s'):sg0?sg0+' idea'+(sg0===1?'':'s'):'Day '+d}${np&&!far?` · <em>${np} to price</em>`:''}</small></span><span class="shth">${ths.map(p=>`<i style="background-image:url('${esc(lkPic(p))}')"></i>`).join('')}</span><span class="shdv"><b>${o.all?fmtN(o.all):''}</b>${o.go&&o.v?`<small>${ic(o.mode==='train'?'train':'plane',11,2.3)}${fmtK(o.go)}</small>`:''}</span></button>`;
   if(!on)return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}">${head}</div>`;
   const alts=lkAlts(d),mx=dayMetro(d),mto=new Map(mx.filter(x=>x.b.hm!=='b').map(x=>[x.b.id,x])),mEnd=mx.filter(x=>x.b.hm==='b');
   loadThumbs(its.filter(i=>!isMove(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
-  const row=i=>{const K=KIND[i.kind]||KIND.other,mv=isMove(i),sty=i.kind==='stay',nm=sty?'Check in · '+stayShort(i):mv&&i.fnos&&i.fnos.length?i.fnos.join(' · '):i.title,tt=sty?checkInAt(i):i.t,
-      sub=mv?(i.fnos&&i.fnos.length?i.title:'')+(i.stops&&i.stops.length?' · via '+i.stops.map(x=>apCity(x.ap)).join(', '):''):(i.sub||K.n);
-    const ph=!mv&&i.kind!=='stay'&&(i.photos&&i.photos[0]||THUMB[wkT(i.title)]);
-    // a flight or train reads as in the day itinerary: its two ends with their times, joined by the dotted line
-    if(mv&&i.from&&i.to)return `<div class="lkr lktk" data-item="${i.id}" data-hov="${i.id}"><span class="lktf" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from)}</b><small>${esc(i.t||'')}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to)}</b><small>${dtArr(i)}</small></span></span><span class="lkrx"><small>${esc([i.fnos&&i.fnos.length?i.fnos.join(' · '):'',i.title].filter(Boolean).join(' · '))}${i.stops&&i.stops.length?' · via '+esc(i.stops.map(x=>apCity(x.ap)).join(', ')):''}</small></span>${lkPrice(i)}</div>`;
-    // a walk heads its landmarks, which sit under it; a set time and a place seen only from outside carry a tag
-    const wk=walkOf(i),head=isWalkHead(i),tg=(i.fixed?'<em class="tag fx">Fixed time</em>':'')+(i.view?'<em class="tag vw">From outside</em>':'')+(head?'<em class="tag wk">Walk · '+walkKids(i).length+' stop'+(walkKids(i).length===1?'':'s')+'</em>':'');
-    return `<div class="lkr${wk?' lkwk':''}" data-item="${i.id}" data-hov="${i.id}">${ph?`<span class="lkph" style="background-image:url('${esc(String(ph).replace(/\/\d+px-/,'/120px-'))}')"></span>`:`<span class="ii" style="--k:${K.v}">${ic(K.icon,14)}</span>`}<span class="lkrx"><b>${esc(nm)}</b>${tt||sub||tg?`<small>${tt?`<i>${esc(tt)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${tg}${esc(sub)}</small>`:''}</span>${lkPrice(i)}</div>`};
   const mrow=x=>{const r=metroRow(x);return `<div class="lkr lkmx"><span class="ii" style="--k:${KIND.ride.v}">${ic('metro',14)}</span><span class="lkrx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="lkpr">${r.each==null?'<span class="np">no fare</span>':fmtN(r.each)}</span></div>`};
   // what the day costs without being a row of its own: the bed tonight, its food, the metro when it is a guess
-  const S=c&&!c.travel&&!c.open?cityStay(c):null,tile=(k,icn,n,v,sub,at)=>`<button class="shtl" style="--k:${KIND[k].v}" ${at}><i>${ic(icn,14,2.1)}</i><span><small>${n}</small><b>${v}</b><small>${sub}</small></span></button>`,b=foodDayBudget(d);
-  const tiles=[o.stays?tile('stay','bed',S?esc(stayShort(S)):'A bed',(o.est.stays?'≈ ':'')+fmtN(o.stays),o.est.stays?'typical, choose one':'tonight',o.est.stays||!S?`data-act="panel" data-p="stay" data-arg="${c.id}"`:`data-item="${S.id}"`):'',
-    o.food?tile('food','food','Food',(o.est.food?'≈ ':'')+fmtN(o.food),o.meals?`${fmtK(o.meals)} in meals`:'the day’s allowance',`data-act="sv" data-v="K" title="${c&&c.nights&&realCity(c)?esc(foodSub(c)):'Change it under Kind'}"`):'',
-    o.est.metro?tile('ride','metro','Metro','≈ '+fmtN(o.metro),'a guess',`data-act="sv" data-v="K"`):''].join('');
+  const S=c&&!c.travel&&!c.open?cityStay(c):null;
+  const tiles=[o.stays?shTile('stay','bed',S?esc(stayShort(S)):'A bed',(o.est.stays?'≈ ':'')+fmtN(o.stays),o.est.stays?'typical, choose one':'tonight',o.est.stays||!S?`data-act="panel" data-p="stay" data-arg="${c.id}"`:`data-item="${S.id}"`):'',
+    o.food?shTile('food','food','Food',(o.est.food?'≈ ':'')+fmtN(o.food),o.meals?`${fmtK(o.meals)} in meals`:'the day’s allowance',`data-act="shkind" data-k="Food" title="${c&&c.nights&&realCity(c)?esc(foodSub(c)):'Change it'}"`):'',
+    o.est.metro?shTile('ride','metro','Metro','≈ '+fmtN(o.metro),'a guess',`data-act="shkind" data-k="Metro"`):''].join('');
   return `<div class="lkday on${UI.day===d?' cur':''}" data-sd="${d}">${head}<div class="shrs">
     ${(()=>{const sg=daySugs(d),key=x=>(x.dayShift||0)*1440+(toMin(x.t)??1439),sk=x=>toMin(x.sugT)??1439;
       const srow=i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i),on=sugCounts(i),fd=i.kind==='food';
@@ -5134,7 +5043,7 @@ function lkDay(d,o){const its=lkDayItems(d),on=shOpen(d),c=cityOnDay(d),sg0=dayS
       // each suggestion sits among the day's plans at its time, before anything planned at the same minute or later
       let out='',k=0;// the ride into a walk sits above the walk, not between the walk and its first landmark
       const fk=new Map(its.filter(isWalkHead).map(w=>{const f=walkKids(w)[0];return [w.id,f&&f.id]})),skip=new Set(fk.values());
-      its.forEach(i=>{while(k<sg.length&&sk(sg[k])<key(i)){out+=srow(sg[k]);k++}const mk=fk.has(i.id)?fk.get(i.id):skip.has(i.id)?null:i.id;out+=(mk&&mto.has(mk)?mrow(mto.get(mk)):'')+row(i)});
+      its.forEach(i=>{while(k<sg.length&&sk(sg[k])<key(i)){out+=srow(sg[k]);k++}const mk=fk.has(i.id)?fk.get(i.id):skip.has(i.id)?null:i.id;out+=(mk&&mto.has(mk)?mrow(mto.get(mk)):'')+lkRow(i)});
       while(k<sg.length){out+=srow(sg[k]);k++}return out+mEnd.map(mrow).join('')})()}
     ${alts.map(([i,dl])=>`<div class="lkopt" data-act="choose" data-g="${i.grp}" data-a="${i.alt}"><span class="wol">${i.alt}</span><span class="lkt">${esc(i.kind==='stay'?'Other stay · '+stayShort(i):i.sub||i.title)}</span><em style="color:${dl<0?'var(--ok-ink)':'var(--muted)'}">${dl?(dl>0?'+':'−')+fmtN(Math.abs(dl)):''}</em></div>`).join('')}${tiles?`<div class="shts">${tiles}</div>`:''}</div></div>`}
 function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
@@ -5149,6 +5058,194 @@ function foodSub(c){const f=T.food,base=c.nights*foodRate(),ov=Math.max(0,cityFo
 Object.assign(ACT,{sugon:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;const was=sugCounts(i),ti=i.title;
   change(()=>{i.sugOn=!was},{text:(was?'left out of the food budget: ':'counted in the food budget: ')+ti,ref:i.id});render()},sugadd:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i||i.sugDOff==null)return;const ti=i.title;
   change(()=>{i.dOff=+i.sugDOff;if(i.sugT&&!i.t)i.t=i.sugT;i.status='chosen';if(i.grp)T.choice[i.grp]=i.alt},{text:'added '+ti+' to its day'});render();toast(ti+' is on the day now')}});
+
+// ===== sheetlist.js =====
+// ---------- the lists of the trip sheet: the kinds, one kind on its own page, what has no price, what is not booked ----------
+// A list is made of rows {i the item, v what it costs one person (null: no price yet, 0: free), own: counts for me, d the day, c the city,
+// n the name, t minutes}. shList draws any of them: filtered (UI.kf), and in the order picked in its menu (UI.so).
+const KG=[['Flights','plane',i=>i.kind==='flight'],['Trains','train',i=>i.kind==='train'],['Stays','bed',i=>i.kind==='stay'],['Food','food',i=>i.kind==='food'],
+  ['Tickets and sights','sight',i=>i.kind==='place'||i.kind==='walk','Tickets'],['Getting around','taxi',i=>i.kind==='ride'],['Metro','metro',()=>false],
+  ['Shopping and own items','bag',i=>i.kind==='shop','Shopping'],['Ideas and other','idea',i=>['idea','note','other','photo'].includes(i.kind)]];
+const kgOf=n=>KG.find(g=>g[0]===n),shShort=n=>n.length>15?kgOf(n)[3]||n:n;
+const kindOf=n=>KIND[({Flights:'flight',Trains:'train',Stays:'stay',Food:'food',Metro:'ride','Getting around':'ride','Tickets and sights':'place','Shopping and own items':'shop','Ideas and other':'idea'})[n]]||KIND.other;
+// which page the sheet is on: a kind (UI.kd), or what is left to price or to book (UI.sf); null on the four tabs
+const shPage=()=>UI.sf||(UI.sv==='K'&&UI.kd?'kd':null);
+const shMine=i=>sharers(i).includes(ME);
+const shIt=i=>({i,v:eachCost(i),own:shMine(i),d:dayOfItem(i),c:cityById(i.city),n:i.kind==='stay'?stayShort(i):i.title||'',t:toMin(i.kind==='stay'?checkInAt(i):i.t)});
+const toBook=i=>(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status);
+const mealCounts=i=>i.kind==='food'&&(inPlan(i)&&sugDayOf(i)==null||sugCounts(i));
+
+// what each kind costs one person; they add up to the trip's total
+function shKinds(te){const sum=f=>T.items.filter(i=>f(i)&&inPlan(i)&&shMine(i)).reduce((a,i)=>a+(eachCost(i)||0),0),fl=sum(kgOf('Flights')[2]);
+  const V={Flights:fl,Trains:Math.max(0,te.moves+te.est-fl)+sum(i=>i.trip&&i.kind==='train'),Stays:te.stays,Food:te.food,Metro:te.metro};
+  return KG.map(([n,icn,is,s])=>({n,icn,s,v:n in V?V[n]:sum(is),its:T.items.filter(is),col:kindOf(n).fg}))}
+// a kind in a few words: what is planned, and what still needs a price
+function shKindSub(o){if(o.n==='Stays')return stayGroupSub();
+  if(o.n==='Metro'){let r=0;for(let d=1;d<=tripDays();d++)r+=dayMetro(d).length;const e=T.cities.reduce((a,c)=>a+(metroCityEst(c)?metroEstDays(c):0),0);return r+' ride'+(r===1?'':'s')+(e?' · '+e+' day'+(e===1?'':'s')+' estimated':'')}
+  if(o.n==='Food'){const {cn,jp}=foodDays(),ov=foodOverAll();return cn+jp+' days'+(ov?' · '+fmtN(ov)+' over':T.food.mode==='day'?' · daily allowance':' · 3 meals a day')}
+  const on=o.its.filter(inPlan),un=on.filter(i=>eachCost(i)==null).length;return on.length+' planned'+(un?' · '+un+' to price':'')}
+
+// ---- the menu of orders ----
+// every list has its own: the kinds (o), a kind's things (k), the days (t), the cities (p)
+const SHS={day:['By day','cal','By day'],city:['By city','pin','By city'],hi:['Highest first','sort','Highest price first'],lo:['Lowest first','sort','Lowest price first'],az:['A to Z','list','Name, A to Z']};
+const SHO={o:['hi','lo','az'],k:['day','city','hi','lo','az'],f:['day','hi','lo','az'],t:['day','hi','lo'],p:['day','hi','lo','az']};
+const shSo=f=>{const v=(UI.so||{})[f==='f'?'k':f];return SHO[f].includes(v)?v:SHO[f][0]};
+const shSoN=(f,v,k=0)=>v==='day'&&f==='p'?'By route':v==='day'&&f==='t'?'By date':k&&(f==='o'||f==='p'||f==='t')?SHS[v][2].replace('price','cost'):SHS[v][k];
+const shSort=f=>{const n=shSoN(f,shSo(f));return `<button class="chip shso" data-act="shsort" data-f="${f}" aria-haspopup="listbox" aria-label="Order: ${n}">${ic('sort',14,2.2)}${n}${ic('down',11,2.6)}</button>`};
+const shOrder=(L,s,v,n)=>s==='az'?L.sort((a,b)=>n(a).localeCompare(n(b))):s==='hi'?L.sort((a,b)=>v(b)-v(a)):s==='lo'?L.sort((a,b)=>v(a)-v(b)):L;
+
+// ---- Kind: the mosaic, and under it every kind with its bar on one scale ----
+function sheetKind(C){const te=C.te,L=shKinds(te),mx=Math.max(1,...L.map(o=>o.v),...L.map(o=>(T.kindBudget||{})[o.n]||0));
+  const row=o=>{const b=(T.kindBudget||{})[o.n],p=o.v/te.total*100;
+    return `<button class="shkr" id="kr-${o.n.replace(/\W/g,'')}" data-act="shkind" data-k="${esc(o.n)}" style="--k:${kindOf(o.n).v}"><span class="ii">${ic(o.icn,17)}</span><span class="shkx"><b>${esc(o.n)}</b><b>${o.v?fmtN(o.v):'0'}</b></span><span class="shkb"><i style="width:${(o.v/mx*100).toFixed(1)}%"></i>${b?`<s style="left:${(b/mx*100).toFixed(1)}%"></s>`:''}</span><span class="shkx"><small>${esc(shKindSub(o))}</small><small${b&&o.v>b?' class="over"':''}>${b?(o.v>b?fmtK(o.v-b)+' over ':fmtK(b-o.v)+' left of ')+fmtK(b):p&&p<1?'under 1%':Math.round(p)+'%'}</small></span></button>`};
+  return shMosaic(L,te.total)+`<div class="shtb">${shSort('o')}</div><div class="shks">${shOrder(L.slice(),shSo('o'),o=>o.v,o=>o.n).map(row).join('')}</div>`}
+
+// ---- the head of a page: the way back, what it is, what it adds up to; it takes the place of the tabs and stays in sight ----
+function shPgHead(C){const pg=shPage(),back=`<button class="ib" data-act="shback" aria-label="Back to the sheet">${ic('chevl',20,2.3)}</button>`;
+  if(pg!=='kd'){const L=shLeft(pg),un=pg==='un',v=L.reduce((a,i)=>a+(eachCost(i)||0),0),n=L.length;
+    return `<div class="shkh" style="--k:var(--ink)">${back}<span class="ii">${ic(un?'wallet':'ticket',17)}</span><span class="shkt"><b>${un?'To price':'To book'}</b><small>${n+(un?' without a price':' not booked yet')}</small></span>${un?n>1?`<button class="pri sm" data-act="price" data-id="${shSorted(L.map(shIt))[0].i.id}">Price them</button>`:'':`<span class="shkv"><b>${fmtN(v)}</b><small>each</small></span>`}</div>`}
+  const o=shKinds(C.te).find(x=>x.n===UI.kd),b=(T.kindBudget||{})[o.n],p=o.v/C.te.total*100,over=b&&o.v>b;
+  return `<div class="shkh" style="--k:${kindOf(o.n).v}">${back}<button class="shkm" data-act="shkm" aria-haspopup="listbox" title="Go to another kind"><span class="ii">${ic(o.icn,17)}</span><span class="shkt"><b><span>${esc(shShort(o.n))}</span>${ic('down',12,2.6)}</b><small>${p&&p<1?'under 1%':Math.round(p)+'%'} of the trip</small></span></button>
+    <span class="shkv"><b>${fmtN(o.v)||'0'}</b><button class="kbud${over?' over':''}" data-act="setkb" data-k="${esc(o.n)}" title="A limit for ${esc(o.n.toLowerCase())}">${b?fmtK(Math.abs(b-o.v))+(over?' over ':' left of ')+fmtK(b):'Set a limit'}</button></span></div>`}
+// what is in the plan and has no price (un), or has to be booked and is not (bk)
+const shLeft=f=>T.items.filter(i=>inPlan(i)&&(f==='un'?i.price==null||i.price==='':toBook(i)));
+const shKeyD=r=>(r.d??999)*H1+(r.t??H1)-(r.i&&isWalkHead(r.i)?.5:0);
+const shSorted=R=>R.sort((a,b)=>shKeyD(a)-shKeyD(b));
+function sheetLeft(f){const L=shLeft(f);if(!L.length)return `<div class="empty">${ic('check',22,2.4)}<b>${f==='un'?'Everything has a price':'Everything is booked'}</b></div>`;
+  return (f==='un'?gFillRow(L):'')+shList(shSorted(L.map(shIt)),{k:f,flat:true,act:f})}
+
+// ---- a kind's page ----
+function shRowsOf(n,C){const is=kgOf(n)[2];
+  if(n==='Stays'){const st=cityStarts();return T.cities.filter(c=>realCity(c)&&c.nights).map(c=>{const S=stayEach(c),i=cityStay(c);return {stay:1,i,c,d:st[c.id],v:S.v||null,own:true,est:S.est,n:i?stayShort(i):'No hotel chosen yet'}})}
+  if(n==='Metro'){const R=[];for(let d=1;d<=C.n;d++)for(const x of dayMetro(d)){const r=metroRow(x);R.push({met:1,d,c:cityOnDay(d),v:r.each,own:true,n:r.name.replace(/^Metro · /,''),s:r.sub})}
+    for(const c of T.cities){const v=metroCityEst(c);if(v)R.push({met:1,d:null,c,v,own:true,n:'A guess for '+cityKey(c),s:metroEstSub(c)})}return R}
+  if(n==='Food')return shSorted(T.items.filter(mealCounts).map(i=>{const r=shIt(i),s=sugDayOf(i);if(s!=null){r.d=s;r.t=toMin(i.t||i.sugT);r.sug=1}r.c=(r.d!=null&&cityOnDay(r.d))||r.c;return r}));
+  const R=T.items.filter(i=>is(i)&&inPlan(i)).map(shIt);
+  // a train with no ticket yet counts with a typical fare
+  if(n==='Trains')for(const c of T.cities){const L=legInto(c);if(L.v!=null&&L.est)R.push({hop:1,d:cityStarts()[c.id],c,v:L.v,own:true,est:true,n:'To '+cityKey(c),s:L.label})}
+  return shSorted(R)}
+// the bars above keep only the open kind's money: what it costs each day
+function shKd(C){if(shPage()!=='kd')return null;const n=UI.kd,D=Array(C.n+1).fill(0),k={Stays:'stays',Food:'food',Metro:'metro'}[n];
+  if(k)C.D.forEach(o=>{if(o)D[o.d]=o[k]});else for(const r of shRowsOf(n,C))if(r.own&&D[r.d]!=null&&r.d)D[r.d]+=r.v||0;
+  return {n,D,col:kindOf(n).v,mx:Math.max(1,...D)}}
+function sheetKd(C){const n=UI.kd,flat=n==='Stays'||n==='Flights'||n==='Trains',R=shRowsOf(n,C),off=n==='Stays'||n==='Metro'?[]:T.items.filter(i=>kgOf(n)[2](i)&&!inPlan(i)&&!(i.kind==='food'&&mealCounts(i)));
+  return (n==='Food'?shFoodBox():'')+shList(R,{k:n,flat,off,C})}
+// what a day of food may cost: the allowance the page adds up from
+function shFoodBox(){const f=T.food,{cn,jp}=foodDays(),n=cn+jp,ln=(t,k,v)=>`<label class="fdl"><span>${t}</span><input data-food="${k}" data-amt inputmode="decimal" value="${fmtN(v)}"></label>`;
+  return `<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
+  ${f.mode==='day'?ln('Each person, each day · '+n+' days','perDay',f.perDay):ln('Breakfast','b',f.meals.b)+ln('Lunch','l',f.meals.l)+ln('Dinner','d',f.meals.d)}</div>`}
+
+// ---- one thing as a row ----
+const lkPic=p=>String(p).replace(/\/\d+px-/,'/120px-');
+const shPic=i=>i&&(i.photos&&i.photos[0]||THUMB[wkT(i.title)])||'';
+// the picture of a place, or its kind's icon until there is one (data-th: put in when it arrives, shPics)
+const shFace=i=>{const K=KIND[i.kind]||KIND.other,p=i.kind!=='stay'&&!isMove(i)?shPic(i):i.photos&&i.photos[0];
+  return p?`<span class="lkph" style="background-image:url('${esc(lkPic(p))}')"></span>`:`<span class="ii"${['place','walk','shop'].includes(i.kind)?` data-th="${esc(wkT(i.title))}"`:''} style="--k:${K.v}">${ic(K.icon,14)}</span>`};
+function shPics(){$$('#sbody [data-th]').forEach(e=>{const u=THUMB[e.dataset.th];if(!u)return;e.className='lkph';e.innerHTML='';e.style.backgroundImage=`url("${lkPic(u)}")`;e.removeAttribute('data-th')})}
+// o.when: the day in front, in the lists that are not by day; o.bar: how long it is next to the dearest one; o.act: what can be done from the row
+function lkRow(i,o={}){const K=KIND[i.kind]||KIND.other,mv=isMove(i),sty=i.kind==='stay',at=`data-item="${i.id}" data-hov="${i.id}"`,tt=sty?checkInAt(i):i.t||(o.sug?i.sugT:''),lead=[o.when,tt].filter(Boolean).join(' · '),
+    only=o.cur&&i.who&&i.who.length<nPeople()?'only '+i.who.map(pname).join(', ')+' · ':'',done=o.cur&&(i.status==='booked'||i.status==='paid')?`<em class="tag wk">${i.status==='paid'?'Paid':'Booked'}</em>`:'';
+  const foot=(o.bar!=null?`<span class="shbr"><i style="width:${o.bar.toFixed(1)}%;background:${o.col||K.v}"></i></span>`:'')+(o.act?shActs(i,o.act):''),pr=lkPrice(i,o);
+  // a flight or train reads as in the day itinerary: its two ends with their times, joined by the dotted line
+  if(mv&&i.from&&i.to)return `<div class="lkr lktk" ${at}${o.sd||''}><span class="lktf" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from)}</b><small>${esc(i.t||'')}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to)}</b><small>${dtArr(i)}</small></span></span><span class="lkrx"><small>${o.when?`<i>${esc(o.when)}</i>`:''}${done}${only}${esc([i.fnos&&i.fnos.length?i.fnos.join(' · '):'',i.title].filter(Boolean).join(' · '))}${i.stops&&i.stops.length?' · via '+esc(i.stops.map(x=>apCity(x.ap)).join(', ')):''}</small>${foot}</span>${pr}</div>`;
+  // a walk heads its landmarks, which sit under it; a set time and a place seen only from outside carry a tag
+  const nm=sty?(o.cur?'':'Check in · ')+stayShort(i):mv&&i.fnos&&i.fnos.length?i.fnos.join(' · '):i.title,sub=mv?(i.fnos&&i.fnos.length?i.title:i.sub||'')+(i.stops&&i.stops.length?' · via '+i.stops.map(x=>apCity(x.ap)).join(', '):''):(i.sub||K.n),wk=!o.flat&&walkOf(i),kids=isWalkHead(i)?walkKids(i).length:0;
+  const tg=done+(i.fixed?'<em class="tag fx">Fixed time</em>':'')+(i.view?'<em class="tag vw">From outside</em>':'')+(kids?`<em class="tag wk">Walk · ${kids} stop${kids===1?'':'s'}</em>`:'')+(o.sug?'<em class="tag sg">Suggestion</em>':'');
+  return `<div class="lkr${wk?' lkwk':''}" ${at}${o.sd||''}>${shFace(i)}<span class="lkrx"><b>${esc(nm)}</b>${lead||sub||tg?`<small>${lead?`<i>${esc(lead)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${tg}${only}${esc(sub)}</small>`:''}${foot}</span>${pr}</div>`}
+// a stay's row carries the whole stay; what one night of it costs is in the day's own tile. o.cur: under it, the price in its own money
+function lkPrice(i,o={}){const e=eachCost(i),c=i.kind==='stay'&&cityById(i.city),n=c?hotelNights(c):0,sm=n>1&&e?n+' nights':o.cur&&e&&i.cur&&i.cur!=='COP'?fmtN(i.price)+' '+i.cur:'';
+  return `<button class="lkpr" data-act="price" data-id="${i.id}"${e==null?` data-un="${i.id}"`:''} aria-label="Price of ${esc(i.title)}: ${e==null?'add it':e===0?'free':fmtN(e)}">${e==null?'<span class="np">Add price</span>':e===0?'Free':fmtN(e)}${sm?`<small>${sm}</small>`:''}</button>`}
+// what can be done without opening it
+function shActs(i,k){const b=(a,t,icn)=>`<button class="chip" data-act="${a}" data-id="${i.id}">${ic(icn,13,2.3)}${t}</button>`;let h='';
+  if(k==='un'){const p=GD&&gPriceFor(i);if(p)h+=b('shguide',esc(dPriceTxt({v:p.pr,cur:p.pc}))+' in the guide','wallet');h+=b('shfree','It’s free','check')}
+  if(k==='bk')h+=b('shbk','Mark as booked','check');if(k==='idea')h+=b('shadd','Add to a day','cal');return h?`<span class="shac">${h}</span>`:''}
+// the rows that are not items of their own: a stay with its city, a metro ride, a train without a ticket
+const shPlain=(r,o,face,s,more='')=>`<div class="lkr${r.i?'':' lkmx'}"${r.i?` data-item="${r.i.id}" data-hov="${r.i.id}"`:''}${o.sd||''}>${face}<span class="lkrx"><b>${esc(r.n)}</b><small>${s}</small>${o.bar!=null?`<span class="shbr"><i style="width:${o.bar.toFixed(1)}%;background:${o.col}"></i></span>`:''}${more}</span>${r.i?lkPrice(r.i,o):`<span class="lkpr">${r.v==null?'<span class="np">No fare</span>':(r.est?'≈ ':'')+fmtN(r.v)}</span>`}</div>`;
+const shInk=(k,icn)=>`<span class="ii" style="--k:${KIND[k].v}">${ic(icn,14)}</span>`;
+function shStay(r,o){const c=r.c,i=r.i,s=r.d,n=hotelNights(c),alt=T.items.filter(x=>x.kind==='stay'&&x.city===c.id&&x!==i),F=i&&stayFig(i),lo=alt.map(eachCost).filter(v=>v!=null),ln=lastNightOut(c);
+  const sm=[i?F.night!=null?fmtN(F.night)+' a night':'':fmtN(stayRateOf(c))+' a night, typical',i?stayStars(i):'',ln?'last night not booked':''].filter(Boolean).join(' · ');
+  return shPlain(r,o,i?shFace(i):shInk('stay','bed'),`<i>${esc(cName(c))}</i>${i&&(i.status==='booked'||i.status==='paid')?`<em class="tag wk">${i.status==='paid'?'Paid':'Booked'}</em>`:''}${esc(fmtSpan(s,s+n))}`,
+    `<small>${esc(sm)}</small><span class="shac">${o.act==='bk'&&i?`<button class="chip" data-act="shbk" data-id="${i.id}">${ic('check',13,2.3)}Mark as booked</button>`:''}${i&&!alt.length?'':`<button class="chip" data-act="panel" data-p="stay" data-arg="${c.id}">${ic(alt.length?'swap':'plus',13,2.3)}${alt.length?`Compare ${alt.length}${lo.length?' · from '+fmtK(Math.min(...lo)):''}`:'Add a stay'}</button>`}</span>`)}
+function shRow(r,o){if(r.stay)return shStay(r,o);const day=o.when!=null?o.when:'';
+  if(r.met)return shPlain(r,{col:KIND.ride.v,...o},shInk('ride','metro'),(day?`<i>${esc(day)}</i>`:'')+esc(r.s));
+  if(r.hop)return shPlain(r,{col:KIND.train.v,...o},shInk('train','train'),(day?`<i>${esc(day)}</i>`:'')+esc(r.s));
+  return lkRow(r.i,{...o,sug:r.sug})}
+
+// ---- the list ----
+const SHF={all:['All',()=>true],un:['To price',r=>r.v==null],bk:['To book',r=>!!r.i&&inPlan(r.i)&&toBook(r.i)],done:['Booked',r=>!!r.i&&['booked','paid'].includes(r.i.status)],cost:['With a price',r=>r.v>0],free:['Free',r=>r.v===0]};
+function shList(R,o){const f0=shPage()==='kd'?UI.kf||'all':'all',off=o.off||[],use=f0==='idea'&&off.length?'idea':SHF[f0]&&R.some(SHF[f0][1])?f0:'all',F=o.flat?'f':'k',s=shSo(F);
+  const cnt=Object.entries(SHF).map(([k,[n,t]])=>[k,n,R.filter(t).length]).filter(([k,,n])=>k==='all'||n&&n<R.length);if(off.length)cnt.push(['idea','Ideas',off.length]);
+  const chips=cnt.length>1&&shPage()==='kd'?`<div class="shfl">${cnt.map(([k,n,c])=>`<button class="chip${use===k?' on':''}" data-act="shfil" data-f="${k}" aria-pressed="${use===k}">${n} <em>${c}</em></button>`).join('')}</div>`:'';
+  const L=use==='idea'?off.map(shIt):R.filter(SHF[use][1]),act=o.act||(['un','bk','idea'].includes(use)?use:null);
+  loadThumbs([...new Set(L.filter(r=>r.i&&['place','walk','shop'].includes(r.i.kind)&&!(r.i.photos&&r.i.photos[0])).map(r=>wkT(r.i.title)))]);
+  return `<div class="shtb">${shSort(F)}${chips}</div>`+(s==='hi'||s==='lo'||s==='az'?shFlat(L,o,s,act):o.flat&&use!=='idea'?shPlainDays(L,o,act):shGroups(L,o,use==='idea'||s==='city'?'city':'day',use,act))}
+const shWhen=r=>{const D=r.d!=null&&r.d<999?fmtDay(r.d,{weekday:'short',day:'numeric',month:'short'}):'',c=r.d!=null?cityOnDay(r.d):r.c;return D||(c&&!c.travel?cityKey(c):'No date yet')};
+// flights, trains, stays, and what is left to do: one after the other in the order of the trip, each with its day
+const shPlainDays=(L,o,act)=>`<div class="shl2">${L.map(r=>shRow(r,{when:shWhen(r),cur:1,act,flat:1,sd:r.d?` data-sd="${r.d}"`:''})).join('')}</div>`;
+// by price or by name: one list, with a bar against the dearest; the free ones are one line at the end
+function shFlat(L,o,s,act){const z=r=>shRow(r,{when:shWhen(r),cur:1,act,flat:1,bar:s!=='az'&&r.v>0?r.v/mx*100:null,col:kgOf(o.k)?kindOf(o.k).v:r.stay?KIND.stay.v:undefined}),mx=Math.max(1,...L.map(r=>r.v||0));
+  if(s==='az')return `<div class="shl2">${shOrder(L.slice(),'az',null,r=>r.n).map(z).join('')}</div>`;
+  const P=shOrder(L.filter(r=>r.v>0),s,r=>r.v),U=L.filter(r=>r.v==null),E=L.filter(r=>r.v===0),k='g:'+o.k+':free',on=!!UI.fold[k]||!P.length&&!U.length;
+  const rest=o.k==='Food'&&o.C?o.C.te.food-P.reduce((a,r)=>a+(r.own?r.v:0),0):0;
+  return `<div class="shl2">${P.map(z).join('')}${rest>1?`<div class="lkr lkmx">${shInk('food','food')}<span class="lkrx"><b>The rest of the allowance</b><small>For the meals you have not planned</small></span><span class="lkpr">${fmtN(rest)}</span></div>`:''}${U.map(z).join('')}${E.length?`<button class="lkr shfr" data-act="fold" data-k="${k}" aria-expanded="${on}">${shStack(E)}<span class="lkrx"><b>${E.length} free</b><small>${esc(E.slice(0,4).map(r=>r.n).join(', '))}</small></span>${ic(on?'down':'chev',14,2.4)}</button>${on?E.map(z).join(''):''}`:''}</div>`}
+const shStack=R=>{const p=R.map(r=>r.i&&!isMove(r.i)&&r.i.kind!=='stay'?shPic(r.i):'').filter(Boolean).slice(0,3);return p.length?`<span class="shth">${p.map(u=>`<i style="background-image:url('${esc(lkPic(u))}')"></i>`).join('')}</span>`:'<span></span>'};
+// by day or by city, down the line in each city's colour. What a day is about is in sight: what costs something or has no price. The rest
+// (what is free, the meals under an allowance, the rides) waits behind the head, which says how much of it there is
+function shGroups(L,o,by,use,act){const G=new Map(),n=o.k,C=o.C||SH.C,food=n==='Food',met=n==='Metro',st=cityStarts();
+  const put=(k,d,c)=>{if(!G.has(k))G.set(k,{k,d,c,R:[]});return G.get(k)},gone={id:'',name:'No place yet',color:'var(--line-strong)'};
+  if(by==='day'){if(use==='all'&&(food||met))for(let d=1;d<=C.n;d++)if(C.D[d][food?'food':'metro']>0)put(d,d,cityOnDay(d));L.forEach(r=>(r.d!=null?put(r.d,r.d,cityOnDay(r.d)):put('x',null,null)).R.push(r))}
+  else L.forEach(r=>{const c=(r.d!=null&&cityOnDay(r.d))||r.c,x=c&&!c.open&&(!c.travel||r.d!=null)?c:gone;put(x.id,null,x).R.push(r)});
+  const at=g=>by==='day'?g.d??999:g.c===gone?999:st[g.c.id]??998;
+  return `<div class="shd">${[...G.values()].sort((a,b)=>at(a)-at(b)).map(g=>{const quiet=r=>food||met?r.v!=null:r.v===0,hid=use==='all'&&!act?g.R.filter(quiet):[],vis=g.R.filter(r=>!hid.includes(r)),fk='g:'+n+':'+g.k,on=!!UI.fold[fk],c=g.c;
+    const sum=use==='all'&&food?(by==='day'?g.d?C.D[g.d].food:g.R.reduce((a,r)=>a+(r.v||0),0):realCity(c)?cityFood(c):g.R.reduce((a,r)=>a+(r.v||0),0)):use==='all'&&met&&g.d?C.D[g.d].metro:g.R.reduce((a,r)=>a+(r.own&&r.v||0),0),meals=food?g.R.reduce((a,r)=>a+(r.v||0),0):0,h=hid.length,m=g.R.length;
+    const what=food?(m?m+' meal'+(m===1?'':'s')+(use==='all'&&by==='city'&&realCity(c)?', '+fmtK(meals)+' of '+fmtK(c.nights*foodRate()):''):'allowance'):met?(m?m+' ride'+(m===1?'':'s'):'a guess'):use==='idea'?m+' idea'+(m===1?'':'s'):m+(m===1?' thing':' things')+(h&&h<m?', '+h+' free':'');
+    const lead=by==='day'?g.d?`<i class="shst">${fmtDay(g.d,{day:'numeric'})}</i>`:'<i class="shst">?</i>':(p=>p?`<i class="shst pic" style="background-image:url('${esc(p)}')"></i>`:`<i class="shst">${ic('pin',14,2.2)}</i>`)(c.id&&dayPhoto(c));
+    const nm=by==='day'?g.d?fmtDay(g.d,{weekday:'long'}):'No date yet':cName(c)||c.name,ct=by==='day'&&c&&!c.open?c.travel?cName(c):cityKey(c):'',over=food&&by==='city'&&realCity(c)&&meals>c.nights*foodRate();
+    const hd=`${lead}<span class="shdt"><b>${esc(nm)}</b><small>${esc(ct?ct+' · ':'')}<span${over?' class="over"':''}>${what}</span>${h?ic(on?'down':'chev',11,2.8):''}</small></span>${h&&!on&&!vis.length&&!(food&&by==='city')?shStack(hid):'<span></span>'}<span class="shdv"><b>${use==='idea'?'':sum?fmtN(sum):use==='free'||h===m&&m?'Free':''}</b></span>`;
+    const rows=(on?g.R:vis).map(r=>shRow(r,{cur:1,act,flat:by!=='day'||!on,when:by==='day'?null:use==='idea'?'':r.d!=null?fmtDay(r.d,{weekday:'short',day:'numeric',month:'short'}):''})).join('');
+    return `<section class="shct" style="--c:${c?c.color:'var(--line-strong)'}"><div class="lkday${rows?' on':''}${g.d&&g.d===UI.day?' cur':''}"${g.d?` data-sd="${g.d}"`:by==='city'&&st[c.id]&&c.nights?` data-sd="${st[c.id]}" data-sd2="${st[c.id]+Math.max(0,c.nights-1)}"`:''}>${h?`<button class="lkdh" data-act="fold" data-k="${fk}" aria-expanded="${on}">${hd}</button>`:`<div class="lkdh">${hd}</div>`}${rows?`<div class="shrs">${rows}</div>`:''}</div></section>`}).join('')}</div>`}
+
+// ---- a price ----
+// the money a new price is likely to be in: the one of the city it is in
+const shCurOf=i=>{if(i.price!=null&&i.price!=='')return i.cur||'COP';const d=dayOfItem(i),c=(d&&cityOnDay(d))||cityById(i.city),k=c&&XPLAND[c.country];return k&&T.rates[k]?k:i.cur||'COP'};
+// the amount, its money, who it is for, and what that comes to for each of you. q: where it stands among several to price, one after the other
+function priceDlg(i,q){const sty=i.kind==='stay',P=sty?[['night','A night, whole room'],['pnight','A night, each'],['total','Whole stay, all of us'],['each','Whole stay, each']]:[['each','Each person'],['total','All of us']],per0=i.per||'each',g=GD&&gPriceFor(i),d=dayOfItem(i),c=cityById(i.city),cur0=shCurOf(i),has=i.price!=null&&i.price!=='';if(!GD)gdLoad();
+  if(!P.some(p=>p[0]===per0))P.push([per0,PERS[per0]||per0]);let per=per0;
+  return dlg(`<p class="prw">${esc([d?fmtDay(d):'',c&&!c.travel?cityKey(c):'',i.sub].filter(Boolean).join(' · '))}</p>
+    <div class="prr"><label class="fd dlgi"><span>Price</span><input data-amt inputmode="decimal" maxlength="24" autocomplete="off" enterkeyhint="${q?'next':'done'}" placeholder="0" value="${has?(Number.isInteger(+i.price)?fmtN(i.price):i.price):''}"></label><label class="fd dlgi"><span>Currency</span><select>${Object.keys(T.rates).map(k=>`<option${k===cur0?' selected':''}>${k}</option>`).join('')}</select></label></div>
+    <div class="owwho" role="group" aria-label="Who the price is for">${P.map(([k,n])=>`<button type="button" data-per="${k}" aria-pressed="${k===per0}">${n}</button>`).join('')}</div>
+    <p class="dlgh" aria-live="polite"></p><div class="shac"><button type="button" class="chip" data-fr>${ic('check',13,2.3)}It’s free</button>${g?`<button type="button" class="chip" data-gd>${ic('wallet',13,2.3)}${esc(dPriceTxt({v:g.pr,cur:g.pc}))} in the guide</button>`:''}${has?`<button type="button" class="chip" data-rm>${ic('x',13,2.3)}No price</button>`:''}</div>
+    <div class="dlgb"><button type="button" class="sec" data-no>${q?'Stop':'Cancel'}</button>${q&&q.k<q.n-1?'<button type="button" class="sec" data-sk>Skip</button>':''}<button class="pri" data-ok>${q&&q.k<q.n-1?'Save and next':'Save'}</button></div>`,
+  {title:(q?`${q.k+1} of ${q.n} · `:'')+(sty?stayShort(i):i.title),cls:'ask price',init(dl,done){const f=dl.querySelector('input'),s=dl.querySelector('select'),ok=dl.querySelector('[data-ok]'),h=dl.querySelector('.dlgh');
+    const val=()=>{const p=parseAmt(f.value);return p&&typeof p==='object'?p.v:p},see=()=>{const p=parseAmt(f.value);if(p&&typeof p==='object'&&T.rates[p.cur])s.value=p.cur;const v=val(),bad=f.value.trim()!==''&&typeof v!=='number';ok.disabled=typeof v!=='number';
+      const e=typeof v==='number'?eachCost({...i,price:v,cur:s.value,per}):null;h.textContent=bad?'Type an amount, like 1,200 or 85k':e===0?'Free':e!=null?fmtN(e)+' COP each'+(per==='each'?'':' of '+sharers(i).length)+(s.value==='COP'?'':' · 1 '+s.value+' = '+fmtRate(rate(s.value))+' COP'):'\u00a0'};
+    const out=o=>done({cur:s.value,per,...o});
+    f.addEventListener('input',see);s.addEventListener('change',see);dl.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{per=b.dataset.per;dl.querySelectorAll('[data-per]').forEach(x=>x.setAttribute('aria-pressed',x===b));see()});see();
+    dl.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!ok.disabled)out({price:val()})});
+    dl.querySelector('[data-no]').onclick=()=>done(null);const on=(q,fn)=>{const b=dl.querySelector(q);if(b)b.onclick=fn};
+    on('[data-sk]',()=>done({skip:1}));on('[data-fr]',()=>out({price:0}));on('[data-rm]',()=>done({price:null}));on('[data-gd]',()=>out({price:g.pr,cur:g.pc,per:'each'}));
+    requestAnimationFrame(()=>{f.focus();f.select()})}})}
+const shSetPrice=(id,p)=>{const i=T.items.find(x=>x.id===id);if(!i)return;change(()=>{i.price=p.price;if(p.price!=null){i.cur=p.cur;i.per=p.per}},{text:'priced '+i.title,ref:i.id})};
+
+Object.assign(ACT,{
+  // from a list of what has no price, saving one goes on to the next
+  price:async t=>{const id=t.dataset.id,run=UI.sf==='un'||shPage()==='kd'&&UI.kf==='un',L=run?$$('#sbody .lkpr[data-un]').map(e=>e.dataset.un):[id],Q=L.includes(id)?L.slice(L.indexOf(id)):[id];
+    for(let k=0;k<Q.length;k++){const i=T.items.find(x=>x.id===Q[k]);if(!i)continue;const r=await priceDlg(i,Q.length>1?{k,n:Q.length}:null);if(!r)return;if(!r.skip)shSetPrice(i.id,r)}
+    if(Q.length>1&&!shLeft('un').length)toast('Everything has a price')},
+  shfree:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;shSetPrice(i.id,{price:0,cur:shCurOf(i),per:i.per||'each'});toast(i.title+' is free',true)},
+  shguide:t=>{const i=T.items.find(x=>x.id===t.dataset.id),p=i&&gPriceFor(i);if(!p)return;shSetPrice(i.id,{price:p.pr,cur:p.pc,per:'each'});toast(i.title+' · '+dPriceTxt({v:p.pr,cur:p.pc}),true)},
+  shbk:t=>{const i=T.items.find(x=>x.id===t.dataset.id);if(!i)return;change(()=>{i.status='booked'},{text:'booked '+i.title,ref:i.id});toast('Booked',true)},
+  shadd:t=>{const id=t.dataset.id,i=T.items.find(x=>x.id===id);if(!i)return;const c=cityById(i.city),s=c&&cityStarts()[c.id],D=[];for(let d=1;d<=tripDays();d++){const x=cityOnDay(d);if(x&&!x.travel&&!x.open&&(!realCity(c)||x===c||d===s+c.nights))D.push(d)}
+    selMenu(t,D.map(d=>{const n=lkDayItems(d).length;return {v:d,b:fmtDay(d),s:cityKey(cityOnDay(d))+' · '+(n?n+' thing'+(n===1?'':'s'):'nothing yet')}}),d=>{ACT.putday({dataset:{id,d}});toast('On '+fmtDay(d),true)})},
+  shsort:t=>{const f=t.dataset.f;selMenu(t,SHO[f].map(v=>({v,i:ic(SHS[v][1],15,2.1),b:shSoN(f,v,2),on:v===shSo(f)})),v=>{UI.so={...UI.so,[f==='f'?'k':f]:v};render();const b=$(`#sbody [data-act=shsort][data-f="${f}"]`);if(b)b.focus({preventScroll:true})})},
+  shfil:t=>{const x=$('.shfl'),l=x?x.scrollLeft:0;UI.kf=t.dataset.f;render();const n=$('.shfl');if(n){n.scrollLeft=l;const b=n.querySelector('.on');b&&b.focus({preventScroll:true})}},
+  // a kind opens as a page of its own, with the dark head rolled away so the list has the room
+  shkind:t=>{const b=$('#sbody');if(b&&!shPage())SH.y=b.scrollTop;UI.sv='K';UI.sf=null;UI.kd=t.dataset.k;UI.kf='all';render();shGoTop(b?b.scrollTop:0)},
+  shkm:t=>selMenu(t,shKinds(tripEach()).map(o=>({v:o.n,i:ic(o.icn,16,2),b:o.n,s:fmtK(o.v),on:o.n===UI.kd})),v=>ACT.shkind({dataset:{k:v}})),
+  shback:()=>{UI.kd=null;UI.sf=null;render();const n=$('#sbody');if(n)n.scrollTop=SH.y||0;SH.y=0},
+  sf:t=>{const b=$('#sbody');if(b&&!shPage())SH.y=b.scrollTop;const on=UI.sf!==t.dataset.f;UI.sf=on?t.dataset.f:null;render();if(on)shGoTop(0)}
+});
+const shGoTop=y=>{const n=$('#sbody'),h=n&&n.querySelector('.shh');if(!h)return;n.scrollTop=Math.min(y,h.offsetHeight);requestAnimationFrame(()=>n.scrollTo({top:h.offsetHeight,behavior:'smooth'}))};
 
 // ===== xlsx.js =====
 // ---------- prices to Excel ----------
@@ -7910,7 +8007,7 @@ function loadThumbs(titles){const need=titles.filter(t=>!(t in THUMB));if(!need.
   const run=async()=>{for(let k=0;k<need.length;k+=20){const part=need.slice(k,k+20);try{const j=await wiki({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'330',redirects:'1',titles:part.join('|')});
       const map={};(j.query.normalized||[]).concat(j.query.redirects||[]).forEach(x=>map[x.to]=x.from);
       part.forEach(t=>THUMB[t]='');Object.values(j.query.pages||{}).forEach(pg=>{let t=pg.title;while(map[t])t=map[t];if(pg.thumbnail)THUMB[t]=pg.thumbnail.source})}catch(e){thumbAsk=0;thumbFail=Date.now();return}}
-    try{localStorage.setItem('trip-thumbs2',JSON.stringify(THUMB))}catch(e){}thumbAsk=0;if(UI.view==='photos')renderPhotos();else if(typeof drawMap==='function')drawMap();if($('#today.on'))renderToday()};run()}
+    try{localStorage.setItem('trip-thumbs2',JSON.stringify(THUMB))}catch(e){}thumbAsk=0;if(UI.view==='photos')renderPhotos();else if(typeof drawMap==='function')drawMap();if($('#today.on'))renderToday();shPics()};run()}
 const WIKI_T={'Hutong walk':'Hutong','Peking duck dinner':'Peking duck','The Bund at night':'The Bund','Tianzifang lanes':'Tianzifang','Xiaolongbao lunch':'Xiaolongbao','Giant Panda Base':'Chengdu Research Base of Giant Panda Breeding','Jinli Street':'Jinli','Sichuan opera':'Sichuan opera','Hotpot dinner':'Hot pot','Liziba metro station':'Liziba station','Yangtze cable car':'Yangtze River Cableway','Chongqing noodles':'Chongqing noodles','Dim sum breakfast':'Dim sum','Pearl River cruise':'Pearl River','Fushimi Inari':'Fushimi Inari-taisha','Arashiyama bamboo':'Arashiyama','Nara deer park':'Nara Park','Shibuya Crossing':'Shibuya Crossing','Tsukiji outer market':'Tsukiji fish market','Senso-ji':'Sensō-ji','teamLab Planets':'TeamLab Planets'};
 const wkT=t=>WIKI_T[t]||t;
 function renderPhotos(){const el=$('#pview');if(UI.view!=='photos'){el.innerHTML='';return}const cs=T.cities.filter(c=>!c.travel);const f=UI.pv||'All';

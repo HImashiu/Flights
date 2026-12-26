@@ -21,6 +21,7 @@ Needs `npm i playwright` (or a global Playwright with Chromium). Screenshots go 
 | `t3.js` | A walk through most of the app: edit a price, comment, drag, nights, add and remove a city, flight, train, vote, to-do, chat, undo, city card |
 | `cc.js` | City card: free days, remove a city |
 | `sh.js` | Trip sheet |
+| `sheet.js` | Trip sheet: the bars, Day / Place / Kind / Person, every kind and its bars add up to its total, orders and filters, free things folded, a limit, pricing one after the other, booking in one tap, an idea put on a day |
 | `split.js` | Split: a typed line, every way to split, the bar dragged, comments, delete and bring back, settling and undo, Splitwise's file out and in, the Excel sheet, commas while typing, payments in one line, the same one twice, one expense paid back in parts, dates of something that repeats, someone who left, a deposit and the rest on a place of the plan |
 | `it1.js`, `it2.js` | Itinerary panel open/close, resize, zoom |
 | `td.js` | Touch drag on the phone timeline |
