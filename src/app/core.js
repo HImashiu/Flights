@@ -254,6 +254,8 @@ function dayRoute(d){const H=dayHomes(d);
   if(H.a&&!(ds[0]&&ds[0].hm&&ds[0].stay.id===H.a.id&&!toMin(ds[0].t)))ds.unshift({...H.a,hm:'a',stay:H.a,t:null});
   const L=ds[ds.length-1];if(H.b&&ds.some(i=>!i.hm)&&!(L&&L.hm&&L.stay.id===H.b.id))ds.push({...H.b,hm:'b',stay:H.b,t:null});
   return ds}
+// the number each stop has on the map, in time order: a walk counts once, on its first landmark; hotels and rides have none
+function dayNums(d){let n=0,w=null;const m=new Map();for(const i of dayRoute(d)){if(i.hm||i.lat==null)continue;if(i.walk&&i.walk===w)continue;w=i.walk||null;m.set(i.id,++n)}return m}
 // sunset on a day, where you are that evening (the city of that day), in its local time: the NOAA sunrise/sunset formula,
 // with the zone's offset on that date (China +8, Japan +9; elsewhere from the longitude). Minutes from midnight, or null.
 function sunsetOn(d){const c=cityOnDay(d);if(!c||c.travel||c.lat==null||c.lon==null)return null;const dt=dateOf(d),y=dt.getFullYear(),mo=dt.getMonth()+1,da=dt.getDate();

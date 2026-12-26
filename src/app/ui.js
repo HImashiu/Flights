@@ -65,10 +65,11 @@ function keyWatch(){keyable();new MutationObserver(rs=>{if(keyQ||rs.every(r=>r.t
     e.preventDefault();e.target.click()})}
 
 // ---- photos: a busy server gets two more tries, a size Wikimedia does not make becomes the next one it does, and a photo
-// that still will not come (Wikipedia is closed in mainland China) leaves a quiet tile, never a broken picture ----
+// that still will not come (Wikipedia is closed in mainland China) leaves its kind's icon (data-ic) or a quiet tile, never a broken picture ----
 const WMW=[20,40,60,120,250,330,500,960,1280,1920,3840];
 const wmSize=u=>/wikimedia\.org\/.*\/thumb\//.test(u)?u.replace(/\/(\d+)px-/,(m,w)=>WMW.includes(+w)?m:`/${WMW.find(x=>x>=+w)||3840}px-`):u;
 function imgRetry(im){const n=+im.dataset.r||0,src=im.getAttribute('src')||'';
+  if((!/^https?:/.test(src)||n>=2)&&im.dataset.ic){const x=im.closest('.gph');im.outerHTML=x?`<span class="gnone" style="${im.getAttribute('style')||''}">${ic(im.dataset.ic,26,1.8)}</span>`:`<span class="fnone">${ic(im.dataset.ic,16,2)}</span>`;return}
   if(!/^https?:/.test(src)||n>=2){im.classList.remove('wait');im.classList.add('bad');if(im.parentElement)im.parentElement.classList.add('noimg');return}
   im.dataset.r=n+1;im.classList.add('wait');const fix=wmSize(src);if(fix!==src){im.src=fix;return}
   if(!navigator.onLine){addEventListener('online',()=>{im.src=src},{once:true});return}

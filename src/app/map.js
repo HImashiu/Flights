@@ -79,8 +79,9 @@ let zr=0;function zoomAt(px,py,dz){const [lon,lat]=unscr(px,py);MAP.z=clamp(MAP.
 // the base map: OpenStreetMap vector tiles drawn in the game style; it never takes input, it follows our camera
 // (our zoom counts 256 px tiles, MapLibre's 512 px tiles, hence the -1)
 function initBase(){if(mapHidden()){MAP.mlWait=1;return}MAP.mlWait=0;if(!window.maplibregl&&!document.getElementById('mlsrc')){const sc=document.createElement('script');sc.src='vendor/maplibre-gl.js';sc.async=true;sc.id='mlsrc';document.head.appendChild(sc)}const go=()=>{if(MAP.ml||!window.maplibregl)return;try{
-    MAP.ml=new maplibregl.Map({container:'base',style:gameStyle(),interactive:false,attributionControl:false,fadeDuration:0,maxZoom:19,renderWorldCopies:true,trackResize:false});
-    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{AVOID.k='';drawMap();metroInit()});placeTerrain()}catch(e){MAP.ml=null}};
+    const gs=gameStyle(),land=gs.layers[0].paint;gs.layers[0].paint={'background-color':['interpolate',['linear'],['zoom'],5.5,MS.water,7,MS.land]};
+    MAP.ml=new maplibregl.Map({container:'base',style:gs,interactive:false,attributionControl:false,fadeDuration:0,maxZoom:19,renderWorldCopies:true,trackResize:false});
+    gameImages(MAP.ml);MAP.ml.on('styleimagemissing',()=>{});MAP.ml.on('error',()=>{});MAP.ml.once('load',()=>{MAP.ml.setPaintProperty('bg','background-color',land['background-color']);AVOID.k='';drawMap();metroInit()});placeTerrain()}catch(e){MAP.ml=null}};
   if(window.maplibregl)go();else{const s=document.getElementById('mlsrc');s&&s.addEventListener('load',go)}}
 let BSZ='';function placeTerrain(){const m=MAP.ml;if(!m)return;const r=MAP.el.getBoundingClientRect(),k=r.width+'x'+r.height;if(k!==BSZ){BSZ=k;m.resize()}
   // only move the base map when the camera moved: every jumpTo repaints the whole WebGL map

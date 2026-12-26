@@ -60,7 +60,7 @@ function fAround(){const D=fDay();if(!GD||!D||!D.stops.length)return null;const 
 const fDist=k=>k<1?Math.round(k*1000/50)*50+' m':k.toFixed(1)+' km';
 function fRow({p,nr}){const on=gIn(p),c=GD.C[p.c],q=typeof dPrice==='function'?dPrice(p):null,D=fDay(),here=D&&exNear(gLL(p))===D.c;
   const meta=[(GK[p.k]||['Place'])[0]+(p.cu?' · '+p.cu:''),p.a,c&&c.n,q?dPriceTxt(q):'',nr&&nr.k<3?fDist(nr.k)+' from '+nr.i.title:''].filter(Boolean).map(esc).join(' · ');
-  return `<div class="pres fres" data-act="fgo" data-g="${p.id}">${p.img?`<img src="${esc(gImg(p.img,250))}" alt="" loading="lazy" decoding="async">`:`<span class="fnone">${ic((GK[p.k]||['','pin'])[1],16,2)}</span>`}
+  return `<div class="pres fres" data-act="fgo" data-g="${p.id}">${p.img?`<img src="${esc(gImg(p.img,250))}" alt="" loading="lazy" decoding="async" data-ic="${(GK[p.k]||['','pin'])[1]}">`:`<span class="fnone">${ic((GK[p.k]||['','pin'])[1],16,2)}</span>`}
     <span class="ftx"><b>${esc(p.n)}</b><small>${p.ed?`<em>Editor’s pick</em> · `:''}${meta}</small></span>
     <button class="ib fadd${on?' on':''}" data-act="fadd" data-g="${p.id}" aria-label="${on?'In the trip':here?'Add to day '+D.d:'Save as an idea'}" title="${on?'In the trip':here?'Add to day '+D.d:'Save to '+esc(c?c.n:'ideas')}">${ic(on?'check':'plus',16,2.6)}</button></div>`}
 function fBody(){const q=(UI.gq||'').trim(),ql=q.toLowerCase();

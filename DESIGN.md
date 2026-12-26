@@ -62,6 +62,11 @@ the interface, by a person or an AI tool.
 | Red main button | `.pri.dang` | only inside `sure()` |
 | No connection, or changes not sent yet | `netBar()` in `ui.js`, one ink line above the header | whole app |
 | Photo missing or still loading | nothing to do: `imgRetry` marks it `.wait` / `.bad` and the tile shows | every photo |
+| What a view is and moving through it | the itinerary header: title, one line under it, ‹ › beside it; the views' switch, Places, `⋯` and close on the right | Day, Week, Trip, Places |
+| Actions used now and then | the `⋯` button with `selMenu(at,rows,pick)` | zoom, hour line or list, city photos, Save as PDF |
+| A stop on the desktop day line | `.dpc`: photo, its number on the map (`.dpn`), name, until when, price; between two stops the ways to get there (`hopRows`) | day, day plans |
+| Rows of money | `.lkday` (a heading that stays) with `.lkr` rows: picture or kind icon, name, time, price | trip sheet Day |
+| Save something from a photo | `.xq` in the photo's corner: + saves, a green check when it is in the trip | Explore, ideas in Photos |
 | Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |
 
 ## The printed itinerary

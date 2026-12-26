@@ -551,3 +551,23 @@ UI/UX/design language choices." Then: "Fix ui and ux make it look pretty".
 - Save PDF shows its progress and can be cancelled. On a phone the book opens in a tab of its own, and the button is now in the Trip
   view as well as in Share.
 - Size: about 33 MB, from 95 MB.
+
+## Second production pass: the screens themselves (26 Dec)
+
+**Asked.** "You didnt take you time on the app": the first pass kept the demo's screens and only cleaned them.
+
+**Built.** Screen by screen, on the desktop and the phone:
+- Itinerary header: it says what is on screen ("Thu 17 Jun", "Day 4 · Tokyo · Sunset 18:59") with ‹ › to move. Zoom, list, city photos and
+  Save as PDF went from five loose buttons into one `⋯` menu.
+- Day (desktop): the hour line takes the whole width. White cards with a photo, numbered like the map's pins; between two stops, each
+  way to get there with its minutes and price; the hotel shows its own photo; a walk is a band over its stops.
+- Week (desktop): the hours start at 6:00 instead of midnight, a stop too short for its name shows it beside it, and the stays not
+  chosen are folded behind "5 other options".
+- Trip (desktop): a table with each city's photo, dates, − nights +, getting there, stay and total.
+- Trip sheet: on every tab the total, a bar of what it is made of and how it stands against the budget. Day is a flat list with full
+  names instead of cards inside cards; Kind shows each kind's share of the total, tap it to set a budget.
+- Explore: the city is the title. Photos: ideas are photo cards. Flight form: a flight with no stop leaves no hole; each time says
+  whether it departs or arrives. A photo that never comes shows its kind's icon.
+- Map: sea and the trip's countries from the first moment, not a beige sheet.
+- Contrast and touch: white on orange numbers, map tags and week names darker; small buttons answer a 44 px square on touch.
+

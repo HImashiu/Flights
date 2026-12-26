@@ -17,7 +17,7 @@ function renderSheet(){const v=UI.sv,te=tripEach(),bud=T.budget;
   if(v==='T')return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button>`+look4();
   {const H=lkHead();const body=v==='P'?sheetPlace():v==='D'?sheetDay():v==='K'?sheetKind():sheetPerson();
    return `<button class="grab" data-act="sheet" aria-label="Fold the trip sheet away">${ic('chev',12,2.6)}</button><div class="inner lk">${H.html}<div id="sfocus">${focusCard()}</div>
-${v==='P'?'':`<div class="thd"><span>${v==='D'?'DAY · ITEM':v==='K'?'KIND':'PERSON'}</span><span>${v==='U'?'':v==='D'?'OF '+fmtK(T.dayBudget||450000):'BUDGET'}</span><span>EACH</span></div>`}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}</div></div>`}
+${v==='D'?`<div class="thd"><span>Day</span><span>of ${fmtK(T.dayBudget||450000)}</span><span>Each</span></div>`:''}<div class="lkbody" id="sbody">${UI.sq||UI.sf?sheetFiltered():body}</div></div>`}
   const segs=[['T','Table'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${v===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
   const unpriced=T.items.filter(i=>inPlan(i)&&(i.price==null||i.price==='')).length,tobook=T.items.filter(i=>inPlan(i)&&(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   let body='';
@@ -50,10 +50,9 @@ function cityParts(c){const S=stayEach(c),todo=T.items.filter(i=>i.city===c.id&&
 function splBar(parts,whole){return `<span class="splbar">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<i style="width:${clamp(parts[k]/whole*100,0,100)}%;background:${col}" title="${n} · ${fmtN(parts[k])}"></i>`).join('')}</span>`}
 function splLeg(c,L){const its=L.items||[],pl=L.mode==='flight'||c.travel&&!L.mode;const nm=c.travel?c.name:(L.label||'');if(L.v==null&&!its.length&&!c.travel)return '';
   return `<div class="splleg"><button class="chip"${its[0]?` data-item="${its[0].id}"`:''}>${ic(pl?'plane':'train',13,2.2)}<span>${esc(nm)}</span>${L.v!=null?`<b>${(L.est?'≈ ':'')+fmtN(L.v)}</b>`:'<b class="np">no price yet</b>'}</button></div>`}
-function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gdLoad();
-  const parts={moves:te.moves+te.est,stays:te.stays,food:te.food,todo:te.other,metro:te.metro},whole=Math.max(te.total,bud);
-  let h=`<div class="splbud"><div class="splh"><b>${fmtN(te.total)}</b><small>of ${fmtN(bud)} · ${te.total>bud?fmtN(te.total-bud)+' over':fmtN(bud-te.total)+' left'}</small></div>${splBar(parts,whole)}
-    <div class="splkey">${SPL.map(([k,n,col])=>`<span><i style="background:${col}"></i>${n}</span>`).join('')}</div></div><div class="splroute">`;
+function sheetPlace(){const st=cityStarts(),te=tripEach();if(!GD)gdLoad();
+  const parts=tripParts(te);
+  let h=`<div class="splkey">${SPL.filter(([k])=>parts[k]).map(([k,n,col])=>`<span><i style="background:${col}"></i>${n}<b>${fmtK(parts[k])}</b></span>`).join('')}</div><div class="splroute">`;
   for(const c of T.cities){const s=st[c.id],L=legInto(c),fk='c:'+c.id;
     if(c.travel&&!c.open){h+=splLeg(c,L);continue}
     if(c.open){h+=`<div class="splstop splopen" style="--c:${c.color}"><i class="spldot"></i><button class="splfree" data-act="cityday" data-d="${s}"><b>${c.nights} day${c.nights===1?'':'s'} without a city</b><small>${esc(fmtSpan(s,s+c.nights-1))}</small><span class="ghostb">Choose a city</span></button></div>`;continue}
@@ -82,7 +81,7 @@ function sheetPlace(){const st=cityStarts(),te=tripEach(),bud=T.budget;if(!GD)gd
   return h}
 // Stays, city by city: the hotel chosen for each city first (or "no hotel chosen" and the typical price it counts), then the other
 // options. Every row says its nights, a night for one person and the whole stay for one person, and who proposed it.
-function stayGroupSub(){const cs=T.cities.filter(c=>realCity(c)&&c.nights>0),ch=cs.filter(c=>stayEach(c).est===false).length;return ch+' of '+cs.length+' cities with a hotel chosen · prices each'}
+function stayGroupSub(){const cs=T.cities.filter(c=>realCity(c)&&c.nights>0),ch=cs.filter(c=>stayEach(c).est===false).length;return ch+' of '+cs.length+' cities chosen'}
 function stayRows(){let h='';const st=cityStarts();
   for(const c of T.cities){if(!realCity(c)||!c.nights)continue;const hn=hotelNights(c),ln=lastNightOut(c),tn=c.nights-hn-(ln?1:0),s=st[c.id],S=stayEach(c),its=T.items.filter(i=>i.kind==='stay'&&i.city===c.id);
     const ch=its.find(i=>i.grp?isChosen(i):i.status!=='idea'),opts=its.filter(i=>i!==ch);
@@ -122,21 +121,23 @@ function foodRows(){let h='';const n=tripDays(),dd=c=>{const o=[];for(let d=1;d<
   const other=T.items.filter(i=>i.kind==='food'&&inPlan(i)&&!realCity(foodItemCity(i)));
   if(other.length)h+=srow(2,{name:'Meals on travel days',sub:other.length+' · counted in full, no allowance those days',icn:'food',each:fmtN(other.reduce((a,i)=>a+(eachCost(i)||0),0))});
   return h}
-function sheetKind(){let h=wholeTripRow();const te=tripEach();
+const kbar=(n,tot,all)=>{const K=KIND[({Flights:'flight',Trains:'train',Stays:'stay',Food:'food',Metro:'ride','Getting around':'ride','Tickets and sights':'place','Shopping and own items':'shop'})[n]]||KIND.other,kb=(T.kindBudget||{})[n],p=all?tot/all*100:0;
+  return kb?tbar(tot/kb*100,'of '+fmtK(kb),tot>kb,K.fg):tbar(p,p<1&&tot?'under 1%':Math.round(p)+'%',false,K.fg)};
+function sheetKind(){let h='';const te=tripEach();
   const fl=T.items.filter(i=>i.kind==='flight'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);
   const groups=[['Flights','plane',fl,i=>i.kind==='flight'],['Trains','train',Math.max(0,te.moves+te.est-fl)+T.items.filter(i=>i.trip&&i.kind==='train'&&inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0),i=>i.kind==='train'],['Stays','bed',te.stays,i=>i.kind==='stay'],['Getting around','taxi',null,i=>i.kind==='ride'],['Tickets and sights','sight',null,i=>['place','walk'].includes(i.kind)],['Shopping and own items','bag',null,i=>i.kind==='shop'],['Ideas and other','idea',null,i=>['idea','note','other','photo'].includes(i.kind)]];
   for(const [n,icn,fixed,f] of groups){const its=T.items.filter(f);const tot=fixed!=null?fixed:its.filter(i=>inPlan(i)&&sharers(i).includes(ME)).reduce((a,i)=>a+(eachCost(i)||0),0);const k='k:'+n;
-    h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():(()=>{const on=its.filter(inPlan).length,off=its.length-on;return on+' in the itinerary'+(off?' · '+off+' idea'+(off===1?'':'s')+' not counted':'')})())+(n==='Trains'&&te.est?' · '+fmtN(te.est)+' estimated':''),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
-      bar:(()=>{const kb=(T.kindBudget||{})[n];return kb?`<span data-act="setkb" data-k="${n}" style="cursor:pointer">${tbar(tot/kb*100,fmtK(kb),tot>kb)}</span>`:`<span class="tbcol nobud" data-act="setkb" data-k="${n}" title="Set a budget for ${n}"><small class="tbt">no budget</small><span class="tbar"><i style="width:0"></i></span></span>`})()});
+    h+=srow(1,{name:n,sub:(n==='Stays'?stayGroupSub():(()=>{const on=its.filter(inPlan).length,off=its.length-on;return on+' planned'+(off?' · '+off+' idea'+(off===1?'':'s'):'')})()),icn,fold:its.length?k:null,each:tot?fmtN(tot):null,
+      bar:`<button class="kbud" data-act="setkb" data-k="${n}" title="Set a budget for ${n.toLowerCase()}" aria-label="Set a budget for ${n.toLowerCase()}">${kbar(n,tot,te.total)}</button>`});
     if(UI.fold[k])h+=n==='Stays'?stayRows():kindRows(its,k)}
   {const all=[];for(let d=1;d<=tripDays();d++)for(const x of dayMetro(d))all.push([d,x]);
    const est=T.cities.map(c=>[c,metroCityEst(c)]).filter(x=>x[1]),ed=est.reduce((a,[c])=>a+metroEstDays(c),0);
-   h+=srow(1,{name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+' between the day\'s stops · single fares'+(ed?' · '+ed+' day'+(ed>1?'s':'')+' with nothing planned estimated':''),icn:'metro',fold:all.length||est.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:'<span></span>'});
+   h+=srow(1,{name:'Metro',sub:all.length+' ride'+(all.length===1?'':'s')+(ed?' · '+ed+' day'+(ed>1?'s':'')+' estimated':''),icn:'metro',fold:all.length||est.length?'k:Metro':null,each:te.metro?fmtN(te.metro):null,bar:kbar('Metro',te.metro,te.total)});
    if(UI.fold['k:Metro']){all.forEach(([d,x])=>{const r=metroRow(x);h+=srow(2,{name:r.name,sub:esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'})+' · '+r.sub),icn:'metro',each:r.each==null?'':fmtN(r.each)})});
      est.forEach(([c,v])=>h+=srow(2,{name:'Metro · '+c.name,sub:esc(metroEstSub(c)),icn:'metro',each:fmtN(v)}))}}
   const f=T.food,{cn,jp}=foodDays();
-  {let ov=foodOverAll();var fsub=(f.mode==='day'?'Daily allowance · '+(cn+jp)+' days':'Each meal · 3 a day')+' · planned meals and ticked suggestions count only beyond it'+(ov?' · '+fmtN(ov)+' over':'')}
-  h+=srow(1,{name:'Food',sub:fsub,icn:'food',fold:'k:Food',each:fmtN(te.food),bar:'<span></span>'});
+  {let ov=foodOverAll();var fsub=(cn+jp)+' days'+(ov?' · '+fmtN(ov)+' over':f.mode==='day'?' · daily allowance':' · 3 meals a day')}
+  h+=srow(1,{name:'Food',sub:fsub,icn:'food',fold:'k:Food',each:fmtN(te.food),bar:kbar('Food',te.food,te.total)});
   if(UI.fold['k:Food'])h+=foodRows();
   h+=`<div class="foodbox"><div class="segs"><button class="${f.mode==='day'?'on':''}" data-act="food" data-m="day">Daily allowance</button><button class="${f.mode==='meal'?'on':''}" data-act="food" data-m="meal">Each meal</button></div>
   ${f.mode==='day'?`<div class="fdl"><span>Each person, each day · ${cn+jp} days in every city</span><input data-food="perDay" value="${fmtN(f.perDay)}"></div>`
@@ -154,12 +155,11 @@ function balances(){const bal={};T.people.forEach(p=>bal[p.id]={paid:0,share:0})
 function sheetPerson(){const {net,moves}=balances();let h=`<div class="pv"><div class="segs"><button class="${UI.pmode!=='mine'?'on':''}" data-act="pmode" data-m="pot">Shared pot</button><button class="${UI.pmode==='mine'?'on':''}" data-act="pmode" data-m="mine">Mine</button></div>`;
   if(UI.pmode==='mine'){const mine=T.items.filter(i=>inPlan(i)&&sharers(i).includes(ME));const own=mine.filter(i=>i.who&&i.who.length===1);const te=tripEach();
     h+=`<div class="sl">${esc(pname(ME))} · budget ${fmtN(T.budget)}</div><div class="pbud">${av(ME,22)}<span class="tbar"><i style="width:${clamp(te.total/T.budget*100,0,100)}%"></i></span><b>${fmtN(te.total)}</b></div>${myLimitRows()}
-    <div class="sl">Only mine</div>${own.length?own.map(i=>itemRow(i,1)).join(''):'<div class="k">Nothing only for you yet. Open an item and untick the others under “Who”.</div>'}
-    <div class="hint">${ic('info',13)}<span>“Mine” is your share of everything in the plan plus things only you pay for. Switch who you are in Who’s going.</span></div></div>`;return h}
-  h+=`<div class="sl">Paid so far</div>`+net.map(x=>`<div class="prow">${av(x.id,28)}<div><b>${esc(pname(x.id))}</b><small>paid ${fmtN(x.paid)} · share ${fmtN(x.share)}</small></div><span style="color:${x.v>1?'var(--ok-ink)':x.v<-1?'#B91C1C':'var(--muted)'}">${x.v>1?'gets back '+fmtN(x.v):x.v<-1?'owes '+fmtN(-x.v):'even'}</span></div>`).join('');
+    <div class="sl">Only mine</div>${own.length?own.map(i=>itemRow(i,1)).join(''):'<div class="k">Nothing only for you yet. Open an item and untick the others under “Who”.</div>'}</div>`;return h}
+  h+=`<div class="sl">Paid so far</div>`+net.map(x=>`<div class="prow">${av(x.id,28)}<div><b>${esc(pname(x.id))}</b><small>paid ${fmtN(x.paid)} · share ${fmtN(x.share)}</small></div><span style="color:${x.v>1?'var(--ok-ink)':x.v<-1?'var(--bad-ink)':'var(--muted)'}">${x.v>1?'gets back '+fmtN(x.v):x.v<-1?'owes '+fmtN(-x.v):'even'}</span></div>`).join('');
   h+=`<div class="settle"><b>To settle up</b>${moves.length?moves.map(m=>`<div class="sline">${av(m.from,20)}<span>${esc(pname(m.from))} pays ${esc(pname(m.to))}</span><b>${fmtN(m.v)}</b><button class="sec sm" data-act="mpaid" data-f="${m.from}" data-t="${m.to}" data-v="${Math.round(m.v)}">Mark as paid</button></div>`).join(''):'<div class="k">Everyone is even.</div>'}</div>`;
-  h+=`<div class="sl">Budgets · ${fmtN(T.budget)} each</div>`+T.people.map(p=>{const v=tripEach(p.id).total;return `<div class="pbud">${av(p.id,22)}<span class="tbar"><i style="width:${clamp(v/T.budget*100,0,100)}%;${v>T.budget?'background:var(--bad)':''}"></i></span><b>${fmtN(v)}</b></div>`}).join('');
-  h+=`<div class="hint">${ic('info',13)}<span>Shared items split between everyone on them. Things only one person adds (like a Mall day) count only for them.</span></div></div>`;return h}
+  h+=`<div class="sl">Budgets · ${fmtN(T.budget)} each</div>`+T.people.map(p=>{const v=tripEach(p.id).total;return `<div class="prow">${av(p.id,28)}<div><b>${esc(pname(p.id))}</b><small>${fmtN(v)} planned</small></div><span class="${v>T.budget?'over':'under'}">${fmtN(Math.abs(T.budget-v))} ${v>T.budget?'over':'left'}</span></div>`}).join('');
+  return h+'</div>'}
 // the spot at the top of the sheet that explains whatever you hover in the itinerary or on the map
 function focusCard(){const i=UI.hover&&T.items.find(x=>x.id===UI.hover);if(!i)return '';const c=cityById(i.city);const e=eachCost(i),tot=totalCost(i);const K=KIND[i.kind]||KIND.other;
   const d=dayOfItem(i);const dayTot=d?T.items.filter(x=>dayOfItem(x)===d&&inPlan(x)).reduce((a,x)=>a+(eachCost(x)||0),0):null;
@@ -216,9 +216,12 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 function lkHead(){const te=tripEach(),bud=T.budget,plan=T.items.filter(inPlan),unpriced=plan.filter(i=>i.price==null||i.price==='').length,tobook=plan.filter(i=>(i.kind==='train'||i.kind==='flight'||i.kind==='stay')&&!['booked','paid'].includes(i.status)).length;
   const live=T.activity[0]?esc(pname(T.activity[0].by))+' · '+when(T.activity[0].at)+' ago':'Live';
   const segs=[['T','Day'],['P','Place'],['K','Kind'],['U','Person']].map(([k,n])=>`<button class="${UI.sv===k?'on':''}" data-act="sv" data-v="${k}">${n}</button>`).join('');
-  const tot=te.total?`<b>${te.total>=1e7?fmtK(te.total):fmtN(te.total)}</b><small>COP each</small>`:`<b>Trip sheet</b>`;
-  return {te,bud,unpriced,tobook,html:`<div class="lkbar"><div class="lktot2" title="${live}">${tot}</div>${lkPills(unpriced,tobook)}<button class="lkplus" data-act="menu" aria-label="Add">${ic('plus',18,2.4)}</button></div>
-<div class="lkseg"><div class="segs">${segs}</div><button class="lkplus" data-act="xlsx" aria-label="Download the prices as Excel" title="Download the prices as Excel">${ic('download',16,2.2)}</button></div>`}}
+  const tot=te.total?`<b>${fmtN(te.total)}</b><small>COP each</small>`:`<b>Trip sheet</b>`,left=bud-te.total,parts=tripParts(te);
+  return {te,bud,unpriced,tobook,html:`<div class="lkbar"><div class="lktot2" title="${live}">${tot}</div><button class="ib" data-act="xlsx" aria-label="Download the prices as Excel" title="Download the prices as Excel">${ic('download',17,2.1)}</button><button class="lkplus" data-act="menu" aria-label="Add">${ic('plus',18,2.4)}</button></div>
+${te.total?`<div class="lkbud">${splBar(parts,Math.max(te.total,bud))}<div class="lkbl"><span class="${left<0?'over':'under'}"><b>${fmtK(Math.abs(left))} ${left<0?'over':'left'}</b> ${left<0?`the ${fmtK(bud)}<i> budget</i>`:'of '+fmtK(bud)}</span>${lkPills(unpriced,tobook)}</div></div>`:`<div class="lkbud">${lkPills(unpriced,tobook)}</div>`}
+<div class="lkseg"><div class="segs">${segs}</div></div>`}}
+// what one person's total is made of, for the bar under it and its key in Place
+const tripParts=te=>({moves:te.moves+te.est,stays:te.stays,food:te.food,todo:te.other,metro:te.metro});
 function lkPills(unpriced,tobook){return `<span class="lkpills">${unpriced?`<button class="lkp${UI.sf==='un'?' on':''}" data-act="sf" data-f="un">${unpriced} to price${ic('chev',11,2.6)}</button>`:''}${tobook?`<button class="lkp${UI.sf==='bk'?' on':''}" data-act="sf" data-f="bk">${tobook} to book${ic('chev',11,2.6)}</button>`:''}</span>`}
 function lkStrip(H){const n=tripDays();const sw=UI.scope;UI.scope='trip';const s=renderScrub(Math.max(300,innerWidth-32));UI.scope=sw;
   return `<div class="rstrip lkstrip"><div class="rsh"><b>${fmtN(H.te.total)} <small style="font-weight:600">COP each</small></b>${lkPills(H.unpriced,H.tobook)}</div><div class="rscrub">${s}</div></div>`}
@@ -241,13 +244,13 @@ function lkDay(d){const its=lkDayItems(d),alts=lkAlts(d),mx=dayMetro(d),mto=new 
     if(mv&&i.from&&i.to)return `<div class="lkr lktk" data-item="${i.id}" data-hov="${i.id}"><span class="lktf" style="--tk:${K.fg}"><span class="tke"><b>${esc(i.from)}</b><small>${esc(i.t||'')}</small></span><span class="tkl"><i></i><span>${ic(K.icon,14,2.2)}</span><i></i></span><span class="tke r"><b>${esc(i.to)}</b><small>${dtArr(i)}</small></span></span><span class="lkrx"><small>${esc([i.fnos&&i.fnos.length?i.fnos.join(' · '):'',i.title].filter(Boolean).join(' · '))}${i.stops&&i.stops.length?' · via '+esc(i.stops.map(x=>apCity(x.ap)).join(', ')):''}</small></span>${lkPrice(i)}</div>`;
     // a walk heads its landmarks, which sit under it; a set time and a place seen only from outside carry a tag
     const wk=walkOf(i),head=isWalkHead(i),tg=(i.fixed?'<em class="tag fx">Fixed time</em>':'')+(i.view?'<em class="tag vw">From outside</em>':'')+(head?'<em class="tag wk">Walk · '+walkKids(i).length+' stop'+(walkKids(i).length===1?'':'s')+'</em>':'');
-    return `<div class="lkr${wk?' lkwk':''}" data-item="${i.id}" data-hov="${i.id}">${ph?`<span class="lkph" style="background-image:url('${esc(String(ph).replace(/\/\d+px-/,'/120px-'))}')"></span>`:`<span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span>`}<span class="lkrx"><b>${tt?`<i>${esc(tt)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${esc(nm)}</b>${sub||tg?`<small>${tg}${esc(sub)}</small>`:''}</span>${lkPrice(i)}</div>`};
+    return `<div class="lkr${wk?' lkwk':''}" data-item="${i.id}" data-hov="${i.id}">${ph?`<span class="lkph" style="background-image:url('${esc(String(ph).replace(/\/\d+px-/,'/120px-'))}')"></span>`:`<span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span>`}<span class="lkrx"><b>${esc(nm)}</b>${tt||sub||tg?`<small>${tt?`<i>${esc(tt)}${i.dayShift?'<sup>+'+i.dayShift+'</sup>':''}</i>`:''}${tg}${esc(sub)}</small>`:''}</span>${lkPrice(i)}</div>`};
   const mrow=x=>{const r=metroRow(x);return `<div class="lkr lkmx"><span class="ii" style="--k:${KIND.ride.fg}">${ic('metro',14)}</span><span class="lkrx"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="lkpr">${r.each==null?'<span class="np">no fare</span>':fmtN(r.each)}</span></div>`};
   return `<div class="lkday${UI.day===d?' cur':''}" data-sd="${d}"><div class="lkdh" data-act="goday" data-d="${d}"><b>${esc(fmtDay(d,{weekday:'short',day:'numeric',month:'short'}))}</b>${tot&&its.filter(i=>eachCost(i)).length+mx.length>1?`<span>${fmtN(tot)}</span>`:''}</div>
-    ${(()=>{const b=foodDayBudget(d);return b?`<div class="lkfd">${foodBar(foodDayMeals(d),b,'Food today · each')}</div>`:''})()}
+    ${(()=>{const b=foodDayBudget(d);const u=foodDayMeals(d);return b&&u?`<div class="lkfd">Food ${fmtN(u)} of ${fmtN(b)}<b class="${u>b?'over':'under'}">${u>b?fmtN(u-b)+' over':fmtN(b-u)+' left'}</b></div>`:''})()}
     ${(()=>{const sg=daySugs(d),key=x=>(x.dayShift||0)*1440+(toMin(x.t)??1439),sk=x=>toMin(x.sugT)??1439;
       const srow=i=>{const K=KIND[i.kind]||KIND.other,e=eachCost(i),on=sugCounts(i),fd=i.kind==='food';
-        return `<div class="lkr lksg${on?' on':''}" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}${esc(i.title)}</b><small>Suggestion${i.grp?' · option '+esc(i.alt||'')+' of '+groupItems(i.grp).length:''}${fd?(on?' · counts in the food budget':' · not counted'):''}${i.sub?' · '+esc(i.sub):''}</small></span><span class="lkpr">${e?(on?'':'≈ ')+fmtN(e):''}</span><span class="lksgx">${fd?`<button class="lksgc${on?' on':''}" role="checkbox" aria-checked="${on}" data-act="sugon" data-id="${i.id}" aria-label="Count it in the food budget" title="${on?'Counts in the food budget · untick to leave it out':'Not counted · tick to count it in the food budget'}"><i>${on?ic('check',11,3):''}</i></button>`:''}<button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></span></div>`};
+        return `<div class="lkr lksg${on?' on':''}" data-item="${i.id}" data-hov="${i.id}"><span class="ii" style="--k:${K.fg}">${ic(K.icon,14)}</span><span class="lkrx"><b>${esc(i.title)}</b><small>${i.sugT?`<i>${esc(i.sugT)}</i>`:''}Suggestion${i.grp?' · option '+esc(i.alt||'')+' of '+groupItems(i.grp).length:''}${fd?(on?' · counts in the food budget':' · not counted'):''}${i.sub?' · '+esc(i.sub):''}</small></span><span class="lkpr">${e?(on?'':'≈ ')+fmtN(e):''}</span><span class="lksgx">${fd?`<button class="lksgc${on?' on':''}" role="checkbox" aria-checked="${on}" data-act="sugon" data-id="${i.id}" aria-label="Count it in the food budget" title="${on?'Counts in the food budget · untick to leave it out':'Not counted · tick to count it in the food budget'}"><i>${on?ic('check',11,3):''}</i></button>`:''}<button class="chip lksga" data-act="sugadd" data-id="${i.id}">Add</button></span></div>`};
       // each suggestion sits among the day's plans at its time, before anything planned at the same minute or later
       let out='',k=0;// the ride into a walk sits above the walk, not between the walk and its first landmark
       const fk=new Map(its.filter(isWalkHead).map(w=>{const f=walkKids(w)[0];return [w.id,f&&f.id]})),skip=new Set(fk.values());
@@ -259,15 +262,12 @@ function lkOpen(d,e,c){const cnt=e-d+1,open=c&&c.open;
 // a city's typical stay price and its food allowance are in the total, so they are shown under the city, one tap from changing them
 function foodSub(c){const f=T.food,base=c.nights*foodRate(),ov=Math.max(0,cityFood(c)-base);
   return (f.mode==='day'?fmtN(f.perDay)+' a day each':'breakfast, lunch and dinner each')+' · planned meals come out of it'+(ov?' · '+fmtN(ov)+' over it':'')+' · estimate'}
-// the food allowance as a bar: what the planned meals use of it, and what is left (or how far over)
-function foodBar(used,budget,label){const left=budget-used,pct=budget?Math.min(100,used/budget*100):100;
-  return `<div class="fdbar${left<0?' over':''}"><div class="fdt"><span>${label}</span><b>${fmtN(used)} <small>of ${fmtN(budget)}</small></b><em>${left>=0?fmtN(left)+' left':fmtN(-left)+' over'}</em></div><i><s style="width:${pct.toFixed(1)}%"></s></i></div>`}
 function lkEst(c){if(c.travel||c.open||!c.nights)return '';const S=stayEach(c),F=cityFood(c);
-  const ch=[];if(S.est)ch.push(`<button class="chip" data-act="panel" data-p="stay" data-arg="${c.id}" title="No stay chosen yet: ${c.nights} night${c.nights>1?'s':''} at the typical price for ${esc(c.country||'')} count until one is · tap to compare stays">${ic('bed',13,2.2)}<span>Typical stay</span><b>≈ ${fmtN(S.v)}</b></button>`);
-  if(F)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(foodSub(c))} · change it under Kind">${ic('food',13,2.2)}<span>Food</span><b>≈ ${fmtN(F)}</b></button>`);
-  const M=metroCityEst(c);if(M)ch.push(`<button class="chip" data-act="sv" data-v="K" title="${esc(metroEstSub(c))}">${ic('metro',13,2.2)}<span>Metro</span><b>≈ ${fmtN(M)}</b></button>`);
-  const fb=T.food&&foodCityBase(c)?foodBar(foodMeals(c),foodCityBase(c),'Food, each'):'';
-  return ch.length||fb?`<div class="lkest splleg">${ch.join('')}</div>${fb?`<div class="lkfb">${fb}</div>`:''}`:''}
+  const R=[],row=(icn,k,nm,sub,v,at)=>R.push(`<button class="lkr" ${at}><span class="ii" style="--k:${KIND[k].fg}">${ic(icn,14)}</span><span class="lkrx"><b>${nm}</b><small>${sub}</small></span><span class="lkpr">${v}</span></button>`);
+  if(S.est)row('bed','stay','Typical stay',c.nights+' night'+(c.nights>1?'s':'')+' · nothing chosen yet','≈ '+fmtN(S.v),`data-act="panel" data-p="stay" data-arg="${c.id}" title="Counts until a stay is chosen · tap to compare stays"`);
+  if(F){const b=foodCityBase(c),u=T.food&&b?foodMeals(c):0;row('food','food','Food',b?u?(u>b?`<em class="over">${fmtN(u-b)} over</em> the ${fmtN(b)} allowance`:`${fmtN(u)} planned of ${fmtN(b)}`):'daily allowance':'planned meals',(u>b?'':'≈ ')+fmtN(F),`data-act="sv" data-v="K" title="${esc(foodSub(c))} · change it under Kind"`)}
+  const M=metroCityEst(c);if(M)row('metro','ride','Metro',esc(metroEstSub(c)),'≈ '+fmtN(M),'data-act="sv" data-v="K"');
+  return R.length?`<div class="lkest">${R.join('')}</div>`:''}
 function lkCityHead(c,s,e,its){const n=tripDays();const own=!c.travel&&!c.open&&c.nights;const tot=its.filter(i=>!own||i.kind!=='stay'&&i.kind!=='food').reduce((a,i)=>a+(eachCost(i)||0),0)+(own?stayEach(c).v+cityFood(c)+metroCityEach(c):0),np=its.filter(i=>i.price==null||i.price==='').length;
   const dates=esc(fmtDay(s,{weekday:'short',day:'numeric'}))+(e>s?' – '+esc(fmtDay(e,{weekday:'short',day:'numeric',month:'short'})):' '+esc(fmtDay(s,{month:'short'})));
   const act=c.open?`data-act="cityday" data-d="${s}"`:c.travel&&!c.fixed?`data-act="goday" data-d="${s}"`:`data-act="citycard" data-id="${c.id}" data-d="${s}"`;

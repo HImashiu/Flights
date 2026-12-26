@@ -9,7 +9,7 @@ await m.waitForTimeout(1500);
 console.log(tag,'chips',await m.evaluate(()=>[...document.querySelectorAll('.gchips .all')].map(x=>x.textContent.trim())));
 await m.evaluate(()=>{UI.xcm=1;renderExplore()});await m.waitForTimeout(300);
 await m.click('.gchips [data-k="@routes"]');await m.waitForTimeout(1200);
-console.log(tag,'page',await m.evaluate(()=>[document.querySelector('#xview h2:not(:first-child), #xview .gct h2')?.textContent,document.querySelectorAll('#xview .grt').length,[...document.querySelectorAll('#xview .grt b')].map(x=>x.textContent).join(' | ')]));
+console.log(tag,'page',await m.evaluate(()=>[document.querySelector('#xview .xhd h2')?.textContent,document.querySelectorAll('#xview .grt').length,[...document.querySelectorAll('#xview .grt b')].map(x=>x.textContent).join(' | ')]));
 await m.screenshot({path:`out/rt_${tag}.png`});
 await m.click('#xview .grt >> nth=0');await m.waitForTimeout(1200);await m.screenshot({path:`out/rt_${tag}_open.png`});
 await m.evaluate(()=>{UI.xc='Japan';UI.xg='@routes';renderExplore();gFit()});await m.waitForTimeout(800);

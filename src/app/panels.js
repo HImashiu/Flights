@@ -65,13 +65,13 @@ function fRoutes(codes){const g=new Map();for(const i of T.items.filter(i=>i.kin
     if(its[0].from===codes[0]||its[its.length-1].to===codes[codes.length-1])out.push({grp,a,its})}return out}
 function fRouteHTML(){const f=UI.form,P=fPts(),day=+(f.day||1),o=fPlan(P,day),n=P.length;
   const plus=d=>d>0?`<sup>+${d}</sup>`:d<0?`<sup>${d}</sup>`:'';
-  let h=`<div class="frt"><div class="frh"><span></span><span>Airports</span><span>Arrives</span><span>Departs</span></div>`;
+  let h=`<div class="frt${n===2?' two':''}">`;
   P.forEach((p,k)=>{const first=k===0,last=k===n-1,A=AP.get(p.ap);
-    h+=`<div class="frp" data-k="${k}"><span class="frg" data-drag="fpt" data-k="${k}" title="Drag to reorder">${ic('grip',14,2)}</span><span class="frd${first||last?' end':''}"></span>
-      <span class="fra"><input data-f="p${k}ap" data-ap value="${esc(p.ap)}" placeholder="${first?'From':last?'To':'Stop, e.g. CDG'}" autocomplete="off" aria-label="${first?'From':last?'To':'Stop '+k}"><div class="sug hide"></div><small>${A?esc(apCity(p.ap)+' · '+A.name):''}</small></span>
-      <span class="frt2">${first?'':`<input data-f="p${k}arr" class="ftm" value="${esc(p.arr)}" inputmode="numeric" maxlength="7" aria-label="Arrives" placeholder="${!p.arr&&o.guess&&o.guess[k]?'≈'+o.guess[k]:'--:--'}">${plus(o.arr[k]||0)}`}</span>
-      <span class="frt2">${last?'':`<input data-f="p${k}dep" class="ftm" value="${esc(p.dep)}" inputmode="numeric" maxlength="7" aria-label="Departs" placeholder="--:--">${k?plus(o.dep[k]||0):''}`}</span>
-      ${first||last?'<span></span>':`<button class="ib frx" data-act="fptx" data-k="${k}" aria-label="Remove this stop">${ic('x',12,2.6)}</button>`}</div>`;
+    h+=`<div class="frp${first||last?' end':''}" data-k="${k}"><span class="frg" data-drag="fpt" data-k="${k}" title="Drag to reorder">${ic('grip',14,2)}</span><span class="frd${first||last?' end':''}"></span>
+      <span class="fra"><input data-f="p${k}ap" data-ap value="${esc(p.ap)}" placeholder="${first?'From':last?'To':'Stop, e.g. CDG'}" autocomplete="off" aria-label="${first?'From':last?'To':'Stop '+k}"><div class="sug hide"></div><small>${A?esc(apCity(p.ap)+' · '+A.name):first?'Airport or city':last?'Airport or city':'Stop'}</small></span>
+      ${first?'':`<span class="frt2"><input data-f="p${k}arr" class="ftm" value="${esc(p.arr)}" inputmode="numeric" maxlength="7" aria-label="Arrives" placeholder="${!p.arr&&o.guess&&o.guess[k]?'≈'+o.guess[k]:'--:--'}">${plus(o.arr[k]||0)}<small>Arrives</small></span>`}
+      ${last?'':`<span class="frt2"><input data-f="p${k}dep" class="ftm" value="${esc(p.dep)}" inputmode="numeric" maxlength="7" aria-label="Departs" placeholder="--:--">${k?plus(o.dep[k]||0):''}<small>Departs</small></span>`}
+      ${first||last?'':`<button class="ib frx" data-act="fptx" data-k="${k}" aria-label="Remove this stop">${ic('x',12,2.6)}</button>`}</div>`;
     if(!first&&!last&&o.lay[k]!=null)h+=`<div class="frl${o.lay[k]>=360||o.lay[k]<60?' warn':''}">${ic('clock',12,2.2)} ${durTxt(o.lay[k])} layover in ${esc(apCity(p.ap))}${o.lay[k]>=360?' · long':o.lay[k]<60?' · short connection':''}</div>`;
     if(!last){const q=P[k+1];const gf=p.ap&&q.ap?'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+p.ap+' to '+q.ap+' on '+dateOf(day).toISOString().slice(0,10)+' one way'):'';
       const tt=o.dur[k]!=null?durTxt(o.dur[k])+((o.arr[k+1]||0)>(o.dep[k]||0)?' · overnight':''):o.est[k]!=null?'≈ '+durTxt(o.est[k]):'';
@@ -577,7 +577,7 @@ PANELS.talk=()=>{const mode=UI.form.am||'all';const groups=[...new Set(T.items.f
   <div class="segs">${[['all','All'],['votes','Votes'],['comments','Comments'],['changes','Changes']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-act="amode" data-m="${k}">${n}${k==='votes'&&nOpen?`<span class="sbadge">${nOpen}</span>`:''}</button>`).join('')}</div>
   ${mode==='all'||mode==='votes'?votes:''}
   ${mode!=='votes'?talkFeed(show):''}</div>
-  <div class="pfoot"><label class="compose">${ic('chat',14)}<input id="chatin" placeholder="Write to ${esc(T.people.filter(p=>p.id!==ME).map(p=>p.name).join(' and '))}…"></label><button class="ib" style="width:40px;height:40px;border-radius:12px;background:#FDF2F8;color:#BE185D" data-act="voice" aria-label="Record a voice note">${ic('mic',16)}</button><button class="pri" style="width:48px;flex:none;padding:0" data-act="chatsend" aria-label="Send">${ic('send',15)}</button></div>`};
+  <div class="pfoot"><label class="compose">${ic('chat',14)}<input id="chatin" placeholder="Write to ${esc(T.people.filter(p=>p.id!==ME).map(p=>p.name).join(' and '))}…"></label><button class="ib cmic" data-act="voice" aria-label="Record a voice note">${ic('mic',16)}</button><button class="pri" style="width:48px;flex:none;padding:0" data-act="chatsend" aria-label="Send">${ic('send',15)}</button></div>`};
 Object.assign(ACT,{amode:t=>{UI.form.am=t.dataset.m;render()},agopen:t=>{UI.form.ag=UI.form.ag||{};UI.form.ag[t.dataset.k]=!UI.form.ag[t.dataset.k];render()},vall:()=>{UI.form.vall=!UI.form.vall;render()},
   avote:t=>{const g=t.dataset.g,a=t.dataset.a;change(()=>{for(const i of groupItems(g)){i.votes=(i.votes||[]).filter(v=>v!==ME);if(i.alt===a)i.votes.push(ME)}},{text:'voted for option '+a})},
   chatsend:()=>{const v=$('#chatin').value.trim();if(!v)return;change(()=>{T.chat=T.chat||[];T.chat.push({by:ME,at:Date.now(),text:v})})}});
