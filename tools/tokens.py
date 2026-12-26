@@ -16,12 +16,12 @@ ROOT = """/* ---------- design tokens: the only values new styles may use (DESIG
   --accent:#E8590C;--accent-ink:#C2410C;--accent-soft:#FFF7ED;--accent-tint:#FFEDD5;
   --link:#1D4ED8;--ok:#16A34A;--ok-ink:#15803D;--ok-soft:#DCFCE7;--warn-ink:#92400E;--warn-soft:#FEF3C7;--bad:#DC2626;--bad-ink:#B91C1C;--bad-soft:#FEE2E2;
   /* type: one scale, four weights */
-  --fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-15:15px;--fs-20:20px;--fs-28:28px;
-  --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;--fw-heavy:800;
+  --fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-15:15px;--fs-20:20px;--fs-28:28px;--fs-44:44px;--fs-72:72px;
+  --fw-regular:400;--fw-medium:500;--fw-semibold:550;--fw-bold:600;--fw-heavy:650;
   /* space: a 4 px grid */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;
   /* corners */
-  --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-pill:999px;
+  --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:999px;
   /* elevation: resting card, floating control, popover / sheet */
   --sh-1:0 1px 2px rgba(27,26,25,.05),0 1px 3px rgba(27,26,25,.08);--sh-2:0 1px 3px rgba(27,26,25,.08),0 4px 14px rgba(27,26,25,.1);--sh-3:0 2px 6px rgba(27,26,25,.06),0 16px 40px rgba(27,26,25,.16);
   /* keyboard focus, the field or thing you are on, and the dimmed page behind a sheet */
@@ -49,7 +49,7 @@ COLORS = {
     '#1d4ed8': 'link', '#16a34a': 'ok', '#15803d': 'ok-ink', '#dcfce7': 'ok-soft', '#92400e': 'warn-ink', '#fef3c7': 'warn-soft',
     '#dc2626': 'bad', '#b91c1c': 'bad-ink', '#fee2e2': 'bad-soft',
 }
-FS = [11, 12, 13, 15, 20, 28]
+FS = [11, 12, 13, 15, 20, 28, 44, 72]
 RADII = [(3.01, None), (5.01, 'xs'), (9.01, 'sm'), (13.01, 'md'), (18.01, 'lg'), (24.01, 'xl')]  # up to the bound -> token; <=3 px stays (hairline geometry)
 
 

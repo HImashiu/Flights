@@ -12,10 +12,9 @@ function ecFit(y){const c=$('#ecard');if(!c||c.classList.contains('hide')||inner
 if(typeof ResizeObserver==='function')addEventListener('DOMContentLoaded',()=>{const c=$('#ecard');if(c)new ResizeObserver(()=>ecFit()).observe(c)});addEventListener('resize',()=>ecFit());
 // the item comes into view on the map, above the itinerary when it is open
 // the room the map has beside the open card and above the itinerary: the widest gap left or right of the card
-function mapGap(){const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
-  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
+function mapGap(){const F=innerWidth>820?mapFree():null,r=MAP.el.getBoundingClientRect(),ec=$('#ecard'),L=F?F.x0:20,R=F?F.x1:r.width-20;
   let x0=L,x1=R;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;if(cl-L>R-cr)x1=cl-20;else x0=cr+20}
-  return {r,x0,x1,y0:40,y1:r.height-sh-30}}
+  return {r,x0,x1,y0:F?F.y0:40,y1:F?F.y1:r.height-30}}
 // an entry with no spot of its own (a train, a metro ride, a walk): the map shows the way it takes. A walk shows its landmarks, a train its two
 // stations, anything else the whole path of its day, so tapping a ride in the itinerary never leaves the map out at the city
 function showWay(i){let pts=[];if(i.kind==='walk'&&typeof walkKids==='function')pts=walkKids(i).filter(x=>x.lat!=null).map(x=>({lat:+x.lat,lon:+x.lon}));
@@ -27,16 +26,13 @@ function showWay(i){let pts=[];if(i.kind==='walk'&&typeof walkKids==='function')
 function showOnMap(i){if(UI.view!=='map'||!MAP.el||mapHidden())return;if(i.lat==null&&showWay(i))return;let ll=i.lat!=null?[i.lon,i.lat]:null;
   if(!ll&&(i.from||i.to)){const a=STA.get(i.to)||AP.get(i.to);if(a&&a.lat!=null)ll=[a.lon,a.lat]}
   if(!ll){const c=cityById(i.city);if(c&&c.lat!=null)ll=[c.lon,c.lat]}if(!ll)return;
-  const r=MAP.el.getBoundingClientRect(),it=$('#itin'),sh=it&&!it.classList.contains('hide')&&innerWidth>820?it.offsetHeight+16:0;
-  const [x,y]=scr(ll[0],ll[1]);const ecb=$('#ecard').getBoundingClientRect(),under=x+r.left>ecb.left-20&&x+r.left<ecb.right+20;const near=i.lat!=null?MAP.z>=11:MAP.z>=5;if(near&&!under&&x>60&&x<r.width-60&&y>40&&y<r.height-sh-30)return;
-  // the widest gap left of or right of the open card, between the tools and the side panel
-  const ec=$('#ecard'),side=$('#side'),L=80,R=side&&side.offsetWidth&&!side.classList.contains('hide')?side.getBoundingClientRect().left-r.left-16:r.width-20;
-  let tx=r.width/2;if(ec&&!ec.classList.contains('hide')){const b=ec.getBoundingClientRect(),cl=b.left-r.left,cr=b.right-r.left;tx=cl-L>R-cr?(L+cl)/2:(cr+R)/2}
-  const ty=(40+r.height-sh)/2;const z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
+  // already in view, in the widest gap beside the open card: the map stays
+  const G=mapGap(),r=G.r,[x,y]=scr(ll[0],ll[1]),near=i.lat!=null?MAP.z>=11:MAP.z>=5;if(near&&x>G.x0&&x<G.x1&&y>G.y0&&y<G.y1)return;
+  const tx=(G.x0+G.x1)/2,ty=(G.y0+G.y1)/2,z=clamp(Math.max(MAP.z,i.lat!=null?13.5:7),3,16),W=256*Math.pow(2,z),[wx,wy]=wxy(ll[0],ll[1]);camTo(z,wx-(tx-r.width/2)/W,wy-(ty-r.height/2)/W)}
 function renderEditor(){const i=T.items.find(x=>x.id===UI.edit);const c=$('#ecard');if(!i){c.classList.add('hide');UI.edit=null;return}const K=KIND[i.kind]||KIND.other;const d=dayOfItem(i);
   if(!UI.emode&&PVIEW.includes(i.kind)){c.innerHTML=placeView(i);c.classList.add('placecard');if(!PVC[i.id])pvGal(i);return}c.classList.remove('placecard');
   const statuses=i.grp?[]:['idea','chosen','booked','paid'];const e=eachCost(i);
-  c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.bg};color:${K.fg}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
+  c.innerHTML=`<div class="eh"><span class="mi" style="background:${K.v}">${ic(K.icon,16)}</span><input data-e="title" value="${esc(i.title)}" aria-label="Name"><button class="ib" data-act="eclose" aria-label="Close">${ic('x',16)}</button></div>
   ${i.local?`<div class="k" style="margin-top:-6px">${esc(i.local)}</div>`:''}
   <div class="stseg">${i.grp?altsOf(i.grp).map(a=>`<button class="${T.choice[i.grp]===a?'on':''}" data-act="choose" data-g="${i.grp}" data-a="${a}">Option ${a}${a===i.alt?' · this':''}</button>`).join('')+`<button data-act="ealt">+ Option</button>`:statuses.map(s=>`<button class="${i.status===s?'on':''}" data-act="est" data-s="${s}">${STATUS[s][0]}</button>`).join('')+`<button data-act="ealt" title="Make another option to compare">+ Option</button>`}</div>
   ${i.grp?`<div class="stseg">${['option','booked','paid'].map(s=>`<button class="${(i.status||'option')===s?'on':''}" data-act="est" data-s="${s}">${s==='option'?'Not booked':STATUS[s][0]}</button>`).join('')}</div>`:''}
@@ -83,7 +79,7 @@ function openModal(k){const was=!!UI.modal;UI.modal=k;$('#modal').classList.remo
 function closeModal(){const was=!!UI.modal;UI.modal=null;$('#modal').classList.add('hide');$('#modal').innerHTML='';if(was)modalFocus(false)}
 function renderModal(){const k=UI.modal;let h='';
   if(k==='people'){const n=nPeople(),te=T.people.map(p=>tripEach(p.id).total);
-    h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:var(--accent-soft);color:var(--accent-ink)">${ic('users',16)}</span><div><b style="font-size:var(--fs-15)">Who’s going</b></div><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
+    h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi">${ic('users',16)}</span><div><b style="font-size:var(--fs-15)">Who’s going</b></div><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
     <div class="memg">${T.people.map((p,k)=>`<div class="mem${p.id===ME?' me':''}">${av(p.id,40)}<div class="memt"><input data-pn="${p.id}" value="${esc(p.name)}" aria-label="Name"><small>${p.pending?'Not joined yet':fmtN(te[k])+' planned'}</small></div>${p.id===ME?'<span class="chip on">You</span>':`<button class="sec sm" data-act="beme" data-id="${p.id}">I’m ${esc(p.name)}</button>`}${n>1?`<button class="ib" data-act="prm" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ic('x',14)}</button>`:'<span></span>'}</div>`).join('')}</div>
     <button class="sec" data-act="padd2">${ic('plus',13,2.4)}Add a person</button>
     <div class="split s3"><div><small>Each, planned</small><b>${fmtN(tripEach().total)}</b></div><div><small>Budget each</small><b>${fmtN(T.budget)}</b></div><div><small>Together</small><b>${fmtN(T.budget*n)}</b></div></div>
@@ -97,9 +93,9 @@ function renderModal(){const k=UI.modal;let h='';
     <div class="ilink">${ic('list',14)}<span>The itinerary as a book to print</span><button class="sec sm" data-act="pdf">Save PDF</button></div>
     <div class="ilink">${ic('cal',14)}<span>Each planned stop, for your calendar</span><button class="sec sm" data-act="icsplan">Calendar file</button></div>
     <div class="hint">${ic('info',13)}<span>${typeof SYNC!=='undefined'&&SYNC.on?(SYNC.ok===false?'Live sync is on, but the server can’t be reached right now: your changes are kept on this phone and sent when it’s back.':'Live sync is on: everyone’s changes reach the others within about 15 seconds. The link and the file still work as a backup.'):'Live sync between phones is ready but switched off until the backend is set up (see BACKEND.md in the repository). Until then, share with the link or the file: opening it merges the changes, newest edit wins.'}</span></div>`}
-  else if(k==='install'){h=`<div style="display:flex;align-items:center;gap:var(--sp-3)"><span class="mi" style="background:var(--accent-soft);color:var(--accent-ink)">${ic('download',16)}</span><b style="font-size:var(--fs-15)">Install on this ${INST.ios?'iPhone':'phone'}</b><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
+  else if(k==='install'){h=`<div style="display:flex;align-items:center;gap:var(--sp-3)"><span class="mi">${ic('download',16)}</span><b style="font-size:var(--fs-15)">Install on this ${INST.ios?'iPhone':'phone'}</b><button class="ib" data-act="mclose" style="margin-left:auto" aria-label="Close">${ic('x',16)}</button></div>
     <ol class="isteps">${INST.ios?`<li>Tap Share <span class="iglyph">${ic('share',15,2.2)}</span> in Safari’s bar at the bottom, or beside the address in Chrome.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>`:`<li>Opened from another app? Tap <b>⋮</b> at the top and choose <b>Open in Chrome</b>.</li><li>In Chrome, tap <b>⋮</b> at the top right, then <b>Install app</b> or <b>Add to home screen</b>.</li>`}<li>Open Trip from its icon: full screen, and it works offline.</li></ol>`}
-  else if(k==='settings'){h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi" style="background:var(--bg-muted)">${ic('gear',16)}</span><b style="font-size:var(--fs-15)">Trip settings</b><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
+  else if(k==='settings'){h=`<div style="display:flex;align-items:center;gap:10px"><span class="mi">${ic('gear',16)}</span><b style="font-size:var(--fs-15)">Trip settings</b><button class="ib" data-act="mclose" style="margin-left:auto">${ic('x',16)}</button></div>
     <div class="tdrow">${tripDates()}</div><div class="frow">${fd('Budget each (COP)',`<input data-s="budget" value="${fmtN(T.budget)}">`)}${fd('A day, each',`<input data-s="dayBudget" value="${fmtN(T.dayBudget||450000)}">`)}</div>
     <div class="sl">Exchange rates · COP for 1 · ${FXL.at?'live '+new Date(FXL.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'saved'}</div><div class="frow">${Object.keys(T.rates).filter(c=>c!=='COP').map(c=>fd(`${c}${T.fxManual&&T.fxManual[c]&&FXL.rates[c]?`<button class="fxlive" data-act="fxlive" data-c="${c}" aria-label="Use the live ${c} rate">${ic('undo',11,2.4)} live</button>`:''}`,`<input data-rate="${c}" inputmode="decimal" value="${fmtRate(rate(c))}">`)).join('')}</div>
     <div class="sl">Typical stay a night, each</div><div class="frow fwrap">${Object.keys(T.stayRate).map(c=>fd(c,`<input data-srate="${c}" value="${fmtN(T.stayRate[c])}">`)).join('')}</div>
@@ -174,7 +170,7 @@ Object.assign(ACT,{pvf:t=>{UI.pv=t.dataset.k;renderPhotos()},
 
 // ---------- Today: the phone view on the day itself ----------
 function todayDay(){const now=new Date();const d=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-D0().getTime())/864e5)+1;return d>=1&&d<=tripDays()?{d,live:true}:{d:UI.day,live:false}}
-function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.bg};color:${K.fg}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
+function tdKb(k,s=32){const K=KIND[k]||KIND.other;return `<span class="kb" style="width:${s}px;height:${s}px;background:${K.v}">${ic(K.icon,Math.round(s*.47),2.1)}</span>`}
 function tdHop(a,b){if(!a||!b||!a.lat||!b.lat)return '';const k=km(a,b)*1.3;if(k<.15||k>90)return '';
   return k<2?`<div class="hop"><span>${ic('walk',11,2.3)} Walk · ${k.toFixed(1)} km · ${Math.round(k/4.5*60)} min</span></div>`
    :`<div class="hop"><span>${ic('taxi',11,2.3)} DiDi · ${Math.round(k)} km · ${carMinK(k)} min · ¥${Math.round(k*1.5+k/25*18+8)}–${Math.round(k*2.5+k/25*30+10)}</span></div>`}
@@ -199,33 +195,38 @@ function dayCal(its,next,nowMin){const tm=its.filter(i=>i.t),untimed=its.filter(
   const river=`<svg class="dcr" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join(' L')} L${pts2.map(p=>p.join(',')).join(' L')} Z"/></svg>`;
   const now=nowMin!=null&&nowMin>=h0&&nowMin<=h1?`<div class="dcn" style="top:${Y(nowMin)}px"></div>`:'';
   return `<div class="dcal"><div class="dcg0" style="height:${H}px">${g}<div class="dccol">${bl}${hop}</div>${now}</div>${untimed.length?`<div class="dcu">${untimed.map(i=>kc(i)).join('')}</div>`:''}</div>`}
-// ---------- a day's stops, the way travel apps lay them out: numbered pins, name, a line of detail, a photo; rides sit between ----------
-// the day as a timeline, after Tripsy and Wanderlog: time on the left, a coloured circle per kind on one line,
-// flights and trains as tickets, stays as a booking, everything else a plain row with its photo; walks and rides sit on the line between
+// ---------- a day's stops as a metro line: a station for each, with its number on the map, and between two of them the ride itself ----------
+// The line takes the colours of the metro lines you ride, dots for a walk, a plain grey line for a car. Flights and trains are tickets, a hotel is a
+// black station, everything else a plain row with its photo. The rail is drawn in pieces: what comes in, the station, what goes out.
 function stopList(its){const sk=i=>(toMin(i.t)??9999)+(i.dayShift||0)*1440-(isWalkHead(i)?.5:0);let main=its.filter(i=>!i.grp||isChosen(i));
-  const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;if(d0&&typeof hmEntries==='function'){const ex=hmEntries(d0,main);main=main.map(i=>ex.back.get(i.id)||i).concat(ex.add)}main.sort((a,b)=>sk(a)-sk(b));const NUM=d0?dayNums(d0):new Map();let h=(d0?dayTools(d0):'')+'<div class="tl">',prev=null,ride=null;
-  const hop=(icn,txt,link)=>`<div class="tlx"><i></i><span class="tlxp">${ic(icn,13,2.3)}${txt}</span>${link||''}</div>`;
-  for(const i of main){if(i.kind==='ride'){ride=i;continue}
-    if(prev){if(ride)h+=hop('taxi',`${esc(ride.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(ride)?' · '+fmtN(eachCost(ride)):''}`,'');
-      else{const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90){
-        // walk, metro or DiDi: the one chosen for this stop, else the suggestion. A tap on the hop opens the three ways (and the metro ride
-        // as tickets, station to station); picking one changes it for everyone
-        const H=hopPlan(a,{...b,go:i.go,city:i.city},cityById(i.city)||cityById(prev.city)),tm={walk:'walking',metro:'transit',didi:'driving'}[H.mode];
-        const open=!mv(i)&&!mv(prev)&&(UI.hopAll?H.km>=1.2:UI.hopx===i.id),pe=toMin(prev.t),dep=pe!=null?pe+(prev.dur||0):null;
-        h+=`<div class="tlx"><i></i>${mv(i)||mv(prev)?`<span class="tlxp">${ic(hopIcon(H.mode),13,2.3)}${esc(hopTxt(H))}</span>`:`<button class="tlxp" data-act="hopx" data-id="${i.id}" aria-expanded="${open}">${ic(hopIcon(H.mode),15,2.1)}<span>${(t=>{const [a,...b]=hopTxt(H).split(' · ');return esc(a)+(b.length?`<small>${esc(b.join(' · '))}</small>`:'')})()}</span>${ic(open?'up':'down',12,2.4)}</button>`}${i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${tm}" target="_blank" rel="noopener" aria-label="Directions to ${esc(i.title)}" title="Directions">${ic('nav',16,2)}</a>`:''}</div>`;
-        if(open)h+=`<div class="tlx tlhop"><i></i><div>${hopWays(i,H)}${H.mode==='metro'?hopTickets(H,dep):''}</div></div>`}}}}
-    ride=null;const K=i.home||i.syn?KIND.stay:KIND[i.kind]||KIND.other;const th=i.home||i.syn?'':i.photos&&i.photos[0]||(!mv(i)&&i.kind!=='stay'?THUMB[wkT(i.title)]:'');const ec=eachCost(i);
-    const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null;let body;
+  const mv=i=>i.kind==='train'||i.kind==='flight',d0=main.length?dayOfItem(main[0]):null;if(d0&&typeof hmEntries==='function'){const ex=hmEntries(d0,main);main=main.map(i=>ex.back.get(i.id)||i).concat(ex.add)}main.sort((a,b)=>sk(a)-sk(b));const NUM=d0?dayNums(d0):new Map();
+  // the stops, each with how you get to it: a saved ride, else the way hopPlan suggests (or the one chosen for this stop)
+  const L=[];let ride=null;for(const i of main){if(i.kind==='ride'){ride=i;continue}const prev=L.length?L[L.length-1].i:null;let H=null,near=false;
+    if(prev&&!ride){const a=mv(prev)?tdEnd(prev,1):prev,b=mv(i)?tdEnd(i):i;if(a&&b&&a.lat&&b.lat){const d=km(a,b)*1.3;if(d>.15&&d<90)H=hopPlan(a,{...b,go:i.go,city:i.city},cityById(i.city)||cityById(prev.city));else near=d<=.15}}
+    L.push({i,prev,ride,H,S:!prev?[]:ride?[{m:'car'}]:H?hopSegs(H):[{m:near?'walk':'skip'}]});ride=null}
+  const rtxt=r=>`${esc(r.title.replace(/^DiDi\s*/,'DiDi · '))}${eachCost(r)?' · '+fmtN(eachCost(r)):''}`,row=(S,body,cls='')=>`<div class="tlx${cls}"><span class="tlr">${S.map(x=>segTag(x)).join('')}</span>${body}</div>`;
+  let h=(d0?dayTools(d0):'')+'<div class="tl">';
+  L.forEach(({i,prev,ride,H,S},k)=>{
+    if(ride)h+=row(S,`<span class="tlxp">${ic('taxi',15,2.1)}<span>${rtxt(ride)}</span></span>`);
+    // a tap on the way opens the three ways (and the metro ride as tickets, station to station); picking one changes it for everyone
+    else if(H){const tm={walk:'walking',metro:'transit',didi:'driving'}[H.mode],pick=!mv(i)&&!mv(prev),open=pick&&(UI.hopAll?H.km>=1.2:UI.hopx===i.id),pe=toMin(prev.t),dep=pe!=null?pe+(prev.dur||0):null,mt=H.mode==='metro'&&H.R,[a,...b]=hopTxt(H).split(' · ');
+      const inn=`${mt?S.map(x=>lineBadge(x.L)).join(''):ic(hopIcon(H.mode),15,2.1)}<span>${esc(a)}${b.length?`<small>${esc(b.join(' · '))}</small>`:''}</span>`;
+      h+=row(S,`${pick?`<button class="tlxp" data-act="hopx" data-id="${i.id}" aria-expanded="${open}">${inn}${ic(open?'up':'down',12,2.4)}</button>`:`<span class="tlxp">${inn}</span>`}${i.lat?`<a class="stdir" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=${tm}" target="_blank" rel="noopener" aria-label="Directions to ${esc(i.title)}" title="Directions">${ic('nav',16,2)}</a>`:''}`);
+      if(open)h+=row([S[S.length-1]],`<div>${hopWays(i,H)}${mt?hopTickets(H,dep):''}</div>`,' tlhop')}
+    const nx=L[k+1],out=nx?nx.S[0]:ride0(k)?{m:'car'}:null,hm=i.home||i.syn||i.kind==='stay',K=hm?KIND.stay:KIND[i.kind]||KIND.other,th=hm&&!i.kind?'':i.photos&&i.photos[0]||(!mv(i)&&!hm?THUMB[wkT(i.title)]:''),ec=eachCost(i);
+    const s0=toMin(i.t),e0=s0!=null&&i.dur?s0+i.dur:null,nk=NUM.get(i.id),pic=(src,ico=K)=>`<span class="tlph${src?'':' no'}"${src?` style="background-image:url('${esc(src)}')"`:''}><i style="--k:${ico.v}">${ic(ico.icon,src?13:20,2.1)}</i></span>`;let body;
     if(mv(i)){const A=tdEnd(i),B=tdEnd(i,1),fl=i.kind==='flight';
       body=`<div class="tklist" style="--tk:${fl?'var(--link)':'var(--accent)'}">${tkCard({on:true,attrs:'',fromName:A?(fl?A.city:A.name):'',fromCode:i.from||'',fromTime:i.t,toName:B?(fl?B.city:B.name):'',toCode:i.to||'',toTime:(()=>{if(e0==null)return '';let e=e0;if(fl){const za=fTz(i.from,dayOfItem(i)||1),zb=fTz(i.to,dayOfItem(i)||1);if(za!=null&&zb!=null)e=e0-za+zb}const dp=Math.floor(e/1440);return toHHMM(((e%1440)+1440)%1440)+(dp>0?`<sup>+${dp}</sup>`:'')})(),midTop:esc(i.stops&&i.stops.length?flightStopsTxt(i):fl?(i.sub||'').split(' · ')[0]:/^[A-Z]\w*\d|^(Nozomi|Hikari|Kodama)/.test(i.sub||'')?(i.sub||'').split(' · ').slice(0,2).join(' · '):'Pick a train'),icon:fl?'plane':'train',dur:i.dur?durTxt(i.dur):'',status:esc((i.stops&&i.stops.length?i.sub:fl?(i.sub||'').split(' · ').slice(1,2).join(''):(i.sub||'').split(' · ').slice(/^[A-Z]\w*\d|^(Nozomi|Hikari|Kodama)/.test(i.sub||'')?2:0,3).join(' · '))||(fl?'Flight':'Train')),price:ec?fmtN(ec):'—'})}${i.stops&&i.stops.length?`<div class="tkstops">${i.stops.map(x=>{const l=stopLay(x);return `<span>${ic('clock',11,2.4)} ${esc(apCity(x.ap))}${l!=null?' · '+durTxt(l)+' layover':''}</span>`}).join('')}</div>`:''}</div>`}
     // a hotel reads like any stop: its name, what happens there, its photo
     else if(i.syn||i.kind==='stay'){const S=i.syn?i.stay:i,nm=S?stayShort(S):String(i.title).split(' · ★')[0].split(' | ')[0],sp=S&&S.photos&&S.photos[0],cc=cityById(i.city),d0=dayOfItem(i),nn=!i.syn&&cc?hotelNights(cc):0;
       const l=i.syn?hmSub(i):'Check in · '+nn+' night'+(nn===1?'':'s')+(d0&&nn?', out '+fmtDay(d0+nn,{weekday:'short',day:'numeric'}):'');
-      body=`<div class="tlpl tlhm${S?'':' none'}"${S?'':` data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`}><div><b class="tln">${esc(nm)}</b><div class="tlm"><span>${l}</span>${!i.syn&&ec?`<span class="pr">${fmtN(ec)} each</span>`:''}</div></div>${sp?`<span class="tlph" style="background-image:url('${esc(sp)}')"></span>`:''}</div>`}
-    else{const nk=NUM.get(i.id),num=nk?`<i class="dpn" title="Its number on the map">${nk}</i>`:'',desc=[i.local,i.sub].filter(Boolean).join(' · '),tg=(i.fixed?'<em class="tag fx">Fixed time</em>':'')+(i.view?'<em class="tag vw">From outside</em>':'')+(isWalkHead(i)?'<em class="tag wk">Walk · '+walkKids(i).length+' stop'+(walkKids(i).length===1?'':'s')+'</em>':'');
-      body=`<div class="tlpl"><div>${th?'':num}<b class="tln">${esc(i.title)}</b>${tg?`<div>${tg}</div>`:''}${desc?`<p>${esc(desc)}</p>`:''}<div class="tlm">${e0!=null?`<span>until ${toHHMM(e0%1440)}</span>`:''}${ec?`<span class="pr">${fmtN(ec)} each</span>`:ec===0?'<span>free</span>':`<span class="np">no price yet</span>`}</div></div>${th?`<span class="tlph" style="background-image:url('${esc(th)}')">${num}</span>`:''}</div>`}
-    h+=`<div class="tli${i.done?' done':''}${mv(i)?' mv':''}${i.syn?' hm':''}${i.walk?' tlwk':''}"${i.syn?(i.stay?` data-item="${i.stay.id}"`:''):` data-item="${i.id}"`}><div class="tlt"><b>${i.syn?(i.hm==='a'?'~':'~')+i.t:i.t||'—'}</b>${i.syn?`<small>${i.hm==='a'?(i.co?'check out':'leave'):i.hm==='drop'?'leave bags':i.hm==='pick'?'pick up bags':'back'}</small>`:i.dur&&!mv(i)&&i.kind!=='stay'?`<small>${durTxt(i.dur)}</small>`:''}</div><span class="tlc" style="--k:${K.fg}">${ic(K.icon,15,2.2)}</span><div class="tlb">${body}</div></div>`;prev=i}
-  if(ride&&prev)h+=hop('taxi',esc(ride.title)+(eachCost(ride)?' · '+fmtN(eachCost(ride)):''));
+      body=`<div class="tlpl tlhm${S?'':' none'}"${S?'':` data-act="panel" data-p="stay" data-arg="${esc(i.cid)}"`}><div><b class="tln">${esc(nm)}</b><div class="tlm"><span>${l}</span>${!i.syn&&ec?`<span class="pr">${fmtN(ec)} each</span>`:''}</div></div>${sp&&!i.syn?pic(sp):''}</div>`}
+    else{const desc=[i.local,i.sub].filter(Boolean).join(' · '),tg=(i.fixed?'<em class="tag fx">Fixed time</em>':'')+(i.view?'<em class="tag vw">From outside</em>':'')+(isWalkHead(i)?'<em class="tag wk">Walk · '+walkKids(i).length+' stop'+(walkKids(i).length===1?'':'s')+'</em>':'');
+      body=`<div class="tlpl"><div><b class="tln">${esc(i.title)}</b>${tg?`<div>${tg}</div>`:''}${desc?`<p>${esc(desc)}</p>`:''}<div class="tlm">${e0!=null?`<span>until ${toHHMM(e0%1440)}</span>`:''}${ec?`<span class="pr">${fmtN(ec)} each</span>`:ec===0?'<span>free</span>':`<span class="np">no price yet</span>`}</div></div>${pic(th)}</div>`}
+    // the station: a number where the stop has one on the map, else its kind
+    h+=`<div class="tli${i.done?' done':''}${mv(i)?' mv':''}${i.syn?' hm':''}${i.walk?' tlwk':''}"${i.syn?(i.stay?` data-item="${i.stay.id}"`:''):` data-item="${i.id}"`}><div class="tlt"><b>${i.syn?'~'+i.t:i.t||'—'}</b>${i.syn?`<small>${i.hm==='a'?(i.co?'check out':'leave'):i.hm==='drop'?'leave bags':i.hm==='pick'?'pick up bags':'back'}</small>`:i.dur&&!mv(i)&&i.kind!=='stay'?`<small>${durTxt(i.dur)}</small>`:''}</div>${segTag(S[S.length-1],' a')}${segTag(out,' z')}<span class="tlc${mv(i)?' go':hm?' ho':''}"${mv(i)?` style="--k:${K.v}"`:''}${nk?' title="Its number on the map"':''}>${nk||ic(K.icon,hm||mv(i)?14:13,2.3)}</span><div class="tlb">${body}</div></div>`});
+  function ride0(k){return k===L.length-1&&ride}
+  if(ride&&L.length)h+=row([{m:'car'}],`<span class="tlxp">${ic('taxi',15,2.1)}<span>${rtxt(ride)}</span></span>`);
   loadThumbs(main.filter(i=>!mv(i)&&i.kind!=='stay'&&!(i.photos&&i.photos[0])).map(i=>wkT(i.title)));
   return h+'</div>'}
 // days to pick from: weekday, date, the city in its colour; the chosen one filled in that colour
@@ -261,11 +262,10 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(innerWidth<=820&&
   const dt=new Date(D0().getTime()+(d-1)*864e5);
   const pills=datePills(d,'tdday');
   const nx=next&&next.lat?next:null;
-  el.innerHTML=`${pills}<div class="dhd"><h2>${fmtDay(d)}</h2><div class="dsub">${esc(dayLabel(d))}</div>
-    <div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div></div>
+  el.innerHTML=`${dayHero(d)}<div class="dcard">${pills}<div class="dlinks">${nx?`<a href="${gm(nx)}" target="_blank" rel="noopener">${ic('nav',13,2.2)} Directions to ${esc(nx.title)}</a>`:''}<button data-act="tdfocus">${ic('plus',13,2.4)} Add a stop</button></div>
   ${its.length?stopList(its)+dayExtras(d):dayExtras(d)+dayStart(d)}
   <div class="dspent"><div><span>Spent today</span><b>${fmtN(spent)}</b><em>of ${fmtN(bud)} each</em></div><div class="bar"><i style="width:${Math.min(100,spent/bud*100)}%;${spent>bud?'background:var(--bad)':''}"></i></div></div>
-  <label class="dadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}: “Lunch 80 CNY 13:00”"></label>`;
+  <label class="dadd">${ic('plus',15,2.4)}<input id="tdadd" placeholder="Add to Day ${d}: “Lunch 80 CNY 13:00”"></label></div>`;
   centerPill(el)}
 ACT.tdfocus=(t,e)=>{const i=$('#tdadd');if(i)i.focus()};
 ACT.tdday=t=>{UI.day=+t.dataset.d;renderToday()};
@@ -276,15 +276,15 @@ ACT.today=()=>{UI.todayDesk=!UI.todayDesk;render()};
 function mobileTab(){if(innerWidth>820)return;const t=UI.tab;if(t==='plan'&&!UI._mplan){UI._mplan=1;UI.scope='day';UI.mins=true}UI.open=t==='plan';UI.sheet=t==='sheet';if(t==='talk'){UI.panel='talk';UI.form={}}else if(t!=='map')UI.panel=null;if(t==='map'){UI.view='map'}if(t==='explore'){UI.view='map';UI.ex=1;UI.xo=null;UI.cityView=null}else UI.ex=0;render();if(t==='map')setTimeout(fitTrip,30);if(t==='explore')setTimeout(exFit,60)}
 
 // ---------- static parts of the page: buttons, the add menu, phone tabs ----------
-const MENU=[['flight','plane','#DBEAFE','#1E40AF','Flight','Search, compare, add stops'],['train','train','#FFEDD5','#C2410C','Train','China, Japan and Europe fares'],
-  ['stay','bed','#EDE9FE','#6D28D9','Stay','Propose places, vote, choose'],['place','sight','#DCFCE7','#15803D','Place','Find sights nearby, with photos'],
+const MENU=[['flight','plane',KIND.flight.v,'Flight','Search, compare, add stops'],['train','train',KIND.train.v,'Train','China, Japan and Europe fares'],
+  ['stay','bed',KIND.stay.v,'Stay','Propose places, vote, choose'],['place','sight',KIND.place.v,'Place','Find sights nearby, with photos'],
   // two even rows of four; "Say it" is the mic in the text field, and "What's this?" is a choice after picking one photo
-  ['photo','cam','#FDF2F8','#BE185D','Photos','Pin them, or ask what is in one'],['dayplan','cal','#FEF3C7','#92400E','Day plan','Plan a day now, pick the date later'],['todo','check','#CCFBF1','#0F766E','To-do','Things to book or prepare'],
-  ['routeplan','route','#EFF6FF','#1D4ED8','Route plan','Cities and nights now, the dates later']];
+  ['photo','cam',KIND.photo.v,'Photos','Pin them, or ask what is in one'],['dayplan','cal',KIND.idea.v,'Day plan','Plan a day now, pick the date later'],['todo','check',KIND.walk.v,'To-do','Things to book or prepare'],
+  ['routeplan','route',KIND.flight.v,'Route plan','Cities and nights now, the dates later']];
 function shellInit(){$('#hSet').innerHTML=ic('gear',16,2);$('#bShare').innerHTML=ic('share',14)+'<span>Share</span>';
   $('#bAdd').innerHTML=ic('plus',22,2.4);$('#bLay').innerHTML=ic('layers',20,2);$('#bSheet').innerHTML=ic('sheet',14)+'<span>Trip sheet</span>';$('#bMic').innerHTML=ic('mic',14,2.2);
-  $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,bg,fg,t,s])=>`<button class="mrow" data-act="${p==='inbox'?'openinbox':p==='dayplan'?'menuplan':p==='routeplan'?'menurp':'panel'}" data-p="${p}"><span class="mi" style="background:${bg};color:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
-  $('#mtabs').innerHTML=[['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}">${ic(i,20)}${t}</button>`).join('')}
+  $('#mrows').innerHTML='<div class="mlbl">Or add with details</div>'+MENU.map(([p,i,fg,t,s])=>`<button class="mrow" data-act="${p==='inbox'?'openinbox':p==='dayplan'?'menuplan':p==='routeplan'?'menurp':'panel'}" data-p="${p}"><span class="mi" style="background:${fg}">${ic(i,16)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('');
+  $('#mtabs').innerHTML=[['map','pin','Map'],['explore','globe','Explore'],['plan','cal','Plan'],['sheet','sheet','Sheet'],['talk','chat','Talk']].map(([k,i,t])=>`<button data-tab="${k}" aria-label="${t}">${ic(i,20)}<span>${t}</span></button>`).join('')}
 
 // ---------- a place opens as itself: photos, what it is, what to do, when; editing is one tap away ----------
 const PVIEW=['place','food','walk','stay','idea','shop','night'];

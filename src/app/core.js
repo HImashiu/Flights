@@ -26,22 +26,28 @@ const CITY_STA={Beijing:'BJS',Shanghai:'SHH',Chengdu:'CDE',Chongqing:'CQN',Guang
 const CITY_AP={Beijing:'PEK',Shanghai:'PVG',Chengdu:'TFU',Chongqing:'CKG',Guangzhou:'CAN',Shenzhen:'SZX',Tokyo:'NRT','Osaka · Kyoto':'KIX',Osaka:'KIX',Kyoto:'KIX',Bogotá:'BOG',Madrid:'MAD',Xian:'XIY',"Xi'an":'XIY',Guilin:'KWL',Hangzhou:'HGH',Fukuoka:'FUK',Sapporo:'CTS',Seoul:'ICN','Hong Kong':'HKG'};
 // Quick-pick cities with coordinates, so adding a city needs no lookup.
 const KNOWN_CITIES=[['Beijing','China',39.9042,116.4074],['Shanghai','China',31.2304,121.4737],['Chengdu','China',30.5728,104.0665],['Chongqing','China',29.563,106.5516],['Guangzhou','China',23.1291,113.2644],['Shenzhen','China',22.5431,114.0579],["Xi'an",'China',34.3416,108.9398],['Hangzhou','China',30.2741,120.1551],['Guilin','China',25.2736,110.29],['Zhangjiajie','China',29.117,110.479],['Hong Kong','China',22.3193,114.1694],['Osaka · Kyoto','Japan',34.6937,135.5023],['Tokyo','Japan',35.6895,139.6917],['Kyoto','Japan',35.0116,135.7681],['Osaka','Japan',34.6937,135.5023],['Hiroshima','Japan',34.3853,132.4553],['Fukuoka','Japan',33.5904,130.4017],['Nagoya','Japan',35.1815,136.9066],['Sapporo','Japan',43.0618,141.3545],['Seoul','South Korea',37.5665,126.978]];
+// what a city is called where it is (a name of two cities keeps one word for each), with the language it is written in, for the font and screen readers
+const NAT={ja:{Tokyo:'東京',Osaka:'大阪',Kyoto:'京都',Nara:'奈良',Kobe:'神戸',Himeji:'姫路',Hiroshima:'広島',Nagoya:'名古屋',Yokohama:'横浜',Kamakura:'鎌倉',Hakone:'箱根',Nikko:'日光',Kanazawa:'金沢',Takayama:'高山',Fukuoka:'福岡',Sapporo:'札幌',Okinawa:'沖縄',Sendai:'仙台',Nagasaki:'長崎'},
+  zh:{Beijing:'北京',Shanghai:'上海',Suzhou:'苏州',Hangzhou:'杭州',Chongqing:'重庆',Chengdu:'成都','Hong Kong':'香港',Macau:'澳门',Shenzhen:'深圳',Guangzhou:'广州',"Xi'an":'西安',Xian:'西安',Zhangjiajie:'张家界',Guilin:'桂林',Yangshuo:'阳朔',Huangshan:'黄山',Lijiang:'丽江',Pingyao:'平遥',Luoyang:'洛阳',Dunhuang:'敦煌',Nanjing:'南京',Wuhan:'武汉',Changsha:'长沙',Xiamen:'厦门',Kunming:'昆明',Dali:'大理',Qingdao:'青岛',Harbin:'哈尔滨',Tianjin:'天津',Datong:'大同',Zhuhai:'珠海',Sanya:'三亚',Lhasa:'拉萨',Guiyang:'贵阳','Shangri-La':'香格里拉',Zhengzhou:'郑州',Jiuzhaigou:'九寨沟',Fenghuang:'凤凰',Leshan:'乐山'}};
+const NATC=new Map();
+function cityNat(c){const n=c&&!c.travel&&!c.open?String(c.name||''):'';if(!n)return null;if(NATC.has(n))return NATC.get(n);let r=null;
+  for(const l of ['ja','zh']){const t=n.split(' · ').map(x=>NAT[l][x.trim()]).filter(Boolean);if(t.length){r={t,l};break}}NATC.set(n,r);return r}
 const CCOL=['#0891B2','#E8590C','#16A34A','#CA8A04','#4F46E5','#BE123C','#DB2777','#7C3AED','#0D9488','#9333EA','#B45309'];
 
 // ---------- kinds ----------
 const KIND={
- flight:{n:'Flight',icon:'plane',bg:'#DBEAFE',fg:'#1E40AF',cat:'Flights'},
- train:{n:'Train',icon:'train',bg:'#FFEDD5',fg:'#C2410C',cat:'Trains'},
- ride:{n:'Ride',icon:'taxi',bg:'#FEF3C7',fg:'#92400E',cat:'Rides'},
- stay:{n:'Stay',icon:'bed',bg:'#EDE9FE',fg:'#6D28D9',cat:'Stays'},
- food:{n:'Food',icon:'food',bg:'#FCE7F3',fg:'#BE185D',cat:'Food'},
- place:{n:'Place',icon:'sight',bg:'#DCFCE7',fg:'#15803D',cat:'Sights'},
- walk:{n:'Walk',icon:'walk',bg:'#DCFCE7',fg:'#15803D',cat:'Sights'},
- shop:{n:'Shopping',icon:'bag',bg:'#FDF2F8',fg:'#BE185D',cat:'Sights'},
- photo:{n:'Photo',icon:'cam',bg:'#FDF2F8',fg:'#BE185D',cat:'Photos'},
- idea:{n:'Idea',icon:'idea',bg:'#FEF9C3',fg:'#854D0E',cat:'Ideas'},
- note:{n:'Note',icon:'note',bg:'#F3F4F6',fg:'#374151',cat:'Ideas'},
- other:{n:'Other',icon:'wallet',bg:'#F3F4F6',fg:'#374151',cat:'Ideas'}};
+ flight:{n:'Flight',icon:'plane',bg:'#DBEAFE',fg:'#1E40AF',v:'#2563EB',cat:'Flights'},
+ train:{n:'Train',icon:'train',bg:'#FFEDD5',fg:'#C2410C',v:'#E8590C',cat:'Trains'},
+ ride:{n:'Ride',icon:'taxi',bg:'#FEF3C7',fg:'#92400E',v:'#D97706',cat:'Rides'},
+ stay:{n:'Stay',icon:'bed',bg:'#EDE9FE',fg:'#6D28D9',v:'#7C3AED',cat:'Stays'},
+ food:{n:'Food',icon:'food',bg:'#FCE7F3',fg:'#BE185D',v:'#DB2777',cat:'Food'},
+ place:{n:'Place',icon:'sight',bg:'#DCFCE7',fg:'#15803D',v:'#16A34A',cat:'Sights'},
+ walk:{n:'Walk',icon:'walk',bg:'#DCFCE7',fg:'#15803D',v:'#0D9488',cat:'Sights'},
+ shop:{n:'Shopping',icon:'bag',bg:'#FDF2F8',fg:'#BE185D',v:'#C026D3',cat:'Sights'},
+ photo:{n:'Photo',icon:'cam',bg:'#FDF2F8',fg:'#BE185D',v:'#DB2777',cat:'Photos'},
+ idea:{n:'Idea',icon:'idea',bg:'#FEF9C3',fg:'#854D0E',v:'#A16207',cat:'Ideas'},
+ note:{n:'Note',icon:'note',bg:'#F3F4F6',fg:'#374151',v:'#6C6863',cat:'Ideas'},
+ other:{n:'Other',icon:'wallet',bg:'#F3F4F6',fg:'#374151',v:'#6C6863',cat:'Ideas'}};
 const STATUS={idea:['Idea','#F3F4F6','#4b5563'],option:['Option','#FFF7ED','#C2410C'],chosen:['Chosen','#ECFDF5','#047857'],booked:['Booked','#DBEAFE','#1E40AF'],paid:['Paid','#111827','#fff']};
 const PCOL=[['#FFEDD5','#9A3412'],['#DBEAFE','#1E40AF'],['#DCFCE7','#166534'],['#F3E8FF','#6B21A8'],['#FCE7F3','#9D174D'],['#E0F2FE','#075985']];
 

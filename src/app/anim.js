@@ -2,7 +2,7 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 // a highlight under the chosen tab / day / segment, which slides to the new one instead of jumping
 const IND=new Map();
-const IND_GROUPS=['.mtabs','.segs','.dchips','.tdstrip'];
+const IND_GROUPS=['.segs','.tdstrip'];
 function slideInds(){IND_GROUPS.forEach(g=>document.querySelectorAll(g).forEach((box,n)=>{
   const el=[...box.children].find(c=>c.classList.contains('on')&&!c.classList.contains('ind'));let ind=[...box.children].find(c=>c.classList.contains('ind'));
   if(!el||!el.offsetWidth){if(ind)ind.style.opacity=0;return}

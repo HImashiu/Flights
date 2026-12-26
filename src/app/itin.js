@@ -43,8 +43,8 @@ function wbox(i,y,opts={}){const K=KIND[i.kind]||KIND.other;const m=toMin(i.t);c
   const zf=i.kind==='flight'&&fTz(i.from,dayOfItem(i)||1)!=null&&fTz(i.from,dayOfItem(i)||1)!==fTz(i.to,dayOfItem(i)||1);const out=wOut(i,w),short=!out&&w<56;const cls=['wb',pre?'pre':'',m+(i.dur||60)>H1?'cont':'',chosen?'':'ghost',UI.sel===i.id||mselOn(i.id)?'sel':'',short?'ic1':'',out?'icw':'',i.status==='idea'&&!i.grp?'idea':''].join(' ');
   const end=m+(i.dur||60);const za0=fTz(i.from,1),tk=(i.stops||[]).map(x=>{const zs=fTz(x.ap,1),a=toMin(x.arr);return a==null||za0==null||zs==null||m==null?null:tX(m+(x.dArr||0)*1440+a-zs-(m-za0))-tX(m)}).filter(px=>px!=null&&px>w-80&&px<w-4);
   const cont=end>H1?`<i class="wcont"${tk.length?` style="margin-right:${Math.round(w-Math.min(...tk)+2)}px"`:''}>${ar?`${i.kind==='flight'?'lands':'arrives'} ${fmtDay(dayOfItem(i)+ar.dp,{weekday:'short'})} ${ar.t}${zf?' '+esc(apCity(i.to))+' time':''}`:'next day'}</i>`:'';
-  const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':`color-mix(in srgb,${K.fg} 72%,var(--ink))`;
-  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(wNm(i))}${isMove(i)&&i.dur?` <small style="opacity:.8;font-weight:500">${zf?i.t+' '+esc(apCity(i.from))+' time · ':pre?i.t+' · ':''}${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr),dd=toMin(x.dep);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za),lay=dd!=null?((dd-a)%1440+1440)%1440:0;const px=tX(m+off)-tX(m),pw=Math.max(5,tX(m+off+lay)-tX(m+off));return px>28&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px;width:${Math.min(pw,w-4-px).toFixed(1)}px" title="${esc(apCity(x.ap))}${lay?' · '+durTxt(lay)+' between flights':''}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>${out?(()=>{const r=Math.min(opts.room??240,LB()+ixW()-x-w)-9,l=(opts.left??0)-9,lt=r<72&&l>r;return `<span class="wbn${lt?' lt':''}" data-item="${i.id}" data-hov="${i.id}" style="${lt?`right:calc(100% - ${x-5}px);max-width:${Math.min(l,240)}px`:`left:${x+w+5}px;max-width:${Math.max(30,Math.min(r,240))}px`};top:${y}px">${esc(wNm(i))}</span>`})():''}`}
+  const bg=i.kind==='train'&&chosen?'#E8590C':K.bg,fg=i.kind==='train'&&chosen?'#fff':`color-mix(in srgb,${K.fg} 72%,var(--ink))`,kv=i.kind==='train'&&chosen?'--kv:#fff;--kg:#E8590C':'--kv:'+K.v;
+  return `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;background:${bg};color:${fg};${kv};${i.status==='idea'&&!i.grp?'opacity:.85':''}" data-item="${i.id}" data-hov="${i.id}" data-drag="item" title="${esc(i.title)}${i.t?' · '+i.t:''}">${ic(K.icon,12,2.2)}<span>${esc(wNm(i))}${isMove(i)&&i.dur?` <small style="opacity:.8;font-weight:500">${zf?i.t+' '+esc(apCity(i.from))+' time · ':pre?i.t+' · ':''}${durTxt(i.dur)}</small>`:''}</span>${cont}${(i.stops||[]).map(x=>{const za=fTz(i.from,1),zs=fTz(x.ap,1),a=toMin(x.arr),dd=toMin(x.dep);if(a==null||za==null||zs==null||m==null)return '';const off=(x.dArr||0)*1440+a-zs-(m-za),lay=dd!=null?((dd-a)%1440+1440)%1440:0;const px=tX(m+off)-tX(m),pw=Math.max(5,tX(m+off+lay)-tX(m+off));return px>28&&px<w-4?`<i class="wstop" style="left:${px.toFixed(1)}px;width:${Math.min(pw,w-4-px).toFixed(1)}px" title="${esc(apCity(x.ap))}${lay?' · '+durTxt(lay)+' between flights':''}"></i>`:''}).join('')}<i class="rz" data-drag="rz"></i></div>${out?(()=>{const r=Math.min(opts.room??240,LB()+ixW()-x-w)-9,l=(opts.left??0)-9,lt=r<72&&l>r;return `<span class="wbn${lt?' lt':''}" data-item="${i.id}" data-hov="${i.id}" style="${lt?`right:calc(100% - ${x-5}px);max-width:${Math.min(l,240)}px`:`left:${x+w+5}px;max-width:${Math.max(30,Math.min(r,240))}px`};top:${y}px">${esc(wNm(i))}</span>`})():''}`}
 function lanesFor(list,init=[]){const L=init.slice();const out=new Map();list.sort((a,b)=>toMin(a.t)-toMin(b.t));for(const i of list){const s=toMin(i.t),w0=(i.dur||60)/(H1-H0)*ixW(),wd=wTake(i,PH()&&w0<56?26:Math.max(26,w0)),e=s+Math.floor((wd-2)/ixW()*(H1-H0));let k=0;while(L[k]!=null&&L[k]>s)k++;L[k]=e;out.set(i.id,k)}return {lanes:Math.max(L.length,1),at:out}}
 // a soft grey path along the day: thin between things, swelling smoothly around each one
 function laneRiver(bx,cy){const x0=LB(),x1=LB()+ixW(),S=3,n=Math.ceil((x1-x0)/S)+1,base=2.5,pad=5,reach=16;
@@ -69,7 +69,7 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   air.forEach((A,k)=>{const {i,end,last}=A;const t=y+k*PITCH(),K=KIND[i.kind]||KIND.other,x=LB(),w=Math.max(tX(end)-x,26),bg=i.kind==='train'?'#E8590C':K.bg,fg=i.kind==='train'?'#fff':K.fg;bx.push([x,x+w,t,t+BH()+2]);
     const d0=dayOfItem(i)||1,za=i.kind==='flight'?fTz(i.from,d0):null,zb=i.kind==='flight'?fTz(i.to,d0):null,dz=za!=null&&zb!=null?zb-za:0,zn=dz?' '+esc(apCity(i.to))+' time':'',lt=toHHMM(end%1440),out=lout(A);
     const note=last?`lands ${lt}${zn}`:dz?`in the air · clocks go ${durTxt(Math.abs(dz))} ${dz>0?'ahead':'back'}`:'in the air';
-    h+=`<div class="wb air" style="left:${x}px;top:${t}px;width:${w}px;background:${bg};color:${fg}" data-item="${i.id}" data-hov="${i.id}" title="${esc(i.title)} · ${note}">${ic(K.icon,12,2.2)}${out?'':`<span>${esc(i.title)} <small style="opacity:.8;font-weight:500">${note}</small></span>`}</div>`;
+    h+=`<div class="wb air" style="left:${x}px;top:${t}px;width:${w}px;background:${bg};color:${fg};--kv:${i.kind==='train'?'#fff;--kg:#E8590C':K.v}" data-item="${i.id}" data-hov="${i.id}" title="${esc(i.title)} · ${note}">${ic(K.icon,12,2.2)}${out?'':`<span>${esc(i.title)} <small style="opacity:.8;font-weight:500">${note}</small></span>`}</div>`;
     if(out)h+=`<span class="wland" style="left:${x+w+6}px;top:${t}px;height:${BH()}px" data-item="${i.id}" data-hov="${i.id}"><b>Lands ${lt}</b>${zn}</span>`});
   for(const i of main){const m=toMin(i.t),x=tX(m),w=Math.max(tX(m+(i.dur||60))-x,26),t=y+at.get(i.id)*PITCH();bx.push([x,x+w,t,t+BH()+2]);const sl=main.filter(j=>j!==i&&at.get(j.id)===at.get(i.id)),nx=sl.filter(j=>toMin(j.t)>m).reduce((a,j)=>Math.min(a,tX(toMin(j.t))),Infinity),pv=sl.filter(j=>toMin(j.t)<=m).reduce((a,j)=>{const jx=tX(toMin(j.t)),jw=Math.max(tX(toMin(j.t)+(j.dur||60))-jx,26);return Math.max(a,jx+wTake(j,jw))},air.length&&at.get(i.id)===0?Math.max(...air.map(x=>tX(x.end))):LB());h+=wbox(i,t,{room:nx-x-w,left:x-pv})}
   y+=lanes*PITCH();
@@ -87,47 +87,14 @@ function dayRow(d){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)
   const H=Math.max(y+6,44);const cur=d===UI.day;const n=T.items.filter(i=>dayOfItem(i)===d&&i.grp&&!isChosen(i)).length;
   if(PH())return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px;width:${LB()+ixW()+12}px"><div class="wday" data-act="goday" data-d="${d}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${fmtDay(d,{day:'numeric'})}</b><i style="background:${c?c.color:'var(--faint)'}"></i></div>${wSun(d)}${h}</div>`;
   return `<div class="wrow ${cur?'cur':''}" data-day="${d}" style="height:${H}px${zd()?`;width:${LB()+ixW()+12}px`:''}"><div class="wday" data-act="goday" data-d="${d}"><span class="wn" style="--c:${c?c.color:'var(--muted)'}">${d}</span><span><b>${fmtDay(d)}</b><small class="wcity" data-act="citycard" data-d="${d}">${esc(dayLabel(d))}</small>${n?`<button class="wmore" data-act="wopts" data-d="${d}" aria-expanded="${UI.wopt===d}">${UI.wopt===d?'Hide options':n+' other option'+(n>1?'s':'')}</button>`:''}</span></div>${wSun(d)}${h}</div>`}
-function tripShape(){const st=cityStarts(),n=tripDays();const te=tripEach();
-  // the route bar above is the trip's shape (drag there to move a city); this is its table: nights and what each city costs one person
-  let h='<div class="ttr tth"><span>City</span><span>Nights</span><span>Getting there</span><span>Stay</span><span>City total</span><i></i></div>';
-  T.cities.forEach((c,k)=>{const s=st[c.id],L=legInto(c),S=stayEach(c),tv=c.travel&&!c.open,ph=!c.open&&!tv?cityPhoto(c):'';const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
-    const go=tv&&c.id==='out'?T.items.filter(i=>i.city==='out'&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):L.v,est=(v,e)=>`<span${e?' class="est"':''}>${e?'≈ ':''}${fmtN(v)}</span>`,nm=c.open?`${c.nights} day${c.nights===1?'':'s'} without a city`:esc(cName(c));
-    h+=`<div class="ttr${tv?' tv':''}" data-city-row="${c.id}"><button class="ttc" data-act="${c.open?'cityday':tv&&!c.fixed?'opencity':'citycard'}" data-id="${c.id}" data-d="${s}"><em style="--c:${c.color}${ph?`;background-image:url('${esc(ph)}')`:''}">${ph?'':ic(tv?'plane':'pin',16,2.1)}</em><span><b>${nm}</b><small>${esc(c.nights&&!tv?fmtSpan(s,s+c.nights):fmtDay(s,{day:'numeric',month:'short'}))}</small></span></button>
-      ${c.fixed||tv?'<span></span>':`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${nm}">${ic('minus',12,2.6)}</button><em>${c.nights}</em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${nm}">${ic('plus',12,2.6)}</button></span>`}
-      ${go!=null?`<span title="${esc(L.label||'')}${L.min?' · '+durTxt(L.min):''}"${L.est?' class="est"':''}>${L.est?'≈ ':''}${fmtN(go)}</span>`:c.id==='home'?'<span class="np">add price</span>':'<span></span>'}
-      ${tv||c.open?'<span></span>':est(S.v,S.est)}<b>${tv?(go!=null?fmtN(go):''):fmtN((L.v||0)+S.v+sp)}</b>${c.fixed||tv?'<i></i>':`<button class="ib ttx" data-act="cityx" data-id="${c.id}" aria-label="Remove ${nm}" title="Remove">${ic('x',13,2.4)}</button>`}</div>`});
-  h=`<div class="ttab">${h}<div class="ttr tta"><label class="fd"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div></div>`;
-  const over=te.total-T.budget;
-  h+=`<div class="tssum"><div><small>Each person</small><b>${fmtN(te.total)}</b><em>of ${fmtN(T.budget)}</em></div>
-  <div class="${over>0?'over':'under'}"><small>${over>0?'Over budget':'Left in budget'}</small><b>${fmtN(Math.abs(over))}</b><em>${Math.round(Math.abs(over)/T.budget*100)}% ${over>0?'more than planned':'to spare'}</em></div>
-  <div><small>Back in Bogotá</small><b>${fmtDay(n)}</b><em>${n} days away</em></div></div>`;
-  return `<div class="tshape">${h}</div>`}
-// the day strip: days on a grey track, the chosen days under a white thumb; each city one joined colour line; names placed where they fit whole
+// the width of a piece of text in the page's own font, to know what fits
 let SCRUBF=null;const scrubW=(t,px)=>{if(!SCRUBF){SCRUBF=document.createElement('canvas').getContext('2d')}SCRUBF.font=`600 ${px}px ${getComputedStyle(document.body).fontFamily}`;return SCRUBF.measureText(t).width};
 function scrubWin(){const n=tripDays(),st=cityStarts();if(UI.scope==='day')return [UI.day,1];if(UI.scope==='city'){const c=cityOnDay(UI.day);return [st[c.id],c.nights+1]}if(UI.scope==='trip')return [1,n];return UI.win}
-function scrubMark(k,s,len){const n=tripDays(),CW=k.offsetWidth/n;k.querySelectorAll('[data-nbd]').forEach(el=>{const d=+el.dataset.nbd;if(!el.querySelector('b'))el.classList.toggle('in',d>=s&&d<s+len)});$$('.scd',k).forEach(el=>{const d=+el.dataset.d;el.classList.toggle('in',d>=s&&d<s+len);el.classList.toggle('wl',d===s);el.classList.toggle('wr',d===s+len-1);if(UI.scope!=='trip')el.classList.toggle('now',d===UI.day)});const hi=k.querySelector('.slns.hi');if(hi)hi.style.clipPath=`inset(5px ${(n-(s+len-1))*CW+5}px 5px ${(s-1)*CW+5}px round 10px)`}
-const CITYCODE={'Beijing':'BJS','Shanghai':'SHA','Chengdu':'CTU','Chongqing':'CKG','Guangzhou':'CAN','Shenzhen':'SZX','Hong Kong':'HKG','Xi\'an':'XIY','Hangzhou':'HGH','Guilin':'KWL','Osaka · Kyoto':'OSA','Osaka':'OSA','Kyoto':'UKY','Tokyo':'TYO','Seoul':'SEL','Nara':'NRA','Hiroshima':'HIJ'};
-const cityCode=c=>CITYCODE[c.name]||c.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
 // phone: the strip can be wider than the screen (two fingers zoom it, one finger scrolls it); by default each day gets at least 34 px
 // the panel's width; while it is hidden (the sheet closed, another tab open) it reads 0, so use the screen's
 // (a 0 here once drew every day of the route bar on top of each other at its left edge)
 const bodyW=()=>{const b=$('#ibody');return b&&b.clientWidth||Math.min(innerWidth,900)};
 const scrubZ=(fw,n)=>UI.sz==null?Math.max(1,44*n/fw):UI.sz;
-function renderScrub(W){const n=tripDays();if(W!=null&&!(W>0))W=bodyW()-32;const w=W?W*scrubZ(W,n):bodyW();const CW=w/n;const st=cityStarts();const [s,len]=scrubWin();
-  let h=`<div class="strk"${W?` style="width:${w.toFixed(1)}px"`:''}>`;for(let d=1;d<=n;d++){const c=cityOnDay(d),p=d>1&&cityOnDay(d-1),q=d<n&&cityOnDay(d+1);
-    const cls=['scd',d>=s&&d<s+len?'in':'',d===s?'wl':'',d===s+len-1?'wr':'',d===UI.day&&UI.scope!=='trip'?'now':'',p===c?'jl':'',q===c?'jr':''].filter(Boolean).join(' ');
-    h+=`<span class="${cls}" style="left:${(d-1)*CW}px;width:${CW}px" data-act="goday" data-d="${d}"><b>${fmtDay(d,{day:'numeric'})}</b><small>${fmtDay(d,{weekday:'short'}).slice(0,1)}</small></span>`}
-  {const px=W?10:11,e2=s+len-1;let L='',Lh='';const lb=(c,w)=>{const nm=c?(c.open?'+ City':c.travel?'':c.name):'';w-=4;return !nm?'':scrubW(nm,px)<=w-8?nm:scrubW(cityCode(c),px)<=w-4?cityCode(c):''};
-   for(let d=1;d<=n;){const c=cityOnDay(d);let e=d;while(e<n&&cityOnDay(e+1)===c)e++;const st=`left:${(d-1)*CW}px;width:${(e-d+1)*CW}px;--c:${c?c.color:'#e5e7eb'}`;
-    // a city cut by the selector: its name sits centred on the part outside (grey) and on the part inside (bright)
-    const a=Math.max(d,s),z=Math.min(e,e2);const cut=a<=z&&(a>d||z<e);
-    const oa=cut?(a>d?d:z+1):d,oz=cut?(a>d?a-1:e):e;
-    L+=`<i class="sln" style="${st}"><span${cut?` style="left:${(oa-d)*CW}px;right:${(e-oz)*CW}px"`:''}>${esc(lb(c,(oz-oa+1)*CW-(cut?6:0)))}</span></i>`;
-    Lh+=`<i class="sln" style="${st}"><span${cut?` style="left:${(a-d)*CW}px;right:${(e-z)*CW}px"`:''}>${esc(lb(c,cut?(z-a+1)*CW:(e-d+1)*CW))}</span></i>`;d=e+1}
-   h+=`<div class="slns">${L}</div><div class="slns hi" style="clip-path:inset(5px ${(n-e2)*CW+5}px 5px ${(s-1)*CW+5}px round 10px)">${Lh}</div>`}
-  // the whole trip has no window to drag: one covering every day took every touch, so on a phone the strip could not be swiped sideways
-  h+=`<div class="sthumb" style="left:${(s-1)*CW}px;width:${len*CW}px"></div>${UI.scope==='trip'?'':`<div class="swin" style="left:${(s-1)*CW}px;width:${len*CW}px" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div>`}</div>`;
-  return W?`<div class="svp" data-fw="${W}">${h}</div>`:h}
 function svpFix(){$$('.svp').forEach(vp=>{const k=vp.querySelector('.strk');if(!k)return;const n=tripDays(),CW=k.offsetWidth/n,[s,len]=scrubWin();
   let x=UI.sxl==null?0:UI.sxl;const o=k.offsetLeft-16,a=o+(s-1)*CW,b=o+(s-1+len)*CW+32,vw=vp.clientWidth;if(a<x||b>x+vw)x=len*CW>vw?a:(a+b)/2-vw/2;vp.scrollLeft=x;UI.sxl=vp.scrollLeft})}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('svp'))UI.sxl=t.scrollLeft},true);
@@ -163,38 +130,40 @@ function camFit(fn){const a=[MAP.z,MAP.cx,MAP.cy],dm=drawMap;drawMap=()=>{};try{
   if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<1e-7&&Math.abs(a[2]-b[2])<1e-7)return;camTo(...b)}
 // the hotel options of a day's city that have a real spot on the map (see stayLocate)
 function dayStays(d){const c=cityOnDay(d);if(!c||c.travel||c.open)return [];return T.items.filter(i=>i.kind==='stay'&&i.city===c.id&&typeof stayHasPlace==='function'&&stayHasPlace(i))}
-function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSync);dayFrame();if(!UI.open)UI._fd=null;const it=$('#itin'),pill=$('#pill');const n=tripDays();UI.day=clamp(UI.day,1,n);
-  if(!UI.open){it.classList.add('hide');pill.classList.remove('hide');
-    pill.innerHTML=`<button class="itb" data-act="itin">${ic('up',16,2.4)}Itinerary</button><button class="ib" data-act="dprev" aria-label="Previous day">${ic('chevl',14,2.4)}</button><div class="dchips">${Array.from({length:n},(_,k)=>{const c=cityOnDay(k+1);return `<button class="dchipb ${UI.day===k+1?'on':''}" style="--c:${c?c.color:'var(--line)'}" data-act="goday" data-d="${k+1}" aria-label="Day ${k+1}"><i></i>${fmtDay(k+1,{day:'numeric'})}</button>`}).join('')}</div><button class="ib" data-act="dnext" aria-label="Next day">${ic('chev',14,2.4)}</button><div class="dtt"><b>Day ${UI.day} · ${fmtDay(UI.day)}</b><small>${esc(dayLabel(UI.day))}</small></div>`;
-    setTimeout(()=>{const on=$('.dchipb.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});return}
-  pill.classList.add('hide');it.classList.remove('hide','closing');it.classList.toggle('rped',!!(UI.rp&&rpCur()));
-  // a route plan open: the sheet is its editor
-  if(UI.rp&&rpCur()){it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.remove('dayv');it.innerHTML=rpEditor();return}if(innerWidth>820&&UI.ih){it.style.setProperty('--ih',ihClamp(UI.ih)+'px')}else it.style.removeProperty('--ih');it.classList.toggle('full',!UI.sheet&&!UI.panel);it.classList.toggle('nbmin',!!UI.nbmin);it.classList.toggle('dayv',UI.scope==='day'&&innerWidth>820);it.classList.toggle('wkv',(UI.scope==='week'||UI.scope==='city'||UI.scope==='trip'||UI.scope==='ideas')&&innerWidth>820);
-  // the switch is for how far you look (Day, Week, Trip); City is a filter inside Week; Ideas, with the Inbox folded in, is a button of its own
+// desktop: a day is a panel down the left of the map; a week, the saved places, a route plan and the hour line take a wide one; the whole trip
+// stands over the map itself, on the line (line.js). Phone: the itinerary is a sheet over the whole screen.
+function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSync);dayFrame();if(!UI.open)UI._fd=null;const it=$('#itin'),n=tripDays(),phone=PH(),cl=document.body.classList;UI.day=clamp(UI.day,1,n);
   if(UI.scope==='inbox')UI.scope='ideas';
+  const rp=!!(UI.rp&&rpCur()),sky=UI.scope==='trip'&&!rp&&!phone,dayp=UI.scope==='day'&&!rp&&(phone||UI.mins),wide=!phone&&!sky&&!dayp;
+  cl.toggle('it-day',!!UI.open&&!phone&&dayp);cl.toggle('it-wide',!!UI.open&&wide);cl.toggle('it-sky',!!UI.open&&sky);
+  if(!UI.open){it.classList.add('hide');return}
+  it.className='bsheet'+(sky?' sky':dayp?' dayp':wide?' wide':'')+(rp?' rped':'')+(UI.nbmin?' nbmin':'');
+  if(rp){it.innerHTML=rpEditor();return}
+  // the switch is for how far you look (Day, Week, Trip); City is a filter inside Week; Ideas, with the Inbox folded in, is a button of its own
   const wk=UI.scope==='week'||UI.scope==='city',nIdeas=inboxAll().length;
   const scopes=[['day','Day'],['week','Week'],['trip','Trip']].map(([k,t])=>`<button class="${UI.scope===k||k==='week'&&wk?'on':''}" data-act="scope" data-s="${k}">${t}</button>`).join('');
   const ideasB=`<button class="ghostb ideasb${UI.scope==='ideas'?' on':''}" data-act="scope" data-s="ideas" aria-pressed="${UI.scope==='ideas'}">Places${nIdeas?`<em>${nIdeas}</em>`:''}</button>`;
-  const days=winDays(),phoneW=innerWidth<=820;
-  // on the desktop the title is what you are looking at: the day, the days in view, or the trip; two arrows step through it
-  const step=(a,b,la,lb,lo,hi)=>[`<button class="ib" data-act="${a}" aria-label="${la}" title="${la}"${lo?' disabled':''}>${ic('chevl',16,2.3)}</button>`,`<button class="ib" data-act="${b}" aria-label="${lb}" title="${lb}"${hi?' disabled':''}>${ic('chev',16,2.3)}</button>`];
-  const hd=()=>{const T2=(t,sub,ar=['',''])=>`${ar[0]}${ar[1]}<div class="ihtx"><h2>${esc(t)}</h2><div class="wleg">${sub}</div></div>`;
+  const days=winDays();
+  // on the wide panel the title is what you are looking at: the day or the days in view; two arrows step through it
+  const step=(a,b,la,lb,lo,hi)=>`<button class="ib" data-act="${a}" aria-label="${la}" title="${la}"${lo?' disabled':''}>${ic('chevl',16,2.3)}</button><button class="ib" data-act="${b}" aria-label="${lb}" title="${lb}"${hi?' disabled':''}>${ic('chev',16,2.3)}</button>`;
+  const hd=()=>{const T2=(t,sub,ar='')=>`${ar}<div class="ihtx"><h2>${esc(t)}</h2><div class="wleg">${sub}</div></div>`;
     if(UI.scope==='ideas')return T2('Places',`<span>${nIdeas} saved, no day yet</span>`);
-    if(UI.scope==='trip')return T2('The whole trip',`<span>${routeSum()}</span>`);
     if(wk){const cs=[...new Set(days.map(cityOnDay))].filter(c=>c&&!c.travel&&!c.open).map(c=>cName(c).split(' · ')[0]);
       return T2(days.length?fmtSpan(days[0],days[days.length-1]):'',`<span>${days.length} day${days.length===1?'':'s'}</span>${cs.length?`<span>${esc(cs.join(', '))}</span>`:''}`,step('wprev','wnext','Earlier days','Later days',days[0]<=1,days[days.length-1]>=n))}
     const d=UI.day,c=cityOnDay(d),ss=sunsetOn(d);
-    return T2(fmtDay(d),`<span>Day ${d}</span><button class="wlc" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${esc(dayLabel(d))}</button>${ss!=null?`<span class="dhs">${ic('sun',13,2.2)}Sunset ${toHHMM(ss)}</span>`:''}`,step('dprev','dnext','Previous day','Next day',d<=1,d>=n))};
-  it.innerHTML=`<div class="igrab" aria-label="Pull down to close"><i></i></div>
-<div class="ihd"><div class="iht">${phoneW?'':hd()}</div>
-<div class="scope">${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}${UI.scope==='trip'&&!phoneW?tripDates():''}<div class="segs">${scopes}</div>${ideasB}${UNDO.length?undoB('ib'):''}${phoneW?'':`<button class="ib" data-act="imore" aria-haspopup="listbox" aria-label="More for the itinerary" title="More">${ic('more',18,2.4)}</button>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
-<div class="scrub" id="scrub"></div>
-<div class="ibody" id="ibody"></div>`;
-  const body=$('#ibody');const phone=innerWidth<=820;const sc=$('#scrub');sc.classList.toggle('rscrub',phone);sc.innerHTML=phone?(UI.scope==='trip'?'':renderScrub(Math.max(260,(sc.clientWidth>100?sc.clientWidth:innerWidth)-32))):nightsBar();sc.classList.toggle('ph',phone);$('#scrub').classList.toggle('hide',phone&&UI.scope==='trip');
-  if(UI.scope==='ideas'){if(phone)sc.classList.add('hide');body.innerHTML=ideasBoard();return}
-  if(UI.scope==='trip'){body.innerHTML=phone?`<div class="tdrow">${tripDates()}</div>`+tripRoute():tripShape();return}
-  if(UI.scope==='day'&&UI.mins&&innerWidth>820){body.innerHTML=agendaView([UI.day]);return}
-  if(innerWidth<=820&&UI.scope==='day'){body.innerHTML=agendaView([UI.day]);return}
+    return T2(fmtDay(d),`<span>Day ${d}</span><button class="wlc" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">${esc(dayLabel(d))}</button>${ss!=null?`<span class="dhs">${ic('sun',13,2.2)}Sunset ${toHHMM(ss)}</span>`:''}`)};
+  const strip=phone&&(UI.scope==='day'||wk),keep=renderItin.k===UI.scope+UI.day&&$('#ibody')?$('#ibody').scrollTop:0;renderItin.k=UI.scope+UI.day;
+  it.innerHTML=`${phone?'<div class="igrab" aria-label="Pull down to close"><i></i></div>':''}
+<div class="ihd">${wide?`<div class="iht">${hd()}</div>`:''}
+<div class="scope">${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}<div class="segs">${scopes}</div>${ideasB}${UNDO.length?undoB('ib'):''}${phone?'':`<button class="ib" data-act="imore" aria-haspopup="listbox" aria-label="More for the itinerary" title="More">${ic('more',18,2.4)}</button>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+${strip&&!dayp?`<div class="scrub" id="scrub">${renderScrub(innerWidth-32)}</div>`:''}
+${sky?tripSky():'<div class="ibody" id="ibody"></div>'}`;
+  if(sky){skyFit();return}
+  const body=$('#ibody');
+  if(UI.scope==='ideas'){body.innerHTML=ideasBoard();return}
+  if(UI.scope==='trip'){body.innerHTML=tripRoute();scrubIn(body);return}
+  if(dayp){body.innerHTML=dayPage(UI.day);scrubIn(body);body.scrollTop=keep;const top=()=>it.classList.toggle('scr',body.scrollTop>(it.querySelector('.dhero')||it).offsetHeight-72);body.onscroll=top;top();return}
+  if(strip)scrubIn($('#scrub'));
   if(UI.scope==='day'){body.innerHTML=dayDesk(UI.day);dtScroll();return}
   // the timeline: a row per day, the hours running across (asked for back on the phone and the desktop, 13 Dec)
   H0=hourStart(days);
@@ -219,33 +188,9 @@ function dayDesk(d){
     +(og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:'');
   return `<div class="dday">${main.length?dayTrack(d,its,{lead:tiles}):tiles+dayStart(d)}${more}${clearB(d)}</div>`}
 
-// the route in a line under the title,
-// the same count as the phone's Trip view: days away and the cities slept in
-function routeSum(){const n=tripDays(),k=T.cities.filter(c=>c.nights&&!c.travel&&!c.open).length;return `${n} days · ${n-1} nights · ${k} cit${k===1?'y':'ies'}`}
-// ---------- desktop: the route as one bar, a column a day ----------
-// Each city spans its nights, with its photo; a flight is a plain block; days without a city are a dashed gap.
-// The handle on the edge between two cities moves a night from one to the other (the phone strip's knob, same drag).
-// Under it the dates: the open city's in ink, the open day circled. Drop a stop's icon on a date to move it to that day.
-// As on the canvas: the city of the day you look at is outlined and the day has its dark circle.
-// A city's grips (to move nights between it and its neighbours) show only once you click that city.
-document.addEventListener('click',e=>{if(UI.nbsel&&!e.target.closest('.nbar')){UI.nbsel=null;requestAnimationFrame(render)}});
-function nightsBar(){const n=tripDays(),st=cityStarts(),cur=cityOnDay(UI.day),L=T.cities.length,ns=UI.nbsel&&cityById(UI.nbsel);
-  // what fits in a city's block: its whole name, the name a step smaller, the short code of the phone strip, or that code upright
-  const cw=Math.max(300,$('#scrub').clientWidth||innerWidth-72)/n,fit=(c,k)=>{const w=cw*k-3,nm=c.name.split(/ [·+–-] /)[0];return w<34?[' cz vt',cityCode(c)]:scrubW(c.name,13)+26<=w?['',c.name]:scrubW(nm,13)+26<=w?['',nm]:scrubW(nm,11)+16<=w?[' cz',nm]:[w<62?' cz cd':' cz',cityCode(c)]};
-  const sp=[];T.cities.forEach((c,j)=>{const k=c.nights+(j===L-1?1:0);if(k>0)sp.push([c,k])});
-  let h='';for(const [c,k] of sp){const a=st[c.id],on=c===(ns||cur)?' sel':'';
-    if(c.open)h+=`<button class="nbs free${on}" style="grid-column:span ${k}" data-act="cityday" data-d="${a}"><b>${k} day${k>1?'s':''} free</b>${ic('plus',13,2.4)}</button>`;
-    else if(c.travel)h+=`<button class="nbs tr${on}" style="grid-column:span ${k}" data-act="nbcity" data-id="${c.id}" title="${esc(cName(c))}" aria-label="${esc(cName(c))}">${ic('plane',15,2.2)}</button>`;
-    else{const ph=cityPhoto(c);h+=`<button class="nbs${fit(c,k)[0]}${ph?'':' np'}${on}" style="grid-column:span ${k};--c:${c.color}${ph?`;background-image:url('${esc(ph)}')`:''}" data-act="nbcity" data-id="${c.id}" title="${esc(c.name)} · ${c.nights} night${c.nights===1?'':'s'}"><b>${esc(fit(c,k)[1])}</b><small>${c.nights} night${c.nights===1?'':'s'}</small></button>`}}
-  let acc=0;sp.forEach(([c,k],j)=>{acc+=k;const nx=sp[j+1];if(!nx||T.cities[T.cities.indexOf(c)+1]!==nx[0])return;const ok=x=>(!x.travel||x.open)&&!x.fixed;if(!ok(c)||!ok(nx[0])||c.open&&nx[0].open||(c!==ns&&nx[0]!==ns))return;
-    h+=`<span class="nbh" data-drag="rknob" data-id="${c.id}" style="left:calc((100% + 3px) * ${acc} / ${n} - 1.5px)" title="Drag to move a night between ${esc(c.open?'the open days':c.name)} and ${esc(nx[0].open?'the open days':nx[0].name)}"><i></i></span>`});
-  // the days in view sit in a white window on a grey track, as on the day strip: drag it to move, drag a grip to take more days
-  const [ws,wl]=scrubWin();let tk='';
-  for(let d=1;d<=n;d++){const t=fmtDay(d,{day:'numeric'}),on=d===UI.day&&UI.scope!=='trip';
-    tk+=`<button class="${on?'on':d>=ws&&d<ws+wl?'in':''}" data-act="goday" data-d="${d}" data-nbd="${d}" aria-label="${esc(fmtDay(d))}">${on?`<b>${t}</b>`:t}</button>`}
-  const win=UI.scope==='trip'?'':`<div class="sthumb" style="left:${(ws-1)/n*100}%;width:${wl/n*100}%"></div><div class="swin${wl===1?' one':''}" style="left:${(ws-1)/n*100}%;width:${wl/n*100}%" data-drag="win"><span class="sh l" data-drag="winl"></span><span class="sh r" data-drag="winr"></span></div>`;
-  return `<div class="nbar${UI.nbmin?' min':''}" style="--n:${n}"><div class="nbsegs">${h}</div><div class="nbt">${tk}${win}</div></div>`}
-// the city bar can shrink to a thin coloured strip (kept on this device), and the sheet shrinks with it, so the map gets the room
+// A city's grips (to move nights between it and its neighbours) show only once you pick that city on the line or in the skyline; a press elsewhere lets it go
+document.addEventListener('click',e=>{if(UI.nbsel&&!e.target.closest('.strk,.skl,.skc')){UI.nbsel=null;requestAnimationFrame(render)}});
+// the photo at the top of a day can go (kept on this device), so the stops start higher
 UI.nbmin=localStorage.nbmin==='1';ACT.nbmin=()=>{UI.nbmin=!UI.nbmin;localStorage.nbmin=UI.nbmin?'1':'0';UI._fd=null;render()};
 // ---------- desktop day: the stops on an hour line ----------
 // Three bands on one hour scale: the line with each stop's icon and time, the cards as wide as they last, the hours.
@@ -427,11 +372,6 @@ const dtEdge=w=>{const f=w.querySelector('.dpc');w.classList.toggle('ml',w.scrol
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dpw')){UI.dpsx=t.scrollLeft;dtEdge(t)}},true);
 document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.target.closest)return;const w=e.target.closest('#itin .dpw'),b=w&&w.closest('.dday');
   if(!w||b&&b.scrollHeight>b.clientHeight+2||w.scrollWidth<=w.clientWidth)return;e.preventDefault();w.scrollLeft+=e.deltaMode?e.deltaY*32:e.deltaY},{passive:false});
-// ---------- phone: the days as an agenda, one card a day ----------
-// The day's header: the city's photo with the date on it; a plain heading when the day has no city photo
-function dayHead(d,c){const ph=c&&!c.travel&&!c.open&&!UI.nbmin?cityPhoto(c):'',ss=sunsetOn(d),sun=ss!=null?`<span class="dhs">${ic('sun',13,2.2)}Sunset ${toHHMM(ss)}</span>`:'',lbl=esc(dayLabel(d)),dt=esc(fmtDay(d));
-  if(ph)return `<div class="agh2 dhero" data-act="goday" data-d="${d}" style="background-image:url('${esc(ph)}')"><small class="dhl" data-act="citycard" data-d="${d}"><span>Day ${d} · ${lbl}</span>${sun}</small><h3>${dt}</h3><button class="nbmin ph on" data-act="nbmin" title="Hide the photo so the map has more room">${ic('rows',15,2.2)}</button></div>`;
-  return `<div class="agh2" data-act="goday" data-d="${d}"><h3>${dt}</h3><span>Day ${d}</span>${UI.nbmin&&c&&!c.travel&&!c.open&&cityPhoto(c)?`<button class="nbmin ph" data-act="nbmin" title="Show the photo">${ic('rowsbig',15,2.2)}</button>`:''}</div><div class="dsub" data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}"><span>${lbl}</span>${sun}</div>`}
 // ---------- clearing a day ----------
 // Plan this day fills a day with stops to start from; Clear this day takes them off again.
 // A stop nobody touched (a template title, no place, price, link, note, photo or comment) goes; anything with
@@ -455,30 +395,27 @@ async function daySend(d){const text=dayText(d);
   // where the clipboard API is refused (an embedded browser, an older phone), the old way: select a hidden text box and copy
   if(!ok){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
   toast(ok?'Day copied: paste it in the chat':'Could not copy the day')}
-function agendaView(days){let h='<div class="agenda2">';
-  for(const d of days){const c=cityOnDay(d);const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind));const opts=its.filter(i=>i.grp&&!isChosen(i));
-    const og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];const dt=new Date(D0().getTime()+(d-1)*864e5);
-    const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
-      return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].kind==='stay'?'Other stay · '+stayShort(gi[0]):gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'var(--ok-ink)':'var(--muted)'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
-    h+=`<section class="agd2${d===UI.day?' cur':''}" data-day="${d}">${innerWidth>820?'':dayHead(d,c)}
-      ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d)+clearB(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</section>`}
-  return h+'</div>'}
-
+// ---------- a day, top to bottom: its photo and date, the day in figures, then its stops as a metro line ----------
+function dayPage(d){const its=T.items.filter(i=>dayOfItem(i)===d&&catOn(i.kind)),opts=its.filter(i=>i.grp&&!isChosen(i)),og=[...new Set(opts.map(i=>i.grp+':'+i.alt))];
+  const optH=og.map(g=>{const [grp,alt]=g.split(':');const gi=opts.filter(i=>i.grp===grp&&i.alt===alt);const delta=altCost(grp,alt)-altCost(grp,T.choice[grp]||'A');
+    return `<button class="ago2" data-act="choose" data-g="${grp}" data-a="${alt}"><span class="wol">${alt}</span><span class="agot">${esc(gi[0].kind==='stay'?'Other stay · '+stayShort(gi[0]):gi[0].sub||gi[0].title)}</span><em style="color:${delta<0?'var(--ok-ink)':'var(--muted)'}">${delta?(delta>0?'+':'−')+fmtN(Math.abs(delta)):''}</em></button>`}).join('');
+  return `${dayHero(d)}<div class="dcard">${PH()?`<div class="scrub" id="scrub">${renderScrub(innerWidth-32)}</div>`:''}${dayStats(d)}
+    ${its.filter(i=>!i.grp||isChosen(i)).length?stopList(its)+dayExtras(d)+clearB(d):dayExtras(d)+dayStart(d)}${og.length?`<details class="agopts2"><summary>${og.length} other option${og.length>1?'s':''}</summary>${optH}</details>`:''}</div>`}
 
 // ---------- phone trip: one strip for the whole trip, then the route top to bottom ----------
 function cityEach(c){const L=legInto(c),S=stayEach(c);const sp=T.items.filter(i=>i.city===c.id&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((a,i)=>a+(eachCost(i)||0),0);
   return c.travel?T.items.filter(i=>i.city===c.id&&inPlan(i)).reduce((a,i)=>a+(eachCost(i)||0),0):(L.v||0)+S.v+sp}
 function tripRoute(){const st=cityStarts(),n=tripDays(),te=tripEach();const D=o=>fmtDay(o,{weekday:'short',day:'numeric'});
   const bw=bodyW()-32;
-  let h=`<div class="rstrip"><div class="rsh"><b>${n} days · ${n-1} nights</b>${innerWidth<=820?`<button class="ghostb" data-act="pdf">${ic('download',14,2.2)}Save PDF</button>`:''}</div><div class="rscrub">${renderScrub(bw)}</div></div>`;
-  h+='<div class="rroute"><i class="rrail"></i>';
-  T.cities.forEach((c,k)=>{const s=st[c.id];
-    if(false){const L=legInto(c);if(L.v!=null||L.min){const pl=L.mode==='flight';h+=`<div class="rleg${L.est?' rguess':''}"><i>${ic(pl?'plane':'train',11,2.3)}</i>${pl?'Flight':'Train'}${L.min?' · '+durTxt(L.min):''}<b>${L.v!=null?(L.est?'≈ ':'')+fmtN(L.v):''}</b></div>`}}
+  let h=`<div class="rstrip"><div class="rsh"><b>${n} days · ${n-1} nights</b><button class="ghostb" data-act="pdf">${ic('download',14,2.2)}Save PDF</button></div>${renderScrub(bw)}</div>`;
+  h+='<div class="rroute">';
+  // each city is its photo beside its stretch of the line: a stop a night, so a longer stay is a longer photo
+  T.cities.forEach((c,k)=>{const s=st[c.id],nm=c.open?`${c.nights} day${c.nights===1?'':'s'} without a city`:cName(c),own=!c.fixed&&!c.travel,k1=Math.max(1,Math.ceil(c.nights||1)),L=k&&!c.travel?legInto(c):null;
     const dates=c.open?D(s)+' – '+fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'}):c.travel?(c.id==='out'?D(s)+' – '+fmtDay(s+1,{weekday:'short',day:'numeric',month:'short'}):fmtDay(s,{weekday:'short',day:'numeric',month:'short'})):D(s)+' – '+fmtDay(s+c.nights,{weekday:'short',day:'numeric',month:'short'});
-    const tot=cityEach(c);const nd=c.travel&&!c.open?`<span class="rnd pl" style="--c:${c.color}">${ic('plane',11,2.3)}</span>`:`<span class="rnd" style="--c:${c.color}"></span>`;
-    const right=c.open?`<button class="ghostb" data-act="cityday" data-d="${s}">Choose a city</button>`:c.fixed||c.travel?'<span class="rfx">fixed</span>':`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(cName(c))}">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(cName(c))}">${ic('plus',12,2.6)}</button></span>`;
-    const w=Math.max(c.nights,c.travel?1:.5);const bar=`<div class="rtl"><span class="gbar${c.fixed||c.travel?' fx':''}" style="left:${(s-1)/n*100}%;width:${w/n*100}%;--c:${c.color}"${c.fixed||c.travel?'':` data-drag="cmove" data-id="${c.id}"`} data-act="opencity" data-id="${c.id}" aria-label="${esc(c.open?'Days without a city':cName(c))}">${c.fixed||c.travel?'':`<span class="tsh r" data-drag="nights" data-id="${c.id}"></span>`}</span></div>`;
-    h+=`<div class="rswp" data-rc="${c.id}" data-city-row="${c.id}">${c.fixed||c.travel?'':`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`}<div class="rstop"${c.fixed||c.travel?'':` data-drag="rrow" data-id="${c.id}"`}>${nd}<div class="rtx" data-act="${c.open?'cityday':c.travel&&!c.fixed?'opencity':'citycard'}" data-id="${c.id}" data-d="${s}"><b>${c.open?`${c.nights} day${c.nights===1?'':'s'} without a city`:esc(cName(c))}</b><small>${dates}${tot?' · '+fmtN(tot):''}</small></div>${right}${bar}</div></div>`});
+    const tot=cityEach(c),ph=dayPhoto(c),N=c.open||c.travel?null:cityNat(c),flat=c.open||c.travel;
+    const right=c.open?`<button class="ghostb" data-act="cityday" data-d="${s}">Choose a city</button>`:own?`<span class="rstp"><button data-act="nightsm" data-id="${c.id}" aria-label="One night less in ${esc(nm)}">${ic('minus',12,2.6)}</button><em>${c.nights} <small>night${c.nights===1?'':'s'}</small></em><button data-act="nightsp" data-id="${c.id}" aria-label="One more night in ${esc(nm)}">${ic('plus',12,2.6)}</button></span>`:'';
+    h+=`<div class="rswp${flat?' flat':''}" data-rc="${c.id}" data-city-row="${c.id}" style="--c:${c.color};--k:${k1}"><i class="rvl${c.open?' open':''}"></i>${c.travel?`<i class="rvm go">${ic('plane',14,2.2)}</i>`:L&&(L.mode||L.min)?`<i class="rvm">${ic(L.mode==='flight'?'plane':'train',12,2.3)}</i>`:''}${own?`<button class="rrm" data-act="cityx" data-id="${c.id}">Remove</button>`:''}
+      <div class="rstop"${own?` data-drag="rrow" data-id="${c.id}"`:''}${ph?` style="background-image:url('${esc(ph)}')"`:''}>${N?natTag(N.t[0],N.l):''}<div class="rtx" data-act="${c.open?'cityday':c.travel&&!c.fixed?'opencity':'citycard'}" data-id="${c.id}" data-d="${s}"><b>${esc(nm)}</b><small>${dates}</small>${tot?`<small>${fmtN(tot)} each</small>`:''}</div>${right}</div></div>`});
   h+='</div>';
   h+=`<div class="rgr"><label class="fd"><select id="addcity" aria-label="Add a city"><option value="">+ Add a city…</option>${KNOWN_CITIES.filter(k=>!T.cities.some(c=>c.name===k[0])).map(k=>`<option>${esc(k[0])}</option>`).join('')}<option value="?">Another city…</option></select></label></div>`;
   const over=te.total-T.budget;
@@ -510,12 +447,12 @@ function initItinDrag(){let D=null;
     const t=e.touches,b=vp.getBoundingClientRect(),mx=(t[0].clientX+t[1].clientX)/2-b.left,CW=vp.querySelector('.strk').offsetWidth/n;
     PZ={vp,n,fw,d0:tdist(t),z0:scrubZ(fw,n),at:(mx+vp.scrollLeft-vp.querySelector('.strk').offsetLeft)/CW};e.preventDefault()},{passive:false,capture:true});
   document.addEventListener('touchmove',e=>{if(!PZ||e.touches.length!==2)return;e.preventDefault();const t=e.touches,vp=PZ.vp,b=vp.getBoundingClientRect(),mx=(t[0].clientX+t[1].clientX)/2-b.left;
-    UI.sz=clamp(PZ.z0*tdist(t)/PZ.d0,1,4);const tmp=document.createElement('div');tmp.innerHTML=renderScrub(PZ.fw);vp.innerHTML=tmp.firstChild.innerHTML;
+    UI.sz=clamp(PZ.z0*tdist(t)/PZ.d0,1,4);const tmp=document.createElement('div');tmp.innerHTML=renderScrub(PZ.fw);vp.innerHTML=tmp.firstChild.innerHTML;scrubIn(vp);
     const CW=PZ.fw*UI.sz/PZ.n;vp.scrollLeft=PZ.at*CW+vp.querySelector('.strk').offsetLeft-mx;UI.sxl=vp.scrollLeft},{passive:false,capture:true});
   document.addEventListener('touchend',e=>{if(!PZ||e.touches.length>=2)return;PZ=null;window.JUSTDRAG=Date.now()},true);
   // phone route: drag a divider in the strip, swipe a stop left to remove, hold a stop to move it in the order
   let R=null;
-  document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&!e.target.closest('.gbar')&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
+  document.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-drag="rknob"]');const row=!k&&e.target.closest('[data-drag="rrow"]');if(!k&&!row)return;if(e.target.closest('button'))return;
     $$('.rswp.open').forEach(x=>{if(!row||x!==row.parentElement)x.classList.remove('open')});
     if(k){const c=cityById(k.dataset.id),nx=T.cities[T.cities.indexOf(c)+1];const bar=k.parentElement;R={kind:'knob',k,c,nx,x0:e.clientX,n0:c.nights,m0:nx&&(!nx.travel||nx.open)?nx.nights:null,DW:bar.offsetWidth/tripDays()};k.classList.add('on');e.preventDefault();k.setPointerCapture&&k.setPointerCapture(e.pointerId);return}
     const sw=row.parentElement;R={kind:'row',row,sw,c:cityById(row.dataset.id),x0:e.clientX,y0:e.clientY,ax:null,open:sw.classList.contains('open'),t:setTimeout(()=>{if(R&&!R.ax){R.ax='v';R.row.classList.add('lift');navigator.vibrate&&navigator.vibrate(12)}},e.pointerType==='touch'?320:180),pid:e.pointerId}},true);
@@ -544,12 +481,10 @@ function initItinDrag(){let D=null;
   document.addEventListener('pointermove',e=>{if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>8)lpCancel()},true);
   document.addEventListener('pointerup',lpCancel,true);document.addEventListener('pointercancel',e=>{lpCancel();if(D&&D.touch&&!D.moved){D.box.classList.remove('lift');D=null}},true);
   document.addEventListener('touchmove',e=>{if(D&&D.touch)e.preventDefault()},{passive:false});
-  document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin'))return;const kind=h.dataset.drag;if(e.pointerType==='touch'&&(kind==='item'||kind==='chip'||kind==='rz'))return;
+  document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!h.closest('#itin,#line'))return;const kind=h.dataset.drag;if(e.pointerType==='touch'&&(kind==='item'||kind==='chip'||kind==='rz'))return;
     if(kind==='rz'||kind==='item'||kind==='chip'){const box=h.closest('[data-item]');const i=T.items.find(x=>x.id===box.dataset.item);if(!i)return;
       D={kind:kind==='rz'?'rz':'move',i,box,x0:e.clientX,y0:e.clientY,moved:false,chip:kind==='chip',left:box.offsetLeft,w:box.offsetWidth}}
-    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk,.nbt').offsetWidth/n;D={kind,x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:scrubWin())],CW}}
-    else if(kind==='cmove'){const c=cityById(h.dataset.id);D={kind,c,bar:h,x0:e.clientX,y0:e.clientY,PX:h.offsetWidth/Math.max(c.nights,.5)+.0001,ax:null}}
-    else if(kind==='nights'){e.stopPropagation();const c=cityById(h.dataset.id);D={kind,c,x0:e.clientX,n0:c.nights,PX:h.parentElement.offsetWidth/Math.max(c.nights,.5)}}
+    else if(kind.startsWith('win')){const n=tripDays(),CW=h.closest('.strk').offsetWidth/n;D={kind,sw:h.closest('.swin'),x0:e.clientX,win:[...(UI.scope==='week'?UI.win:UI.scope==='trip'?[1,n]:scrubWin())],CW}}
     if(D){e.preventDefault();h.setPointerCapture&&h.setPointerCapture(e.pointerId)}});
   // one frame per screen refresh: the whole block follows the finger, lifted; a dashed slot shows where it will land,
   // on the 15-minute grid and the day row under the finger; near an edge the timeline scrolls along
@@ -581,17 +516,11 @@ function initItinDrag(){let D=null;
     if(D.kind==='move'){D.ev={x:e.clientX,y:e.clientY};if(!D.raf)D.raf=requestAnimationFrame(moveFrame)}
     else if(D.kind==='rz'){D.box.style.width=Math.max(26,D.w+dx)+'px';D.dur=Math.max(15,Math.round((xT(D.left+D.w+dx)-xT(D.left))/15)*15)}
     else if(D.kind.startsWith('win')){const k=Math.round(dx/D.CW);const n=tripDays();let [s,len]=D.win;if(D.kind==='win')s=clamp(s+k,1,n-len+1);else if(D.kind==='winl'){const ns=clamp(s+k,1,s+len-1);len+=s-ns;s=ns}else len=clamp(len+k,1,n-s+1);
-      UI.scope=len===1?'day':'week';UI.win=[s,len];UI.day=s;const sw=$('.swin'),th=$('.sthumb');const [s0,l0]=D.win;sw.classList.add('drag');th&&th.classList.add('drag');
+      UI.scope=len===1?'day':'week';UI.win=[s,len];UI.day=clamp(UI.day,s,s+len-1);const sw=D.sw;sw.classList.add('drag');
       // the window snaps from day to day with a short glide, so the bright days, the city name and the day mark always sit inside it
-      sw.style.left=(s-1)*D.CW+'px';sw.style.width=len*D.CW+'px';if(th){th.style.left=sw.style.left;th.style.width=sw.style.width}scrubMark(sw.parentElement,UI.win[0],UI.win[1])}
-    else if(D.kind==='cmove'){if(!D.ax)D.ax=Math.abs(dx)>=Math.abs(dy)?'h':'v';D.bar.classList.add('dragging');
-      if(D.ax==='h'){const ci=T.cities.indexOf(D.c),pv=T.cities[ci-1];const PX=(D.bar.parentElement.offsetWidth?$('.tsc')?parseFloat(getComputedStyle($('.tsc')).getPropertyValue('--tw'))/tripDays():D.PX:D.PX)||D.PX;
-        let k=Math.round(dx/PX);if(!pv||pv.fixed)k=Math.max(0,k);if(pv)k=Math.max(k,-pv.nights+(pv.fixed?0:0));D.k=pv&&!pv.fixed?k:0;D.bar.style.transform=`translateX(${D.k*PX}px)`}
-      else{D.bar.style.transform=`translateY(${dy}px)`;D.bar.style.zIndex=5;$$('[data-city-row].dropt').forEach(r=>r.classList.remove('dropt'));const r=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('[data-city-row]')).find(r=>r&&r.dataset.cityRow!==D.c.id);
-        const tc=r&&cityById(r.dataset.cityRow);D.to=tc&&!tc.fixed&&tc!==D.c?tc:null;if(D.to)r.classList.add('dropt')}}
-    else if(D.kind==='nights'){const k=Math.round(dx/(D.PX||20));D.n=clamp(D.n0+k,0,30);const bar=D.c&&$(`[data-city-row="${D.c.id}"] .gbar`);if(bar)bar.style.width=Math.max(D.n,.5)*D.PX-3+'px'}});
+      sw.style.left=(s-1)/n*100+'%';sw.style.width=len/n*100+'%';scrubMark(sw.parentElement,s,len)}});
   const dEnd=e=>{if(!D)return;if(D.kind==='move'&&D.moved&&D.raf){cancelAnimationFrame(D.raf);moveFrame()}const d=D;D=null;if(d.raf)cancelAnimationFrame(d.raf);const g=$('#gline');if(g)g.remove();const rp=window.RPEND;window.RPEND=0;if(rp)setTimeout(render,0);
-    if(!d.moved){if(d.box)d.box.classList.remove('lift');if(d.touch&&d.kind==='move'&&!d.chip&&e.type==='pointerup'){window.JUSTDRAG=Date.now();mselToggle(d.i.id);return}if(d.kind&&d.kind.startsWith('win')){const k=$('.swin')&&e.target.closest('.strk,.nbt');if(k){const dd=Math.floor((e.clientX-k.getBoundingClientRect().left)/d.CW)+1;const el=k.querySelector(`.scd[data-d="${dd}"],[data-nbd="${dd}"]`);el&&el.click()}}return}
+    if(!d.moved){if(d.box)d.box.classList.remove('lift');if(d.touch&&d.kind==='move'&&!d.chip&&e.type==='pointerup'){window.JUSTDRAG=Date.now();mselToggle(d.i.id);return}if(d.kind&&d.kind.startsWith('win')){const k=e.target.closest('.strk');if(k){const dd=Math.floor((e.clientX-k.getBoundingClientRect().left)/d.CW)+1;const el=k.querySelector(`.scd[data-d="${dd}"]`);el&&el.click()}}return}
     window.JUSTDRAG=Date.now();if(d.box)d.box.dataset.moved='1';
     if(d.kind==='move'){const r=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('wrow'))||d.row;$$('.wrow.dropt').forEach(r=>r.classList.remove('dropt'));
       const i=d.i;const day=r?+r.dataset.day:dayOfItem(i);const m=d.m;
@@ -603,12 +532,7 @@ function initItinDrag(){let D=null;
         {text:'moved '+(many||i.title)+' to Day '+day+(i.t?' · '+i.t:''),ref:i.id});toast((many?many+' moved':'Moved')+' to '+fmtDay(day,{weekday:'short',day:'numeric'})+(i.t?' · '+i.t:''),true)};
       if(d.chip||d.tx==null)go();else settle(d,`translate(${d.tx}px,${d.ty}px)`,go)}
     else if(d.kind==='rz'){if(d.dur)change(()=>d.i.dur=d.dur,{text:'changed how long '+d.i.title+' takes'})}
-    else if(d.kind.startsWith('win')){for(const sw of $$('.swin,.sthumb')){sw.classList.remove('drag');sw.style.left=(UI.win[0]-1)*d.CW+'px';sw.style.width=UI.win[1]*d.CW+'px'}setTimeout(render,230)}
-    else if(d.kind==='cmove'){$$('[data-city-row].dropt').forEach(r=>r.classList.remove('dropt'));const c=d.c;
-      if(d.ax==='h'&&d.k){const pv=T.cities[T.cities.indexOf(c)-1];change(()=>pv.nights+=d.k,{text:'moved '+c.name+' '+Math.abs(d.k)+' day'+(Math.abs(d.k)>1?'s':'')+(d.k>0?' later':' earlier')});toast(c.name+' now from '+fmtDay(cityStarts()[c.id],{day:'numeric',month:'short'}),true)}
-      else if(d.ax==='v'&&d.to){change(()=>{const a=T.cities;a.splice(a.indexOf(c),1);a.splice(a.indexOf(d.to)+(d.y0<e.clientY?1:0),0,c)},{text:'moved '+c.name+' in the order'});toast(c.name+' moved',true)}
-      else render()}
-    else if(d.kind==='nights'&&d.n!=null&&d.n!==d.n0)change(()=>d.c.nights=d.n,{text:(d.n>d.n0?'added':'removed')+' nights in '+d.c.name})};
+    else if(d.kind.startsWith('win')){d.sw.classList.remove('drag');setTimeout(render,230)}};
   document.addEventListener('pointerup',dEnd);document.addEventListener('pointercancel',e=>{if(D&&D.moved)dEnd(e)});
   // desktop day line: grab a card (or its icon) and the whole card lifts and follows the pointer along the hours; a dashed
   // slot shows the 5-minute time it lands on, and letting go glides it there. Onto a date in the route bar: that day, same
@@ -629,7 +553,7 @@ function initItinDrag(){let D=null;
        M.grp.forEach(g=>{g.l0=g.el.offsetLeft;g.el.classList.add('lift')})}
      M.ev=e;const dx=dx0+(M.w?M.w.scrollLeft-M.sl0:0);const P=DT.PXH,tb=M.box.querySelector('.dph b');
      // over a date in the route bar: that day, same time
-     const nd=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('[data-nbd]')).find(Boolean);$$('.nbt .drop').forEach(x=>x!==nd&&x.classList.remove('drop'));M.day=M.kind==='dmove'&&nd?+nd.dataset.nbd:null;if(M.day)nd.classList.add('drop');
+     const nd=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('[data-nbd]')).find(Boolean);$$('.scd.drop').forEach(x=>x!==nd&&x.classList.remove('drop'));M.day=M.kind==='dmove'&&nd?+nd.dataset.nbd:null;if(M.day)nd.classList.add('drop');
      if(M.kind==='dz'){let s=M.s0,u=M.d0;if(M.edge==='r')u=Math.max(15,r5(dtM(dtX(M.s0+M.d0)+dx)-M.s0));else{const e2=M.s0+M.d0;s=Math.min(e2-15,r5(dtM(dtX(M.s0)+dx)));u=e2-s}M.s=s;M.u=u;
        M.box.style.left=dtX(s)+'px';M.box.style.width=Math.max(DT.CW,dtX(s+u)-dtX(s)-DT.GAP)+'px';if(tb)tb.textContent=toHHMM(s)+' – '+toHHMM((s+u)%1440);return}
      if(M.chip){M.box.style.transform=`translate(${dx0}px,${dy}px)`;const r=M.pin.getBoundingClientRect();const over=e.clientY>r.top-20&&e.clientY<r.bottom;let mk=M.pin.querySelector('.dpmark');
@@ -645,7 +569,7 @@ function initItinDrag(){let D=null;
    const auto=()=>{if(!M||!M.moved||!M.w||!M.ev){if(M)M.raf=requestAnimationFrame(auto);return}const r=M.w.getBoundingClientRect(),x=M.ev.clientX,E=48;const v=x<r.left+E?x-(r.left+E):x>r.right-E?x-(r.right-E):0;
      if(v&&M.kind!=='dz'){const l=M.w.scrollLeft;M.w.scrollLeft+=Math.sign(v)*Math.min(14,Math.abs(v)/3+2);if(M.w.scrollLeft!==l)mv(M.ev,1)}M.raf=requestAnimationFrame(auto)};
    document.addEventListener('pointermove',e=>{if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>8){clearTimeout(LP.t);LP=null}if(!M)return;mv(e);if(M.moved&&!M.raf)M.raf=requestAnimationFrame(auto)});
-   const end=e=>{if(LP){clearTimeout(LP.t);LP=null}if(!M)return;const m=M;M=null;if(m.raf)cancelAnimationFrame(m.raf);document.body.classList.remove('dpdrag');$$('.nbt .drop').forEach(x=>x.classList.remove('drop'));const mk=m.pin.querySelector('.dpmark');mk&&mk.remove();
+   const end=e=>{if(LP){clearTimeout(LP.t);LP=null}if(!M)return;const m=M;M=null;if(m.raf)cancelAnimationFrame(m.raf);document.body.classList.remove('dpdrag');$$('.scd.drop').forEach(x=>x.classList.remove('drop'));const mk=m.pin.querySelector('.dpmark');mk&&mk.remove();
      const sl=m.pin.querySelector('.dpslot');if(sl)sl.remove();
      if(!m.moved){m.box.classList.remove('lift');if(m.touch&&e.type==='pointerup'){window.JUSTDRAG=Date.now();mselToggle(m.i.id)}return}window.JUSTDRAG=Date.now();const i=m.i,cancel=e.type==='pointercancel';
      if(!cancel&&m.day&&m.day!==dayOfItem(i)){const c=cityOnDay(m.day);if(c){change(()=>{i.city=c.id;i.dOff=m.day-cityStarts()[c.id]},{text:'moved '+i.title+' to Day '+m.day,ref:i.id});toast('Moved to '+fmtDay(m.day)+(i.t?' · '+i.t:''),true);return}}
@@ -675,11 +599,14 @@ function addTripCity(k,nights=2){const used=new Set(T.cities.map(c=>c.color));co
   change(()=>T.cities.splice(at,0,{id:uid(),name:k[0],country:k[1],lat:k[2],lon:k[3],nights,color:col,budget:null}),{text:'added '+k[0]+' to the trip'});
   const L=legInto(T.cities[at]);toast(k[0]+' added: getting there '+(L.v!=null?(L.est?'≈ ':'')+fmtN(L.v)+' each':'not priced yet')+(L.label?' · '+L.label:''),true);return T.cities[at]}
 Object.assign(ACT,{
-  itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render();if(UI.open)setTimeout(ihFit,80)},
-  goday:t=>{UI.nbsel=null;const gd=+t.dataset.d,gc=cityOnDay(gd);if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk'))){UI.day=gd;render();if(gc&&!gc.open&&(!gc.travel||gc.fixed))openCityCard(gc.id,gd);else openCityDay(gd);return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();if(!UI.open){const c=cityOnDay(UI.day);if(c&&!c.travel&&MAP.el){}}},
+  itin:()=>{UI.open=!UI.open;if(innerWidth<=820){UI.tab=UI.open?'plan':'map';if(UI.open&&UI.scope==='day'&&!UI.mins)UI.mins=true}render()},
+  goday:t=>{UI.nbsel=null;const gd=+t.dataset.d,gc=cityOnDay(gd);
+    // from the whole trip, a day on the line opens that day
+    if(UI.scope==='trip'&&UI.open&&!PH()&&!(gc&&gc.open)){UI.day=gd;UI.scope='day';render();return}
+    if((gc&&gc.open)||(gd===UI.day&&t.closest('.strk'))){UI.day=gd;render();if(gc&&!gc.open&&(!gc.travel||gc.fixed))openCityCard(gc.id,gd);else openCityDay(gd);return}UI.day=gd;if(innerWidth<=820&&UI.open&&UI.scope!=='day')setTimeout(()=>{const s=document.querySelector('.wrow[data-day="'+UI.day+'"]');const b=$('#ibody');if(s&&b)b.scrollTo({top:Math.max(0,s.offsetTop-40),behavior:'smooth'})},60);if(UI.scope==='week'){const [s,len]=UI.win;if(UI.day<s||UI.day>=s+len)UI.win=[Math.max(1,UI.day-1),len]}render();},
   wlday:t=>{UI.day=+t.dataset.d;UI.scope='day';render()},
   dprev:()=>{UI.day=Math.max(1,UI.day-1);render()},dnext:()=>{UI.day=Math.min(tripDays(),UI.day+1);render()},
-  scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week'){const L=Math.min(innerWidth>820?7:5,tripDays());UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-L+1)),L]}render();
+  scope:t=>{UI.scope=t.dataset.s;if(UI.scope==='week'){const L=Math.min(innerWidth>820?7:5,tripDays());UI.win=[Math.max(1,Math.min(UI.day-1,tripDays()-L+1)),L]}render();if(UI.scope==='trip'&&!PH())fitTrip();
     // the day you were on stays in view
     requestAnimationFrame(()=>{const b=$('#ibody'),r=b&&b.querySelector('.wrow.cur');if(r&&(r.offsetTop<b.scrollTop||r.offsetTop+r.offsetHeight>b.scrollTop+b.clientHeight))b.scrollTop=Math.max(0,r.offsetTop-40)})},
   mins:t=>{UI.mins=t.dataset.v==='1';render()},
@@ -689,11 +616,11 @@ Object.assign(ACT,{
   imore:t=>{const day=UI.scope==='day',wk=UI.scope==='week'||UI.scope==='city',I=n=>ic(n,16,2.1),R=[];
     if(day)R.push({v:'line',i:I('rowsbig'),b:'Hour line',on:!UI.mins},{v:'list',i:I('list'),b:'List',on:!!UI.mins});
     if(day&&!UI.mins||wk){const z=day?UI.dz||1:UI.hzd||1;R.push({v:'in',i:I('plus'),b:'Zoom in',off:z>=(day?DZ[1]:HZD)-.01},{v:'out',i:I('minus'),b:'Zoom out',off:z<=(day?DZ[0]:1)+.01})}
-    if(UI.scope!=='ideas')R.push({v:'photos',i:I('rows'),b:UI.nbmin?'Show the city photos':'Hide the city photos'});
+    if(day&&UI.mins)R.push({v:'photos',i:I('rows'),b:UI.nbmin?'Show the city photo':'Hide the city photo'});
     R.push({v:'pdf',i:I('download'),b:'Save as PDF'});
     selMenu(t,R,v=>{if(v==='line'||v==='list'){UI.mins=v==='list';render()}else if(v==='photos')ACT.nbmin();else if(v==='pdf')ACT.pdf();else{const k=v==='in'?1.5:1/1.5;day?dzSet((UI.dz||1)*k):hzdSet((UI.hzd||1)*k)}})},
   // a city in the route bar: the first time shows its first day, again opens the city
-  nbcity:t=>{const c=cityById(t.dataset.id);if(!c)return;const was=UI.nbsel===c.id;UI.nbsel=c.id;if(c===cityOnDay(UI.day)&&UI.scope==='day'){if(was)openCityCard(c.id,UI.day);else render();return}UI.day=cityStarts()[c.id]+(c.travel?0:Math.min(1,c.nights-1));if(UI.scope==='week'&&realCity(c))UI.scope='city';else if(UI.scope==='city')UI.scope=realCity(c)&&c!==cityOnDay(UI.day)?'city':'week';else if(UI.scope==='trip')UI.scope='day';render()},
+  nbcity:t=>{const c=cityById(t.dataset.id);if(!c)return;if(UI.scope==='trip'&&UI.open&&!PH()&&t.closest('.strk'))return ACT.skcity(t);const was=UI.nbsel===c.id;UI.nbsel=c.id;if(c===cityOnDay(UI.day)&&UI.scope==='day'){if(was)openCityCard(c.id,UI.day);else render();return}UI.day=cityStarts()[c.id]+(c.travel?0:Math.min(1,c.nights-1));if(UI.scope==='week'&&realCity(c))UI.scope='city';else if(UI.scope==='city')UI.scope=realCity(c)&&c!==cityOnDay(UI.day)?'city':'week';else if(UI.scope==='trip')UI.scope='day';render()},
   // a free slot on the day line: the + menu, on this day, with the time already typed
   dpadd:t=>{UI.qaDay=+t.dataset.d;UI.menu=true;UI.layers=false;UI.draw=false;renderTools();setTimeout(()=>{const q=$('#qain');if(!q)return;q.value=t.dataset.t+' ';q.focus();q.setSelectionRange(q.value.length,q.value.length)},40)},
   choose:t=>{const g=t.dataset.g,a=t.dataset.a;change(()=>T.choice[g]=a,{text:'made option '+a+' the plan'});toast('Option '+a+' is now the plan',true)},
@@ -728,22 +655,6 @@ document.addEventListener('click',e=>{const p=e.target.closest('.wlater');if(!p)
   document.addEventListener('pointerdown',e=>{if(innerWidth>820)return;const g=e.target.closest('#itin .igrab,#itin .ihd>div:first-of-type');if(!g)return;D={y:e.clientY,t:Date.now(),dy:0,grab:g.classList.contains('igrab')}},true);
   document.addEventListener('pointermove',e=>{if(!D)return;D.dy=Math.max(0,e.clientY-D.y);sheet().style.transform=`translateY(${D.dy}px)`},true);
   document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=sheet();if(d.dy>90||d.grab&&d.dy<6&&Date.now()-d.t<300)close();else{el.style.transition='transform .25s cubic-bezier(.2,.9,.25,1)';el.style.transform='';setTimeout(()=>el.style.transition='',260)}},true)})();
-// desktop: the handle resizes the itinerary (a strip of map always stays); a tap switches between low and tall
-const ihMax=()=>{const m=MAP.el?MAP.el.getBoundingClientRect().height:innerHeight-130;return Math.max(220,m-126)};
-function ihClamp(h){return Math.round(clamp(h,200,ihMax()))}
-UI.ih=+localStorage.ih||0;
-function ihFit(){if(innerWidth<=820||!MAP.el)return;const el=$('#itin');if(!el||el.classList.contains('hide'))return;const sh=el.offsetHeight+16;
-  const cs=T.cities.filter(c=>!c.travel&&c.lat!=null).map(c=>[c.lon,c.lat]);let pts=cs;
-  if(!pts.length){const o=T.items.filter(i=>i.city==='out'&&i.kind==='flight'&&inPlan(i));pts=[...new Set(o.flatMap(i=>[i.from,i.to]))].filter(a=>apLL(a)&&a!=='BOG').map(a=>apLL(a))}
-  if(!pts.length)return;const r=MAP.el.getBoundingClientRect(),vis=pts.some(p=>{const [x,y]=scr(p[0],p[1]);return x>0&&x<r.width&&y>0&&y<r.height-sh});if(vis)return;
-  const W0=256*Math.pow(2,MAP.z);if(pts.length===1){const [x,y]=wxy(pts[0][0],pts[0][1]);const z=clamp(MAP.z,3,8),W=256*Math.pow(2,z);camTo(z,x,y+(sh/2)/W);return}
-  fitMap(pts);const W=256*Math.pow(2,MAP.z);MAP.cy+=(sh/2)/W;drawMap()}
-(function(){let D=null;
-  document.addEventListener('pointerdown',e=>{if(innerWidth<=820)return;const g=e.target.closest('#itin .igrab');if(!g)return;e.preventDefault();const el=$('#itin');D={y:e.clientY,h:el.offsetHeight,t:Date.now(),dy:0}},true);
-  document.addEventListener('pointermove',e=>{if(!D)return;D.dy=e.clientY-D.y;const h=D.h-D.dy;$('#itin').style.setProperty('--ih',(h<200?Math.max(60,h):ihClamp(h))+'px');$('#itin').classList.toggle('closing',h<150)},true);
-  document.addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;const el=$('#itin');let h;
-    if(Math.abs(d.dy)<6&&Date.now()-d.t<300)h=d.h>260?240:ihClamp(Math.min(480,(ihMax()+126)*.5));else{if(d.h-d.dy<150){el.style.removeProperty('--ih');el.classList.remove('closing');UI.open=true;ACT.itin();return}h=ihClamp(d.h-d.dy)}
-    UI.ih=h;localStorage.ih=h;el.style.setProperty('--ih',h+'px');setTimeout(ihFit,60)},true)})();
 // ---------- choosing the city of a day: tap an open day, or the day already selected ----------
 function cityDayModal(){const d=UI.cdDay||UI.day,c=cityOnDay(d),m=UI.cdN||2,q=(UI.cdQ||'').toLowerCase();const real=c&&!c.travel;
   const trip=[...new Map(T.cities.filter(x=>!x.travel).map(x=>[x.name,x])).values()];

@@ -40,14 +40,15 @@ function fitMap(pts,pad=120){pts=pts.filter(p=>Number.isFinite(+p[0])&&Number.is
   if(innerWidth<=820){const L=96,R=40,Tp=150,B=200;const w=Math.max(120,r.width-L-R),h=Math.max(120,r.height-Tp-B);
     MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
     MAP.cx=(x0+x1)/2-(L-R)/2/W;MAP.cy=(y0+y1)/2-(Tp-B)/2/W;drawMap();return}
-  const sideW=UI.panel||UI.sheet?470:0;const w=Math.max(200,r.width-pad*2-sideW),h=Math.max(200,r.height-pad*2-90);
+  // in the room left beside the panels and above the line, with a margin for the names that hang off the dots
+  const F=mapFree(),m=Math.min(pad*.4,(F.x1-F.x0)/6),w=F.x1-F.x0-2*m,h=F.y1-F.y0-40;
   MAP.z=clamp(Math.log2(Math.min(w/((x1-x0)*256||1),h/((y1-y0)*256||1))),2,9.5);const W=mW();
-  MAP.cx=(x0+x1)/2+sideW/2/W;MAP.cy=(y0+y1)/2+40/W;drawMap()}
+  MAP.cx=(x0+x1)/2-((F.x0+F.x1)/2-r.width/2)/W;MAP.cy=(y0+y1)/2-((F.y0+F.y1)/2-r.height/2)/W;drawMap()}
 const PT=new Map();let PINCH=null;
 function initMap(){
   MAP.el=$('#map');MAP.ov=$('#ov');MAP.edges=$('#edges');initBase();
   const el=MAP.el;let moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.tgrp,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.pillbar,.ccard'))return;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.stn,.btag,.tear,.tgrp,.rpill,.wpin,.wlbl,.epin,.clbl2,.ctag,.phm,.ilbl,.clbl,.ppill,.edgechip,.phm,.npin,.ipin,.xpin,.xpbig,.alabel,.tlabel,.zoom,.tools,.menu,.lpop,.ecard,.side,.bsheet,.ccard'))return;
     if(MAP.tool==='pen'||MAP.tool==='route'||MAP.tool==='area'){MAP.pen=[unscr(e.offsetX,e.offsetY)];MAP.penKind=MAP.tool;el.setPointerCapture(e.pointerId);return}
     if(MAP.tool==='note'||MAP.tool==='pin'||MAP.tool==='text'){const [lon,lat]=unscr(e.offsetX,e.offsetY);addMapThing(MAP.tool,lon,lat);return}
     PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -301,7 +302,7 @@ function drawMap(){MAP.lastKey=null;if(!MAP.el||UI.view!=='map'||mapHidden())ret
   // cities, as on the map board: numbered pins, a plain label beside each, a photo box above cities with photos.
   // Nothing overlaps: a label that has no room is left out, and pins that touch merge into one (tap it to zoom in).
   const M=MAP.el.getBoundingClientRect();let obs=[];const nowT=performance.now();if(MAP.obsT&&nowT-MAP.obsT<250)obs=MAP.obs;else{MAP.obsT=nowT;MAP.obs=obs;
-  for(const q of ['#side','.tools','#pill','#itin','#mtabs','.zoom','.edgechip','.tright','.attrib','#ccard','.lpop','.menu','#xview']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
+  for(const q of ['#side','.tools','#line','#itin:not(.sky)','.sky .ihd','.skc','.skp','#mtabs','.zoom','.edgechip','.tleft','.pill','.tright','.rail','.attrib','#ccard','.lpop','.menu','#xview']){document.querySelectorAll(q).forEach(e=>{if(e.closest('#ov'))return;const b=e.getBoundingClientRect();if(b.width&&b.height&&getComputedStyle(e).display!=='none'&&!e.classList.contains('hide'))obs.push([b.left-M.left-4,b.top-M.top-4,b.right-M.left+4,b.bottom-M.top+4])})}}
   const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];const placed=[];const free=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
   // a badge that belongs on the route may sit on the route's own line (marked .rt), never on a pin or a label
   const freeOn=r=>!obs.some(b=>hit(r,b))&&!placed.some(b=>!b.rt&&hit(r,b))&&r[0]>2&&r[2]<W-2&&r[1]>2&&r[3]<H-2;
@@ -602,13 +603,13 @@ function drawEdges(W,H,placed){const box=MAP.edges;if(!box)return;const f=MAP.pi
   W=W||MAP.el.clientWidth;H=H||MAP.el.clientHeight;box.style.opacity=f.toFixed(2);box.innerHTML=edgePins(W,H,placed)}
 function edgePins(W,H,placed){const cs=T.cities.filter(c=>!c.travel);if(!cs.length)return '';const [clon,clat]=unscr(W/2,H/2);const here={lon:clon,lat:clat};
   const cur=cs.reduce((a,c)=>km(here,c)<km(here,a)?c:a,cs[0]);const k=cs.indexOf(cur);const st=cityStarts();
-  const ph=innerWidth<=820,lims={l:[ph?320:500,H-(ph?200:110)],r:[ph?175:80,H-(ph?200:110)]},cx=W/2,cy=H/2,used={l:[],r:[]};let h='';
+  const ph=innerWidth<=820,F=ph?null:mapFree(),it=$('#itin'),pl=F&&it&&!it.classList.contains('hide')&&!it.classList.contains('sky')?it.getBoundingClientRect().right-F.r.left:0,sd=$('#side'),pr=F&&sd&&!sd.classList.contains('hide')?W-(sd.getBoundingClientRect().left-F.r.left):0,lims={l:[ph?320:500,ph?H-200:F.y1],r:[ph?175:160,ph?H-200:F.y1]},cx=F?(F.x0+F.x1)/2:W/2,cy=F?(F.y0+F.y1)/2:H/2,used={l:[],r:[]};let h='';
   for(const c of [cs[k-1],cs[k+1]]){if(!c)continue;const [x,y]=scr(c.lon,c.lat);if(x>-20&&x<W+20&&y>-20&&y<H+20)continue;
-    const dx=x-cx,dy=y-cy,side=dx<0?'l':'r',ex=side==='l'?0:W;let ey=Math.abs(dx)>1?cy+dy*(ex-cx)/dx:(dy<0?-1e4:1e4);
+    const dx=x-cx,dy=y-cy,side=dx<0?'l':'r',ex=side==='l'?pl:W-pr;let ey=Math.abs(dx)>1?cy+dy*(ex-cx)/dx:(dy<0?-1e4:1e4);
     const [t0,t1]=lims[side];ey=clamp(ey,t0+22,t1-22);for(const u of used[side])if(Math.abs(u-ey)<50)ey=u+(ey>=u&&u+50<t1-22?50:-50);used[side].push(ey);
     const d=Math.round(km(here,c)),name=esc(c.name.split(' · ')[0]),w=Math.max(name.length*7.4,fmtN(d).length*6.4+22)+66;
-    if(placed)placed.push(side==='l'?[0,ey-24,w+8,ey+24]:[W-w-8,ey-24,W,ey+24]);
-    h+=`<span class="epin ${side}" style="top:${ey.toFixed(0)}px;--pc:${c.color}" data-goto="${c.id}" aria-label="Go to ${esc(c.name)}"><i>${ic(side==='l'?'chevl':'chev',14,2.6)}</i><b>${st[c.id]}</b><small><em>${name}</em>${fmtN(d)} km</small></span>`}
+    if(placed)placed.push(side==='l'?[pl,ey-24,pl+w+8,ey+24]:[W-pr-w-8,ey-24,W-pr,ey+24]);
+    h+=`<span class="epin ${side}" style="top:${ey.toFixed(0)}px;${side==='l'?`left:${pl}`:`right:${pr}`}px;--pc:${c.color}" data-goto="${c.id}" aria-label="Go to ${esc(c.name)}"><i>${ic(side==='l'?'chevl':'chev',14,2.6)}</i><b>${st[c.id]}</b><small><em>${name}</em>${fmtN(d)} km</small></span>`}
   return h}
 // ---------- city trains: each metro line in its own colour under the map's labels, stations once zoomed in ----------
 // data/metro.json (tools/metro.py, OpenStreetMap) carries the fares too (tools/metro_fares.json, from the operators' pages)

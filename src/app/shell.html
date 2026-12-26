@@ -24,6 +24,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trip">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/names-ja.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/names-zh.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <style>
@@ -74,8 +76,8 @@ __CSS__
 
   <aside class="side hide" id="side" aria-label="Details"></aside>
   <button class="rail" id="rail" data-act="sheet" aria-label="Open the trip sheet"></button>
-  <div class="pillbar" id="pill"></div>
   <section class="bsheet hide" id="itin" aria-label="Itinerary" tabindex="-1"></section>
+  <nav class="line" id="line" aria-label="The days of the trip"></nav>
   <section class="pview hide" id="pview" aria-label="Photos"></section>
   <section class="xview hide" id="xview" aria-label="Explore"></section>
   <section class="today" id="today" aria-label="Today"></section>
@@ -86,7 +88,7 @@ __CSS__
   <nav class="mtabs" id="mtabs" aria-label="Sections"></nav>
 </div>
 <!-- what shows until the planner is up: the page's own shapes, empty -->
-<div class="boot" id="boot" aria-hidden="true"><div class="bt"><i style="width:148px"></i><i style="width:190px"></i><i style="width:36px"></i></div><div class="bs"><i style="width:55%"></i><i></i><i></i><i style="width:80%"></i></div><div class="bn"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="boot" id="boot" aria-hidden="true"><div class="bt"><i></i><i></i><i></i></div><div class="bn"></div></div>
 <noscript><div class="nojs"><b>This planner needs JavaScript</b><span>Turn it on for this page, then reload.</span></div></noscript>
 <script>
 const AIRPORTS=[];

@@ -9,7 +9,9 @@ await m.reload();await m.waitForTimeout(2500);
 const show=()=>m.evaluate(()=>JSON.stringify(T.items.filter(i=>i.kind==='flight').map(i=>({id:i.id,title:i.title,from:i.from,to:i.to,t:i.t,dur:i.dur,price:i.price,sub:i.sub,stops:i.stops,day:dayOfItem(i)}))));
 console.log('merged',await show());
 await m.click('#mtabs [data-tab=sheet]');await m.waitForTimeout(500);
-console.log('sheet',await m.evaluate(()=>[...document.querySelectorAll('.lkpill')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).join(' | ')),await m.evaluate(()=>document.querySelector('.lkbar').textContent.replace(/\s+/g,' ')));
+console.log('sheet',await m.evaluate(()=>[...document.querySelectorAll('.shd .lkdh')].map(p=>p.innerText.replace(/\s+/g,' ').trim()).join(' | ')),await m.evaluate(()=>document.querySelector('.shn').innerText.replace(/\s+/g,' ')));
+// the bars of the days and what has no day add up to the total
+console.log('days add up',await m.evaluate(()=>{const C=dayCosts();return Math.abs(C.D.reduce((a,o)=>a+(o?o.all:0),0)+C.loose-C.te.total)<1&&Math.abs(C.loose)<1}));
 await m.screenshot({path:'out/fs_sheet.png'});
 await m.click('#mtabs [data-tab=plan]');await m.waitForTimeout(300);await m.evaluate(()=>{UI.scope='day';UI.day=1;render()});await m.waitForTimeout(400);
 console.log('day',await m.evaluate(()=>(document.querySelector('.tklist')||{}).textContent.replace(/\s+/g,' ')));await m.screenshot({path:'out/fs_day.png'});

@@ -3,7 +3,7 @@
 let GD=null;
 function gdLoad(){if(gdLoad.on)return;gdLoad.on=1;fetch('data/guide.json?v='+DATAV).then(r=>r.json()).then(d=>{GD=d;GD.P={};GD.C={};GD.D={};GD.R={};
   for(const p of d.places)GD.P[p.id]=p;GD.loose=d.places.filter(p=>!p.ll);d.places=GD.places=d.places.filter(p=>p.ll);for(const c of d.cities)GD.C[c.id]=c;for(const x of d.days)GD.D[x.id]=x;for(const r of d.routes)GD.R[r.id]=r;GD.B={};for(const b of d.brands||[])GD.B[b.id]=b;for(const [a,k] of Object.entries(d.alias||{}))if(GD.P[k])GD.P[a]=GD.P[k];
-  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.splph,.nbs.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender();if(UI.scope==='ideas')render()}).catch(()=>{gdLoad.on=0})}
+  if(exOn()){renderExplore();gFit();drawMap()}else if(document.querySelector('.dstart,.shbd.np,.nbs.np,.skp.np')||UI.panel==='todo')render();if(UI.modal==='plan'&&typeof planRender==='function')planRender();if(UI.scope==='ideas')render()}).catch(()=>{gdLoad.on=0})}
 const GMAIN={China:['beijing','shanghai','chongqing','hongkong'],Japan:['tokyo','kyoto','osaka']};
 const GK={sight:['Sight','sight'],temple:['Temple','sight'],museum:['Museum','cam'],view:['View','eye'],nature:['Nature','sun'],exp:['Experience','star'],gem:['Hidden gem','star'],night:['Night','idea'],shop:['Shopping','bag'],tech:['Tech','chip'],food:['Food','food'],hotel:['Stay','bed'],walk:['Walk','walk']};
 const GKC={sight:'#B45309',temple:'#9A3412',museum:'#7C3AED',view:'#0369A1',nature:'#15803D',exp:'#DB2777',gem:'#CA8A04',night:'#312E81',shop:'#0F766E',tech:'#0891B2',food:'#DC2626',hotel:'#334155',walk:'#0E7490'};
@@ -226,7 +226,7 @@ function gPut(d,n){const c=cityOnDay(n);if(!c)return;const st=cityStarts()[c.id]
 // ---- the map ----
 // the part of the map that Explore leaves free, in the map's own pixels
 function exFree(){const r=MAP.el.getBoundingClientRect(),f=exFrame();
-  if(gDock())return {x0:24,y0:24,x1:Math.max(200,r.width-($('#xview')||{}).offsetWidth-24||r.width-560),y1:r.height-24,r};
+  if(gDock())return {x0:24,y0:24,x1:Math.max(200,r.width-($('#xview')||{}).offsetWidth-40||r.width-560),y1:r.height-24,r};
   const top=Math.min(r.height,f.top+f[XS.snap==='high'?'mid':XS.snap]-r.top);return {x0:30,y0:f.ph?70:30,x1:r.width-30,y1:Math.max((f.ph?70:30)+120,top-30),r}}
 function fitFree(lls,maxZ=15){if(!MAP.el||!lls.length)return;const F=exFree(),pts=lls.map(([lat,lon])=>wxy(lon,lat)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=F.x1-F.x0-60,h=F.y1-F.y0-70;

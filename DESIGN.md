@@ -1,7 +1,8 @@
 # Design system
 
-The planner should look like one calm product: white surfaces, grey type, one orange accent, colour only
-where it carries meaning (a city, a kind of item, a status). This file is the contract for every change to
+The planner should look like one calm product: white surfaces with big round corners floating over the map, light type
+with large numbers, one orange accent, colour only where it carries meaning (a city, a kind of item, a status). Its one
+big idea is **the line**: the whole trip is a transit line, one colour a city, and every view is a way of standing on it. This file is the contract for every change to
 the interface, by a person or an AI tool.
 
 ## Rules
@@ -14,8 +15,8 @@ the interface, by a person or an AI tool.
    almost always an existing one with different content.
 3. **Edit styles in place.** Don't add a later "v2" section that overrides an earlier one (`strip v3` to
    `strip v6` in `app.css` are what this rule stops). Change the original rule and delete what it replaces.
-4. **Colour is information.** Greys for structure, `--ink` fill for a panel's main button, `--accent` only for
-   *Add* and the current selection, category colours (`KIND` in `core.js`) for item kinds, city colours (`CCOL`) for
+4. **Colour is information.** Greys for structure, `--ink` fill for a panel's main button and the tab you are on, `--accent` only for
+   *Add*, *Play* and the current selection, category colours (`KIND` in `core.js`) for item kinds, city colours (`CCOL`) for
    cities, status colours (`STATUS`) for idea / option / chosen / booked / paid. No decorative gradients,
    tinted cards or coloured section headers.
 5. **Restraint.** One primary action per view. Text says what a thing is, not how good it is. No emoji in UI
@@ -32,10 +33,10 @@ the interface, by a person or an AI tool.
 | Lines | `--line-soft` `--line` `--line-strong` | dividers inside cards / card and input borders / focused or pressed borders |
 | Accent | `--accent` `--accent-ink` `--accent-soft` `--accent-tint` | Add button and selection / accent text on white / selected row / selected chip |
 | States | `--ok*` `--warn*` `--bad*` `--link` | confirmed and under budget / attention / over budget and errors / links |
-| Type | `--fs-11` … `--fs-28` | six sizes: 11 labels, map tags and day-strip letters; 12, 13 body and controls; 15 titles of cards and of the trip, and reading text; 20 a sheet's title and totals; 28 headings |
-| Weight | `--fw-regular` … `--fw-heavy` | semibold for labels and titles, bold for numbers, heavy only for the one big total on a screen |
+| Type | `--fs-11` … `--fs-28`, `--fs-44` `--fs-72` | six sizes for text: 11 labels, map tags and day-strip letters; 12, 13 body and controls; 15 titles of cards and of the trip, and reading text; 20 a sheet's title and totals; 28 headings. Two for the one figure a screen is about: 44 the trip's total, 72 the day's number |
+| Weight | `--fw-regular` … `--fw-heavy` | semibold (550) for labels and titles, bold (600) for numbers, heavy (650) only for the one big total on a screen. Nothing heavier: size makes the hierarchy, not weight |
 | Space | `--sp-1` … `--sp-10` | 4 px grid: 8 inside controls, 12–16 inside cards, 20–24 between sections |
-| Corners | `--r-xs` `--r-sm` `--r-md` `--r-lg` `--r-xl` `--r-pill` | tags / chips and inputs / cards and buttons / panels and sheets / big sheets / pills and avatars |
+| Corners | `--r-xs` `--r-sm` `--r-md` `--r-lg` `--r-xl` `--r-pill` | tags / inputs and small tiles / rows and tiles inside a card / cards / floating panels and sheets / buttons, tabs, chips and avatars |
 | Focus and selection | `--focus` `--sel` | keyboard focus ring (accent, on every control) / the chosen card and a field being typed in (ink). Always as `outline`, never a second border |
 | Overlay | `--scrim` | the shade behind a dialog or a full-page panel |
 | Drawn once | `--chev` `--blank` | the arrow of every list field / the quiet tile of a photo that has not come |
@@ -46,8 +47,16 @@ the interface, by a person or an AI tool.
 
 | Need | Use | Where |
 |---|---|---|
-| Choose one of 2–5 views | `.segs` segmented control | trip sheet Day / Place / Kind / Person |
-| Main action in a panel | `.pri` button (ink fill) | panel footers (`.pfoot`) |
+| Where you are in the app | the header's `.segs` and the phone's `.mtabs`: the current one is a black pill | Map / Explore / Photos, the phone's tabs |
+| Choose one of 2–5 views | `.segs` segmented control; `.shs` on the sheet, black pill too | itinerary Day / Week / Trip, trip sheet Day / Place / Kind / Person |
+| Move through the trip | **the line** (`#line`, `lineTrack` in `line.js`): one stretch per city in its colour, a black marker to drag, trains and flights between stretches | bottom of the desktop, top of the phone's day |
+| The trip at a glance | **the skyline** (`tripSky`): a tower per city, as wide as its nights, as tall as a night costs; hold one and carry it to change the order | itinerary Trip (desktop); the phone's cards `.rcd` |
+| A day's opening | `dayHero(d)`: the city's photo, the day's number at 72, the city's own name down the side; what follows is a white sheet (`.dcard`) over its foot | Day, the day peek on the map |
+| Figures of a day or a flight | `.sts` / `.st`: grey tiles inside the white card, number over label | Day |
+| Money | the trip sheet (`sheet.js`): dark head with the total and the budget gauge, bars of the days (`.shc`, they stay in sight), white sheet over it | `#side.sheet` |
+| Parts of a whole | `mosaic()`: tiles sized by their share, in the kind's colour | trip sheet Kind |
+| Who owes whom | `.shtk` ticket: from, to, the amount, one action | trip sheet Person |
+| Main action in a panel | `.pri` button (ink pill) | panel footers (`.pfoot`) |
 | Secondary action | `.ghostb` (white, `--line` border) | "Share", "1 to book" |
 | Icon-only action | `.ib` round icon button | editor and panel headers |
 | A thing in the plan (draggable) | `.wchip` | day lanes, "No date yet" tray |
@@ -65,7 +74,7 @@ the interface, by a person or an AI tool.
 | What a view is and moving through it | the itinerary header: title, one line under it, ‹ › beside it; the views' switch, Places, `⋯` and close on the right | Day, Week, Trip, Places |
 | Actions used now and then | the `⋯` button with `selMenu(at,rows,pick)` | zoom, hour line or list, city photos, Save as PDF |
 | A stop on the desktop day line | `.dpc`: photo, its number on the map (`.dpn`), name, until when, price; between two stops the ways to get there (`hopRows`) | day, day plans |
-| Rows of money | `.lkday` (a heading that stays) with `.lkr` rows: picture or kind icon, name, time, price | trip sheet Day |
+| Rows of money | `.lkday`: the day's round number on the city's line, its total, and inside `.lkr` rows: picture or kind icon, name, time, price | trip sheet Day |
 | Save something from a photo | `.xq` in the photo's corner: + saves, a green check when it is in the trip | Explore, ideas in Photos |
 | Sheet over the map | the side panel (`#side`) on desktop, bottom sheet on phone | panels, trip sheet, Explore |
 

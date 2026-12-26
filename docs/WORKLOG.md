@@ -571,3 +571,25 @@ UI/UX/design language choices." Then: "Fix ui and ux make it look pretty".
 - Map: sea and the trip's countries from the first moment, not a beige sheet.
 - Contrast and touch: white on orange numbers, map tags and week names darker; small buttons answer a 44 px square on touch.
 
+## The line, the skyline and the sheet: a new look (26 Dec)
+
+**Asked.** "It's polished. But i want it to look like a creative genius looked at thw site and improved it 10x". Then, while it was being
+built: "Still should follow lightly the design language of the app", two reference boards (white cards with big corners on pale grey,
+black pills, big light numbers, round icons, a white sheet over a dark head), "Add some creativeness to it" and "Remake the sheet".
+
+**Built.** The same product, around one idea: the trip is a transit line.
+- The line runs along the bottom of the desktop in every view, one stretch per city in its colour, with a marker to drag from day to day
+  and Play to travel it. The map takes the whole window; the header, the tools and the panels float over it.
+- Trip is a skyline: a tower per city with its photo and its own name (東京, 上海), as wide as its nights and as tall as a night costs.
+  A tap shows its card, holding and carrying it changes the order. On the phone the same cities run down the line as photo cards.
+- A day opens with the city's photo, its number at 72 px and the city's name down the side; the stops hang from a line with their
+  number, what they take and the way to the next.
+- Trip sheet, from nothing: a dark head with the total against the budget; the 28 days as bars that stay in sight and are dragged like the
+  line; days with their rows; cities at the scale of what they cost; kinds as a mosaic; debts as tickets. The Table view is gone (the
+  spreadsheet export has every row).
+- The bars of the days add up to the total to the peso (`tests/e2e/sheet.js` checks it).
+
+**Fixed on the way.** Letting go of the day marker counted as a tap and opened the city's window. A price tapped in the Day list
+broke. A city's rides on the day you arrive mixed in the stops of the city before it (a 1,768 km DiDi).
+
+**Check.** `sheet.js` is a new browser script (desktop and phone); `strip.js` drags the marker and a tower, and undoes it.

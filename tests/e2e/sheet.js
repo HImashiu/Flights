@@ -1,0 +1,24 @@
+// the trip sheet, on the desktop and on the phone: the bars, the four ways to see the money, a price typed in its row, a debt settled
+const {chromium,devices}=require('./pw.js');(async()=>{const b=await chromium.launch();const errs=[];
+const run=async(nm,o)=>{const c=await b.newContext(o),p=await c.newPage(),out=[];p.on('pageerror',e=>errs.push(nm+' '+e.message));p.setDefaultTimeout(8000);
+  await p.route(/supabase/,r=>r.request().method()==='GET'?r.continue():r.abort());await p.addInitScript(()=>{localStorage['trip-planner-me']='A'});
+  await p.goto('http://localhost:8765/');await p.waitForTimeout(2500);const ev=s=>p.evaluate(s);
+  const chk=async(n,f)=>{try{out.push(nm+' '+n+' -> '+await f())}catch(e){out.push(nm+' '+n+' FAIL '+e.message.split('\n')[0]);errs.push(nm+' '+n)}};
+  if(o.isMobile)await p.click('#mtabs [data-tab=sheet]');else await ev('UI.panel=null;UI.sheet=true;render()');await p.waitForTimeout(400);
+  await chk('days add up to the total',()=>ev('(()=>{const C=dayCosts();return Math.abs(C.D.reduce((a,o)=>a+(o?o.all:0),0)+C.loose-C.te.total)<1})()'));
+  await chk('a tap on a bar opens its day',async()=>{const r=await p.locator('#shp').boundingBox(),n=await ev('tripDays()'),d=Math.min(9,n-2);await p.mouse.click(r.x+r.width*(d-.5)/n,r.y+30);await p.waitForTimeout(500);
+    return d===await ev('UI.day')&&await p.locator(`.lkday.on[data-sd="${d}"]`).isVisible()});
+  await chk('dragging along them moves the list',async()=>{const r=await p.locator('#shp').boundingBox(),n=await ev('tripDays()');await p.mouse.move(r.x+4,r.y+30);await p.mouse.down();const y0=await ev("document.querySelector('#sbody').scrollTop");
+    for(let i=1;i<=10;i++){await p.mouse.move(r.x+r.width*.8*i/10,r.y+30);await p.waitForTimeout(12)}const y1=await ev("document.querySelector('#sbody').scrollTop");await p.mouse.up();await p.waitForTimeout(400);return y1>y0&&'day '+await ev('UI.day')});
+  await chk('a day opens and closes',async()=>{const h=p.locator('.lkdh').nth(1);await h.scrollIntoViewIfNeeded();const o0=await h.getAttribute('aria-expanded');await h.click();await p.waitForTimeout(400);return o0+' -> '+await p.locator('.lkdh').nth(1).getAttribute('aria-expanded')});
+  await chk('a price typed in its row',async()=>{const id=await ev("(()=>{const e=document.querySelector('.lkday.on .lkpr[data-id]');return e&&e.dataset.id})()");if(!id)return 'no open day with a price';
+    const L=p.locator(`.lkpr[data-id="${id}"]`).first();await L.scrollIntoViewIfNeeded();await L.click();await p.locator('.lkpr input').fill('1200 JPY');await p.keyboard.press('Enter');await p.waitForTimeout(300);
+    return await ev(`(({price,cur})=>price+' '+cur)(T.items.find(i=>i.id==='${id}'))`)});
+  for(const [v,q] of [['P','.shcd'],['K','.shmo button'],['U','.shpr']])await chk('tab '+v,async()=>{await p.click(`.shs [data-v="${v}"]`);await p.waitForTimeout(350);return await p.locator(q).count()});
+  await chk('a debt marked as paid',async()=>{const n=await p.locator('[data-act=mpaid]').count();if(!n)return 'nobody owes';await p.locator('[data-act=mpaid]').first().click();await p.waitForTimeout(300);return n+' -> '+await p.locator('[data-act=mpaid]').count()});
+  await chk('a tile opens its kind',async()=>{await p.click('.shs [data-v="K"]');await p.waitForTimeout(300);await p.locator('.shmo button').first().click();await p.waitForTimeout(600);return await p.locator('.shmo button[aria-expanded=true]').count()===1&&await p.locator('.shv .tr.l2').count()+' rows'});
+  await chk('to price',async()=>{const f=p.locator('[data-act=sf]').first();if(!await f.count())return 'nothing to price';await ev("document.querySelector('#sbody').scrollTop=0");await f.click();await p.waitForTimeout(300);return await p.locator('.shv .tr').count()+' rows'});
+  await chk('nothing wider than the sheet',()=>ev("(()=>{const b=document.querySelector('#sbody');return b.scrollWidth<=b.clientWidth+1})()"));
+  console.log(out.join('\n'));await c.close()};
+await Promise.all([run('pc',{viewport:{width:1280,height:800}}),run('ph',{...devices['Pixel 7'],viewport:{width:375,height:812}})]);
+console.log(errs.length?errs:'no errors');await b.close()})();

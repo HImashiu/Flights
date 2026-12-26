@@ -1,13 +1,13 @@
 // ---------- city view: a real street map (OpenStreetMap) with the day's stops and how to get between them ----------
 const CV={id:null,z:13,x:0,y:0};const RTCACHE={};const TS=256;
 const lx=lon=>(lon+180)/360, ly=lat=>{const s=Math.sin(lat*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
-function openCity(id){const c=cityById(id);if(!c)return;UI.cityView=id;UI.view='map';const s=cityStarts()[id];if(UI.day<s||UI.day>s+Math.max(0,c.nights-1))UI.day=s;
+function openCity(id){const c=cityById(id);if(!c)return;UI.cityView=id;UI.view='map';UI.open=false;if(PH())UI.tab='map';const s=cityStarts()[id];if(UI.day<s||UI.day>s+Math.max(0,c.nights-1))UI.day=s;
   const st=dayStops();const pts=st.length?st:[c];cvFit(pts);UI.panel='ride';UI.form={};render()}
 function cvFit(pts){const el=$('#city');const W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight;const xs=pts.map(p=>lx(p.lon)),ys=pts.map(p=>ly(p.lat));
   const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);let z=15;while(z>10&&(dx*TS*2**z>W-520||dy*TS*2**z>H-260))z--;
   CV.z=z;CV.x=(Math.max(...xs)+Math.min(...xs))/2;CV.y=(Math.max(...ys)+Math.min(...ys))/2;const side=UI.panel||UI.sheet?200:0;CV.x+=side/(TS*2**z)}
 function dayStops(){const c=cityById(UI.cityView);if(!c)return[];const d=UI.day;
-  const its=T.items.filter(i=>dayOfItem(i)===d&&i.lat&&i.kind!=='ride'&&i.kind!=='flight'&&i.kind!=='train'&&(!i.grp||isChosen(i))&&i.kind!=='stay').sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
+  const its=T.items.filter(i=>i.city===c.id&&dayOfItem(i)===d&&i.lat&&i.kind!=='ride'&&i.kind!=='flight'&&i.kind!=='train'&&(!i.grp||isChosen(i))&&i.kind!=='stay').sort((a,b)=>(toMin(a.t)??9999)-(toMin(b.t)??9999));
   const stay=T.items.find(i=>i.kind==='stay'&&i.city===c.id&&isChosen(i)&&i.lat);const out=stay?[stay,...its]:its;
   // arriving that day by train or plane: start from the station or airport
   const arr=T.items.find(i=>isMove(i)&&(!i.grp||isChosen(i))&&dayOfItem(i)===d&&i.to&&(STA.get(i.to)||AP.get(i.to))&&km(STA.get(i.to)||AP.get(i.to),c)<80);
@@ -51,12 +51,12 @@ function renderCity(){const el=$('#city');const c=cityById(UI.cityView);if(!c){e
     return `<span class="rlab ${g.mode}" style="left:${x}px;top:${y}px" data-act="leg2" data-k="${k}">${t}</span>`}).join('');
   const pins=st.map((i,k)=>{const [x,y]=cvPx(i.lon,i.lat);const K=KIND[i.kind]||KIND.other;return `<div class="lchip" style="left:${x}px;top:${y}px" data-item="${i.id}" data-hov="${i.id}"><span class="dn" style="background:${i.arrival?'var(--ink-2)':i.kind==='stay'?K.fg:'var(--accent)'}">${i.arrival?ic(i.kind==='flight'?'plane':'train',11,2.4):i.kind==='stay'?ic('bed',11,2.4):k}</span>${esc(i.title)}${i.t?' · '+i.t:''}</div>`}).join('');
   const other=T.items.filter(i=>i.city===c.id&&i.lat&&!st.includes(i)&&i.kind!=='ride').map(i=>{const [x,y]=cvPx(i.lon,i.lat);if(x<-40||y<-40||x>W+40||y>H+40)return '';const K=KIND[i.kind]||KIND.other;
-    return `<div class="lchip" style="left:${x}px;top:${y}px;opacity:.8;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" title="${dayOfItem(i)?'Day '+dayOfItem(i):'No date yet'}">${ic(K.icon,11,2.2)}${esc(i.title)}</div>`}).join('');
+    return `<div class="lchip" style="left:${x}px;top:${y}px;background:${K.bg};color:${K.fg}" data-item="${i.id}" data-hov="${i.id}" title="${dayOfItem(i)?'Day '+dayOfItem(i):'No date yet'}">${ic(K.icon,11,2.2)}${esc(i.title)}</div>`}).join('');
   const s=cityStarts()[c.id],last=s+Math.max(0,c.nights-1);
   el.innerHTML=tiles+`<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${paths}</svg>${other}${chips}${pins}
    <div class="crumb"><button class="ib" data-act="cityback" aria-label="Back to the trip">${ic('chevl',14,2.6)}</button><b data-act="cityback" style="cursor:pointer">${esc(c.country)}</b><span>/</span><b>${esc(c.name)}</b><span>/</span>
    <button class="ib" data-act="cday" data-d="-1" ${UI.day<=s?'disabled':''} aria-label="Day before">${ic('chevl',13,2.6)}</button><b>Day ${UI.day} · ${fmtDay(UI.day,{weekday:'short',day:'numeric',month:'short'})}</b><button class="ib" data-act="cday" data-d="1" ${UI.day>=last?'disabled':''} aria-label="Next day">${ic('chevr',13,2.6)}</button></div>
-   <div class="zoom" style="position:absolute;right:16px;bottom:96px;display:flex;flex-direction:column;gap:6px;z-index:8"><button class="tb" data-act="czin" aria-label="Zoom in">${ic('plus',16)}</button><button class="tb" data-act="czout" aria-label="Zoom out">${ic('minus',16)}</button></div>
+   <div class="zoom"><button data-act="czin" aria-label="Zoom in">${ic('plus',16)}</button><button data-act="czout" aria-label="Zoom out">${ic('minus',16)}</button></div>
    <div style="position:absolute;right:6px;bottom:4px;font-size:var(--fs-11);background:rgba(255,255,255,.85);padding:1px 6px;border-radius:4px;z-index:8">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · routes FOSSGIS</div>`;
   fetchRoutes()}
 function cvZoom(px,py,dz){const el=$('#city');const W=el.clientWidth,H=el.clientHeight;const n=TS*2**CV.z;const lxp=CV.x+(px-W/2)/n,lyp=CV.y+(py-H/2)/n;

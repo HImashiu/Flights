@@ -7,7 +7,7 @@ function tkCard(o){return `<div class="tkt ${o.on?'on':''}" ${o.attrs}><div clas
   ${o.extra||''}<div class="tkf"><span class="tks">${o.status}</span><span class="tkp">${o.price}${o.price?'<small>/each</small>':''}</span></div></div>`}
 const AP=new Map((typeof AIRPORTS!=='undefined'?AIRPORTS:[]).map(a=>[a[0],{code:a[0],name:a[1],city:a[2],country:a[3],lat:a[4],lon:a[5]}]));
 const PANEL_INIT={};
-function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${bg};color:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}
+function phd(icn,bg,fg,title,sub){return `<div class="phd"><span class="mi" style="background:${fg}">${ic(icn,16)}</span><div style="min-width:0"><b>${title}</b>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="ib" data-act="close" aria-label="Close" style="margin-left:auto">${ic('x',16)}</button></div>`}
 function fd(label,inner,style=''){return `<label class="fd" style="${style}"><span>${label}</span>${inner}</label>`}
 function daySelect(name,val,withNone=true){const n=tripDays();return `<select data-f="${name}">${withNone?`<option value="" ${val==null?'selected':''}>No date yet</option>`:''}${Array.from({length:n},(_,k)=>`<option value="${k+1}" ${val===k+1?'selected':''}>Day ${k+1} · ${fmtDay(k+1,{weekday:'short',day:'numeric',month:'short'})} · ${esc(cName(cityOnDay(k+1)))}</option>`).join('')}</select>`}
 function curSelect(name,val){return `<select data-f="${name}">${Object.keys(T.rates).map(c=>`<option ${c===val?'selected':''}>${c}</option>`).join('')}</select>`}

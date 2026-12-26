@@ -108,7 +108,7 @@ function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a
 const myMax=()=>+localStorage.getItem('mymax-'+ME)||0;
 function myLimitRows(){const m=myMax();if(!m)return `<button class="sec sm" data-act="setmymax">Set my own limit</button>`;const te=tripEach().total,over=te-m;
   const mine=T.items.filter(i=>inPlan(i)&&sharers(i).includes(ME)&&!isMove(i)&&i.kind!=='stay'&&(eachCost(i)||0)>0&&sharers(i).length>1).sort((a,b)=>eachCost(b)-eachCost(a));
-  return `<div class="pbud">${av(ME,22)}<span class="tbar"><i style="width:${clamp(te/m*100,0,100)}%;${over>0?'background:var(--bad)':''}"></i></span><b>${fmtN(te)}</b></div>
+  return `${shBud(ME,te,m)}
     <div class="k">My own limit ${fmtN(m)} · only on this phone · <button class="lnk" data-act="setmymax">change</button></div>
     ${over>0?`<div class="hint keep warn">${ic('info',13)}<span>${fmtN(over)} over your limit. Shared plans you could sit out:</span></div>${mine.slice(0,5).map(i=>`<div class="prow">${ic((KIND[i.kind]||KIND.other).icon,16)}<div><b>${esc(i.title)}</b><small>${fmtN(eachCost(i))} each</small></div><button class="sec sm" data-act="skipme" data-id="${i.id}">Skip me</button></div>`).join('')}`:''}`}
 

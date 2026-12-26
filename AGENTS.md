@@ -39,8 +39,9 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/map.js`, `mapstyle.js`, `anim.js` | Trip map: land, rail lines, flight/train routes, tags with tails, moving vehicles |
 | `src/app/city.js` | Street map of a city (OpenStreetMap), walks, rides between stops |
 | `src/app/itin.js` | Itinerary: Day / Week / City / Trip views, day strip, timeline (`tX`/`xT`, `ixW`, lanes, drag, pinch zoom), travel-day card |
+| `src/app/line.js` | The line along the bottom, the skyline of the Trip view (towers, the city card, carrying a tower to change the order), the opening of a day (`dayHero`), the trip's figures |
 | `src/app/routes.js` | Route plans: cities and nights with no dates (`T.routes`), their card in No date yet, the editor in the Route sheet, the dashed route on the map, Put on (`setCityAt`) |
-| `src/app/sheet.js` | Trip sheet: costs by day / place / kind / person, budgets, settle up, Table view |
+| `src/app/sheet.js` | Trip sheet: the head with the total and the budget (`shHead`), the bars of the days (`shBars`, `dayCosts`: they add up to the total), Day / Place / Kind (`mosaic`) / Person, what is left to price and to book |
 | `src/app/panels.js` | Add panels: flight form (`fPts`, `fPlan`, `fsave`, `fEditOpen`), train, stay, place, photos, to-do; `tkCard` ticket card; airport data `AP`, time zones `fTz` |
 | `src/app/views.js` | Item editor, Day view stop list, popups, photos |
 | `src/app/explore.js`, `guide.js` | Explore photo wall and the city guide (data: `data/explore.json`, `data/guide.json`) |
@@ -53,7 +54,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/icons.js` | Line icons (`ic(name,size,stroke)`) |
 | `data/` | `ap.json` airports, `rail.json` rail tracks (OSM), `explore.json`, `guide.json`, `metro.json` (map's metro lines), `transit.json` (each line's stations in order, with fares and hours) |
 | `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py`, `metro.py` (map's metro lines), `transit.py` (each line's stations in order, for metro hops; hours in `metro_hours.json`, fares in `metro_fares.json`) |
-| `fonts/` | Inter (variable, self-hosted, with its licence). `fonts/print/`: fixed weights for the PDF, made by `tools/print_fonts.py`; the browser puts a variable font in a PDF as drawings, not as text |
+| `fonts/` | Inter (variable, self-hosted, with its licence). `names-ja.woff2`, `names-zh.woff2`: only the characters of the cities' own names (`NAT` in `core.js`); a new city needs the files made again. `fonts/print/`: fixed weights for the PDF, made by `tools/print_fonts.py`; the browser puts a variable font in a PDF as drawings, not as text |
 | `404.html`, `og.png` | The page for a wrong address; the picture shown when the link is shared (no trip data in it) |
 | `docs/design/` | The design canvases (HTML boards). See its README |
 

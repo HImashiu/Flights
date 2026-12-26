@@ -103,12 +103,12 @@ function rpFrame(){const r=rpCur();if(!r||!r.cs.length||UI.view!=='map'||typeof 
   bandFit([...(from?[from]:[]),...r.cs])}
 // frame places in the band of map left between the top bar and the sheet; one place alone opens at street level (max zoom 14)
 function bandFit(ps,zmax=8){const xs=ps.filter(c=>c&&c.lat!=null).map(c=>wxy(c.lon,c.lat));if(!xs.length||!MAP.el)return;
-  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,hd=document.querySelector('header.top'),bt=(ph?130:Math.max(hd?hd.getBoundingClientRect().bottom+52:90,90))-mr.top+(ph?40:0),bb=(it&&!it.classList.contains('hide')?(it.offsetParent?it.offsetParent.getBoundingClientRect().top+it.offsetTop:it.getBoundingClientRect().top):innerHeight-90)-mr.top-36;
+  // the desktop's free room comes from mapFree; the pins stand up from their spot, so the top edge keeps a little more
+  const mr=MAP.el.getBoundingClientRect(),it=$('#itin'),ph=innerWidth<=820,F=ph?null:mapFree(),bt=ph?170-mr.top:F.y0+24,bb=ph?(it&&!it.classList.contains('hide')?(it.offsetParent?it.offsetParent.getBoundingClientRect().top+it.offsetTop:it.getBoundingClientRect().top):innerHeight-190)-mr.top-36:F.y1;
   if(bb-bt<60)return;
   const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
-  // the open side panel or sheet covers the right of the map on a computer: fit and centre in the part left of it
-  const sd=$('#side'),sr=!ph&&sd&&!sd.classList.contains('hide')?sd.getBoundingClientRect():null,bl=ph?30:90,br=sr&&sr.width>0?Math.min(mr.width,sr.left-mr.left)-30:mr.width-(ph?30:150);
-  const W2=clamp(Math.min((bb-bt)/Math.max(y1-y0,1e-6),Math.max(br-bl,200)/Math.max(x1-x0,1e-6)),600,256*Math.pow(2,zmax));
+  const bl=ph?30:F.x0,br=ph?mr.width-30:F.x1;
+  const W2=clamp(Math.min((bb-bt)/Math.max(y1-y0,1e-6),Math.max(br-bl,120)/Math.max(x1-x0,1e-6)),600,256*Math.pow(2,zmax));
   MAP.z=Math.log2(W2/256);MAP.cx=(x0+x1)/2+(mr.width/2-(bl+br)/2)/W2;MAP.cy=(y0+y1)/2+(mr.height/2-(bt+bb)/2)/W2;drawMap()}
 
 // ---------- changes ----------
