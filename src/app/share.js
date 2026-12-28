@@ -22,6 +22,7 @@ function mergeTrip(o){if(!o||o.v!==2||!Array.isArray(o.items)){toast('That is no
     const cid=new Set((T.chat||[]).map(c=>c.at+c.by));T.chat=[...(T.chat||[]),...(o.chat||[]).filter(c=>!cid.has(c.at+c.by))].sort((a,b)=>a.at-b.at);
     const did=new Set(T.drawings.map(d=>d.id));(o.drawings||[]).forEach(d=>{if(!did.has(d.id))T.drawings.push(d)});
     T.exp=T.exp||[];const eid=new Map(T.exp.map(e=>[e.id,e]));for(const e of o.exp||[]){const m=eid.get(e.id);if(m)expMerge(m,e,winsU(e,m,newer));else T.exp.push(e)}if(o.split&&winsK(o,'split',newer))T.split=o.split;
+    T.tix=T.tix||[];const xid=new Map(T.tix.map(x=>[x.id,x]));for(const x of o.tix||[]){const m=xid.get(x.id);if(!m)T.tix.push(x);else if(winsU(x,m,newer))Object.assign(m,x)}if(o.lock&&(!T.lock||winsK(o,'lock',newer)))T.lock=o.lock;
     const nid=new Set(T.notes.map(d=>d.id));(o.notes||[]).forEach(d=>{if(!nid.has(d.id))T.notes.push(d)});
   },{text:'merged a shared copy of the trip'});
   toast(`Merged: ${add} new, ${upd} updated`+(newer?'':' · your copy was newer, so your edits were kept'),true)}
@@ -40,7 +41,7 @@ Object.assign(ACT,{
 const SYNC_CFG={url:'https://cuiutfjnqqoczwhvteyk.supabase.co',key:'sb_publishable_sXtM74efTN8sngd4yobzew_BKWldTt1',trip:'china-japan-2027'};
 // Deletions are remembered in T.gone: id -> time (positive = deleted, negative = brought back), so they reach every phone.
 // rpits: the stops planned in a route plan's cities, kept apart from items until the plan is on the trip
-const SYNC_LISTS=['items','todos','drawings','notes','rpits','exp'];
+const SYNC_LISTS=['items','todos','drawings','notes','rpits','exp','tix'];
 function syncIds(t){const s=new Set();SYNC_LISTS.forEach(k=>(t[k]||[]).forEach(x=>x&&x.id&&s.add(x.id)));Object.keys(t.routes||{}).forEach(id=>s.add(id));return s}
 // One route plan from two people: each piece (its name, the order of its cities, each city) from whoever changed it last.
 // A city one of them took out stays out unless the other changed it later. Pieces never stamped follow the copy saved last.
@@ -123,10 +124,13 @@ const SYNC={on:false,timer:null,stamp:'',busy:false,ok:null,
     setInterval(()=>{if(!document.hidden&&(!RT.joined||Date.now()-(SYNC.at||0)>60000))SYNC.pull()},15000);addEventListener('online',()=>SYNC.flush());
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)SYNC.pull()})},
   h(){return {apikey:SYNC_CFG.key,'Content-Type':'application/json'}},
-  // returns true when this phone has something the server lacks
-  async pull(){if(!navigator.onLine)return false;SYNC.at=Date.now();try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});
-      if(!r.ok)throw new Error(r.status);const j=await r.json();SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
-      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(!SYNC.busy&&!T.seed&&newerHere(j[0].data))SYNC.push();if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
+  async row(what){const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=${what}`,{headers:SYNC.h(),cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()},
+  // returns true when this phone has something the server lacks. Most of the time nothing changed, so after the first read it asks only
+  // when the trip was last saved (a few bytes) and fetches the trip itself (hundreds of KB) when that moved
+  async pull(){if(!navigator.onLine)return false;SYNC.at=Date.now();try{
+      if(SYNC.stamp){const s=await SYNC.row('updated_at');SYNC.ok=true;if(s[0]&&s[0].updated_at===SYNC.stamp)return false}
+      const j=await SYNC.row('data,updated_at');SYNC.ok=true;if(!j[0])return true;if(j[0].updated_at===SYNC.stamp)return false;
+      SYNC.stamp=j[0].updated_at;const before=JSON.stringify(T);const ahead=syncMerge(j[0].data);if(!SYNC.busy&&!T.seed&&newerHere(j[0].data))SYNC.push();if(typeof mergeTickets==='function')setTimeout(mergeTickets,0);if(typeof tkGot==='function')tkGot();if(JSON.stringify(T)!==before&&typeof render==='function')syncRender();return ahead}
     catch(e){SYNC.ok=false;return false}},
   // the shared copy as it is on the server, in place of this device's own; nothing is sent. Photos uploaded here stay (they are only here)
   async fresh(){try{const r=await fetch(`${SYNC_CFG.url}/rest/v1/trips?id=eq.${SYNC_CFG.trip}&select=data,updated_at`,{headers:SYNC.h(),cache:'no-store'});if(!r.ok)return false;const j=await r.json(),o=j[0]&&j[0].data;

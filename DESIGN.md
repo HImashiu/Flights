@@ -67,6 +67,11 @@ the interface, by a person or an AI tool.
 | What most forms do without | `.owmo` pills under the form; one opens its field, and stays black while it says something | the expense editor |
 | An amount of money | an input with `data-amt`: commas come in while typing, sums work (`45,000+1,200`); `data-amt="rate"` for a rate, which keeps its decimals | everywhere money is typed |
 | Choose one of a few ways to go on | `dlg()` with `.owwh` and `.owopt` rows | changing something that repeats |
+| A booking's ticket | `tkCardOf(i)`: the filled `.tkt` in the colour of its kind, with the code in the torn-off strip (`.tkcd`); a stay goes from check in to check out | Tickets |
+| A code on a stop or a card | `tkChip(i)`: a black `.chip.tkc.on`; white on a coloured ticket. "Add the booking" is the same pill in grey | Day, a place's card, editors |
+| Something missing, to fill in | `.tkno` row with + at the end, one line under the other | Tickets |
+| A row that asks for something at the top of a panel | `.tkkey`: icon, what to do, chevron | Tickets: the key |
+| Weather | `ic('sun')` or `ic('rain')` with the degrees; "Usual" or "Forecast" in words | Day, a city's page |
 | A person's colour | `xpCol(id)`; the same in every bar and line. Money coming in is `--ok-ink` with +, money going out `--accent-ink` with − | Split |
 | Main action in a panel | `.pri` button (ink pill) | panel footers (`.pfoot`) |
 | Secondary action | `.ghostb` (white, `--line` border) | "Share", "1 to book" |

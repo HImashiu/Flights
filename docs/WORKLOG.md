@@ -675,3 +675,26 @@ small field.
 - `sheet.js` was split: the lists are in `sheetlist.js`.
 
 Checks: `tests/e2e/sheet.js` (desktop and phone) adds up every kind, by day and by city, against its total and its bars.
+
+## Tickets, weather, packing (28 Dec)
+
+**Asked.** "What are these app doing that we aren't?", over a list of trip planners in the Play Store, then "Goal: make an app worthy of vc.
+Do it", and "I'm currently using for a personal trip for my family. Make it usable by everyone when I tell you, for now keep it like that".
+So: what the others have and this trip lacked, and nothing about other trips or other people.
+
+**New.**
+- **Tickets**: every flight, train, stay and booked place, with its code, seats, PIN and the ticket itself. Paste the confirmation or choose the
+  PDF, and it finds the code, the seats, the price and which booking it is for; it warns when the dates do not match the plan. A PDF or an
+  email can also be shared to the installed app from another one. One ticket opens on the whole screen, with no signal too.
+- Codes and files are encrypted on the phone. The key goes to the others in a link, once per phone.
+- The code is on the flight, the train, the hotel and the place in the day, and in Today's "Show ticket".
+- **Weather** of the trip's own dates: the official averages of 1991-2020, and the forecast from 16 days before. It said "Typical July" while
+  half of the trip is in June.
+- **Packing** in Before the trip: made from the weather, the length, the countries and the plans. Everyone ticks their own.
+- **Reminders**: the calendar file rings a day (check in) and three hours before a flight, and an hour before a train or a booked place.
+- Phones ask whether the trip changed before downloading it (a few bytes instead of 370 KB, every 15 to 60 seconds).
+
+**Fixed.** A day with a flight counted it as a drive ("30.7 h riding"). The app's own lists opened under a dialog on the desktop.
+
+Checks: `tests/wallet.test.js` (confirmations of six kinds, the lock) and `tests/e2e/tickets.js` (two phones, a PDF, no signal, a server
+without the files table).

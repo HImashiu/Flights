@@ -48,6 +48,9 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/panels.js` | Add panels: flight form (`fPts`, `fPlan`, `fsave`, `fEditOpen`), train, stay, place, photos, to-do; `tkCard` ticket card; airport data `AP`, time zones `fTz` |
 | `src/app/views.js` | Item editor, Day view stop list, popups, photos |
 | `src/app/split.js` | The Split tab: the balance and the lines of who owes whom (`xpHead`, `xpMap`), the list, Totals, Activity, and its panels: an expense (`xpv`, `xp`), a payment (`xps`), settings (`xpset`), Splitwise's file (`xpimp`); receipts (kept small in the trip, 700 KB in all, read on the device) |
+| `src/app/wallet.js` | Tickets: booking codes, seats and ticket files, locked on the phone (`tkSeal`, `tkKey`), the key link (`#k=`, `tkSend`, `tkTake`), the files on the phone and in the table `trip_files` (`tkSync`), reading a confirmation or a PDF (`tkParse`, `tkMatch`, `tkFiles`), the panel `PANELS.tix`, one ticket on the whole screen (`tkShow`). See docs/BACKEND.md |
+| `src/app/weather.js`, `climate.js` | The weather of a day (`wxDay`): the forecast once it is within 16 days, before that the official averages of 1991-2020 in `CLIM` (made by `tools/climate.py`, do not edit) |
+| `src/app/pack.js` | The packing list, worked out from the trip (`packIdeas`); each person's ticks are to-dos with `pk` |
 | `src/app/explore.js`, `guide.js` | Explore photo wall and the city guide (data: `data/explore.json`, `data/guide.json`) |
 | `src/app/metro.js` | How to get from one stop to the next: `hopPlan` (walk, metro or DiDi: the stop's `go`, else a suggestion), metro routing over each line's stations (`mxRoute`), the hop's choice chips and metro tickets in the day list, and a city's Metro tab in Explore (hours, fares, passes, lines). Data: `data/transit.json` |
 | `src/app/pdf.js` | Save PDF, the itinerary as a printed book (A4 landscape, in Spanish): photos (`pdfPics`, `PDFP`), the pages (`pdfCover`, `pdfRoute`, `pdfChapters`, `pdfWeek`, `pdfCityOpen`, `pdfDayPages`), its styles (`pdfCSS`), `pdfMake` (lays the book out, fetches what it asked for, lays it out again) and `itinPdfExport` (print window; a new tab on a phone) |
@@ -57,7 +60,7 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 | `src/app/ref.js` | Train fare tables (China, Japan) and the timetable `TT` (from `tools/rail/timetable.json`): `TT['CDE-XAN']={src,n,first,last,trains:[...]}`, each row `[no, fromStation, dep, toStation, arr, +days, minutes, 'sleeper'\|'slow'\|'', note, priceCNY, seat, slowFlag]`. Japan routes carry `every:1`: a row is a service (Nozomi, Hikari, Kodama) that leaves at the time asked. The train panel (`trainInfo`, `trainRows`, `trainPick` in `panels.js`) names each train in words (High-speed, Bullet, Night express, Regular) and splits Fast trains / Slow trains |
 | `src/app/icons.js` | Line icons (`ic(name,size,stroke)`) |
 | `data/` | `ap.json` airports, `rail.json` rail tracks (OSM), `explore.json`, `guide.json`, `metro.json` (map's metro lines), `transit.json` (each line's stations in order, with fares and hours) |
-| `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py`, `metro.py` (map's metro lines), `transit.py` (each line's stations in order, for metro hops; hours in `metro_hours.json`, fares in `metro_fares.json`) |
+| `tools/` | Data builders: `prices.py` (Google Flights via SerpApi, run by a GitHub Action), `rail.py`, `explore.py`, `guide.py` (+ `tools/guide/*.txt`), `tz.py`, `terrain.py`, `climate.py` (usual weather by city), `metro.py` (map's metro lines), `transit.py` (each line's stations in order, for metro hops; hours in `metro_hours.json`, fares in `metro_fares.json`) |
 | `fonts/` | Inter (variable, self-hosted, with its licence). `names-ja.woff2`, `names-zh.woff2`: only the characters of the cities' own names (`NAT` in `core.js`); a new city needs the files made again. `fonts/print/`: fixed weights for the PDF, made by `tools/print_fonts.py`; the browser puts a variable font in a PDF as drawings, not as text |
 | `404.html`, `og.png` | The page for a wrong address; the picture shown when the link is shared (no trip data in it) |
 | `docs/design/` | The design canvases (HTML boards). See its README |
@@ -79,6 +82,11 @@ for f in src/app/*.js; do node --check "$f" || echo BAD $f; done   # one file pe
 - `T.rpits[]`: the stops planned inside a route plan's cities, `{id,rp,cn,dOff,po,…item fields}` (`rp` = plan id, `cn` = city name,
   `dOff` = day in that city or null). A synced list of its own (merged stop by stop) so nothing else counts them; putting the plan on
   the trip turns them into `T.items` on the real days with times, under new ids.
+- `T.tix[]`: what a booking says, never in the clear. `{id:'c-'+item,k:'c',i:item,e,l}` is its code, seats and PIN; `{id,k:'f',i:item,e,l}` a
+  file's name; `{id:'k-'+person,k:'k',l}` says that this person has the key. `e` is encrypted (`tkVal` reads it), `l` is the lock it belongs
+  to and `T.lock={id,by,at}` the one in use. **Never put a booking code anywhere else in `T`**, nor in the activity, the PDF or the calendar
+  file: anyone with the page's address can read the trip. Ask `tkOf(itemId)`.
+- `T.todos[]` with `pk` are the packing list's ticks (`pack.js`); leave them out wherever to-dos are counted.
 - `T.exp[]`: what was paid, merged one by one like items (`expMerge` keeps the comments and the history of both sides).
   - An expense: `{id,k:'exp',ti,v,cur,r,on,cat,pay:{person:amount},mode:'eq|ex|pc|sh|adj|it',w:{person:n},li:[{n,v,w:[people]}],
     xt:{tax,tip,off},rf,item,note,rc:[photo],rep:{e:'d|w|f|m',until},rof,src,cm:[{by,at,x}],log:[{by,at,x}],by,at,del}`. `r` is what one
@@ -129,5 +137,8 @@ Reuse these instead of writing new ones: `change(fn,{text})`, `newItem`, `placeO
 2. Guide: 63 places still have no photo and 282 no checked price (most food, bars and shops; several China prices
    depend on the date). Add lines to `tools/guide/prices.txt` and `tools/guide/closed.txt`, then
    `python3 tools/guide_extras.py` and `python3 build.py`. The Mount Fuji trail fee is the 2026 figure.
-3. Access: anyone who has the page's address can read and change the shared trip (public key, open row policy). Closing it needs
+3. Access: anyone who has the page's address can read and change the shared trip (public key, open row policy), except the tickets,
+   which need the key. Closing it needs
    sign-in or a secret in the link, which is the owner's decision. `robots: noindex` only keeps it out of search engines.
+4. The app stays this family's trip until the owner says otherwise (28 Dec: "Make it usable by everyone when I tell you, for now keep it
+   like that"). No sign-up, no other trips, no first page for strangers, and it opens as it always did.

@@ -9,7 +9,7 @@ function selOpen(s){selClose();const box=s.closest('.fd')||s,r=box.getBoundingCl
   const row=o=>{const t=o.textContent.trim(),k=t.indexOf(' · '),on=o.selected;
     return `<button type="button" class="selo${on?' on':''}" role="option" aria-selected="${on}" data-i="${o.index}"${o.disabled?' disabled':''}>${k>0?`<b>${esc(t.slice(0,k))}</b><small>${esc(t.slice(k+3))}</small>`:`<b>${esc(t)}</b>`}${on?ic('check',15,2.4):''}</button>`};
   let h='';for(const c of s.children)h+=c.tagName==='OPTGROUP'?`<div class="sl">${esc(c.label)}</div>${[...c.children].map(row).join('')}`:row(c);
-  const p=document.createElement('div');p.className='selpop';p.setAttribute('role','listbox');p.innerHTML=h;document.body.appendChild(p);SELP.el=p;SELP.sel=s;
+  const p=document.createElement('div');p.className='selpop';p.setAttribute('role','listbox');p.innerHTML=h;(s.closest('dialog')||document.body).appendChild(p);SELP.el=p;SELP.sel=s;
   // under the field and as wide as it; above it when there is more room there
   const w=Math.max(r.width,240),below=innerHeight-r.bottom-12,above=r.top-12,up=below<240&&above>below,mh=Math.min(360,up?above:below);
   Object.assign(p.style,{left:Math.max(8,Math.min(r.left,innerWidth-w-8))+'px',width:w+'px',maxHeight:mh+'px',[up?'bottom':'top']:(up?innerHeight-r.top+4:r.bottom+4)+'px'});

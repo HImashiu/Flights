@@ -54,7 +54,7 @@ function inboxSection(){const L=inboxAll().filter(i=>!ibLinked(i).length).sort((
 // ---- tips from someone who knows the place: ?guest opens a small form instead of the planner ----
 function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('guest'))return false;document.body.classList.add('guestm');
   const name=(q.get('guest')||'').replace(/[^\p{L}\p{N} .'-]/gu,'').slice(0,30);const cs=T.cities.filter(c=>!c.travel&&!c.open);
-  const el=document.createElement('div');el.className='guest';el.innerHTML=`<div class="card gform"><b class="gfh">Where would you take a friend?</b><span class="gfs">${esc(T.people.map(p=>p.name).join(', '))} are going to ${esc([...new Set(cs.map(c=>c.name.split(' · ')[0]))].join(', '))} in July. Your tip goes straight to their trip.</span>
+  const el=document.createElement('div');el.className='guest';el.innerHTML=`<div class="card gform"><b class="gfh">Where would you take a friend?</b><span class="gfs">${esc(T.people.map(p=>p.name).join(', '))} are going to ${esc([...new Set(cs.map(c=>c.name.split(' · ')[0]))].join(', '))} in ${fmtDay(1,{month:'long'})}. Your tip goes straight to their trip.</span>
     <label class="fd"><span>Your name</span><input id="gq_by" value="${esc(name==='1'?'':name)}" maxlength="30"></label>
     <label class="fd"><span>The place</span><input id="gq_n" placeholder="A noodle stall, a rooftop, a street…" maxlength="80"></label>
     <label class="fd"><span>City</span><select id="gq_c">${cs.map(c=>`<option value="${c.id}">${esc(c.name.split(' · ')[0])}</option>`).join('')}<option value="">Somewhere else</option></select></label>
@@ -69,7 +69,7 @@ function guestTip(){const q=new URLSearchParams(location.search);if(!q.has('gues
   // the trip arrives from the server a moment later on a guest's phone: refresh the cities when it does
   let sig='';const fill=()=>{const cs=T.cities.filter(c=>!c.travel&&!c.open),k=cs.map(c=>c.id).join();if(k===sig)return;sig=k;const sel=el.querySelector('#gq_c'),v=sel.value;
     sel.innerHTML=cs.map(c=>`<option value="${c.id}">${esc(c.name.split(' · ')[0])}</option>`).join('')+'<option value="">Somewhere else</option>';if([...sel.options].some(o=>o.value===v))sel.value=v;
-    el.querySelector('.gfs').textContent=`${T.people.map(p=>p.name).join(', ')} are going to ${[...new Set(cs.map(c=>c.name.split(' · ')[0]))].join(', ')} in July. Your tip goes straight to their trip.`};
+    el.querySelector('.gfs').textContent=`${T.people.map(p=>p.name).join(', ')} are going to ${[...new Set(cs.map(c=>c.name.split(' · ')[0]))].join(', ')} in ${fmtDay(1,{month:'long'})}. Your tip goes straight to their trip.`};
   fill();const tm=setInterval(fill,1000);setTimeout(()=>clearInterval(tm),30000);
   return true}
 
@@ -103,6 +103,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ibin'
 
 // ---- shared in from the phone's share sheet (Android: the installed app; iPhone: the Shortcut in the README) ----
 window.addEventListener('DOMContentLoaded',()=>{if(guestTip())return;const q=new URLSearchParams(location.search);const raw=[q.get('url'),q.get('text'),q.get('share'),q.get('title')].filter(Boolean).join(' ');
-  const m=raw.match(URLRX);if(!m)return;history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>{addLink(m[0],{src:'share',text:(q.get('text')||'').replace(m[0],'').trim().slice(0,240)});openInbox()},300)});
+  const m=raw.match(URLRX);if(tkLooks(raw)){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>tkBook({text:raw}),300);return}if(!m)return;history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>{addLink(m[0],{src:'share',text:(q.get('text')||'').replace(m[0],'').trim().slice(0,240)});openInbox()},300)});
 ACT.openinbox=()=>openInbox();
 ACT.ibo=()=>{UI.ibo=!UI.ibo;render()};

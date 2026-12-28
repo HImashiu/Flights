@@ -153,7 +153,7 @@ let saveTimer=null;
 // Each synced thing carries its own edit time, so a merge keeps the newer copy of every item, city list or
 // setting instead of trusting whichever whole trip was saved last. stampTrip() finds what changed since the
 // last save by comparing each part to what it was then.
-const STAMP_LISTS=['items','todos','drawings','notes','rpits','exp'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','split','didi','milesK','covers','decided','plans'];
+const STAMP_LISTS=['items','todos','drawings','notes','rpits','exp','tix'],STAMP_KEYS=['name','start','budget','cities','choice','food','stayRate','rates','fxManual','people','maybe','dayBudget','kindBudget','payments','split','didi','milesK','covers','decided','plans','lock'];
 // Route plans are several people's work at once: each plan keeps its own edit times, one per piece (its name, the order of
 // its cities, each city by name), in r.fu, so two people on the same plan both keep what they did (see rpMerge in share.js).
 function rpSnap(r){const m={};for(const [k,v] of Object.entries(r))if(k!=='u'&&k!=='fu'&&k!=='cs')m[k]=JSON.stringify(v);

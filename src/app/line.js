@@ -118,12 +118,12 @@ function openCityDays(c){const s=cityStarts()[c.id];if(c.travel)return openCityC
 // ---------- the top of a day ----------
 // the photo a city goes by: its own, else the first photo of something you do there
 function dayPhoto(c){if(!c||c.travel||c.open)return '';const p=cityPhoto(c);if(p)return p;const i=T.items.find(i=>i.city===c.id&&i.photos&&i.photos[0]&&inPlan(i)&&i.kind!=='stay')||T.items.find(i=>i.city===c.id&&i.photos&&i.photos[0]);return i?pvBig(i.photos[0]):''}
-function dayHero(d){const c=cityOnDay(d),ph=UI.nbmin?'':dayPhoto(c),N=c&&!c.open&&!c.travel?cityNat(c):null,ss=sunsetOn(d),w=c&&!c.travel&&!c.open?wxOf(c.name):null;
+function dayHero(d){const c=cityOnDay(d),ph=UI.nbmin?'':dayPhoto(c),N=c&&!c.open&&!c.travel?cityNat(c):null,ss=sunsetOn(d),w=wxDay(d,c);
   return `<div class="dhero${ph?'':' flat'}${UI.nbmin?' min':''}"${ph?` style="background-image:url('${esc(ph)}')"`:''}>${N?natTag(N.t[0],N.l):c&&c.travel?ic('plane',150,1):''}
     <div class="dhd1"><b>${fmtDay(d,{day:'numeric'})}</b><h2><span>${fmtDay(d,{weekday:'long'})}</span><span>${fmtDay(d,{month:'long'})}</span></h2></div>
-    <div class="dhl"><button data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">Day ${d} · ${esc(dayLabel(d))}</button>${ss!=null||w?`<span title="${w?'Typical afternoon and ':''}sunset">${ic('sun',14,2.2)}${[w?w[0]+'°':'',ss!=null?'sunset '+toHHMM(ss):''].filter(Boolean).join(' · ')}</span>`:''}</div></div>`}
+    <div class="dhl"><button data-act="${c&&c.open?'cityday':'citycard'}" data-d="${d}">Day ${d} · ${esc(dayLabel(d))}</button>${ss!=null||w?`<span title="${w?(w.fc?'Forecast':'Usual')+' afternoon and ':''}sunset">${ic(w&&wxRain(w)?'rain':'sun',14,2.2)}${[w?w.hi+'°':'',ss!=null?'sunset '+toHHMM(ss):''].filter(Boolean).join(' · ')}</span>`:''}</div></div>`}
 // the day in three figures: how many stops, how far on foot, what it costs one person
-function dayStats(d){const R=dayStopsOf(d);if(R.length<2)return '';let foot=0,ride=0;for(let k=1;k<R.length;k++){const H=hopPlan(R[k-1],R[k]);if(H.mode==='walk')foot+=H.km;else ride+=H.min}
+function dayStats(d){const R=dayStopsOf(d);if(R.length<2)return '';let foot=0,ride=0;for(let k=1;k<R.length;k++){const H=hopPlan(R[k-1],R[k]);if(H.mode==='walk')foot+=H.km;else if(H.km<150)ride+=H.min}  // farther than that is the flight or the train of the day
   const n=dayNums(d).size,sum=T.items.filter(i=>dayOfItem(i)===d&&inPlan(i)&&!isMove(i)&&i.kind!=='stay').reduce((s,i)=>s+(eachCost(i)||0),0)+metroDayEach(d),t=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
   return `<div class="dstats">${n?t(n,'stop'+(n===1?'':'s')):''}${foot>=.1?t(foot.toFixed(1)+'<i> km</i>','on foot'):''}${ride?t(ride>=60?(ride/60).toFixed(1)+'<i> h</i>':ride+'<i> min</i>','riding'):''}${sum?t(fmtK(sum),'each'):''}</div>`}
 

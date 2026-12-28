@@ -77,7 +77,7 @@ function dFilter(F,list){if(F==='new'){const s=pSeen();return list.filter(p=>!s.
   if(F.startsWith('L:'))return list.filter(p=>((gX(p)||{}).lens||[]).includes(F.slice(2)));return null}
 
 // ---- a place card: price, who loves it, what kind, who saved it ----
-function dCardMeta(p){if(p&&p.cl)return `<span class="shut">Closed in July</span>`;const q=dPrice(p);return q?`<span class="gpr">${dPriceTxt(q)}</span>`:(p.p?`<span>${gYen(p.p)}</span>`:'')}
+function dCardMeta(p){if(p&&p.cl)return `<span class="shut">Closed on your dates</span>`;const q=dPrice(p);return q?`<span class="gpr">${dPriceTxt(q)}</span>`:(p.p?`<span>${gYen(p.p)}</span>`:'')}
 function dCardTags(p){const x=gX(p),a=dAsk(p),f=dFit(p),t=[];
   if(a&&!a.said)t.push(`<span class="who">${av(a.by,16)}Saved by ${esc(pname(a.by))}</span>`);
   if(dLoc(x))t.push('<span class="gem">Locals love it</span>');if(dRise(x))t.push('<span>Rising</span>');

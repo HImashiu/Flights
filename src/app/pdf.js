@@ -245,7 +245,7 @@ const PDFH={box:null};
 function pdfHigh(html){if(!PDFH.box||!PDFH.box.isConnected){const h=document.createElement('div');h.setAttribute('aria-hidden','true');h.style.cssText='position:fixed;left:-9999px;top:0;width:0;height:0;overflow:hidden';const r=h.attachShadow({mode:'open'});r.innerHTML=`<style>${pdfCSS()}</style><div class="bk"></div>`;document.body.append(h);PDFH.box=h}
   const b=PDFH.box.shadowRoot.querySelector('.bk');b.innerHTML=html;const x=b.firstElementChild.getBoundingClientRect().height*25.4/96;b.innerHTML='';return x}
 const pdfVia=h=>{if(!h||h.min==null||h.mode==='move'||h.mode==='far')return '';return `<em>${ic(h.mode==='metro'?'metro':h.mode==='didi'?'taxi':'walk',9,2.4)}${durTxt(Math.round(h.min))}</em>`};
-function pdfCard(d,M,ms,o){const c=M.c,col=pdfDeep(c?c.color:'#1b1a19'),ss=sunsetOn(d),wx=c&&!c.travel?wxOf(c.name):null,R=[],seen=new Set(),far=k=>[k,k+1].some(j=>M.hops[j]&&M.hops[j].mode==='far');
+function pdfCard(d,M,ms,o){const c=M.c,col=pdfDeep(c?c.color:'#1b1a19'),ss=sunsetOn(d),wx=wxDay(d,c),R=[],seen=new Set(),far=k=>[k,k+1].some(j=>M.hops[j]&&M.hops[j].mode==='far');
   const htl=(nm,t,via,pre)=>R.push({cls:'h',no:ic('bed',9,2.6),bg:KIND.stay.fg,nm:pre||nm,t,via});
   for(const m of ms){if(m.ty==='hotel'){const nm=m.i.hm==='back'&&far(m.k)?'Hotel por definir':pdfShortStay(m.i.stay||m.i);htl(nm,m.t,m.via,m.i.hm==='in'?'Check-in, '+nm:m.i.hm==='drop'?'Dejar maletas, '+nm:'');continue}
     if(m.ty==='move'){if(seen.has(m.mv.id))continue;seen.add(m.mv.id);const cc=cityById(m.mv.city);let t=m.mv.to;try{const E=tdEnd(m.mv,1);t=E?E.city||E.name||t:apCity(t)||t}catch(e){}t=String(t||'').split(' / ')[0].replace(/\s+(South|North|East|West|Railway Station|Station|Hongqiao|Pudong)\b.*$/i,'').trim();if(cc&&t&&String(cc.name).toLowerCase().includes(t.toLowerCase())&&!String(cc.name).includes(' · '))t=pdfShort(cc);
@@ -254,7 +254,7 @@ function pdfCard(d,M,ms,o){const c=M.c,col=pdfDeep(c?c.color:'#1b1a19'),ss=sunse
   if(o.from&&R.length&&(!R[0].cls||R[0].trip))R.unshift({cls:'h',no:ic('bed',9,2.6),bg:KIND.stay.fg,nm:o.from});if(o.to&&R.length&&(!R[R.length-1].cls||R[R.length-1].trip))R.push({cls:'h',no:ic('bed',9,2.6),bg:KIND.stay.fg,nm:o.to});
   const list=R.map((r,q)=>`<li class="${r.cls||''}"><i style="background:${r.bg}">${r.no}</i><time>${r.t!=null?toHHMM(r.t):''}</time><b>${pdfEsc(r.nm)}</b>${q?pdfVia(r.via):''}</li>`).join('');
   return `<div class="dc"><div class="dct"><b style="color:${col}">Día ${d}, ${pdfEsc(pdfDayName(d))}</b><span>${o.pn}</span></div><h2><small>${pdfEsc(pdfDate(d,{weekday:'long'}))}</small>${pdfEsc(pdfDate(d,{day:'numeric',month:'long'}))}</h2>
-    <div class="dcm">${o.of>1?`<span>Mapa ${o.k} de ${o.of}</span>`:''}${ss!=null?`<span>${ic('sun',9,2.4)}${toHHMM(ss)}</span>`:''}${wx&&o.k===1?`<span>${wx[0]}°</span>`:''}${o.tot&&o.k===1?`<span>$${pdfN(o.tot)} por persona</span>`:''}</div>
+    <div class="dcm">${o.of>1?`<span>Mapa ${o.k} de ${o.of}</span>`:''}${ss!=null?`<span>${ic('sun',9,2.4)}${toHHMM(ss)}</span>`:''}${wx&&o.k===1?`<span>${wx.hi}°</span>`:''}${o.tot&&o.k===1?`<span>$${pdfN(o.tot)} por persona</span>`:''}</div>
     ${list?`<ol>${list}</ol>`:''}${o.loose&&o.loose.length?`<p class="dcl"><b>Sin lugar en el mapa</b> ${pdfEsc(o.loose.join(', '))}</p>`:''}</div>`}
 // a day that is only travel: the journey as a ticket on the card, the route on the map
 function pdfTravel(d,moves,pn){const c=cityOnDay(d),j=T.cities.indexOf(c),nxt=T.cities.slice(j+1).find(x=>!x.travel&&!x.open),dest=nxt||T.cities.slice(0,j).reverse().find(x=>!x.travel&&!x.open);

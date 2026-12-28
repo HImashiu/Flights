@@ -155,7 +155,7 @@ function renderItin(){requestAnimationFrame(svpFix);requestAnimationFrame(mselSy
   const strip=phone&&(UI.scope==='day'||wk),keep=renderItin.k===UI.scope+UI.day&&$('#ibody')?$('#ibody').scrollTop:0;renderItin.k=UI.scope+UI.day;
   it.innerHTML=`${phone?'<div class="igrab" aria-label="Pull down to close"><i></i></div>':''}
 <div class="ihd">${wide?`<div class="iht">${hd()}</div>`:''}
-<div class="scope">${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}<div class="segs">${scopes}</div>${ideasB}${UNDO.length?undoB('ib'):''}${phone?'':`<button class="ib" data-act="imore" aria-haspopup="listbox" aria-label="More for the itinerary" title="More">${ic('more',18,2.4)}</button>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
+<div class="scope">${UI.scope==='city'?`<button class="chip on" data-act="scope" data-s="week" title="Show every city">${esc(cityOnDay(UI.day).name.split(' · ')[0])} only ${ic('x',11,2.6)}</button>`:''}<div class="segs">${scopes}</div>${ideasB}${UNDO.length?undoB('ib'):''}${phone?`<button class="ib tixb" data-act="tix" aria-label="Tickets">${ic('ticket',19,2.1)}</button>`:`<button class="ib" data-act="imore" aria-haspopup="listbox" aria-label="More for the itinerary" title="More">${ic('more',18,2.4)}</button>`}</div><button class="ib iclose" data-act="itin" aria-label="Close the itinerary" title="Close">${ic('x',17,2.3)}</button></div>
 ${strip&&!dayp?`<div class="scrub" id="scrub">${renderScrub(innerWidth-32)}</div>`:''}
 ${sky?tripSky():'<div class="ibody" id="ibody"></div>'}`;
   if(sky){skyFit();return}

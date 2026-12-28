@@ -1,4 +1,4 @@
-// ---------- Planning helpers: who is here, a check of each day, jet lag, July weather, places on the way, decide-by dates,
+// ---------- Planning helpers: who is here, a check of each day, jet lag, places on the way, decide-by dates,
 // booking dates in the calendar, a private spending limit, and a card for taxi drivers ----------
 
 // ---- who has the app open right now, and what they have open (over the live connection, nothing stored) ----
@@ -25,12 +25,6 @@ function jetLag(d){const st=cityStarts();let first=null;for(const c of T.cities)
   if(!first||d<first[0])return null;const c=cityOnDay(d),tz=cityTz(c);if(tz==null)return null;const left=Math.max(0,(tz-TZH.Colombia)-1.5*(d-first[0]+.5));return left>=3?Math.round(left):null}
 const felt=(m,lag)=>((Math.floor(m/60)-lag)%24+24)%24;
 
-// ---- typical July weather (climate normals), for the cities on this trip ----
-const WX={beijing:[31,13],shanghai:[32,12],chongqing:[33,13],chengdu:[30,15],xian:[32,10],"xi'an":[32,10],hangzhou:[33,13],guilin:[32,16],'hong kong':[31,17],shenzhen:[32,16],guangzhou:[33,16],zhangjiajie:[31,15],lhasa:[23,16],harbin:[28,13],qingdao:[27,11],suzhou:[32,12],kunming:[24,20],
-  tokyo:[30,12],kyoto:[32,13],osaka:[32,11],nara:[32,13],hiroshima:[30,12],sapporo:[25,9],fukuoka:[31,13],nagoya:[31,12],hakone:[26,15],kanazawa:[30,12],okinawa:[32,10],naha:[32,10],takayama:[28,14],nikko:[26,16]};
-function wxOf(name){const n=String(name||'').toLowerCase().split(' · ')[0].replace(/ and .*/,'').trim();return WX[n]||null}
-function wxLine(c){const w=wxOf(c.n||c.name);return w?`<div class="gwx">${ic('sun',13,2.2)}<span>Typical July: ${w[0]}° in the afternoon, rain on ${w[1]} of 31 days</span></div>`:''}
-
 // ---- a check of one day: travel time between stops, closures, late starts, jet lag; and the places on the way ----
 function gapMin(a,b){const k=km(a,b);return k<1.4?Math.round(k*14):k<12?Math.round(k*3+6):Math.round(k/50*60+20)}
 function dayCheck(d){const its=T.items.filter(i=>dayOfItem(i)===d&&(!i.grp||isChosen(i))&&i.t).sort((a,b)=>toMin(a.t)-toMin(b.t)),out=[];
@@ -48,9 +42,10 @@ function onTheWay(d){if(!GD){gdLoad();return []}const stops=T.items.filter(i=>da
   const used=T.items.map(i=>words(i.title)),seen=[];
   return GD.places.filter(p=>p.k!=='hotel'&&!gIn(p)&&!have.some(h=>{const n=nm(p.n);return n.length>3&&(h.includes(n)||n.includes(h))})&&![...words(p.n)].some(w=>used.some(u=>u.has(w)))).map(p=>[p,Math.min(...stops.map(s=>km(gLL(p),s)))]).filter(([,k])=>k>=.05&&k<=1.2).sort((a,b)=>a[1]-b[1])
     .filter(([p])=>{const w=words(p.n);if([...w].some(x=>seen.includes(x)))return false;seen.push(...w);return true}).slice(0,8)}
-// the weather and the jet lag, said once: the weather on the day you arrive in a city, the jet lag on the first day it shows (after that the day's own warnings say when a stop falls in your night)
-function dayTiles(d){const c=cityOnDay(d),pv=d>1?cityOnDay(d-1):null,lag=jetLag(d),w=c&&!c.travel&&!c.open&&pv!==c?wxOf(c.name):null,lg=lag&&(d===1||!jetLag(d-1))?lag:0;
-  return w||lg?`<div class="dtiles">${w?`<div class="dtile"><span>${ic('sun',15,2.2)}<b>${w[0]}°</b></span><small>Typical July in ${esc(c.name.split(' · ')[0])} · rain on ${w[1]} of 31 days</small></div>`:''}${lg?`<div class="dtile"><span>${ic('clock',15,2.2)}<b>${lg} h</b></span><small>Jet lag · your body is that far behind</small></div>`:''}</div>`:''}
+// the weather and the jet lag, said once: what is usual on the day you arrive in a city (every day once there is a forecast), the jet lag on
+// the first day it shows (after that the day's own warnings say when a stop falls in your night)
+function dayTiles(d){const c=cityOnDay(d),pv=d>1?cityOnDay(d-1):null,lag=jetLag(d),w0=wxDay(d,c),w=w0&&(w0.fc||pv!==c)?w0:null,lg=lag&&(d===1||!jetLag(d-1))?lag:0;
+  return w||lg?`<div class="dtiles">${w?`<div class="dtile"><span>${ic(wxRain(w)?'rain':'sun',15,2.2)}<b>${w.hi}°</b></span><small>${w.fc?`Forecast · ${w.lo}° at night · ${wxTxt(w)}`:`Usual in ${esc(c.name.split(' · ')[0])} in ${monthPart(d)} · ${wxTxt(w)}`}</small></div>`:''}${lg?`<div class="dtile"><span>${ic('clock',15,2.2)}<b>${lg} h</b></span><small>Jet lag · your body is that far behind</small></div>`:''}</div>`:''}
 function dayExtras(d){return `<div class="dx">${dayExtras0(d)}</div>`}
 function dayExtras0(d){const ck=dayCheck(d),ow=onTheWay(d);let h=dayTiles(d);
   if(ck.length)h+=`<div class="dcheck">${ck.map(x=>`<div class="hint keep warn">${ic('info',13)}<span>${x}</span></div>`).join('')}</div>`;
@@ -94,13 +89,17 @@ function icsDates(){const ev=autoTodos().map(t=>({t:t.title,s:t.sub,d:t.due}));
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//trip planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+esc2(T.name||'Trip')+' · booking dates',...body,'END:VCALENDAR'].join('\r\n')}
 // ---- the plan itself, for the phone's calendar: each stop at its local time (floating, so 09:00 in Tokyo reads 09:00 there),
 // with its place and a stable id, so importing again updates instead of doubling; a flight ends at the local time it lands ----
+// the phone rings by itself, with no signal and the page closed: a flight the day before (check in) and three hours before, a train one hour before,
+// anything booked one hour before
+function icsRing(i,q){const L=i.kind==='flight'?[['-P1D','Check in online: '+i.title],['-PT3H',i.title+' leaves in 3 hours']]:i.kind==='train'?[['-PT1H',i.title+' leaves in 1 hour']]:i.kind!=='stay'&&/^(booked|paid)$/.test(i.status)?[['-PT1H',i.title+' in 1 hour']]:[];
+  return L.flatMap(([t,x])=>['BEGIN:VALARM','TRIGGER:'+t,'ACTION:DISPLAY','DESCRIPTION:'+q(x),'END:VALARM'])}
 function icsPlan(){const esc2=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',p2=n=>String(n).padStart(2,'0');
   const at=(d,m)=>{const x=dateOf(d);x.setUTCMinutes(x.getUTCMinutes()+m);return x.getUTCFullYear()+p2(x.getUTCMonth()+1)+p2(x.getUTCDate())+'T'+p2(x.getUTCHours())+p2(x.getUTCMinutes())+'00'};
   const L=T.items.filter(i=>inPlan(i)&&(!i.grp||isChosen(i))&&i.kind!=='ride'&&dayOfItem(i)&&toMin(i.t)!=null);
   const body=L.map(i=>{const d=dayOfItem(i),m=toMin(i.t),c=cityById(i.city),e=eachCost(i);
     return ['BEGIN:VEVENT','UID:'+i.id+'@trip-planner','DTSTAMP:'+stamp,'DTSTART:'+at(d,m),'DTEND:'+at(d,(i.kind==='flight'||i.kind==='train')&&mvArr(i)?mvArr(i).e:m+Math.max(15,i.dur||60)),'SUMMARY:'+esc2(i.title),
       'LOCATION:'+esc2([i.addr||i.sub&&i.kind==='stay'&&i.sub,c&&c.name].filter(Boolean).join(', ')),...(i.lat!=null?['GEO:'+i.lat+';'+i.lon]:[]),
-      'DESCRIPTION:'+esc2([i.sub,e?fmtN(e)+' '+(T.currency||'COP')+' each':'',i.link].filter(Boolean).join('\n')),'END:VEVENT'].join('\r\n')});
+      'DESCRIPTION:'+esc2([i.sub,e?fmtN(e)+' '+(T.currency||'COP')+' each':'',i.link].filter(Boolean).join('\n')),...icsRing(i,esc2),'END:VEVENT'].join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//trip planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+esc2(T.name||'Trip'),...body,'END:VCALENDAR'].join('\r\n')}
 function icsSave(f){const b=new Blob([(f||icsDates)()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f===icsPlan?'trip-plan.ics':'booking-dates.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved '+a.download+' · open it to add it to your calendar')}
 

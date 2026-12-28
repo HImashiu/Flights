@@ -32,7 +32,7 @@ function render(){if(typeof itDragging==='function'&&itDragging()){window.RPEND=
 function renderHeader(){const n=tripDays();
   $('#ttl').innerHTML=`<b data-act="rename" title="Rename the trip">${esc(T.name)}</b><span data-act="when" title="Change when you leave and fly home">${tripSpan(n)} · ${n} days</span>`;
   $('#pMin').textContent='Search places and the trip';
-  const td=T.todos,done=td.filter(t=>t.who.every(w=>t.done[w])).length;
+  const td=T.todos.filter(t=>!t.pk),done=td.filter(t=>t.who.every(w=>t.done[w])).length;
   $('#hTodo').innerHTML=`${ic('check',16,2.2)}<em>${done}/${td.length}</em>`;
   const unseen=T.activity.filter(a=>a.by!==ME&&a.at>(T.seen[ME]||0)).length;
   $('#hTalk').innerHTML=ic('chat',16,2.2)+(unseen?'<i class="hdot"></i>':'');
@@ -166,7 +166,7 @@ function openPanel(p,arg){UI.panel=p;UI.arg=arg||null;UI.menu=false;closeCard();
 function fitTrip(){const pts=T.cities.filter(c=>!c.travel).map(c=>[c.lon,c.lat]);fitMap(pts)}
 
 // quick add: "Lunch 120 CNY D3", a link, or plain text -> an idea on the chosen day
-function quickAdd(text){text=text.trim();if(!text)return;{const m=text.match(URLRX);if(m&&text.replace(m[0],'').trim().length<40){addLink(m[0],{text:text.replace(m[0],'').trim()});return}}const it={id:uid(),kind:'idea',title:text,city:null,dOff:null,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
+function quickAdd(text){text=text.trim();if(!text)return;if(tkLooks(text)){tkBook({text});return}{const m=text.match(URLRX);if(m&&text.replace(m[0],'').trim().length<40){addLink(m[0],{text:text.replace(m[0],'').trim()});return}}const it={id:uid(),kind:'idea',title:text,city:null,dOff:null,status:'idea',by:ME,votes:[],comments:[],photos:[],cur:'COP',per:'each',dur:60};
   const url=text.match(/https?:\/\/\S+/);if(url){it.link=url[0];it.title=text.replace(url[0],'').trim()||new URL(url[0]).hostname.replace(/^www\./,'');if(/booking|airbnb|trip\.com|agoda|hotel/i.test(url[0]))it.kind='stay'}
   const dm=text.match(/\b(?:d|day|d[ií]a)\s?(\d{1,2})\b/i),wm=text.match(/\b(?:mon|tue|wed|thu|fri|sat|sun|lun|mar|mi[eé]|jue|vie|s[aá]b|dom)[a-z]*\.?\s+(\d{1,2})\b|\b(\d{1,2})\s+(?:jul|aug|ago|jun)[a-z]*\b/i);let day=UI.qaDay;
   if(wm){const n=+(wm[1]||wm[2]);for(let d=1;d<=tripDays();d++)if(+fmtDay(d,{day:'numeric'})===n){day=d;break}it.title=it.title.replace(wm[0],'').trim()}else if(dm){day=+dm[1];it.title=it.title.replace(dm[0],'').trim()}
@@ -206,6 +206,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     if(!f.length&&cd.items)f=[...cd.items].filter(x=>x.kind==='file'&&x.type&&x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);
     if(f.length){e.preventDefault();pastePhotos(f);return}
     const a=document.activeElement;if(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable))return;
+    const pd=[...(cd.files||[])].filter(x=>x.type==='application/pdf');if(pd.length){e.preventDefault();tkBook({files:pd});return}
     const t=cd.getData&&cd.getData('text');if(t){quickAdd(t)}});
   // it opens on the whole trip; while you are away, on today
   if(innerWidth<=820)UI.tab='plan';{const t=todayDay();if(t.live){UI.day=t.d;UI.scope='day'}}
@@ -215,7 +216,7 @@ function boot(){shellInit();load();setTimeout(liveRates,1500);setTimeout(loadDat
     fetch('version.json?'+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.build&&v.build!==BUILD&&sessionStorage.bld!==v.build){sessionStorage.bld=v.build;location.reload()}}).catch(()=>{})};
    document.addEventListener('visibilitychange',chk);setInterval(chk,300000);setTimeout(chk,4000)}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.swr){sessionStorage.swr=1;location.reload()}})}
-  if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();
+  if(typeof SYNC!=='undefined'&&SYNC.start)SYNC.start();tkStart();
   keyWatch();netWatch();whoWatch();bootDone();
 }
 ACT.wpadd=wpAdd;
